@@ -111,10 +111,13 @@ export class NativeCamera {
     const method=command.method,value=Number(command.args[0]);
     if(method==='vforcecamerahome')return()=>{this.forceHome=true;return true;};
     if(method==='vcamerafollowangle')return()=>{const next=!!value;if(next!==this.follow)this.currentAngle=(this.currentAngle+(this.follow?-this.player.yawUnits:this.player.yawUnits))&65535;this.follow=next;return true;};
-    if(method==='vcamerainverty')return()=>{if(this.cameraRelativeControls)this.player.cameraInvertY=value|0;return true;};
+    //0043ef20/0043ef60 act only with kao.ini CameraRelativeControll (PD097).
+    if(method==='vcamerainverty')return()=>{if(this.relativeControls)this.player.cameraInvertY=value|0;return true;};
+    if(method==='vcamerainvertinverty')return()=>{if(this.relativeControls)this.player.cameraInvertY=this.player.cameraInvertY?0:1;return true;};
     if(method==='vcameraattachpath'||method==='vcameraattachpath1')return()=>{this.scripted.attach(method==='vcameraattachpath'?null:command.args[0],this.toNative(this.player.position));return true;};
     if(method==='vcameradetachpath')return()=>{this.scripted.detach();return true;};
-    if(method==='vcameraoriginpos'){const name=command.args[0]?.reference?.slice(2),zone=this.zones.find(z=>z.name.toLowerCase()===name);if(!zone)return;return()=>{const values=zone.min.map((v,i)=>f(f(v+zone.max[i])*.5)),point=this.toNative({x:values[0],y:values[1],z:values[2]});const state=nativeCameraOriginPosition(this.toNative(this.player.position),point,this.originBase,this.distance);Object.assign(this,state);this.smooth=copy(state.endpoint);return true;};}
+    if(method==='vcameraoriginpos'){const name=command.args[0]?.reference?.slice(2),zone=this.zones.find(z=>z.name.toLowerCase()===name);if(!zone)return;return()=>{if(this.player)this.player.cameraRelativeIdleSamples=0; //00429f50 clears578d5c.
+      const values=zone.min.map((v,i)=>f(f(v+zone.max[i])*.5)),point=this.toNative({x:values[0],y:values[1],z:values[2]});const state=nativeCameraOriginPosition(this.toNative(this.player.position),point,this.originBase,this.distance);Object.assign(this,state);this.smooth=copy(state.endpoint);return true;};}
     if(method==='vcameraangle')return ()=>{this.config.angle=value;this.configAngle=Math.trunc(value*182.04444444444445)&65535;return true;};
     const field={vcameradist:'distance',vcameraorigin:'origin',vcameratarget:'target'}[method];
     if(field)return ()=>{this.config[field]=Math.fround(value);return true;};
@@ -186,6 +189,8 @@ export class NativeCamera {
       this.failTicks = 0;
     } else this.failTicks++;
   }
+  /** kao.ini CameraRelativeControll: a construction option or the player's live setting. */
+  get relativeControls() { return this.cameraRelativeControls || !!this.player?.cameraRelativeControls; }
   update(input = {}, player, { tick = player.tick - 1, allowFollow = true } = {}) {
     this.player=player;player.cameraFollow = this.follow;
     const hero = this.toNative(player.position), angel = player.deathAngel;

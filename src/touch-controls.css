@@ -94,13 +94,6 @@
   gap: 6px;
 }
 #touch .touch-utility button { grid-column: span 2; border-radius: 14px; font-size: 11px; }
-#touch .touch-utility button:nth-child(-n+2) { grid-column: span 3; }
-.touch-left-extra {
-  position: absolute;
-  left: max(20px, env(safe-area-inset-left));
-  bottom: calc(max(22px, env(safe-area-inset-bottom)) + var(--touch-stick) + 12px);
-}
-#touch .touch-left-extra button { width: 64px; height: var(--touch-pill); border-radius: 14px; }
 /* The browser pause control sits top centre over the original inventory row. */
 #game.touch-active #hud { bottom: auto; }
 #game.touch-active #pause-button {
@@ -119,7 +112,7 @@
 #game.touch-active footer { display: none; }
 @media (orientation: portrait) {
   #touch { --touch-stick: 132px; --touch-size: 54px; --touch-gap: 7px; }
-  #touch-move, .touch-left-extra { left: max(14px, env(safe-area-inset-left)); }
+  #touch-move { left: max(14px, env(safe-area-inset-left)); }
   .touch-actions, .touch-utility { right: max(14px, env(safe-area-inset-right)); }
 }
 @media (max-width: 360px), (max-height: 400px) {
@@ -128,11 +121,9 @@
   #touch-move { left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); }
   .touch-actions { right: max(12px, env(safe-area-inset-right)); }
   .touch-utility { right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--touch-right-bottom) + var(--touch-size) * 2 + var(--touch-gap) + 8px); }
-  .touch-left-extra { left: max(12px, env(safe-area-inset-left)); bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--touch-stick) + 8px); }
   #touch button { border-radius: 14px; font-size: 10px; }
   #touch .touch-utility button { font-size: 10px; }
 }
 @media (max-height: 320px) {
   #touch { --touch-stick: 100px; --touch-size: 42px; --touch-pill: 30px; }
-  .touch-left-extra { display: none; }
 }

@@ -10,11 +10,11 @@ const source=fs.readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
 const section=(start,end)=>{const a=source.indexOf(start),b=source.indexOf(end,a);assert(a>=0&&b>a);return source.slice(a,b);};
 const gate=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
 const event=(type,props={})=>{const e=new Event(type,{cancelable:true});for(const [k,v]of Object.entries(props))Object.defineProperty(e,k,{value:v});return e;};
-function fixture(){
+function fixture({tap=false}={}){
  const doc=new EventTarget(),target=new EventTarget(),nodes=new Map(),frames=new Map();let now=0,frameId=0;
  const node=id=>{if(!nodes.has(id)){const n=new EventTarget(),classes=new Set(),captures=new Set();Object.assign(n,{hidden:true,style:{},dataset:{},value:0,textContent:'',disabled:false,classList:{add:v=>classes.add(v),remove:v=>classes.delete(v),toggle(){}},setAttribute(){},focus(){},getBoundingClientRect:()=>({left:0,right:200,top:0,bottom:100}),setPointerCapture:id=>captures.add(id),hasPointerCapture:id=>captures.has(id),releasePointerCapture:id=>{captures.delete(id);n.dispatchEvent(event('lostpointercapture',{pointerId:id}));}});nodes.set(id,n);}return nodes.get(id);};
  doc.hidden=false;const button=node('#movie-skip-button'),root=node('#movie-skip'),progress=node('#movie-skip-progress');
- const movieSkip=new MovieSkipControl({root,button,progress,target,document:doc,now:()=>now,requestFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelFrame:id=>frames.delete(id)});
+ const movieSkip=new MovieSkipControl({root,button,progress,target,document:doc,isTapMode:()=>tap,now:()=>now,requestFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelFrame:id=>frames.delete(id)});
  const state={loadGate:null,artGate:null,menuGate:null,failLoad:false,failTake:false,menuCalls:0,outroCalls:0,mapCalls:0,messages:[]};
  const candidate=()=>({props:{sound_track:'80'},data:{camera:{tracks:[{frameCount:30}]}},activate(){},dispose(){},applyCamera(){}});
  class Collection {constructor(){this.shots=[];}async load(shots){if(state.loadGate)await state.loadGate.promise;if(state.failLoad)throw Error('film load failed');this.shots=shots.map(candidate);}take(index){if(state.failTake)throw Error('shot activation failed');return this.shots[index];}dispose(){}}
@@ -91,4 +91,14 @@ test('preparation and shot activation failures leave no active skip target',asyn
   else{await f.context.playIntro();f.key('keydown');f.advance(900);f.state.failTake=true;await assert.rejects(f.context.playIntro(1),/shot activation failed/);}
   assert.equal(f.root.hidden,true);assert.equal(f.movieSkip.callback,null);f.advance(3000);assert.equal(f.state.menuCalls,0);
  }finally{f.dispose();}}
+});
+
+test('touch tap mode: a press skips the intro at once and also the outro, which has no hold control',async()=>{
+ const f=fixture({tap:true});try{
+  const press=()=>f.doc.dispatchEvent(event('pointerdown',{pointerId:7,button:0,isPrimary:true,pointerType:'touch',target:{closest:()=>null}}));
+  await f.context.playIntro();assert.equal(f.context.mode,'intro');assert.equal(f.root.hidden,true);
+  press();await Promise.resolve();assert.equal(f.state.menuCalls,1);
+  await f.context.playIntro(0,'outro');assert.equal(f.context.mode,'intro');assert.equal(f.root.hidden,true);
+  press();await Promise.resolve();await Promise.resolve();assert.equal(f.state.outroCalls,1);assert.equal(f.state.mapCalls,1);assert.equal(f.state.menuCalls,1);
+ }finally{f.dispose();}
 });

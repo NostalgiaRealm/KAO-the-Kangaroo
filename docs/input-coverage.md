@@ -7,6 +7,11 @@ gameplay actions (the four directions on the movement stick, the rest as buttons
 digital and preserves the original run/backward/turn semantics. Vehicle controls
 reuse those actions; this audit did not find an additional unmapped vehicle action.
 
+**Movement modes (PD097, 2026-10-29).** By default the directions drive the original camera-relative mode (`kao.ini` `CameraRelativeControll`, adapter `0046ba60`).
+- **Keyboard and D-pad** send the original ±1000 direction bits.
+- **The controller's left stick and the touch stick** also send analog axes in the original joystick units: ±1000, with dead-zone rescaling per axis. Per axis, the source with the largest deflection is used.
+- **Tank controls (original PC)**, chosen under Options → Movement controls, ignore the axes and restore the original turning semantics exactly.
+
 The CPU audit recorded four concrete browser defects before this patch:
 
 | Path | Observed defect | Correction |

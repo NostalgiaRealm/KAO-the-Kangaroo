@@ -55,6 +55,7 @@ import { NativeVehicleEffectEmitters } from './game/vehicle-effect-emitters.js';
 import { nativeVehicleEmitterVertices } from './game/vehicle-emitter-vertices.js';
 import { NativePlayerContacts } from './game/player-contacts.js';
 import { flushPendingPoses } from './animation.js';
+import { cameraRelativeAllowsFollow } from './game/camera-relative-controls.js';
 import { NativePlayerLedge } from './game/ledge.js';
 import { NativePlayerSliding } from './game/sliding.js';
 import { NativePlayerEffectEmitters } from './game/player-effect-emitters.js';
@@ -90,7 +91,11 @@ const clock = new SimulationClock(1 / 125, { maxStepsPerFrame: 10 }), input = ne
 let videoPlayback = null, startupLogos = null;
 // Register before hold-to-skip, which consumes E and touch events.
 installStartupAudioUnlock({target:window,document,unlockAudio:()=>audio.unlock(),getVideo:()=>videoPlayback,onError:error=>status(error.message)});
-const movieSkip = new MovieSkipControl({root:$('#movie-skip'),button:$('#movie-skip-button'),progress:$('#movie-skip-progress')});
+// Touch screens skip films and logos with a single press anywhere (no button).
+// Controls, open dialogs and a paused video (whose tap resumes it) keep their taps.
+const movieSkip = new MovieSkipControl({root:$('#movie-skip'),button:$('#movie-skip-button'),progress:$('#movie-skip-progress'),
+  isTapMode:e=>touchControlsEnabled(settings.touch,{device:touchDevice,touched:touchSeen})||(settings.touch!=='off'&&e?.pointerType==='touch'),
+  canTap:e=>!mediaPaused&&!document.querySelector('dialog[open]')&&!e.target?.closest?.('button,a,input,select,textarea,summary,label,dialog,footer,#pause')});
 const inventory = new InventoryHUD($('#inventory-hud'));
 try { store = new BrowserStore(localStorage); settings = store.settings(); } catch (e) { storageProblem = e.message; }
 const status = (text = '') => { $('#status').textContent = text; };
@@ -563,7 +568,9 @@ function syncIntroSkip() {
     if(movieSkip.callback!==startupLogos.skip)movieSkip.begin(startupLogos.skip);
     return; // One hold spans the bitmap and both logo movies.
   }
-  const available=mode==='intro'&&filmKind==='intro'&&filmCollection&&!filmPreparation&&!filmFinishing&&$('#loading').hidden&&!document.hidden;
+  //The outro has no hold control (Escape skips it); on touch a press does what Escape does.
+  const kindSkippable=filmKind==='intro'||(filmKind==='outro'&&movieSkip.isTapMode());
+  const available=mode==='intro'&&kindSkippable&&filmCollection&&!filmPreparation&&!filmFinishing&&$('#loading').hidden&&!document.hidden;
   if(available){if(movieSkip.callback!==finishFilm)movieSkip.begin(finishFilm);}
   else movieSkip.end();
 }
@@ -654,7 +661,7 @@ async function loadEntry(entry,{returnInput}={}) {
     hero = model; loaded.scene.add(model.mesh); loaded.lightModel(model);
     loaded.worldOwner(model.mesh,{kind:'hero',sourceIndex:1});
     const p = loaded.data.spawn.position;
-    player = new NativePlayer(model.data, definition, { position: { x: p[0], y: p[1], z: p[2] }, yawUnits: loaded.data.spawn.rotationRaw[1], gloves: 1, coordinateZ: -1, cameraFollow: loaded.props['cma.follow'] !== '0', random:loaded.events.random, isIdleBlocked:()=>!!followCamera?.lookTicks||!!player?.idleVerticalBlocked });
+    player = new NativePlayer(model.data, definition, { position: { x: p[0], y: p[1], z: p[2] }, yawUnits: loaded.data.spawn.rotationRaw[1], gloves: 1, coordinateZ: -1, cameraRelativeControls: settings.controls !== 'tank', cameraFollow: loaded.props['cma.follow'] !== '0', random:loaded.events.random, isIdleBlocked:()=>!!followCamera?.lookTicks||!!player?.idleVerticalBlocked });
     Object.assign(player, entry.inventory);
     inventory.resetLevel();player.onDamage=tick=>inventory.damage(tick);
     loaded.playerLeave=player.leave;
@@ -725,6 +732,8 @@ async function loadEntry(entry,{returnInput}={}) {
       },
     });
     followCamera = new NativeCamera(player, loaded.props, { coordinateZ: -1, authoredState:loaded.data.authoredCamera, paths:loaded.data.scripts.cmapaths, zones: loaded.data.zones, intersectSegment: (from,to,options) => nativeSegmentIntersection(player.world,from,to,options), isSafe: (candidate, target, radius) => player.world.cameraSafe(candidate, target, radius, player.position) });
+    //PD097 0046ba60 reads the camera yaw 57d776 from the last camera update.
+    player.cameraYaw=()=>followCamera?.angles?.[1]??0;
     pickups = new NativePickups(player, loaded.data.bonuses, { difficulty: difficultyMask, cameraFollow: loaded.props['cma.follow'] !== '0', random: loaded.events.random, sounds:loaded.sounds, popups:loaded.events.pickupPopups, onCheckpointPlaced:position=>loaded.reflections.placeCheckpoint(position), spawnEffect:effect=>loaded.events.spawnEffect(effect) });
     if (entry.itemCount && entry.itemCount !== pickups.items.length) throw new Error('Saved item count differs from this scene.');
     loaded.followCamera=followCamera;loaded.pickups=pickups;loaded.playerAgain=entry.collectedWords.some(word=>word!==0);loaded.events.player=player;
@@ -990,6 +999,7 @@ function dispatchSceneTick(tick,state,{returning=false,initializing=false}={}){
     combat.beginTick();
     pickups.beginTick({tick,held:state.held,sceneId:scene.id,zones:[...scene.events.zones.values()]});
     let recentObjectsTested=false;const recentDamageObjects=()=>[...scene.objectStates.records.values()].filter(o=>o.activatedTick>=0&&o.damage).map(o=>({...o,bounds:scene.objectBounds(o)})).filter(o=>o.bounds);
+    player.cameraRelativeControls = settings.controls !== 'tank'; //PD097 browser Movement setting
     player.update(state, { move: (from, to, p, context) => {
       const result = player.world.move(from, to, p, {...context,beforeFloorTail:(position,surface)=>{
         //45f4b0 surface damage precedes4689f0 water effects and423820 spheres.
@@ -1029,7 +1039,9 @@ function dispatchSceneTick(tick,state,{returning=false,initializing=false}={}){
     scene.sounds.pickupEvents(pickups.finishTick());
     scene.sounds.animation('hero', hero.data, { source: player.sourceAnimation, sourceFrame: player.sourceFrame, target: player.animation, targetFrame: player.targetFrame, blendFrames: player.blendFrames, position: player.position, disabled:player.deathAngel?.visualState.heroAlpha===0||nativeSeaHeight(player.position,scene.sea)!==null }, tick); //46978d: 4a09f0 below the sea sets the cue-disable flag (45b090)
     player.deathAngel?.scheduleSound(tick);
-    followCamera.update(state, player);
+    //PD097 426eb0: camera-relative movement keeps the smoothed camera yaw until idle/sideways.
+    followCamera.update(state, player, { allowFollow: cameraRelativeAllowsFollow({ active: player.cameraRelativeActive, follow: followCamera.follow,
+      idleSamples: player.cameraRelativeIdleSamples, strongSideways: player.cameraRelativeStrongSideways }) });
     //4485b0 arms state7 after camera work; AI and attachments still finish
     //this dying tick before44aad0 consumes the request outside the dispatcher.
     for(const event of lifecycle.update({transitionBlocked:!!pendingTransition||suspended,tick,deferRetry:true,infiniteLives:!!campaign?.unlimited.lives})){

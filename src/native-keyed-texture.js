@@ -16,7 +16,11 @@ export function nativeKeyedBlendMode(material){
  return-1;
 }
 
+// Both branches only compute kaoKill; a single discard follows them. Adreno 643
+// (Fairphone 5, Chrome 156) failed to discard inside these uniform branches and
+// drew keyed sprites (coins) as black squares; the result is otherwise identical.
 export const NATIVE_KEYED_ALPHA_FRAGMENT=`
+float kaoKill=0.0;
 if(kaoNativeKeyedEnabled>0.5){
  float kaoCoverage=1.0;
  #ifdef USE_MAP
@@ -30,11 +34,20 @@ if(kaoNativeKeyedEnabled>0.5){
  // the original inverse-mask/SRCALPHA conflict: key coverage is independent
  // of actor opacity and the ordinary diffuse alpha controls the fade.
  float kaoTestAlpha=(1.0-kaoCoverage)*((kaoNativeKeyedMode==1.0||kaoNativeKeyedMode==2.0)?1.0:kaoUploadedAlpha);
- if(kaoTestAlpha>8.0/255.0)discard;
+ kaoKill=kaoTestAlpha>8.0/255.0?1.0:0.0;
  if(kaoNativeKeyedMode==2.0)diffuseColor.a=kaoUploadedAlpha;
 }else{
- #include <alphatest_fragment>
+ // Three's alphatest_fragment, with its discards turned into kaoKill.
+ #ifdef USE_ALPHATEST
+ #ifdef ALPHA_TO_COVERAGE
+ diffuseColor.a=smoothstep(alphaTest,alphaTest+fwidth(diffuseColor.a),diffuseColor.a);
+ kaoKill=diffuseColor.a==0.0?1.0:0.0;
+ #else
+ kaoKill=diffuseColor.a<alphaTest?1.0:0.0;
+ #endif
+ #endif
 }
+if(kaoKill>0.5)discard;
 `;
 
 /** Standard-material hook, composed after byte sampling/color modulation.
@@ -56,7 +69,7 @@ export function applyNativeKeyedTexture(material){
   uniforms.kaoNativeKeyedEnabled.value=Number(isNativeKeyedTexture(this.map)&&mode>=0);
   uniforms.kaoNativeKeyedMode.value=mode;
  };
- material.customProgramCacheKey=()=>`${key}:kao-native-key-mask-v1`;
+ material.customProgramCacheKey=()=>`${key}:kao-native-key-mask-v2`;
  material.needsUpdate=true;
  return material;
 }

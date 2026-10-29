@@ -25,7 +25,7 @@ for(const [name,viewport] of [['landscape',{width:844,height:390}],['portrait',{
     await expect(page.locator('#touch')).toBeVisible();
     const view=await page.locator('#view').boundingBox();
     expect(Math.round(view.width)).toBe(viewport.width);expect(Math.round(view.height)).toBe(viewport.height);
-    for(const sel of ['#touch-move','.touch-actions','.touch-utility','.touch-left-extra','#pause-button'])await expect(page.locator(sel)).toBeVisible();
+    for(const sel of ['#touch-move','.touch-actions','.touch-utility','.touch-utility [data-action=turnAround]','#pause-button'])await expect(page.locator(sel)).toBeVisible();
     //Controls stay on screen and do not overlap each other.
     const boxes=await page.evaluate(()=>[...document.querySelectorAll('#touch-move,#touch button,#pause-button')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.textContent,l:r.left,t:r.top,r:r.right,b:r.bottom};}));
     for(const b of boxes){expect(b.l).toBeGreaterThanOrEqual(0);expect(b.t).toBeGreaterThanOrEqual(0);expect(b.r).toBeLessThanOrEqual(viewport.width);expect(b.b).toBeLessThanOrEqual(viewport.height);}

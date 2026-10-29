@@ -12,6 +12,7 @@ import {nativeDeathRootSample,nativePlayerBodyFade} from './death-angel.js';
 import {createPlayerInputState,resetPlayerInputState,playerStationary,advancePlayerFloorInput,samplePlayerInputState} from './player-input-state.js';
 import {advanceDirectionDelay} from './player-direction-delay.js';
 import {nativePlayerControlCache} from './player-control-cache.js';
+import {nativeCameraRelativeAdapter,nativeCameraRelativeDisplacement,cameraRelativeActive,flagsToNativeBits,applyNativeBits} from './camera-relative-controls.js';
 import {applyPlayerFloorBoarding} from './player-floor-boarding.js';
 import {nativeSin,nativeCos} from './native-trig.js';
 import {nativeEnemyCylinderPush} from './enemy-cylinder-push.js';
@@ -109,11 +110,18 @@ export class NativePlayer {
     this.noGndAnimations = new Set(String(this.config.NoGndXAnims || '').split(',').map(s => s.trim()));
     this.delayedAnimations = new Set(String(this.config.AnimsWithDelay || '').split(',').map(s => s.trim()));
     this.turnAroundAnimations = new Set(String(this.config.Turn180Anims || '').split(',').map(s => s.trim()));
+    //00461220: PushAni (566244) and EdgeHangAni (5661d4, default 'hang').
+    this.pushAnimation=String(this.config.PushAni||'').toLowerCase()||null;this.edgeHangAnimation=String(this.config.EdgeHangAni||'hang').toLowerCase();
     this.attackAvailability = { FIRE1: true, FIRE2: true, FIRE3: true };
     this.attackExplodeRange=0;
     this.externalFlags = new Set();
     this.cameraFollow = options.cameraFollow ?? true;
     this.cameraLookActive = false;
+    //PD097 kao.ini CameraRelativeControll (0055a0d8) and its tick state:
+    //5669e4 active, 578e0c magnitude, 578d60 strong sideways, 578d5c idle
+    //samples, 566b44 last sampled bits. cameraYaw reads 57d776.
+    this.cameraRelativeControls=!!options.cameraRelativeControls;this.cameraYaw=()=>0;
+    this.cameraRelativeActive=false;this.cameraRelativeMagnitude=0;this.cameraRelativeStrongSideways=0;this.cameraRelativeIdleSamples=0;this.cameraRelativeBits=1;
     this.cameraInvertY=0;this.pitchUnits=0;this.rollUnits=0;
     this.deathTicks = 0;this.deathMode=0;this.fallTicks=0;
     // The native throw requires a qualifying target both at input and frame15.
@@ -221,6 +229,7 @@ export class NativePlayer {
     this.blendFrames = 0; this.blendProgress = 0; this.sampledFlags.clear();
     this.multipliers = [.001, 0, 0, 0]; this.rootScale = 1;
     this.cameraLookActive = false;
+    this.cameraRelativeIdleSamples=0;this.cameraRelativeMagnitude=0;this.cameraRelativeActive=false; //460600
     this.cameraInvertY=0;this.pitchUnits=0;this.rollUnits=0;
     this.deathTicks = 0;this.deathMode=0;this.deathAngel?.reset();this.fallRecovery?.reset();
     this.health = this.maxHealth ?? this.config.Energy ?? 100;
@@ -393,6 +402,10 @@ export class NativePlayer {
     this.emitAttackWindows();
     collision.beforeInput?.(this,tick);
     this.sampleInputs(input);
+    //46b031: 578d5c counts samples without directions (0x66) or jump (0x800).
+    const bits=flagsToNativeBits(this.sampledFlags);this.cameraRelativeBits=bits;
+    this.cameraRelativeIdleSamples=(bits&0x66)||this.sampledFlags.has('JUMP')?0:this.cameraRelativeIdleSamples+1;
+    const adapted=this.cameraRelativeStep(input);if(adapted.bits!==bits)applyNativeBits(this.sampledFlags,adapted.bits);
     advanceDirectionDelay(this.directionDelay,this.sampledFlags);
     collision.afterInput?.(this,tick);
   }
@@ -418,8 +431,25 @@ export class NativePlayer {
     return result;
   }
   /**465740: run after the local-wrap graph, never on attachment itself. */
+  /**565fdc/566b48/565d48: the ordinary forward, backward and turn scalars. */
+  controlScalars(){
+    const f=Math.fround,m=this.multipliers,turnBase=Math.trunc((this.config.TurnSpeed||1.08)*65536/360);
+    return {forward:f(f(this.config.ForwardSpeed||2.3)*f(m[0])),backward:f(f(this.config.BackwardSpeed||2.3)*f(m[1])),turn:f(turnBase*f(m[3]))};
+  }
+  /**PD097 0046ba60: steer toward the stick/arrow direction relative to the
+   * camera. Called every tick; the four-tick sample also uses its bits. */
+  cameraRelativeStep(input){
+    const speeds=this.controlScalars(),anchored=this.animation===this.pushAnimation||this.animation===this.edgeHangAnimation;
+    const r=nativeCameraRelativeAdapter(this.cameraRelativeBits,{enabled:this.cameraRelativeActive,x:input.axes?.x|0,y:input.axes?.y|0,
+      invertY:!!this.cameraInvertY,cameraYaw:this.cameraYaw()&65535,yaw:this.yawUnits,look:!!input.held?.has('look'),anchored,
+      forwardSpeed:speeds.forward,backwardSpeed:speeds.backward,turnSpeed:speeds.turn});
+    this.yawUnits=r.yaw;if(r.magnitude!==null)this.cameraRelativeMagnitude=r.magnitude;this.cameraRelativeStrongSideways=r.strongSideways;
+    return r;
+  }
   refreshControlCache() {
     const f=Math.fround,a=this.vehicles?.active,m=a?[a.profile.forw,a.profile.back,a.profile.strx,a.profile.trnx]:this.multipliers;
+    //465740 returns early in the camera-relative mode: forward speed times 578e0c.
+    if(this.cameraRelativeActive&&!a)return this.cachedControls=nativeCameraRelativeDisplacement(this.controlScalars().forward,this.cameraRelativeMagnitude);
     const turnBase=Math.trunc((this.config.TurnSpeed||1.08)*65536/360);
     this.cachedControls=nativePlayerControlCache(this.sampledFlags,{
       forwardSpeed:f(f(this.config.ForwardSpeed||2.3)*f(m[0])),backwardSpeed:f(f(this.config.BackwardSpeed||2.3)*f(m[1])),
@@ -443,6 +473,8 @@ export class NativePlayer {
   update(input = {}, collision = {}) {
     this.retryDraw=null;
     const nativeTick=this.tick;
+    //46a7e4: 5669e4 follows the setting except under ice inertia or a vehicle mode.
+    this.cameraRelativeActive=cameraRelativeActive(this.cameraRelativeControls,{iceInertia:this.iceInertiaActive,vehicle:!!this.vehicles?.active});
     //46a904-46a923: the damaging animated owner (565a2c) is released once the hurt window ends.
     if(this.damageOwner&&nativeTick>=(this.lastDamageTick??0)+(this.config.NoHurtTime??62)*4)this.damageOwner=null;
     this.actionAudio?.beginTick();
@@ -496,6 +528,7 @@ export class NativePlayer {
       this.health = 0; this.deathTicks++;
       this.actionAudio?.probePush(this.position,nativeTick);
       this.advanceTurnAround();
+      if (!this.quarterStep) this.cameraRelativeStep(input); //46b52e: every non-sample tick
       if (this.quarterStep) { this.sampleQuarterInput(input,collision,nativeTick);const wasNoGnd=this.noGndAnimations.has(this.animation);this.effectEmitters?.death();this.advanceAnimation(input,{inputSampled:true});this.actionAudio?.impact(wasNoGnd,nativeTick); }
       if(this.quarterStep)this.refreshControlCache();
       this.leave.afterMovement();
@@ -592,6 +625,7 @@ export class NativePlayer {
     if(this.health<=0){this.health=0;this.deathTicks++;}
     this.actionAudio?.probePush(this.position,nativeTick);
     this.advanceTurnAround();
+    if (!this.quarterStep) this.cameraRelativeStep(input); //46b52e: every non-sample tick (PD097)
     // 0046a7b0 displaces/collides first, then at the fourth-tick boundary
     // emits attack windows, samples input, advances the graph, and computes
     // control deltas for the following ticks. This order is observable in the

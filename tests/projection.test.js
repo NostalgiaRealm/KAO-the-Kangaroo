@@ -29,3 +29,16 @@ test('projection agrees exactly with the measured menu and default native focal 
     assert.equal(actual.angle,measured.projectionAngle);assert.equal(actual.focalX,measured.focalX);assert.equal(actual.focalY,measured.focalY);
   }
 });
+test('filled portrait (menu) keeps the reference vertical framing and crops the sides',()=>{
+  const ref=new PerspectiveCamera(),fill=new PerspectiveCamera(),plain=new PerspectiveCamera(),wide=new PerspectiveCamera(),wideFill=new PerspectiveCamera();
+  applyNativeProjection(ref,45,4/3);applyNativeProjection(fill,45,9/19.5,{fill:true});applyNativeProjection(plain,45,9/19.5);applyNativeProjection(wide,45,16/9);applyNativeProjection(wideFill,45,16/9,{fill:true});
+  for(const c of [ref,fill,plain,wide,wideFill])c.updateMatrixWorld();
+  const n=nativeProjection(45),bottom=new Vector3(0,-100/n.scaleY,-100),top=new Vector3(0,100/n.scaleY,-100),side=new Vector3(100/n.scaleX,0,-100);
+  for(const c of [ref,fill]){assert.ok(Math.abs(bottom.clone().project(c).y+1)<1e-9);assert.ok(Math.abs(top.clone().project(c).y-1)<1e-9);}
+  assert.ok(bottom.clone().project(plain).y>-1,'the ordinary portrait projection shows below the reference frame');
+  assert.ok(side.clone().project(fill).x>1,'the filled portrait crops the sides');
+  assert.ok(Math.abs(side.clone().project(ref).x-1)<1e-9);
+  // Widescreen already keeps the vertical framing, so fill changes nothing there.
+  assert.deepEqual([...wideFill.projectionMatrix.elements],[...wide.projectionMatrix.elements]);
+  assert.ok(Math.abs(fill.projectionMatrix.elements[0]*(9/19.5)-fill.projectionMatrix.elements[5])<1e-9,'square pixels');
+});

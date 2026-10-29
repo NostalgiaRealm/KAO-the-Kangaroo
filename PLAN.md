@@ -4,7 +4,22 @@ Authority: `kao-port-prompt.txt`, authorized by the user on 2026-10-22. Updated 
 
 ## Current state
 
-**Latest (2026-10-29): per-tick CPU cost (PD092–PD096).** The latest build is `index-CTFn3oTV.js`, which adds PD092–PD096 to PD001–PD091 and the touch controls.
+**Latest (2026-10-29): touch skipping (PD100).** The latest build is `index-DeBn_U0R.js`. On touch screens a single press skips the logos, the intro or the outro, and no Skip button is shown. Verified on the Fairphone 5.
+
+**2026-10-29: portrait main menu (PD099).** That build was `index-TNmNvgys.js`. In portrait the menu keeps its 4:3 vertical framing and crops the sides, so the edge of the menu water no longer shows. Verified on the Fairphone 5.
+
+**2026-10-29: first physical-phone check (PD098).** That build was `index-yt-JXwaw.js`.
+- **Device.** A Fairphone 5 (Chrome 156, Adreno 643) over USB.
+- **Finding.** Keyed sprites (coins) drew as black squares, because the GPU ignored discards inside uniform branches. The shader is restructured and the fix is verified on the phone.
+- **Touch layout.** The 180° touch button moved to the right-hand row.
+- **Evidence.** `evidence/browser/coins-adreno-20261029/`.
+
+**2026-10-29: camera-relative controls (PD097).** That build was `index-rQ5M1qAP.js` (PD001–PD097).
+- **What changed.** At the user's request the original hidden `CameraRelativeControll` mode is the default for keyboard, controller and touch, as an intentional improvement. Options → Movement controls offers the original PC tank controls.
+- **Verification.** The adapter `0046ba60` matches 2,149 original calls. Four Chromium cases cover the keyboard, the Tank option, a virtual controller and touch. The original-parity browser suites run in tank mode.
+- **Details.** PD097 in the register.
+
+**2026-10-29: per-tick CPU cost (PD092–PD096).** That build was `index-CTFn3oTV.js`, which adds PD092–PD096 to PD001–PD091 and the touch controls.
 - **Problem.** On slow CPUs every frame runs many 8 ms ticks, so per-tick work dominates.
 - **What changed.** Five changes reduce it without changing any result:
   - collider poses are computed only when a collision query needs them;

@@ -43,30 +43,30 @@ test('E hold from X-Ray skips all remaining logos and requires a fresh hold for 
 
 test.describe('touch skip',()=>{
  test.use({hasTouch:true,viewport:{width:390,height:844}});
- test('holding the Titus button skips the whole logo group without loading either AVI',async({page})=>{
-  const observations=await startup(page),button=page.locator('#movie-skip-button'),progress=page.locator('#movie-skip-progress');
-  await expect(page.locator('#splash')).toBeVisible();await expect(button).toBeVisible();
-  const box=await button.boundingBox();expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);expect(box.x+box.width).toBeLessThanOrEqual(390);expect(box.y+box.height).toBeLessThanOrEqual(844);expect(box.y).toBeGreaterThan(650);
-  const cdp=await page.context().newCDPSession(page),point={x:box.x+box.width/2,y:box.y+box.height/2,id:1};
-  const touch=(type,points=[])=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points});
+ test('a press anywhere skips the logo group and the intro at once; no button; the tap cannot activate the menu',async({page})=>{
+  const observations=await startup(page),cdp=await page.context().newCDPSession(page);
+  const tap=async(x,y,id=1)=>{await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
   try{
+   await expect(page.locator('#splash')).toBeVisible();await expect(page.locator('#movie-skip')).toBeHidden();
    const logoStart=await page.evaluate(()=>({mode:__kao.mode,wall:performance.now()}));expect(logoStart.mode).toBe('splash');
-   await touch('touchStart',[point]);await page.waitForTimeout(500);await page.screenshot({path:`evidence/browser/${evidencePrefix}-portrait.png`});
-   await engineIntro(page);const logoEnd=await page.evaluate(()=>performance.now());expect(logoEnd-logoStart.wall).toBeGreaterThanOrEqual(1500);
-   expect(observations.movieRequests).toEqual([]);
-   // Continued contact is not a fresh gesture for the newly available intro.
-   await touch('touchMove',[point]);await page.waitForTimeout(1650);expect(await page.evaluate(()=>__kao.mode)).toBe('intro');expect(await progress.evaluate(p=>p.value)).toBe(0);await touch('touchEnd');
-   await page.touchscreen.tap(point.x,point.y);await page.waitForTimeout(100);expect(await progress.evaluate(p=>p.value)).toBe(0);expect(await page.evaluate(()=>__kao.mode)).toBe('intro');
-   await touch('touchStart',[point]);await page.waitForTimeout(250);await touch('touchMove',[{...point,x:box.x-8}]);expect(await progress.evaluate(p=>p.value)).toBe(0);await touch('touchEnd');
-   await touch('touchStart',[point]);await page.waitForTimeout(250);await touch('touchCancel');expect(await progress.evaluate(p=>p.value)).toBe(0);expect(await page.evaluate(()=>__kao.mode)).toBe('intro');
-   const introScene=await page.evaluate(()=>__kao.scene),sceneData=await (await page.request.get(`/assets/scenes/${introScene}.json`)).json(),cutTick=(sceneData.camera.tracks[0].frameCount-1)*8;
-   await page.waitForFunction(({id,tick})=>__kao.scene===id&&__kao.tick>=tick,{id:introScene,tick:cutTick-125},{timeout:40000});
-   const introStart=await page.evaluate(()=>({scene:__kao.scene,tick:__kao.tick,wall:performance.now()}));expect(introStart.tick).toBeLessThan(cutTick-25);
-   await touch('touchStart',[point]);await page.waitForTimeout(350);await page.screenshot({path:`evidence/browser/${evidencePrefix}-intro-portrait.png`});
-   await page.waitForFunction(id=>__kao.scene!==id,introScene);const cut=await page.evaluate(()=>({scene:__kao.scene,tick:__kao.tick,progress:document.querySelector('#movie-skip-progress').value,wall:performance.now()}));
-   expect(cut.scene).toMatch(/^movies\/intro\//);expect(cut.progress).toBeGreaterThan(0);await expect(page.locator('#menu')).toBeVisible();await touch('touchEnd');await expect(page.locator('#movie-skip')).toBeHidden();
-   expect(await page.evaluate(()=>window.__skipMovieEnds)).toEqual([]);expect(observations.movieRequests).toEqual([]);expect(observations.errors).toEqual([]);
-   await fs.writeFile(`evidence/browser/${evidencePrefix}-touch.json`,JSON.stringify({scope:'Isolated portrait browser; one trusted touch-button hold during Titus skips all logos with zero X-Ray/Tate requests, continuous contact cannot skip the engine intro, and fresh intro gestures cover tap, drag-out, cancellation and a hold spanning a natural shot cut. No campaign input.',buttonBox:box,logoStart,logoHoldToIntroObservedMs:logoEnd-logoStart.wall,introStart,cut,ended:[],...observations},null,2)+'\n');
-  }finally{await touch('touchEnd').catch(()=>{});await cdp.detach();}
+   await page.screenshot({path:`evidence/browser/${evidencePrefix}-portrait.png`});
+   await tap(195,300);
+   await page.waitForFunction(()=>__kao.mode==='intro'&&document.querySelector('#loading').hidden,null,{timeout:45000});
+   const logoEnd=await page.evaluate(()=>performance.now());
+   expect(observations.movieRequests).toEqual([]);await expect(page.locator('#movie-skip')).toBeHidden();await expect(page.locator('#movie')).toBeHidden();
+   // The press that skipped the logos did not also skip the newly loaded intro.
+   await page.waitForTimeout(800);expect(await page.evaluate(()=>__kao.mode)).toBe('intro');
+   const introScene=await page.evaluate(()=>__kao.scene);
+   await page.screenshot({path:`evidence/browser/${evidencePrefix}-intro-portrait.png`});
+   const before=await page.evaluate(()=>performance.now());
+   // Tap where the main menu's NEW GAME will appear: the menu must open without the tap activating it.
+   await tap(195,460);
+   await expect(page.locator('#menu')).toBeVisible();const after=await page.evaluate(()=>performance.now());
+   await page.waitForTimeout(800);
+   expect(await page.evaluate(()=>__kao.mode)).toBe('menu');await expect(page.locator('#difficulty')).not.toHaveAttribute('open','');
+   expect(observations.errors).toEqual([]);
+   await fs.writeFile(`evidence/browser/${evidencePrefix}-touch.json`,JSON.stringify({scope:'Isolated portrait touch browser; one press during Titus skips all logos with zero X-Ray/Tate requests and no visible button; the same press does not skip the engine intro; one press skips the intro to the menu without activating a menu entry.',
+     logoSkipMs:Math.round(logoEnd-logoStart.wall),introScene,introSkipMs:Math.round(after-before),movieRequests:observations.movieRequests,errors:observations.errors},null,1));
+  }finally{await cdp.detach();}
  });
 });

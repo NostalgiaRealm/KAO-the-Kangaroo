@@ -841,7 +841,8 @@ the earlier batch and failure. Earned progression remains separate and incomplet
 | Linux Chromium headless, SwiftShader | Automated platform smoke tests; current result JSON is authoritative |
 | Phone portrait viewport emulation |390×844 layout test; not a real Android/iOS device |
 | Android Emulator (AVD Medium_Phone_API_36.1, x86_64/KVM, host GPU), Chrome 153 | 2026-10-28 performance probe of level.01 with CDP CPU throttling 1–6× and a forced WebGL context loss/restore (`evidence/browser/android-perf-20261028/`). Desktop-class CPU/GPU behind it; not a physical phone |
-| Windows/macOS/iOS browser, physical Android device | Unverified |
+| Fairphone 5 (Android 15), Chrome 156, Adreno 643 | 2026-10-29: real device over USB. Found and fixed black squares around keyed sprites (PD098), verified on coins in level.01. No full gameplay or touch-input pass recorded on the device |
+| Windows/macOS/iOS browser, other physical Android devices | Unverified |
 | Linux installed Firefox158, headless WebGL2 | Original menu/level1, trusted movement/checkpoint, map/manual save/reload and entry resets |
 | Safari/WebKit | Unverified |
 | Physical game controller / high-refresh display | Unverified |
@@ -1602,3 +1603,19 @@ and implemented change entry is PD035 in `docs/post-decompilation-changes.md`.
 **Limits.** No physical phone was tested. Throttled figures vary with host load.
 
 **Details.** `evidence/browser/perf-tick-20261029/README.md`.
+
+## PD097: camera-relative controls (2026-10-29)
+
+**Build.** `index-rQ5M1qAP.js`.
+
+**Original routine.** The original `0046ba60` ran under Unicorn for 1,213 cases (2,149 calls). The port matches every call exactly (`evidence/native/camera-relative-adapter-emulated.json`).
+
+**Node.** 1,592 tests, including player integration of the mode.
+
+**Chromium.** Four camera-relative cases pass (`PD097-controls-20261029-b.json`): keyboard, the Tank option, a virtual controller and touch.
+
+**Original-parity suites in tank mode.**
+- The ten PD077–PD086 cases and the five platform cases pass.
+- The touch cases pass on rerun; the first run had two intermittent layout failures.
+
+**Not tested.** No physical controller or phone.

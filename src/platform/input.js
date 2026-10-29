@@ -1,3 +1,4 @@
+import { nativeAxis } from '../game/camera-relative-controls.js';
 /** Names and defaults are from the supplied kao.set and disc read_me_eng.rtf.
  * These bindings inventory actions; their presence does not imply implemented gameplay. */
 export const ACTIONS = Object.freeze({
@@ -25,12 +26,21 @@ export class ActionInput {
     this.sources = new Map(); this.held = new Set(); this.pressed = new Set(); this.released = new Set();
     this.keysDown = new Set(); this.blockedKeys = new Set();
     this.padHeld = new Map(); this.blockedPads = new Map(); this.clearListeners = new Set();
+    // PD097: analog stick axes in native joystick units (55a7c8/55a7cc, +-1000).
+    this.axes = new Map();
+  }
+  setAxes(source, x, y) { if (x || y) this.axes.set(source, { x, y }); else this.axes.delete(source); }
+  /** Per axis, the source with the largest deflection (one native joystick). */
+  currentAxes() {
+    let x = 0, y = 0;
+    for (const a of this.axes.values()) { if (Math.abs(a.x) > Math.abs(x)) x = a.x; if (Math.abs(a.y) > Math.abs(y)) y = a.y; }
+    return { x, y };
   }
   setSource(source, actions) {
     this.sources.set(source, new Set(actions));
     this.refresh();
   }
-  removeSource(source) { this.sources.delete(source); this.refresh(); }
+  removeSource(source) { this.sources.delete(source); this.axes.delete(source); this.refresh(); }
   refresh() {
     const now = new Set([...this.sources.values()].flatMap(s => [...s]));
     for (const a of now) if (!this.held.has(a)) this.pressed.add(a);
@@ -63,19 +73,21 @@ export class ActionInput {
       const actions = [];
       for (const [b, action] of Object.entries(PAD_BUTTONS)) if (p.buttons[b]?.pressed || p.buttons[b]?.value > 0.5) actions.push(action);
       const [x = 0, y = 0] = p.axes || [];
-      // Digital directional intent preserves original tank semantics, including
-      // turning while running. No invented camera-relative analog controller.
+      // Digital directional intent (the original 004a5600 actions) drives the
+      // tank controls; the scaled axes also feed the camera-relative adapter.
       if (x < -deadzone) actions.push('turnLeft'); if (x > deadzone) actions.push('turnRight');
       if (y < -deadzone) actions.push('forward'); if (y > deadzone) actions.push('backward');
       const raw = new Set(actions), blocked = this.blockedPads.get(source) || new Set();
       for (const action of blocked) if (!raw.has(action)) blocked.delete(action);
       this.padHeld.set(source, raw); this.blockedPads.set(source, blocked);
       this.setSource(source, actions.filter(action => !blocked.has(action)));
+      const xBlocked = blocked.has('turnLeft') || blocked.has('turnRight'), yBlocked = blocked.has('forward') || blocked.has('backward');
+      this.setAxes(source, xBlocked ? 0 : nativeAxis(x, deadzone), yBlocked ? 0 : nativeAxis(y, deadzone));
     }
     for (const source of new Set([...this.padHeld.keys(), ...this.sources.keys()])) if (source.startsWith('pad:') && !live.has(source)) this.disconnectGamepad(Number(source.slice(4)));
   }
   consume() {
-    const state = { held: new Set(this.held), pressed: new Set(this.pressed), released: new Set(this.released) };
+    const state = { held: new Set(this.held), pressed: new Set(this.pressed), released: new Set(this.released), axes: this.currentAxes() };
     this.pressed.clear(); this.released.clear();
     return state;
   }
@@ -85,7 +97,7 @@ export class ActionInput {
     // the same intent. Ordinary simulation/retry keeps the existing held state.
     for (const code of this.keysDown) this.blockedKeys.add(code);
     for (const [source, actions] of this.padHeld) this.blockedPads.set(source, new Set(actions));
-    this.sources.clear(); this.held.clear(); this.pressed.clear(); this.released.clear();
+    this.sources.clear(); this.axes.clear(); this.held.clear(); this.pressed.clear(); this.released.clear();
     for (const callback of this.clearListeners) callback();
   }
 }

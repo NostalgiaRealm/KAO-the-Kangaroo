@@ -1,4 +1,5 @@
 import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';import{MeshBasicMaterial,ShaderMaterial,LineBasicMaterial,Scene,Mesh,BufferGeometry,ShaderLib,Color,SRGBColorSpace}from'three';
+import{NATIVE_KEYED_ALPHA_FRAGMENT}from'../src/native-keyed-texture.js';
 import{nativeFogAmountByte,applyNativeFog,prepareNativeFogMaterials}from'../src/native-fog.js';
 import{applyNativeColorModulation}from'../src/model-lighting.js';
 const fixture=JSON.parse(fs.readFileSync(new URL('../evidence/native/fog-emulated.json',import.meta.url)));
@@ -26,7 +27,7 @@ test('Native fog hook composes with encoded modulation, interpolates fog not dep
   if(reverse){applyNativeFog(m);applyNativeColorModulation(m);}else{applyNativeColorModulation(m);applyNativeFog(m);}const key=m.customProgramCacheKey();applyNativeFog(m);assert.equal(m.customProgramCacheKey(),key);
   const shader={vertexShader:ShaderLib.basic.vertexShader,fragmentShader:ShaderLib.basic.fragmentShader};m.onBeforeCompile(shader);assert.equal(previous,1);
   assert.match(shader.vertexShader,/vKaoFogAmount=kaoFogAmount\(-mvPosition.z,fogNear,fogFar\)/);assert.doesNotMatch(shader.vertexShader,/#include <fog_vertex>/);
-  assert.match(shader.fragmentShader,/sRGBTransferOETF/);assert.match(shader.fragmentShader,/mix\(gl_FragColor.rgb,fogColor,vKaoFogAmount\)/);assert.doesNotMatch(shader.fragmentShader,/smoothstep|#include <fog_fragment>/);
+  assert.match(shader.fragmentShader,/sRGBTransferOETF/);assert.match(shader.fragmentShader,/mix\(gl_FragColor.rgb,fogColor,vKaoFogAmount\)/);assert.doesNotMatch(shader.fragmentShader.replace(NATIVE_KEYED_ALPHA_FRAGMENT,''),/smoothstep|#include <fog_fragment>/); //the keyed alpha test inlines three's alpha-to-coverage smoothstep
   assert.ok(shader.fragmentShader.indexOf('#include <colorspace_fragment>')<shader.fragmentShader.indexOf('mix(gl_FragColor.rgb,fogColor,vKaoFogAmount)'));
  }
  // Same output-space color conversion used by Three refreshFogUniforms.

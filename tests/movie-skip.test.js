@@ -120,3 +120,21 @@ for(const finish of ['media-error','play-error'])test(`logo ${finish} ends the g
  assert.equal(f.root.hidden,true);assert.equal(f.context.startupLogos,null);assert.equal(f.context.movieResolve,null);assert.equal(f.element.src,undefined);assert.deepEqual(f.cleanups,{pause:1,load:1});
  f.element.play=()=>Promise.resolve();const retry=f.context.playStartupLogos();await f.flush();f.key('keydown');await f.advance(1500);await retry;assert.equal(f.context.startupLogos,null);f.control.dispose();
 });
+test('touch tap mode: hidden button, one fresh press anywhere skips at once and its pointerup/click are swallowed',()=>{
+ const target=new EventTarget(),doc=new EventTarget(),button=new EventTarget(),root={hidden:false},progress={value:0};doc.hidden=false;
+ button.classList={add(){},remove(){}};button.hasPointerCapture=()=>false;
+ let tap=true,allow=true,wall=0,skips=0;
+ const control=new MovieSkipControl({root,button,progress,target,document:doc,isTapMode:()=>tap,canTap:()=>allow,now:()=>wall,requestFrame:()=>0,cancelFrame:()=>{}});
+ const press=(type,props={})=>{const e=event(type,{pointerId:3,button:0,isPrimary:true,pointerType:'touch',...props});doc.dispatchEvent(e);return e;};
+ control.begin(()=>skips++);assert.equal(root.hidden,true,'the Skip button and hint stay hidden on touch');
+ allow=false;assert.equal(press('pointerdown').defaultPrevented,false);assert.equal(skips,0,'controls/dialogs keep their taps');allow=true;
+ assert.equal(press('pointerdown',{isPrimary:false}).defaultPrevented,false);assert.equal(skips,0);
+ assert.equal(press('pointerdown').defaultPrevented,true);assert.equal(skips,1);assert.equal(control.callback,null);
+ assert.equal(press('pointerup').defaultPrevented,true);assert.equal(press('click').defaultPrevented,true,'the same tap cannot activate the next screen');
+ assert.equal(press('click').defaultPrevented,false,'only one click is swallowed');
+ press('pointerdown');assert.equal(skips,1,'nothing to skip until the next group begins');
+ wall=1000;control.begin(()=>skips++);press('pointerdown');assert.equal(skips,2,'a fresh press skips the next group');
+ wall=1200;assert.equal(press('click').defaultPrevented,true);wall=2000;assert.equal(press('pointerup').defaultPrevented,false,'swallowing ends after its window');
+ tap=false;control.begin(()=>skips++);assert.equal(root.hidden,false,'mouse/keyboard keep the hold button');
+ assert.equal(press('pointerdown',{pointerType:'mouse'}).defaultPrevented,false);assert.equal(skips,2);control.dispose();
+});

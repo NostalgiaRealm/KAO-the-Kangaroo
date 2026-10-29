@@ -1,0 +1,17 @@
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+const OUT=process.argv[2],PORT=process.env.PORT||4176;fs.mkdirSync(OUT,{recursive:true});
+const browser=await chromium.connectOverCDP(process.env.CDP);const page=browser.contexts()[0].pages().find(p=>p.url().startsWith('http://127.0.0.1:'));
+await page.goto(`http://127.0.0.1:${PORT}/`);await page.waitForTimeout(800);await page.keyboard.press('KeyA');
+await page.waitForFunction(()=>/x-ray\.mp4/.test(document.querySelector('#movie')?.src||''),null,{timeout:30000});await page.keyboard.press('Escape');
+await page.waitForFunction(()=>/tate\.mp4/.test(document.querySelector('#movie')?.src||''),null,{timeout:30000});await page.keyboard.press('Escape');
+await page.waitForFunction(()=>['intro','paused'].includes(window.__kao.mode),null,{timeout:60000});
+if(await page.locator('#pause').isVisible())await page.evaluate(()=>document.querySelector('#resume').click());
+await page.keyboard.press('Escape');await page.waitForSelector('#menu',{state:'visible'});await page.waitForTimeout(1500);
+const png=await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>{const c=document.querySelector('#view'),g=c.getContext('webgl2'),w=g.drawingBufferWidth,h=g.drawingBufferHeight,px=new Uint8Array(w*h*4);
+  g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px);const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d'),img=x.createImageData(w,h);
+  for(let y=0;y<h;y++)img.data.set(px.subarray((h-1-y)*w*4,(h-y)*w*4),y*w*4);x.putImageData(img,0,0);done(o.toDataURL('image/png').split(',')[1]);})));
+fs.writeFileSync(`${OUT}/menu-webgl.png`,Buffer.from(png,'base64'));
+await page.screenshot({path:`${OUT}/menu-page.png`});
+console.log(JSON.stringify(await page.evaluate(()=>({dims:window.__kao.dimensions,mode:window.__kao.mode,scene:window.__kao.scene,inner:[innerWidth,innerHeight]}))));
+await browser.close().catch(()=>{});

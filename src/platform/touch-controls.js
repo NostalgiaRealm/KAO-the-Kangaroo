@@ -40,7 +40,8 @@ export function stickActions(dx, dy, radius) {
   return actions;
 }
 
-/** Drives `input` from the stick element. Every explicit input clear (pause,
+/** Drives `input` from the stick element: digital directions for the tank
+ * controls and native axes for the camera-relative mode. Every explicit input clear (pause,
  * focus loss, rotation) also releases the stick, its capture and the knob. */
 export function attachTouchStick(input, stick, {knob = stick.querySelector('.touch-move-knob'), onTouch = () => {}} = {}) {
   const abort = new AbortController(), opts = {signal: abort.signal, passive: false};
@@ -54,6 +55,9 @@ export function attachTouchStick(input, stick, {knob = stick.querySelector('.tou
     const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y, distance = Math.hypot(dx, dy);
     const travel = distance > pointer.radius ? pointer.radius / distance : 1;
     input.setSource('touch:stick', stickActions(dx, dy, pointer.radius));
+    // PD097: the camera-relative adapter reads the stick direction as native axes.
+    const outside = distance >= pointer.radius * DEAD_ZONE, clamp = v => Math.max(-1, Math.min(1, v / pointer.radius));
+    input.setAxes?.('touch:stick', outside ? Math.round(clamp(dx) * 1000) : 0, outside ? Math.round(clamp(dy) * 1000) : 0);
     render(dx * travel, dy * travel);
   };
   const release = () => {

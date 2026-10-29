@@ -1,6 +1,8 @@
 export const DEFAULT_SETTINGS = Object.freeze({
   resolution: 'auto', renderScale: 100, masterVolume: 1,
   musicVolume: 1, effectsVolume: 1, videoVolume: 1, touch: 'auto',
+  // PD097: camera-relative (kao.ini CameraRelativeControll=1) or the original PC tank controls.
+  controls: 'camera',
   brightness:0.2, deadzone: 0.2, bindings: {},
 });
 export const RESOLUTIONS = Object.freeze({
@@ -17,6 +19,7 @@ export function normalizeSettings(raw = {}) {
   s.brightness = clamp(raw.brightness,0,1,0.2);
   s.deadzone = clamp(raw.deadzone, 0.05, 0.7, 0.2);
   if (['auto', 'on', 'off'].includes(raw.touch)) s.touch = raw.touch;
+  if (['camera', 'tank'].includes(raw.controls)) s.controls = raw.controls;
   if (raw.bindings && typeof raw.bindings === 'object') {
     for (const [action, codes] of Object.entries(raw.bindings)) {
       if (Array.isArray(codes) && codes.length <= 4 && codes.every(c => typeof c === 'string' && /^[A-Za-z0-9]+$/.test(c))) s.bindings[action] = [...codes];

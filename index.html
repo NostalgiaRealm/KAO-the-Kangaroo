@@ -58,8 +58,9 @@
         <label>Sound volume <input name="effectsVolume" type="range" min="0" max="1" step="0.01"></label>
         <label>Video volume <input name="videoVolume" type="range" min="0" max="1" step="0.01"></label>
         <label>Touch controls <select name="touch"><option value="auto">Auto</option><option value="on">Always on</option><option value="off">Off</option></select></label>
+        <label>Movement controls <select name="controls"><option value="camera">Camera-relative (Dreamcast-style)</option><option value="tank">Tank controls (original PC)</option></select></label>
         <label>Controller deadzone <input name="deadzone" type="range" min="0.05" max="0.7" step="0.05"></label>
-        <details><summary>Customize controls</summary><p class="small">Select a key binding, then press a key. Original directional controls are preserved.</p><div id="bindings"></div><button type="button" id="restore-bindings">Restore keys</button></details>
+        <details><summary>Customize controls</summary><p class="small">Select a key binding, then press a key. Directional keys follow the Movement controls setting: camera-relative, or the original tank controls.</p><div id="bindings"></div><button type="button" id="restore-bindings">Restore keys</button></details>
         <p id="storage-error" role="alert"></p>
         <button type="submit">Save options</button><button type="button" id="close-options">Back</button>
       </form>
@@ -72,10 +73,9 @@
       <p class="small">Drag to orbit; wheel to zoom. This camera is for inspection.</p><p id="scene-details" class="small"></p>
     </aside>
     <div id="touch" hidden aria-label="Touch controls">
-      <div id="touch-move" class="touch-control" role="group" data-stick-actions="forward backward turnLeft turnRight" aria-label="Move: up runs, down walks back, left and right turn; aims the camera while Look is held"><span class="touch-move-knob" aria-hidden="true"></span></div>
-      <div class="touch-left-extra"><button data-action="turnAround" aria-label="Turn around">180°</button></div>
+      <div id="touch-move" class="touch-control" role="group" data-stick-actions="forward backward turnLeft turnRight" aria-label="Move: relative to the camera, or tank controls (up runs, down walks back, left and right turn) when chosen in Options; aims the camera while Look is held"><span class="touch-move-knob" aria-hidden="true"></span></div>
       <div class="touch-utility">
-        <button data-action="strafeLeft" aria-label="Step left">◀ Step</button><button data-action="strafeRight" aria-label="Step right">Step ▶</button>
+        <button data-action="strafeLeft" aria-label="Step left">◀ Step</button><button data-action="turnAround" aria-label="Turn around">180°</button><button data-action="strafeRight" aria-label="Step right">Step ▶</button>
         <button data-action="look" aria-label="Look (hold, aim with the stick)">Look</button><button data-action="cameraHome" aria-label="Reset camera (hold for close view)">Camera</button><button data-action="checkpoint" aria-label="Drop checkpoint">Flag</button>
       </div>
       <div class="touch-actions">

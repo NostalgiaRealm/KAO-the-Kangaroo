@@ -4150,3 +4150,146 @@ Build `index-CTFn3oTV.js`, 1,234,774 bytes, SHA-256
   - `index-CTFn3oTV.js` (final): `PD096-browser-results-20261029-a.json`, `touch-controls-results-20261029-pd096.json`, `PD096-platform-results-20261029-a.json`; platform evidence is in `platform-20261029-pd096/`.
 - **Archive.** `evidence/browser/build-CTFn3oTV/` (616 files, hash-verified; all 2,944 non-code runtime assets identical to the PD035 build), indexed by `evidence/browser/CTFn3oTV-validation-index.json`.
 - **Not run.** Physical device, campaign, Wine reference.
+
+## PD097 — Camera-relative ("Dreamcast-style") controls by default, with tank controls as an option
+
+**2026-10-29 — Proposal recorded before edits.**
+
+**Request.** The user recalled a launch setting that replaces tank controls with Dreamcast-style controls. They asked for it to be found and made the port's default for keyboard, touch and controller, marked as an intentional improvement towards modern controls. They also asked for a browser setting that restores the original tank controls.
+
+**The setting.** `kao.exe` reads `CameraRelativeControll` from `kao.ini` (`0044d90d`, `atoi`) into `0055a0d8`. Its default is 0, and the supplied INI does not set it, so the PC release ships with tank controls. When it is nonzero:
+
+- **Player tick `46a7b0`.**
+  - At the start of every tick it copies the flag to `5669e4`, unless ice inertia `565a6c` is latched or the movement mode `5661c0` is 1 or 2 (ice/snowboard or ride).
+  - It calls the adapter `46ba60` on every tick, with the last sampled input bits.
+  - On the four-tick input sample, after `45d6f0`, the adapter's result replaces the bits used by the direction latches, the state graph `464b90` and the displacement routine `465740`.
+  - `578d5c` counts consecutive samples without direction (`0x66`) or jump (`0x800`) bits.
+- **Adapter `46ba60`.**
+  - **Inputs.** It forms x from TRNR/TRNL (±1000) or the joystick X axis (`55a7c8`), and y from FORW/BACK (±1000) or the negated joystick Y axis (`55a7cc`). InvertY (`578d64`) negates y.
+  - **Bypass.** It returns the bits unchanged, with magnitude 0, while Look (action 6) is held or when x and y are both 0.
+  - **Strong sideways.** `578d60` is set when |x| > 333.
+  - **Ledge hang and push** (`EdgeHangAni`, `PushAni`). Kao's yaw is not changed. A heading within 0x2000 of his yaw gives FORW. From 0x2000 to 0x6000 all direction bits are cleared. Beyond 0x6000 the result is BACK.
+  - **All speeds zero.** In any other animation where forward, backward and turn speed are all zero, the bits pass unchanged with magnitude 0.
+  - **Steering.** Otherwise the heading is `0x8000 − trunc(atan2(−x, y)·65536/2π) − cameraYaw`. Each call moves Kao's yaw by `trunc(yaw + int16(heading − yaw)·0.1f)`, or sets it exactly when the difference is 0. The bits become FORW only, and the FORW latch is set while BACK, TRNL and TRNR are cleared.
+  - **Magnitude.** `578e0c` is `min(1, sqrt(x² + 0.001·y²))`. With x and y in ±1000 this is 1.0 for practically every input. That is an original quirk and is reproduced: an analog stick steers the direction but does not scale speed.
+- **Displacement `465740`.** It sets turn and strafe to 0 and forward to `forwardScalar · 578e0c`.
+- **Camera `426eb0`.** The ordinary follow search uses the desired (behind-Kao) yaw only when `578d5c > 20`, the mode is off, camera follow is off, or `578d60` is set. Otherwise the camera keeps its smoothed yaw.
+- **Script verbs.** `vCameraInvertY` and `vCameraInvertInvertY` act only in this mode. `vCameraFollow` already stores follow without compensation in both modes.
+- **Resets.** `460600` clears `578d5c`, `578e0c`, `5669e4` and InvertY; `vCameraOriginPos` (`429f50`) clears `578d5c`.
+- **Joystick setup.** The original configures the joystick axes with range ±1000 and a 50 % dead zone (`0044e770`). Any axis beyond ±2 also counts as the digital action (`004a5600`).
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD097 | Camera-relative control mode | Implement `46ba60`, the camera-relative branch of `465740`, the `578d5c`/`578d60` camera follow gate and InvertInvertY exactly, verified against a Unicorn run of the original `46ba60`. Enable the mode by default in the browser, as if `CameraRelativeControll=1`. Feed the original axes: keyboard and D-pad as ±1000 bits; a controller's left stick and the touch stick as ±1000 axes, after the port's dead zone (DirectInput-style per-axis scaling). Add a browser setting **Movement: Camera-relative (default) / Tank (original PC)**. Record the mode in `docs/intentional-differences.md` as a requested improvement. The one per-tick latch difference (ledge/push class changes within a four-tick sample) is to be documented if it is not reproduced. |
+
+
+### PD097 outcome — camera-relative controls: implemented as the default, with the tank option
+
+**Code.**
+- **`src/game/camera-relative-controls.js`.** Ports `0046ba60` (PC24 arithmetic, `__ftol` truncation), the camera-relative branch of `00465740`, the `46a7e4` activation rule and the `426eb0` follow gate. It also provides DirectInput-style axis scaling.
+- **`NativePlayer`.**
+  - Activates the mode at the start of each tick (`46a7e4`) and calls the adapter after the Turn180 rotation on every tick between samples (`46b52e`).
+  - On each four-tick sample it counts idle samples (`46b031`) and applies the adapter's bits before the direction-delay counters and the graph.
+  - Uses forward speed × magnitude for displacement.
+  - Player reset clears the mode state, as `460600` does.
+- **Camera.** Receives the follow gate. `vCameraInvertInvertY` was added; both InvertY verbs now read the live setting, and `vCameraOriginPos` clears the idle count.
+- **Input.** `ActionInput` publishes the strongest analog axes from the controller's left stick and the touch stick.
+- **Settings.** `controls` defaults to `camera`. Options has a **Movement controls** select: *Camera-relative (Dreamcast-style)* / *Tank controls (original PC)*.
+
+**Verification.**
+- **Original.** `tools/native/emulate_camera_relative_controls.py` ran the unchanged `0046ba60` from `kao.exe` under Unicorn (FPCW 007f): 1,213 cases and 2,149 calls, including 24 forty-tick steering sequences and the `465740` branch. They cover keyboard bits, stick axes, InvertY, Look, the push and hang anchors, zero speeds and the disabled mode. The port matches every call exactly in bits, yaw, magnitude, the sideways flag and the latches (`tests/camera-relative-controls.test.js`; `evidence/native/camera-relative-adapter-emulated.json`).
+- **Integration.** `tests/camera-relative-player.test.js` uses the real player and checks:
+  - Up runs away from the camera;
+  - Right or a right stick runs to camera-right, with no turn or strafe in the cached controls;
+  - tank mode still turns in place;
+  - Look bypasses the adapter;
+  - reset, ice inertia and the idle counter behave as in the original.
+- **Node.** All 1,592 tests pass.
+- **Chromium** (`index-rQ5M1qAP.js`, `.local/pd097-browser/controls.spec.js`, `PD097-controls-20261029-b.json`). All four cases pass:
+  - with the default setting, keyboard Right and Up;
+  - Options → Tank, saved, then turning in place;
+  - a virtual controller's left stick, right and up-left;
+  - a touch-stick drag to the right.
+
+  In each camera-relative case Kao ran 125–196 units. His heading trailed the moving camera-relative target by 0–2,326 units (0 for Up, which needed no turn): the camera keeps re-aiming at Kao while he runs, and the adapter turns 10 % of the remaining angle per tick. The first attempt used a 1,500-unit tolerance, failed on that trailing and was rerun with 4,096.
+- **Original-parity suites.** They now start with tank controls through `storageState` in `playwright.config.js`, because they compare against the PC game.
+  - The ten PD077–PD086 cases pass, including PD085's keyboard-steered boss push (`PD097-pass4-results-20261029-a.json`).
+  - All five platform cases pass (`PD097-platform-results-20261029-a.json`).
+  - The touch cases passed 3/3 on rerun (`touch-controls-results-20261029-pd097b.json`). The first run had two intermittent phone-layout failures (`touch-controls-results-20261029-pd097.json`), which then passed alone and together.
+- **Browser setup.** The host's Chromium was updated to 156, so the scratch launch wrapper now runs it from a folder holding a copy of the host loader and symlinks to Chromium's data files. No project files changed for this.
+
+**Limits.**
+- **Latch changes between samples.** Between samples the port applies only the adapter's yaw, magnitude and sideways flag. The original also rewrites the FORW/BACK/TRNL/TRNR latches on every tick, which only matters when, during a push or ledge hang, the stick's angle class changes within one four-tick sample.
+- **Dead zone.** The controller dead zone is the port's setting, not the original's fixed 50 %.
+- **Unverified.** No physical controller or phone was tested. The Dreamcast release was not available to compare its own controls.
+
+
+## PD098 — Keyed sprites drawn as black squares on an Adreno GPU (port defect)
+
+**2026-10-29.** The user reported black borders around coins in a mobile browser and connected a Fairphone 5 (Chrome 156, Adreno 643).
+
+**Investigation.** In the phone's Chrome, through remote debugging and a diagnostic build that was not shipped:
+- **Symptom.** Every coin was drawn as a black square.
+- **Texture and material are correct.** The decoded image and the texture three.js uploaded, read back on the phone, have exact 0/255 alpha. The keyed uniforms are set (enabled 1, mode 0) and opacity is 1.
+- **Neither discard works.** Turning the keyed path off, so three.js's `alphaTest` runs inside the hook's `else` branch, still leaves the squares. A plain three.js material without the hooks renders correctly.
+- **The structure is the trigger.** Runtime shader variants on the phone show that moving the discard out of the `if/else` on the uniform fixes it, whether as one kill flag, the keyed test alone or three.js's test alone.
+- **Not reproducible elsewhere.** SwiftShader and the Android emulator on a desktop GPU do not show the squares.
+
+**Cause.** A port defect that only some mobile GPUs expose, not an original behaviour. `NATIVE_KEYED_ALPHA_FRAGMENT` discarded inside both branches of `if(kaoNativeKeyedEnabled>0.5){…}else{…}`, and the Adreno 643 did not honour those discards.
+
+**Fix.**
+- **Shader.** Both branches now only set `kaoKill`, and a single `if(kaoKill>0.5)discard;` follows them. The `else` branch inlines three.js r186's `alphatest_fragment`, with its discards turned into the flag. Results are unchanged on other GPUs. The cache key is now `kao-native-key-mask-v2`.
+- **Tests.** `tests/native-keyed-discard.test.js` pins the structure and the inlined conditions. `tests/native-fog.test.js` now ignores the inlined alpha-to-coverage `smoothstep` when checking that fog uses none. All 1,593 tests pass.
+
+**Verification on the phone.** The shipped build `index-yt-JXwaw.js` draws clean coins at the same level.01 view. Evidence is in `evidence/browser/coins-adreno-20261029/`. Other keyed sprites go through the same fragment and are covered by the same change; only the coins were checked on the phone.
+
+**Same session.** The touch 180° button moved from above the stick to the right-hand utility row, between ◀ Step and Step ▶ (`index.html`, `src/touch-controls.css`). The touch layout cases pass (`touch-controls-*-20261029-turn180.*`).
+
+
+## PD099 — Portrait main menu showed geometry below the original frame (browser adaptation)
+
+**2026-10-29.**
+
+**Report.** The user saw a border across the lower third of the main menu in portrait. They read it as a darkening filter on the camera that stops partway down the screen.
+
+**Finding.** It is not a filter. The menu's water is made of meshes at sea level:
+- Translucent, darker water patches (blend mode 2, pass 1) cover the area the 4:3 camera sees.
+- Opaque, lighter patches lie nearer the camera, beyond them.
+
+The port's portrait projection keeps the horizontal coverage by widening the vertical field of view, from the authored 45° (`cma.fov`) to about 80°. That shows the seam between the two, at about 23.7° below the view centre, just outside the original frame's 22.5° half-height. Evidence: `evidence/browser/menu-portrait-20261029/desktop-portrait-before.png` and `phone-before.png` (Fairphone 5).
+
+**Tried and rejected.** Keeping the original bottom edge and using the extra height above it removed the seam, but looked past the top of the menu's sky band, leaving flat background colour across the upper half.
+
+**Change.**
+- `applyNativeProjection(…, {fill})` and `filledProjection` keep the reference vertical scale at every aspect; a portrait view crops the sides instead.
+- `OriginalScene.fillPortrait` turns this on for the menu scene, which also serves the credits.
+- Widescreen and 4:3 are bit-identical to before. Gameplay and other scenes keep the existing portrait expansion.
+
+**Tests.** `tests/projection.test.js` checks that the filled portrait keeps the reference top and bottom edges, crops the sides and keeps square pixels, that the ordinary portrait projection still shows beyond the frame, and that widescreen is unchanged. All 1,594 tests pass.
+
+**Verification.** In desktop Chromium the portrait menu shows the dark water to the bottom edge with no seam, and the 4:3 and landscape frames are unchanged. On the Fairphone 5 with the shipped build `index-TNmNvgys.js`, the lighter band is gone (`phone-after.png`).
+
+**Not checked.** The intro films and other authored camera scenes still use the expanding portrait projection and may show similar areas outside the original frame.
+
+
+## PD100 — Touch screens skip films with a single press (browser adaptation)
+
+**2026-10-29 — user request.** On touch screens, hide the Skip button and let intro films and cut-scenes be skipped immediately with a press on the screen.
+
+**How it works.**
+- **Tap mode.** `MovieSkipControl` gains a tap mode (`isTapMode`, `canTap`). The button root stays hidden, and a capture-phase `pointerdown` on the document calls the current skip callback at once. The `pointerup`, `click` and `contextmenu` that follow are swallowed for 700 ms (only one click).
+- **When tap mode applies** (`main.js`): touch-controls detection, or a touch pointer while the Touch setting is not Off.
+- **Excluded presses:** buttons, links, form controls, summaries, labels, open dialogs, the footer and the pause menu, and a paused video, which a press resumes.
+- **Outro.** `syncIntroSkip` now also offers the outro in tap mode. It was previously skippable only with Escape and has no hold control on desktop.
+- **Unchanged.** The keyboard and mouse hold and Escape.
+
+**Tests.**
+- `tests/movie-skip.test.js`: tap mode, exclusions, a fresh press per group, and the swallowed pointerup and click.
+- `tests/intro-skip-lifecycle.test.js`: a tap skips the intro and the outro.
+- The touch case of `tests/browser/movie-skip.spec.js` was rewritten for the new behaviour. With a portrait touch screen and no visible button, a press during Titus skips all logos without requesting X-Ray or Tate. The same press does not skip the intro. A press during the intro reaches the menu without activating NEW GAME.
+- All 1,596 Node tests and both cases of the spec pass on `index-DeBn_U0R.js` (`tap-skip-results-20261029-b.json`).
+
+**On the Fairphone 5** (`index-ByctH3Fj.js`, before the outro addition; `evidence/browser/tap-skip-20261029/`):
+- the Skip button is hidden;
+- one press reaches the intro, which took 3.9 s to load;
+- a second press reaches the menu in 1.5 s, without opening the difficulty dialog.

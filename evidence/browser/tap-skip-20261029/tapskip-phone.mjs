@@ -1,0 +1,18 @@
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+const OUT=process.argv[2];fs.mkdirSync(OUT,{recursive:true});
+const browser=await chromium.connectOverCDP(process.env.CDP);const page=browser.contexts()[0].pages().find(p=>p.url().startsWith('http://127.0.0.1:4176'));
+const cdp=await page.context().newCDPSession(page);
+const tap=async(x,y)=>{await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
+await page.goto('http://127.0.0.1:4176/');await page.waitForFunction(()=>window.__kao&&__kao.mode==='splash',null,{timeout:30000});
+const r={bundle:await page.locator('script[type=module][src]').getAttribute('src'),skipHiddenAtSplash:await page.locator('#movie-skip').isHidden()};
+await page.screenshot({path:`${OUT}/splash.png`});
+let t=Date.now();await tap(200,300);
+await page.waitForFunction(()=>__kao.mode==='intro'&&document.querySelector('#loading').hidden,null,{timeout:60000});r.logoSkipToIntroMs=Date.now()-t;
+r.skipHiddenInIntro=await page.locator('#movie-skip').isHidden();await page.waitForTimeout(1000);r.stillIntroAfter1s=await page.evaluate(()=>__kao.mode);
+await page.screenshot({path:`${OUT}/intro.png`});
+t=Date.now();await tap(200,450);await page.waitForSelector('#menu',{state:'visible',timeout:30000});r.introSkipToMenuMs=Date.now()-t;
+await page.waitForTimeout(800);r.modeAfter=await page.evaluate(()=>__kao.mode);r.difficultyOpen=await page.evaluate(()=>!!document.querySelector('#difficulty[open]'));
+await page.screenshot({path:`${OUT}/menu.png`});
+fs.writeFileSync(`${OUT}/result.json`,JSON.stringify(r,null,1));console.log(JSON.stringify(r));
+await cdp.detach();await browser.close().catch(()=>{});

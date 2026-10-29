@@ -14,7 +14,7 @@ python3 tools/prepare_assets.py \
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/`. The splash, logo videos and intro start automatically. If the browser blocks autoplay with sound, playback begins muted and sound becomes available on the first interaction. During the Titus splash or either logo movie, hold **E** or the bottom-right **Skip** button for **1.5 seconds** to skip all remaining startup logos together. The 3D intro is skipped separately with a fresh hold. Releasing early cancels. Escape also skips the in-engine intro. Original font/logo/menu geometry are loaded from converted assets. New Game starts the ordinary campaign. Click an unlocked level on the map to enter it immediately; keyboard and gamepad selection and confirmation remain available.
+Open `http://127.0.0.1:5173/`. The splash, logo videos and intro start automatically. If the browser blocks autoplay with sound, playback begins muted and sound becomes available on the first interaction. During the Titus splash or either logo movie, hold **E** or the bottom-right **Skip** button for **1.5 seconds** to skip all remaining startup logos together (on touch screens a single press anywhere skips instead). The 3D intro is skipped separately with a fresh hold. Releasing early cancels. Escape also skips the in-engine intro. Original font/logo/menu geometry are loaded from converted assets. New Game starts the ordinary campaign. Movement is camera-relative by default; Options → Movement controls restores the original tank controls. Click an unlocked level on the map to enter it immediately; keyboard and gamepad selection and confirmation remain available.
 
 Requirements: Node.js22.12+ (tested24.13.1), npm, Python3 with Pillow, FFmpeg/ffprobe, and a C compiler for the original ADPCM converter. System packages were already available on the local machine. The preparation script takes an explicit source directory; substitute the location of your own supplied installation. It reads original files and writes only to this project. Prepared assets currently take approximately700MB; extracted sources, analysis evidence, cloned reference prefix and build output require additional space. Runtime asset URLs are relative to the deployment and contain no `/home/rick` dependency.
 
@@ -71,7 +71,18 @@ node tools/compare_native_enemies.mjs
 
 Browser automation uses installed Linux Chromium (`/usr/bin/chromium-browser`); override with `CHROMIUM_PATH` where needed. Its headless tests explicitly use SwiftShader. Some browser specs write fixed-name evidence files under `evidence/browser/`; to avoid overwriting historical evidence, run them from a scratch working directory with an absolute `-c` config path. Installed Linux Firefox is checked separately after building, with an explicit bundle and unused report tag: `FIREFOX_EXPECTED_BUNDLE=index-xkOLjxtO.js FIREFOX_TEST_TAG=firefox-local-check-1 node tools/validate_firefox.mjs`. Update the bundle argument if the build changes, and use a new tag for each run; the tool refuses mismatches and existing reports. Neither check establishes physical-device, Safari, Windows/macOS, controller or high-refresh hardware coverage. The desktop in-app Chromium preview is inspected separately. Native captures, decompilation and data tables are under `evidence/`; reports distinguish observed, static and unresolved behavior.
 
-The latest build is `index-CTFn3oTV.js` (2026-10-29), including PD001–PD096 and the touch controls.
+The latest build is `index-DeBn_U0R.js` (2026-10-29), including PD001–PD100.
+- **Touch skipping (PD100).** On touch screens the Skip button is hidden; one press anywhere skips the logos, the intro or the outro.
+- **Portrait main menu (PD099).** In portrait the main menu keeps its original 4:3 vertical framing and crops the sides, instead of showing the edge of the water below the original frame.
+- **Coins on phones (PD098).** Coins and other keyed sprites drew as black squares on a Fairphone 5 (Adreno 643). The fix moves the keyed shader's discard out of uniform branches, verified on the phone.
+- **Touch layout.** The touch 180° button now sits in the right-hand row between ◀ Step and Step ▶.
+
+The previous build was `index-rQ5M1qAP.js` (2026-10-29), including PD001–PD097 and the touch controls.
+- **Camera-relative movement (PD097).** By default the port uses the original game's hidden camera-relative control mode (`kao.ini` `CameraRelativeControll`), for keyboard, controller and touch: up runs away from the camera, right runs to its right. Options → **Movement controls** switches back to *Tank controls (original PC)*.
+- **Verification.** The mode is the original's routine `0046ba60`, matched against 2,149 original calls under Unicorn.
+- **Browser tests.** Browser specs that compare against the PC game start in tank mode, through `storageState` in `playwright.config.js`.
+
+The previous build was `index-CTFn3oTV.js` (2026-10-29), including PD001–PD096 and the touch controls.
 - **What changed.** PD092–PD096 cut per-tick CPU work on slow devices without changing results: deferred collider and display poses, direct query-bounds copies, cached object-state meshes, and a matrix refresh limited to proxy meshes.
 - **Measured.** In the Android emulator at 4× CPU throttling, level.01 runs at 23–34 fps at full game speed (previously 11–16).
 - **Evidence.** `evidence/browser/perf-tick-20261029/README.md`.

@@ -122,7 +122,7 @@ export class OriginalScene {
     }
     const configuredFov = +(this.props['cma.fov'] || 0);
     this.referenceFov = configuredFov ? Math.max(10, Math.min(170, configuredFov)) : 0;
-    applyNativeProjection(this.camera, this.referenceFov, this.camera.aspect);
+    applyNativeProjection(this.camera, this.referenceFov, this.camera.aspect, { fill: this.fillPortrait });
     this.sky = await createNativeSky(this.props, this.manifest.skyTextures, path => this.texture(path));
     this.scene.add(this.sky.object);
     const maps = await Promise.all(data.textures.map(t => this.texture(t.url)));
@@ -432,7 +432,10 @@ export class OriginalScene {
     if (f.position && f.target) { this.camera.position.fromArray(f.position); this.camera.lookAt(...f.target); return true; }
     return false;
   }
-  aspect(aspect) { applyNativeProjection(this.camera, this.referenceFov, aspect); this.sky?.aspect?.(aspect); }
+  /** The menu (also used by the credits) fills a portrait view: the reference
+   * vertical framing is kept and the sides are cropped. */
+  get fillPortrait() { return this.id === 'menu'; }
+  aspect(aspect) { applyNativeProjection(this.camera, this.referenceFov, aspect, { fill: this.fillPortrait }); this.sky?.aspect?.(aspect); }
   async soundURLs() {
     const models = await Promise.all(this.models.values());
     const samples = new Set([...models.flatMap(m => m.soundEvents || []).map(c => c.sample), ...[...this.sounds.objects.values()].map(s => s.sample), ...[...this.sounds.active.values()].map(s => s.sample)]);

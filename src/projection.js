@@ -16,12 +16,23 @@ export function adaptedProjection(fieldOfView, aspect, referenceAspect = 4 / 3) 
   const source = nativeProjection(fieldOfView);
   return { ...source, scaleX: source.scaleX * Math.min(1, referenceAspect / aspect), scaleY: source.scaleY * Math.min(1, aspect / referenceAspect) };
 }
-export function applyNativeProjection(camera, fieldOfView, aspect) {
-  const projection = adaptedProjection(fieldOfView, aspect);
+/** `fill`: always keep the reference vertical extent; a portrait view crops
+ * the sides instead of expanding vertically. Authored views (the menu) were
+ * never composed beyond the 4:3 frame; expanding a portrait view showed
+ * unfinished geometry below it (the edge of the menu's dark water) and,
+ * anchored at the bottom instead, the empty space above the sky band. */
+export function applyNativeProjection(camera, fieldOfView, aspect, { fill = false } = {}) {
+  const projection = fill ? filledProjection(fieldOfView, aspect) : adaptedProjection(fieldOfView, aspect);
   camera.aspect = aspect; camera.fov = 2 * Math.atan(1 / projection.scaleY) * 180 / Math.PI;
   camera.updateProjectionMatrix();
   camera.projectionMatrix.elements[0] = projection.scaleX;
   camera.projectionMatrix.elements[5] = projection.scaleY;
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   return projection;
+}
+/** Reference vertical framing at every aspect (horizontal follows the view). */
+export function filledProjection(fieldOfView, aspect, referenceAspect = 4 / 3) {
+  if (!(aspect > 0) || !Number.isFinite(aspect)) throw new Error('Invalid viewport aspect');
+  const source = nativeProjection(fieldOfView);
+  return { ...source, scaleX: source.scaleX * (referenceAspect / aspect), scaleY: source.scaleY };
 }
