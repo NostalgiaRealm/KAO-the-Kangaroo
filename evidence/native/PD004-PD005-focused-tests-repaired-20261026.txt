@@ -1,0 +1,22 @@
+✔ native sampling retains original RGBA bytes and full-color single-level configuration (0.993924ms)
+✖ procedural image inherits byte sampling, explicit owner filter override and original RGBA (0.781305ms)
+✔ cloned native materials retain post-filter decode while ordinary sRGB maps keep their existing path (0.544127ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.437539
+
+✖ failing tests:
+
+test at tests/native-texture.test.js:18:1
+✖ procedural image inherits byte sampling, explicit owner filter override and original RGBA (0.781305ms)
+  TypeError: Unsupported procedural water descriptor
+      at distortWaterRGBA (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/procedural-texture.js:9:115)
+      at Object.updateNativeTicks (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/procedural-texture.js:58:9)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/native-texture.test.js:26:13)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)

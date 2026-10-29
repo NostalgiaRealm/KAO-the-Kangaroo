@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "scope": "Actual supplied motyl1 prepared command geometry and native model-draw adapter, with its shipped keyed-mode selection. A Texture marker reproduces the loader classification; no pixels are uploaded or GPU invoked. Shader callbacks and draw synchronization execute current source. Native key policy is reused from prior retained review.",
+  "sourceSelection": [
+    {
+      "scene": "level.01",
+      "index": 0,
+      "model": "motyl1",
+      "name": "MOTYL10",
+      "position": [
+        -2995.6121,
+        139.75,
+        5354.6968
+      ],
+      "enabledWin": true,
+      "difficultyMask": 15,
+      "fadeMin": "1900",
+      "fadeMax": "2000"
+    },
+    {
+      "scene": "level.01",
+      "index": 3,
+      "model": "motyl1",
+      "name": "MOTYL11",
+      "position": [
+        -2986.7722,
+        416,
+        4341.9404
+      ],
+      "enabledWin": true,
+      "difficultyMask": 15,
+      "fadeMin": "1900",
+      "fadeMax": "2000"
+    },
+    {
+      "scene": "level.01",
+      "index": 4,
+      "model": "motyl1",
+      "name": "MOTYL12",
+      "position": [
+        -3085.0859,
+        416,
+        4398.3774
+      ],
+      "enabledWin": true,
+      "difficultyMask": 15,
+      "fadeMin": "1900",
+      "fadeMax": "2000"
+    },
+    {
+      "scene": "level.01",
+      "index": 5,
+      "model": "motyl1",
+      "name": "MOTYL13",
+      "position": [
+        -3144.2034,
+        512,
+        3107.0039
+      ],
+      "enabledWin": true,
+      "difficultyMask": 15,
+      "fadeMin": "1900",
+      "fadeMax": "2000"
+    }
+  ],
+  "modelPath": "public/assets/models/charact/motyl1/output.bin.json",
+  "modelTextureMode": 1,
+  "rows": [
+    {
+      "alpha": 255,
+      "pass": 0,
+      "index": 0,
+      "visible": true,
+      "expectedEnabled": 1,
+      "expectedMode": 0,
+      "before": {
+        "enabled": 0,
+        "mode": 0
+      },
+      "actual": {
+        "enabled": 0,
+        "mode": 0
+      },
+      "controlUniforms": {
+        "enabled": 1,
+        "mode": 0
+      },
+      "callbackIsControl": true,
+      "viewOwnShaderUniforms": true
+    },
+    {
+      "alpha": 255,
+      "pass": 1,
+      "index": 0,
+      "visible": true,
+      "expectedEnabled": 1,
+      "expectedMode": 0,
+      "before": {
+        "enabled": 0,
+        "mode": 0
+      },
+      "actual": {
+        "enabled": 0,
+        "mode": 0
+      },
+      "controlUniforms": {
+        "enabled": 1,
+        "mode": 0
+      },
+      "callbackIsControl": true,
+      "viewOwnShaderUniforms": true
+    },
+    {
+      "alpha": 128,
+      "pass": 0,
+      "index": 0,
+      "visible": true,
+      "expectedEnabled": 1,
+      "expectedMode": 2,
+      "before": {
+        "enabled": 0,
+        "mode": 0
+      },
+      "actual": {
+        "enabled": 0,
+        "mode": 0
+      },
+      "controlUniforms": {
+        "enabled": 1,
+        "mode": 2
+      },
+      "callbackIsControl": true,
+      "viewOwnShaderUniforms": true
+    },
+    {
+      "alpha": 128,
+      "pass": 1,
+      "index": 0,
+      "visible": true,
+      "expectedEnabled": 1,
+      "expectedMode": 2,
+      "before": {
+        "enabled": 0,
+        "mode": 0
+      },
+      "actual": {
+        "enabled": 0,
+        "mode": 0
+      },
+      "controlUniforms": {
+        "enabled": 1,
+        "mode": 2
+      },
+      "callbackIsControl": true,
+      "viewOwnShaderUniforms": true
+    }
+  ],
+  "independentMaterialControl": {
+    "enabled": 1,
+    "mode": 0
+  },
+  "conclusion": "The command material has distinct compiled keyed uniforms, but model-draw.update replaces its onBeforeRender with the control callback. Drawing it updates the control uniforms and leaves its own key-enable uniform at zero. A standalone correctly owned callback enables its own uniform.",
+  "limits": [
+    "No new original or GPU execution; no pixel magnitude or live scene observation.",
+    "The existing intentional mode2 fade policy remains outside a callback-ownership correction.",
+    "Native input texture pixels, color depth and audio settings are unchanged."
+  ],
+  "inputs": {
+    "public/assets/models/charact/motyl1/output.bin.json": "ee186c3394c6ecec1e809fc91f4e0f60aff03f2dd91baebceb183745960af588",
+    "public/assets/scenes/level.01.json": "2a2f9439598f8bdea83693cfe1495ecb8bdb9f723d1c486816cb6ecbb8ba786c",
+    "src/model-draw.js": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+    "src/model-lighting.js": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+    "src/native-keyed-texture.js": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0",
+    "src/native-texture.js": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c",
+    "src/scene.js": "96d524d1cc049571622aeed4eec124c835a653ba55664a6ed196d524d3e836ad",
+    "src/world-rendering.js": "1f4417c34f620de622acbdb0ff098268894885e50aa1251783dd634fd633fcf0",
+    "evidence/native/keyed-owner-policy-review-20261026-b.json": "9c94c512a07e475f799a93d5e2300197dad07b769c4783ce70ef7f4654f44350",
+    "tools/review_model_draw_keyed_callback.mjs": "ad7906863b2bbfc7dcb6428020e9dd621548f58e59678469a25744a7a943d1f7"
+  }
+}

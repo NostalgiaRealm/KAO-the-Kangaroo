@@ -1,0 +1,172 @@
+{
+  "scope": "Ordinary continuation of actual retry1 after enemy damage at3533. Keeps unchanged supported route from next waypoint2. No simulation, state transfer or damage-free guarantee.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "jumpTicksMeaning": "Hold jump only while elapsed logical ticks since this leg started is less than72; then release even before arrival. Do not restart the pulse on landing or observation.",
+    "landMeaning": "A jump leg completes only inside its radius AND grounded. Continue steering after jump release if still outside radius.",
+    "waitMeaning": "Release all keys for the exact stated logical ticks, then continue within the same loop.",
+    "failStops": [
+      "health below starting value",
+      "playerY below -780 (conservative planner stop, not a native death predicate)",
+      "clock rewind",
+      "observation gap above32",
+      "leg maxTicks exceeded",
+      "unexpected scene or mode change"
+    ],
+    "stopOnDamage": true,
+    "minimumY": -780
+  },
+  "fromObservation": "level08-course1-retry1-island-hit-planning-state.json",
+  "sections": {
+    "island-hit-to-eastshore": [
+      {
+        "kind": "walk",
+        "target": [
+          -515,
+          3180
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -400,
+          3300
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -230,
+          3309
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -27,
+          3292
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          98,
+          3208
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          264,
+          3070
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          346,
+          2944
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          350,
+          2800
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          500,
+          2750
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          700,
+          2750
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          850,
+          2700
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1000,
+          2600
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1050,
+          2500
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

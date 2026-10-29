@@ -1,0 +1,78 @@
+{
+  "scene": "bonus.09",
+  "sourceBundle": "index-CRP2wjzP.js",
+  "scope": "Retain the modeled safe Trap8 jump/climb, which accepts actual static support before reaching its nominal coin51 target. Require coin51 only on a separate ordinary grounded walk after that landing; this does not change the climb controller or source physics.",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "stopOnDamage": true
+  },
+  "detachedContext": {
+    "kind": "trap-crossing",
+    "context": "replaced-with-actual-capture-by-runner",
+    "allowedMoving": [
+      76948
+    ]
+  },
+  "sections": {
+    "collection": [
+      {
+        "kind": "walk",
+        "target": [
+          -3370,
+          390
+        ],
+        "radius": 14,
+        "maxTicks": 700,
+        "note": "Static west approach to final trap8 coin50"
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -3229,
+          393
+        ],
+        "radius": 5,
+        "maxTicks": 700,
+        "note": "One short corner entry to collect coin50 then leave south",
+        "coinIndices": [
+          50
+        ]
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -3312.1298828125,
+          150.61000061035156
+        ],
+        "radius": 14,
+        "maxTicks": 700,
+        "milestone": "coin-51",
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true,
+        "climbOnHang": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -3312.1298828125,
+          150.61000061035156
+        ],
+        "radius": 14,
+        "maxTicks": 700,
+        "coinIndices": [
+          51
+        ],
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "externalController": "bonus09-climb-v1"
+}

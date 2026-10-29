@@ -1,0 +1,7807 @@
+{
+  "scope": "Bounded CPU-only hypothetical normal entry or explicitly identified observation reconstruction and trusted-key-equivalent steering. Real authored geometry, player root-motion/controls/collision, boss and anvil controllers, enemy AI/contact and scene scripts. Fixed explicit shared RNG seed, all particle groups visible; omits audio, render/camera visibility, historical process globals, full camera/particle snapshots, lifecycle retries and live input latency. Controller reads actor states in this separate simulation and supplies only ordinary held controls. Not a native input replay, earned fight or guaranteed strategy.",
+  "sources": {
+    "evidence/browser/boss01-course1-spawn-state.json": "83ab814dac887154875ed2f550d173a9dec83d18ad96a033d50b2f99942158a7",
+    "public/assets/scenes/boss.01.json": "0f1bd948351e85fb605eba30e77cc39e0e7927f8b290aeb1c5d971150201e2a9",
+    "src/game/player.js": "908d3d53ecb093d084e2e4ce6772c068a750fa64c412d1c713b1d9267f8d43e4",
+    "src/game/enemies.js": "021806c8499001a89c0f6d04c414d2ac6111ec1712511271ec06143b2286322a",
+    "src/game/bosses.js": "d02350887838ddaa0889156ff092bb4480eaebd160779bd559b8473c43c681ff",
+    "src/scene-events.js": "5f325e112637a3d0ecd26f8cf8d3e065a2f38b06dab8b4205962728982f90cc8",
+    "tools/plan_boss01_fight.mjs": "892dccdfac61b07c423ef5beaf73ae67520394ccd52fca2922dcd9e18c803c23",
+    "tools/observed_boss01_controller.mjs": "c6bb98dacef924ebd9ae0ff681f34de02950fdee68cfaefd19a3f3cc7d6e5357"
+  },
+  "results": [
+    {
+      "dodgeAt": 150,
+      "cadence": 5,
+      "seed": 1,
+      "stopAfterHits": 1,
+      "controllerStop": null,
+      "entry": {
+        "tag": "entry",
+        "tick": 138,
+        "position": {
+          "x": 186.79664611816406,
+          "y": -350.0894775390625,
+          "z": 91.05752563476562
+        },
+        "yaw": 20752,
+        "animation": "stop",
+        "health": 100,
+        "hits": 0,
+        "actors": [
+          {
+            "name": "KOWADLO",
+            "position": {
+              "x": -55.46630096435547,
+              "y": -43,
+              "z": -74.1615982055664
+            },
+            "motion": "kowadlo",
+            "frame": 36,
+            "state": 1,
+            "slot": 0,
+            "wait": -1,
+            "fade": -1,
+            "alpha": 255,
+            "attackPower": 0
+          },
+          {
+            "name": "SWINIA0",
+            "position": {
+              "x": -24.052936553955078,
+              "y": -350.0894775390625,
+              "z": -422.8494567871094
+            },
+            "motion": "Walk",
+            "frame": 7,
+            "state": 1,
+            "slot": 0,
+            "alpha": 255,
+            "attackPower": 20
+          }
+        ],
+        "requests": []
+      },
+      "motions": [
+        {
+          "name": "100t",
+          "frames": 101
+        },
+        {
+          "name": "Walk",
+          "frames": 29
+        },
+        {
+          "name": "attack",
+          "frames": 13
+        },
+        {
+          "name": "falldown",
+          "frames": 105
+        },
+        {
+          "name": "attack2",
+          "frames": 13
+        },
+        {
+          "name": "idle1",
+          "frames": 25
+        },
+        {
+          "name": "idle2",
+          "frames": 25
+        },
+        {
+          "name": "death",
+          "frames": 90
+        }
+      ],
+      "firstHitReached": true,
+      "requestedHitsReached": true,
+      "ok": false,
+      "end": {
+        "tag": "end",
+        "tick": 805,
+        "position": {
+          "x": -64.22862243652344,
+          "y": -350.0894775390625,
+          "z": -62.08049011230469
+        },
+        "yaw": 38464,
+        "animation": "fire1m",
+        "health": 100,
+        "hits": 1,
+        "actors": [
+          {
+            "name": "KOWADLO",
+            "position": {
+              "x": -120.99681091308594,
+              "y": -350.0794677734375,
+              "z": 128.24159240722656
+            },
+            "motion": "kowadlo",
+            "frame": 1,
+            "state": 64,
+            "slot": 0,
+            "wait": -227,
+            "fade": 592,
+            "alpha": 0,
+            "attackPower": 0
+          },
+          {
+            "name": "SWINIA0",
+            "position": {
+              "x": -21.244985580444336,
+              "y": -350.0894775390625,
+              "z": -131.0087890625
+            },
+            "motion": "falldown",
+            "frame": 1,
+            "state": 65,
+            "slot": 4,
+            "alpha": 255,
+            "attackPower": 0
+          }
+        ],
+        "requests": []
+      },
+      "changes": [],
+      "bossEvents": [
+        {
+          "tick": 427,
+          "type": "anvil-trigger",
+          "actor": "KOWADLO",
+          "hits": 0,
+          "position": {
+            "x": -26.937063217163086,
+            "y": -350.0894775390625,
+            "z": -80.30022430419922
+          },
+          "health": 100
+        },
+        {
+          "tick": 595,
+          "type": "boss-vulnerable",
+          "actor": "SWINIA0",
+          "hits": 0,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "health": 100
+        }
+      ],
+      "milestones": [
+        {
+          "tag": "settled",
+          "tick": 138,
+          "position": {
+            "x": 186.79664611816406,
+            "y": -350.0894775390625,
+            "z": 91.05752563476562
+          },
+          "yaw": 20752,
+          "animation": "stop",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 36,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -24.052936553955078,
+                "y": -350.0894775390625,
+                "z": -422.8494567871094
+              },
+              "motion": "Walk",
+              "frame": 7,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "decision",
+          "tick": 160,
+          "position": {
+            "x": 186.79664611816406,
+            "y": -350.0894775390625,
+            "z": 91.05752563476562
+          },
+          "yaw": 24476,
+          "animation": "trnr",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 41,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -4.551868438720703,
+                "y": -350.0894775390625,
+                "z": -419.4320983886719
+              },
+              "motion": "Walk",
+              "frame": 12,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "lure",
+          "target": [
+            -35.756023465534014,
+            -212.76717154560006
+          ],
+          "held": [
+            "turnRight",
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 192,
+          "position": {
+            "x": 170.63682556152344,
+            "y": -350.0894775390625,
+            "z": 68.83049774169922
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 49,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 23.501220703125,
+                "y": -350.0894775390625,
+                "z": -412.93585205078125
+              },
+              "motion": "Walk",
+              "frame": 20,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "lure",
+          "target": [
+            -25.09647036095588,
+            -210.82788296197884
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 224,
+          "position": {
+            "x": 139.41319274902344,
+            "y": -350.0894775390625,
+            "z": 25.63238525390625
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 57,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 51.11212921142578,
+                "y": -350.0894775390625,
+                "z": -404.76055908203125
+              },
+              "motion": "Walk",
+              "frame": 28,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "lure",
+          "target": [
+            -12.855533796404032,
+            -207.5194720689369
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 256,
+          "position": {
+            "x": 109.5926513671875,
+            "y": -350.0894775390625,
+            "z": -18.505184173583984
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 65,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 78.18736267089844,
+                "y": -350.0894775390625,
+                "z": -394.95660400390625
+              },
+              "motion": "Walk",
+              "frame": 7,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "lure",
+          "target": [
+            -2.6294864622627827,
+            -203.8083144511831
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 288,
+          "position": {
+            "x": 81.70127868652344,
+            "y": -350.0894775390625,
+            "z": -63.92604446411133
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 73,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 104.59527587890625,
+                "y": -350.0894775390625,
+                "z": -383.47772216796875
+              },
+              "motion": "Walk",
+              "frame": 15,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "lure",
+          "target": [
+            7.263920937081323,
+            -199.3211733893952
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 320,
+          "position": {
+            "x": 58.60509490966797,
+            "y": -350.0894775390625,
+            "z": -101.62958526611328
+          },
+          "yaw": 24868,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 81,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 122.16941833496094,
+                "y": -350.0894775390625,
+                "z": -372.705322265625
+              },
+              "motion": "attack",
+              "frame": 4,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "trap",
+          "target": [
+            -55.46630096435547,
+            -74.1615982055664
+          ],
+          "held": [
+            "turnLeft"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 352,
+          "position": {
+            "x": 57.526641845703125,
+            "y": -350.0894775390625,
+            "z": -102.66984558105469
+          },
+          "yaw": 18596,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 89,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 129.64849853515625,
+                "y": -350.0894775390625,
+                "z": -355.3990783691406
+              },
+              "motion": "attack",
+              "frame": 12,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "trap",
+          "target": [
+            -55.46630096435547,
+            -74.1615982055664
+          ],
+          "held": [
+            "turnLeft"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 384,
+          "position": {
+            "x": 42.822181701660156,
+            "y": -350.0894775390625,
+            "z": -98.9581069946289
+          },
+          "yaw": 12912,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 97,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 124.0667495727539,
+                "y": -350.0894775390625,
+                "z": -335.9526672363281
+              },
+              "motion": "attack",
+              "frame": 7,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "trap",
+          "target": [
+            -55.46630096435547,
+            -74.1615982055664
+          ],
+          "held": [
+            "turnRight",
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 416,
+          "position": {
+            "x": -7.6092987060546875,
+            "y": -350.0894775390625,
+            "z": -85.39440155029297
+          },
+          "yaw": 13696,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 4,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 100.31565856933594,
+                "y": -350.0894775390625,
+                "z": -306.97027587890625
+              },
+              "motion": "attack",
+              "frame": 2,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "trap",
+          "target": [
+            -55.46630096435547,
+            -74.1615982055664
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 448,
+          "position": {
+            "x": -54.04923629760742,
+            "y": -350.0894775390625,
+            "z": -71.76117706298828
+          },
+          "yaw": 11540,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 12,
+              "state": 64,
+              "slot": 0,
+              "wait": 130,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 75.96157836914062,
+                "y": -350.0894775390625,
+                "z": -280.9849548339844
+              },
+              "motion": "attack",
+              "frame": 10,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -120.84778425613108,
+            26.462760885894482
+          ],
+          "held": [
+            "turnLeft"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 480,
+          "position": {
+            "x": -63.51908493041992,
+            "y": -350.0894775390625,
+            "z": -61.348846435546875
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 20,
+              "state": 64,
+              "slot": 0,
+              "wait": 98,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 56.779972076416016,
+                "y": -350.0894775390625,
+                "z": -251.72406005859375
+              },
+              "motion": "attack",
+              "frame": 5,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -120.84778425613108,
+            26.462760885894482
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 512,
+          "position": {
+            "x": -90.3764877319336,
+            "y": -350.0894775390625,
+            "z": -18.647172927856445
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 28,
+              "state": 64,
+              "slot": 0,
+              "wait": 66,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 35.43896484375,
+                "y": -350.0894775390625,
+                "z": -217.8927001953125
+              },
+              "motion": "attack",
+              "frame": 0,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -120.84778425613108,
+            26.462760885894482
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 544,
+          "position": {
+            "x": -120.62486267089844,
+            "y": -350.0894775390625,
+            "z": 24.51067543029785
+          },
+          "yaw": 6836,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 36,
+              "state": 64,
+              "slot": 0,
+              "wait": 34,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 13.513100624084473,
+                "y": -350.0894775390625,
+                "z": -184.44854736328125
+              },
+              "motion": "attack",
+              "frame": 8,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -120.84778425613108,
+            26.462760885894482
+          ],
+          "held": []
+        },
+        {
+          "tag": "decision",
+          "tick": 576,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 3700,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 44,
+              "state": 64,
+              "slot": 0,
+              "wait": 2,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -8.367090225219727,
+                "y": -350.0894775390625,
+                "z": -150.96435546875
+              },
+              "motion": "attack",
+              "frame": 3,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -120.84778425613108,
+            26.462760885894482
+          ],
+          "held": [
+            "turnLeft"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 608,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 62964,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -69.52727508544922,
+                "y": -135.59461975097656,
+                "z": -30.858016967773438
+              },
+              "motion": "kowadlo",
+              "frame": 52,
+              "state": 64,
+              "slot": 0,
+              "wait": -30,
+              "fade": 789,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 3,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -21.244985580444336,
+            -131.0087890625
+          ],
+          "held": [
+            "turnLeft"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 640,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 56692,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 60,
+              "state": 64,
+              "slot": 0,
+              "wait": -62,
+              "fade": 757,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 11,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -21.244985580444336,
+            -131.0087890625
+          ],
+          "held": [
+            "turnLeft"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 672,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 50420,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 68,
+              "state": 64,
+              "slot": 0,
+              "wait": -94,
+              "fade": 725,
+              "alpha": 201,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 19,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -21.244985580444336,
+            -131.0087890625
+          ],
+          "held": [
+            "turnLeft"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 704,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 44148,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 76,
+              "state": 64,
+              "slot": 0,
+              "wait": -126,
+              "fade": 693,
+              "alpha": 120,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 27,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -21.244985580444336,
+            -131.0087890625
+          ],
+          "held": [
+            "turnLeft"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 736,
+          "position": {
+            "x": -122.5500259399414,
+            "y": -350.0894775390625,
+            "z": 26.427963256835938
+          },
+          "yaw": 37876,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 84,
+              "state": 64,
+              "slot": 0,
+              "wait": -158,
+              "fade": 661,
+              "alpha": 38,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 35,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -21.244985580444336,
+            -131.0087890625
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 768,
+          "position": {
+            "x": -94.65303039550781,
+            "y": -350.0894775390625,
+            "z": -15.50948715209961
+          },
+          "yaw": 39248,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 92,
+              "state": 64,
+              "slot": 0,
+              "wait": -190,
+              "fade": 629,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 43,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -21.244985580444336,
+            -131.0087890625
+          ],
+          "held": [
+            "forward"
+          ]
+        },
+        {
+          "tag": "decision",
+          "tick": 800,
+          "position": {
+            "x": -66.6176528930664,
+            "y": -350.0894775390625,
+            "z": -58.14952087402344
+          },
+          "yaw": 38464,
+          "animation": "fire1m",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 100,
+              "state": 64,
+              "slot": 0,
+              "wait": -222,
+              "fade": 597,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 51,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": [],
+          "phase": "dodge",
+          "target": [
+            -21.244985580444336,
+            -131.0087890625
+          ],
+          "held": [
+            "forward",
+            "punch"
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "tag": "sample",
+          "tick": 145,
+          "position": {
+            "x": 186.79664611816406,
+            "y": -350.0894775390625,
+            "z": 91.05752563476562
+          },
+          "yaw": 21536,
+          "animation": "trnr",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 38,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -17.831024169921875,
+                "y": -350.0894775390625,
+                "z": -421.8609924316406
+              },
+              "motion": "Walk",
+              "frame": 9,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 153,
+          "position": {
+            "x": 186.79664611816406,
+            "y": -350.0894775390625,
+            "z": 91.05752563476562
+          },
+          "yaw": 23104,
+          "animation": "trnr",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 40,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -10.739360809326172,
+                "y": -350.0894775390625,
+                "z": -420.61712646484375
+              },
+              "motion": "Walk",
+              "frame": 11,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 161,
+          "position": {
+            "x": 186.79664611816406,
+            "y": -350.0894775390625,
+            "z": 91.05752563476562
+          },
+          "yaw": 24672,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 42,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -3.669231653213501,
+                "y": -350.0894775390625,
+                "z": -419.25616455078125
+              },
+              "motion": "Walk",
+              "frame": 13,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 169,
+          "position": {
+            "x": 185.7607421875,
+            "y": -350.0894775390625,
+            "z": 89.75459289550781
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 44,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 3.3780322074890137,
+                "y": -350.0894775390625,
+                "z": -417.7813415527344
+              },
+              "motion": "Walk",
+              "frame": 15,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 177,
+          "position": {
+            "x": 182.55474853515625,
+            "y": -350.0894775390625,
+            "z": 85.31907653808594
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 46,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 10.401311874389648,
+                "y": -350.0894775390625,
+                "z": -416.19622802734375
+              },
+              "motion": "Walk",
+              "frame": 17,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 185,
+          "position": {
+            "x": 177.11851501464844,
+            "y": -350.0894775390625,
+            "z": 77.7979736328125
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 48,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 17.399391174316406,
+                "y": -350.0894775390625,
+                "z": -414.50335693359375
+              },
+              "motion": "Walk",
+              "frame": 19,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 193,
+          "position": {
+            "x": 169.6610870361328,
+            "y": -350.0894775390625,
+            "z": 67.48055267333984
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 50,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 24.371044158935547,
+                "y": -350.0894775390625,
+                "z": -412.7047424316406
+              },
+              "motion": "Walk",
+              "frame": 21,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 201,
+          "position": {
+            "x": 161.8551788330078,
+            "y": -350.0894775390625,
+            "z": 56.6810302734375
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 52,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 31.31514549255371,
+                "y": -350.0894775390625,
+                "z": -410.8024597167969
+              },
+              "motion": "Walk",
+              "frame": 23,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 209,
+          "position": {
+            "x": 154.0492706298828,
+            "y": -350.0894775390625,
+            "z": 45.881500244140625
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 54,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 38.23004913330078,
+                "y": -350.0894775390625,
+                "z": -408.79669189453125
+              },
+              "motion": "Walk",
+              "frame": 25,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 217,
+          "position": {
+            "x": 146.2433624267578,
+            "y": -350.0894775390625,
+            "z": 35.081974029541016
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 56,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 45.11439895629883,
+                "y": -350.0894775390625,
+                "z": -406.6884765625
+              },
+              "motion": "Walk",
+              "frame": 27,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 225,
+          "position": {
+            "x": 138.4374542236328,
+            "y": -350.0894775390625,
+            "z": 24.28244400024414
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 58,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 51.96699523925781,
+                "y": -350.0894775390625,
+                "z": -404.4791259765625
+              },
+              "motion": "Walk",
+              "frame": 0,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 233,
+          "position": {
+            "x": 130.6315460205078,
+            "y": -350.0894775390625,
+            "z": 13.482913970947266
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 60,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 58.786231994628906,
+                "y": -350.0894775390625,
+                "z": -402.1689453125
+              },
+              "motion": "Walk",
+              "frame": 2,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 241,
+          "position": {
+            "x": 122.82563781738281,
+            "y": -350.0894775390625,
+            "z": 2.683384895324707
+          },
+          "yaw": 26240,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 62,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 65.5699691772461,
+                "y": -350.0894775390625,
+                "z": -399.7564697265625
+              },
+              "motion": "Walk",
+              "frame": 4,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 249,
+          "position": {
+            "x": 115.69390106201172,
+            "y": -350.0894775390625,
+            "z": -8.56937026977539
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 64,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 72.31626892089844,
+                "y": -350.0894775390625,
+                "z": -397.24127197265625
+              },
+              "motion": "Walk",
+              "frame": 6,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 257,
+          "position": {
+            "x": 108.7210464477539,
+            "y": -350.0894775390625,
+            "z": -19.924585342407227
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 66,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 79.0237045288086,
+                "y": -350.0894775390625,
+                "z": -394.6241455078125
+              },
+              "motion": "Walk",
+              "frame": 8,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 265,
+          "position": {
+            "x": 101.74820709228516,
+            "y": -350.0894775390625,
+            "z": -31.279794692993164
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 68,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 85.68887329101562,
+                "y": -350.0894775390625,
+                "z": -391.9012451171875
+              },
+              "motion": "Walk",
+              "frame": 10,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 273,
+          "position": {
+            "x": 94.77535247802734,
+            "y": -350.0894775390625,
+            "z": -42.635013580322266
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 70,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 92.30977630615234,
+                "y": -350.0894775390625,
+                "z": -389.0724182128906
+              },
+              "motion": "Walk",
+              "frame": 12,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 281,
+          "position": {
+            "x": 87.8025131225586,
+            "y": -350.0894775390625,
+            "z": -53.9902229309082
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 72,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 98.88446044921875,
+                "y": -350.0894775390625,
+                "z": -386.1377258300781
+              },
+              "motion": "Walk",
+              "frame": 14,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 289,
+          "position": {
+            "x": 80.82967376708984,
+            "y": -350.0894775390625,
+            "z": -65.34544372558594
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 74,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 105.40806579589844,
+                "y": -350.0894775390625,
+                "z": -383.09124755859375
+              },
+              "motion": "Walk",
+              "frame": 16,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 297,
+          "position": {
+            "x": 73.8568344116211,
+            "y": -350.0894775390625,
+            "z": -76.70066833496094
+          },
+          "yaw": 27024,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 76,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 111.87806701660156,
+                "y": -350.0894775390625,
+                "z": -379.9324645996094
+              },
+              "motion": "Walk",
+              "frame": 18,
+              "state": 1,
+              "slot": 0,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 305,
+          "position": {
+            "x": 67.59024047851562,
+            "y": -350.0894775390625,
+            "z": -88.45719909667969
+          },
+          "yaw": 27808,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 78,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 116.30519104003906,
+                "y": -350.0894775390625,
+                "z": -377.5706787109375
+              },
+              "motion": "attack",
+              "frame": 1,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 313,
+          "position": {
+            "x": 61.79335403442383,
+            "y": -350.0894775390625,
+            "z": -97.78592681884766
+          },
+          "yaw": 26240,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 80,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 119.49940490722656,
+                "y": -350.0894775390625,
+                "z": -375.2522888183594
+              },
+              "motion": "attack",
+              "frame": 3,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 321,
+          "position": {
+            "x": 58.13833236694336,
+            "y": -350.0894775390625,
+            "z": -102.10501861572266
+          },
+          "yaw": 24672,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 82,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 122.52985382080078,
+                "y": -350.0894775390625,
+                "z": -372.30657958984375
+              },
+              "motion": "attack",
+              "frame": 5,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 329,
+          "position": {
+            "x": 57.526641845703125,
+            "y": -350.0894775390625,
+            "z": -102.66984558105469
+          },
+          "yaw": 23104,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 84,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 125.24362182617188,
+                "y": -350.0894775390625,
+                "z": -368.7101745605469
+              },
+              "motion": "attack",
+              "frame": 7,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 337,
+          "position": {
+            "x": 57.526641845703125,
+            "y": -350.0894775390625,
+            "z": -102.66984558105469
+          },
+          "yaw": 21536,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 86,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 127.46783447265625,
+                "y": -350.0894775390625,
+                "z": -364.4741516113281
+              },
+              "motion": "attack",
+              "frame": 9,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 345,
+          "position": {
+            "x": 57.526641845703125,
+            "y": -350.0894775390625,
+            "z": -102.66984558105469
+          },
+          "yaw": 19968,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 88,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 129.00157165527344,
+                "y": -350.0894775390625,
+                "z": -359.72174072265625
+              },
+              "motion": "attack",
+              "frame": 11,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 353,
+          "position": {
+            "x": 57.526641845703125,
+            "y": -350.0894775390625,
+            "z": -102.66984558105469
+          },
+          "yaw": 18400,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 90,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 129.68678283691406,
+                "y": -350.0894775390625,
+                "z": -354.7752380371094
+              },
+              "motion": "attack",
+              "frame": 0,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 361,
+          "position": {
+            "x": 57.526641845703125,
+            "y": -350.0894775390625,
+            "z": -102.66984558105469
+          },
+          "yaw": 16832,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 92,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 129.50259399414062,
+                "y": -350.0894775390625,
+                "z": -349.7848815917969
+              },
+              "motion": "attack",
+              "frame": 2,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 369,
+          "position": {
+            "x": 55.865299224853516,
+            "y": -350.0894775390625,
+            "z": -102.5667495727539
+          },
+          "yaw": 15264,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 94,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 128.45468139648438,
+                "y": -350.0894775390625,
+                "z": -344.9023132324219
+              },
+              "motion": "attack",
+              "frame": 4,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 377,
+          "position": {
+            "x": 50.50443649291992,
+            "y": -350.0894775390625,
+            "z": -101.48970794677734
+          },
+          "yaw": 13696,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 96,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 126.5748062133789,
+                "y": -350.0894775390625,
+                "z": -340.2759094238281
+              },
+              "motion": "attack",
+              "frame": 6,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 385,
+          "position": {
+            "x": 41.69773864746094,
+            "y": -350.0894775390625,
+            "z": -98.56934356689453
+          },
+          "yaw": 12912,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 98,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 123.40296936035156,
+                "y": -350.0894775390625,
+                "z": -334.8934631347656
+              },
+              "motion": "attack",
+              "frame": 8,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 393,
+          "position": {
+            "x": 29.435596466064453,
+            "y": -350.0894775390625,
+            "z": -95.15824127197266
+          },
+          "yaw": 13696,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 100,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 118.90645599365234,
+                "y": -350.0894775390625,
+                "z": -328.8948059082031
+              },
+              "motion": "attack",
+              "frame": 10,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 401,
+          "position": {
+            "x": 16.5504150390625,
+            "y": -350.0894775390625,
+            "z": -91.76212310791016
+          },
+          "yaw": 13696,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 1,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 112.59341430664062,
+                "y": -350.0894775390625,
+                "z": -321.1397399902344
+              },
+              "motion": "attack",
+              "frame": 12,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 409,
+          "position": {
+            "x": 3.6652328968048096,
+            "y": -350.0894775390625,
+            "z": -88.36600494384766
+          },
+          "yaw": 13696,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 3,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 106.11502075195312,
+                "y": -350.0894775390625,
+                "z": -313.522216796875
+              },
+              "motion": "attack",
+              "frame": 1,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 417,
+          "position": {
+            "x": -9.21994400024414,
+            "y": -350.0894775390625,
+            "z": -84.96988677978516
+          },
+          "yaw": 13696,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 5,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 99.47747802734375,
+                "y": -350.0894775390625,
+                "z": -306.0429382324219
+              },
+              "motion": "attack",
+              "frame": 3,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 425,
+          "position": {
+            "x": -22.105121612548828,
+            "y": -350.0894775390625,
+            "z": -81.57376861572266
+          },
+          "yaw": 13696,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 7,
+              "state": 1,
+              "slot": 0,
+              "wait": -1,
+              "fade": -1,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 92.68718719482422,
+                "y": -350.0894775390625,
+                "z": -298.70208740234375
+              },
+              "motion": "attack",
+              "frame": 5,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 433,
+          "position": {
+            "x": -34.99030303955078,
+            "y": -350.0894775390625,
+            "z": -78.17765045166016
+          },
+          "yaw": 13696,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 9,
+              "state": 64,
+              "slot": 0,
+              "wait": 145,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 85.7506103515625,
+                "y": -350.0894775390625,
+                "z": -291.4992980957031
+              },
+              "motion": "attack",
+              "frame": 7,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 441,
+          "position": {
+            "x": -47.30980682373047,
+            "y": -350.0894775390625,
+            "z": -74.62858581542969
+          },
+          "yaw": 12912,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 11,
+              "state": 64,
+              "slot": 0,
+              "wait": 137,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 79.21135711669922,
+                "y": -350.0894775390625,
+                "z": -284.7825012207031
+              },
+              "motion": "attack",
+              "frame": 9,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 449,
+          "position": {
+            "x": -54.934207916259766,
+            "y": -350.0894775390625,
+            "z": -71.29684448242188
+          },
+          "yaw": 11344,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 13,
+              "state": 64,
+              "slot": 0,
+              "wait": 129,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 75.177734375,
+                "y": -350.0894775390625,
+                "z": -280.0112609863281
+              },
+              "motion": "attack",
+              "frame": 11,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 457,
+          "position": {
+            "x": -57.48451614379883,
+            "y": -350.0894775390625,
+            "z": -69.72527313232422
+          },
+          "yaw": 9776,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 15,
+              "state": 64,
+              "slot": 0,
+              "wait": 121,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 71.9649887084961,
+                "y": -350.0894775390625,
+                "z": -275.3966979980469
+              },
+              "motion": "attack",
+              "frame": 0,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 465,
+          "position": {
+            "x": -57.74496841430664,
+            "y": -350.0894775390625,
+            "z": -69.48127746582031
+          },
+          "yaw": 8208,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 17,
+              "state": 64,
+              "slot": 0,
+              "wait": 113,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 66.93824768066406,
+                "y": -350.0894775390625,
+                "z": -267.4833679199219
+              },
+              "motion": "attack",
+              "frame": 2,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 473,
+          "position": {
+            "x": -60.022586822509766,
+            "y": -350.0894775390625,
+            "z": -66.7371597290039
+          },
+          "yaw": 6640,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 19,
+              "state": 64,
+              "slot": 0,
+              "wait": 105,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 61.47394561767578,
+                "y": -350.0894775390625,
+                "z": -259.1083679199219
+              },
+              "motion": "attack",
+              "frame": 4,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 481,
+          "position": {
+            "x": -64.02582550048828,
+            "y": -350.0894775390625,
+            "z": -60.543155670166016
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 21,
+              "state": 64,
+              "slot": 0,
+              "wait": 97,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 56.11273956298828,
+                "y": -350.0894775390625,
+                "z": -250.6670379638672
+              },
+              "motion": "attack",
+              "frame": 6,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 489,
+          "position": {
+            "x": -69.98004913330078,
+            "y": -350.0894775390625,
+            "z": -51.07627487182617
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 23,
+              "state": 64,
+              "slot": 0,
+              "wait": 89,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 50.77640151977539,
+                "y": -350.0894775390625,
+                "z": -242.2098846435547
+              },
+              "motion": "attack",
+              "frame": 8,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 497,
+          "position": {
+            "x": -77.07445526123047,
+            "y": -350.0894775390625,
+            "z": -39.79658508300781
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 25,
+              "state": 64,
+              "slot": 0,
+              "wait": 81,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 45.44120407104492,
+                "y": -350.0894775390625,
+                "z": -233.75201416015625
+              },
+              "motion": "attack",
+              "frame": 10,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 505,
+          "position": {
+            "x": -84.16887664794922,
+            "y": -350.0894775390625,
+            "z": -28.516897201538086
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 27,
+              "state": 64,
+              "slot": 0,
+              "wait": 73,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 40.10647964477539,
+                "y": -350.0894775390625,
+                "z": -225.29383850097656
+              },
+              "motion": "attack",
+              "frame": 12,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 513,
+          "position": {
+            "x": -91.26329040527344,
+            "y": -350.0894775390625,
+            "z": -17.237211227416992
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 29,
+              "state": 64,
+              "slot": 0,
+              "wait": 65,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 34.7722053527832,
+                "y": -350.0894775390625,
+                "z": -216.8353729248047
+              },
+              "motion": "attack",
+              "frame": 1,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 521,
+          "position": {
+            "x": -98.35768127441406,
+            "y": -350.0894775390625,
+            "z": -5.957531929016113
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 31,
+              "state": 64,
+              "slot": 0,
+              "wait": 57,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 29.438356399536133,
+                "y": -350.0894775390625,
+                "z": -208.3766326904297
+              },
+              "motion": "attack",
+              "frame": 3,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 529,
+          "position": {
+            "x": -105.45210266113281,
+            "y": -350.0894775390625,
+            "z": 5.322152137756348
+          },
+          "yaw": 5856,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 33,
+              "state": 64,
+              "slot": 0,
+              "wait": 49,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 24.104904174804688,
+                "y": -350.0894775390625,
+                "z": -199.9176483154297
+              },
+              "motion": "attack",
+              "frame": 5,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 537,
+          "position": {
+            "x": -113.46434020996094,
+            "y": -350.0894775390625,
+            "z": 15.954000473022461
+          },
+          "yaw": 7424,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 35,
+              "state": 64,
+              "slot": 0,
+              "wait": 41,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 18.52829933166504,
+                "y": -350.0894775390625,
+                "z": -191.6183319091797
+              },
+              "motion": "attack",
+              "frame": 7,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 545,
+          "position": {
+            "x": -121.61503601074219,
+            "y": -350.0894775390625,
+            "z": 25.850061416625977
+          },
+          "yaw": 6640,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 37,
+              "state": 64,
+              "slot": 0,
+              "wait": 33,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 12.81460189819336,
+                "y": -350.0894775390625,
+                "z": -183.4119110107422
+              },
+              "motion": "attack",
+              "frame": 9,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 553,
+          "position": {
+            "x": -126.56591033935547,
+            "y": -350.0894775390625,
+            "z": 32.546993255615234
+          },
+          "yaw": 6640,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 39,
+              "state": 64,
+              "slot": 0,
+              "wait": 25,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 7.273401737213135,
+                "y": -350.0894775390625,
+                "z": -175.0875701904297
+              },
+              "motion": "attack",
+              "frame": 11,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 561,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 6640,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 41,
+              "state": 64,
+              "slot": 0,
+              "wait": 17,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": 1.7996587753295898,
+                "y": -350.0894775390625,
+                "z": -166.71875
+              },
+              "motion": "attack",
+              "frame": 0,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 569,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 5072,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 43,
+              "state": 64,
+              "slot": 0,
+              "wait": 9,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -3.6226072311401367,
+                "y": -350.0894775390625,
+                "z": -158.31640625
+              },
+              "motion": "attack",
+              "frame": 2,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 577,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 3504,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -43,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 45,
+              "state": 64,
+              "slot": 0,
+              "wait": 1,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -9.04487419128418,
+                "y": -350.0894775390625,
+                "z": -149.9140625
+              },
+              "motion": "attack",
+              "frame": 4,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 585,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 1936,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -66,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 47,
+              "state": 64,
+              "slot": 0,
+              "wait": -7,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -14.467145919799805,
+                "y": -350.0894775390625,
+                "z": -141.51171875
+              },
+              "motion": "attack",
+              "frame": 6,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 593,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 368,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -55.46630096435547,
+                "y": -105,
+                "z": -74.1615982055664
+              },
+              "motion": "kowadlo",
+              "frame": 49,
+              "state": 64,
+              "slot": 0,
+              "wait": -15,
+              "fade": 0,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -19.88941764831543,
+                "y": -350.0894775390625,
+                "z": -133.109375
+              },
+              "motion": "attack",
+              "frame": 8,
+              "state": 2,
+              "slot": 1,
+              "alpha": 255,
+              "attackPower": 20
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 601,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 64336,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -60.90972900390625,
+                "y": -123.56568908691406,
+                "z": -57.49607467651367
+              },
+              "motion": "kowadlo",
+              "frame": 51,
+              "state": 64,
+              "slot": 0,
+              "wait": -23,
+              "fade": 796,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 2,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 609,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 62768,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -70.86312866210938,
+                "y": -138.5231170654297,
+                "z": -26.728713989257812
+              },
+              "motion": "kowadlo",
+              "frame": 53,
+              "state": 64,
+              "slot": 0,
+              "wait": -31,
+              "fade": 788,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 4,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 617,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 61200,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -82.49288940429688,
+                "y": -172.841796875,
+                "z": 9.220514297485352
+              },
+              "motion": "kowadlo",
+              "frame": 55,
+              "state": 64,
+              "slot": 0,
+              "wait": -39,
+              "fade": 780,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 6,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 625,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 59632,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -95.79900360107422,
+                "y": -226.521728515625,
+                "z": 50.35161209106445
+              },
+              "motion": "kowadlo",
+              "frame": 57,
+              "state": 64,
+              "slot": 0,
+              "wait": -47,
+              "fade": 772,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 8,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 633,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 58064,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -110.78148651123047,
+                "y": -299.5628967285156,
+                "z": 96.6645736694336
+              },
+              "motion": "kowadlo",
+              "frame": 59,
+              "state": 64,
+              "slot": 0,
+              "wait": -55,
+              "fade": 764,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 10,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 641,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 56496,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 61,
+              "state": 64,
+              "slot": 0,
+              "wait": -63,
+              "fade": 756,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 12,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 649,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 54928,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 63,
+              "state": 64,
+              "slot": 0,
+              "wait": -71,
+              "fade": 748,
+              "alpha": 255,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 14,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 657,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 53360,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 65,
+              "state": 64,
+              "slot": 0,
+              "wait": -79,
+              "fade": 740,
+              "alpha": 240,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 16,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 665,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 51792,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 67,
+              "state": 64,
+              "slot": 0,
+              "wait": -87,
+              "fade": 732,
+              "alpha": 219,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 18,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 673,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 50224,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 69,
+              "state": 64,
+              "slot": 0,
+              "wait": -95,
+              "fade": 724,
+              "alpha": 199,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 20,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 681,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 48656,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 71,
+              "state": 64,
+              "slot": 0,
+              "wait": -103,
+              "fade": 716,
+              "alpha": 178,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 22,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 689,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 47088,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 73,
+              "state": 64,
+              "slot": 0,
+              "wait": -111,
+              "fade": 708,
+              "alpha": 158,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 24,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 697,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 45520,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 75,
+              "state": 64,
+              "slot": 0,
+              "wait": -119,
+              "fade": 700,
+              "alpha": 138,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 26,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 705,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 43952,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 77,
+              "state": 64,
+              "slot": 0,
+              "wait": -127,
+              "fade": 692,
+              "alpha": 117,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 28,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 713,
+          "position": {
+            "x": -128.3482208251953,
+            "y": -350.0894775390625,
+            "z": 34.957889556884766
+          },
+          "yaw": 42384,
+          "animation": "trnl",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 79,
+              "state": 64,
+              "slot": 0,
+              "wait": -135,
+              "fade": 684,
+              "alpha": 97,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 30,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 721,
+          "position": {
+            "x": -128.09153747558594,
+            "y": -350.0894775390625,
+            "z": 34.709922790527344
+          },
+          "yaw": 40816,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 81,
+              "state": 64,
+              "slot": 0,
+              "wait": -143,
+              "fade": 676,
+              "alpha": 76,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 32,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 729,
+          "position": {
+            "x": -125.85627746582031,
+            "y": -350.0894775390625,
+            "z": 31.931188583374023
+          },
+          "yaw": 39248,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 83,
+              "state": 64,
+              "slot": 0,
+              "wait": -151,
+              "fade": 668,
+              "alpha": 56,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 34,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 737,
+          "position": {
+            "x": -122.11817932128906,
+            "y": -350.0894775390625,
+            "z": 25.579769134521484
+          },
+          "yaw": 37680,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 85,
+              "state": 64,
+              "slot": 0,
+              "wait": -159,
+              "fade": 660,
+              "alpha": 36,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 36,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 745,
+          "position": {
+            "x": -116.79571533203125,
+            "y": -350.0894775390625,
+            "z": 15.748729705810547
+          },
+          "yaw": 38464,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 87,
+              "state": 64,
+              "slot": 0,
+              "wait": -167,
+              "fade": 652,
+              "alpha": 15,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 38,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 753,
+          "position": {
+            "x": -109.19572448730469,
+            "y": -350.0894775390625,
+            "z": 4.806766033172607
+          },
+          "yaw": 39248,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 89,
+              "state": 64,
+              "slot": 0,
+              "wait": -175,
+              "fade": 644,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 40,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 761,
+          "position": {
+            "x": -101.43962097167969,
+            "y": -350.0894775390625,
+            "z": -6.028567790985107
+          },
+          "yaw": 39248,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 91,
+              "state": 64,
+              "slot": 0,
+              "wait": -183,
+              "fade": 636,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 42,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 769,
+          "position": {
+            "x": -93.68351745605469,
+            "y": -350.0894775390625,
+            "z": -16.86390495300293
+          },
+          "yaw": 39248,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 93,
+              "state": 64,
+              "slot": 0,
+              "wait": -191,
+              "fade": 628,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 44,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 777,
+          "position": {
+            "x": -85.92741394042969,
+            "y": -350.0894775390625,
+            "z": -27.69923210144043
+          },
+          "yaw": 39248,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 95,
+              "state": 64,
+              "slot": 0,
+              "wait": -199,
+              "fade": 620,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 46,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 785,
+          "position": {
+            "x": -78.43186950683594,
+            "y": -350.0894775390625,
+            "z": -38.710174560546875
+          },
+          "yaw": 38464,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 97,
+              "state": 64,
+              "slot": 0,
+              "wait": -207,
+              "fade": 612,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 48,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 793,
+          "position": {
+            "x": -71.51133728027344,
+            "y": -350.0894775390625,
+            "z": -50.09735107421875
+          },
+          "yaw": 38464,
+          "animation": "run",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 99,
+              "state": 64,
+              "slot": 0,
+              "wait": -215,
+              "fade": 604,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 50,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 801,
+          "position": {
+            "x": -66.13984680175781,
+            "y": -350.0894775390625,
+            "z": -58.93571472167969
+          },
+          "yaw": 38464,
+          "animation": "fire1m",
+          "health": 100,
+          "hits": 0,
+          "actors": [
+            {
+              "name": "KOWADLO",
+              "position": {
+                "x": -120.99681091308594,
+                "y": -350.0794677734375,
+                "z": 128.24159240722656
+              },
+              "motion": "kowadlo",
+              "frame": 0,
+              "state": 64,
+              "slot": 0,
+              "wait": -223,
+              "fade": 596,
+              "alpha": 0,
+              "attackPower": 0
+            },
+            {
+              "name": "SWINIA0",
+              "position": {
+                "x": -21.244985580444336,
+                "y": -350.0894775390625,
+                "z": -131.0087890625
+              },
+              "motion": "100t",
+              "frame": 52,
+              "state": 65,
+              "slot": 3,
+              "alpha": 255,
+              "attackPower": 0
+            }
+          ],
+          "requests": []
+        }
+      ],
+      "floorProbes": [
+        {
+          "x": -600,
+          "z": -500,
+          "y": -434.2556457519531,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -450,
+          "y": -434.3798828125,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -400,
+          "y": -434.5041198730469,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -350,
+          "y": -434.6283874511719,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -300,
+          "y": -434.75262451171875,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -250,
+          "y": -434.8768615722656,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -200,
+          "y": -435.0010986328125,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -150,
+          "y": -435.1253662109375,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -100,
+          "y": -435.2496032714844,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": -50,
+          "y": -435.37384033203125,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 0,
+          "y": -435.4258117675781,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 50,
+          "y": -435.4483642578125,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 100,
+          "y": -435.47088623046875,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 150,
+          "y": -435.4934387207031,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 200,
+          "y": -435.5159606933594,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 250,
+          "y": -435.53851318359375,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 300,
+          "y": -435.56103515625,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 350,
+          "y": -435.5835876464844,
+          "material": 0
+        },
+        {
+          "x": -600,
+          "z": 400,
+          "y": -435.6061096191406,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -500,
+          "y": -272.8252868652344,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -550,
+          "z": 400,
+          "y": -341.3312683105469,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -500,
+          "z": 400,
+          "y": -253.79220581054688,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -450,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -400,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -350,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -300,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -250,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -200,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -150,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -100,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": -50,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 0,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 50,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 100,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 150,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 200,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 250,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 300,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 350,
+          "z": 400,
+          "y": -254.59115600585938,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -450,
+          "y": -291.4687805175781,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -400,
+          "y": -295.7784423828125,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -350,
+          "y": -298.25390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -300,
+          "y": -250.91152954101562,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -250,
+          "y": -252.5366668701172,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -200,
+          "y": -254.155517578125,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -150,
+          "y": -259.9281005859375,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 400,
+          "z": 400,
+          "y": -296.1504211425781,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -500,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -450,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": -50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 0,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 50,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 100,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 150,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 200,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 250,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 300,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 350,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 450,
+          "z": 400,
+          "y": -350.0894775390625,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -500,
+          "y": -430.48089599609375,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -450,
+          "y": -430.6692810058594,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -400,
+          "y": -430.8576965332031,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -350,
+          "y": -431.0461120605469,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -300,
+          "y": -431.18572998046875,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -250,
+          "y": -430.80047607421875,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -200,
+          "y": -430.4151916503906,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -150,
+          "y": -430.0299072265625,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -100,
+          "y": -430.8217468261719,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": -50,
+          "y": -431.88604736328125,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 0,
+          "y": -432.95037841796875,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 50,
+          "y": -434.0146789550781,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 100,
+          "y": -435.0790100097656,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 150,
+          "y": -435.5382080078125,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 200,
+          "y": -434.4877014160156,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 250,
+          "y": -433.4371643066406,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 300,
+          "y": -432.38665771484375,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 350,
+          "y": -431.3361511230469,
+          "material": 0
+        },
+        {
+          "x": 500,
+          "z": 400,
+          "y": -430.2856140136719,
+          "material": 0
+        }
+      ],
+      "pendingBosses": [],
+      "pendingEnemies": []
+    }
+  ]
+}

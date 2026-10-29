@@ -1,0 +1,57 @@
+--- evidence/native/footprint-legal-motion-helper-attempt-a-20261026.py
++++ tools/native/review_footprint_legal_motion.py
+@@ -11,7 +11,6 @@
+ import itertools
+ import json
+ import re
+-import resource
+ import time
+ from pathlib import Path
+ 
+@@ -219,6 +218,12 @@
+     phase_prefixes.append({'resetWorldResidue': reset_tick, 'visits': events})
+ 
+ started = time.monotonic()
++def current_rss_mib():
++    # Linux ru_maxrss survives exec and can include the launching host's high
++    # water mark. Bound this process's actual resident pages instead.
++    status = Path('/proc/self/status').read_text()
++    return int(re.search(r'^VmRSS:\s+(\d+)\s+kB$', status, re.M)[1]) / 1024
++peak_observed_rss = current_rss_mib()
+ states, index, predecessors = [], {}, []
+ for delay in delays:
+     state = (enter, 0, enter, 1, 0, 0, 0, delay, 0, 0, 0)
+@@ -232,7 +237,9 @@
+     if time.monotonic() - started >= args.max_seconds:
+         reason = 'wall-time cap'
+         break
+-    if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 >= args.max_rss_mib:
++    if cursor % 100 == 0:
++        peak_observed_rss = max(peak_observed_rss, current_rss_mib())
++    if peak_observed_rss >= args.max_rss_mib:
+         reason = 'resident-memory cap'
+         break
+     state = states[cursor]
+@@ -310,7 +317,7 @@
+                'animationCacheStates': len(transition_cache), 'maxConsecutiveEmittingVisits': max_streak,
+                'candidateFound': candidate is not None, 'emittingStatesVisited': emission_visits,
+                'renewalStatesVisited': renewal_visits, 'elapsedSeconds': elapsed,
+-               'peakRssMiB': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
++               'peakObservedCurrentRssMiB': max(peak_observed_rss, current_rss_mib()),
+                'discoveryStateSha256': state_hash.hexdigest(), 'edgeStreamSha256': edge_hash.hexdigest()},
+     'controls': control_rows, 'frameCounts': design['frameCounts'],
+     'selectedRuleLines': [rule for rule in rules if rule['line'] in used_rules],
+@@ -326,7 +333,12 @@
+                'A positive path is only a candidate. Exact child scheduling, expiration, retained-slot reuse, a real RNG witness and a foreign producer require later separately designed replay.',
+                'No source defect or original-bug classification follows from a truncated search or merely from foreign-class coexistence.',
+                'The historical injected0/7 overflow fixture was neither used as a seed nor rerun.'],
+-    'failures': [], 'inputs': inputs,
++    'failures': [{'attempt': 'evidence/native/footprint-legal-motion-search-20261026.json',
++                  'sha256': sha('evidence/native/footprint-legal-motion-search-20261026.json'),
++                  'helperSnapshot': 'evidence/native/footprint-legal-motion-helper-attempt-a-20261026.py',
++                  'helperSha256': sha('evidence/native/footprint-legal-motion-helper-attempt-a-20261026.py'),
++                  'description': 'The initial run stopped before expanding any state: Linux ru_maxrss carried an inherited7092.96MiB high-water mark across exec. Only the memory observer changed to this process VmRSS; first output/helper are retained unchanged.'}],
++    'inputs': inputs,
+ }
+ with output.open('x') as handle:
+     json.dump(record, handle, indent=2)

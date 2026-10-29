@@ -1,0 +1,3 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0040682c GDI32.DLL::SetROP2
+0040682c	ff256cf34800	JMP dword ptr [0x0048f36c]

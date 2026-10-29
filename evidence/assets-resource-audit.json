@@ -1,0 +1,33 @@
+{
+  "scope": "Read-only audit of idle prop and particle renderers, asynchronous model/texture loading, scene teardown, and the five-entry browser resource report. No heap profiler or additional browser run.",
+  "findings": [],
+  "observations": {
+    "idleProps": "dispose removes each mesh, geometry/material registry entries, animation and lighting registrations. Partial model-load rejection disposes earlier models. OriginalScene.model checks abort/disposed again after texture completion before allocating geometry.",
+    "particles": "Weather/flames/ballistics/player/teleport renderers release each live geometry/material on removal and dispose. Shared original textures/source meshes belong to the scene registry. Electricity and lasers also delete own-registry entries on removal.",
+    "asyncTextures": "Texture completion after scene disposal explicitly disposes the late texture; no renderer upload occurs for the unloaded scene. Texture network decoding itself is not canceled by Three TextureLoader.",
+    "cpuCaches": "Model quaternion cache is a WeakMap. Audio decoded-buffer cache is intentionally reused and remained69 in the supplied browser capture.",
+    "renderCounters": "Five gameplay samples had202 geometries throughout;43..46 textures at differing ticks137..152. Animated pickup textures are loaded up front but uploaded lazily per visible .at frame. These differing active-scene counts alone do not establish a leak.",
+    "recommendedEvidence": "Compare counters immediately after Back to Map, which disposes the whole Three scene. Parent has changed its test to assert0 geometry/0 texture/0 voices and stable decoded-buffer cache."
+  },
+  "reviewed": [
+    "src/player-idle-visuals.js",
+    "src/scene.js",
+    "src/main.js",
+    "src/weather-visuals.js",
+    "src/flame-visuals.js",
+    "src/ballistic-hazard-visuals.js",
+    "src/teleport-visuals.js",
+    "src/player-particle-visuals.js",
+    "src/snowboard-particle-visuals.js",
+    "src/electricity-visuals.js",
+    "src/laser-visuals.js",
+    "src/explosion-particle-visuals.js",
+    "src/bonus-visuals.js",
+    "src/texture-animation.js"
+  ],
+  "evidence": [
+    "tests/player-idle-visuals.test.js",
+    "evidence/particle-render-visibility-test-run.txt",
+    "evidence/browser/gameplay-load-resources.json"
+  ]
+}

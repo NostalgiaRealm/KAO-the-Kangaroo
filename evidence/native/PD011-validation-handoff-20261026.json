@@ -1,0 +1,79 @@
+{
+  "scope": "PD011 source/table/normal-color arithmetic correction; no pose/camera/matrix transform change, no build/runtime by this agent",
+  "files": {
+    "src/model-lighting.js": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+    "tests/model-lighting.test.js": "c33e6edf13d752137a2cdc30beebf957d213f58ce4c7cfa9e7936356d17f164b",
+    "tests/model-lighting-precision.test.js": "c066e9ad22a15bc2b38bd34b46b61fd6098ee60fed951a98a583c3c9704a867b",
+    "evidence/native/PD011-before-20261026.json": "dc2ce2dc408990c290f9b8afe33179ea675d2284e71cd0463d30b807610554a1",
+    "evidence/native/PD011-focused-tests-20261026.txt": "c78b194b6a1f10275b0d8b00bd8d4759601bb41bb2aadd7485a4a61614ee2976",
+    "evidence/native/model-lighting-arithmetic-original-20261026.json": "611cd372598f57fd4332b706ef140612cccb6895dd89a0b043ce5e43bdfcae38",
+    "evidence/native/model-lighting-arithmetic-comparison-20261026.json": "9ba3e324fe061723896a8f243bac91f5db5961c28ec3951e0abfac689ff7274b",
+    "evidence/native/model-lighting-precision-diagnostic-20261026.json": "651850b6303f3a04f6cd95d56ae5c81efd9810601b5cedf7deb065d2ffe1ced4",
+    "evidence/native/model-lighting-transformed-original-20261026.json": "9b78a176deb9e6ffd092ac35f118c600637529951e99d84814def13f7f209314",
+    "evidence/native/model-lighting-transformed-comparison-20261026.json": "e44c24c221fafe2cd301caa0a41f4b0277f22a597dfdcfbb1f2e2a46d0b0f735",
+    "evidence/native/model-lighting-live-table-comparison-20261026.json": "9642a6e6a9d646c93b532b736f1c7989efcac558bb7b309c37e91b764def1e9a",
+    "evidence/native/model-lighting-table-probes-original-20261026.json": "859210c7aea1f063b4ae43f43c712df7778abd446c2e4220cfafefbfccdaa44d",
+    "evidence/native/model-lighting-byte-boundaries-original-20261026.json": "f2dd673a5ee5bba81e375db07ee912f4a6da144305c57a64de603076493806f8",
+    "evidence/reference/keyed-renderer32-lighttable-20261026-a/model-light-table.bin": "a14cbb1a7d77752333687034efa417c2029f7d23f4c72d69609b910438268884",
+    "evidence/reference/keyed-renderer32-lighttable-20261026-a/report.json": "dd8825ac5d867433d2c9c3603b66ef362e45f9f0ca7da8b42d08fdef7856d529",
+    "tools/native/review_model_lighting.py": "e5d02740b5e6ee9fcec11f0b8ab0463df3ebfe4ba8fbf7f0c6dd395e4b7a97ec",
+    "tools/native/review_model_lighting_transforms.py": "9111ff5ba01ffcf745f2eb9474236a3afd8894b6e3ad6ddb10345cc40ab933a2",
+    "tools/native/review_model_lighting_table_probes.py": "5d8c01659af748ba68f929cc54f50d689114b1809039de704af753bcb6172886",
+    "tools/native/review_model_lighting_byte_boundaries.py": "8a47c768499267d8bf1cd5d3beedd8fd904d89b362ab99f7e70b36474e9c65e4",
+    "tools/compare_model_lighting_arithmetic.mjs": "c2dcdebd5fb66c60fadb15979a6da53f5f03c9de3b099629350d19a76cd92bfb",
+    "tools/analyze_model_lighting_precision.mjs": "527bf72ed0a498f1f2eea3c9aa2cced0c5cf9da7ab6e9cc3f43443d99df49575",
+    "tools/compare_model_lighting_transforms.mjs": "a6cd92e2386a081d17d59b81d9a14f27df7790b29bdbba838457030a3a6d3a8c",
+    "tools/compare_model_shade_table.mjs": "a73f1e5530122f0b031eca2212d5127cc1fe34d6e7082e28ef81ba0a2f822021"
+  },
+  "finalMathBlocksSha256": "b976dd8e1945d96859cf8f02d0107128c8f79bd6a32056674514d705cbfa5113",
+  "concurrentSourceOwnership": "model-lighting.js contains separate PD009 import/key shader hook changes; PD011 owns only table/nativeNormalIntensity/nativeModelColors math blocks",
+  "checks": {
+    "command": "node --test tests/model-lighting-precision.test.js tests/model-lighting.test.js",
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "newTests": 22,
+    "existingTests": 4,
+    "originalNormalInputs": 764,
+    "liveTableValidBins": 505,
+    "wholeModelCases": 20,
+    "wholeModelVertices": 4332,
+    "sourcePreservationAndDisplayDuplication": true
+  },
+  "liveTable": {
+    "address": "00521954",
+    "bytes": 2048,
+    "initializedGuard": 1,
+    "validIndices": [
+      -252,
+      252
+    ],
+    "liveVsOriginalPC24DifferentEntries": 0,
+    "liveVsOriginalPC53DifferentEntries": 93,
+    "liveVsOriginalPC64DifferentEntries": 93,
+    "instructionFormulaDifferentEntriesOf512": 0,
+    "previousPortFormulaDifferentEntriesOf512": 82,
+    "captureOwnership": "root owned menu-only32-bit capture and restored originals/clone/links; source math agent read report/bin only"
+  },
+  "nativeEvidence": {
+    "inputSha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "table": "004102e7..00410336 and004b3070/004b308d CRTacos",
+    "faceNormals": "004155df..00415700 and00418100 reciprocal sqrt",
+    "normalIndex": "0041571f..00415773",
+    "byteConversion": "00415788..004157fe; FISTP nearest-even after exact0.5 subtraction",
+    "degenerate": "00415803 writes0xff000000 opaque black"
+  },
+  "baselineScope": {
+    "controlledNormalTableIndexDifferences": 234,
+    "controlledNormalRGBADifferences": 115,
+    "sampledShippedIdentityAndTransformedDisplayedByteDifferences": 0,
+    "normalComponentsDifferEvenWhereQuantizedRGBMatches": true,
+    "historicalComparisonNaming": "currentFormula/current source fields in pre-correction evidence denote the pre-PD011 implementation bound by that artifact."
+  },
+  "rejectedDraft": "model-lighting-live-table-comparison-invalid-port-formula-20261026.json is retained but excluded: manually transcribed prior formula had a parenthesis error; final comparison corrects it. Native/proposed bit comparisons were unaffected.",
+  "limitations": [
+    "No full-scene visual parity claim; actual normal/camera pose pipeline is not compared by these controlled identity inputs.",
+    "Position transformation remains the previous implementation, outside demonstrated precision scope.",
+    "Source arithmetic uses measured gameplay/render PC24 and a table that matches the bounded live capture; this is not a direct observation of the table initializer control word."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "method": "GDB attach, hardware execute breakpoint, continue to original native instruction, read x87 registers, detach. No software breakpoint or register writes. Debugger stops perturb wall time; these captures are precision evidence, not timing traces.",
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "pid": 187442,
+  "gameplayControlWord": "0x007f",
+  "precisionBits": 24,
+  "rounding": "nearest/even",
+  "exceptions": "all masked",
+  "records": [
+    {
+      "location": "menu main-loop timer",
+      "breakpoint": "0x004a4c90",
+      "fpcw": "0x7f",
+      "tick": null,
+      "evidence": "evidence/reference/fpu-timer.txt"
+    },
+    {
+      "location": "gameplay player update",
+      "breakpoint": "0x0046a7b0",
+      "fpcw": "0x7f",
+      "tick": 7843,
+      "evidence": "evidence/reference/fpu-player-update.txt"
+    },
+    {
+      "location": "gameplay collision",
+      "breakpoint": "0x00423820",
+      "fpcw": "0x7f",
+      "tick": 8943,
+      "evidence": "evidence/reference/fpu-collision.txt"
+    },
+    {
+      "location": "gameplay particle manager",
+      "breakpoint": "0x00477270",
+      "fpcw": "0x7f",
+      "tick": 8955,
+      "evidence": "evidence/reference/fpu-particle-manager.txt"
+    }
+  ],
+  "hostStateCounterexample": "fpu-attach.txt stops in Linux __kernel_vsyscall with0x037f. Wine host state must not be mistaken for the native guest control word.",
+  "sineTable": {
+    "address": "0x628c7c",
+    "floatCount": 10240,
+    "liveSha256": "9b7e3d537cafbc7e5e13d1484e337bcd9395f797c9069363d311e854f1ba3703",
+    "matchingInitializerControlWords": [
+      "0x027f",
+      "0x037f"
+    ],
+    "nonmatchingInitializer": "0x007f",
+    "nonmatchingEntries": 4906,
+    "evidence": "native-sine-table-comparison.json"
+  },
+  "cleanup": "fpu-runtime-cleanup.json"
+}

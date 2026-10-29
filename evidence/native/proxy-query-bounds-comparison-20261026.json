@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "scope": "Actual production TriangleWorld/nativeSphereQuery on unchanged retained original geometry and planes. Only separately constructed owner bounds differ between the two controlled worlds. Canonical PD016 endpoint helper is compared with two newly captured native endpoint poses.",
+  "endpointComparisons": [
+    {
+      "frame": 0,
+      "vertexCount": 20,
+      "verticesExactlyMatchOriginal": true,
+      "rawBoundsMatch": true,
+      "roundedBoundsMatch": true
+    },
+    {
+      "frame": 1,
+      "vertexCount": 20,
+      "verticesExactlyMatchOriginal": true,
+      "rawBoundsMatch": true,
+      "roundedBoundsMatch": true
+    }
+  ],
+  "queries": [
+    {
+      "name": "inside-1",
+      "preparedPosition": [
+        -358.1233215332031,
+        -667.1394653320312,
+        1486.4134521484375
+      ],
+      "radius": 16,
+      "original": {
+        "contactCount": 1,
+        "faces": [
+          11
+        ],
+        "originalPoseCallbackCount": 1
+      },
+      "production": {
+        "currentInstantaneous": {
+          "contactCount": 1,
+          "faces": [
+            11
+          ]
+        },
+        "candidateNativeOwnerBounds": {
+          "contactCount": 1,
+          "faces": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "inside-ulp",
+      "preparedPosition": [
+        -358.1233215332031,
+        -666.1395263671875,
+        1486.4134521484375
+      ],
+      "radius": 16,
+      "original": {
+        "contactCount": 1,
+        "faces": [
+          11
+        ],
+        "originalPoseCallbackCount": 1
+      },
+      "production": {
+        "currentInstantaneous": {
+          "contactCount": 1,
+          "faces": [
+            11
+          ]
+        },
+        "candidateNativeOwnerBounds": {
+          "contactCount": 1,
+          "faces": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "tangent",
+      "preparedPosition": [
+        -358.1233215332031,
+        -666.1394653320312,
+        1486.4134521484375
+      ],
+      "radius": 16,
+      "original": {
+        "contactCount": 1,
+        "faces": [
+          11
+        ],
+        "originalPoseCallbackCount": 1
+      },
+      "production": {
+        "currentInstantaneous": {
+          "contactCount": 0,
+          "faces": []
+        },
+        "candidateNativeOwnerBounds": {
+          "contactCount": 1,
+          "faces": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "outside-ulp",
+      "preparedPosition": [
+        -358.1233215332031,
+        -666.139404296875,
+        1486.4134521484375
+      ],
+      "radius": 16,
+      "original": {
+        "contactCount": 0,
+        "faces": [],
+        "originalPoseCallbackCount": 1
+      },
+      "production": {
+        "currentInstantaneous": {
+          "contactCount": 0,
+          "faces": []
+        },
+        "candidateNativeOwnerBounds": {
+          "contactCount": 0,
+          "faces": []
+        }
+      }
+    },
+    {
+      "name": "outside-1",
+      "preparedPosition": [
+        -358.1233215332031,
+        -665.1394653320312,
+        1486.4134521484375
+      ],
+      "radius": 16,
+      "original": {
+        "contactCount": 0,
+        "faces": [],
+        "originalPoseCallbackCount": 0
+      },
+      "production": {
+        "currentInstantaneous": {
+          "contactCount": 0,
+          "faces": []
+        },
+        "candidateNativeOwnerBounds": {
+          "contactCount": 0,
+          "faces": []
+        }
+      }
+    }
+  ],
+  "currentMatchesNative": false,
+  "candidateOwnerBoundsMatchesNative": true,
+  "inputs": {
+    "evidence/native/proxy-query-bounds-original-20261026-b.json": "91158fa694e010672f5fd265799183e3bcf1dc20065bf76f5f138d7d04c0dae5",
+    "evidence/native/proxy-collision-planes-original-20261026.json": "5ee0f139a4a182a8d452f9659dff56bfc67a9363f3922ef306358da59e4fedfc",
+    "public/assets/models/objects/obr_klad.snw/output.bin.json": "ceb316fcc1ebaf06c562faa623b28f611577d84bba51cdd39a3dc019ed5ddc2d",
+    "src/proxy-collision.js": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7",
+    "src/proxy-world-pose.js": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493",
+    "src/proxy-animation.js": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d",
+    "src/game/player-support.js": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc",
+    "src/game/collision.js": "c484dbdf2e4570735dacc760c9bf5f36d3c5405d2a7066ca39dedb312e790694",
+    "src/game/native-camera-collision.js": "730a7eddf14b4bd3733caf08db20c41e71a7593db4eea891bc86e96ba202fbeb",
+    "src/proxy-collision-plane.js": "0e83db1b8a8aacefe7ccc8fa7cd47e8a170479a72f97bd42c3b7aa47944e7fd8",
+    "tools/analyze_proxy_query_bounds.mjs": "4efde64c50be72bddea84b957ad1ebc99d97e8cf421cd2a0f4a5887f782199a0"
+  },
+  "limitations": [
+    "One original Level8 bridge and five controlled sphere queries, not observed player contact.",
+    "Candidate bounds are supplied from original evidence; no product bound-cache implementation exists yet.",
+    "No floor-query, ray, camera route, visibility, sound, browser, Wine or campaign outcome."
+  ]
+}

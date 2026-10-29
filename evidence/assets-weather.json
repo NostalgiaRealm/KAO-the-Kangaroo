@@ -1,0 +1,60 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "sourceFileEmitterRecords": {
+    "rain": 2,
+    "snow": 15,
+    "waterfall": 21
+  },
+  "runtimeSceneEmitters": {
+    "rain": 2,
+    "snow": 15,
+    "waterfall": 20
+  },
+  "inventoryNote": "The additional waterfall source record belongs to an unused movie temporary particle file, outside the runtime scene inventory.",
+  "source": {
+    "rain": [
+      "00479c10",
+      "004796a0",
+      "00479950"
+    ],
+    "rainSplash": [
+      "0047a180",
+      "00479e40",
+      "00479f70"
+    ],
+    "snow": [
+      "0047a8c0",
+      "0047a390",
+      "0047a660"
+    ],
+    "waterfall": [
+      "00477a10 case9",
+      "0047d260",
+      "0047cd00",
+      "0047ceb0"
+    ],
+    "particleCosineInitialization": "00475a20 called at00451b1c during scene loading",
+    "billboardRendering": "004973e0",
+    "soundBox": "0049e790"
+  },
+  "textures": [
+    "particle/snow.bmp",
+    "particle/smoke.bmp",
+    "particle/okr2.bmp"
+  ],
+  "audio": "engine/deszcz",
+  "simulation": "Original PC24 constructor/initializer/update/RNG/CRT instructions executed in tools/native/emulate_weather.py; allocator, rendering, floor and sound boundaries captured. Ten fixture cases, including native rain splash construction and destruction.",
+  "coordinates": "Particles retain native Y-up coordinates. Floor and renderer interfaces reflect Z into prepared coordinates.",
+  "timing": "Rain is an always-active render-batch group; its elapsed accumulator is fixed to4 logical ticks by the browser scheduler. Snow, waterfall and rain splashes are ordinary simulation-phase groups. Rain-created splashes enter the following simulation phase.",
+  "validation": "Fourteen tests cover10 original cases, scheduler metadata, original floor mask1 with above0, sound bounds, shared RNG/checkpoint replay, renderer states and cleanup.",
+  "limits": [
+    "Position comparisons allow2e-5 absolute or2e-7 relative error; integer fields and RNG compare exactly.",
+    "The original line rasterization and whole-scene screenshots have not been independently compared.",
+    "The internal renderer kind100 denotes a rain splash adapter; it is not an original named particle class."
+  ],
+  "particleCosineTable": {
+    "live": "evidence/reference/native-particle-cosine-table.bin",
+    "comparison": "evidence/reference/native-particle-cosine-comparison.json",
+    "initializer": "00475a20 under007f matches all2048 entries exactly;027f/037f differ1159 entries"
+  }
+}

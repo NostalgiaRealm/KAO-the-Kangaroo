@@ -1,0 +1,14 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 0043ec60 FUN_0043ec60
+ * Signature and identifiers may be inferred. Body: 0043ec60-0043ec89
+ * Decompiler message: 
+ */
+
+undefined4 FUN_0043ec60(undefined4 param_1,int param_2)
+
+{
+  func_0x00401721((float)param_2,1);
+  thunk_FUN_00426e90(s_vCameraDist__i__004d1d8c,param_2);
+  return 1;
+}
+

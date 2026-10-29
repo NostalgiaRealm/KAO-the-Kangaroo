@@ -1,0 +1,44 @@
+--- a/src/object-motion.js
++++ b/src/object-motion.js
+@@ -19,18 +19,33 @@
+   return {a,b,index,duration};
+ }
+ 
+-export function sampleTrackPosition(track,frame,quarter=0) {
++const f=Math.fround;
++function nativeTranslationEase(t,easeOut=0,easeIn=0){
++  easeOut=f(easeOut);easeIn=f(easeIn);const total=f(easeOut+easeIn);
++  if(!total)return t;
++  if(total>1){easeOut=f(easeOut/total);easeIn=f(easeIn/total);}
++  const factor=f(1/f(f(2-easeOut)-easeIn));
++  if(t<easeOut)return f(f(f(factor/easeOut)*t)*t);
++  if(t<f(1-easeIn))return f(f(f(t+t)-easeOut)*factor);
++  const left=f(1-t);return f(1-f(f(f(factor/easeIn)*left)*left));
++}
++export function sampleTrackPosition(track,frame,quarter=0){
+   const keys=track.positionKeys;
+   if(!keys?.length)throw new TypeError('Track has no translation keys');
+-  const {a,b,duration}=segment(keys,frame,track.frameCount,track.loop);
+-  if(a===b || track.positionMode===2 || (frame===a.frame && quarter===0))return [...a.position];
+-  const time=(frame-a.frame+quarter/4)/duration;
+-  if(track.positionMode===0){const t=nativeEase(time,a.easeOut,b.easeIn);return a.position.map((v,i)=>v*(1-t)+b.position[i]*t);}
++  let index=0;while(index+1<keys.length&&keys[index+1].frame<=frame)index++;
++  const a=keys[index],b=keys[index+1]||(track.loop?keys[0]:a);
++  const duration=index+1<keys.length?b.frame-a.frame:track.frameCount-a.frame;
++  if(a===b||track.positionMode===2||(frame===a.frame&&quarter===0))return a.position.map(f);
++  const time=f(((frame-a.frame)*4+quarter)/(duration*4));
++  if(track.positionMode===0){const t=nativeTranslationEase(time,a.easeOut,b.easeIn),left=f(1-t);
++    return a.position.map((v,i)=>f(f(f(v)*left)+f(f(b.position[i])*t)));}
+   if(track.positionMode!==1)throw new TypeError(`Unsupported position interpolation${track.positionMode}`);
+-  // Native TCB position path uses direct time; ease fields apply to linear mode.
+-  const t2=time*time,t3=t2*time,h0=2*t3-3*t2+1,h1=3*t2-2*t3,h2=t3-2*t2+time,h3=t3-t2;
+-  return a.position.map((v,i)=>h0*v+h1*b.position[i]+h2*a.outgoing[i]+h3*b.incoming[i]);
++  const t2=f(time*time),t3=f(t2*time),twice=f(t3+t3),thrice=f(t2*3);
++  const h0=f(f(twice-thrice)+1),h1=f(thrice-twice),h2=f(f(t3-f(t2+t2))+time),h3=f(t3-t2);
++  //44fc5c..44fc85 accumulates outgoing,incoming,destination,source in that order.
++  return a.position.map((v,i)=>f(f(f(f(h2*f(a.outgoing[i]))+f(h3*f(b.incoming[i])))+f(h1*f(b.position[i])))+f(h0*f(v))));
+ }
++
+ 
+ function multiply(a,b){return [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];}
+ function axisAngle(key,fraction=1){const half=key.angleDegrees*0.017453293005625408*fraction*0.5,s=Math.sin(half);return [...key.axisRaw.map(v=>v*s),Math.cos(half)];}

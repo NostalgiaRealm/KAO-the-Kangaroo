@@ -1,0 +1,134 @@
+{
+  "scope": "Separate original32bit and browser trusted-input runs near the same Level2 first-stump gap, not synchronized trajectory equality. Both start from the genuine earned Level1 campaign save. Native capture reads process memory without writes.",
+  "oldBrowserFailure": {
+    "bundle": "index-Z6p9_Ly9.js",
+    "trace": "evidence/browser/earned-level02.json",
+    "lastState": {
+      "x": 565.6687622070312,
+      "y": -2574368.75,
+      "z": 1509.7318115234375,
+      "yawUnits": 45048,
+      "animation": "fly",
+      "frame": 3,
+      "health": 100,
+      "coins": 59,
+      "gloves": 0,
+      "lives": 3,
+      "checkpoints": 0,
+      "deathTicks": 0
+    }
+  },
+  "native": {
+    "capture": "evidence/reference/level02-fall-recovery.json",
+    "firstPositiveCounter": {
+      "tick": 11477,
+      "position": [
+        563.21484375,
+        -883.5595703125,
+        -1496.7769775390625
+      ],
+      "yaw": 31848,
+      "health": 100,
+      "lives": 3,
+      "coins": 56,
+      "fallCounter": 4,
+      "grounded": 0,
+      "floorPlaneD": 65536.0,
+      "floorHit": 0,
+      "gameplay": 1,
+      "sourceAnimation": 7,
+      "sourceFrame": 4,
+      "subTick": 2,
+      "held": [],
+      "wallSeconds": 0.1560025949984265
+    },
+    "maxObservedCounter": 504,
+    "lowestObservedY": -33218.73046875,
+    "firstObservedRestoredPose": {
+      "tick": 9204,
+      "position": [
+        499.9509582519531,
+        -338.4457092285156,
+        -1749.68896484375
+      ],
+      "yaw": 39688,
+      "health": 100,
+      "lives": 2,
+      "coins": 56,
+      "fallCounter": 0,
+      "grounded": 0,
+      "floorPlaneD": 0.0,
+      "floorHit": 0,
+      "gameplay": 1,
+      "sourceAnimation": 0,
+      "sourceFrame": 0,
+      "subTick": 0,
+      "held": [],
+      "wallSeconds": 4.189414991999001
+    }
+  },
+  "fixedBrowser": {
+    "bundle": "index-Sz0-0Ekm.js",
+    "trace": "evidence/browser/earned-level02-fallfixed.json",
+    "firstPositiveCounter": {
+      "wall": 1792710938745,
+      "tick": 9601,
+      "mode": "playing",
+      "scene": "level.02",
+      "state": {
+        "x": 565.8245239257812,
+        "y": -929.2579956054688,
+        "z": 1514.246826171875,
+        "yawUnits": 32504,
+        "animation": "jmp4",
+        "frame": 4,
+        "health": 100,
+        "coins": 57,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 8
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 7404
+      }
+    },
+    "maxCounterFirstFall": 500,
+    "firstObservedRespawn": {
+      "wall": 1792710942727,
+      "tick": 7405,
+      "mode": "playing",
+      "scene": "level.02",
+      "state": {
+        "x": 499.0793151855469,
+        "y": -338.6210021972656,
+        "z": 1746.53173828125,
+        "yawUnits": 39560,
+        "animation": "enter",
+        "frame": 4,
+        "health": 100,
+        "coins": 57,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 7405,
+        "suspended": false,
+        "checkpointTick": 7404
+      }
+    }
+  },
+  "bounds": {
+    "source": "evidence/reference/level02-fall-owner-bounds.json",
+    "radius": 600,
+    "deepestNearbyMinY": -845.3935546875,
+    "owner": "detach3"
+  },
+  "conclusion": "Both original and corrected browser preserve health100 during abyss fall, decrement life and restore checkpoint position through entry animation. Native source thresholdcounter>500 and nearby-owner predicate match bounded instructionfixtures. Sampling is non-atomic and skips some individual ticks."
+}

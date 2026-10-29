@@ -1,0 +1,50 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0047bd20 FUN_0047bd20
+0047bd20	83ec08	SUB ESP,0x8
+0047bd23	8b442410	MOV EAX,dword ptr [ESP + 0x10]
+0047bd27	56	PUSH ESI
+0047bd28	8b742410	MOV ESI,dword ptr [ESP + 0x10]
+0047bd2c	33c9	XOR ECX,ECX
+0047bd2e	57	PUSH EDI
+0047bd2f	894c240c	MOV dword ptr [ESP + 0xc],ECX
+0047bd33	894e48	MOV dword ptr [ESI + 0x48],ECX
+0047bd36	8b10	MOV EDX,dword ptr [EAX]
+0047bd38	8916	MOV dword ptr [ESI],EDX
+0047bd3a	8b5004	MOV EDX,dword ptr [EAX + 0x4]
+0047bd3d	895604	MOV dword ptr [ESI + 0x4],EDX
+0047bd40	8b5008	MOV EDX,dword ptr [EAX + 0x8]
+0047bd43	895608	MOV dword ptr [ESI + 0x8],EDX
+0047bd46	8d7e0c	LEA EDI,[ESI + 0xc]
+0047bd49	33d2	XOR EDX,EDX
+0047bd4b	8917	MOV dword ptr [EDI],EDX
+0047bd4d	895704	MOV dword ptr [EDI + 0x4],EDX
+0047bd50	895708	MOV dword ptr [EDI + 0x8],EDX
+0047bd53	8d7e18	LEA EDI,[ESI + 0x18]
+0047bd56	895618	MOV dword ptr [ESI + 0x18],EDX
+0047bd59	895704	MOV dword ptr [EDI + 0x4],EDX
+0047bd5c	895708	MOV dword ptr [EDI + 0x8],EDX
+0047bd5f	8b5034	MOV EDX,dword ptr [EAX + 0x34]
+0047bd62	8b4e54	MOV ECX,dword ptr [ESI + 0x54]
+0047bd65	89542408	MOV dword ptr [ESP + 0x8],EDX
+0047bd69	df6c2408	FILD qword ptr [ESP + 0x8]
+0047bd6d	83f9ff	CMP ECX,-0x1
+0047bd70	d95e3c	FSTP float ptr [ESI + 0x3c]
+0047bd73	7537	JNZ 0x0047bdac
+0047bd75	d94604	FLD float ptr [ESI + 0x4]
+0047bd78	d805f8744c00	FADD float ptr [0x004c74f8]
+0047bd7e	c7465801000000	MOV dword ptr [ESI + 0x58],0x1
+0047bd85	d95e04	FSTP float ptr [ESI + 0x4]
+0047bd88	8b0d0ccc5800	MOV ECX,dword ptr [0x0058cc0c]
+0047bd8e	8b504c	MOV EDX,dword ptr [EAX + 0x4c]
+0047bd91	51	PUSH ECX
+0047bd92	52	PUSH EDX
+0047bd93	e8e56bf8ff	CALL 0x0040297d
+0047bd98	894654	MOV dword ptr [ESI + 0x54],EAX
+0047bd9b	c74034ffffff0f	MOV dword ptr [EAX + 0x34],0xfffffff
+0047bda2	8b4654	MOV EAX,dword ptr [ESI + 0x54]
+0047bda5	83c408	ADD ESP,0x8
+0047bda8	c6403e01	MOV byte ptr [EAX + 0x3e],0x1
+0047bdac	5f	POP EDI
+0047bdad	5e	POP ESI
+0047bdae	83c408	ADD ESP,0x8
+0047bdb1	c3	RET

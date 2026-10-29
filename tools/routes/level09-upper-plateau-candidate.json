@@ -1,0 +1,60 @@
+{
+  "scope": "One bounded ordinary eastern-slope climb from actual checkpoint2072/paused2088 onBJ. Supported grounded alignment and run-up precede72tick jump request; stop on landing before TNT. Pending CPU/live outcome; no state/counter override.",
+  "scene": "level.09",
+  "sourceBundle": "index-BJtlFwMf.js",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "stopOnDamage": true,
+    "minimumY": -1500
+  },
+  "sections": {
+    "lower-bank-to-ten-coin": [
+      {
+        "kind": "walk",
+        "target": [
+          -2850,
+          6170
+        ],
+        "radius": 12,
+        "maxTicks": 700
+      },
+      {
+        "kind": "face",
+        "target": [
+          -2667,
+          5897
+        ],
+        "tolerance": 650,
+        "maxTicks": 300
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -2788,
+          6076
+        ],
+        "radius": 8,
+        "maxTicks": 400
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -2667,
+          5897
+        ],
+        "radius": 14,
+        "maxTicks": 650,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

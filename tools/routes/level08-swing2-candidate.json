@@ -1,0 +1,89 @@
+{
+  "scope": "One frozen0u source-state candidate through kolyska0 from actual25851. Reaches supported exit with one modeled20damage contact at26087; no damage-free claim. Driver retains damage guard, so actual contact stops for an observed continuation rather than silently accepting lower health.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-667916c4.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused25851,80health317coins3lives,CP2492.",
+    "Expected modeled contact on final run at10555/7376; capture actual state if guard stops, then decide ordinary continuation. No runtime operand override."
+  ],
+  "sections": {
+    "swing2-to-supported-exit": [
+      {
+        "kind": "walk",
+        "target": [
+          10230,
+          7495
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10520,
+          7390
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10700,
+          7315
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-swing2-approach-state.json",
+    "level08-course1-retry1-swing2-approach-planning-state.json",
+    "level08-continuation-retry1-swing2-approach-swing2jump-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 26361,
+    "position": {
+      "x": 10684.5634765625,
+      "y": -69.00885772705078,
+      "z": 7323.0859375
+    },
+    "health": 60,
+    "fallTicks": 0,
+    "coins": 319,
+    "lives": 3,
+    "damage": [
+      {
+        "tick": 26087,
+        "health": 60,
+        "position": {
+          "x": 10554.658203125,
+          "y": -72.22550964355469,
+          "z": 7375.7626953125
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "scope": "Unplayed CPU-only Level6 opening candidate. Uses ordinary walk/jump/attack/wait commands; never injects state. Source simulation evidence level06-opening-candidates-avoid-punch-jump--1850.json reaches the grate with100 health in one hypothetical run, not an earned or native parity claim. Browser latency and actual scene state must be observed.",
+  "preconditions": [
+    "Actual scene level.06 entered through normal progression.",
+    "Player alive at authored spawn, original enter animation finished to stop.",
+    "Resume with trusted UI before this section; commands assume ordinary unpaused play.",
+    "Inspect actual positions and health; abort on failure rather than replacing engine state."
+  ],
+  "sections": {
+    "opening-to-grate": [
+      {
+        "kind": "walk",
+        "target": [
+          -2650,
+          600
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -2500,
+          500
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -2050,
+          450
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 200
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -2050,
+          600
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -1850,
+          650
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 160
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -1180,
+          650
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true,
+        "jump": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -800,
+          750
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -650,
+          800
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -400,
+          800
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -200,
+          750
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          0,
+          700
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          220,
+          570
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          430,
+          450
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true,
+        "jump": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          600,
+          250
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true,
+        "jump": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          550,
+          0
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true,
+        "jump": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          550,
+          -350
+        ],
+        "radius": 18,
+        "maxTicks": 900,
+        "requireTarget": true,
+        "jump": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 100,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "expectedSurveyEndpoint": {
+    "position": [
+      548.916,
+      1808,
+      -339.051
+    ],
+    "health": 100,
+    "grateFrame": 19,
+    "kula1Frame": 0
+  },
+  "next": "Do not continue south blindly: zone_kula starts lethal rolling boulders; timed barriers and gaps need a separate candidate/live observation."
+}

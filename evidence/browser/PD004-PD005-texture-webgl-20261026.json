@@ -1,0 +1,351 @@
+{
+  "scope": "Isolated WebGL sampling/component comparison, not original GPU screenshot parity or full campaign validation.",
+  "records": [
+    {
+      "name": "Byte-linear midpoint",
+      "scope": "production standard material",
+      "actual": [
+        128,
+        128,
+        128
+      ],
+      "expected": [
+        127.5,
+        127.5,
+        127.75
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.5,
+      "passed": true
+    },
+    {
+      "name": "Previous sRGB midpoint",
+      "scope": "production standard material",
+      "actual": [
+        188,
+        188,
+        161
+      ],
+      "expected": null,
+      "tolerance": 1,
+      "maxChannelDifference": null,
+      "passed": true
+    },
+    {
+      "name": "Byte-linear vertex tint",
+      "scope": "production standard material",
+      "actual": [
+        64,
+        32,
+        128
+      ],
+      "expected": [
+        63.75,
+        31.875,
+        127.75
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.25,
+      "passed": true
+    },
+    {
+      "name": "Material clone",
+      "scope": "production standard material",
+      "actual": [
+        128,
+        128,
+        128
+      ],
+      "expected": [
+        127.5,
+        127.5,
+        127.75
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.5,
+      "passed": true
+    },
+    {
+      "name": "Explicit point owner override",
+      "scope": "production standard material",
+      "actual": [
+        255,
+        0,
+        128
+      ],
+      "expected": [
+        255,
+        0,
+        128
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0,
+      "passed": true
+    },
+    {
+      "name": "Previous uniform tint control",
+      "scope": "production standard material",
+      "actual": [
+        128,
+        0,
+        61
+      ],
+      "expected": null,
+      "tolerance": 1,
+      "maxChannelDifference": null,
+      "passed": true
+    },
+    {
+      "name": "Preserved uniform tint",
+      "scope": "production standard material",
+      "actual": [
+        128,
+        0,
+        61
+      ],
+      "expected": [
+        128,
+        0,
+        61
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0,
+      "passed": true
+    },
+    {
+      "name": "Single-level minification",
+      "scope": "production standard material",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0,
+      "passed": true
+    },
+    {
+      "name": "Previous mip minification",
+      "scope": "production standard material",
+      "actual": [
+        188,
+        188,
+        161
+      ],
+      "expected": null,
+      "tolerance": 1,
+      "maxChannelDifference": null,
+      "passed": true
+    },
+    {
+      "name": "Additive upload + byte sample",
+      "scope": "production standard material",
+      "actual": [
+        64,
+        64,
+        64
+      ],
+      "expected": [
+        64,
+        64,
+        64.12549019607843
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.12549019607843093,
+      "passed": true
+    },
+    {
+      "name": "Byte sample + native fog",
+      "scope": "production standard material",
+      "actual": [
+        74,
+        84,
+        94
+      ],
+      "expected": [
+        73.5392156862745,
+        83.57843137254902,
+        93.7421568627451
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.46078431372549744,
+      "passed": true
+    },
+    {
+      "name": "Existing key cutoff rejects 25%",
+      "scope": "production standard material",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0,
+      "passed": true
+    },
+    {
+      "name": "Existing key cutoff accepts 75%",
+      "scope": "production standard material",
+      "actual": [
+        191,
+        128,
+        160
+      ],
+      "expected": [
+        191.25,
+        127.5,
+        159.625
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.5,
+      "passed": true
+    },
+    {
+      "name": "Original ring art, byte-linear",
+      "scope": "production standard material",
+      "actual": [
+        120,
+        120,
+        168
+      ],
+      "expected": [
+        120,
+        120,
+        168
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0,
+      "passed": true
+    },
+    {
+      "name": "Production sky fragment",
+      "scope": "production custom fragment; controlled vertex varyings",
+      "actual": [
+        64,
+        32,
+        128
+      ],
+      "expected": [
+        64,
+        32,
+        127.75
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.25,
+      "passed": true
+    },
+    {
+      "name": "Production moon fragment",
+      "scope": "production custom fragment; controlled vertex varyings",
+      "actual": [
+        64,
+        64,
+        64
+      ],
+      "expected": [
+        63.5,
+        63.5,
+        63.62450980392157
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.5,
+      "passed": true
+    },
+    {
+      "name": "Production sea + generated map",
+      "scope": "production custom fragment and procedural binding; controlled vertex varyings",
+      "actual": [
+        32,
+        16,
+        64
+      ],
+      "expected": [
+        31.875,
+        15.9375,
+        63.875
+      ],
+      "tolerance": 1,
+      "maxChannelDifference": 0.125,
+      "passed": true
+    }
+  ],
+  "sampler": {
+    "colorSpace": "",
+    "minFilter": 1006,
+    "magFilter": 1006,
+    "generateMipmaps": false,
+    "cacheIdentity": true,
+    "procedural": {
+      "colorSpace": "",
+      "minFilter": 1006,
+      "magFilter": 1006,
+      "generateMipmaps": false,
+      "nativeTextureBytes": true
+    }
+  },
+  "comparisons": {
+    "midpointDifference": [
+      60,
+      60,
+      33
+    ],
+    "oldMinified": [
+      188,
+      188,
+      161
+    ],
+    "newMinified": [
+      0,
+      0,
+      0
+    ]
+  },
+  "originalArt": {
+    "url": "/assets/images/particle/ring/texture.bmp.png",
+    "size": [
+      128,
+      64
+    ],
+    "sampleUV": [
+      0.171875,
+      0.5859375
+    ]
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "passed": true,
+  "errors": [],
+  "sourceBefore": {
+    "src/native-texture.js": "1c01d48cf7d9b20eb426ae91c9408674de88b362b80c16c9ab59f48ebfdfda7b",
+    "src/model-lighting.js": "7963fe5ad1ac30da7e22355d9085ca381643ae910081645d17e7b71370f2f34d",
+    "src/scene.js": "d89ba5fb0011993da6b6a024ee13ca3564da472c7ef480b47e786133e558f020",
+    "src/sky.js": "36d8774fb6368c0358ca83489cb6a38b10aedb0949190bedf9aaaf71454f00e1",
+    "src/moon-sky.js": "f3147ad1ecb186045ec0ddb33aefa7c4ecf81f398fdb089a87cfc32e5fba1bc6",
+    "src/sea-visuals.js": "7702c27b9a0bc72376d159707a3293211b2b8ddc21eed44800bdf217ac2ca870",
+    "src/procedural-texture.js": "72c46874ae8e1fa053bfb7ab50ee191d81d19df9214141f77087afb27b1c505d",
+    "src/bonus-visuals.js": "e68bcd7d20e763837577a0bc2fd726fce004a0fb5a090b5d465ee2b4e1cecf10",
+    "tools/native-texture-gpu-fixture.js": "81da1c000ba070dc6db19af0dc78535899cc87e14f73dd9708672ef61936d223"
+  },
+  "sourceAfter": {
+    "src/native-texture.js": "1c01d48cf7d9b20eb426ae91c9408674de88b362b80c16c9ab59f48ebfdfda7b",
+    "src/model-lighting.js": "7963fe5ad1ac30da7e22355d9085ca381643ae910081645d17e7b71370f2f34d",
+    "src/scene.js": "d89ba5fb0011993da6b6a024ee13ca3564da472c7ef480b47e786133e558f020",
+    "src/sky.js": "36d8774fb6368c0358ca83489cb6a38b10aedb0949190bedf9aaaf71454f00e1",
+    "src/moon-sky.js": "f3147ad1ecb186045ec0ddb33aefa7c4ecf81f398fdb089a87cfc32e5fba1bc6",
+    "src/sea-visuals.js": "7702c27b9a0bc72376d159707a3293211b2b8ddc21eed44800bdf217ac2ca870",
+    "src/procedural-texture.js": "72c46874ae8e1fa053bfb7ab50ee191d81d19df9214141f77087afb27b1c505d",
+    "src/bonus-visuals.js": "e68bcd7d20e763837577a0bc2fd726fce004a0fb5a090b5d465ee2b4e1cecf10",
+    "tools/native-texture-gpu-fixture.js": "81da1c000ba070dc6db19af0dc78535899cc87e14f73dd9708672ef61936d223"
+  },
+  "sourceStable": true,
+  "originalArtSha256": "70949a544c4fd99993e7837d03990530f832ec7a9878fe0d4be1a09601c4ec33"
+}

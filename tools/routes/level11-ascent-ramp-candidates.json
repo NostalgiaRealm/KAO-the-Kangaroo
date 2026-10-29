@@ -1,0 +1,255 @@
+{
+  "scene": "level.11",
+  "scope": "Untested static ramp bypass; no live traversal, enemy clearance or player steering proof. Straight collinear graph runs compressed without cutting graph corners. No264-unit jump.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -500,
+    "forwardCone": 2048,
+    "maxObservationGapTicks": 32
+  },
+  "reviewExpectations": {
+    "ascent-lower-corridor": {
+      "start": [
+        11400,
+        -360.80328369140625,
+        -3500
+      ],
+      "endpoint": [
+        11400,
+        -356.6098327636719,
+        -4200
+      ],
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 92790,
+      "sourceGraphIndices": [
+        0,
+        35
+      ],
+      "warning": "Metadata only; verify actual support/enemies and pause coast. Static body probes do not establish swept clearance."
+    },
+    "ascent-west-ramp": {
+      "start": [
+        11400,
+        -356.6098327636719,
+        -4200
+      ],
+      "endpoint": [
+        10900,
+        -136.3906707763672,
+        -4180
+      ],
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 98428,
+      "sourceGraphIndices": [
+        35,
+        64
+      ],
+      "warning": "Metadata only; verify actual support/enemies and pause coast. Static body probes do not establish swept clearance."
+    },
+    "ascent-return-upper": {
+      "start": [
+        10900,
+        -136.3906707763672,
+        -4180
+      ],
+      "endpoint": [
+        11320,
+        -96.71524047851562,
+        -3820
+      ],
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 101542,
+      "sourceGraphIndices": [
+        64,
+        88
+      ],
+      "warning": "Metadata only; verify actual support/enemies and pause coast. Static body probes do not establish swept clearance."
+    },
+    "ascent-east-bank": {
+      "start": [
+        11320,
+        -96.71524047851562,
+        -3820
+      ],
+      "endpoint": [
+        12000,
+        -97.32568359375,
+        -3800
+      ],
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 436,
+      "sourceGraphIndices": [
+        88,
+        122
+      ],
+      "warning": "Metadata only; verify actual support/enemies and pause coast. Static body probes do not establish swept clearance."
+    }
+  },
+  "sections": {
+    "ascent-lower-corridor": [
+      {
+        "kind": "walk",
+        "target": [
+          11400,
+          -4200
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "ascent-west-ramp": [
+      {
+        "kind": "walk",
+        "target": [
+          11280,
+          -4320
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11260,
+          -4320
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11240,
+          -4340
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10980,
+          -4340
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10900,
+          -4260
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10900,
+          -4180
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "ascent-return-upper": [
+      {
+        "kind": "walk",
+        "target": [
+          10900,
+          -4120
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11160,
+          -3860
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11280,
+          -3860
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11320,
+          -3820
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "ascent-east-bank": [
+      {
+        "kind": "walk",
+        "target": [
+          11340,
+          -3800
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          12000,
+          -3800
+        ],
+        "radius": 10,
+        "maxTicks": 1800,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

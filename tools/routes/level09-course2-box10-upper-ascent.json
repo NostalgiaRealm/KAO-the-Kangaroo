@@ -1,0 +1,53 @@
+{
+  "scope": "Fresh actual17028, after rejected box-center waypoint: the modeled jump grabs upper bank atx-579/y703. Keep ordinary forward aimed at upper bank to perform original hang/climb instead of turning back to box center.",
+  "scene": "level.09",
+  "sourceBundle": "index-CRP2wjzP.js",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "stopOnDamage": true,
+    "minimumY": 400
+  },
+  "sections": {
+    "box10-upper-ascent": [
+      {
+        "kind": "walk",
+        "target": [
+          -710,
+          618
+        ],
+        "radius": 16,
+        "maxTicks": 550,
+        "attack": true,
+        "land": true
+      },
+      {
+        "kind": "face",
+        "target": [
+          -470,
+          618
+        ],
+        "tolerance": 650,
+        "maxTicks": 300
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -470,
+          618
+        ],
+        "radius": 12,
+        "maxTicks": 550,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

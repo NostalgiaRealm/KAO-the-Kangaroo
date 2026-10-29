@@ -1,0 +1,749 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "fpcw": "007f",
+  "method": "Original43cac0/43ca30/43cb50/43d1a0 and43d260 restore logic.416440 vertex posing is a controlled boundary supplying three recorded vertices; dispatch/update/remove captured. Native model posing is separately validated by actor-anchor evidence. Archive transfer is captured without replacing current bytes to isolate source active/pending/handle reconstruction.",
+  "cases": [
+    {
+      "name": "spawn-follow-stop",
+      "commands": [
+        "on",
+        "quarter",
+        "batch",
+        "batch",
+        "off",
+        "batch"
+      ],
+      "native": {
+        "vertices": [
+          [
+            12.25,
+            30,
+            -100
+          ],
+          [
+            22.5,
+            40,
+            -110
+          ],
+          [
+            38.75,
+            50,
+            -120
+          ]
+        ],
+        "rows": [
+          {
+            "command": "on",
+            "frame": 0,
+            "events": [],
+            "active": 1,
+            "pending": 1,
+            "handle": 4294967295
+          },
+          {
+            "command": "quarter",
+            "frame": 1,
+            "events": [],
+            "active": 1,
+            "pending": 1,
+            "handle": 4294967295
+          },
+          {
+            "command": "batch",
+            "frame": 2,
+            "events": [
+              {
+                "kind": "pose",
+                "motion": 3,
+                "frame": 2,
+                "indices": [
+                  3,
+                  5,
+                  7
+                ]
+              },
+              {
+                "kind": "spawn",
+                "classId": 17,
+                "descriptor": {
+                  "position": [
+                    26.5,
+                    42.0,
+                    -108.0
+                  ],
+                  "min": [
+                    25.5,
+                    40.0,
+                    -111.0
+                  ],
+                  "max": [
+                    30.5,
+                    47.0,
+                    -102.0
+                  ],
+                  "parameters": [
+                    99,
+                    0,
+                    1,
+                    2
+                  ],
+                  "color": 16744512,
+                  "flags": 0
+                }
+              }
+            ],
+            "active": 1,
+            "pending": 0,
+            "handle": 12
+          },
+          {
+            "command": "batch",
+            "frame": 3,
+            "events": [
+              {
+                "kind": "pose",
+                "motion": 3,
+                "frame": 3,
+                "indices": [
+                  3,
+                  5,
+                  7
+                ]
+              },
+              {
+                "kind": "update",
+                "handle": 12,
+                "descriptor": {
+                  "position": [
+                    27.5,
+                    43.0,
+                    -107.0
+                  ],
+                  "min": [
+                    26.5,
+                    41.0,
+                    -110.0
+                  ],
+                  "max": [
+                    31.5,
+                    48.0,
+                    -101.0
+                  ],
+                  "parameters": [
+                    99,
+                    0,
+                    1,
+                    2
+                  ],
+                  "color": 16744512,
+                  "flags": 0
+                }
+              }
+            ],
+            "active": 1,
+            "pending": 0,
+            "handle": 12
+          },
+          {
+            "command": "off",
+            "frame": 4,
+            "events": [
+              {
+                "kind": "remove",
+                "handle": 12,
+                "immediate": 0,
+                "journal": 0
+              }
+            ],
+            "active": 0,
+            "pending": 0,
+            "handle": 4294967295
+          },
+          {
+            "command": "batch",
+            "frame": 5,
+            "events": [],
+            "active": 0,
+            "pending": 0,
+            "handle": 4294967295
+          }
+        ]
+      }
+    },
+    {
+      "name": "pending-cancel",
+      "commands": [
+        "on",
+        "off",
+        "batch",
+        "on",
+        "batch"
+      ],
+      "native": {
+        "vertices": [
+          [
+            12.25,
+            30,
+            -100
+          ],
+          [
+            22.5,
+            40,
+            -110
+          ],
+          [
+            38.75,
+            50,
+            -120
+          ]
+        ],
+        "rows": [
+          {
+            "command": "on",
+            "frame": 0,
+            "events": [],
+            "active": 1,
+            "pending": 1,
+            "handle": 4294967295
+          },
+          {
+            "command": "off",
+            "frame": 1,
+            "events": [],
+            "active": 0,
+            "pending": 0,
+            "handle": 4294967295
+          },
+          {
+            "command": "batch",
+            "frame": 2,
+            "events": [],
+            "active": 0,
+            "pending": 0,
+            "handle": 4294967295
+          },
+          {
+            "command": "on",
+            "frame": 3,
+            "events": [],
+            "active": 1,
+            "pending": 1,
+            "handle": 4294967295
+          },
+          {
+            "command": "batch",
+            "frame": 4,
+            "events": [
+              {
+                "kind": "pose",
+                "motion": 3,
+                "frame": 4,
+                "indices": [
+                  3,
+                  5,
+                  7
+                ]
+              },
+              {
+                "kind": "spawn",
+                "classId": 17,
+                "descriptor": {
+                  "position": [
+                    28.5,
+                    44.0,
+                    -106.0
+                  ],
+                  "min": [
+                    27.5,
+                    42.0,
+                    -109.0
+                  ],
+                  "max": [
+                    32.5,
+                    49.0,
+                    -100.0
+                  ],
+                  "parameters": [
+                    99,
+                    0,
+                    1,
+                    2
+                  ],
+                  "color": 16744512,
+                  "flags": 0
+                }
+              }
+            ],
+            "active": 1,
+            "pending": 0,
+            "handle": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "native-checkpoint-restart",
+      "commands": [
+        "on",
+        "batch",
+        "restore",
+        "quarter",
+        "batch",
+        "reset",
+        "batch",
+        "on",
+        "batch"
+      ],
+      "native": {
+        "vertices": [
+          [
+            12.25,
+            30,
+            -100
+          ],
+          [
+            22.5,
+            40,
+            -110
+          ],
+          [
+            38.75,
+            50,
+            -120
+          ]
+        ],
+        "rows": [
+          {
+            "command": "on",
+            "frame": 0,
+            "events": [],
+            "active": 1,
+            "pending": 1,
+            "handle": 4294967295
+          },
+          {
+            "command": "batch",
+            "frame": 1,
+            "events": [
+              {
+                "kind": "pose",
+                "motion": 3,
+                "frame": 1,
+                "indices": [
+                  3,
+                  5,
+                  7
+                ]
+              },
+              {
+                "kind": "spawn",
+                "classId": 17,
+                "descriptor": {
+                  "position": [
+                    25.5,
+                    41.0,
+                    -109.0
+                  ],
+                  "min": [
+                    24.5,
+                    39.0,
+                    -112.0
+                  ],
+                  "max": [
+                    29.5,
+                    46.0,
+                    -103.0
+                  ],
+                  "parameters": [
+                    99,
+                    0,
+                    1,
+                    2
+                  ],
+                  "color": 16744512,
+                  "flags": 0
+                }
+              }
+            ],
+            "active": 1,
+            "pending": 0,
+            "handle": 12
+          },
+          {
+            "command": "restore",
+            "frame": 2,
+            "events": [],
+            "active": 1,
+            "pending": 1,
+            "handle": 4294967295
+          },
+          {
+            "command": "quarter",
+            "frame": 3,
+            "events": [],
+            "active": 1,
+            "pending": 1,
+            "handle": 4294967295
+          },
+          {
+            "command": "batch",
+            "frame": 4,
+            "events": [
+              {
+                "kind": "pose",
+                "motion": 3,
+                "frame": 4,
+                "indices": [
+                  3,
+                  5,
+                  7
+                ]
+              },
+              {
+                "kind": "spawn",
+                "classId": 17,
+                "descriptor": {
+                  "position": [
+                    28.5,
+                    44.0,
+                    -106.0
+                  ],
+                  "min": [
+                    27.5,
+                    42.0,
+                    -109.0
+                  ],
+                  "max": [
+                    32.5,
+                    49.0,
+                    -100.0
+                  ],
+                  "parameters": [
+                    99,
+                    0,
+                    1,
+                    2
+                  ],
+                  "color": 16744512,
+                  "flags": 0
+                }
+              }
+            ],
+            "active": 1,
+            "pending": 0,
+            "handle": 12
+          },
+          {
+            "command": "reset",
+            "frame": 5,
+            "events": [],
+            "active": 0,
+            "pending": 0,
+            "handle": 4294967295
+          },
+          {
+            "command": "batch",
+            "frame": 6,
+            "events": [],
+            "active": 0,
+            "pending": 0,
+            "handle": 4294967295
+          },
+          {
+            "command": "on",
+            "frame": 7,
+            "events": [],
+            "active": 1,
+            "pending": 1,
+            "handle": 4294967295
+          },
+          {
+            "command": "batch",
+            "frame": 8,
+            "events": [
+              {
+                "kind": "pose",
+                "motion": 3,
+                "frame": 8,
+                "indices": [
+                  3,
+                  5,
+                  7
+                ]
+              },
+              {
+                "kind": "spawn",
+                "classId": 17,
+                "descriptor": {
+                  "position": [
+                    32.5,
+                    48.0,
+                    -102.0
+                  ],
+                  "min": [
+                    31.5,
+                    46.0,
+                    -105.0
+                  ],
+                  "max": [
+                    36.5,
+                    53.0,
+                    -96.0
+                  ],
+                  "parameters": [
+                    99,
+                    0,
+                    1,
+                    2
+                  ],
+                  "color": 16744512,
+                  "flags": 0
+                }
+              }
+            ],
+            "active": 1,
+            "pending": 0,
+            "handle": 12
+          }
+        ]
+      }
+    }
+  ],
+  "configurations": [
+    {
+      "id": "rekin",
+      "line": "Particle Class = CLASS_Swietlik"
+    },
+    {
+      "id": "rekin-m",
+      "line": "Particle Class = CLASS_Swietlik"
+    },
+    {
+      "id": "swietlik",
+      "line": "Particle Class = CLASS_SWIETLIK"
+    }
+  ],
+  "placements": [
+    {
+      "scene": "bonus.06",
+      "actors": [
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK0",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK1",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "level.01",
+      "actors": [
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK0",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK1",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK2",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "level.03",
+      "actors": [
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK0",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "level.06",
+      "actors": [
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK1",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK3",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN_1",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN_2",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN_4",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN_3",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "level.14",
+      "actors": [
+        {
+          "id": "rekin",
+          "name": "REKIN_1",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN_2",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN_3",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN_5",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN_4",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "level.18",
+      "actors": [
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK0",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK2",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK1",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "level.25",
+      "actors": [
+        {
+          "id": "rekin",
+          "name": "REKIN1",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN1",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN1",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "level.26",
+      "actors": [
+        {
+          "id": "rekin",
+          "name": "REKIN1",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN3",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN4",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin",
+          "name": "REKIN2",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK0",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK1",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK2",
+          "enabledWin": true
+        },
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK3",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "level.29",
+      "actors": [
+        {
+          "id": "swietlik",
+          "name": "SWIETLIK0",
+          "enabledWin": true
+        }
+      ]
+    },
+    {
+      "scene": "menu",
+      "actors": [
+        {
+          "id": "rekin-m",
+          "name": "REKIN_2",
+          "enabledWin": true
+        },
+        {
+          "id": "rekin-m",
+          "name": "REKIN_1",
+          "enabledWin": true
+        }
+      ]
+    }
+  ],
+  "placementCount": 34
+}

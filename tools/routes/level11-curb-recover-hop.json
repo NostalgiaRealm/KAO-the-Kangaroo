@@ -1,0 +1,45 @@
+{
+  "scene": "level.11",
+  "scope": "Ordinary continuation after observed snowman-side hit; short attack jump, fresh-state model required.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -500,
+    "maxObservationGapTicks": 32
+  },
+  "sections": {
+    "curb-recover-hop": [
+      {
+        "kind": "wait",
+        "ticks": 40
+      },
+      {
+        "kind": "walk",
+        "target": [
+          3980,
+          -2440
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          4110,
+          -2430
+        ],
+        "radius": 25,
+        "maxTicks": 800,
+        "attack": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Focused source correction for original class13 ring descriptor mask4 forcing two-sided drawing. No product texture, blend, alpha, color, lighting, depth, particle simulation or gameplay changes. No browser, Wine, build or campaign inputs by campaign_route. Root owns visual validation and build.",
+  "sourceEvidence": "497730 passes descriptor mask4 to415c80; model+a0 bit0 makes415d70 set D3DCULL_NONE and makes4142f0 skip signed-area winding rejection. The original ring file commands remain single-sided.",
+  "implementation": [
+    "Optional forceDoubleSided defaults false in model command state and draw-view policy; copied through adapter options.",
+    "Portal visual retains each cloned draw adapter and refreshes forceDoubleSided from Boolean(p.drawFlags&4).",
+    "Transparent ring control and command views retain forceSinglePass=true."
+  ],
+  "checks": [
+    {
+      "command": "node --test --test-name-pattern='forced two-sided|120 original|view culling|teleport descriptor' tests/model-draw.test.js tests/teleport-particles.test.js",
+      "exitCode": 1,
+      "tests": 4,
+      "pass": 3,
+      "fail": 1,
+      "durationMs": 78.378048,
+      "passed": [
+        "120 original414840 executions match command alpha truncation, masks and culling mode decisions",
+        "forced two-sided model state overrides winding without changing authored defaults or other draw state",
+        "view culling compensates Three automatic negative determinant winding and sync follows geometry replacement"
+      ],
+      "failure": "New ring test used default Raycaster world layer0 against particle layer1, so both probes were filtered before intersection. Product material state assertions passed; fixed only the fixture ray layer mask."
+    },
+    {
+      "command": "node --test --test-name-pattern='teleport descriptor' tests/teleport-particles.test.js",
+      "exitCode": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "durationMs": 72.284922,
+      "passed": [
+        "Actual original ring command views accept above/below rays with mask4, reject one side after clearing mask4, and accept both after restoring it. Single-pass, additive ONE/ONE, depthTest true, depthWrite false and alphaTest0 remain unchanged."
+      ]
+    }
+  ],
+  "validationBoundary": "The three earlier passing culling tests were not rerun because only the new ray fixture changed afterward. This is four relevant passing checks, not a full suite, visual parity check or earned gameplay result.",
+  "sha256": {
+    "src/model-draw.js": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+    "src/teleport-visuals.js": "b70accd683ee8f8722a9b48fa114acedd722b95058a33d5b649f7376285b2800",
+    "tests/model-draw.test.js": "4cce65036d9bec0a4132bf1f3638a725d60d0413b7b7d9073664e07ec3fb5122",
+    "tests/teleport-particles.test.js": "1919ce045ff227c3e53bc44af470afe8364f58ab01a9a5bd81b0fa602952a74f",
+    "evidence/native/portal-ring-material-audit-20261026.json": "4a322146dc1b4e451454103004af1adb7ce6c234f7e74bfc395ed4b767f39756",
+    "evidence/native/portal-ring-texture-audit-20261026.json": "d0484927863d3c84fecc0c1faec0fb5ece82dd1eeb4a3a27054d3583f5480d1d"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "change": "PD020",
+  "stage": "implemented; focused checks passed; independent final review and combined production browser pending",
+  "scope": "Collision-only native endpoint/query-bound cache for valid ordinary animated proxies. One new product module and four modified existing product modules.",
+  "sourceChanges": [
+    {
+      "path": "src/proxy-query-bounds.js",
+      "beforeSha256": null,
+      "afterSha256": "4dd9d4f9b2fd62c24ccd205f8c216acca0b0365d379795f971aa177d1bfa9a78",
+      "added": 50,
+      "removed": 0
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "beforeSha256": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7",
+      "afterSha256": "8a3a5515afa44dbe116e0519ad363eed9a2f505291ed92379e6ca46a10755009",
+      "added": 6,
+      "removed": 1
+    },
+    {
+      "path": "src/scene.js",
+      "beforeSha256": "d8b05da950563a7f87488a36dd7a2ee475bd1bd7fec9f7b9c0ed7fdea145bc4c",
+      "afterSha256": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f",
+      "added": 11,
+      "removed": 1
+    },
+    {
+      "path": "src/scene-events.js",
+      "beforeSha256": "d2502ba213cdf70aec13193bb2f30db03c3609cae7139f295e2b3f581524c7ac",
+      "afterSha256": "fae9a521f94adddd7289fd8c132aeacebfe2486bd29b117fdc220d53932576e7",
+      "added": 4,
+      "removed": 1
+    },
+    {
+      "path": "src/game/collision.js",
+      "beforeSha256": "c484dbdf2e4570735dacc760c9bf5f36d3c5405d2a7066ca39dedb312e790694",
+      "afterSha256": "fcb0a761fb0b8c20fa09fa28d2cdb87382f0f4be683c986010a52a9abec78852",
+      "added": 2,
+      "removed": 1
+    }
+  ],
+  "unchangedOwnedBoundaries": {
+    "src/proxy-world-pose.js": true,
+    "src/proxy-animation.js": true,
+    "src/proxy-sound.js": true,
+    "src/animation.js": true,
+    "src/game/player-support.js": true,
+    "src/game/native-camera-collision.js": true
+  },
+  "implementation": [
+    "Canonical PD016 integer endpoint poses with immutable native placement, lazy per-owner/motion/frame cache and outward integer bounds. Raw frame0 initial/reset bounds remain distinct.",
+    "Post-script quarter refresh includes suspended processing. Native selection handles quarter, pause, reverse, clamp/wrap and runtime flags. Render alone does not advance selected bounds.",
+    "Separate part.queryBounds supplies TriangleWorld ownerBox; instantaneous part.bounds, per-face bounds, plane/floor kernels and ordering remain unchanged.",
+    "Version-only publication refreshes query admission even when displayed pose does not change. Replay archives preserve selected state; native reset restores raw state and native nonreset retains current state until refresh.",
+    "Static, absent, invalid and vehicle canonical-pose fallback retains existing instantaneous owner-box behavior."
+  ],
+  "focusedValidation": {
+    "command": "node --test tests/proxy-query-bounds.test.js",
+    "finalLog": "evidence/native/PD020-focused-tests-20261026-b.txt",
+    "passed": 7,
+    "failed": 0,
+    "durationMs": 122.405736,
+    "coverage": [
+      "Two actual original endpoint raw/rounded boxes and initial/reset distinction. Retained prior comparison independently establishes all40 endpoint vertices exact.",
+      "All5 original sphere contacts/face identities through actual collider.refreshQueryBounds and TriangleWorld, including formerly missed tangent; no injected diagnostic box.",
+      "Ten original4aa890/413dd0 quarter, pause, direction, clamp/wrap and flag selections with explicit controlled3frame cache.",
+      "Actual SceneEvents initialization/script/suspended ordering; rendering alone retains state.",
+      "Owner bounds-only publication with unchanged vertex/support state.",
+      "Replay/native reset/nonreset lifecycle.",
+      "Static/absent/invalid/vehicle fallbacks."
+    ],
+    "firstAttempt": {
+      "log": "evidence/native/PD020-focused-tests-20261026-a.txt",
+      "passed": 5,
+      "failed": 2,
+      "reason": "Both failures were test fixture enemy object missing resolve(); fixture corrected, product unchanged for these failures. Retained log is not passing evidence."
+    }
+  },
+  "nativeEvidenceLimits": [
+    "Original endpoint probe executes4ac6e0 and4a7cf0; explicit host floor/ceil prepares the2cache records. CRT floor/ceil/full loader were not executed.",
+    "Selector probe executes unmodified4aa890 and413dd0 against an explicitly controlled3frame signed-short cache; it is not shipped/live gameplay evidence.",
+    "No runtime player/camera/campaign observation or general ray/filter equivalence claim. Existing nearby per-face candidate filtering remains unchanged.",
+    "Audio previous-box positions/arithmetic, renderer/zone bounds, source placement/clocks/assets, moving map owners and vehicle paths remain outside this change."
+  ],
+  "pending": [
+    "Independent final read-only review by campaign_route.",
+    "Root-owned combined build and directly affected production browser verification; no build/browser/Wine/campaign/broad suite run by this work."
+  ],
+  "files": {
+    "src/proxy-query-bounds.js": "4dd9d4f9b2fd62c24ccd205f8c216acca0b0365d379795f971aa177d1bfa9a78",
+    "src/proxy-collision.js": "8a3a5515afa44dbe116e0519ad363eed9a2f505291ed92379e6ca46a10755009",
+    "src/scene.js": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f",
+    "src/scene-events.js": "fae9a521f94adddd7289fd8c132aeacebfe2486bd29b117fdc220d53932576e7",
+    "src/game/collision.js": "fcb0a761fb0b8c20fa09fa28d2cdb87382f0f4be683c986010a52a9abec78852",
+    "tests/proxy-query-bounds.test.js": "071c7794a993cae6cc4746268078644fc3f770ccadd37f954a750c8f4d6bacd2",
+    "tools/native/review_proxy_query_bound_selection.py": "348e2c5b1da1e4c854428ec208b112015fe3ababc32f8d2a35fc328ff733d7b2",
+    "tools/native/review_proxy_query_bounds.py": "f371e516c7c1d7f22e49d9ca9d98c25e879c38556d1262e0d992425ce9abc4d2",
+    "tools/analyze_proxy_query_bounds.mjs": "4efde64c50be72bddea84b957ad1ebc99d97e8cf421cd2a0f4a5887f782199a0",
+    "src/proxy-world-pose.js": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493",
+    "src/proxy-animation.js": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d",
+    "src/proxy-sound.js": "494d03625d10598af5bbbd70ff1e138fd79aff52cced73fc22d070d2729b615d",
+    "src/animation.js": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674",
+    "src/game/player-support.js": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc",
+    "src/game/native-camera-collision.js": "730a7eddf14b4bd3733caf08db20c41e71a7593db4eea891bc86e96ba202fbeb",
+    "src/proxy-collision-plane.js": "0e83db1b8a8aacefe7ccc8fa7cd47e8a170479a72f97bd42c3b7aa47944e7fd8",
+    "src/proxy-floor-query.js": "ca6960fa9ba81a3b0513ad401a082e2ac07439d0240f1d8415a6177a48f825bb",
+    "docs/native-proxy-query-bounds.md": "75c6d5cd7281ee81d1883cefcec506a3a8bd3725c31a968fe94347b06aee0c17",
+    "evidence/native/proxy-query-bounds-proposal-20261026.json": "4343ca9c8eeb660cc9576edef074a3258c823d114b0df0ea273a23cf22931fa1",
+    "evidence/native/PD020-before-source-20261026.json": "7aab1fe0a9f7d549d19fc47ae375d2631cff4bdd52473f8bef15d2fb54360808",
+    "evidence/native/PD020-source-delta-20261026.patch": "e313481698d373cf68cb5baa798e3003ec3aa165b05e3dde911c11ab1b3f5f4b",
+    "evidence/native/proxy-query-bounds-original-20261026-b.json": "91158fa694e010672f5fd265799183e3bcf1dc20065bf76f5f138d7d04c0dae5",
+    "evidence/native/proxy-query-bounds-comparison-20261026.json": "9202259f0965403d01746c34e689e10fb43c06d4bfdb4c707cd4e7863c3126eb",
+    "evidence/native/proxy-query-bound-selection-original-20261026.json": "1f8c3e08c682b2e1b70077dcd64c8c58c981b8c21d7a035cc688568b54e9c210",
+    "evidence/native/PD020-focused-tests-20261026-a.txt": "4f7c8b9246b1b94074f0148dca5edb78b417bb719e26086aae83705e6f75e63c",
+    "evidence/native/PD020-focused-tests-20261026-b.txt": "12393d63e9da0720cf3edc7111d7867fd1a9373970fa1ff4e0f257d5cfa1cd90",
+    "evidence/native/PD019-independent-final-review-20261026.json": "dd6dd02b5fb81ea5208481ff4e5443409ef520ee42e9e8696fb78ff5c57d9e57",
+    "public/assets/models/objects/obr_klad.snw/output.bin.json": "ceb316fcc1ebaf06c562faa623b28f611577d84bba51cdd39a3dc019ed5ddc2d",
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754"
+  },
+  "afterSnapshots": {
+    "evidence/native/PD020-after-20261026/src/proxy-query-bounds.js": "4dd9d4f9b2fd62c24ccd205f8c216acca0b0365d379795f971aa177d1bfa9a78",
+    "evidence/native/PD020-after-20261026/src/proxy-collision.js": "8a3a5515afa44dbe116e0519ad363eed9a2f505291ed92379e6ca46a10755009",
+    "evidence/native/PD020-after-20261026/src/scene.js": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f",
+    "evidence/native/PD020-after-20261026/src/scene-events.js": "fae9a521f94adddd7289fd8c132aeacebfe2486bd29b117fdc220d53932576e7",
+    "evidence/native/PD020-after-20261026/src/game/collision.js": "fcb0a761fb0b8c20fa09fa28d2cdb87382f0f4be683c986010a52a9abec78852"
+  },
+  "optionalPathsAbsent": []
+}

@@ -1,0 +1,25 @@
+/* Module: derived-kaodll32-live; SHA256: 92d86539b13d652aad8cee46973008d7715f5e852010a7c49cef78aa1f2e7ece
+ * Function: 1000fa00 ___shl_12
+ * Signature and identifiers may be inferred. Body: 1000fa00-1000fa3d
+ * Decompiler message: 
+ */
+
+/* Library Function - Single Match
+    ___shl_12
+   
+   Library: Visual Studio 1998 Release */
+
+void __cdecl ___shl_12(uint *param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  
+  uVar1 = *param_1;
+  uVar2 = param_1[1];
+  *param_1 = uVar1 * 2;
+  param_1[1] = uVar2 * 2 | uVar1 >> 0x1f;
+  param_1[2] = param_1[2] * 2 | uVar2 >> 0x1f;
+  return;
+}
+

@@ -1,0 +1,50 @@
+{
+  "module": "disc-data-input.dll",
+  "inputSha256": "62d2492546003307f47479f5f502a9a66a2e37ea90146d6ee69c7d40af8d3be0",
+  "reviewedEntries": 13,
+  "manifest": "tools/native/full_game/reviewed-entries/disc-data-input.dll.tsv",
+  "manifestSha256": "9efe3267e6fa0587038b8eaac884f8d641a757017e5af2e9089ce063ab54f755",
+  "dataAdjudication": [
+    {
+      "start": "10001ba0",
+      "length": 704,
+      "kind": "44 records of16-byte input-object format data",
+      "evidence": "Descriptor10001e60 has object-count44 and pointer10001ba0; count*16 ends exactly at descriptor."
+    },
+    {
+      "start": "10001e60",
+      "length": 24,
+      "kind": "input data-format descriptor, not code",
+      "fields": [
+        "0x18",
+        "0x10",
+        "1",
+        "0x50",
+        "44",
+        "0x10001ba0"
+      ],
+      "evidence": "10001530 passes address to device vtable+0x2c and reports IDirectInputDevice::SetDataFormat FAILED on failure;24-byte structure is followed byINT3 padding. Two falsely decoded extra bytes extend into padding."
+    },
+    {
+      "start": "10001e80",
+      "length": 112,
+      "kind": "7 records of16-byte input-object format data",
+      "evidence": "Descriptor10001ef0 has object-count7 and pointer10001e80; count*16 ends exactly at descriptor."
+    },
+    {
+      "start": "10001ef0",
+      "length": 24,
+      "kind": "input data-format descriptor, not code",
+      "fields": [
+        "0x18",
+        "0x10",
+        "2",
+        "0x10",
+        "7",
+        "0x10001e80"
+      ],
+      "evidence": "100017b0 passes address to same device vtable+0x2c after creating the mouse device and before success string;24-byte structure followed byINT3 padding."
+    }
+  ],
+  "scope": "Original code/data evidence only; no port correction, original-byte change or native runtime claim."
+}

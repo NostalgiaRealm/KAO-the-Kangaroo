@@ -1,0 +1,146 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-water-checkpoint-stone.json",
+  "section": "water-checkpoint-stone",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-stone-takeoff-water-checkpoint-stone-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "first-stone-takeoff",
+        "tools/routes/level11-water-checkpoint-stone.json",
+        "water-checkpoint-stone"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-stone-takeoff-water-checkpoint-stone-model.log"
+    }
+  ],
+  "first-stone-takeoff": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 7992,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 7992,
+      "state": {
+        "x": 2401.151611328125,
+        "y": -359.1662292480469,
+        "z": -1680.4566650390625,
+        "yawUnits": 33991,
+        "animation": "stop",
+        "frame": 4.5,
+        "health": 100,
+        "coins": 562,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-first-stone-takeoff-water-checkpoint-stone-D7-wt8RR.json",
+    "result": {
+      "ok": false,
+      "stopReason": "below route minimumY",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 621.067331129385,
+      "end": {
+        "tag": "end",
+        "tick": 8177,
+        "position": {
+          "x": 2352.71728515625,
+          "y": -510.99462890625,
+          "z": -1890.26953125
+        },
+        "yaw": 29527,
+        "animation": "jmp4",
+        "sourceAnimation": "jmp4",
+        "sourceFrame": 12,
+        "targetFrame": 0,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": false,
+        "health": 100,
+        "coins": 562,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 2.4437499046325684,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 17,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 0,
+          "stationaryJump": 0,
+          "previousGrounded": 0,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 25,
+          "groundFrames": 0,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 1,
+          "gravityTicks": 51,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": false,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "FOKA5",
+          "state": 1,
+          "position": {
+            "x": 2004.113037109375,
+            "y": -357.75445556640625,
+            "z": -1371.4464111328125
+          },
+          "distance": 625.0618783164277
+        }
+      }
+    }
+  },
+  "result": "Prediction rejected; actual pause unchanged"
+}

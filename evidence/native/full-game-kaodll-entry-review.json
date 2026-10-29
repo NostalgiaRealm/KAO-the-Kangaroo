@@ -1,0 +1,6288 @@
+{
+  "schema": 1,
+  "scope": "Read-only protected-library entry review. Exact exports/import thunks/initialized callbacks only. Original binaries, project definitions and port sources unchanged.",
+  "modules": [
+    {
+      "moduleId": "installed-kaodll32.dll",
+      "inputPath": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/inputs/installed-kaodll32.dll/Kaodll32.dll",
+      "inputSha256": "cc8d12584de4fbb28bb07cb264c0bfa91012a56df7362343275c04e6bcceba0e",
+      "latestPointerSha256": "3cabfdf03771466455c2bd687915d42e2459f78fbf8dcc15200d27ce921164f7",
+      "baselineExport": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/installed-kaodll32.dll/attempt-0002/export",
+      "baselineSummary": {
+        "schema": 1,
+        "export_complete": true,
+        "module_id": "installed-kaodll32.dll",
+        "input_sha256": "cc8d12584de4fbb28bb07cb264c0bfa91012a56df7362343275c04e6bcceba0e",
+        "program": "Kaodll32.dll",
+        "program_source_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/inputs/installed-kaodll32.dll/Kaodll32.dll",
+        "language": "x86:LE:32:default",
+        "compiler": "windows",
+        "image_base": "10000000",
+        "ghidra_version": "12.1.4",
+        "functions": 238,
+        "decompiled": 238,
+        "failed": 0,
+        "retried_functions": 0,
+        "strings": 239,
+        "references": 4995,
+        "instructions": 11484,
+        "computed_control_flow_sites": 186,
+        "executable_bytes": 64512,
+        "executable_instruction_bytes": 33894,
+        "executable_defined_data_bytes": 510,
+        "executable_undefined_bytes": 30108,
+        "instruction_bytes_outside_functions": 1538,
+        "pcode_origins_outside_executable": 0,
+        "scope": "All currently discovered nonexternal functions exported with explicit failures. Undefined ranges, indirect targets, protected code and decompiler diagnostics require adjudication. This is not proof of original-source recovery or port parity."
+      },
+      "manifestPath": "tools/native/full_game/reviewed-entries/installed-kaodll32.dll-explicit.tsv",
+      "manifestSha256": "5adb4543cb80d582b7633f5f4e8ccd51f59810c29bfc868ad1c87357450089c5",
+      "newEntryCount": 24,
+      "reviewedEntries": [
+        {
+          "address": "1000253c",
+          "kind": "declared-PE-export",
+          "name": "CallDLL",
+          "source": "PE export ordinal1 address1000253c; exact11NOP thenFF25[10017a68].",
+          "first32Bytes": "9090909090909090909090ff25687a011033c0e9000000005f5e5bc9c3558bec",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "100025e8",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetVersion",
+          "source": "Original6-byte JMP[1001e2d8] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e2d8",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetVersion",
+            "ordinal": null
+          },
+          "first32Bytes": "ff25d8e20110ff2530e30110ff2538e30110ff2534e30110ff2524e30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "100025ee",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetTickCount",
+          "source": "Original6-byte JMP[1001e330] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e330",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetTickCount",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2530e30110ff2538e30110ff2534e30110ff2524e30110ff252ce30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "100025f4",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_FreeLibrary",
+          "source": "Original6-byte JMP[1001e338] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e338",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "FreeLibrary",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2538e30110ff2534e30110ff2524e30110ff252ce30110ff2528e30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "100025fa",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_LoadLibraryA",
+          "source": "Original6-byte JMP[1001e334] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e334",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "LoadLibraryA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2534e30110ff2524e30110ff252ce30110ff2528e30110ff25a4e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002600",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetProcAddress",
+          "source": "Original6-byte JMP[1001e324] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e324",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetProcAddress",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2524e30110ff252ce30110ff2528e30110ff25a4e20110ff2558e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002606",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetFileTime",
+          "source": "Original6-byte JMP[1001e32c] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e32c",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetFileTime",
+            "ordinal": null
+          },
+          "first32Bytes": "ff252ce30110ff2528e30110ff25a4e20110ff2558e20110ff25a8e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000260c",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_FileTimeToSystemTime",
+          "source": "Original6-byte JMP[1001e328] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e328",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "FileTimeToSystemTime",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2528e30110ff25a4e20110ff2558e20110ff25a8e20110ff2540e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002612",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetSystemTime",
+          "source": "Original6-byte JMP[1001e2a4] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e2a4",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetSystemTime",
+            "ordinal": null
+          },
+          "first32Bytes": "ff25a4e20110ff2558e20110ff25a8e20110ff2540e20110ff254ce20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002618",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_CreateFileA",
+          "source": "Original6-byte JMP[1001e258] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e258",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "CreateFileA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2558e20110ff25a8e20110ff2540e20110ff254ce20110ff2548e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000261e",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_CloseHandle",
+          "source": "Original6-byte JMP[1001e2a8] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e2a8",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "CloseHandle",
+            "ordinal": null
+          },
+          "first32Bytes": "ff25a8e20110ff2540e20110ff254ce20110ff2548e20110ff2544e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002624",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_WriteFile",
+          "source": "Original6-byte JMP[1001e240] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e240",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "WriteFile",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2540e20110ff254ce20110ff2548e20110ff2544e20110ff259ce30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000262a",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetModuleHandleA",
+          "source": "Original6-byte JMP[1001e24c] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e24c",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetModuleHandleA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff254ce20110ff2548e20110ff2544e20110ff259ce30110ff2598e30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002630",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetModuleFileNameA",
+          "source": "Original6-byte JMP[1001e248] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e248",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetModuleFileNameA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2548e20110ff2544e20110ff259ce30110ff2598e30110ff2594e30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002636",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_ExitProcess",
+          "source": "Original6-byte JMP[1001e244] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e244",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "ExitProcess",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2544e20110ff259ce30110ff2598e30110ff2594e30110ff2590e30110cccc",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000263c",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_SetTimer",
+          "source": "Original6-byte JMP[1001e39c] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e39c",
+          "import": {
+            "dll": "USER32.dll",
+            "name": "SetTimer",
+            "ordinal": null
+          },
+          "first32Bytes": "ff259ce30110ff2598e30110ff2594e30110ff2590e30110cccccccccccccccc",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002642",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_KillTimer",
+          "source": "Original6-byte JMP[1001e398] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e398",
+          "import": {
+            "dll": "USER32.dll",
+            "name": "KillTimer",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2598e30110ff2594e30110ff2590e30110cccccccccccccccccccccccc558b",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002648",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_ExitWindowsEx",
+          "source": "Original6-byte JMP[1001e394] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e394",
+          "import": {
+            "dll": "USER32.dll",
+            "name": "ExitWindowsEx",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2594e30110ff2590e30110cccccccccccccccccccccccc558bec5356579090",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000264e",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_MessageBoxA",
+          "source": "Original6-byte JMP[1001e390] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e390",
+          "import": {
+            "dll": "USER32.dll",
+            "name": "MessageBoxA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2590e30110cccccccccccccccccccccccc558bec5356579090909090909090",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000e190",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e190",
+          "source": "Native initializer1000bb10 writes exact function address1000e190 at1000bb24 to callback slot10017314; original and retained live instruction bytes agree.",
+          "writer": "1000bb24",
+          "callbackSlot": "10017314",
+          "writerBytes": "c7051473011090e10010",
+          "first32Bytes": "56578b74240c0fbe0650e8810c000083c40483f8657434bf0100000046393d54",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000e200",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e200",
+          "source": "Native initializer1000bb10 writes exact function address1000e200 at1000bb10 to callback slot1001730c; original and retained live instruction bytes agree.",
+          "writer": "1000bb10",
+          "callbackSlot": "1001730c",
+          "writerBytes": "c7050c73011000e20010",
+          "first32Bytes": "8b542404803a00740fa0586b01103802740642803a0075f18bc2428038007438",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000e260",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e260",
+          "source": "Native initializer1000bb10 writes exact function address1000e260 at1000bb2e to callback slot10017318; original and retained live instruction bytes agree.",
+          "writer": "1000bb2e",
+          "callbackSlot": "10017318",
+          "writerBytes": "c7051873011060e20010",
+          "first32Bytes": "d9ee8b442404dc18dfe0f6c441b801000000750233c0c3cccccccccccccccccc",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000e280",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e280",
+          "source": "Native initializer1000bb10 writes exact function address1000e280 at1000bb1a to callback slot10017310; original and retained live instruction bytes agree.",
+          "writer": "1000bb1a",
+          "callbackSlot": "10017310",
+          "writerBytes": "c7051073011080e20010",
+          "first32Bytes": "8b44240c83ec0c837c2410005074228d4c240851e8171100008b44240c8b4c24",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000e620",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e620",
+          "source": "Native initializer1000bb10 writes exact function address1000e620 at1000bb38 to callback slot10017308; original and retained live instruction bytes agree.",
+          "writer": "1000bb38",
+          "callbackSlot": "10017308",
+          "writerBytes": "b820e60010",
+          "first32Bytes": "8b44240c83f865743f83f845743a83f86675188b4424108b4c24088b54240450",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        }
+      ],
+      "notNewFunctions": [
+        "RET-mediated API-call return continuations such as10002dc5 belong to existing callers, not independent function entries.",
+        "Resolver10001dad truncates after16NOP at10001dd5. Live fallthrough10001dd6..10001de0 continues through known protection body; requires precise body/flow analysis, not invented function10001de1.",
+        "Captured trampoline10002562 has28NOP before1000257e; preserve true entry and attach verified sequential continuation if Ghidra repeats-limit truncates.",
+        "CRT switch-table destinations1000fbdc..10010024 belong to owner1000fb70; never count each block as a function.",
+        "Pointer1000bb00 is bareRET referenced by slots100168ec/f0, but callback use was not established and is not admitted."
+      ],
+      "gapSnapshotSummary": {
+        "undefined": {
+          "ranges": 191,
+          "bytes": 30108
+        },
+        "decoded-outside-function": {
+          "ranges": 10,
+          "bytes": 1538
+        }
+      }
+    },
+    {
+      "moduleId": "derived-kaodll32-live",
+      "inputPath": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/inputs/derived-kaodll32-live/Kaodll32-live-reconstructed.dll",
+      "inputSha256": "92d86539b13d652aad8cee46973008d7715f5e852010a7c49cef78aa1f2e7ece",
+      "latestPointerSha256": "d994f93222f2bad993c9ac591f27beaf2e5bea6ac2d9267d1314511948d6d686",
+      "baselineExport": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/derived-kaodll32-live/attempt-0002/export",
+      "baselineSummary": {
+        "schema": 1,
+        "export_complete": true,
+        "module_id": "derived-kaodll32-live",
+        "input_sha256": "92d86539b13d652aad8cee46973008d7715f5e852010a7c49cef78aa1f2e7ece",
+        "program": "Kaodll32-live-reconstructed.dll",
+        "program_source_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/inputs/derived-kaodll32-live/Kaodll32-live-reconstructed.dll",
+        "language": "x86:LE:32:default",
+        "compiler": "windows",
+        "image_base": "10000000",
+        "ghidra_version": "12.1.4",
+        "functions": 370,
+        "decompiled": 370,
+        "failed": 0,
+        "retried_functions": 0,
+        "strings": 282,
+        "references": 8550,
+        "instructions": 18043,
+        "computed_control_flow_sites": 344,
+        "executable_bytes": 64512,
+        "executable_instruction_bytes": 56076,
+        "executable_defined_data_bytes": 510,
+        "executable_undefined_bytes": 7926,
+        "instruction_bytes_outside_functions": 1876,
+        "pcode_origins_outside_executable": 0,
+        "scope": "All currently discovered nonexternal functions exported with explicit failures. Undefined ranges, indirect targets, protected code and decompiler diagnostics require adjudication. This is not proof of original-source recovery or port parity."
+      },
+      "manifestPath": "tools/native/full_game/reviewed-entries/derived-kaodll32-live-explicit.tsv",
+      "manifestSha256": "45f1fce70e8fdefd0f897b85f54de191bf647a60411fe9bdbacefd5643f4dc6e",
+      "newEntryCount": 22,
+      "reviewedEntries": [
+        {
+          "address": "1000253c",
+          "kind": "declared-PE-export",
+          "name": "CallDLL",
+          "source": "PE export ordinal1 address1000253c; exact11NOP thenFF25[10017a68].",
+          "first32Bytes": "9090909090909090909090ff25687a011033c0e9000000005f5e5bc9c3558bec",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002562",
+          "kind": "captured-export-jump-target",
+          "name": "captured_CallDLL_trampoline",
+          "source": "Declared CallDLL export1000253c jumps via10017a68; captured exact pointer10002562 also recorded in evidence/reference/Kaodll32-live.json. Leading28NOP followed by retained decoded trampoline calls resolver10001dad; no disk encrypted-body claim.",
+          "first32Bytes": "9090909090909090909090909090909090909090909090909090909050558bec",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "100025e8",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetVersion",
+          "source": "Original6-byte JMP[1001e2d8] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e2d8",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetVersion",
+            "ordinal": null
+          },
+          "first32Bytes": "ff25d8e20110ff2530e30110ff2538e30110ff2534e30110ff2524e30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "100025ee",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetTickCount",
+          "source": "Original6-byte JMP[1001e330] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e330",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetTickCount",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2530e30110ff2538e30110ff2534e30110ff2524e30110ff252ce30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "100025f4",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_FreeLibrary",
+          "source": "Original6-byte JMP[1001e338] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e338",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "FreeLibrary",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2538e30110ff2534e30110ff2524e30110ff252ce30110ff2528e30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "100025fa",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_LoadLibraryA",
+          "source": "Original6-byte JMP[1001e334] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e334",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "LoadLibraryA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2534e30110ff2524e30110ff252ce30110ff2528e30110ff25a4e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002600",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetProcAddress",
+          "source": "Original6-byte JMP[1001e324] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e324",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetProcAddress",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2524e30110ff252ce30110ff2528e30110ff25a4e20110ff2558e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002606",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetFileTime",
+          "source": "Original6-byte JMP[1001e32c] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e32c",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetFileTime",
+            "ordinal": null
+          },
+          "first32Bytes": "ff252ce30110ff2528e30110ff25a4e20110ff2558e20110ff25a8e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000260c",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_FileTimeToSystemTime",
+          "source": "Original6-byte JMP[1001e328] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e328",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "FileTimeToSystemTime",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2528e30110ff25a4e20110ff2558e20110ff25a8e20110ff2540e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002612",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetSystemTime",
+          "source": "Original6-byte JMP[1001e2a4] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e2a4",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetSystemTime",
+            "ordinal": null
+          },
+          "first32Bytes": "ff25a4e20110ff2558e20110ff25a8e20110ff2540e20110ff254ce20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002618",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_CreateFileA",
+          "source": "Original6-byte JMP[1001e258] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e258",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "CreateFileA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2558e20110ff25a8e20110ff2540e20110ff254ce20110ff2548e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000261e",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_CloseHandle",
+          "source": "Original6-byte JMP[1001e2a8] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e2a8",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "CloseHandle",
+            "ordinal": null
+          },
+          "first32Bytes": "ff25a8e20110ff2540e20110ff254ce20110ff2548e20110ff2544e20110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002624",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_WriteFile",
+          "source": "Original6-byte JMP[1001e240] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e240",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "WriteFile",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2540e20110ff254ce20110ff2548e20110ff2544e20110ff259ce30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000262a",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetModuleHandleA",
+          "source": "Original6-byte JMP[1001e24c] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e24c",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetModuleHandleA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff254ce20110ff2548e20110ff2544e20110ff259ce30110ff2598e30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002630",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_GetModuleFileNameA",
+          "source": "Original6-byte JMP[1001e248] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e248",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "GetModuleFileNameA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2548e20110ff2544e20110ff259ce30110ff2598e30110ff2594e30110ff25",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002636",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_ExitProcess",
+          "source": "Original6-byte JMP[1001e244] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e244",
+          "import": {
+            "dll": "KERNEL32.dll",
+            "name": "ExitProcess",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2544e20110ff259ce30110ff2598e30110ff2594e30110ff2590e30110cccc",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000263c",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_SetTimer",
+          "source": "Original6-byte JMP[1001e39c] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e39c",
+          "import": {
+            "dll": "USER32.dll",
+            "name": "SetTimer",
+            "ordinal": null
+          },
+          "first32Bytes": "ff259ce30110ff2598e30110ff2594e30110ff2590e30110cccccccccccccccc",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002642",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_KillTimer",
+          "source": "Original6-byte JMP[1001e398] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e398",
+          "import": {
+            "dll": "USER32.dll",
+            "name": "KillTimer",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2598e30110ff2594e30110ff2590e30110cccccccccccccccccccccccc558b",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "10002648",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_ExitWindowsEx",
+          "source": "Original6-byte JMP[1001e394] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e394",
+          "import": {
+            "dll": "USER32.dll",
+            "name": "ExitWindowsEx",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2594e30110ff2590e30110cccccccccccccccccccccccc558bec5356579090",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000264e",
+          "kind": "original-contiguous-import-thunk",
+          "name": "import_MessageBoxA",
+          "source": "Original6-byte JMP[1001e390] in exact18-slot thunk table100025e8..10002653; operand is declared PE IAT.",
+          "iat": "1001e390",
+          "import": {
+            "dll": "USER32.dll",
+            "name": "MessageBoxA",
+            "ordinal": null
+          },
+          "first32Bytes": "ff2590e30110cccccccccccccccccccccccc558bec5356579090909090909090",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000e190",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e190",
+          "source": "Native initializer1000bb10 writes exact function address1000e190 at1000bb24 to callback slot10017314; original and retained live instruction bytes agree.",
+          "writer": "1000bb24",
+          "callbackSlot": "10017314",
+          "writerBytes": "c7051473011090e10010",
+          "first32Bytes": "56578b74240c0fbe0650e8810c000083c40483f8657434bf0100000046393d54",
+          "existingOwners": [
+            "1000e190"
+          ],
+          "status": "existing"
+        },
+        {
+          "address": "1000e200",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e200",
+          "source": "Native initializer1000bb10 writes exact function address1000e200 at1000bb10 to callback slot1001730c; original and retained live instruction bytes agree.",
+          "writer": "1000bb10",
+          "callbackSlot": "1001730c",
+          "writerBytes": "c7050c73011000e20010",
+          "first32Bytes": "8b542404803a00740fa0586b01103802740642803a0075f18bc2428038007438",
+          "existingOwners": [
+            "1000e200"
+          ],
+          "status": "existing"
+        },
+        {
+          "address": "1000e260",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e260",
+          "source": "Native initializer1000bb10 writes exact function address1000e260 at1000bb2e to callback slot10017318; original and retained live instruction bytes agree.",
+          "writer": "1000bb2e",
+          "callbackSlot": "10017318",
+          "writerBytes": "c7051873011060e20010",
+          "first32Bytes": "d9ee8b442404dc18dfe0f6c441b801000000750233c0c3cccccccccccccccccc",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000e280",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e280",
+          "source": "Native initializer1000bb10 writes exact function address1000e280 at1000bb1a to callback slot10017310; original and retained live instruction bytes agree.",
+          "writer": "1000bb1a",
+          "callbackSlot": "10017310",
+          "writerBytes": "c7051073011080e20010",
+          "first32Bytes": "8b44240c83ec0c837c2410005074228d4c240851e8171100008b44240c8b4c24",
+          "existingOwners": [],
+          "status": "new-exact-entry"
+        },
+        {
+          "address": "1000e620",
+          "kind": "initialized-runtime-callback",
+          "name": "initialized_callback_1000e620",
+          "source": "Native initializer1000bb10 writes exact function address1000e620 at1000bb38 to callback slot10017308; original and retained live instruction bytes agree.",
+          "writer": "1000bb38",
+          "callbackSlot": "10017308",
+          "writerBytes": "b820e60010",
+          "first32Bytes": "8b44240c83f865743f83f845743a83f86675188b4424108b4c24088b54240450",
+          "existingOwners": [
+            "1000e620"
+          ],
+          "status": "existing"
+        }
+      ],
+      "notNewFunctions": [
+        "RET-mediated API-call return continuations such as10002dc5 belong to existing callers, not independent function entries.",
+        "Resolver10001dad truncates after16NOP at10001dd5. Live fallthrough10001dd6..10001de0 continues through known protection body; requires precise body/flow analysis, not invented function10001de1.",
+        "Captured trampoline10002562 has28NOP before1000257e; preserve true entry and attach verified sequential continuation if Ghidra repeats-limit truncates.",
+        "CRT switch-table destinations1000fbdc..10010024 belong to owner1000fb70; never count each block as a function.",
+        "Pointer1000bb00 is bareRET referenced by slots100168ec/f0, but callback use was not established and is not admitted."
+      ],
+      "gapSnapshotSummary": {
+        "undefined": {
+          "ranges": 240,
+          "bytes": 7926
+        },
+        "decoded-outside-function": {
+          "ranges": 13,
+          "bytes": 1876
+        }
+      }
+    }
+  ],
+  "mappedSectionComparison": [
+    {
+      "section": ".text",
+      "rva": "00001000",
+      "sourceBackedBytes": 64171,
+      "liveBackedBytes": 64171,
+      "commonBackedBytes": 64171,
+      "differentBytes": 21748,
+      "sourceSha256": "69b5a010e6306045c0c01e0afb6d0e54b528e31de5f419b979e41aaad3216643",
+      "liveSha256": "c9f6c42aea93e4ff94a6ea1ea0c89f3991e859cd0dade22e2d76eb284b9b84d0",
+      "exactChangedRanges": [
+        {
+          "start": "10001675",
+          "endInclusive": "100016c3"
+        },
+        {
+          "start": "100016c5",
+          "endInclusive": "100016e7"
+        },
+        {
+          "start": "100016ec",
+          "endInclusive": "10001706"
+        },
+        {
+          "start": "1000170b",
+          "endInclusive": "10001713"
+        },
+        {
+          "start": "10001718",
+          "endInclusive": "1000171e"
+        },
+        {
+          "start": "10001723",
+          "endInclusive": "100017c5"
+        },
+        {
+          "start": "100017ca",
+          "endInclusive": "100017d0"
+        },
+        {
+          "start": "100017d6",
+          "endInclusive": "100017f2"
+        },
+        {
+          "start": "100017f7",
+          "endInclusive": "10001811"
+        },
+        {
+          "start": "10001813",
+          "endInclusive": "10001813"
+        },
+        {
+          "start": "10001818",
+          "endInclusive": "1000182f"
+        },
+        {
+          "start": "10001834",
+          "endInclusive": "10001854"
+        },
+        {
+          "start": "10001859",
+          "endInclusive": "1000185c"
+        },
+        {
+          "start": "10001861",
+          "endInclusive": "1000186f"
+        },
+        {
+          "start": "10001871",
+          "endInclusive": "10001873"
+        },
+        {
+          "start": "10001878",
+          "endInclusive": "10001892"
+        },
+        {
+          "start": "10001897",
+          "endInclusive": "100018bb"
+        },
+        {
+          "start": "100018c0",
+          "endInclusive": "100018dc"
+        },
+        {
+          "start": "100018e1",
+          "endInclusive": "100018fa"
+        },
+        {
+          "start": "100018ff",
+          "endInclusive": "10001904"
+        },
+        {
+          "start": "10001909",
+          "endInclusive": "10001909"
+        },
+        {
+          "start": "1000190e",
+          "endInclusive": "10001917"
+        },
+        {
+          "start": "1000191c",
+          "endInclusive": "1000191d"
+        },
+        {
+          "start": "10001922",
+          "endInclusive": "10001930"
+        },
+        {
+          "start": "10001935",
+          "endInclusive": "10001936"
+        },
+        {
+          "start": "1000193b",
+          "endInclusive": "1000193e"
+        },
+        {
+          "start": "10001943",
+          "endInclusive": "10001947"
+        },
+        {
+          "start": "1000194c",
+          "endInclusive": "10001957"
+        },
+        {
+          "start": "1000195c",
+          "endInclusive": "100019a3"
+        },
+        {
+          "start": "100019a5",
+          "endInclusive": "100019df"
+        },
+        {
+          "start": "100019e1",
+          "endInclusive": "10001a1f"
+        },
+        {
+          "start": "10001a21",
+          "endInclusive": "10001b8f"
+        },
+        {
+          "start": "10001b94",
+          "endInclusive": "10001bbb"
+        },
+        {
+          "start": "10001bc0",
+          "endInclusive": "10001bc1"
+        },
+        {
+          "start": "10001bc6",
+          "endInclusive": "10001c01"
+        },
+        {
+          "start": "10001c06",
+          "endInclusive": "10001c2d"
+        },
+        {
+          "start": "10001c32",
+          "endInclusive": "10001c35"
+        },
+        {
+          "start": "10001c3a",
+          "endInclusive": "10001c3b"
+        },
+        {
+          "start": "10001c40",
+          "endInclusive": "10001c47"
+        },
+        {
+          "start": "10001c4c",
+          "endInclusive": "10001c51"
+        },
+        {
+          "start": "10001c56",
+          "endInclusive": "10001ce0"
+        },
+        {
+          "start": "10001ce5",
+          "endInclusive": "10001ce8"
+        },
+        {
+          "start": "10001ced",
+          "endInclusive": "10001cee"
+        },
+        {
+          "start": "10001cf3",
+          "endInclusive": "10001cfa"
+        },
+        {
+          "start": "10001cff",
+          "endInclusive": "10001d04"
+        },
+        {
+          "start": "10001d09",
+          "endInclusive": "10001d24"
+        },
+        {
+          "start": "10001d29",
+          "endInclusive": "10001d36"
+        },
+        {
+          "start": "10001d3b",
+          "endInclusive": "10001d5d"
+        },
+        {
+          "start": "10001d62",
+          "endInclusive": "10001d63"
+        },
+        {
+          "start": "10001d68",
+          "endInclusive": "10001d80"
+        },
+        {
+          "start": "10001de1",
+          "endInclusive": "10001de3"
+        },
+        {
+          "start": "10001de8",
+          "endInclusive": "10001df1"
+        },
+        {
+          "start": "10001df6",
+          "endInclusive": "10001e06"
+        },
+        {
+          "start": "10001e0b",
+          "endInclusive": "10001e0b"
+        },
+        {
+          "start": "10001e10",
+          "endInclusive": "10001e10"
+        },
+        {
+          "start": "10001e15",
+          "endInclusive": "10001e16"
+        },
+        {
+          "start": "10001e1b",
+          "endInclusive": "10001e1c"
+        },
+        {
+          "start": "10001e21",
+          "endInclusive": "10001e21"
+        },
+        {
+          "start": "10001e26",
+          "endInclusive": "10001e27"
+        },
+        {
+          "start": "10001e2c",
+          "endInclusive": "10001e2d"
+        },
+        {
+          "start": "10001e32",
+          "endInclusive": "10001e33"
+        },
+        {
+          "start": "10001e38",
+          "endInclusive": "10001e3e"
+        },
+        {
+          "start": "10001e43",
+          "endInclusive": "10001e44"
+        },
+        {
+          "start": "10001e49",
+          "endInclusive": "10001e4f"
+        },
+        {
+          "start": "10001e54",
+          "endInclusive": "10001e55"
+        },
+        {
+          "start": "10001e5a",
+          "endInclusive": "10001e60"
+        },
+        {
+          "start": "10001e65",
+          "endInclusive": "10001e66"
+        },
+        {
+          "start": "10001e6b",
+          "endInclusive": "10001e72"
+        },
+        {
+          "start": "10001e77",
+          "endInclusive": "10001e83"
+        },
+        {
+          "start": "10001e88",
+          "endInclusive": "10001e8a"
+        },
+        {
+          "start": "10001e8f",
+          "endInclusive": "10001e90"
+        },
+        {
+          "start": "10001e95",
+          "endInclusive": "10001e9b"
+        },
+        {
+          "start": "10001ea0",
+          "endInclusive": "10001eab"
+        },
+        {
+          "start": "10001eb0",
+          "endInclusive": "10001eb0"
+        },
+        {
+          "start": "10001eb5",
+          "endInclusive": "10001eba"
+        },
+        {
+          "start": "10001ebf",
+          "endInclusive": "10001ec0"
+        },
+        {
+          "start": "10001ec5",
+          "endInclusive": "10001eca"
+        },
+        {
+          "start": "10001ecf",
+          "endInclusive": "10001ed6"
+        },
+        {
+          "start": "10001edb",
+          "endInclusive": "10001eee"
+        },
+        {
+          "start": "10001ef3",
+          "endInclusive": "10001ef6"
+        },
+        {
+          "start": "10001efb",
+          "endInclusive": "10001efc"
+        },
+        {
+          "start": "10001f01",
+          "endInclusive": "10001f1a"
+        },
+        {
+          "start": "10001f1f",
+          "endInclusive": "10001f29"
+        },
+        {
+          "start": "10001f2e",
+          "endInclusive": "10001f3c"
+        },
+        {
+          "start": "10001f41",
+          "endInclusive": "10001f42"
+        },
+        {
+          "start": "10001f47",
+          "endInclusive": "10001f64"
+        },
+        {
+          "start": "10001f69",
+          "endInclusive": "10001f78"
+        },
+        {
+          "start": "10001f7d",
+          "endInclusive": "10001f89"
+        },
+        {
+          "start": "10001f8e",
+          "endInclusive": "10001f8f"
+        },
+        {
+          "start": "10001f94",
+          "endInclusive": "10001fa3"
+        },
+        {
+          "start": "10001fa8",
+          "endInclusive": "10001fa8"
+        },
+        {
+          "start": "10001fad",
+          "endInclusive": "10001fae"
+        },
+        {
+          "start": "10001fb3",
+          "endInclusive": "10001fbc"
+        },
+        {
+          "start": "10001fc1",
+          "endInclusive": "10001fc2"
+        },
+        {
+          "start": "10001fc7",
+          "endInclusive": "10001fe4"
+        },
+        {
+          "start": "10001fe9",
+          "endInclusive": "10002006"
+        },
+        {
+          "start": "1000200b",
+          "endInclusive": "10002018"
+        },
+        {
+          "start": "1000201e",
+          "endInclusive": "1000201f"
+        },
+        {
+          "start": "10002024",
+          "endInclusive": "10002046"
+        },
+        {
+          "start": "1000204b",
+          "endInclusive": "10002064"
+        },
+        {
+          "start": "10002069",
+          "endInclusive": "10002082"
+        },
+        {
+          "start": "10002087",
+          "endInclusive": "100020a0"
+        },
+        {
+          "start": "100020a5",
+          "endInclusive": "100020c0"
+        },
+        {
+          "start": "100020c5",
+          "endInclusive": "100020c7"
+        },
+        {
+          "start": "100020cc",
+          "endInclusive": "100020d5"
+        },
+        {
+          "start": "100020da",
+          "endInclusive": "100020dc"
+        },
+        {
+          "start": "100020e1",
+          "endInclusive": "100020f1"
+        },
+        {
+          "start": "100020f6",
+          "endInclusive": "100020f7"
+        },
+        {
+          "start": "100020fc",
+          "endInclusive": "1000210c"
+        },
+        {
+          "start": "10002111",
+          "endInclusive": "1000212d"
+        },
+        {
+          "start": "10002132",
+          "endInclusive": "10002133"
+        },
+        {
+          "start": "10002138",
+          "endInclusive": "10002142"
+        },
+        {
+          "start": "10002147",
+          "endInclusive": "1000214f"
+        },
+        {
+          "start": "10002154",
+          "endInclusive": "1000215a"
+        },
+        {
+          "start": "1000215f",
+          "endInclusive": "10002175"
+        },
+        {
+          "start": "1000217a",
+          "endInclusive": "10002189"
+        },
+        {
+          "start": "1000218e",
+          "endInclusive": "100021a6"
+        },
+        {
+          "start": "100021ab",
+          "endInclusive": "100021b1"
+        },
+        {
+          "start": "100021b6",
+          "endInclusive": "100021c5"
+        },
+        {
+          "start": "100021ca",
+          "endInclusive": "100021f3"
+        },
+        {
+          "start": "100021f8",
+          "endInclusive": "100021f9"
+        },
+        {
+          "start": "100021fe",
+          "endInclusive": "1000221e"
+        },
+        {
+          "start": "10002223",
+          "endInclusive": "10002223"
+        },
+        {
+          "start": "10002228",
+          "endInclusive": "10002232"
+        },
+        {
+          "start": "10002237",
+          "endInclusive": "10002258"
+        },
+        {
+          "start": "1000225d",
+          "endInclusive": "10002270"
+        },
+        {
+          "start": "10002275",
+          "endInclusive": "10002283"
+        },
+        {
+          "start": "10002288",
+          "endInclusive": "1000231b"
+        },
+        {
+          "start": "10002320",
+          "endInclusive": "10002321"
+        },
+        {
+          "start": "10002326",
+          "endInclusive": "10002383"
+        },
+        {
+          "start": "10002385",
+          "endInclusive": "100023fd"
+        },
+        {
+          "start": "10002402",
+          "endInclusive": "10002416"
+        },
+        {
+          "start": "1000241b",
+          "endInclusive": "1000242f"
+        },
+        {
+          "start": "10002434",
+          "endInclusive": "10002448"
+        },
+        {
+          "start": "1000244d",
+          "endInclusive": "10002461"
+        },
+        {
+          "start": "10002466",
+          "endInclusive": "10002477"
+        },
+        {
+          "start": "1000247c",
+          "endInclusive": "1000247f"
+        },
+        {
+          "start": "10002484",
+          "endInclusive": "10002485"
+        },
+        {
+          "start": "1000248a",
+          "endInclusive": "10002493"
+        },
+        {
+          "start": "10002498",
+          "endInclusive": "100024a9"
+        },
+        {
+          "start": "100024ae",
+          "endInclusive": "100024d7"
+        },
+        {
+          "start": "100024dc",
+          "endInclusive": "100024dd"
+        },
+        {
+          "start": "100024e2",
+          "endInclusive": "100024ec"
+        },
+        {
+          "start": "1000257e",
+          "endInclusive": "1000259a"
+        },
+        {
+          "start": "1000259f",
+          "endInclusive": "1000259f"
+        },
+        {
+          "start": "100025a1",
+          "endInclusive": "100025b9"
+        },
+        {
+          "start": "10003c4f",
+          "endInclusive": "10003c55"
+        },
+        {
+          "start": "10003c5a",
+          "endInclusive": "10003c62"
+        },
+        {
+          "start": "10003c67",
+          "endInclusive": "10003c73"
+        },
+        {
+          "start": "10003c78",
+          "endInclusive": "10003c8d"
+        },
+        {
+          "start": "10003c92",
+          "endInclusive": "10003ca1"
+        },
+        {
+          "start": "10003ca6",
+          "endInclusive": "10003cb0"
+        },
+        {
+          "start": "10003cb5",
+          "endInclusive": "10003cda"
+        },
+        {
+          "start": "10003cdf",
+          "endInclusive": "10003cf8"
+        },
+        {
+          "start": "10003cfd",
+          "endInclusive": "10003d05"
+        },
+        {
+          "start": "10003d0a",
+          "endInclusive": "10003d18"
+        },
+        {
+          "start": "10003d1d",
+          "endInclusive": "10003d36"
+        },
+        {
+          "start": "10003d38",
+          "endInclusive": "10003d3c"
+        },
+        {
+          "start": "10003d41",
+          "endInclusive": "10003d4a"
+        },
+        {
+          "start": "10003d4f",
+          "endInclusive": "10003d4f"
+        },
+        {
+          "start": "10003d54",
+          "endInclusive": "10003d5c"
+        },
+        {
+          "start": "10003d61",
+          "endInclusive": "10003d61"
+        },
+        {
+          "start": "10003d66",
+          "endInclusive": "10003d6e"
+        },
+        {
+          "start": "10003d73",
+          "endInclusive": "10003d8b"
+        },
+        {
+          "start": "10003d90",
+          "endInclusive": "10003d99"
+        },
+        {
+          "start": "10003d9e",
+          "endInclusive": "10003d9f"
+        },
+        {
+          "start": "10003da4",
+          "endInclusive": "10003dbe"
+        },
+        {
+          "start": "10003dc3",
+          "endInclusive": "10003dd5"
+        },
+        {
+          "start": "10003dda",
+          "endInclusive": "10003de6"
+        },
+        {
+          "start": "10003deb",
+          "endInclusive": "10003dec"
+        },
+        {
+          "start": "10003df1",
+          "endInclusive": "10003dfa"
+        },
+        {
+          "start": "10003dff",
+          "endInclusive": "10003e07"
+        },
+        {
+          "start": "10003e0c",
+          "endInclusive": "10003e11"
+        },
+        {
+          "start": "10003e16",
+          "endInclusive": "10003e2a"
+        },
+        {
+          "start": "10003e2f",
+          "endInclusive": "10003e32"
+        },
+        {
+          "start": "10003e34",
+          "endInclusive": "10003e35"
+        },
+        {
+          "start": "10003e3a",
+          "endInclusive": "10003e5d"
+        },
+        {
+          "start": "10003e62",
+          "endInclusive": "10003e69"
+        },
+        {
+          "start": "10003e6e",
+          "endInclusive": "10003e6e"
+        },
+        {
+          "start": "10003e73",
+          "endInclusive": "10003e74"
+        },
+        {
+          "start": "10003e79",
+          "endInclusive": "10003e7f"
+        },
+        {
+          "start": "10003e84",
+          "endInclusive": "10003e9b"
+        },
+        {
+          "start": "10003ea0",
+          "endInclusive": "10003eb6"
+        },
+        {
+          "start": "10003ebb",
+          "endInclusive": "10003ec0"
+        },
+        {
+          "start": "10003ec5",
+          "endInclusive": "10003ece"
+        },
+        {
+          "start": "10003ed3",
+          "endInclusive": "10003ed5"
+        },
+        {
+          "start": "10003eda",
+          "endInclusive": "10003ee2"
+        },
+        {
+          "start": "10003ee7",
+          "endInclusive": "10003ef3"
+        },
+        {
+          "start": "10003ef8",
+          "endInclusive": "10003f00"
+        },
+        {
+          "start": "10003f05",
+          "endInclusive": "10003f12"
+        },
+        {
+          "start": "10003f17",
+          "endInclusive": "10003f18"
+        },
+        {
+          "start": "10003f1d",
+          "endInclusive": "10003f1e"
+        },
+        {
+          "start": "10003f23",
+          "endInclusive": "10003f24"
+        },
+        {
+          "start": "10003f29",
+          "endInclusive": "10003f31"
+        },
+        {
+          "start": "10003f36",
+          "endInclusive": "10003f43"
+        },
+        {
+          "start": "10003f48",
+          "endInclusive": "10003f49"
+        },
+        {
+          "start": "10003f4e",
+          "endInclusive": "10003f4f"
+        },
+        {
+          "start": "10003f54",
+          "endInclusive": "10003f55"
+        },
+        {
+          "start": "10003f5a",
+          "endInclusive": "10003f62"
+        },
+        {
+          "start": "10003f67",
+          "endInclusive": "10003f74"
+        },
+        {
+          "start": "10003f79",
+          "endInclusive": "10003f7a"
+        },
+        {
+          "start": "10003f7f",
+          "endInclusive": "10003f80"
+        },
+        {
+          "start": "10003f85",
+          "endInclusive": "10003f86"
+        },
+        {
+          "start": "10003f8b",
+          "endInclusive": "10003f93"
+        },
+        {
+          "start": "10003f98",
+          "endInclusive": "10003fa5"
+        },
+        {
+          "start": "10003faa",
+          "endInclusive": "10003fab"
+        },
+        {
+          "start": "10003fb0",
+          "endInclusive": "10003fb1"
+        },
+        {
+          "start": "10003fb6",
+          "endInclusive": "10003fb7"
+        },
+        {
+          "start": "10003fbc",
+          "endInclusive": "10003fcc"
+        },
+        {
+          "start": "10003fd1",
+          "endInclusive": "10003fd1"
+        },
+        {
+          "start": "10003fd6",
+          "endInclusive": "10003fdc"
+        },
+        {
+          "start": "10003fe1",
+          "endInclusive": "10003fff"
+        },
+        {
+          "start": "10004008",
+          "endInclusive": "10004010"
+        },
+        {
+          "start": "10004015",
+          "endInclusive": "1000401d"
+        },
+        {
+          "start": "10004022",
+          "endInclusive": "1000402a"
+        },
+        {
+          "start": "1000402f",
+          "endInclusive": "1000403c"
+        },
+        {
+          "start": "10004041",
+          "endInclusive": "10004042"
+        },
+        {
+          "start": "10004047",
+          "endInclusive": "10004048"
+        },
+        {
+          "start": "1000404d",
+          "endInclusive": "1000404e"
+        },
+        {
+          "start": "10004053",
+          "endInclusive": "10004060"
+        },
+        {
+          "start": "10004065",
+          "endInclusive": "10004071"
+        },
+        {
+          "start": "10004076",
+          "endInclusive": "10004077"
+        },
+        {
+          "start": "1000407c",
+          "endInclusive": "10004083"
+        },
+        {
+          "start": "10004088",
+          "endInclusive": "100040ab"
+        },
+        {
+          "start": "100040b0",
+          "endInclusive": "100040cb"
+        },
+        {
+          "start": "100040d0",
+          "endInclusive": "100040db"
+        },
+        {
+          "start": "100040dd",
+          "endInclusive": "100040dd"
+        },
+        {
+          "start": "100040e2",
+          "endInclusive": "100040ee"
+        },
+        {
+          "start": "100040f3",
+          "endInclusive": "100040f4"
+        },
+        {
+          "start": "100040f9",
+          "endInclusive": "10004101"
+        },
+        {
+          "start": "10004106",
+          "endInclusive": "1000411a"
+        },
+        {
+          "start": "1000411f",
+          "endInclusive": "10004125"
+        },
+        {
+          "start": "1000412a",
+          "endInclusive": "10004133"
+        },
+        {
+          "start": "10004135",
+          "endInclusive": "10004148"
+        },
+        {
+          "start": "1000414d",
+          "endInclusive": "1000414e"
+        },
+        {
+          "start": "10004153",
+          "endInclusive": "1000415a"
+        },
+        {
+          "start": "1000415f",
+          "endInclusive": "10004160"
+        },
+        {
+          "start": "10004165",
+          "endInclusive": "10004177"
+        },
+        {
+          "start": "1000417c",
+          "endInclusive": "10004182"
+        },
+        {
+          "start": "10004184",
+          "endInclusive": "10004188"
+        },
+        {
+          "start": "1000418d",
+          "endInclusive": "1000418e"
+        },
+        {
+          "start": "10004193",
+          "endInclusive": "1000419c"
+        },
+        {
+          "start": "100041a1",
+          "endInclusive": "100041a2"
+        },
+        {
+          "start": "100041a7",
+          "endInclusive": "100041af"
+        },
+        {
+          "start": "100041b4",
+          "endInclusive": "100041c3"
+        },
+        {
+          "start": "100041c8",
+          "endInclusive": "100041ca"
+        },
+        {
+          "start": "100041cf",
+          "endInclusive": "100041d1"
+        },
+        {
+          "start": "100041d6",
+          "endInclusive": "100041d6"
+        },
+        {
+          "start": "100041db",
+          "endInclusive": "100041db"
+        },
+        {
+          "start": "100041dd",
+          "endInclusive": "100041dd"
+        },
+        {
+          "start": "100041e2",
+          "endInclusive": "100041e6"
+        },
+        {
+          "start": "100041eb",
+          "endInclusive": "100041ed"
+        },
+        {
+          "start": "100041f2",
+          "endInclusive": "100041f4"
+        },
+        {
+          "start": "100041f9",
+          "endInclusive": "100041f9"
+        },
+        {
+          "start": "100041fe",
+          "endInclusive": "10004200"
+        },
+        {
+          "start": "10004205",
+          "endInclusive": "10004205"
+        },
+        {
+          "start": "1000420a",
+          "endInclusive": "10004216"
+        },
+        {
+          "start": "1000421b",
+          "endInclusive": "1000421d"
+        },
+        {
+          "start": "10004222",
+          "endInclusive": "10004224"
+        },
+        {
+          "start": "10004229",
+          "endInclusive": "10004229"
+        },
+        {
+          "start": "1000422e",
+          "endInclusive": "10004230"
+        },
+        {
+          "start": "10004235",
+          "endInclusive": "10004235"
+        },
+        {
+          "start": "1000423a",
+          "endInclusive": "1000423c"
+        },
+        {
+          "start": "10004241",
+          "endInclusive": "1000425a"
+        },
+        {
+          "start": "1000425f",
+          "endInclusive": "10004318"
+        },
+        {
+          "start": "1000431a",
+          "endInclusive": "10004326"
+        },
+        {
+          "start": "1000432b",
+          "endInclusive": "10004331"
+        },
+        {
+          "start": "10004336",
+          "endInclusive": "10004338"
+        },
+        {
+          "start": "1000433d",
+          "endInclusive": "1000433d"
+        },
+        {
+          "start": "10004342",
+          "endInclusive": "10004343"
+        },
+        {
+          "start": "10004348",
+          "endInclusive": "10004356"
+        },
+        {
+          "start": "1000435b",
+          "endInclusive": "1000435d"
+        },
+        {
+          "start": "10004362",
+          "endInclusive": "1000437b"
+        },
+        {
+          "start": "10004380",
+          "endInclusive": "10004389"
+        },
+        {
+          "start": "1000438e",
+          "endInclusive": "1000438f"
+        },
+        {
+          "start": "10004394",
+          "endInclusive": "1000439c"
+        },
+        {
+          "start": "100043a1",
+          "endInclusive": "100043a5"
+        },
+        {
+          "start": "100043aa",
+          "endInclusive": "100043bd"
+        },
+        {
+          "start": "100043c2",
+          "endInclusive": "100043c4"
+        },
+        {
+          "start": "100043c9",
+          "endInclusive": "100043cb"
+        },
+        {
+          "start": "100043d0",
+          "endInclusive": "100043d0"
+        },
+        {
+          "start": "100043d5",
+          "endInclusive": "100043d7"
+        },
+        {
+          "start": "100043dc",
+          "endInclusive": "100043dc"
+        },
+        {
+          "start": "100043e1",
+          "endInclusive": "100043e3"
+        },
+        {
+          "start": "100043e8",
+          "endInclusive": "100043e9"
+        },
+        {
+          "start": "100043ee",
+          "endInclusive": "100043f1"
+        },
+        {
+          "start": "100043f6",
+          "endInclusive": "100043f8"
+        },
+        {
+          "start": "100043fd",
+          "endInclusive": "10004405"
+        },
+        {
+          "start": "1000440a",
+          "endInclusive": "1000441a"
+        },
+        {
+          "start": "1000441f",
+          "endInclusive": "10004422"
+        },
+        {
+          "start": "10004427",
+          "endInclusive": "10004429"
+        },
+        {
+          "start": "1000442e",
+          "endInclusive": "10004436"
+        },
+        {
+          "start": "1000443b",
+          "endInclusive": "10004441"
+        },
+        {
+          "start": "10004446",
+          "endInclusive": "1000444a"
+        },
+        {
+          "start": "1000444f",
+          "endInclusive": "10004450"
+        },
+        {
+          "start": "10004455",
+          "endInclusive": "10004457"
+        },
+        {
+          "start": "1000445c",
+          "endInclusive": "1000445d"
+        },
+        {
+          "start": "10004462",
+          "endInclusive": "10004464"
+        },
+        {
+          "start": "10004469",
+          "endInclusive": "10004476"
+        },
+        {
+          "start": "1000447b",
+          "endInclusive": "1000447f"
+        },
+        {
+          "start": "10004481",
+          "endInclusive": "100044a4"
+        },
+        {
+          "start": "100044a9",
+          "endInclusive": "100044cf"
+        },
+        {
+          "start": "100044d4",
+          "endInclusive": "100044e6"
+        },
+        {
+          "start": "100044eb",
+          "endInclusive": "100044f2"
+        },
+        {
+          "start": "100044f7",
+          "endInclusive": "10004520"
+        },
+        {
+          "start": "10004522",
+          "endInclusive": "1000453b"
+        },
+        {
+          "start": "10004540",
+          "endInclusive": "10004563"
+        },
+        {
+          "start": "10004568",
+          "endInclusive": "100045a8"
+        },
+        {
+          "start": "100045ad",
+          "endInclusive": "100045d0"
+        },
+        {
+          "start": "100045d5",
+          "endInclusive": "100045ed"
+        },
+        {
+          "start": "100045f2",
+          "endInclusive": "100045fa"
+        },
+        {
+          "start": "100045ff",
+          "endInclusive": "10004618"
+        },
+        {
+          "start": "1000461d",
+          "endInclusive": "1000461d"
+        },
+        {
+          "start": "10004622",
+          "endInclusive": "10004628"
+        },
+        {
+          "start": "1000462d",
+          "endInclusive": "10004642"
+        },
+        {
+          "start": "10004647",
+          "endInclusive": "1000464f"
+        },
+        {
+          "start": "10004654",
+          "endInclusive": "10004669"
+        },
+        {
+          "start": "1000466e",
+          "endInclusive": "10004676"
+        },
+        {
+          "start": "1000467b",
+          "endInclusive": "10004680"
+        },
+        {
+          "start": "10004685",
+          "endInclusive": "1000468d"
+        },
+        {
+          "start": "10004692",
+          "endInclusive": "10004692"
+        },
+        {
+          "start": "10004694",
+          "endInclusive": "1000469a"
+        },
+        {
+          "start": "1000469f",
+          "endInclusive": "100046a9"
+        },
+        {
+          "start": "100046ae",
+          "endInclusive": "100046b4"
+        },
+        {
+          "start": "100046b9",
+          "endInclusive": "100046c0"
+        },
+        {
+          "start": "100046c5",
+          "endInclusive": "100046e5"
+        },
+        {
+          "start": "100046ea",
+          "endInclusive": "100046ef"
+        },
+        {
+          "start": "100046f4",
+          "endInclusive": "100046fc"
+        },
+        {
+          "start": "10004701",
+          "endInclusive": "10004709"
+        },
+        {
+          "start": "1000470e",
+          "endInclusive": "10004719"
+        },
+        {
+          "start": "1000471e",
+          "endInclusive": "10004727"
+        },
+        {
+          "start": "10004729",
+          "endInclusive": "10004738"
+        },
+        {
+          "start": "1000473d",
+          "endInclusive": "1000474d"
+        },
+        {
+          "start": "10004752",
+          "endInclusive": "1000475c"
+        },
+        {
+          "start": "10004761",
+          "endInclusive": "10004762"
+        },
+        {
+          "start": "10004767",
+          "endInclusive": "10004767"
+        },
+        {
+          "start": "1000476c",
+          "endInclusive": "1000476c"
+        },
+        {
+          "start": "10004771",
+          "endInclusive": "10004779"
+        },
+        {
+          "start": "1000477e",
+          "endInclusive": "1000477f"
+        },
+        {
+          "start": "10004784",
+          "endInclusive": "1000478c"
+        },
+        {
+          "start": "10004791",
+          "endInclusive": "1000479e"
+        },
+        {
+          "start": "100047a3",
+          "endInclusive": "100047a4"
+        },
+        {
+          "start": "100047a9",
+          "endInclusive": "100047aa"
+        },
+        {
+          "start": "100047af",
+          "endInclusive": "100047b5"
+        },
+        {
+          "start": "100047ba",
+          "endInclusive": "100047bf"
+        },
+        {
+          "start": "100047c4",
+          "endInclusive": "100047cc"
+        },
+        {
+          "start": "100047d1",
+          "endInclusive": "100047d3"
+        },
+        {
+          "start": "100047d8",
+          "endInclusive": "100047d9"
+        },
+        {
+          "start": "100047de",
+          "endInclusive": "100047e0"
+        },
+        {
+          "start": "100047e5",
+          "endInclusive": "100047ff"
+        },
+        {
+          "start": "10004804",
+          "endInclusive": "1000480c"
+        },
+        {
+          "start": "10004811",
+          "endInclusive": "1000481b"
+        },
+        {
+          "start": "10004820",
+          "endInclusive": "10004821"
+        },
+        {
+          "start": "10004826",
+          "endInclusive": "10004827"
+        },
+        {
+          "start": "1000482c",
+          "endInclusive": "1000482d"
+        },
+        {
+          "start": "10004832",
+          "endInclusive": "1000483a"
+        },
+        {
+          "start": "1000483f",
+          "endInclusive": "10004849"
+        },
+        {
+          "start": "1000484e",
+          "endInclusive": "1000484f"
+        },
+        {
+          "start": "10004854",
+          "endInclusive": "10004855"
+        },
+        {
+          "start": "1000485a",
+          "endInclusive": "1000485b"
+        },
+        {
+          "start": "10004860",
+          "endInclusive": "10004868"
+        },
+        {
+          "start": "1000486d",
+          "endInclusive": "10004877"
+        },
+        {
+          "start": "1000487c",
+          "endInclusive": "1000487d"
+        },
+        {
+          "start": "10004882",
+          "endInclusive": "10004883"
+        },
+        {
+          "start": "10004888",
+          "endInclusive": "10004889"
+        },
+        {
+          "start": "1000488e",
+          "endInclusive": "10004896"
+        },
+        {
+          "start": "1000489b",
+          "endInclusive": "100048a5"
+        },
+        {
+          "start": "100048aa",
+          "endInclusive": "100048ab"
+        },
+        {
+          "start": "100048b0",
+          "endInclusive": "100048b1"
+        },
+        {
+          "start": "100048b6",
+          "endInclusive": "100048c2"
+        },
+        {
+          "start": "100048c7",
+          "endInclusive": "100048c7"
+        },
+        {
+          "start": "100048c9",
+          "endInclusive": "100048ce"
+        },
+        {
+          "start": "100048d3",
+          "endInclusive": "100048f1"
+        },
+        {
+          "start": "100048f6",
+          "endInclusive": "100048fe"
+        },
+        {
+          "start": "10004900",
+          "endInclusive": "10004918"
+        },
+        {
+          "start": "1000491d",
+          "endInclusive": "1000493f"
+        },
+        {
+          "start": "10004944",
+          "endInclusive": "1000494b"
+        },
+        {
+          "start": "10004950",
+          "endInclusive": "10004959"
+        },
+        {
+          "start": "1000495e",
+          "endInclusive": "1000495f"
+        },
+        {
+          "start": "10004964",
+          "endInclusive": "1000496f"
+        },
+        {
+          "start": "10004974",
+          "endInclusive": "10004974"
+        },
+        {
+          "start": "10004979",
+          "endInclusive": "10004979"
+        },
+        {
+          "start": "1000497e",
+          "endInclusive": "1000497e"
+        },
+        {
+          "start": "10004983",
+          "endInclusive": "10004984"
+        },
+        {
+          "start": "10004989",
+          "endInclusive": "1000498d"
+        },
+        {
+          "start": "10004992",
+          "endInclusive": "10004993"
+        },
+        {
+          "start": "10004998",
+          "endInclusive": "100049a1"
+        },
+        {
+          "start": "100049a6",
+          "endInclusive": "100049a7"
+        },
+        {
+          "start": "100049ac",
+          "endInclusive": "100049b3"
+        },
+        {
+          "start": "100049b8",
+          "endInclusive": "100049c3"
+        },
+        {
+          "start": "100049c8",
+          "endInclusive": "100049c9"
+        },
+        {
+          "start": "100049ce",
+          "endInclusive": "100049d5"
+        },
+        {
+          "start": "100049da",
+          "endInclusive": "100049e4"
+        },
+        {
+          "start": "100049e9",
+          "endInclusive": "10004a03"
+        },
+        {
+          "start": "10004a08",
+          "endInclusive": "10004a10"
+        },
+        {
+          "start": "10004a15",
+          "endInclusive": "10004a17"
+        },
+        {
+          "start": "10004a1c",
+          "endInclusive": "10004a1d"
+        },
+        {
+          "start": "10004a22",
+          "endInclusive": "10004a24"
+        },
+        {
+          "start": "10004a29",
+          "endInclusive": "10004a2e"
+        },
+        {
+          "start": "10004a33",
+          "endInclusive": "10004a3b"
+        },
+        {
+          "start": "10004a40",
+          "endInclusive": "10004a42"
+        },
+        {
+          "start": "10004a47",
+          "endInclusive": "10004a48"
+        },
+        {
+          "start": "10004a4d",
+          "endInclusive": "10004a4f"
+        },
+        {
+          "start": "10004a54",
+          "endInclusive": "10004a59"
+        },
+        {
+          "start": "10004a5e",
+          "endInclusive": "10004a66"
+        },
+        {
+          "start": "10004a6b",
+          "endInclusive": "10004a6d"
+        },
+        {
+          "start": "10004a72",
+          "endInclusive": "10004a73"
+        },
+        {
+          "start": "10004a78",
+          "endInclusive": "10004a7a"
+        },
+        {
+          "start": "10004a7f",
+          "endInclusive": "10004a84"
+        },
+        {
+          "start": "10004a89",
+          "endInclusive": "10004a91"
+        },
+        {
+          "start": "10004a96",
+          "endInclusive": "10004a98"
+        },
+        {
+          "start": "10004a9d",
+          "endInclusive": "10004a9e"
+        },
+        {
+          "start": "10004aa3",
+          "endInclusive": "10004aa5"
+        },
+        {
+          "start": "10004aaa",
+          "endInclusive": "10004aba"
+        },
+        {
+          "start": "10004abf",
+          "endInclusive": "10004ac7"
+        },
+        {
+          "start": "10004acc",
+          "endInclusive": "10004ace"
+        },
+        {
+          "start": "10004ad3",
+          "endInclusive": "10004ad4"
+        },
+        {
+          "start": "10004ad9",
+          "endInclusive": "10004adb"
+        },
+        {
+          "start": "10004ae0",
+          "endInclusive": "10004ae5"
+        },
+        {
+          "start": "10004aea",
+          "endInclusive": "10004af2"
+        },
+        {
+          "start": "10004af7",
+          "endInclusive": "10004b04"
+        },
+        {
+          "start": "10004b09",
+          "endInclusive": "10004b0a"
+        },
+        {
+          "start": "10004b0f",
+          "endInclusive": "10004b10"
+        },
+        {
+          "start": "10004b15",
+          "endInclusive": "10004b16"
+        },
+        {
+          "start": "10004b1b",
+          "endInclusive": "10004b23"
+        },
+        {
+          "start": "10004b28",
+          "endInclusive": "10004b35"
+        },
+        {
+          "start": "10004b3a",
+          "endInclusive": "10004b3b"
+        },
+        {
+          "start": "10004b40",
+          "endInclusive": "10004b41"
+        },
+        {
+          "start": "10004b46",
+          "endInclusive": "10004b47"
+        },
+        {
+          "start": "10004b4c",
+          "endInclusive": "10004b54"
+        },
+        {
+          "start": "10004b59",
+          "endInclusive": "10004b66"
+        },
+        {
+          "start": "10004b6b",
+          "endInclusive": "10004b6c"
+        },
+        {
+          "start": "10004b71",
+          "endInclusive": "10004b72"
+        },
+        {
+          "start": "10004b77",
+          "endInclusive": "10004b8d"
+        },
+        {
+          "start": "10004b92",
+          "endInclusive": "10004b93"
+        },
+        {
+          "start": "10004b98",
+          "endInclusive": "10004ba8"
+        },
+        {
+          "start": "10004bad",
+          "endInclusive": "10004bb5"
+        },
+        {
+          "start": "10004bba",
+          "endInclusive": "10004bbc"
+        },
+        {
+          "start": "10004bc1",
+          "endInclusive": "10004bc2"
+        },
+        {
+          "start": "10004bc7",
+          "endInclusive": "10004bc9"
+        },
+        {
+          "start": "10004bce",
+          "endInclusive": "10004bd2"
+        },
+        {
+          "start": "10004bd7",
+          "endInclusive": "10004bd8"
+        },
+        {
+          "start": "10004bdd",
+          "endInclusive": "10004bde"
+        },
+        {
+          "start": "10004be3",
+          "endInclusive": "10004bed"
+        },
+        {
+          "start": "10004bf2",
+          "endInclusive": "10004bf9"
+        },
+        {
+          "start": "10004bfe",
+          "endInclusive": "10004bff"
+        },
+        {
+          "start": "10004c04",
+          "endInclusive": "10004c05"
+        },
+        {
+          "start": "10004c0a",
+          "endInclusive": "10004c0b"
+        },
+        {
+          "start": "10004c10",
+          "endInclusive": "10004c1a"
+        },
+        {
+          "start": "10004c1f",
+          "endInclusive": "10004c20"
+        },
+        {
+          "start": "10004c25",
+          "endInclusive": "10004c27"
+        },
+        {
+          "start": "10004c2c",
+          "endInclusive": "10004c37"
+        },
+        {
+          "start": "10004c3c",
+          "endInclusive": "10004c3d"
+        },
+        {
+          "start": "10004c42",
+          "endInclusive": "10004c59"
+        },
+        {
+          "start": "10004c5e",
+          "endInclusive": "10004c5f"
+        },
+        {
+          "start": "10004c64",
+          "endInclusive": "10004c6c"
+        },
+        {
+          "start": "10004c71",
+          "endInclusive": "10004c79"
+        },
+        {
+          "start": "10004c7e",
+          "endInclusive": "10004c86"
+        },
+        {
+          "start": "10004c8b",
+          "endInclusive": "10004c8d"
+        },
+        {
+          "start": "10004c92",
+          "endInclusive": "10004c93"
+        },
+        {
+          "start": "10004c98",
+          "endInclusive": "10004c9a"
+        },
+        {
+          "start": "10004c9f",
+          "endInclusive": "10004ca4"
+        },
+        {
+          "start": "10004ca9",
+          "endInclusive": "10004cb1"
+        },
+        {
+          "start": "10004cb6",
+          "endInclusive": "10004cb8"
+        },
+        {
+          "start": "10004cbd",
+          "endInclusive": "10004cbe"
+        },
+        {
+          "start": "10004cc3",
+          "endInclusive": "10004cc5"
+        },
+        {
+          "start": "10004cca",
+          "endInclusive": "10004cce"
+        },
+        {
+          "start": "10004cd3",
+          "endInclusive": "10004cd4"
+        },
+        {
+          "start": "10004cd9",
+          "endInclusive": "10004cda"
+        },
+        {
+          "start": "10004cdf",
+          "endInclusive": "10004ce8"
+        },
+        {
+          "start": "10004ced",
+          "endInclusive": "10004cee"
+        },
+        {
+          "start": "10004cf3",
+          "endInclusive": "10004cf4"
+        },
+        {
+          "start": "10004cf9",
+          "endInclusive": "10004d04"
+        },
+        {
+          "start": "10004d09",
+          "endInclusive": "10004d09"
+        },
+        {
+          "start": "10004d0e",
+          "endInclusive": "10004d0e"
+        },
+        {
+          "start": "10004d10",
+          "endInclusive": "10004d2d"
+        },
+        {
+          "start": "10004d32",
+          "endInclusive": "10004d3d"
+        },
+        {
+          "start": "10004d42",
+          "endInclusive": "10004d4a"
+        },
+        {
+          "start": "10004d4f",
+          "endInclusive": "10004d4f"
+        },
+        {
+          "start": "10004d54",
+          "endInclusive": "10004d55"
+        },
+        {
+          "start": "10004d5a",
+          "endInclusive": "10004d5b"
+        },
+        {
+          "start": "10004d60",
+          "endInclusive": "10004d69"
+        },
+        {
+          "start": "10004d6e",
+          "endInclusive": "10004d6f"
+        },
+        {
+          "start": "10004d74",
+          "endInclusive": "10004d75"
+        },
+        {
+          "start": "10004d7a",
+          "endInclusive": "10004d85"
+        },
+        {
+          "start": "10004d8a",
+          "endInclusive": "10004da0"
+        },
+        {
+          "start": "10004da5",
+          "endInclusive": "10004dad"
+        },
+        {
+          "start": "10004db2",
+          "endInclusive": "10004db2"
+        },
+        {
+          "start": "10004db7",
+          "endInclusive": "10004db8"
+        },
+        {
+          "start": "10004dbd",
+          "endInclusive": "10004dbe"
+        },
+        {
+          "start": "10004dc3",
+          "endInclusive": "10004dcc"
+        },
+        {
+          "start": "10004dd1",
+          "endInclusive": "10004dd2"
+        },
+        {
+          "start": "10004dd7",
+          "endInclusive": "10004ddd"
+        },
+        {
+          "start": "10004de2",
+          "endInclusive": "10004de6"
+        },
+        {
+          "start": "10004deb",
+          "endInclusive": "10004df4"
+        },
+        {
+          "start": "10004df9",
+          "endInclusive": "10004e04"
+        },
+        {
+          "start": "10004e09",
+          "endInclusive": "10004e0e"
+        },
+        {
+          "start": "10004e13",
+          "endInclusive": "10004e1e"
+        },
+        {
+          "start": "10004e23",
+          "endInclusive": "10004e2e"
+        },
+        {
+          "start": "10004e33",
+          "endInclusive": "10004e3d"
+        },
+        {
+          "start": "10004e42",
+          "endInclusive": "10004e4a"
+        },
+        {
+          "start": "10004e4f",
+          "endInclusive": "10004e57"
+        },
+        {
+          "start": "10004e5c",
+          "endInclusive": "10004e5e"
+        },
+        {
+          "start": "10004e63",
+          "endInclusive": "10004e64"
+        },
+        {
+          "start": "10004e69",
+          "endInclusive": "10004e6b"
+        },
+        {
+          "start": "10004e70",
+          "endInclusive": "10004e9a"
+        },
+        {
+          "start": "10004e9f",
+          "endInclusive": "10004ea0"
+        },
+        {
+          "start": "10004ea5",
+          "endInclusive": "10004ec2"
+        },
+        {
+          "start": "10004ec7",
+          "endInclusive": "10004ecc"
+        },
+        {
+          "start": "10004ed1",
+          "endInclusive": "10004ed6"
+        },
+        {
+          "start": "10004edb",
+          "endInclusive": "10004f6d"
+        },
+        {
+          "start": "10004f6f",
+          "endInclusive": "10004fb0"
+        },
+        {
+          "start": "10004fb5",
+          "endInclusive": "10004fc6"
+        },
+        {
+          "start": "10004fcb",
+          "endInclusive": "10004fff"
+        },
+        {
+          "start": "10005004",
+          "endInclusive": "10005102"
+        },
+        {
+          "start": "10005107",
+          "endInclusive": "10005115"
+        },
+        {
+          "start": "1000511a",
+          "endInclusive": "1000514f"
+        },
+        {
+          "start": "10005154",
+          "endInclusive": "1000515f"
+        },
+        {
+          "start": "10005164",
+          "endInclusive": "10005216"
+        },
+        {
+          "start": "1000521b",
+          "endInclusive": "10005243"
+        },
+        {
+          "start": "10005245",
+          "endInclusive": "10005297"
+        },
+        {
+          "start": "1000529c",
+          "endInclusive": "100052b5"
+        },
+        {
+          "start": "100052ba",
+          "endInclusive": "100052ff"
+        },
+        {
+          "start": "10005304",
+          "endInclusive": "10005380"
+        },
+        {
+          "start": "10005385",
+          "endInclusive": "1000539d"
+        },
+        {
+          "start": "100053a2",
+          "endInclusive": "100053a7"
+        },
+        {
+          "start": "100053ac",
+          "endInclusive": "10005489"
+        },
+        {
+          "start": "1000548b",
+          "endInclusive": "100054bb"
+        },
+        {
+          "start": "100054bd",
+          "endInclusive": "10005532"
+        },
+        {
+          "start": "10005534",
+          "endInclusive": "10005549"
+        },
+        {
+          "start": "1000554e",
+          "endInclusive": "100055a4"
+        },
+        {
+          "start": "100055a6",
+          "endInclusive": "1000567c"
+        },
+        {
+          "start": "10005681",
+          "endInclusive": "10005686"
+        },
+        {
+          "start": "10005688",
+          "endInclusive": "100056bc"
+        },
+        {
+          "start": "100056c1",
+          "endInclusive": "100056d2"
+        },
+        {
+          "start": "100056d7",
+          "endInclusive": "10005716"
+        },
+        {
+          "start": "1000571b",
+          "endInclusive": "10005732"
+        },
+        {
+          "start": "10005737",
+          "endInclusive": "1000574f"
+        },
+        {
+          "start": "10005754",
+          "endInclusive": "1000575c"
+        },
+        {
+          "start": "10005761",
+          "endInclusive": "10005791"
+        },
+        {
+          "start": "10005796",
+          "endInclusive": "100057b8"
+        },
+        {
+          "start": "100057bd",
+          "endInclusive": "100057c4"
+        },
+        {
+          "start": "100057c9",
+          "endInclusive": "100057ce"
+        },
+        {
+          "start": "100057d3",
+          "endInclusive": "100057fe"
+        },
+        {
+          "start": "10005800",
+          "endInclusive": "1000582e"
+        },
+        {
+          "start": "10005830",
+          "endInclusive": "10005853"
+        },
+        {
+          "start": "10005858",
+          "endInclusive": "1000586a"
+        },
+        {
+          "start": "1000586f",
+          "endInclusive": "10005890"
+        },
+        {
+          "start": "10005895",
+          "endInclusive": "100058a5"
+        },
+        {
+          "start": "100058a7",
+          "endInclusive": "100058c7"
+        },
+        {
+          "start": "100058cc",
+          "endInclusive": "10005909"
+        },
+        {
+          "start": "1000590e",
+          "endInclusive": "10005945"
+        },
+        {
+          "start": "1000594a",
+          "endInclusive": "10005980"
+        },
+        {
+          "start": "10005985",
+          "endInclusive": "10005986"
+        },
+        {
+          "start": "1000598b",
+          "endInclusive": "10005995"
+        },
+        {
+          "start": "1000599a",
+          "endInclusive": "100059a6"
+        },
+        {
+          "start": "100059ab",
+          "endInclusive": "100059b5"
+        },
+        {
+          "start": "100059ba",
+          "endInclusive": "100059d9"
+        },
+        {
+          "start": "100059de",
+          "endInclusive": "10005a06"
+        },
+        {
+          "start": "10005a0b",
+          "endInclusive": "10005a64"
+        },
+        {
+          "start": "10005a69",
+          "endInclusive": "10005a72"
+        },
+        {
+          "start": "10005a74",
+          "endInclusive": "10005a99"
+        },
+        {
+          "start": "10005a9e",
+          "endInclusive": "10005aad"
+        },
+        {
+          "start": "10005ab2",
+          "endInclusive": "10005ab2"
+        },
+        {
+          "start": "10005ab7",
+          "endInclusive": "10005abb"
+        },
+        {
+          "start": "10005ac0",
+          "endInclusive": "10005ac4"
+        },
+        {
+          "start": "10005ac9",
+          "endInclusive": "10005ad6"
+        },
+        {
+          "start": "10005adb",
+          "endInclusive": "10005ae3"
+        },
+        {
+          "start": "10005ae8",
+          "endInclusive": "10005af2"
+        },
+        {
+          "start": "10005af7",
+          "endInclusive": "10005afc"
+        },
+        {
+          "start": "10005b01",
+          "endInclusive": "10005b0d"
+        },
+        {
+          "start": "10005b12",
+          "endInclusive": "10005b16"
+        },
+        {
+          "start": "10005b1b",
+          "endInclusive": "10005b23"
+        },
+        {
+          "start": "10005b28",
+          "endInclusive": "10005b29"
+        },
+        {
+          "start": "10005b2e",
+          "endInclusive": "10005b37"
+        },
+        {
+          "start": "10005b3c",
+          "endInclusive": "10005b3d"
+        },
+        {
+          "start": "10005b42",
+          "endInclusive": "10005b4b"
+        },
+        {
+          "start": "10005b50",
+          "endInclusive": "10005b51"
+        },
+        {
+          "start": "10005b56",
+          "endInclusive": "10005b72"
+        },
+        {
+          "start": "10005b77",
+          "endInclusive": "10005b8b"
+        },
+        {
+          "start": "10005b90",
+          "endInclusive": "10005ba8"
+        },
+        {
+          "start": "10005bad",
+          "endInclusive": "10005baf"
+        },
+        {
+          "start": "10005bb4",
+          "endInclusive": "10005bc1"
+        },
+        {
+          "start": "10005bc6",
+          "endInclusive": "10005bd3"
+        },
+        {
+          "start": "10005bd8",
+          "endInclusive": "10005bdd"
+        },
+        {
+          "start": "10005be2",
+          "endInclusive": "10005bee"
+        },
+        {
+          "start": "10005bf3",
+          "endInclusive": "10005c00"
+        },
+        {
+          "start": "10005c05",
+          "endInclusive": "10005c09"
+        },
+        {
+          "start": "10005c0e",
+          "endInclusive": "10005c10"
+        },
+        {
+          "start": "10005c15",
+          "endInclusive": "10005c23"
+        },
+        {
+          "start": "10005c28",
+          "endInclusive": "10005c2a"
+        },
+        {
+          "start": "10005c2f",
+          "endInclusive": "10005c2f"
+        },
+        {
+          "start": "10005c34",
+          "endInclusive": "10005c36"
+        },
+        {
+          "start": "10005c3b",
+          "endInclusive": "10005c76"
+        },
+        {
+          "start": "10005c7b",
+          "endInclusive": "10005c84"
+        },
+        {
+          "start": "10005c89",
+          "endInclusive": "10005c91"
+        },
+        {
+          "start": "10005c96",
+          "endInclusive": "10005c99"
+        },
+        {
+          "start": "10005c9e",
+          "endInclusive": "10005ca4"
+        },
+        {
+          "start": "10005ca9",
+          "endInclusive": "10005ccd"
+        },
+        {
+          "start": "10005cd2",
+          "endInclusive": "10005cd7"
+        },
+        {
+          "start": "10005cdc",
+          "endInclusive": "10005ce5"
+        },
+        {
+          "start": "10005cea",
+          "endInclusive": "10005d00"
+        },
+        {
+          "start": "10005d05",
+          "endInclusive": "10005d42"
+        },
+        {
+          "start": "10005d47",
+          "endInclusive": "10005d4d"
+        },
+        {
+          "start": "10005d4f",
+          "endInclusive": "10005d55"
+        },
+        {
+          "start": "10005d5a",
+          "endInclusive": "10005d6e"
+        },
+        {
+          "start": "10005d73",
+          "endInclusive": "10005d7f"
+        },
+        {
+          "start": "10005d84",
+          "endInclusive": "10005d89"
+        },
+        {
+          "start": "10005d8e",
+          "endInclusive": "10005da0"
+        },
+        {
+          "start": "10005da5",
+          "endInclusive": "10005dbf"
+        },
+        {
+          "start": "10005dc4",
+          "endInclusive": "10005dc4"
+        },
+        {
+          "start": "10005dc9",
+          "endInclusive": "10005dcc"
+        },
+        {
+          "start": "10005dd1",
+          "endInclusive": "10005dd1"
+        },
+        {
+          "start": "10005dd6",
+          "endInclusive": "10005dd8"
+        },
+        {
+          "start": "10005ddd",
+          "endInclusive": "10005ddf"
+        },
+        {
+          "start": "10005de4",
+          "endInclusive": "10005de4"
+        },
+        {
+          "start": "10005de9",
+          "endInclusive": "10005deb"
+        },
+        {
+          "start": "10005df0",
+          "endInclusive": "10005dfd"
+        },
+        {
+          "start": "10005dff",
+          "endInclusive": "10005dff"
+        },
+        {
+          "start": "10005e04",
+          "endInclusive": "10005e13"
+        },
+        {
+          "start": "10005e18",
+          "endInclusive": "10005e18"
+        },
+        {
+          "start": "10005e1d",
+          "endInclusive": "10005e21"
+        },
+        {
+          "start": "10005e26",
+          "endInclusive": "10005e2a"
+        },
+        {
+          "start": "10005e2f",
+          "endInclusive": "10005e3c"
+        },
+        {
+          "start": "10005e41",
+          "endInclusive": "10005e49"
+        },
+        {
+          "start": "10005e4e",
+          "endInclusive": "10005e58"
+        },
+        {
+          "start": "10005e5e",
+          "endInclusive": "10005e62"
+        },
+        {
+          "start": "10005e67",
+          "endInclusive": "10005e73"
+        },
+        {
+          "start": "10005e78",
+          "endInclusive": "10005e7c"
+        },
+        {
+          "start": "10005e81",
+          "endInclusive": "10005e8a"
+        },
+        {
+          "start": "10005e8c",
+          "endInclusive": "10005e93"
+        },
+        {
+          "start": "10005e98",
+          "endInclusive": "10005e99"
+        },
+        {
+          "start": "10005e9e",
+          "endInclusive": "10005ea7"
+        },
+        {
+          "start": "10005eac",
+          "endInclusive": "10005ead"
+        },
+        {
+          "start": "10005eb2",
+          "endInclusive": "10005eb3"
+        },
+        {
+          "start": "10005eb5",
+          "endInclusive": "10005ec5"
+        },
+        {
+          "start": "10005eca",
+          "endInclusive": "10005ecb"
+        },
+        {
+          "start": "10005ed0",
+          "endInclusive": "10005ed3"
+        },
+        {
+          "start": "10005ed8",
+          "endInclusive": "10005ed9"
+        },
+        {
+          "start": "10005ede",
+          "endInclusive": "10005ee1"
+        },
+        {
+          "start": "10005ee6",
+          "endInclusive": "10005ee7"
+        },
+        {
+          "start": "10005eec",
+          "endInclusive": "10005f0f"
+        },
+        {
+          "start": "10005f14",
+          "endInclusive": "10005f19"
+        },
+        {
+          "start": "10005f1e",
+          "endInclusive": "10005f36"
+        },
+        {
+          "start": "10005f3b",
+          "endInclusive": "10005f47"
+        },
+        {
+          "start": "10005f4c",
+          "endInclusive": "10005f68"
+        },
+        {
+          "start": "10005f6d",
+          "endInclusive": "10005f80"
+        },
+        {
+          "start": "10005f85",
+          "endInclusive": "10005fa1"
+        },
+        {
+          "start": "10005fa6",
+          "endInclusive": "10005faf"
+        },
+        {
+          "start": "10005fb4",
+          "endInclusive": "10005fb5"
+        },
+        {
+          "start": "10005fba",
+          "endInclusive": "10005fbb"
+        },
+        {
+          "start": "10005fc0",
+          "endInclusive": "10005fc1"
+        },
+        {
+          "start": "10005fc6",
+          "endInclusive": "10005fd7"
+        },
+        {
+          "start": "10005fdc",
+          "endInclusive": "10005fec"
+        },
+        {
+          "start": "10005ff1",
+          "endInclusive": "10005ff1"
+        },
+        {
+          "start": "10005ff6",
+          "endInclusive": "10005ff7"
+        },
+        {
+          "start": "10005ffc",
+          "endInclusive": "10005ffd"
+        },
+        {
+          "start": "10006002",
+          "endInclusive": "10006002"
+        },
+        {
+          "start": "10006007",
+          "endInclusive": "1000600f"
+        },
+        {
+          "start": "10006011",
+          "endInclusive": "10006011"
+        },
+        {
+          "start": "10006016",
+          "endInclusive": "10006027"
+        },
+        {
+          "start": "1000602c",
+          "endInclusive": "1000603c"
+        },
+        {
+          "start": "10006041",
+          "endInclusive": "10006041"
+        },
+        {
+          "start": "10006046",
+          "endInclusive": "10006047"
+        },
+        {
+          "start": "1000604c",
+          "endInclusive": "1000604d"
+        },
+        {
+          "start": "10006052",
+          "endInclusive": "10006052"
+        },
+        {
+          "start": "10006057",
+          "endInclusive": "10006061"
+        },
+        {
+          "start": "10006066",
+          "endInclusive": "10006077"
+        },
+        {
+          "start": "1000607c",
+          "endInclusive": "1000608c"
+        },
+        {
+          "start": "10006091",
+          "endInclusive": "10006091"
+        },
+        {
+          "start": "10006096",
+          "endInclusive": "10006097"
+        },
+        {
+          "start": "1000609c",
+          "endInclusive": "1000609d"
+        },
+        {
+          "start": "100060a2",
+          "endInclusive": "100060a2"
+        },
+        {
+          "start": "100060a7",
+          "endInclusive": "100060ad"
+        },
+        {
+          "start": "100060af",
+          "endInclusive": "100060af"
+        },
+        {
+          "start": "100060b1",
+          "endInclusive": "100060b1"
+        },
+        {
+          "start": "100060b6",
+          "endInclusive": "100060c7"
+        },
+        {
+          "start": "100060cc",
+          "endInclusive": "100060dc"
+        },
+        {
+          "start": "100060e1",
+          "endInclusive": "100060e1"
+        },
+        {
+          "start": "100060e6",
+          "endInclusive": "100060e7"
+        },
+        {
+          "start": "100060ec",
+          "endInclusive": "100060ed"
+        },
+        {
+          "start": "100060f2",
+          "endInclusive": "100060f2"
+        },
+        {
+          "start": "100060f7",
+          "endInclusive": "10006101"
+        },
+        {
+          "start": "10006106",
+          "endInclusive": "10006117"
+        },
+        {
+          "start": "1000611c",
+          "endInclusive": "1000612c"
+        },
+        {
+          "start": "10006131",
+          "endInclusive": "10006131"
+        },
+        {
+          "start": "10006136",
+          "endInclusive": "10006137"
+        },
+        {
+          "start": "1000613c",
+          "endInclusive": "1000613d"
+        },
+        {
+          "start": "10006142",
+          "endInclusive": "10006142"
+        },
+        {
+          "start": "10006147",
+          "endInclusive": "1000614f"
+        },
+        {
+          "start": "10006151",
+          "endInclusive": "10006151"
+        },
+        {
+          "start": "10006156",
+          "endInclusive": "10006167"
+        },
+        {
+          "start": "1000616c",
+          "endInclusive": "1000617c"
+        },
+        {
+          "start": "10006181",
+          "endInclusive": "10006181"
+        },
+        {
+          "start": "10006186",
+          "endInclusive": "10006187"
+        },
+        {
+          "start": "1000618c",
+          "endInclusive": "1000618d"
+        },
+        {
+          "start": "10006192",
+          "endInclusive": "10006192"
+        },
+        {
+          "start": "10006197",
+          "endInclusive": "100061a1"
+        },
+        {
+          "start": "100061a6",
+          "endInclusive": "100061b7"
+        },
+        {
+          "start": "100061bc",
+          "endInclusive": "100061cc"
+        },
+        {
+          "start": "100061d1",
+          "endInclusive": "100061d1"
+        },
+        {
+          "start": "100061d6",
+          "endInclusive": "100061d7"
+        },
+        {
+          "start": "100061dc",
+          "endInclusive": "100061dd"
+        },
+        {
+          "start": "100061e2",
+          "endInclusive": "100061e2"
+        },
+        {
+          "start": "100061e7",
+          "endInclusive": "100061ef"
+        },
+        {
+          "start": "100061f1",
+          "endInclusive": "100061f1"
+        },
+        {
+          "start": "100061f6",
+          "endInclusive": "10006208"
+        },
+        {
+          "start": "1000620d",
+          "endInclusive": "10006212"
+        },
+        {
+          "start": "10006217",
+          "endInclusive": "1000621b"
+        },
+        {
+          "start": "10006220",
+          "endInclusive": "1000623b"
+        },
+        {
+          "start": "10006240",
+          "endInclusive": "10006248"
+        },
+        {
+          "start": "1000624d",
+          "endInclusive": "10006255"
+        },
+        {
+          "start": "1000625a",
+          "endInclusive": "1000625d"
+        },
+        {
+          "start": "10006262",
+          "endInclusive": "10006264"
+        },
+        {
+          "start": "10006269",
+          "endInclusive": "1000626a"
+        },
+        {
+          "start": "1000626f",
+          "endInclusive": "10006296"
+        },
+        {
+          "start": "100062ed",
+          "endInclusive": "100062ee"
+        },
+        {
+          "start": "100062f3",
+          "endInclusive": "100062fb"
+        },
+        {
+          "start": "10006300",
+          "endInclusive": "10006308"
+        },
+        {
+          "start": "1000630d",
+          "endInclusive": "1000631f"
+        },
+        {
+          "start": "10006324",
+          "endInclusive": "10006333"
+        },
+        {
+          "start": "10006338",
+          "endInclusive": "10006340"
+        },
+        {
+          "start": "10006345",
+          "endInclusive": "1000634e"
+        },
+        {
+          "start": "10006353",
+          "endInclusive": "10006353"
+        },
+        {
+          "start": "10006358",
+          "endInclusive": "10006363"
+        },
+        {
+          "start": "10006369",
+          "endInclusive": "1000637b"
+        },
+        {
+          "start": "10006380",
+          "endInclusive": "10006385"
+        },
+        {
+          "start": "1000638a",
+          "endInclusive": "1000638f"
+        },
+        {
+          "start": "10006394",
+          "endInclusive": "1000639c"
+        },
+        {
+          "start": "100063a1",
+          "endInclusive": "100063ad"
+        },
+        {
+          "start": "100063b2",
+          "endInclusive": "100063ca"
+        },
+        {
+          "start": "100063cf",
+          "endInclusive": "100063d4"
+        },
+        {
+          "start": "100063d9",
+          "endInclusive": "100063e0"
+        },
+        {
+          "start": "100063e5",
+          "endInclusive": "100063e6"
+        },
+        {
+          "start": "100063ec",
+          "endInclusive": "100063fc"
+        },
+        {
+          "start": "10006401",
+          "endInclusive": "10006409"
+        },
+        {
+          "start": "1000640e",
+          "endInclusive": "10006413"
+        },
+        {
+          "start": "10006418",
+          "endInclusive": "10006420"
+        },
+        {
+          "start": "10006425",
+          "endInclusive": "1000642e"
+        },
+        {
+          "start": "10006433",
+          "endInclusive": "10006434"
+        },
+        {
+          "start": "10006439",
+          "endInclusive": "10006440"
+        },
+        {
+          "start": "10006445",
+          "endInclusive": "1000646a"
+        },
+        {
+          "start": "1000646f",
+          "endInclusive": "10006474"
+        },
+        {
+          "start": "10006479",
+          "endInclusive": "1000647a"
+        },
+        {
+          "start": "1000647f",
+          "endInclusive": "10006488"
+        },
+        {
+          "start": "1000648d",
+          "endInclusive": "10006495"
+        },
+        {
+          "start": "1000649a",
+          "endInclusive": "100064a0"
+        },
+        {
+          "start": "100064a5",
+          "endInclusive": "100064aa"
+        },
+        {
+          "start": "100064ac",
+          "endInclusive": "100064ad"
+        },
+        {
+          "start": "100064b2",
+          "endInclusive": "100064b6"
+        },
+        {
+          "start": "100064bb",
+          "endInclusive": "100064c6"
+        },
+        {
+          "start": "100064cb",
+          "endInclusive": "100064d1"
+        },
+        {
+          "start": "100064d6",
+          "endInclusive": "100064da"
+        },
+        {
+          "start": "100064df",
+          "endInclusive": "100064ff"
+        },
+        {
+          "start": "10006504",
+          "endInclusive": "1000650c"
+        },
+        {
+          "start": "10006511",
+          "endInclusive": "10006521"
+        },
+        {
+          "start": "10006526",
+          "endInclusive": "10006533"
+        },
+        {
+          "start": "10006538",
+          "endInclusive": "1000653d"
+        },
+        {
+          "start": "10006542",
+          "endInclusive": "10006542"
+        },
+        {
+          "start": "10006547",
+          "endInclusive": "10006557"
+        },
+        {
+          "start": "1000655c",
+          "endInclusive": "10006577"
+        },
+        {
+          "start": "1000657c",
+          "endInclusive": "10006585"
+        },
+        {
+          "start": "1000658a",
+          "endInclusive": "1000658a"
+        },
+        {
+          "start": "1000658f",
+          "endInclusive": "10006590"
+        },
+        {
+          "start": "10006595",
+          "endInclusive": "100065f9"
+        },
+        {
+          "start": "100065fe",
+          "endInclusive": "10006612"
+        },
+        {
+          "start": "10006617",
+          "endInclusive": "10006646"
+        },
+        {
+          "start": "1000664b",
+          "endInclusive": "10006653"
+        },
+        {
+          "start": "10006658",
+          "endInclusive": "1000666a"
+        },
+        {
+          "start": "1000666f",
+          "endInclusive": "1000669b"
+        },
+        {
+          "start": "100066a0",
+          "endInclusive": "100066a1"
+        },
+        {
+          "start": "100066a6",
+          "endInclusive": "100066ab"
+        },
+        {
+          "start": "100066b0",
+          "endInclusive": "100066e5"
+        },
+        {
+          "start": "100066ea",
+          "endInclusive": "100066f1"
+        },
+        {
+          "start": "100066f3",
+          "endInclusive": "1000672d"
+        },
+        {
+          "start": "10006732",
+          "endInclusive": "10006742"
+        },
+        {
+          "start": "10006747",
+          "endInclusive": "10006756"
+        },
+        {
+          "start": "1000675b",
+          "endInclusive": "1000676b"
+        },
+        {
+          "start": "10006770",
+          "endInclusive": "1000677f"
+        },
+        {
+          "start": "10006784",
+          "endInclusive": "10006794"
+        },
+        {
+          "start": "10006799",
+          "endInclusive": "100067a7"
+        },
+        {
+          "start": "100067ac",
+          "endInclusive": "100067b7"
+        },
+        {
+          "start": "100067bd",
+          "endInclusive": "100067bd"
+        },
+        {
+          "start": "100067c2",
+          "endInclusive": "100067f8"
+        },
+        {
+          "start": "100067fd",
+          "endInclusive": "1000680d"
+        },
+        {
+          "start": "10006812",
+          "endInclusive": "10006821"
+        },
+        {
+          "start": "10006826",
+          "endInclusive": "10006836"
+        },
+        {
+          "start": "1000683b",
+          "endInclusive": "1000684a"
+        },
+        {
+          "start": "1000684f",
+          "endInclusive": "1000685f"
+        },
+        {
+          "start": "10006864",
+          "endInclusive": "10006872"
+        },
+        {
+          "start": "10006877",
+          "endInclusive": "10006883"
+        },
+        {
+          "start": "10006888",
+          "endInclusive": "10006888"
+        },
+        {
+          "start": "1000688d",
+          "endInclusive": "100068a6"
+        },
+        {
+          "start": "100068ab",
+          "endInclusive": "100068ac"
+        },
+        {
+          "start": "100068b1",
+          "endInclusive": "100068c6"
+        },
+        {
+          "start": "100068cb",
+          "endInclusive": "100068e5"
+        },
+        {
+          "start": "100068ea",
+          "endInclusive": "100068fc"
+        },
+        {
+          "start": "10006901",
+          "endInclusive": "1000693c"
+        },
+        {
+          "start": "10006941",
+          "endInclusive": "10006965"
+        },
+        {
+          "start": "1000696a",
+          "endInclusive": "10006977"
+        },
+        {
+          "start": "1000697c",
+          "endInclusive": "1000699d"
+        },
+        {
+          "start": "100069a2",
+          "endInclusive": "100069a6"
+        },
+        {
+          "start": "100069a8",
+          "endInclusive": "100069cb"
+        },
+        {
+          "start": "100069d0",
+          "endInclusive": "100069ea"
+        },
+        {
+          "start": "100069ef",
+          "endInclusive": "10006a01"
+        },
+        {
+          "start": "10006a06",
+          "endInclusive": "10006a5a"
+        },
+        {
+          "start": "10006a60",
+          "endInclusive": "10006a84"
+        },
+        {
+          "start": "10006a89",
+          "endInclusive": "10006aa6"
+        },
+        {
+          "start": "10006aa8",
+          "endInclusive": "10006ac5"
+        },
+        {
+          "start": "10006aca",
+          "endInclusive": "10006ae6"
+        },
+        {
+          "start": "10006aeb",
+          "endInclusive": "10006b14"
+        },
+        {
+          "start": "10006b19",
+          "endInclusive": "10006b33"
+        },
+        {
+          "start": "10006b38",
+          "endInclusive": "10006b4a"
+        },
+        {
+          "start": "10006b4f",
+          "endInclusive": "10006ba3"
+        },
+        {
+          "start": "10006ba8",
+          "endInclusive": "10006bcd"
+        },
+        {
+          "start": "10006bd2",
+          "endInclusive": "10006c0e"
+        },
+        {
+          "start": "10006c13",
+          "endInclusive": "10006c35"
+        },
+        {
+          "start": "10006c3a",
+          "endInclusive": "10006c3a"
+        },
+        {
+          "start": "10006c3f",
+          "endInclusive": "10006c4b"
+        },
+        {
+          "start": "10006c50",
+          "endInclusive": "10006c58"
+        },
+        {
+          "start": "10006c5a",
+          "endInclusive": "10006c66"
+        },
+        {
+          "start": "10006c6b",
+          "endInclusive": "10006c7b"
+        },
+        {
+          "start": "10006c80",
+          "endInclusive": "10006c9c"
+        },
+        {
+          "start": "10006ca1",
+          "endInclusive": "10006ccc"
+        },
+        {
+          "start": "10006cd1",
+          "endInclusive": "10006ce0"
+        },
+        {
+          "start": "10006ce5",
+          "endInclusive": "10006ce6"
+        },
+        {
+          "start": "10006ceb",
+          "endInclusive": "10006cec"
+        },
+        {
+          "start": "10006cf1",
+          "endInclusive": "10006cf1"
+        },
+        {
+          "start": "10006cf6",
+          "endInclusive": "10006d00"
+        },
+        {
+          "start": "10006d05",
+          "endInclusive": "10006d15"
+        },
+        {
+          "start": "10006d1a",
+          "endInclusive": "10006d2a"
+        },
+        {
+          "start": "10006d2f",
+          "endInclusive": "10006d2f"
+        },
+        {
+          "start": "10006d34",
+          "endInclusive": "10006d35"
+        },
+        {
+          "start": "10006d3a",
+          "endInclusive": "10006d3b"
+        },
+        {
+          "start": "10006d40",
+          "endInclusive": "10006d40"
+        },
+        {
+          "start": "10006d45",
+          "endInclusive": "10006d55"
+        },
+        {
+          "start": "10006d5a",
+          "endInclusive": "10006d5a"
+        },
+        {
+          "start": "10006d5f",
+          "endInclusive": "10006d60"
+        },
+        {
+          "start": "10006d65",
+          "endInclusive": "10006d66"
+        },
+        {
+          "start": "10006d6b",
+          "endInclusive": "10006d6b"
+        },
+        {
+          "start": "10006d70",
+          "endInclusive": "10006d79"
+        },
+        {
+          "start": "10006d7e",
+          "endInclusive": "10006d88"
+        },
+        {
+          "start": "10006d8d",
+          "endInclusive": "10006d9e"
+        },
+        {
+          "start": "10006da3",
+          "endInclusive": "10006db4"
+        },
+        {
+          "start": "10006db9",
+          "endInclusive": "10006dc9"
+        },
+        {
+          "start": "10006dce",
+          "endInclusive": "10006dd7"
+        },
+        {
+          "start": "10006ddc",
+          "endInclusive": "10006ddd"
+        },
+        {
+          "start": "10006de2",
+          "endInclusive": "10006deb"
+        },
+        {
+          "start": "10006df0",
+          "endInclusive": "10006e21"
+        },
+        {
+          "start": "10006e26",
+          "endInclusive": "10006e28"
+        },
+        {
+          "start": "10006e2d",
+          "endInclusive": "10006e2f"
+        },
+        {
+          "start": "10006e34",
+          "endInclusive": "10006e3d"
+        },
+        {
+          "start": "10006e42",
+          "endInclusive": "10006e45"
+        },
+        {
+          "start": "10006e4a",
+          "endInclusive": "10006e63"
+        },
+        {
+          "start": "10006e68",
+          "endInclusive": "10006e6b"
+        },
+        {
+          "start": "10006e70",
+          "endInclusive": "10006e8b"
+        },
+        {
+          "start": "10006e90",
+          "endInclusive": "10006e9a"
+        },
+        {
+          "start": "10006e9f",
+          "endInclusive": "10006eaa"
+        },
+        {
+          "start": "10006eaf",
+          "endInclusive": "10006eaf"
+        },
+        {
+          "start": "10006eb4",
+          "endInclusive": "10006ebf"
+        },
+        {
+          "start": "10006ec4",
+          "endInclusive": "10006ec4"
+        },
+        {
+          "start": "10006ec9",
+          "endInclusive": "10006ed4"
+        },
+        {
+          "start": "10006ed9",
+          "endInclusive": "10006ede"
+        },
+        {
+          "start": "10006ee3",
+          "endInclusive": "10006ee9"
+        },
+        {
+          "start": "10006eee",
+          "endInclusive": "10006efd"
+        },
+        {
+          "start": "10006f02",
+          "endInclusive": "10006f0d"
+        },
+        {
+          "start": "10006f12",
+          "endInclusive": "10006f1d"
+        },
+        {
+          "start": "10006f22",
+          "endInclusive": "10006f48"
+        },
+        {
+          "start": "10006f4d",
+          "endInclusive": "10006f4d"
+        },
+        {
+          "start": "10006f52",
+          "endInclusive": "10006f56"
+        },
+        {
+          "start": "10006f5b",
+          "endInclusive": "10006f5b"
+        },
+        {
+          "start": "10006f60",
+          "endInclusive": "10006f64"
+        },
+        {
+          "start": "10006f69",
+          "endInclusive": "10006f69"
+        },
+        {
+          "start": "10006f6e",
+          "endInclusive": "10006f7e"
+        },
+        {
+          "start": "10006f83",
+          "endInclusive": "10006f97"
+        },
+        {
+          "start": "10006f9c",
+          "endInclusive": "10006fa2"
+        },
+        {
+          "start": "10006fa7",
+          "endInclusive": "10006fad"
+        },
+        {
+          "start": "10006fb2",
+          "endInclusive": "10006fb8"
+        },
+        {
+          "start": "10006fbd",
+          "endInclusive": "10006ff1"
+        },
+        {
+          "start": "10006ff6",
+          "endInclusive": "10006fff"
+        },
+        {
+          "start": "10007004",
+          "endInclusive": "1000700a"
+        },
+        {
+          "start": "1000700f",
+          "endInclusive": "10007015"
+        },
+        {
+          "start": "1000701a",
+          "endInclusive": "1000701d"
+        },
+        {
+          "start": "1000701f",
+          "endInclusive": "10007077"
+        },
+        {
+          "start": "1000707c",
+          "endInclusive": "10007082"
+        },
+        {
+          "start": "10007087",
+          "endInclusive": "1000708d"
+        },
+        {
+          "start": "10007092",
+          "endInclusive": "1000709d"
+        },
+        {
+          "start": "100070a2",
+          "endInclusive": "100070d0"
+        },
+        {
+          "start": "100070d2",
+          "endInclusive": "100070e2"
+        },
+        {
+          "start": "100070e7",
+          "endInclusive": "100070ed"
+        },
+        {
+          "start": "100070f2",
+          "endInclusive": "100070f8"
+        },
+        {
+          "start": "100070fd",
+          "endInclusive": "10007108"
+        },
+        {
+          "start": "1000710d",
+          "endInclusive": "10007142"
+        },
+        {
+          "start": "10007147",
+          "endInclusive": "10007164"
+        },
+        {
+          "start": "10007166",
+          "endInclusive": "10007167"
+        },
+        {
+          "start": "10007169",
+          "endInclusive": "100071a1"
+        },
+        {
+          "start": "100071a6",
+          "endInclusive": "100071b6"
+        },
+        {
+          "start": "100071bb",
+          "endInclusive": "10007205"
+        },
+        {
+          "start": "1000720a",
+          "endInclusive": "10007213"
+        },
+        {
+          "start": "10007218",
+          "endInclusive": "10007244"
+        },
+        {
+          "start": "10007249",
+          "endInclusive": "10007256"
+        },
+        {
+          "start": "1000725b",
+          "endInclusive": "100072a9"
+        },
+        {
+          "start": "100072ae",
+          "endInclusive": "100072b7"
+        },
+        {
+          "start": "100072bc",
+          "endInclusive": "100072ee"
+        },
+        {
+          "start": "100072f3",
+          "endInclusive": "100072f4"
+        },
+        {
+          "start": "100072f9",
+          "endInclusive": "100072fe"
+        },
+        {
+          "start": "10007303",
+          "endInclusive": "1000731c"
+        },
+        {
+          "start": "10007321",
+          "endInclusive": "1000735c"
+        },
+        {
+          "start": "10007361",
+          "endInclusive": "10007383"
+        },
+        {
+          "start": "10007388",
+          "endInclusive": "10007389"
+        },
+        {
+          "start": "1000738e",
+          "endInclusive": "100073a3"
+        },
+        {
+          "start": "100073a8",
+          "endInclusive": "100073ae"
+        },
+        {
+          "start": "100073b3",
+          "endInclusive": "100073cb"
+        },
+        {
+          "start": "100073d0",
+          "endInclusive": "100073d1"
+        },
+        {
+          "start": "100073d6",
+          "endInclusive": "100073db"
+        },
+        {
+          "start": "100073e0",
+          "endInclusive": "10007403"
+        },
+        {
+          "start": "10007408",
+          "endInclusive": "1000744a"
+        },
+        {
+          "start": "1000744f",
+          "endInclusive": "10007471"
+        },
+        {
+          "start": "10007476",
+          "endInclusive": "10007477"
+        },
+        {
+          "start": "1000747c",
+          "endInclusive": "10007491"
+        },
+        {
+          "start": "10007496",
+          "endInclusive": "1000749c"
+        },
+        {
+          "start": "100074a1",
+          "endInclusive": "100074a9"
+        },
+        {
+          "start": "100074ab",
+          "endInclusive": "10007513"
+        },
+        {
+          "start": "10007518",
+          "endInclusive": "1000755c"
+        },
+        {
+          "start": "10007561",
+          "endInclusive": "100075bc"
+        },
+        {
+          "start": "100075c1",
+          "endInclusive": "100075d2"
+        },
+        {
+          "start": "100075d7",
+          "endInclusive": "100075d9"
+        },
+        {
+          "start": "100075de",
+          "endInclusive": "100075e0"
+        },
+        {
+          "start": "100075e5",
+          "endInclusive": "100075e7"
+        },
+        {
+          "start": "100075ec",
+          "endInclusive": "100075ee"
+        },
+        {
+          "start": "100075f3",
+          "endInclusive": "100075f5"
+        },
+        {
+          "start": "100075fa",
+          "endInclusive": "100075fc"
+        },
+        {
+          "start": "10007601",
+          "endInclusive": "10007603"
+        },
+        {
+          "start": "10007608",
+          "endInclusive": "1000760a"
+        },
+        {
+          "start": "1000760f",
+          "endInclusive": "10007611"
+        },
+        {
+          "start": "10007616",
+          "endInclusive": "1000761b"
+        },
+        {
+          "start": "10007620",
+          "endInclusive": "10007623"
+        },
+        {
+          "start": "10007628",
+          "endInclusive": "1000762b"
+        },
+        {
+          "start": "1000762d",
+          "endInclusive": "10007677"
+        },
+        {
+          "start": "1000767c",
+          "endInclusive": "100076e2"
+        },
+        {
+          "start": "100076e7",
+          "endInclusive": "10007756"
+        },
+        {
+          "start": "10007758",
+          "endInclusive": "1000781e"
+        },
+        {
+          "start": "10007820",
+          "endInclusive": "1000784f"
+        },
+        {
+          "start": "10007854",
+          "endInclusive": "100078f2"
+        },
+        {
+          "start": "100078f4",
+          "endInclusive": "100078f6"
+        },
+        {
+          "start": "100078fb",
+          "endInclusive": "10007922"
+        },
+        {
+          "start": "10007927",
+          "endInclusive": "10007970"
+        },
+        {
+          "start": "10007975",
+          "endInclusive": "1000799c"
+        },
+        {
+          "start": "1000799e",
+          "endInclusive": "100079f3"
+        },
+        {
+          "start": "100079f8",
+          "endInclusive": "10007a9a"
+        },
+        {
+          "start": "10007a9f",
+          "endInclusive": "10007b21"
+        },
+        {
+          "start": "10007b26",
+          "endInclusive": "10007b31"
+        },
+        {
+          "start": "10007b36",
+          "endInclusive": "10007b3b"
+        },
+        {
+          "start": "10007b40",
+          "endInclusive": "10007b42"
+        },
+        {
+          "start": "10007b47",
+          "endInclusive": "10007b4f"
+        },
+        {
+          "start": "10007b54",
+          "endInclusive": "10007b8d"
+        },
+        {
+          "start": "10007b92",
+          "endInclusive": "10007b97"
+        },
+        {
+          "start": "10007b9c",
+          "endInclusive": "10007bbd"
+        },
+        {
+          "start": "10007bc2",
+          "endInclusive": "10007bf4"
+        },
+        {
+          "start": "10007bf6",
+          "endInclusive": "10007cb8"
+        },
+        {
+          "start": "10007cbd",
+          "endInclusive": "10007d02"
+        },
+        {
+          "start": "10007d04",
+          "endInclusive": "10007d17"
+        },
+        {
+          "start": "10007d1c",
+          "endInclusive": "10007d31"
+        },
+        {
+          "start": "10007d36",
+          "endInclusive": "10007d49"
+        },
+        {
+          "start": "10007d4b",
+          "endInclusive": "10007d4d"
+        },
+        {
+          "start": "10007d52",
+          "endInclusive": "10007dc7"
+        },
+        {
+          "start": "10007dcc",
+          "endInclusive": "10007de0"
+        },
+        {
+          "start": "10007de5",
+          "endInclusive": "10007dfd"
+        },
+        {
+          "start": "10007e02",
+          "endInclusive": "10007e18"
+        },
+        {
+          "start": "10007e1d",
+          "endInclusive": "10007e3b"
+        },
+        {
+          "start": "10007e40",
+          "endInclusive": "10007e64"
+        },
+        {
+          "start": "10007e66",
+          "endInclusive": "10007e78"
+        },
+        {
+          "start": "10007e7d",
+          "endInclusive": "10007e95"
+        },
+        {
+          "start": "10007e9a",
+          "endInclusive": "10007e9e"
+        },
+        {
+          "start": "10007ea3",
+          "endInclusive": "10007eaa"
+        },
+        {
+          "start": "10007eaf",
+          "endInclusive": "10007eb2"
+        },
+        {
+          "start": "10007eb7",
+          "endInclusive": "10007ebd"
+        },
+        {
+          "start": "10007ec2",
+          "endInclusive": "10007ed7"
+        },
+        {
+          "start": "10007edc",
+          "endInclusive": "10007ef0"
+        },
+        {
+          "start": "10007ef5",
+          "endInclusive": "10007f0d"
+        },
+        {
+          "start": "10007f12",
+          "endInclusive": "10007f28"
+        },
+        {
+          "start": "10007f2d",
+          "endInclusive": "10007f4b"
+        },
+        {
+          "start": "10007f50",
+          "endInclusive": "10007f88"
+        },
+        {
+          "start": "10007f8d",
+          "endInclusive": "10007fa5"
+        },
+        {
+          "start": "10007faa",
+          "endInclusive": "10007fae"
+        },
+        {
+          "start": "10007fb3",
+          "endInclusive": "10007fba"
+        },
+        {
+          "start": "10007fbf",
+          "endInclusive": "10007fc2"
+        },
+        {
+          "start": "10007fc7",
+          "endInclusive": "10007fcd"
+        },
+        {
+          "start": "10007fd2",
+          "endInclusive": "10007fe8"
+        },
+        {
+          "start": "10007fed",
+          "endInclusive": "1000801b"
+        },
+        {
+          "start": "10008020",
+          "endInclusive": "10008037"
+        },
+        {
+          "start": "1000803c",
+          "endInclusive": "10008069"
+        },
+        {
+          "start": "1000806e",
+          "endInclusive": "1000808c"
+        },
+        {
+          "start": "10008091",
+          "endInclusive": "1000809f"
+        },
+        {
+          "start": "100080a4",
+          "endInclusive": "100080b1"
+        },
+        {
+          "start": "100080b3",
+          "endInclusive": "100080df"
+        },
+        {
+          "start": "100080e4",
+          "endInclusive": "100080fc"
+        },
+        {
+          "start": "10008101",
+          "endInclusive": "1000813a"
+        },
+        {
+          "start": "1000813c",
+          "endInclusive": "1000814f"
+        },
+        {
+          "start": "10008154",
+          "endInclusive": "10008182"
+        },
+        {
+          "start": "10008187",
+          "endInclusive": "1000818d"
+        },
+        {
+          "start": "10008192",
+          "endInclusive": "10008197"
+        },
+        {
+          "start": "1000819c",
+          "endInclusive": "100081b4"
+        },
+        {
+          "start": "100081b9",
+          "endInclusive": "100081bf"
+        },
+        {
+          "start": "100081c4",
+          "endInclusive": "100081f6"
+        },
+        {
+          "start": "100081fb",
+          "endInclusive": "10008213"
+        },
+        {
+          "start": "10008218",
+          "endInclusive": "1000823b"
+        },
+        {
+          "start": "1000823d",
+          "endInclusive": "1000825c"
+        },
+        {
+          "start": "1000825e",
+          "endInclusive": "10008266"
+        },
+        {
+          "start": "1000826b",
+          "endInclusive": "10008299"
+        },
+        {
+          "start": "1000829e",
+          "endInclusive": "100082a4"
+        },
+        {
+          "start": "100082a9",
+          "endInclusive": "100082ae"
+        },
+        {
+          "start": "100082b3",
+          "endInclusive": "100082cb"
+        },
+        {
+          "start": "100082d0",
+          "endInclusive": "100082d6"
+        },
+        {
+          "start": "100082db",
+          "endInclusive": "10008306"
+        },
+        {
+          "start": "1000830b",
+          "endInclusive": "10008368"
+        },
+        {
+          "start": "1000836d",
+          "endInclusive": "10008373"
+        },
+        {
+          "start": "10008378",
+          "endInclusive": "1000837f"
+        },
+        {
+          "start": "10008384",
+          "endInclusive": "100083a2"
+        },
+        {
+          "start": "100083a4",
+          "endInclusive": "100083bd"
+        },
+        {
+          "start": "100083c2",
+          "endInclusive": "100083c4"
+        },
+        {
+          "start": "100083c9",
+          "endInclusive": "100083d1"
+        },
+        {
+          "start": "100083d6",
+          "endInclusive": "100083ec"
+        },
+        {
+          "start": "100083f1",
+          "endInclusive": "1000841c"
+        },
+        {
+          "start": "10008421",
+          "endInclusive": "10008426"
+        },
+        {
+          "start": "1000842b",
+          "endInclusive": "10008434"
+        },
+        {
+          "start": "10008439",
+          "endInclusive": "1000843e"
+        },
+        {
+          "start": "10008443",
+          "endInclusive": "1000844d"
+        },
+        {
+          "start": "10008452",
+          "endInclusive": "10008453"
+        },
+        {
+          "start": "10008458",
+          "endInclusive": "1000846d"
+        },
+        {
+          "start": "10008472",
+          "endInclusive": "10008476"
+        },
+        {
+          "start": "1000847b",
+          "endInclusive": "10008485"
+        },
+        {
+          "start": "1000848a",
+          "endInclusive": "1000848b"
+        },
+        {
+          "start": "10008490",
+          "endInclusive": "100084a5"
+        },
+        {
+          "start": "100084aa",
+          "endInclusive": "100084ae"
+        },
+        {
+          "start": "100084b3",
+          "endInclusive": "100084bd"
+        },
+        {
+          "start": "100084c2",
+          "endInclusive": "100084c3"
+        },
+        {
+          "start": "100084c8",
+          "endInclusive": "100084dc"
+        },
+        {
+          "start": "100084e1",
+          "endInclusive": "100084eb"
+        },
+        {
+          "start": "100084f0",
+          "endInclusive": "100084f1"
+        },
+        {
+          "start": "100084f6",
+          "endInclusive": "10008541"
+        },
+        {
+          "start": "10008543",
+          "endInclusive": "10008543"
+        },
+        {
+          "start": "10008548",
+          "endInclusive": "10008554"
+        },
+        {
+          "start": "10008559",
+          "endInclusive": "10008579"
+        },
+        {
+          "start": "1000857b",
+          "endInclusive": "1000857c"
+        },
+        {
+          "start": "10008581",
+          "endInclusive": "10008592"
+        },
+        {
+          "start": "10008597",
+          "endInclusive": "10008599"
+        },
+        {
+          "start": "1000859e",
+          "endInclusive": "100085f1"
+        },
+        {
+          "start": "100085f6",
+          "endInclusive": "1000862a"
+        },
+        {
+          "start": "1000862f",
+          "endInclusive": "10008637"
+        },
+        {
+          "start": "1000863c",
+          "endInclusive": "1000865b"
+        },
+        {
+          "start": "10008660",
+          "endInclusive": "1000866d"
+        },
+        {
+          "start": "10008672",
+          "endInclusive": "10008680"
+        },
+        {
+          "start": "10008685",
+          "endInclusive": "100086a2"
+        },
+        {
+          "start": "100086a7",
+          "endInclusive": "100086aa"
+        },
+        {
+          "start": "100086ac",
+          "endInclusive": "100086be"
+        },
+        {
+          "start": "100086c3",
+          "endInclusive": "100086d3"
+        },
+        {
+          "start": "100086d8",
+          "endInclusive": "100086e6"
+        },
+        {
+          "start": "100086eb",
+          "endInclusive": "100086f8"
+        },
+        {
+          "start": "100086fd",
+          "endInclusive": "1000870f"
+        },
+        {
+          "start": "10008714",
+          "endInclusive": "1000871f"
+        },
+        {
+          "start": "10008724",
+          "endInclusive": "1000875d"
+        },
+        {
+          "start": "10008762",
+          "endInclusive": "10008769"
+        },
+        {
+          "start": "1000876e",
+          "endInclusive": "10008779"
+        },
+        {
+          "start": "1000877e",
+          "endInclusive": "10008790"
+        },
+        {
+          "start": "10008795",
+          "endInclusive": "100087c9"
+        },
+        {
+          "start": "100087ce",
+          "endInclusive": "100087d6"
+        },
+        {
+          "start": "100087db",
+          "endInclusive": "100087fa"
+        },
+        {
+          "start": "100087ff",
+          "endInclusive": "1000880c"
+        },
+        {
+          "start": "10008811",
+          "endInclusive": "1000881d"
+        },
+        {
+          "start": "1000881f",
+          "endInclusive": "1000881f"
+        },
+        {
+          "start": "10008824",
+          "endInclusive": "10008841"
+        },
+        {
+          "start": "10008846",
+          "endInclusive": "1000885d"
+        },
+        {
+          "start": "10008862",
+          "endInclusive": "10008872"
+        },
+        {
+          "start": "10008877",
+          "endInclusive": "10008885"
+        },
+        {
+          "start": "1000888a",
+          "endInclusive": "10008897"
+        },
+        {
+          "start": "1000889c",
+          "endInclusive": "100088ae"
+        },
+        {
+          "start": "100088b3",
+          "endInclusive": "100088be"
+        },
+        {
+          "start": "100088c3",
+          "endInclusive": "100088fb"
+        },
+        {
+          "start": "100088fd",
+          "endInclusive": "10008905"
+        },
+        {
+          "start": "1000890a",
+          "endInclusive": "10008910"
+        },
+        {
+          "start": "10008915",
+          "endInclusive": "1000891f"
+        },
+        {
+          "start": "10008924",
+          "endInclusive": "1000892b"
+        },
+        {
+          "start": "10008930",
+          "endInclusive": "10008936"
+        },
+        {
+          "start": "1000893b",
+          "endInclusive": "10008959"
+        },
+        {
+          "start": "1000895e",
+          "endInclusive": "1000896a"
+        },
+        {
+          "start": "1000896f",
+          "endInclusive": "10008979"
+        },
+        {
+          "start": "1000897e",
+          "endInclusive": "1000898b"
+        },
+        {
+          "start": "10008990",
+          "endInclusive": "100089a3"
+        },
+        {
+          "start": "100089a8",
+          "endInclusive": "100089ba"
+        },
+        {
+          "start": "100089bf",
+          "endInclusive": "100089bf"
+        },
+        {
+          "start": "100089c4",
+          "endInclusive": "100089c5"
+        },
+        {
+          "start": "100089ca",
+          "endInclusive": "100089d0"
+        },
+        {
+          "start": "100089d5",
+          "endInclusive": "100089d6"
+        },
+        {
+          "start": "100089db",
+          "endInclusive": "100089f8"
+        },
+        {
+          "start": "100089fd",
+          "endInclusive": "10008a02"
+        },
+        {
+          "start": "10008a07",
+          "endInclusive": "10008a2a"
+        },
+        {
+          "start": "10008a2f",
+          "endInclusive": "10008a78"
+        },
+        {
+          "start": "10008a7a",
+          "endInclusive": "10008a84"
+        },
+        {
+          "start": "10008a89",
+          "endInclusive": "10008a8a"
+        },
+        {
+          "start": "10008a8f",
+          "endInclusive": "10008a91"
+        },
+        {
+          "start": "10008a96",
+          "endInclusive": "10008abe"
+        },
+        {
+          "start": "10008ac3",
+          "endInclusive": "10008ac8"
+        },
+        {
+          "start": "10008acd",
+          "endInclusive": "10008ad3"
+        },
+        {
+          "start": "10008ad8",
+          "endInclusive": "10008ae1"
+        },
+        {
+          "start": "10008ae6",
+          "endInclusive": "10008aec"
+        },
+        {
+          "start": "10008af1",
+          "endInclusive": "10008b03"
+        },
+        {
+          "start": "10008b08",
+          "endInclusive": "10008b09"
+        },
+        {
+          "start": "10008b0e",
+          "endInclusive": "10008b10"
+        },
+        {
+          "start": "10008b15",
+          "endInclusive": "10008b17"
+        },
+        {
+          "start": "10008b1c",
+          "endInclusive": "10008b1c"
+        },
+        {
+          "start": "10008b21",
+          "endInclusive": "10008b22"
+        },
+        {
+          "start": "10008b27",
+          "endInclusive": "10008b28"
+        },
+        {
+          "start": "10008b2d",
+          "endInclusive": "10008b2f"
+        },
+        {
+          "start": "10008b34",
+          "endInclusive": "10008b48"
+        },
+        {
+          "start": "10008b4d",
+          "endInclusive": "10008b4e"
+        },
+        {
+          "start": "10008b53",
+          "endInclusive": "10008b54"
+        },
+        {
+          "start": "10008b59",
+          "endInclusive": "10008b7a"
+        },
+        {
+          "start": "10008b7f",
+          "endInclusive": "10008b80"
+        },
+        {
+          "start": "10008b85",
+          "endInclusive": "10008b87"
+        },
+        {
+          "start": "10008b8c",
+          "endInclusive": "10008b8e"
+        },
+        {
+          "start": "10008b93",
+          "endInclusive": "10008b93"
+        },
+        {
+          "start": "10008b98",
+          "endInclusive": "10008b99"
+        },
+        {
+          "start": "10008b9e",
+          "endInclusive": "10008b9f"
+        },
+        {
+          "start": "10008ba4",
+          "endInclusive": "10008ba6"
+        },
+        {
+          "start": "10008bab",
+          "endInclusive": "10008bbf"
+        },
+        {
+          "start": "10008bc4",
+          "endInclusive": "10008bc5"
+        },
+        {
+          "start": "10008bca",
+          "endInclusive": "10008bcb"
+        },
+        {
+          "start": "10008bd0",
+          "endInclusive": "10008c04"
+        },
+        {
+          "start": "10008c09",
+          "endInclusive": "10008c0b"
+        },
+        {
+          "start": "10008c10",
+          "endInclusive": "10008c17"
+        },
+        {
+          "start": "10008c1c",
+          "endInclusive": "10008c1c"
+        },
+        {
+          "start": "10008c1e",
+          "endInclusive": "10008c1e"
+        },
+        {
+          "start": "10008c23",
+          "endInclusive": "10008c24"
+        },
+        {
+          "start": "10008c29",
+          "endInclusive": "10008c2c"
+        },
+        {
+          "start": "10008c31",
+          "endInclusive": "10008c37"
+        },
+        {
+          "start": "10008c3c",
+          "endInclusive": "10008c41"
+        },
+        {
+          "start": "10008c46",
+          "endInclusive": "10008c48"
+        },
+        {
+          "start": "10008c4d",
+          "endInclusive": "10008c4d"
+        },
+        {
+          "start": "10008c52",
+          "endInclusive": "10008c54"
+        },
+        {
+          "start": "10008c59",
+          "endInclusive": "10008c85"
+        },
+        {
+          "start": "10008c8a",
+          "endInclusive": "10008c8a"
+        },
+        {
+          "start": "10008c8f",
+          "endInclusive": "10008c90"
+        },
+        {
+          "start": "10008c95",
+          "endInclusive": "10008c98"
+        },
+        {
+          "start": "10008c9a",
+          "endInclusive": "10008ca4"
+        },
+        {
+          "start": "10008ca9",
+          "endInclusive": "10008cb4"
+        },
+        {
+          "start": "10008cb9",
+          "endInclusive": "10008cbd"
+        },
+        {
+          "start": "10008cc2",
+          "endInclusive": "10008cc2"
+        },
+        {
+          "start": "10008cc7",
+          "endInclusive": "10008cce"
+        },
+        {
+          "start": "10008cd3",
+          "endInclusive": "10008cd7"
+        },
+        {
+          "start": "10008cdc",
+          "endInclusive": "10008cdc"
+        },
+        {
+          "start": "10008ce1",
+          "endInclusive": "10008d32"
+        },
+        {
+          "start": "10008d37",
+          "endInclusive": "10008d38"
+        },
+        {
+          "start": "10008d3d",
+          "endInclusive": "10008d52"
+        },
+        {
+          "start": "10008d54",
+          "endInclusive": "10008d57"
+        },
+        {
+          "start": "10008d5c",
+          "endInclusive": "10008d5f"
+        },
+        {
+          "start": "10008d64",
+          "endInclusive": "10008d70"
+        },
+        {
+          "start": "10008d75",
+          "endInclusive": "10008d80"
+        },
+        {
+          "start": "10008d85",
+          "endInclusive": "10008d86"
+        },
+        {
+          "start": "10008d8c",
+          "endInclusive": "10008d95"
+        },
+        {
+          "start": "10008d9a",
+          "endInclusive": "10008d9a"
+        },
+        {
+          "start": "10008d9f",
+          "endInclusive": "10008dac"
+        },
+        {
+          "start": "10008db1",
+          "endInclusive": "10008db2"
+        },
+        {
+          "start": "10008db7",
+          "endInclusive": "10008dbf"
+        },
+        {
+          "start": "10008dc4",
+          "endInclusive": "10008de1"
+        },
+        {
+          "start": "10008de6",
+          "endInclusive": "10008dff"
+        },
+        {
+          "start": "10008e04",
+          "endInclusive": "10008e18"
+        },
+        {
+          "start": "10008e1d",
+          "endInclusive": "10008e1e"
+        },
+        {
+          "start": "10008e23",
+          "endInclusive": "10008e29"
+        },
+        {
+          "start": "10008e2b",
+          "endInclusive": "10008e2d"
+        },
+        {
+          "start": "10008e32",
+          "endInclusive": "10008e4c"
+        },
+        {
+          "start": "10008e51",
+          "endInclusive": "10008e7e"
+        },
+        {
+          "start": "10008e83",
+          "endInclusive": "10008ee2"
+        },
+        {
+          "start": "10008ee7",
+          "endInclusive": "10008ef1"
+        },
+        {
+          "start": "10008ef6",
+          "endInclusive": "10008f11"
+        },
+        {
+          "start": "10008f16",
+          "endInclusive": "10008f3a"
+        },
+        {
+          "start": "10008f3c",
+          "endInclusive": "10008f5f"
+        },
+        {
+          "start": "10008f64",
+          "endInclusive": "10008f86"
+        },
+        {
+          "start": "10008f8b",
+          "endInclusive": "10008f9c"
+        },
+        {
+          "start": "10008fa1",
+          "endInclusive": "10008fa8"
+        },
+        {
+          "start": "10008faa",
+          "endInclusive": "10008fe2"
+        },
+        {
+          "start": "10008fe7",
+          "endInclusive": "10008ffb"
+        },
+        {
+          "start": "10009000",
+          "endInclusive": "10009003"
+        },
+        {
+          "start": "10009008",
+          "endInclusive": "1000905b"
+        },
+        {
+          "start": "10009060",
+          "endInclusive": "100090b1"
+        },
+        {
+          "start": "100090b6",
+          "endInclusive": "100090e3"
+        },
+        {
+          "start": "100090e8",
+          "endInclusive": "10009113"
+        },
+        {
+          "start": "10009118",
+          "endInclusive": "1000911e"
+        },
+        {
+          "start": "10009123",
+          "endInclusive": "1000912d"
+        },
+        {
+          "start": "1000912f",
+          "endInclusive": "10009131"
+        },
+        {
+          "start": "10009136",
+          "endInclusive": "10009148"
+        },
+        {
+          "start": "1000914d",
+          "endInclusive": "10009152"
+        },
+        {
+          "start": "10009157",
+          "endInclusive": "10009158"
+        },
+        {
+          "start": "1000915d",
+          "endInclusive": "10009194"
+        },
+        {
+          "start": "100091ea",
+          "endInclusive": "100091eb"
+        },
+        {
+          "start": "100091f0",
+          "endInclusive": "100091f8"
+        },
+        {
+          "start": "100091fd",
+          "endInclusive": "10009205"
+        },
+        {
+          "start": "1000920a",
+          "endInclusive": "1000921c"
+        },
+        {
+          "start": "10009221",
+          "endInclusive": "10009230"
+        },
+        {
+          "start": "10009235",
+          "endInclusive": "1000923d"
+        },
+        {
+          "start": "10009242",
+          "endInclusive": "1000924b"
+        },
+        {
+          "start": "10009250",
+          "endInclusive": "10009250"
+        },
+        {
+          "start": "10009255",
+          "endInclusive": "10009261"
+        },
+        {
+          "start": "10009266",
+          "endInclusive": "1000927d"
+        },
+        {
+          "start": "10009282",
+          "endInclusive": "10009290"
+        },
+        {
+          "start": "10009295",
+          "endInclusive": "1000929b"
+        },
+        {
+          "start": "100092a0",
+          "endInclusive": "100092aa"
+        },
+        {
+          "start": "100092af",
+          "endInclusive": "100092b6"
+        },
+        {
+          "start": "100092bb",
+          "endInclusive": "100092bb"
+        },
+        {
+          "start": "100092c1",
+          "endInclusive": "100092c1"
+        },
+        {
+          "start": "100092c6",
+          "endInclusive": "100092c7"
+        },
+        {
+          "start": "100092cc",
+          "endInclusive": "100092d1"
+        },
+        {
+          "start": "100092d6",
+          "endInclusive": "100092e5"
+        },
+        {
+          "start": "100092ea",
+          "endInclusive": "100092eb"
+        },
+        {
+          "start": "100092ed",
+          "endInclusive": "100092f6"
+        },
+        {
+          "start": "100092fb",
+          "endInclusive": "100092fc"
+        },
+        {
+          "start": "10009301",
+          "endInclusive": "10009304"
+        },
+        {
+          "start": "10009309",
+          "endInclusive": "1000930a"
+        },
+        {
+          "start": "1000930f",
+          "endInclusive": "10009310"
+        },
+        {
+          "start": "10009315",
+          "endInclusive": "1000931b"
+        },
+        {
+          "start": "10009320",
+          "endInclusive": "10009324"
+        },
+        {
+          "start": "10009329",
+          "endInclusive": "10009337"
+        },
+        {
+          "start": "1000933c",
+          "endInclusive": "1000933d"
+        },
+        {
+          "start": "10009342",
+          "endInclusive": "10009343"
+        },
+        {
+          "start": "10009348",
+          "endInclusive": "1000934e"
+        },
+        {
+          "start": "10009353",
+          "endInclusive": "1000935a"
+        },
+        {
+          "start": "1000935f",
+          "endInclusive": "10009368"
+        },
+        {
+          "start": "1000936d",
+          "endInclusive": "10009375"
+        },
+        {
+          "start": "1000937a",
+          "endInclusive": "10009392"
+        },
+        {
+          "start": "10009397",
+          "endInclusive": "100093a7"
+        },
+        {
+          "start": "100093ac",
+          "endInclusive": "100093c0"
+        },
+        {
+          "start": "100093c5",
+          "endInclusive": "100093cd"
+        },
+        {
+          "start": "100093d2",
+          "endInclusive": "100093da"
+        },
+        {
+          "start": "100093df",
+          "endInclusive": "100093f3"
+        },
+        {
+          "start": "100093f8",
+          "endInclusive": "100093f9"
+        },
+        {
+          "start": "100093fe",
+          "endInclusive": "100093fe"
+        },
+        {
+          "start": "10009403",
+          "endInclusive": "1000945e"
+        },
+        {
+          "start": "10009463",
+          "endInclusive": "10009472"
+        },
+        {
+          "start": "10009477",
+          "endInclusive": "1000947f"
+        },
+        {
+          "start": "10009484",
+          "endInclusive": "10009496"
+        },
+        {
+          "start": "1000949b",
+          "endInclusive": "100094a4"
+        },
+        {
+          "start": "100094a9",
+          "endInclusive": "100094b1"
+        },
+        {
+          "start": "100094b6",
+          "endInclusive": "100094bf"
+        },
+        {
+          "start": "100094c1",
+          "endInclusive": "100094d2"
+        },
+        {
+          "start": "100094d7",
+          "endInclusive": "100094da"
+        },
+        {
+          "start": "100094dc",
+          "endInclusive": "100094df"
+        },
+        {
+          "start": "100094e4",
+          "endInclusive": "100094ec"
+        },
+        {
+          "start": "100094f1",
+          "endInclusive": "10009546"
+        },
+        {
+          "start": "10009548",
+          "endInclusive": "100095b6"
+        },
+        {
+          "start": "100095bb",
+          "endInclusive": "100095ca"
+        },
+        {
+          "start": "100095cf",
+          "endInclusive": "100095d7"
+        },
+        {
+          "start": "100095dc",
+          "endInclusive": "100095ee"
+        },
+        {
+          "start": "100095f3",
+          "endInclusive": "100095fc"
+        },
+        {
+          "start": "10009601",
+          "endInclusive": "10009609"
+        },
+        {
+          "start": "1000960e",
+          "endInclusive": "10009631"
+        }
+      ]
+    },
+    {
+      "section": ".rdata",
+      "rva": "00011000",
+      "sourceBackedBytes": 215,
+      "liveBackedBytes": 215,
+      "commonBackedBytes": 215,
+      "differentBytes": 0,
+      "sourceSha256": "8cccd871fc20a7b5a4cdf9eacc3b9a704cb244942949f1bc8eb560d6adc68b5d",
+      "liveSha256": "8cccd871fc20a7b5a4cdf9eacc3b9a704cb244942949f1bc8eb560d6adc68b5d",
+      "exactChangedRanges": []
+    },
+    {
+      "section": ".data",
+      "rva": "00012000",
+      "sourceBackedBytes": 23552,
+      "liveBackedBytes": 45108,
+      "commonBackedBytes": 23552,
+      "differentBytes": 331,
+      "sourceSha256": "71b292abcd98ec5cf12cb196dfad6a1de27b33c5fbd0ec9f11bba87ee84727e9",
+      "liveSha256": "6bc052462432302f7789c60159c23ce60dbb82dc46c3c1cd30bd2011e8e551d1",
+      "exactChangedRanges": [
+        {
+          "start": "100155d7",
+          "endInclusive": "100155d7"
+        },
+        {
+          "start": "100155dc",
+          "endInclusive": "100155dc"
+        },
+        {
+          "start": "100155ec",
+          "endInclusive": "100155ec"
+        },
+        {
+          "start": "1001572c",
+          "endInclusive": "1001572c"
+        },
+        {
+          "start": "10015734",
+          "endInclusive": "10015734"
+        },
+        {
+          "start": "10015770",
+          "endInclusive": "10015770"
+        },
+        {
+          "start": "10015778",
+          "endInclusive": "10015778"
+        },
+        {
+          "start": "1001577c",
+          "endInclusive": "1001577c"
+        },
+        {
+          "start": "10015784",
+          "endInclusive": "10015784"
+        },
+        {
+          "start": "100157b4",
+          "endInclusive": "100157b4"
+        },
+        {
+          "start": "10015890",
+          "endInclusive": "10015890"
+        },
+        {
+          "start": "100158a0",
+          "endInclusive": "100158a0"
+        },
+        {
+          "start": "100158a4",
+          "endInclusive": "100158a4"
+        },
+        {
+          "start": "10015938",
+          "endInclusive": "10015938"
+        },
+        {
+          "start": "1001593a",
+          "endInclusive": "1001593a"
+        },
+        {
+          "start": "1001593c",
+          "endInclusive": "1001593c"
+        },
+        {
+          "start": "1001593e",
+          "endInclusive": "10015941"
+        },
+        {
+          "start": "10015944",
+          "endInclusive": "10015945"
+        },
+        {
+          "start": "10015948",
+          "endInclusive": "10015948"
+        },
+        {
+          "start": "1001594c",
+          "endInclusive": "1001594c"
+        },
+        {
+          "start": "10015994",
+          "endInclusive": "10015994"
+        },
+        {
+          "start": "100159d8",
+          "endInclusive": "100159d8"
+        },
+        {
+          "start": "10015a34",
+          "endInclusive": "10015a37"
+        },
+        {
+          "start": "10015c40",
+          "endInclusive": "10015c41"
+        },
+        {
+          "start": "10015c44",
+          "endInclusive": "10015c49"
+        },
+        {
+          "start": "10015cc0",
+          "endInclusive": "10015cc1"
+        },
+        {
+          "start": "10015cc4",
+          "endInclusive": "10015cc8"
+        },
+        {
+          "start": "10015f44",
+          "endInclusive": "10015f45"
+        },
+        {
+          "start": "10015f48",
+          "endInclusive": "10015f4d"
+        },
+        {
+          "start": "1001601c",
+          "endInclusive": "1001601d"
+        },
+        {
+          "start": "10016020",
+          "endInclusive": "10016025"
+        },
+        {
+          "start": "1001650c",
+          "endInclusive": "1001650d"
+        },
+        {
+          "start": "10016510",
+          "endInclusive": "10016515"
+        },
+        {
+          "start": "1001651c",
+          "endInclusive": "1001651d"
+        },
+        {
+          "start": "10016520",
+          "endInclusive": "10016525"
+        },
+        {
+          "start": "1001652c",
+          "endInclusive": "1001652d"
+        },
+        {
+          "start": "10016530",
+          "endInclusive": "10016535"
+        },
+        {
+          "start": "10016568",
+          "endInclusive": "10016568"
+        },
+        {
+          "start": "1001657a",
+          "endInclusive": "1001657c"
+        },
+        {
+          "start": "1001657e",
+          "endInclusive": "10016580"
+        },
+        {
+          "start": "100165f9",
+          "endInclusive": "100165f9"
+        },
+        {
+          "start": "1001661d",
+          "endInclusive": "1001661d"
+        },
+        {
+          "start": "10016641",
+          "endInclusive": "10016641"
+        },
+        {
+          "start": "10016665",
+          "endInclusive": "10016665"
+        },
+        {
+          "start": "10016689",
+          "endInclusive": "10016689"
+        },
+        {
+          "start": "100166ad",
+          "endInclusive": "100166ad"
+        },
+        {
+          "start": "100168a8",
+          "endInclusive": "100168a8"
+        },
+        {
+          "start": "100168ac",
+          "endInclusive": "100168ad"
+        },
+        {
+          "start": "100168af",
+          "endInclusive": "100168af"
+        },
+        {
+          "start": "10016b60",
+          "endInclusive": "10016b60"
+        },
+        {
+          "start": "10016b64",
+          "endInclusive": "10016b64"
+        },
+        {
+          "start": "10016b6c",
+          "endInclusive": "10016b6d"
+        },
+        {
+          "start": "10016b70",
+          "endInclusive": "10016b71"
+        },
+        {
+          "start": "10016b74",
+          "endInclusive": "10016b74"
+        },
+        {
+          "start": "10016b78",
+          "endInclusive": "10016b78"
+        },
+        {
+          "start": "10016b7c",
+          "endInclusive": "10016b7c"
+        },
+        {
+          "start": "10016b80",
+          "endInclusive": "10016b81"
+        },
+        {
+          "start": "10016b83",
+          "endInclusive": "10016b83"
+        },
+        {
+          "start": "10016b88",
+          "endInclusive": "10016b89"
+        },
+        {
+          "start": "10016b8b",
+          "endInclusive": "10016b8b"
+        },
+        {
+          "start": "10016b98",
+          "endInclusive": "10016b9b"
+        },
+        {
+          "start": "10016e3c",
+          "endInclusive": "10016e3c"
+        },
+        {
+          "start": "10016f3c",
+          "endInclusive": "10016f3c"
+        },
+        {
+          "start": "10017308",
+          "endInclusive": "10017309"
+        },
+        {
+          "start": "1001730c",
+          "endInclusive": "1001730d"
+        },
+        {
+          "start": "10017310",
+          "endInclusive": "10017311"
+        },
+        {
+          "start": "10017314",
+          "endInclusive": "10017315"
+        },
+        {
+          "start": "10017318",
+          "endInclusive": "10017319"
+        },
+        {
+          "start": "1001731c",
+          "endInclusive": "1001731d"
+        },
+        {
+          "start": "10017348",
+          "endInclusive": "1001734b"
+        },
+        {
+          "start": "10017368",
+          "endInclusive": "1001736b"
+        },
+        {
+          "start": "10017388",
+          "endInclusive": "1001738b"
+        },
+        {
+          "start": "10017a08",
+          "endInclusive": "10017a0e"
+        },
+        {
+          "start": "10017a16",
+          "endInclusive": "10017a16"
+        },
+        {
+          "start": "10017a18",
+          "endInclusive": "10017a18"
+        },
+        {
+          "start": "10017a1c",
+          "endInclusive": "10017a20"
+        },
+        {
+          "start": "10017a27",
+          "endInclusive": "10017a2b"
+        },
+        {
+          "start": "10017a2e",
+          "endInclusive": "10017a2e"
+        },
+        {
+          "start": "10017a30",
+          "endInclusive": "10017a37"
+        },
+        {
+          "start": "10017a3b",
+          "endInclusive": "10017a41"
+        },
+        {
+          "start": "10017a44",
+          "endInclusive": "10017a45"
+        },
+        {
+          "start": "10017a4a",
+          "endInclusive": "10017a4b"
+        },
+        {
+          "start": "10017a50",
+          "endInclusive": "10017a57"
+        },
+        {
+          "start": "10017a5a",
+          "endInclusive": "10017a5a"
+        },
+        {
+          "start": "10017a5c",
+          "endInclusive": "10017a5d"
+        },
+        {
+          "start": "10017a60",
+          "endInclusive": "10017a69"
+        },
+        {
+          "start": "10017a6b",
+          "endInclusive": "10017a6b"
+        },
+        {
+          "start": "10017a70",
+          "endInclusive": "10017a96"
+        },
+        {
+          "start": "10017b70",
+          "endInclusive": "10017b7d"
+        },
+        {
+          "start": "10017b80",
+          "endInclusive": "10017b81"
+        },
+        {
+          "start": "10017b84",
+          "endInclusive": "10017b89"
+        },
+        {
+          "start": "10017b8c",
+          "endInclusive": "10017b9b"
+        },
+        {
+          "start": "10017ba0",
+          "endInclusive": "10017bc6"
+        },
+        {
+          "start": "10017bc8",
+          "endInclusive": "10017bce"
+        }
+      ]
+    },
+    {
+      "section": ".idata",
+      "rva": "0001e000",
+      "sourceBackedBytes": 2610,
+      "liveBackedBytes": 2610,
+      "commonBackedBytes": 2610,
+      "differentBytes": 404,
+      "sourceSha256": "5d2a3c735851e8bbcd280b0363f5f386bc9a288510ffe49a15c80761837d3c20",
+      "liveSha256": "d54fd9034e0c08c52243cdc1f2d07d736aae496460da83be1cfb202d703cb37c",
+      "exactChangedRanges": [
+        {
+          "start": "1001e208",
+          "endInclusive": "1001e23b"
+        },
+        {
+          "start": "1001e240",
+          "endInclusive": "1001e347"
+        },
+        {
+          "start": "1001e34c",
+          "endInclusive": "1001e34f"
+        },
+        {
+          "start": "1001e354",
+          "endInclusive": "1001e3a7"
+        }
+      ]
+    },
+    {
+      "section": ".reloc",
+      "rva": "0001f000",
+      "sourceBackedBytes": 5308,
+      "liveBackedBytes": 5308,
+      "commonBackedBytes": 5308,
+      "differentBytes": 0,
+      "sourceSha256": "95aa3e316a92d7aff73f6662bf5e19333b19aa479095463c74ad7f6ae36ca340",
+      "liveSha256": "95aa3e316a92d7aff73f6662bf5e19333b19aa479095463c74ad7f6ae36ca340",
+      "exactChangedRanges": []
+    }
+  ],
+  "limits": [
+    "The retained capture provides one runtime state, not all decryption phases or executed paths.",
+    "The original protected disk body remains authoritative as bytes; readable captured body is a separately hashed derived view.",
+    "No arbitrary encrypted-byte scanning or code definition is used. Additional return continuations and overlapping obfuscation require explicit flow adjudication."
+  ]
+}

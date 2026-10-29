@@ -1,0 +1,25 @@
+--- evidence/native/pd028-before/src/game/player-particles.js
++++ src/game/player-particles.js
+@@ -12,7 +12,8 @@
+   }
+   state(player=this.getPlayer()){
+     if(!player)return null;const names=[...player.motions.keys()],id=name=>typeof name==='number'?name:names.indexOf(String(name).toLowerCase()),config=player.config||{};
+-    return {source:id(player.sourceAnimation),sourceFrame:player.sourceFrame,target:id(player.animation),targetFrame:player.targetFrame,
++    const keys=player.completedDraw??player;
++    return {source:id(keys.sourceAnimation),sourceFrame:keys.sourceFrame,target:id(keys.animation),targetFrame:keys.targetFrame,
+       position:[player.position.x,player.position.y,player.position.z*(player.coordinateZ??this.coordinateZ)],yaw:player.yawUnits,
+       animations:['RunAni','RStrafeAni','LStrafeAni','BackAni'].map(k=>id(config[k])),ready:id(config.ReadyAni)};
+   }
+--- evidence/native/pd028-before/src/game/player.js
++++ src/game/player.js
+@@ -159,8 +159,8 @@
+   }
+   /**4695f0 copies body keys/pose while its raw death fade is positive, before
+    * hurt opacity is applied. Phase and opacity update even for a hidden body.
+-   * Keep only this small presentation record: it never
+-   * feeds physics, animation selection or native world archives. */
++   * Particle controllers also read its retained animation keys. It never
++   * feeds physics, the animation graph or native world archives. */
+   snapshotDraw() {
+     const deathAngel=this.deathAngel?.visualState;
+     const publishBody=!this.completedDraw||(!this.deathMode&&(!this.deathTicks||nativePlayerBodyFade({

@@ -1,0 +1,147 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-first-tnt-passage-candidate.json",
+  "section": "ice-boundary-to-tnt-hit",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ice-boundary-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "ice-boundary",
+        "tools/routes/level09-first-tnt-passage-candidate.json",
+        "ice-boundary-to-tnt-hit"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ice-boundary-ice-boundary-to-tnt-hit-model.log"
+    }
+  ],
+  "ice-boundary": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 2235,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 2235,
+      "state": {
+        "x": -2896.751953125,
+        "y": -1046.5040283203125,
+        "z": 5500.248046875,
+        "yawUnits": 33500,
+        "animation": "ice",
+        "frame": 6.5,
+        "health": 100,
+        "coins": 342,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-ice-boundary-ice-boundary-to-tnt-hit-CRP2wjzP.json",
+    "result": {
+      "ok": false,
+      "stopReason": "damage",
+      "minimumHealth": 80,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 943.6764845404452,
+      "end": {
+        "tag": "end",
+        "tick": 2297,
+        "position": {
+          "x": -2953.26171875,
+          "y": -1046.7139892578125,
+          "z": 5337.7998046875
+        },
+        "yaw": 29580,
+        "animation": "fallfrnt",
+        "sourceAnimation": "ice",
+        "sourceFrame": 20,
+        "targetFrame": 0,
+        "phase": {
+          "phase": 1,
+          "drawPhase": 0,
+          "quarterStep": true
+        },
+        "grounded": true,
+        "groundObject": 164704,
+        "health": 80,
+        "coins": 343,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 16,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 225,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 0,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 1,
+        "iceInertia": [
+          -0.5932658314704895,
+          0,
+          1.8712280988693237
+        ],
+        "rootScale": 0,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "ESKIMOS0",
+          "state": 1,
+          "position": {
+            "x": -2882.679931640625,
+            "y": -1206.3240966796875,
+            "z": 6446.462890625
+          },
+          "distance": 1110.90756896873
+        }
+      }
+    }
+  },
+  "result": "Prediction rejected; actual pause unchanged"
+}

@@ -1,0 +1,237 @@
+--- before/src/world-map.js
++++ src/world-map.js
+@@ -1,19 +1,32 @@
+ import { assetURL } from './assets.js';
+ 
+ /** Original map artwork, native regions, counters and directional selection.
+- * Pointer selection and the visible Start button are browser adaptations: the
+- * supplied Windows map accepts arrows and Return, with no mouse hit testing. */
++ * Direct pointer entry is a requested browser adaptation: the supplied Windows
++ * map accepts arrows and Return, with no mouse hit testing. */
+ export class WorldMapView {
+   constructor(root, metadata, { select, start, menu }) {
+     this.root=root;this.metadata=metadata;this.canvas=root.querySelector('canvas');this.context=this.canvas.getContext('2d');
+-    this.images=new Map();this.glyphs=new Map();this.state=null;
++    this.images=new Map();this.glyphs=new Map();this.state=null;this.select=select;this.start=start;this.activating=false;
+     const buttons=root.querySelector('.map-regions');
+     this.buttons=metadata.levels.map(level=>{
+       const b=document.createElement('button'),[x,y,w,h]=level.map.logicalRect;
+-      b.setAttribute('aria-label',level.scene.toUpperCase());b.style.cssText=`left:${x/6.4}%;top:${y/4.8}%;width:${w/6.4}%;height:${h/4.8}%`;
+-      b.onclick=()=>select(level.index);buttons.append(b);return b;
++      b.type='button';b.setAttribute('aria-label',level.scene.toUpperCase());b.style.cssText=`left:${x/6.4}%;top:${y/4.8}%;width:${w/6.4}%;height:${h/4.8}%`;
++      b.onclick=()=>this.activate(level.index);buttons.append(b);return b;
+     });
+-    root.querySelector('[data-map=start]').onclick=start;root.querySelector('[data-map=menu]').onclick=menu;
++    root.querySelector('[data-map=menu]').onclick=menu;
++  }
++  async activate(index=this.state?.selected) {
++    if(this.activating||!Number.isInteger(index)||!this.state?.unlocked[index])return false;
++    this.activating=true;
++    try {
++      if(this.select(index)===false)return false;
++      return (await this.start())!==false;
++    } finally {this.activating=false;}
++  }
++  focusSelected() {
++    const button=this.buttons[this.state?.selected];
++    if(!button||button.disabled)return false;
++    button.focus();return true;
+   }
+   async load(fonts) {
+     this.fonts=fonts;
+@@ -26,7 +39,6 @@
+   show(state) {
+     this.state=state;
+     for(const [index,button] of this.buttons.entries()) { button.disabled=!state.unlocked[index];button.setAttribute('aria-pressed',String(index===state.selected)); }
+-    this.root.querySelector('[data-map=start]').textContent=`Start ${state.sceneId.toUpperCase()}`;
+     this.root.querySelector('.map-description').textContent=`${state.sceneId.toUpperCase()}. Coins ${state.collected.coins} of ${state.required?.coins ?? 0}.`;
+   }
+   text(text,x,y,center=false) {
+--- /dev/null
++++ tests/world-map-entry.test.js
+@@ -0,0 +1,86 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {WorldMapView} from '../src/world-map.js';
++import {NativeCampaign} from '../src/game/campaign.js';
++import {BrowserStore} from '../src/platform/storage.js';
++
++const metadata=JSON.parse(readFileSync(new URL('../public/assets/progression.json',import.meta.url)));
++function fixture(t,{difficulty=2,start,admit=()=>true}={}){
++  const previousDocument=globalThis.document;
++  const document={activeElement:null,createElement(tag){return{tagName:tag.toUpperCase(),style:{},attributes:{},disabled:false,
++    setAttribute(key,value){this.attributes[key]=value;},focus(){document.activeElement=this;},click(){if(!this.disabled)return this.onclick?.();}};}};
++  globalThis.document=document;t.after(()=>{globalThis.document=previousDocument;});
++  const regions={children:[],append(button){this.children.push(button);}},menu=document.createElement('button'),description={textContent:''};
++  const root={querySelector(selector){
++    if(selector==='canvas')return{getContext:()=>({})};
++    if(selector==='.map-regions')return regions;
++    if(selector==='[data-map=menu]')return menu;
++    if(selector==='.map-description')return description;
++    throw new Error(`Unexpected map control: ${selector}`);
++  }};
++  const values=new Map(),store=new BrowserStore({getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)});
++  const campaign=new NativeCampaign(store,metadata);campaign.newGame(difficulty);campaign.backToMap();
++  const selections=[],entries=[];let menus=0;
++  const view=new WorldMapView(root,metadata,{select:index=>{
++    if(!admit())return false;
++    const accepted=campaign.selectLevel(index);selections.push(index);view.show(campaign.mapState());return accepted;
++  },start:()=>{if(start)return start();campaign.flushCurrent();const entry=campaign.enterLevel();entries.push(entry);return entry;},menu:()=>menus++});
++  view.show(campaign.mapState());
++  return{document,view,campaign,values,entries,selections,menu,description,get menus(){return menus;}};
++}
++
++test('clicking the currently selected unlocked region starts it without a separate Start control',async t=>{
++  const f=fixture(t,{difficulty:4}),before=f.campaign.mapState();
++  assert.equal(await f.view.buttons[before.selected].click(),true);
++  assert.equal(f.entries.length,1);assert.deepEqual(f.selections,[before.selected]);
++  assert.equal(f.entries[0].sceneId,before.sceneId);assert.equal(f.entries[0].difficulty,4);
++  assert.deepEqual(f.entries[0].inventory,{...before.inventory,checkpoints:1,health:100});
++});
++
++test('clicking another unlocked region selects it first and preserves campaign difficulty and committed inventory',async t=>{
++  const f=fixture(t,{difficulty:1});f.campaign.state.levels[1].unlocked=1;
++  Object.assign(f.campaign.state,{coins:123,lives:4,gloves:2});f.view.show(f.campaign.mapState());
++  assert.equal(await f.view.buttons[1].click(),true);
++  assert.equal(f.entries[0].index,1);assert.equal(f.entries[0].sceneId,metadata.levels[1].scene);
++  assert.equal(f.entries[0].difficulty,1);
++  assert.deepEqual(f.entries[0].inventory,{coins:123,lives:4,gloves:2,checkpoints:1,health:100});
++  assert.equal(f.campaign.state.currentLevel,1);
++});
++
++test('locked and preview-rejected activation cannot select, start or change the current campaign',async t=>{
++  let admitted=true;const f=fixture(t,{admit:()=>admitted}),before=JSON.stringify(f.campaign.state);
++  assert.equal(f.view.buttons[1].disabled,true);assert.equal(f.view.buttons[1].click(),undefined);
++  assert.equal(await f.view.activate(1),false);assert.equal(await f.view.activate(-1),false);
++  const preview=f.campaign.mapState();preview.unlocked[1]=true;preview.selected=1;f.view.show(preview);admitted=false;
++  assert.equal(await f.view.buttons[1].click(),false);
++  assert.deepEqual(f.selections,[]);assert.deepEqual(f.entries,[]);assert.equal(JSON.stringify(f.campaign.state),before);
++  f.menu.click();assert.equal(f.menus,1);
++});
++
++test('pending launch blocks duplicate pointer or controller confirmation and releases after failure',async t=>{
++  let resolve,calls=0;
++  const pending=new Promise(ok=>{resolve=ok;});
++  const f=fixture(t,{start:()=>{calls++;return pending;}});
++  const launch=f.view.buttons[0].click();
++  assert.equal(await f.view.activate(),false);assert.equal(await f.view.buttons[0].click(),false);
++  assert.equal(calls,1);assert.deepEqual(f.selections,[0]);resolve();assert.equal(await launch,true);
++  const failed=new Error('Controlled load failure');
++  f.view.start=()=>Promise.reject(failed);
++  await assert.rejects(f.view.activate(),error=>error===failed);assert.equal(f.view.activating,false);
++  f.view.start=()=>{calls++;};assert.equal(await f.view.activate(),true);assert.equal(calls,2);
++});
++
++test('directional selection and focus remain separate from activation; passive previews never steal focus',async t=>{
++  const f=fixture(t);for(let i=0;i<8;i++)f.campaign.state.levels[i].unlocked=1;
++  f.view.show(f.campaign.mapState());assert.equal(f.view.focusSelected(),true);
++  assert.strictEqual(f.document.activeElement,f.view.buttons[0]);assert.equal(f.entries.length,0);
++  assert.equal(f.campaign.select('right'),true);const selected=f.campaign.state.currentLevel;
++  f.view.show(f.campaign.mapState());f.view.focusSelected();
++  assert.strictEqual(f.document.activeElement,f.view.buttons[selected]);assert.equal(f.entries.length,0);
++  f.menu.focus();f.view.show({...f.campaign.mapState(),selected:0});assert.strictEqual(f.document.activeElement,f.menu);
++  f.view.show(f.campaign.mapState());f.view.focusSelected();
++  // Native button Enter/Space generates click; the existing input adapter
++  // excludes that key from action input to avoid a second activation.
++  assert.equal(await f.document.activeElement.click(),true);assert.equal(f.entries[0].index,selected);
++});
+--- before/tests/browser/campaign.spec.js
++++ tests/browser/campaign.spec.js
+@@ -39,7 +39,7 @@
+   await page.locator('#back-menu').click();await expect(page.locator('#menu')).toBeVisible();
+   await expect(page.getByRole('button',{name:'CONTINUE',exact:true})).toBeEnabled();await expect(page.getByRole('button',{name:'LOAD GAME',exact:true})).toBeEnabled();
+   await menu(page);await page.getByRole('button',{name:'CONTINUE',exact:true}).click();await expect(page.locator('#world-map')).toBeVisible();
+-  await page.getByRole('button',{name:'Start LEVEL.01',exact:true}).click();await ready(page);
++  await page.getByRole('button',{name:'LEVEL.01',exact:true}).click();await ready(page);
+   expect(await page.evaluate(()=>window.__kao.state.checkpoints)).toBe(1);expect(await page.evaluate(()=>window.__kao.state.health)).toBe(100);
+   expect(errors).toEqual([]);
+ });
+@@ -64,7 +64,7 @@
+       rows.at(-1).settledAfterDisposal=await page.evaluate(()=>({resources:{...window.__kao.resources},audio:window.__kao.audio}));
+       await saveReport(); //Retain exact state if settlement fails, too.
+     }
+-    if(cycle<4)await page.getByRole('button',{name:'Start LEVEL.01',exact:true}).click();
++    if(cycle<4)await page.getByRole('button',{name:'LEVEL.01',exact:true}).click();
+   }
+   await saveReport();
+   // GPU uploads are lazy: animated pickup frames can differ at the entry
+--- before/tests/browser/player-action-audio.spec.js
++++ tests/browser/player-action-audio.spec.js
+@@ -31,7 +31,7 @@
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     await page.keyboard.press('Escape');await expect(page.locator('#menu')).toBeVisible();
+     await page.getByRole('button',{name:'CONTINUE',exact:true}).click();
+-    await page.getByRole('button',{name:'Start LEVEL.23',exact:true}).click();
++    await page.getByRole('button',{name:'LEVEL.23',exact:true}).click();
+     await page.waitForFunction(()=>__kao.scene==='level.23'&&__kao.state&&document.querySelector('#loading').hidden);
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     await page.waitForFunction(()=>__kao.tick>=300&&__kao.state.animation==='stop');
+--- before/tests/browser/level05-descent.spec.js
++++ tests/browser/level05-descent.spec.js
+@@ -28,7 +28,7 @@
+     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     await page.keyboard.press('Escape');await page.getByRole('button',{name:'CONTINUE',exact:true}).click();
+-    await page.getByRole('button',{name:'Start LEVEL.05',exact:true}).click();
++    await page.getByRole('button',{name:'LEVEL.05',exact:true}).click();
+     await page.waitForFunction(()=>__kao.scene==='level.05'&&__kao.state?.animation==='stop'&&document.querySelector('#loading').hidden);
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     report.start=await page.evaluate(()=>({tick:__kao.tick,state:__kao.state}));
+--- before/tests/browser/player-fall-voice.spec.js
++++ tests/browser/player-fall-voice.spec.js
+@@ -31,7 +31,7 @@
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     await page.keyboard.press('Escape');await expect(page.locator('#menu')).toBeVisible();
+     await page.getByRole('button',{name:'CONTINUE',exact:true}).click();
+-    await page.getByRole('button',{name:'Start LEVEL.02',exact:true}).click();
++    await page.getByRole('button',{name:'LEVEL.02',exact:true}).click();
+     await page.waitForFunction(()=>__kao.scene==='level.02'&&__kao.state&&document.querySelector('#loading').hidden);
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     await page.waitForFunction(()=>__kao.tick>=300&&__kao.state.animation==='stop');
+--- before/tests/browser/player-ice.spec.js
++++ tests/browser/player-ice.spec.js
+@@ -24,7 +24,7 @@
+  const capture=()=>page.evaluate(()=>({tick:__kao.tick,state:__kao.state,phase:__kao.playerPhase,mode:__kao.mode}));
+  try{
+   await page.goto('/');await page.locator('#begin').click();for(const film of['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));await page.keyboard.press('Escape');}
+-  await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();await page.keyboard.press('Escape');await page.getByRole('button',{name:'CONTINUE',exact:true}).click();await page.getByRole('button',{name:'Start LEVEL.11',exact:true}).click();
++  await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();await page.keyboard.press('Escape');await page.getByRole('button',{name:'CONTINUE',exact:true}).click();await page.getByRole('button',{name:'LEVEL.11',exact:true}).click();
+   await page.waitForFunction(()=>__kao.scene==='level.11'&&__kao.state?.animation==='stop'&&document.querySelector('#loading').hidden);if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+   const modelResponse=await page.request.get('/assets/models/charact/denis.win/output.bin.json'),modelText=await modelResponse.text(),model=JSON.parse(modelText);report.modelSourceSha256=createHash('sha256').update(modelText).digest('hex');report.start=await capture();
+   await page.keyboard.down('ArrowUp');try{await page.waitForFunction(t=>__kao.state.animation==='ice'||__kao.state.health<100||__kao.tick>t+500,report.start.tick);}finally{await page.keyboard.up('ArrowUp');}
+--- before/tests/browser/player-speedup.spec.js
++++ tests/browser/player-speedup.spec.js
+@@ -32,7 +32,7 @@
+     page.setDefaultTimeout(25000);await page.goto('/');await page.locator('#begin').click();
+     for(const film of ['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));await page.keyboard.press('Escape');}
+     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+-    await page.keyboard.press('Escape');await page.getByRole('button',{name:'CONTINUE',exact:true}).click();await page.getByRole('button',{name:'Start LEVEL.18',exact:true}).click();
++    await page.keyboard.press('Escape');await page.getByRole('button',{name:'CONTINUE',exact:true}).click();await page.getByRole('button',{name:'LEVEL.18',exact:true}).click();
+     await page.waitForFunction(()=>__kao.scene==='level.18'&&__kao.state?.animation==='stop'&&document.querySelector('#loading').hidden);
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     report.powered=await move('speedup');await page.waitForFunction(()=>__kao.state.animation==='stop');
+--- before/tests/browser/camera-hole-zones.spec.js
++++ tests/browser/camera-hole-zones.spec.js
+@@ -41,7 +41,7 @@
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     await page.keyboard.press('Escape');await expect(page.locator('#menu')).toBeVisible();
+     await page.getByRole('button',{name:'CONTINUE',exact:true}).click();
+-    await page.getByRole('button',{name:'Start LEVEL.28',exact:true}).click();
++    await page.getByRole('button',{name:'LEVEL.28',exact:true}).click();
+     await page.waitForFunction(()=>__kao.scene==='level.28'&&__kao.state&&document.querySelector('#loading').hidden);
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     await page.waitForFunction(()=>__kao.tick>=250&&__kao.state.animation==='stop');
+--- before/tests/browser/outro.spec.js
++++ tests/browser/outro.spec.js
+@@ -70,8 +70,8 @@
+     await page.keyboard.press('Escape');await expect(page.locator('#menu')).toBeVisible();
+     await page.waitForFunction(()=>window.__kao.mode==='menu'&&window.__kao.transitionPresentation.mask.mode===0);
+     await page.locator('[data-menu=continue]').click();
+-    await expect(page.locator('[data-map=start]')).toHaveText('Start BOSS.05');
+-    await page.locator('[data-map=start]').click();
++    await expect(page.getByRole('button',{name:'BOSS.05',exact:true})).toHaveAttribute('aria-pressed','true');
++    await page.getByRole('button',{name:'BOSS.05',exact:true}).click();
+     await page.waitForFunction(()=>window.__outroTest.clips.length>0,null,{timeout:35000});
+     await page.screenshot({path:path.join(output,'first-opening.png')});
+     await page.evaluate(()=>new Promise((resolve,reject)=>{

@@ -1,0 +1,425 @@
+✖ original angel activation/root/alpha/draw/sound sequence: ordinary-death (5.491087ms)
+✖ original angel activation/root/alpha/draw/sound sequence: vehicle-death (0.341319ms)
+✔ original33 presentation cases preserve hurt ramps, hidden body modes, loop seams and render-pass gate (1.144275ms)
+✔ ordinary dead body root matches32 original4644c0 calls before angel activation (0.823897ms)
+✔ angel reset preserves sound observer history and saved inactive fields; replay has no extra sounds (1.876812ms)
+✖ angel renders original keys, native saved yaw and alpha, without reflected-pass duplicate or stale resources (38.440506ms)
+✔ angel construction cancellation releases the model and animation (0.906226ms)
+✖ blink fourth-tick state and shared RNG exactly match96 original updates including either NoEyes animation (2.60518ms)
+✔ 4695f0 snapshot retains dormant values, handles exact head-height boundary and skips hidden body (0.436218ms)
+✖ reset clears blink clocks without drawing RNG; replay restores counters and cached presentation (0.325578ms)
+✔ retained parent indices select actual Head descendants while excluding torso and hands (0.240989ms)
+✖ full shipped hero vertex poses with blink and underwater offsets match original411d70 within float rounding (3.350805ms)
+✔ all16 original portal selection cases agree in native and reflected map coordinates (2.591899ms)
+✔ all18 original graph cases preserve root scale and blend progress at LeaveAni selection (0.588358ms)
+✔ all156 original position/scale slices agree bit for bit, including terminal and inactive states (4.170542ms)
+✔ record order and native inactive descriptors are retained; target is captured at request time (0.223519ms)
+✔ departure replay is schedule independent and component restore resumes remaining motion (4.046852ms)
+✖ production player begins LeaveAni before graph input and overrides every processed movement tick (70.797488ms)
+✖ production death graph has priority, while an already-active leave still reaches the tail (43.277055ms)
+✔ production vehicle return applies the existing leave tail without forcing its graph (52.390666ms)
+✔ real SceneEvents replay restores departure, native-world retains it until actual player reset (52.648606ms)
+✔ original reset, archive and initial-load tails restart the hero phase independently of world time (2.658469ms)
+✔ ordinary source phase wrap is unsigned and snapshot precedes counter increment (0.339829ms)
+✔ real reset branch guards preserve phase when player or model is disabled (0.198669ms)
+✔ original animation graph retains ordered hold-release jump transitions (5.624366ms)
+✔ root motion reads separate original vector block and wraps samples (0.921046ms)
+✔ steady run uses root motion, matching measured native 208.205 units per second (12.433756ms)
+✔ opposite directions cancel without diagonal normalization (4.65895ms)
+✔ native push acquisition enters PushAni and canceled forward releases with PushNumIFrames (1.176905ms)
+✖ left and right retain native unsigned yaw direction and 196-unit turn step (2.780139ms)
+✖ eligible Look diverts arrows, retains jump, and requires follow camera (3.246666ms)
+✖ glove input and release frame require a live target and consume only on launch (3.228936ms)
+✖ native-map XZ movement agrees exactly with trace forward-100 (1.798473ms)
+✖ native-map XZ movement agrees exactly with trace backward-60 (1.377614ms)
+✖ native-map XZ movement agrees exactly with trace strafe-left-60-steady (2.717978ms)
+✔ real jump root motion yields larger held jump than tap and lands (10.533885ms)
+✔ tick replay is identical across render batching, including stalls (10.135477ms)
+✖ all jump positions and animation frames agree with native trace jump-tap-4 (2.25891ms)
+✖ all jump positions and animation frames agree with native trace jump-held-50 (1.712533ms)
+✔ original vehicle profiles use Easy/Normal/Hard including nightmareHard fallback (1.619814ms)
+✔ all six shipped rideable definitions resolve original vehicle and Kao animations (78.229827ms)
+✔ ride animation enter locks until its end, then selects ground and one-shot speed (0.564518ms)
+✔ vehicle movement uses per-tick3x vertical-speed vector and four-tick acceleration (0.679117ms)
+✔ native physics state archive preserves attached movement and visual states (70.594129ms)
+✔ negative banking caps slope pitch at configured degrees per native tick (0.20676ms)
+✖ safe vehicle exit uses configured leave pose; collision destroys ride and deducts100 directly (66.376637ms)
+✔ script count start/stop resumes elapsed ticks and preserves original7200tick display (0.610327ms)
+✔ countdown uses125ticks per second, decrements before four-tick script batches, archives independently (0.306649ms)
+✔ recorded alligator fatal pose intersects original pole faces with native radius6 and mask21 (43.054966ms)
+✔ native player reset clears transient attachment without vehicle detach side effects (0.296878ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 33
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 375.854717
+
+✖ failing tests:
+
+test at tests/death-angel.test.js:7:35
+✖ original angel activation/root/alpha/draw/sound sequence: ordinary-death (5.491087ms)
+  AssertionError [ERR_ASSERTION]: 164 active
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/death-angel.test.js:10:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/death-angel.test.js:7:35
+✖ original angel activation/root/alpha/draw/sound sequence: vehicle-death (0.341319ms)
+  AssertionError [ERR_ASSERTION]: 0 active
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/death-angel.test.js:10:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/death-angel.test.js:32:1
+✖ angel renders original keys, native saved yaw and alpha, without reflected-pass duplicate or stale resources (38.440506ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/death-angel.test.js:39:9)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player-bone-presentation.test.js:11:1
+✖ blink fourth-tick state and shared RNG exactly match96 original updates including either NoEyes animation (2.60518ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      0,
+  +   0,
+  +   305419896
+  -   42,
+  -   3018423131
+    ]
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-bone-presentation.test.js:14:309)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 0, 305419896 ],
+    expected: [ 0, 42, 3018423131 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player-bone-presentation.test.js:19:1
+✖ reset clears blink clocks without drawing RNG; replay restores counters and cached presentation (0.325578ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 7
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-bone-presentation.test.js:21:40)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 7,
+    expected: 7,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player-bone-presentation.test.js:26:1
+✖ full shipped hero vertex poses with blink and underwater offsets match original411d70 within float rounding (3.350805ms)
+  AssertionError [ERR_ASSERTION]: source 2 blink 0 error NaN
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-bone-presentation.test.js:29:238)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/player-leave.test.js:66:1
+✖ production player begins LeaveAni before graph input and overrides every processed movement tick (70.797488ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'stop' !== 'leave'
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-leave.test.js:72:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stop',
+    expected: 'leave',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player-leave.test.js:80:1
+✖ production death graph has priority, while an already-active leave still reaches the tail (43.277055ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'stop' !== 'falldie'
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-leave.test.js:82:82)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stop',
+    expected: 'falldie',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player.test.js:46:1
+✖ left and right retain native unsigned yaw direction and 196-unit turn step (2.780139ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 65340
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player.test.js:51:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 65340,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player.test.js:53:1
+✖ eligible Look diverts arrows, retains jump, and requires follow camera (3.246666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'stop' !== 'run'
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player.test.js:61:48)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stop',
+    expected: 'run',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player.test.js:63:1
+✖ glove input and release frame require a live target and consume only on launch (3.228936ms)
+  TypeError: Cannot read properties of undefined (reading 'target')
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player.test.js:70:22)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests/player.test.js:77:3
+✖ native-map XZ movement agrees exactly with trace forward-100 (1.798473ms)
+  AssertionError [ERR_ASSERTION]: X at 17411
+  + actual - expected
+  
+  + -3024.365234375
+  - -3024.36669921875
+            ^
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player.test.js:85:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -3024.365234375,
+    expected: -3024.36669921875,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player.test.js:77:3
+✖ native-map XZ movement agrees exactly with trace backward-60 (1.377614ms)
+  AssertionError [ERR_ASSERTION]: X at 2239
+  + actual - expected
+  
+  + -3024.367431640625
+  - -3024.36669921875
+            ^
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player.test.js:85:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -3024.367431640625,
+    expected: -3024.36669921875,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player.test.js:77:3
+✖ native-map XZ movement agrees exactly with trace strafe-left-60-steady (2.717978ms)
+  AssertionError [ERR_ASSERTION]: X at 5260
+  + actual - expected
+  
+  + -3024.587890625
+  - -3024.36669921875
+          ^
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player.test.js:85:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -3024.587890625,
+    expected: -3024.36669921875,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player.test.js:118:3
+✖ all jump positions and animation frames agree with native trace jump-tap-4 (2.25891ms)
+  AssertionError [ERR_ASSERTION]: animation at jump tick 0
+  + actual - expected
+  
+    [
+  +   'stop',
+  -   'jmp1',
+      0,
+  +   'stop',
+  -   'jmp1',
+      1
+    ]
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player.test.js:129:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stop', 0, 'stop', 1 ],
+    expected: [ 'jmp1', 0, 'jmp1', 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player.test.js:118:3
+✖ all jump positions and animation frames agree with native trace jump-held-50 (1.712533ms)
+  AssertionError [ERR_ASSERTION]: animation at jump tick 0
+  + actual - expected
+  
+    [
+  +   'stop',
+  -   'jmp1',
+      0,
+  +   'stop',
+  -   'jmp1',
+      1
+    ]
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player.test.js:129:14)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stop', 0, 'stop', 1 ],
+    expected: [ 'jmp1', 0, 'jmp1', 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/vehicles.test.js:14:1
+✖ safe vehicle exit uses configured leave pose; collision destroys ride and deducts100 directly (66.376637ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'enter' !== 'falldie'
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/vehicles.test.js:14:697)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'enter',
+    expected: 'falldie',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

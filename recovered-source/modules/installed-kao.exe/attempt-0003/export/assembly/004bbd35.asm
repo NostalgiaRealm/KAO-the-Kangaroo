@@ -1,0 +1,67 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bbd35 FUN_004bbd35
+004bbd35	55	PUSH EBP
+004bbd36	8bec	MOV EBP,ESP
+004bbd38	83ec58	SUB ESP,0x58
+004bbd3b	ff7528	PUSH dword ptr [EBP + 0x28]
+004bbd3e	8d4520	LEA EAX,[EBP + 0x20]
+004bbd41	50	PUSH EAX
+004bbd42	ff7508	PUSH dword ptr [EBP + 0x8]
+004bbd45	e843030000	CALL 0x004bc08d
+004bbd4a	83c40c	ADD ESP,0xc
+004bbd4d	85c0	TEST EAX,EAX
+004bbd4f	752e	JNZ 0x004bbd7f
+004bbd51	8b45e0	MOV EAX,dword ptr [EBP + -0x20]
+004bbd54	24e3	AND AL,0xe3
+004bbd56	0c03	OR AL,0x3
+004bbd58	8945e0	MOV dword ptr [EBP + -0x20],EAX
+004bbd5b	8d4520	LEA EAX,[EBP + 0x20]
+004bbd5e	50	PUSH EAX
+004bbd5f	8d4510	LEA EAX,[EBP + 0x10]
+004bbd62	50	PUSH EAX
+004bbd63	8d4528	LEA EAX,[EBP + 0x28]
+004bbd66	ff750c	PUSH dword ptr [EBP + 0xc]
+004bbd69	dd4518	FLD double ptr [EBP + 0x18]
+004bbd6c	ff7508	PUSH dword ptr [EBP + 0x8]
+004bbd6f	dd5dd0	FSTP double ptr [EBP + -0x30]
+004bbd72	50	PUSH EAX
+004bbd73	8d45a8	LEA EAX,[EBP + -0x58]
+004bbd76	50	PUSH EAX
+004bbd77	e85e000000	CALL 0x004bbdda
+004bbd7c	83c418	ADD ESP,0x18
+004bbd7f	ff7508	PUSH dword ptr [EBP + 0x8]
+004bbd82	e8f0050000	CALL 0x004bc377
+004bbd87	833de8334e0000	CMP dword ptr [0x004e33e8],0x0
+004bbd8e	59	POP ECX
+004bbd8f	752d	JNZ 0x004bbdbe
+004bbd91	85c0	TEST EAX,EAX
+004bbd93	7429	JZ 0x004bbdbe
+004bbd95	ff7528	PUSH dword ptr [EBP + 0x28]
+004bbd98	dd4520	FLD double ptr [EBP + 0x20]
+004bbd9b	51	PUSH ECX
+004bbd9c	51	PUSH ECX
+004bbd9d	dd1c24	FSTP double ptr [ESP]
+004bbda0	dd4518	FLD double ptr [EBP + 0x18]
+004bbda3	51	PUSH ECX
+004bbda4	51	PUSH ECX
+004bbda5	dd1c24	FSTP double ptr [ESP]
+004bbda8	dd4510	FLD double ptr [EBP + 0x10]
+004bbdab	51	PUSH ECX
+004bbdac	51	PUSH ECX
+004bbdad	dd1c24	FSTP double ptr [ESP]
+004bbdb0	ff750c	PUSH dword ptr [EBP + 0xc]
+004bbdb3	50	PUSH EAX
+004bbdb4	e8eb040000	CALL 0x004bc2a4
+004bbdb9	83c424	ADD ESP,0x24
+004bbdbc	c9	LEAVE
+004bbdbd	c3	RET
+004bbdbe	50	PUSH EAX
+004bbdbf	e868050000	CALL 0x004bc32c
+004bbdc4	c70424ffff0000	MOV dword ptr [ESP],0xffff
+004bbdcb	ff7528	PUSH dword ptr [EBP + 0x28]
+004bbdce	e8a8070000	CALL 0x004bc57b
+004bbdd3	dd4520	FLD double ptr [EBP + 0x20]
+004bbdd6	59	POP ECX
+004bbdd7	59	POP ECX
+004bbdd8	c9	LEAVE
+004bbdd9	c3	RET

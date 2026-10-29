@@ -1,0 +1,41 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "sourceFunctions": [
+    "00423820",
+    "004228f0",
+    "00422c00",
+    "00422dc0",
+    "00422fd0",
+    "00423310",
+    "004234e0",
+    "00423640",
+    "004246b0",
+    "00425240",
+    "004253d0",
+    "00425820",
+    "0045f4b0",
+    "0046a7b0"
+  ],
+  "shape": {
+    "radius": 25,
+    "height": 100,
+    "step": 40,
+    "bottom": 20,
+    "objectMask": 9
+  },
+  "sourceFixtures": "evidence/native/player-collision-emulated.json",
+  "reproduce": "re-python tools/native/emulate_player_collision.py '/path/to/original/kao.exe'",
+  "validation": {
+    "originalInstructionFixtures": 20,
+    "nativeJumpTraceAdapterReplays": 2,
+    "focusedTestsPassed": 53,
+    "nativeSortFixtures": 6
+  },
+  "remaining": [
+    "native callback damage, push/vehicle acquisition and wall-yaw side effects",
+    "special slope and ledge behavior in player controller",
+    "native whole-object pushable overlap solver",
+    "complete campaign collision validation",
+    "bit-identical arbitrary x87 intermediates"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course1-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level11-opening-life.json",
+  "section": "life",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course1-crp",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-after-first-coins-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "after-first-coins",
+        "tools/routes/level11-opening-life.json",
+        "life"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-after-first-coins-life-model.log"
+    }
+  ],
+  "after-first-coins": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 1604,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 1604,
+      "state": {
+        "x": -200.661376953125,
+        "y": -357.7544250488281,
+        "z": -1201.066650390625,
+        "yawUnits": 23799,
+        "animation": "stop",
+        "frame": 9.75,
+        "health": 100,
+        "coins": 549,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 1,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course1-crp-after-first-coins-life-CRP2wjzP.json",
+    "result": {
+      "ok": false,
+      "stopReason": "waypoint duration exceeded",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 217.53376952311592,
+      "end": {
+        "tag": "end",
+        "tick": 2409,
+        "position": {
+          "x": -473.938232421875,
+          "y": -357.7554626464844,
+          "z": -1351.6072998046875
+        },
+        "yaw": 15175,
+        "animation": "fire1m",
+        "sourceAnimation": "fire1m",
+        "sourceFrame": 0,
+        "targetFrame": 1,
+        "phase": {
+          "phase": 1,
+          "drawPhase": 0,
+          "quarterStep": true
+        },
+        "grounded": true,
+        "groundObject": 26610,
+        "health": 100,
+        "coins": 549,
+        "lives": 0,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 1,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0.9200000166893005,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 16,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 602,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 28,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "ESKIMOS0",
+          "state": 1,
+          "position": {
+            "x": -37.585533142089844,
+            "y": -357.7547607421875,
+            "z": -1883.34423828125
+          },
+          "distance": 687.8574342908436
+        }
+      }
+    }
+  },
+  "result": "Prediction rejected; actual pause unchanged"
+}

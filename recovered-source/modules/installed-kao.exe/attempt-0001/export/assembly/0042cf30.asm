@@ -1,0 +1,30 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0042cf30 FUN_0042cf30
+0042cf30	8b442408	MOV EAX,dword ptr [ESP + 0x8]
+0042cf34	33c9	XOR ECX,ECX
+0042cf36	25ffff0000	AND EAX,0xffff
+0042cf3b	c1e803	SHR EAX,0x3
+0042cf3e	c1e002	SHL EAX,0x2
+0042cf41	d9807c8c6200	FLD float ptr [EAX + 0x628c7c]
+0042cf47	d9807cac6200	FLD float ptr [EAX + 0x62ac7c]
+0042cf4d	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+0042cf51	d95014	FST float ptr [EAX + 0x14]
+0042cf54	d9c1	FLD ST1
+0042cf56	c7000000803f	MOV dword ptr [EAX],0x3f800000
+0042cf5c	894804	MOV dword ptr [EAX + 0x4],ECX
+0042cf5f	d95818	FSTP float ptr [EAX + 0x18]
+0042cf62	d9c9	FXCH
+0042cf64	d9e0	FCHS
+0042cf66	d95824	FSTP float ptr [EAX + 0x24]
+0042cf69	894808	MOV dword ptr [EAX + 0x8],ECX
+0042cf6c	89480c	MOV dword ptr [EAX + 0xc],ECX
+0042cf6f	d95828	FSTP float ptr [EAX + 0x28]
+0042cf72	894810	MOV dword ptr [EAX + 0x10],ECX
+0042cf75	89481c	MOV dword ptr [EAX + 0x1c],ECX
+0042cf78	894820	MOV dword ptr [EAX + 0x20],ECX
+0042cf7b	89482c	MOV dword ptr [EAX + 0x2c],ECX
+0042cf7e	894830	MOV dword ptr [EAX + 0x30],ECX
+0042cf81	894834	MOV dword ptr [EAX + 0x34],ECX
+0042cf84	894838	MOV dword ptr [EAX + 0x38],ECX
+0042cf87	c7403c0000803f	MOV dword ptr [EAX + 0x3c],0x3f800000
+0042cf8e	c3	RET

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "createdAt": "2026-10-26T20:47:09.996556+00:00",
+  "scope": "Read-only root main/index integration review plus one current Firefox harness selector replacement. No runtime, build, native execution or repeat focused test.",
+  "priorImplementationHandoff": "evidence/ui/world-map-direct-entry-implementation-handoff-20261026.json",
+  "inputs": {
+    "evidence/browser/launch-flow-browser-spec-maintenance-20261026/report.json": "6de8642eac7198f60ac4f4fe1c17b4dcd793e0ec0b1aea01733186a63ac6a914",
+    "evidence/ui/world-map-direct-entry-implementation-handoff-20261026.json": "ca3a7fe678b13a72c489d35c7bd8f6b40c46c2278768684e89a7393198e23e92",
+    "evidence/ui/world-map-direct-entry-integration-review-20261026/firefox-map-selector.patch": "bcd38aff3d83cf386ce9b0522d676933a9aad0fe5af5b666473eb0799e8b43e1",
+    "evidence/ui/world-map-direct-entry-integration-review-20261026/index.html": "665e105dcc8c89488b4019ab3135cb6d2c99da94e2b4afbcea59c4a6892e51b2",
+    "evidence/ui/world-map-direct-entry-integration-review-20261026/src/game/campaign.js": "68fa6b691547f9066f3e36aab92e60221c94f840af87371f981c6cd690cc07c8",
+    "evidence/ui/world-map-direct-entry-integration-review-20261026/src/main.js": "23317234eb46ea80b81b334df2c6a3e84fb11065aeb72e69eb309c268f328562",
+    "evidence/ui/world-map-direct-entry-integration-review-20261026/src/platform/input.js": "23df7dacd66e4d50d63e453261f895614a67938eeee88c5e006027a6c3f5affe",
+    "evidence/ui/world-map-direct-entry-integration-review-20261026/src/world-map.js": "4fd599bd981d555d3b6434e4296bcf13eedbe29a9e3cf7899f6a1a6ca90dd811",
+    "evidence/ui/world-map-direct-entry-integration-review-20261026/validate_firefox.after.mjs": "350d8a8c7c077b53ace7eadb6889616762e262496b6a451f5768c7df1d17b213",
+    "evidence/ui/world-map-direct-entry-integration-review-20261026/validate_firefox.before.mjs": "2caaac9de1e4ec3d12abef4f95212b15bbfa157d9fe67cb4b3dd13b07d87f436"
+  },
+  "review": {
+    "findings": [],
+    "selectGuard": "Rejects non-worldmap, open dialog, transition and loading before campaign.selectLevel; accepted Boolean is propagated.",
+    "focus": "openWorldMap focuses selected after showMode. Directional input focuses only when navigation is requested. show remains passive for preview/modal state.",
+    "activation": "Pointer and native Enter/Space button click call the same activate(index); gamepad/action confirmation calls activate() for selected. Its pending latch spans awaited start and resets in finally.",
+    "nativeButtons": "attachInput does not forward Enter/Space on BUTTON to menuInput, preventing double activation. showMode clears held input and focuses the gameplay canvas on entry.",
+    "asyncOutcome": "startSelectedLevel guards mode/loading/dialog, awaits loadEntry, returns mode===playing and false on caught failure.",
+    "markup": "Separate Start level button removed; Menu remains.",
+    "preservedCampaign": "NativeCampaign.selectLevel/enterLevel and profile/difficulty/inventory semantics remain unchanged.",
+    "independentViewReview": "audio_completion read WorldMapView activation/focus/show and found no blocker; no execution."
+  },
+  "toolChange": {
+    "path": "tools/validate_firefox.mjs",
+    "beforeSha256": "2caaac9de1e4ec3d12abef4f95212b15bbfa157d9fe67cb4b3dd13b07d87f436",
+    "afterSha256": "350d8a8c7c077b53ace7eadb6889616762e262496b6a451f5768c7df1d17b213",
+    "delta": "Only [data-map=start]/Start LEVEL.01 becomes .map-regions button[aria-label=\"LEVEL.01\"]/LEVEL.01.",
+    "syntaxCheck": {
+      "command": "node --check tools/validate_firefox.mjs",
+      "exitCode": 0
+    },
+    "executed": false
+  },
+  "browserSpecsFollowup": "Sibling campaign_reference independently replaced obsolete startup and inspection selectors in active specs after the preserved map-only stage; its receipt is bound, prior evidence is unchanged.",
+  "limits": [
+    "Root main/index review is source-only; actual pointer/keyboard/gamepad integration and launch-flow browser checks remain root-owned.",
+    "Current Firefox helper still contains old #begin startup navigation; this narrowly authorized map-selector edit does not claim the full helper is ready for new startup.",
+    "No existing browser evidence or prior handoff mutated."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "createdAt": "2026-10-26T23:33:26.244232+00:00",
+  "status": "Browser specs prepared; syntax-only checks pass. Parent owns build and execution.",
+  "inputs": {
+    "evidence/ui/startup-logo-group-browser-preparation-20261027/after/tests/browser/launch-flow.spec.js": "ac71389092484fc7951b3b75732cda480541692a0dc277b6d24f30b15d876d72",
+    "evidence/ui/startup-logo-group-browser-preparation-20261027/after/tests/browser/movie-skip.spec.js": "d3cb31d97492ba58e13aa4c0da36ecab21745bb11a3d1648ef036a474b715947",
+    "evidence/ui/startup-logo-group-browser-preparation-20261027/before/tests/browser/launch-flow.spec.js": "048bd789deebecaeb184d75d732cef87b473483a9490aa082763435577535d90",
+    "evidence/ui/startup-logo-group-browser-preparation-20261027/before/tests/browser/movie-skip.spec.js": "aa0fe5be2be19469fe0b4c7bfd7693d392565c823d37e652f63f4eddaf6ee746",
+    "evidence/ui/startup-logo-group-browser-preparation-20261027/browser-specs.patch": "e64e8b7dfc3397d06a486de60106c923ba0d7e428e5fc2ab91d8fccea041dc1e"
+  },
+  "currentFiles": {
+    "tests/browser/movie-skip.spec.js": "d3cb31d97492ba58e13aa4c0da36ecab21745bb11a3d1648ef036a474b715947",
+    "tests/browser/launch-flow.spec.js": "ac71389092484fc7951b3b75732cda480541692a0dc277b6d24f30b15d876d72"
+  },
+  "cases": [
+    "X-Ray: short E release and blur cancel; resumed one hold reaches intro with no Tate request; held E cannot skip intro; fresh hold after intro pause/resume reaches menu.",
+    "Portrait Titus: one trusted touch-button hold reaches engine intro with zero X-Ray/Tate requests; continuing pointer contact cannot skip intro; fresh intro tap/drag-out/cancel and uninterrupted natural-cut hold remain covered.",
+    "launch-flow strict no-input startup test is byte-identical, including CDP userGesture:false observations and natural completion of both videos.",
+    "launch-flow map test uses one E hold for grouped logos, then a separate E hold for engine intro; map pointer/Enter checks unchanged."
+  ],
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/browser/movie-skip.spec.js"
+      ],
+      "exitCode": 0,
+      "runtime": false
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/browser/launch-flow.spec.js"
+      ],
+      "exitCode": 0,
+      "runtime": false
+    }
+  ],
+  "browserExecuted": false,
+  "buildExecuted": false,
+  "productEdited": false,
+  "preparationHistory": [
+    {
+      "operation": "Initial apply_patch payload attempted Delete and Add for one file within one patch.",
+      "result": "Rejected before writing any test file: multiple operations target same path. Before snapshots already saved; no browser or source run.",
+      "correction": "Replaced the two files with scoped contents, then parsed syntax."
+    }
+  ],
+  "limits": [
+    "Browser assertions are unexecuted until parent validation.",
+    "Titus test requires starting within its real 4.808-second splash; it starts the hold immediately and puts cancellation checks in intro.",
+    "Video request and ended observations establish load/skip sequencing, not whole-game audiovisual parity."
+  ]
+}

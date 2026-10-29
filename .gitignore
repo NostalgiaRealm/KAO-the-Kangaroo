@@ -1,0 +1,48 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+
+# Original-game data prepared from the supplied installation (tools/prepare_assets.py).
+extracted/
+public/assets/
+decoded/
+/reference/
+/.reference/
+tools/upstream-*/
+
+# Local reference environment (cloned Wine prefix, saves, backups, scratch builds).
+# Only the browser specs, Playwright configs and probe scripts are tracked.
+/.local/*
+!/.local/*.config.mjs
+!/.local/*-browser/
+!/.local/android-perf/
+/.local/android-perf/*
+!/.local/android-perf/*.mjs
+
+# Evidence: keep reports, traces and fixtures; leave out the regenerable bulk.
+evidence/analysis/
+evidence/native-runtime/
+evidence/browser/build-*/
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.jpeg
+evidence/**/*.bmp
+evidence/**/*.ppm
+evidence/**/*.mkv
+evidence/**/*.mp4
+evidence/**/*.webm
+evidence/**/*.avi
+evidence/**/*.wav
+evidence/**/*.zip
+evidence/**/*.cpuprofile
+
+# Original game binaries and Ghidra project databases, which embed them; the
+# provenance JSON and the decompiled text exports remain tracked.
+/recovered-source/inputs/**
+!/recovered-source/inputs/**/
+!/recovered-source/inputs/**/*.json
+*.rep/
+*.gpr

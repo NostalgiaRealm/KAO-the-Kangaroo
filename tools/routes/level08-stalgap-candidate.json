@@ -1,0 +1,68 @@
+{
+  "scope": "One frozen0u CPU jump candidate from actual stal2-exit16194. Crosses the previously rejected walking gap with ordinary72-tick jump hold. No live/bonus completion claim.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-e80bdc9d.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused16194,80health283coins2lives,CP2492.",
+    "Approach supported edge7980 before jumping; do not resume the rejected straight walk across8035."
+  ],
+  "sections": {
+    "stal2-exit-to-bonus-bank": [
+      {
+        "kind": "walk",
+        "target": [
+          6400,
+          7980
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6360,
+          8235
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-stal2-exit-state.json",
+    "level08-course1-retry1-stal2-exit-planning-state.json",
+    "level08-continuation-retry1-stal2-exit-stalgap-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 16493,
+    "position": {
+      "x": 6361.05224609375,
+      "y": -5.7398905754089355,
+      "z": 8226.404296875
+    },
+    "health": 80,
+    "fallTicks": 0,
+    "coins": 284,
+    "lives": 2
+  }
+}

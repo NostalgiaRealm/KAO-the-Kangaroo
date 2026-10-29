@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "status": "Design only: no reachability search, product execution or original probe executed.",
+  "question": "Can legal ordinary player motion/control transitions create enough consecutive emitting controller41 visits to let a still-retained40child expire without renewal?",
+  "sourceFacts": [
+    "00464b90 advances real source/target keys and blocks nonnegative-blend rules while blending; the supplied movement transitions use5/7frame blends and target0, not alternating assigned0/7run keys.",
+    "The controller41 trigger set is run0/7, strr0/11, strl9/0, back0/9, with one shared previous-foot-frame latch and source-before-target priority; landing emits two and returns separately.",
+    "004485b0 dispatches477610 particles before46a7b0 player. Controller reads566040/44/48/4c copied by4695f0 on the previous player tick, not current live578d08/0c and5660a4/ac.",
+    "Player-local phase and world-quarter phase are independent after reset; four alignments must be represented, although an ordinary uninterrupted player advances once between successive particle quarters.",
+    "40birth life28 and renewal27 need exact pool traversal to determine first expiry. A conservative search target of26consecutive emitting visits catches the earliest ordinary post-renewal case;26+ is only a witness candidate until child decrement/order is replayed."
+  ],
+  "minimalFirstInvestigation": {
+    "method": "Finite directed-state reachability over the source graph; no arbitrary animation/frame input. Enumerate control choices, advance state only by original-rule semantics, and classify controller branches from its prior snapshot.",
+    "scope": "Normal healthy grounded ordinary movement on a stable material0floor: forward/back/turnLeft/turnRight/strafeLeft/strafeRight; no jump/attacks/turnaround, hazards, pushing, powers, vehicles, checkpoint or scripted forced animation.",
+    "controls": "All64six-key masks reduce to27 distinct three-opposite-pair outcomes. STOP/NONE and ground flags are derived consistently; Look-only suppression adds no new directional combination in this subset.",
+    "state": [
+      "source motion/frame",
+      "target motion/frame",
+      "blend length/progress",
+      "idle wrap counter/delay and alias choice where admitted",
+      "local/world phase and prior draw snapshot",
+      "controller previousAnimation and shared previousFootFrame",
+      "current consecutive-emission count capped at26"
+    ],
+    "inputs": "Use the actual supplied model frame counts and ordered anim3.def rules. Include turn motions and5idle aliases so rule exits are not silently discarded. Idle RNG choices may be overapproximated nondeterministically only at their legal wrap/admission point; any such positive path requires a later real-seed witness.",
+    "seeds": "First trace from authored normal player entry/reset through enter\u2192stop with no forced post-initial frames. If needed, add a separate explicitly overapproximated set of coherent unblended poses and retained controller-global latches for late Level6 activation; never label an overapproximate seed a real trace.",
+    "algorithm": "Explore reachable states to closure or a fixed disclosed work cap; retain predecessor controls for every maximal emitting path and an edge digest. No sampled random search. A capped traversal reports incomplete, not unreachable. Compute the longest path in the emitting-only subgraph; an emitting cycle or length26 is a candidate.",
+    "suggestedWorkCap": {
+      "states": 100000,
+      "edges": 3000000
+    },
+    "negativeMeaning": "No26visit path after complete closure rules out the candidate in this grounded ordinary subset. It does not rule out jump/attack/hurt/ice/vehicle or arbitrary reset/death cases.",
+    "positiveMeaning": "A control sequence is only an animation-level candidate. No stale-slot source defect or legal full-world reachability claim follows yet."
+  },
+  "onlyIfCandidate": [
+    "Replay the derived held/released control sequence through actual NativePlayer update and its real input sampler on a controlled stable floor, with four ticks per animation update and particle-before-player ordering. Reject any witness that depends on direct frame/latch assignment after initialization.",
+    "Then preserve a fresh narrow native-probe design reusing the original464b90 scaffolding, with the complete selected authored graph table and input45d6f0 authority. Execute4695f0 snapshots and original48d6b0/40scheduler in source order; retain allocation/removal/renewal timeline and actual handle list.",
+    "Only after native unrenewed expiry is established, add one source-selected Level9TNT1 or EXTRAbox producer at an admissible later script time. Prove first-free slot identity and non-emission renewal while the foreign occupant survives. Keep this controlled witness separate from a live/earned scene observation."
+  ],
+  "limits": [
+    "This is a proposal, not execution authorization or a new result.",
+    "No broad test suite, browser, Wine, save writes, source changes or campaign traversal is needed.",
+    "Even a complete negative ordinary graph result leaves distinct authored specials as explicit residual branches; expand only if a concrete selected candidate remains."
+  ],
+  "frameCounts": {
+    "enter": 31,
+    "stop": 39,
+    "run": 15,
+    "back": 22,
+    "strr": 19,
+    "strl": 19,
+    "trnr": 19,
+    "trnl": 19,
+    "random1": 71,
+    "random2": 81,
+    "random3": 150,
+    "random4": 80,
+    "random5": 70
+  },
+  "inputs": {
+    "tools/native/review_footprint_lifetime_selection.py": "1d0d1586106831d017c68e85b79b9943c4ef751a569b62884aed1df6d9ddfcaf",
+    "evidence/native/footprint-lifetime-selection-20261026.json": "9f577413339624c2145f52da8959831ab00821ff788428224e70f29824e13ba9",
+    "src/game/player.js": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca",
+    "src/game/player-particles.js": "744d1230e0e4c65fcb56b39506ad2307f4e5a6d4a182682efe38cefc1b69b0ca",
+    "src/game/particle-scheduler.js": "f722890d5501808635c5068a1e8f4dda4ff4fb793184a8b38e22cc6484fbc36b",
+    "src/game/player-input-state.js": "00eb05d942394f5ab5dfd7215b025a5a8b1472dd421dff1c92d537ca1c5db820",
+    "public/assets/text/charact/denis.win/anim3.def": "5449d3a06969183946308cf0181ac7911735486671266d12f1a4071d56fd5476",
+    "public/assets/models/charact/denis.win/output.bin.json": "e82e68e34c582143cca33ddcc4e86393e4ba1e3e3da3f66714499b60929e84de",
+    "docs/native-player-phase.md": "6bfbc594b671f76e0b0c3f325e9f98e10d9e6d9d04deec0297485d580f127055",
+    "docs/native-player-phase-consumers.md": "72fca659a786e4d96639866f5270b254fe624a973f84beaf04c3b55077f1459f",
+    "tools/native/emulate_player_speedup.py": "ef93890113f6f103d6742dd1d3d37bfa365d3dcd402d795e7e963a18de7d822c",
+    "tools/native/emulate_player_phase.py": "d96220d91f40e304255f537424213e16039a2bbfd112a012491de970d2549f71",
+    "tools/native/emulate_player_particles.py": "22d9ab1f355a7078ea7c7a58d4f7e88ef45fb209cd0845a82acd26e9de7227c9",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00464b90.c": "cb0e8110d3e84311b147b5b8acd534e432b318ca6a99e35c5c134f93ace14fba",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00464b90.asm": "79d8be426f614b5a301492f0181864d179be607f9ff8f1221fbe254db5c16034",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004695f0.c": "66b18487fffcd8f7977b6a08b23c39a79541bb510b328e8fa05615ee6a08708a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004695f0.asm": "19ee9fb0f07d63aec6fc338dea719cab2330eb1c97553e4766ca5910a6dcd0ab",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004485b0.c": "e2217876017e5be8e9e2af0c630eb3895bb43c5fe189c4e63d0a97baa98fb024",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004485b0.asm": "bb37d4bd41bac34fb2443c9a427e626eb187ba55465f6925c4159f8363149382",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048d6b0.c": "4b66d1234d9202cf926b9da96e6bd00e742747649b491e91f6420841ca24fa41",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0048d6b0.asm": "c8f04e9e451cf18fe267cd29127b21170f3b1877c2f8b49ee5259c4e929ab2d7",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048d3d0.c": "5c50f3036bf45fc6bbb2b81fa7dd68832d9eaeec4067fb22c1771a87b1e0d78d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0048d3d0.asm": "82c9ec7e0ec583da832a6b2c67aa23e9cd7a6c281d43c7a9816c371898adaaf5"
+  }
+}

@@ -1,0 +1,69 @@
+[WebServer] (node:171626) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:171707) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/campaign.spec.js:16:1 › checkpoint, map rollback, named save and Continue persist with original entry resets (9.0s)
+  ✓   2 tests/browser/campaign.spec.js:47:1 › repeated ordinary gameplay entry releases hero props and graphics resources (10.3s)
+  ✓   3 tests/browser/checkpoint-retry.spec.js:20:42 › production retry bootstraps the automatic tick0 archive once without a placed flag (12.7s)
+  ✓   4 tests/browser/checkpoint-retry.spec.js:20:42 › production retry retains the nonzero Enter checkpoint draw until the next real update (12.3s)
+  ✓   5 tests/browser/input-devices.spec.js:45:1 › held controller Start toggles once until released across pause and resume (4.4s)
+  ✘   6 tests/browser/input-devices.spec.js:63:1 › controller changes options and opens bindings; closing capture preserves original key (7.8s)
+(node:173563) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 tests/browser/input-devices.spec.js:95:1 › orientation cancellation clears simultaneous touch controls and their capture (4.4s)
+  ✓   8 tests/browser/level05-descent.spec.js:6:1 › Level5 material5 chute accepts an ordinary walk without selecting ice animation (4.9s)
+  ✓   9 tests/browser/platform.spec.js:14:1 › original startup order, intro assets, fresh menu, settings persistence and scale (2.0s)
+  ✓  10 tests/browser/platform.spec.js:37:1 › new-game asset loading, movement, held jump and pause clear held inputs (5.1s)
+  ✓  11 tests/browser/platform.spec.js:56:1 › phone portrait reflows controls and keeps UI independent of render scale (3.1s)
+  ✓  12 tests/browser/platform.spec.js:83:1 › focus loss during asynchronous hero loading keeps the completed scene and audio paused (3.3s)
+  ✓  13 tests/browser/platform.spec.js:114:1 › world-map audio pauses across a long RAF gap and resumes without catching up paused time (4.0s)
+  ✓  14 tests/browser/portal-transition.spec.js:43:39 › original portal departure and trusted bonus return retain 100 health with one restored-tick dispatch (11.9s)
+  ✓  15 tests/browser/portal-transition.spec.js:43:39 › original portal departure and trusted bonus return retain 35 health with one restored-tick dispatch (14.5s)
+  ✓  16 tests/browser/portal-transition.spec.js:43:39 › original portal departure and trusted bonus return retain 65 health with one restored-tick dispatch (14.8s)
+
+
+  1) tests/browser/input-devices.spec.js:63:1 › controller changes options and opens bindings; closing capture preserves original key 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('button', { name: 'Save options', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('button', { name: 'Save options', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Save options', exact: true })
+        14 × locator resolved to <button type="submit">Save options</button>
+           - unexpected value "inactive"
+
+
+      75 |     await tap(page,0);await expect(page.locator('#options details')).toHaveAttribute('open','');
+      76 |     await tap(page,0);await expect(page.locator('#options details')).not.toHaveAttribute('open','');
+    > 77 |     await tap(page,13);await expect(page.getByRole('button',{name:'Save options',exact:true})).toBeFocused();
+         |                                                                                                ^
+      78 |     await tap(page,0);await expect(page.locator('#options')).not.toBeVisible();
+      79 |     await page.reload();await page.waitForFunction(()=>window.__kao);
+      80 |     report.dimensions=await page.evaluate(()=>__kao.dimensions);
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/input-devices.spec.js:77:96
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/input-devices-controller-c-d7e1a-ture-preserves-original-key/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/input-devices-controller-c-d7e1a-ture-preserves-original-key/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/input-devices-controller-c-d7e1a-ture-preserves-original-key/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/input-devices-controller-c-d7e1a-ture-preserves-original-key/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/input-devices.spec.js:63:1 › controller changes options and opens bindings; closing capture preserves original key 
+  15 passed (2.1m)

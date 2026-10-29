@@ -1,0 +1,29 @@
+{
+  "scope": "Tool-only audit metadata followup after BV source archive. Evaluates the actual reused-profile report assignment in a VM without importing or running the persistent browser harness. No browser, input, storage, player model or product source change.",
+  "command": [
+    "node",
+    "--test",
+    "tests/earned-profile-provenance.test.js"
+  ],
+  "exitCode": 0,
+  "tests": 2,
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    "stages12,13,30,31 retain explicit previous bundle and null when absent",
+    "later stages do not invent fixed historical save hashes",
+    "stage11 explicit provenance and current/Slot1 hashes preserved",
+    "stage8..10 original fixed previous-build metadata preserved"
+  ],
+  "files": [
+    {
+      "path": "tools/interactive_playthrough.mjs",
+      "sha256": "cc8097afcf723e8becd5fc8ae5715839cd56883c55a62321a9b314d0d485a94f"
+    },
+    {
+      "path": "tests/earned-profile-provenance.test.js",
+      "sha256": "6d1dae32e505ce3a58fb3436c8c718126c3627107e52759b52c15444a29a1931"
+    }
+  ],
+  "newBundleIndexSHA256": "2d57eb4ae422c8a0341967e20641ead7aabf22c3012e39abd6c190123179acc0"
+}

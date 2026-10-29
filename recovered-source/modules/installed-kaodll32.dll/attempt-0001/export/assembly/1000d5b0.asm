@@ -1,0 +1,6 @@
+; module=installed-kaodll32.dll sha256=cc8d12584de4fbb28bb07cb264c0bfa91012a56df7362343275c04e6bcceba0e
+; 1000d5b0 FUN_1000d5b0
+1000d5b0	6afd	PUSH -0x3
+1000d5b2	e839fdffff	CALL 0x1000d2f0
+1000d5b7	83c404	ADD ESP,0x4
+1000d5ba	c3	RET

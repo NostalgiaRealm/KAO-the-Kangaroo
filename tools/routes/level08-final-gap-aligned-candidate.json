@@ -1,0 +1,92 @@
+{
+  "status": "prepared-awaiting-fresh-earned-final-bank",
+  "scope": "One historical26712 frozen0u aligned final-gap model, with isolated lower-forward16 sensitivity on the final jump. Live route contains only ordinary keys and no counter override. Require fresh actual final-bank observation with the existing genuine checkpoint13516 retained before launching. This replaces the rejected turn-in-air route, not its archived evidence.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-0a913d5d.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Do not execute from unrelated current position; fresh earned static final-bank observation required.",
+    "Genuine checkpoint13516 is already placed on the earlier safe static bank; no carried item remains and no final-bank flag may be invented.",
+    "CPU takeoff26902 [11387.756,-62.375,7189.620], supported triangle170716/11,error940,lower-forward16.",
+    "Unexecuted proposal11410/7210 was outside the top triangle and was rejected statically."
+  ],
+  "sections": {
+    "final-bank-to-seal-bank": [
+      {
+        "kind": "walk",
+        "target": [
+          11320,
+          7160
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "face",
+        "target": [
+          11600,
+          7315
+        ],
+        "tolerance": 650,
+        "maxTicks": 300
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11390,
+          7190
+        ],
+        "radius": 6,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11600,
+          7315
+        ],
+        "radius": 14,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-final-approach-state.json",
+    "level08-course1-retry1-final-approach-planning-state.json",
+    "level08-continuation-retry1-final-approach-finalaligned-cadence5-0uLME36y.json",
+    "level08-final-gap-takeoff-geometry.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 27017,
+    "position": {
+      "x": 11595.4697265625,
+      "y": -57.64324188232422,
+      "z": 7311.10791015625
+    },
+    "yaw": 55737,
+    "health": 60,
+    "fallTicks": 0,
+    "coins": 322,
+    "lives": 3
+  }
+}

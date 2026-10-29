@@ -1,0 +1,69 @@
+{
+  "scope": "Only two supported opening legs of a CP9 side-route trial, from actual retry2-eastshore5674. Big floe interior arrival is isolated; later tiny-floe departure failed and is excluded. Pickup9 is not yet collected.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-d6cb5b21.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused5674,100health323coins2lives,0carriedCP,CP2492.",
+    "Stop on big kra22 interior1260/2200 before grounded alignment and the small-floe branch."
+  ],
+  "sections": {
+    "eastshore-to-cp9-bigfloe": [
+      {
+        "kind": "walk",
+        "target": [
+          1184,
+          2280
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1260,
+          2200
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry2-eastshore-state.json",
+    "level08-course1-retry2-eastshore-planning-state.json",
+    "level08-continuation-retry2-eastshore-checkpoint9aligned-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 5884,
+    "position": {
+      "x": 1253.10400390625,
+      "y": -718.8733520507812,
+      "z": 2206.776611328125
+    },
+    "health": 100,
+    "fallTicks": 0,
+    "coins": 323,
+    "lives": 2,
+    "checkpoints": 0
+  }
+}

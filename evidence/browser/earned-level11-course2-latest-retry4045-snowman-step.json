@@ -1,0 +1,293 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-snowman.json",
+  "section": "snowman",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry4045-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-retry4045-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry4045-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-retry4045-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry4045-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "retry4045"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry4045-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "retry4045",
+        "tools/routes/level11-snowman.json",
+        "snowman"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry4045-snowman-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-snowman.json",
+        "snowman",
+        "retry4045"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry4045-snowman-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry-after-snowman-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-retry-after-snowman-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry-after-snowman-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-retry-after-snowman-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry-after-snowman-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "retry-after-snowman"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry-after-snowman-capture3.log"
+    }
+  ],
+  "retry4045": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 4045,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 4045,
+      "state": {
+        "x": -505.29052734375,
+        "y": -308.2850646972656,
+        "z": -1320.2431640625,
+        "yawUnits": 53591,
+        "animation": "stop",
+        "frame": 9.75,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-retry4045-snowman-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 183.9280289187746,
+      "end": {
+        "tag": "end",
+        "tick": 4655,
+        "position": {
+          "x": -423.4035949707031,
+          "y": -357.7552490234375,
+          "z": -1733.1082763671875
+        },
+        "yaw": 34775,
+        "animation": "fire1m",
+        "sourceAnimation": "fire1m",
+        "sourceFrame": 7,
+        "targetFrame": 8,
+        "phase": {
+          "phase": 2,
+          "drawPhase": 1,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 26610,
+        "health": 100,
+        "coins": 552,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 10,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 97,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 1,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "ESKIMOS0",
+          "state": 1,
+          "position": {
+            "x": -44.93599319458008,
+            "y": -357.7546691894531,
+            "z": -1884.80419921875
+          },
+          "distance": 407.7368987520718
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-snowman-retry4045-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 4661,
+      "mode": "paused",
+      "scene": "level.11",
+      "state": {
+        "x": -424.0959777832031,
+        "y": -357.7552490234375,
+        "z": -1733.351806640625,
+        "yawUnits": 35559,
+        "animation": "fire1m",
+        "frame": 8.75,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 2472,
+        "suspended": false,
+        "checkpointTick": 2472
+      }
+    }
+  },
+  "retry-after-snowman": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 4661,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 4661,
+      "state": {
+        "x": -424.0959777832031,
+        "y": -357.7552490234375,
+        "z": -1733.351806640625,
+        "yawUnits": 35559,
+        "animation": "fire1m",
+        "frame": 8.75,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

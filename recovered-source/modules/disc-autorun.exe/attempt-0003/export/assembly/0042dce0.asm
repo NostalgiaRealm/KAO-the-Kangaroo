@@ -1,0 +1,56 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0042dce0 FUN_0042dce0
+0042dce0	55	PUSH EBP
+0042dce1	8bec	MOV EBP,ESP
+0042dce3	83c4e0	ADD ESP,-0x20
+0042dce6	53	PUSH EBX
+0042dce7	56	PUSH ESI
+0042dce8	57	PUSH EDI
+0042dce9	8b7d08	MOV EDI,dword ptr [EBP + 0x8]
+0042dcec	83c7fc	ADD EDI,-0x4
+0042dcef	8d4df0	LEA ECX,[EBP + -0x10]
+0042dcf2	8b07	MOV EAX,dword ptr [EDI]
+0042dcf4	8b5034	MOV EDX,dword ptr [EAX + 0x34]
+0042dcf7	8b07	MOV EAX,dword ptr [EDI]
+0042dcf9	8b4030	MOV EAX,dword ptr [EAX + 0x30]
+0042dcfc	e8cf10feff	CALL 0x0040edd0
+0042dd01	8d55f0	LEA EDX,[EBP + -0x10]
+0042dd04	8d4df8	LEA ECX,[EBP + -0x8]
+0042dd07	8b07	MOV EAX,dword ptr [EDI]
+0042dd09	8b4024	MOV EAX,dword ptr [EAX + 0x24]
+0042dd0c	e823e1ffff	CALL 0x0042be34
+0042dd11	8b4508	MOV EAX,dword ptr [EBP + 0x8]
+0042dd14	8b40f8	MOV EAX,dword ptr [EAX + -0x8]
+0042dd17	8b4008	MOV EAX,dword ptr [EAX + 0x8]
+0042dd1a	8d5844	LEA EBX,[EAX + 0x44]
+0042dd1d	8b430c	MOV EAX,dword ptr [EBX + 0xc]
+0042dd20	2b4304	SUB EAX,dword ptr [EBX + 0x4]
+0042dd23	8b17	MOV EDX,dword ptr [EDI]
+0042dd25	8b7224	MOV ESI,dword ptr [EDX + 0x24]
+0042dd28	03463c	ADD EAX,dword ptr [ESI + 0x3c]
+0042dd2b	8b17	MOV EDX,dword ptr [EDI]
+0042dd2d	2b423c	SUB EAX,dword ptr [EDX + 0x3c]
+0042dd30	50	PUSH EAX
+0042dd31	8d45e0	LEA EAX,[EBP + -0x20]
+0042dd34	50	PUSH EAX
+0042dd35	8b4b08	MOV ECX,dword ptr [EBX + 0x8]
+0042dd38	2b0b	SUB ECX,dword ptr [EBX]
+0042dd3a	034e38	ADD ECX,dword ptr [ESI + 0x38]
+0042dd3d	8b07	MOV EAX,dword ptr [EDI]
+0042dd3f	2b4838	SUB ECX,dword ptr [EAX + 0x38]
+0042dd42	8b5634	MOV EDX,dword ptr [ESI + 0x34]
+0042dd45	035304	ADD EDX,dword ptr [EBX + 0x4]
+0042dd48	2b55fc	SUB EDX,dword ptr [EBP + -0x4]
+0042dd4b	8b4630	MOV EAX,dword ptr [ESI + 0x30]
+0042dd4e	0303	ADD EAX,dword ptr [EBX]
+0042dd50	2b45f8	SUB EAX,dword ptr [EBP + -0x8]
+0042dd53	e8ac10feff	CALL 0x0040ee04
+0042dd58	8d55e0	LEA EDX,[EBP + -0x20]
+0042dd5b	8bc6	MOV EAX,ESI
+0042dd5d	e882dfffff	CALL 0x0042bce4
+0042dd62	5f	POP EDI
+0042dd63	5e	POP ESI
+0042dd64	5b	POP EBX
+0042dd65	8be5	MOV ESP,EBP
+0042dd67	5d	POP EBP
+0042dd68	c3	RET

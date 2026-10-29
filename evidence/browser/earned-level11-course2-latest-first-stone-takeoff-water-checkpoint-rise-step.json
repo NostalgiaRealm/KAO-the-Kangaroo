@@ -1,0 +1,277 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-water-checkpoint-rise.json",
+  "section": "water-checkpoint-rise",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-stone-takeoff-water-checkpoint-rise-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "first-stone-takeoff",
+        "tools/routes/level11-water-checkpoint-rise.json",
+        "water-checkpoint-rise"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-stone-takeoff-water-checkpoint-rise-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-water-checkpoint-rise.json",
+        "water-checkpoint-rise",
+        "first-stone-takeoff"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-stone-takeoff-water-checkpoint-rise-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-checkpoint-rise-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-checkpoint-rise-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-checkpoint-rise-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-checkpoint-rise-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-checkpoint-rise-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "checkpoint-rise"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-checkpoint-rise-capture3.log"
+    }
+  ],
+  "first-stone-takeoff": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 7992,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 7992,
+      "state": {
+        "x": 2401.151611328125,
+        "y": -359.1662292480469,
+        "z": -1680.4566650390625,
+        "yawUnits": 33991,
+        "animation": "stop",
+        "frame": 4.5,
+        "health": 100,
+        "coins": 562,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-first-stone-takeoff-water-checkpoint-rise-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 405.00456891577005,
+      "end": {
+        "tag": "end",
+        "tick": 8527,
+        "position": {
+          "x": 2328.84716796875,
+          "y": -447.2853088378906,
+          "z": -1960.6793212890625
+        },
+        "yaw": 30855,
+        "animation": "stop",
+        "sourceAnimation": "stop",
+        "sourceFrame": 4,
+        "targetFrame": 5,
+        "phase": {
+          "phase": 2,
+          "drawPhase": 1,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 325046,
+        "health": 100,
+        "coins": 562,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 10,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 13,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 101,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "FOKA5",
+          "state": 1,
+          "position": {
+            "x": 1901.5989990234375,
+            "y": -357.75433349609375,
+            "z": -1423.487060546875
+          },
+          "distance": 686.3792849936722
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-water-checkpoint-rise-first-stone-takeoff-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 8583,
+      "mode": "paused",
+      "scene": "level.11",
+      "sampledScene": "level.11",
+      "state": {
+        "x": 2328.2548828125,
+        "y": -429.9460144042969,
+        "z": -1962.4495849609375,
+        "yawUnits": 30855,
+        "animation": "stop",
+        "frame": 7.25,
+        "health": 100,
+        "coins": 562,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 2,
+        "drawPhase": 1,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 2472,
+        "suspended": false,
+        "checkpointTick": 2472
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 325046,
+      "groundKind": "moving",
+      "directionDelay": {
+        "forward": 7,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "checkpoint-rise": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 8583,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 8583,
+      "state": {
+        "x": 2328.2548828125,
+        "y": -429.9460144042969,
+        "z": -1962.4495849609375,
+        "yawUnits": 30855,
+        "animation": "stop",
+        "frame": 7.25,
+        "health": 100,
+        "coins": 562,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

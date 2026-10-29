@@ -1,0 +1,4 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00403ab4 FUN_00403ab4
+00403ab4	890534d04700	MOV dword ptr [0x0047d034],EAX
+00403aba	e9d5feffff	JMP 0x00403994

@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "status": "Prospective independent source assessment; original defect classification and correction are conditional on bounded reachability/result evidence.",
+  "scope": "Read-only original controller41, descriptor ownership, child40 and unrelated class39 consumer review. No native emulation, product execution, test, browser, Wine, campaign, product change or shared documentation change.",
+  "originalInstructionIntegrity": [
+    {
+      "entry": "0048d6b0",
+      "instructions": 326,
+      "bytes": 1438,
+      "sourceBytesMatch": true
+    },
+    {
+      "entry": "0048ddc0",
+      "instructions": 78,
+      "bytes": 333,
+      "sourceBytesMatch": true
+    },
+    {
+      "entry": "0048d3d0",
+      "instructions": 78,
+      "bytes": 227,
+      "sourceBytesMatch": true
+    },
+    {
+      "entry": "004794d0",
+      "instructions": 109,
+      "bytes": 356,
+      "sourceBytesMatch": true
+    },
+    {
+      "entry": "004790a0",
+      "instructions": 136,
+      "bytes": 473,
+      "sourceBytesMatch": true
+    },
+    {
+      "entry": "0048b830",
+      "instructions": 194,
+      "bytes": 614,
+      "sourceBytesMatch": true
+    },
+    {
+      "entry": "0042ebd0",
+      "instructions": 34,
+      "bytes": 112,
+      "sourceBytesMatch": true
+    },
+    {
+      "entry": "00477610",
+      "instructions": 202,
+      "bytes": 807,
+      "sourceBytesMatch": true
+    }
+  ],
+  "confirmedSourceFacts": [
+    {
+      "addresses": [
+        "0048da2e",
+        "0048da55",
+        "0048da6b",
+        "0048dac9",
+        "0048dad2"
+      ],
+      "finding": "The non-emitting controller41 path reads each retained raw slot. If active, it copies 26 DWORDs from descriptor at slot+0x1c, sets descriptor+0x34 (group+0x50) to27, copies back, and restores group+0x68 render handle. It checks neither the class table at0058ccd0 nor generation/owner identity."
+    },
+    {
+      "addresses": [
+        "0048daa3",
+        "0048daa9",
+        "0042ebd0"
+      ],
+      "finding": "An inactive handle skips descriptor input copy, logs through the nonfatal debug-print routine, then still copies the stack descriptor to the inactive slot. This is not a native JavaScript-like exception; debug logger failure behavior is separate."
+    },
+    {
+      "addresses": [
+        "0048ddc0",
+        "004794d0",
+        "004790a0"
+      ],
+      "finding": "Constructors claim the first inactive slot and record class separately; removal frees active state without clearing controller41 handle arrays. The initialized descriptor is shared storage, not a typed object API."
+    },
+    {
+      "addresses": [
+        "0048d3d0",
+        "0048b830"
+      ],
+      "finding": "For class40, group+0x50 is decremented footprint lifetime. For class39, the same word is the orbit period read afresh by sine/cosine update. A foreign-slot refresh therefore has a concrete unrelated consumer if the stale alias is reached."
+    },
+    {
+      "finding": "The port renewFootprints unconditionally assumes manager.groups is a Map and child.record exists. Object-explosion groups are an Array with descriptor; other managers also have different containers/record layouts. A foreign active slot can cause a port representation error before any intended native descriptor write."
+    },
+    {
+      "finding": "The port class39 caches period at construction, so writing only record.param1 would not reproduce the original unrelated-period mutation. This mismatch is conditional on stale-slot reuse and is not justification to alter every descriptor consumer."
+    }
+  ],
+  "defectAssessment": {
+    "interpretation": "The absence of an ownership/class check, the function-specific footprint lifetime constant27, a nonfatal invalid-handle diagnostic, and unrelated class39 interpretation support stale ownership as a defect candidate rather than an authored cross-effect game rule.",
+    "notYetClaimed": "No new original execution or authentic recorded mixed-class stale-slot sequence has been independently reviewed here. Existing prescribed alternating-frame overflow inputs do not alone prove that an ordinary player can create this state.",
+    "section8": "The prompt requires a narrowly scoped correction when evidence establishes a reproducible original defect; preserving raw alias corruption would then be an intentional defect correction, not exact-parity work.",
+    "liveReachabilityBoundary": "Ordinary non-emitting controller updates renew every retained active footprint before child decay; naturally spaced steps may prevent expiry. A credible intake must show how a retained slot actually expires or is otherwise freed while still retained."
+  },
+  "minimalProbeDesign": {
+    "precondition": "First retain an authentic recorded stale handle if available, or a source-backed bounded lifetime sequence that frees a child while the controller retains its slot. Label controlled scheduler/animation inputs explicitly; do not claim live reachability from source membership alone.",
+    "intendedOriginalPath": "Run original class41/40 constructors and original allocator/remover, then the original non-emission refresh path and one original class39 update. Prefer original dispatcher traversal once its complete eligibility state is available.",
+    "controls": [
+      "Same-class live footprint: lifetime27 then ordinary decrement26; all other descriptor bytes and render handle preserved.",
+      "Inactive retained slot: logging and lack of revival recorded; do not interpret log as thrown exception.",
+      "Reused slot allocated through authentic constructor for class39: preserve class/function pointers, capture full descriptor before/after refresh, and compare one orbit update against the identical no-refresh control.",
+      "Preserve unaffected peer class39 and current legitimate class40 to distinguish a global phase change from alias mutation."
+    ],
+    "outputs": [
+      "Exact original executed ranges/hash; controlled hook list; complete allocation/removal/refresh order; slot/class/active state; full104-byte descriptor before/after; render handle; diagnostic output; next class39 world position."
+    ],
+    "failureBoundary": "If no stale slot is produced under the admitted sequence, or only fabricated descriptor writes make the alias happen, retain that boundary and do not call it observed gameplay or widen the correction."
+  },
+  "conditionalMinimalCorrection": {
+    "scope": "NativePlayerParticles.renewFootprints only, with targeted regression evidence and documentation after root registration.",
+    "behavior": "Resolve live scheduler entries positively as class40 belonging to the player-particle manager before dereferencing its Map/record. Refresh legitimate footprint lifetime/param1 only. Skip/report inactive or foreign-class slots without modifying unrelated groups; preserve scheduler order and existing raw-handle snapshot shape.",
+    "excluded": [
+      "No generic cross-manager mutable descriptor abstraction.",
+      "No alteration of teleportB period, orbit kernel, unrelated particle parameters, rendering, RNG, scheduler allocation or original authored effects.",
+      "No generation-token schema migration unless separate evidence demonstrates why class40 ownership validation is insufficient."
+    ],
+    "validation": "Relevant original valid-footprint trace remains authority; add only a focused mixed-container stale-slot regression and the supported original defect witness. No campaign or broad-suite reruns."
+  },
+  "priorEvidenceBoundary": "The existing all40/41 controller overflow fixture and open-boundaries inventory remain immutable and retain their original scopes.",
+  "inputs": {
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0048d6b0.asm": "c8f04e9e451cf18fe267cd29127b21170f3b1877c2f8b49ee5259c4e929ab2d7",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048d6b0.c": "4b66d1234d9202cf926b9da96e6bd00e742747649b491e91f6420841ca24fa41",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0048ddc0.asm": "d798fc17cadbea2f21af96e9563bcda232e6887f50b50f53cd3d9f37c5176f1b",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048ddc0.c": "d0652c7372ac2c9f422f2f33dd12732b1bdcf1bd23e101ae19e270d9f2f3321b",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0048d3d0.asm": "82c9ec7e0ec583da832a6b2c67aa23e9cd7a6c281d43c7a9816c371898adaaf5",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048d3d0.c": "5c50f3036bf45fc6bbb2b81fa7dd68832d9eaeec4067fb22c1771a87b1e0d78d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004794d0.asm": "bdf56967bf61a7a0f9a8fa478174bdf8288f9ae0fb8230c4e4b56c290c9f0e00",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004794d0.c": "ffd3a20ed011b177f2e345323ece71d5b713b5931b1a0f31f6b877454190622c",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004790a0.asm": "a52456597f2d1195ee99829f9686ec3596b6f9b8e0cc5c059fdc50466f258b46",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004790a0.c": "c264ae1ebd53cd1d9ccf1d5bf6b1f64d85e425a01172be6ea4051b8883dd96a2",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0048b830.asm": "a8b949888e4e148d2c3a24038395e16a476cb75fb5c155b16bdf91c8bc17efad",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048b830.c": "0ad24d86921e788a89580a99c096f01bdd4c2fed8885d3f159e146b2c371b966",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0042ebd0.asm": "e0bf20edc1db1be269a356c0ea618fd33dd7258d985c0271a4df8a1dca154fff",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0042ebd0.c": "1f597f545c8da63ea8da4782f62c953e6c957e35f99a36fc3869a5a46ed58510",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00477610.asm": "b1ebcff823f4651d7510a1a534b3cfbc0f7fadaad986aea02e9c4aed75de0ab2",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00477610.c": "962782fd231e6a34990fd85b1e9d37a3059c7805a885ab0e9e84344111646afe",
+    "kao-port-prompt.txt": "7293cbb3f55735821a5b458059a5879ca3d5b66f96a1f816e7f2c6348ef3c01f",
+    "src/game/player-particles.js": "744d1230e0e4c65fcb56b39506ad2307f4e5a6d4a182682efe38cefc1b69b0ca",
+    "src/game/particle-scheduler.js": "f722890d5501808635c5068a1e8f4dda4ff4fb793184a8b38e22cc6484fbc36b",
+    "src/game/teleport-b-particles.js": "853ca69ee4467a98c207bd424ee7676f5112a1d2191fa42bd51766fd9882244a",
+    "src/game/object-explosion-particles.js": "c353d415f5c2e98fd001d916c76b9aeb8130a55d95d733253e8d63fd8bbc0790",
+    "docs/native-player-particles.md": "292a93b5a464383db69f8a3be55f522d6935880eeeb9b10433460eb279160dec",
+    "docs/native-particle-scheduler.md": "5daf25f094fc2d3fa6b0ef81a9650624c0abced1e042bcbffeaed11aaf1ca7b3",
+    "tests/player-particles.test.js": "cdf2439d3a9b83b72e630e3b12b11c6d071a1fae5b83007dbf21d3c2c896cdd4",
+    "tools/native/emulate_player_particles.py": "22d9ab1f355a7078ea7c7a58d4f7e88ef45fb209cd0845a82acd26e9de7227c9",
+    "evidence/native/open-comparison-boundaries-20261026.json": "c623be0e3d97b1de481e44a0de9905051c51c6dcad9b4a8065d455bbe3a6ec5b"
+  }
+}

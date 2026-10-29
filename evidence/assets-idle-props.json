@@ -1,0 +1,26 @@
+{
+  "source": "0046c3b0",
+  "nativeFixture": "evidence/native/idle-props-emulated.json",
+  "fixtureCases": 54,
+  "models": [
+    {
+      "source": "charact/denis.win/clock/output.bin",
+      "motion": 0,
+      "frameCount": 80
+    },
+    {
+      "source": "charact/denis.win/skiprope/output.bin",
+      "motion": 0,
+      "frameCount": 150
+    }
+  ],
+  "selection": "target animation and integer target frame minus authored startFrame",
+  "interpolation": "adjacent motion0 keys with quarter/4; final key clamped",
+  "transform": "Exact hero world transform, source alpha and visibility",
+  "renderer": "src/player-idle-visuals.js",
+  "tests": [
+    "tests/player-idle-visuals.test.js",
+    "tests/player-idle.test.js"
+  ],
+  "scope": "Original draw-decision and transform-call parity plus prepared model adapter tests. Independent idle screenshot comparison not performed."
+}

@@ -1,0 +1,6 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00405a60 reviewed_ilt_target_00405a60
+00405a60	6864d34c00	PUSH 0x4cd364
+00405a65	e8b0beffff	CALL 0x0040191a
+00405a6a	59	POP ECX
+00405a6b	c3	RET

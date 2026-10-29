@@ -1,0 +1,31 @@
+--- evidence/native/pd032-before/src/scene-reflections.js
++++ src/scene-reflections.js
+@@ -1,5 +1,6 @@
+ import {NativeReflectionProbe,NativePickupReflectionCache,NativeHeroReflectionState,nativeCharacterReflection} from './game/reflections.js';
+ import {createNativeReflectionVisuals} from './reflection-visuals.js';
++import {nativePlayerBodyFade} from './game/death-angel.js';
+ 
+ /**Connect only the original owners with reflection calls. Cached proxy/hero
+  * values survive native world reset/load; checkpoint visual state is archived
+@@ -51,7 +52,9 @@
+    if(player&&hero){
+     //4695f0 snapshots during the logical player tick. Camera-look hiding is
+     //only a draw gate; a vehicle may detach before the next browser render.
+-    const bodyVisible=(player.deathAngel?.visualState.heroAlpha??255)>0;
++    const bodyVisible=!player.deathMode&&(!player.deathTicks||nativePlayerBodyFade({
++     deathTicks:player.deathTicks,deathFrames:player.deathAngel?.deathFrames??player.motions.get(String(player.config.DeathAni).toLowerCase()).frameCount,
++    })>0);
+     heroState.update({position:player.position,floorPlane:player.floorPlane,surfaceFlags:player.surfaceFlags,mapReflective:probe.hasReflectiveFaces,bodyVisible});
+     if(bodyVisible&&scene.vehicles.active)proxyStates.set(scene.vehicles.active.sourceOffset,heroState.vehicle);
+    }
+--- evidence/native/pd032-before/src/game/reflections.js
++++ src/game/reflections.js
+@@ -44,7 +44,7 @@
+  restore(snapshot){this.entries=structuredClone(snapshot);}
+ }
+ 
+-/**4695f0 retains its previous reflection snapshot while body alpha is zero.
++/**4695f0 publishes reflections with the mode-zero, positive raw body-fade gate.
+  * Inputs use prepared planes/XYZ; dot product is invariant under Z reflection.
+  * 42ca60 truncates only the attached vehicle height, not the player's height. */
+ export class NativeHeroReflectionState {

@@ -1,0 +1,13 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 0049e5f0
+
+undefined4 FUN_0049e5f0(int param_1)
+
+{
+  if (DAT_005e3564 != 0) {
+    return 0;
+  }
+  return (&DAT_005cd41c)[param_1 * 0x16];
+}
+
+

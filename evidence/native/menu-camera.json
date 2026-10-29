@@ -1,0 +1,64 @@
+{
+  "source": "public/assets/scenes/menu.json",
+  "sourceConfig": "public/assets/text/world/menu/misc.def",
+  "sourceCameraSHA256": "b5455f96e67e303a56d8d3aab0ecd3e551ab71ecc75a88550cdaa40acc3f0738",
+  "frameCount": 501,
+  "uniqueRawKeys": 1,
+  "uniqueWorldMatrices": 1,
+  "exactPracticalPose": "All501 camera samples identical. Hold frame0 for the exact authored pose.",
+  "positionConverted": [
+    9358.837890625,
+    1959.2510986328125,
+    723.2879638671875
+  ],
+  "worldMatrixConverted": [
+    0.026841439699098024,
+    0.0,
+    -0.9996397036507103,
+    0,
+    -0.0523043387297793,
+    0.998630203692576,
+    -0.0014044297649336013,
+    0,
+    0.9982704008758951,
+    0.05232319058432999,
+    0.026804672394112383,
+    0,
+    9358.837890625,
+    1959.2510986328125,
+    723.2879638671875,
+    1
+  ],
+  "rawKey": [
+    0,
+    0,
+    15837,
+    0,
+    16104,
+    9358.837890625,
+    -723.2879638671875,
+    1959.2510986328125
+  ],
+  "fovDegreesConfig": 45,
+  "cameraSampling": {
+    "decoder": "0x42a370",
+    "selector": "0x429330",
+    "filmFlagFalse": "tick>>2, next sample and (tick&3)/4",
+    "menuOverride": "When menu.enable and0x5581dc!=0, samplecounter0x5581e0 replaces simulation tick.",
+    "counterInitial": 0,
+    "initialization": "0x44c1e0 sets counter0/state0;0x44aad0 sets state3 entering main menu.",
+    "state2": "0x4485b0 increments counter each tick while state2, then clamps360 and enters state3.",
+    "state3": "Counter retained; no further increments.",
+    "state2Trigger": "No write to2 identified in exported functions; do not invent a transition."
+  },
+  "actors": {
+    "framesPerSecond": 31.25,
+    "ticksPerFrame": 4,
+    "sourceChain": [
+      "0x4485b0 tick&3",
+      "0x4aac30 advances animation frame only when parameter0"
+    ],
+    "scriptOffsets": "public/assets/text/world/menu/prog_ini.def",
+    "note": "Menu ordinary actors are separate from cinematic scene.cut actor playback."
+  }
+}

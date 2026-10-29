@@ -1,0 +1,46 @@
+{
+  "scope": "Actual11852 cave-front emergency ordinary jump while turning toward the existing cave entry, after walking prediction showed a pursuing penguin contact19ticks later. Test only normal Space72 with unchanged movement and damage guards; no invulnerability/pose changes.",
+  "scene": "level.09",
+  "sourceBundle": "index-CRP2wjzP.js",
+  "observation": "retry1-bonus-front",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "stopOnDamage": true,
+    "minimumY": 200
+  },
+  "sections": {
+    "bonus-front-to-lower-cave-approach": [
+      {
+        "kind": "walk",
+        "target": [
+          -1300,
+          700
+        ],
+        "radius": 16,
+        "maxTicks": 500,
+        "attack": true,
+        "land": true,
+        "jump": true,
+        "jumpTicks": 72
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -1300,
+          540
+        ],
+        "radius": 16,
+        "maxTicks": 650,
+        "attack": true,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004a2f80 FUN_004a2f80
+004a2f80	83ec30	SUB ESP,0x30
+004a2f83	53	PUSH EBX
+004a2f84	55	PUSH EBP
+004a2f85	8b6c2448	MOV EBP,dword ptr [ESP + 0x48]
+004a2f89	33db	XOR EBX,EBX
+004a2f8b	3beb	CMP EBP,EBX
+004a2f8d	0f8626010000	JBE 0x004a30b9
+004a2f93	8b44243c	MOV EAX,dword ptr [ESP + 0x3c]
+004a2f97	56	PUSH ESI
+004a2f98	8b742448	MOV ESI,dword ptr [ESP + 0x48]
+004a2f9c	57	PUSH EDI
+004a2f9d	8b7c2448	MOV EDI,dword ptr [ESP + 0x48]
+004a2fa1	8d4808	LEA ECX,[EAX + 0x8]
+004a2fa4	8d5710	LEA EDX,[EDI + 0x10]
+004a2fa7	2bf8	SUB EDI,EAX
+004a2fa9	d9442454	FLD float ptr [ESP + 0x54]
+004a2fad	d849fc	FMUL float ptr [ECX + -0x4]
+004a2fb0	d84e10	FMUL float ptr [ESI + 0x10]
+004a2fb3	d901	FLD float ptr [ECX]
+004a2fb5	d84e20	FMUL float ptr [ESI + 0x20]
+004a2fb8	dec1	FADDP
+004a2fba	d906	FLD float ptr [ESI]
+004a2fbc	d849f8	FMUL float ptr [ECX + -0x8]
+004a2fbf	dec1	FADDP
+004a2fc1	d84630	FADD float ptr [ESI + 0x30]
+004a2fc4	d941fc	FLD float ptr [ECX + -0x4]
+004a2fc7	d84e14	FMUL float ptr [ESI + 0x14]
+004a2fca	d84c2454	FMUL float ptr [ESP + 0x54]
+004a2fce	d94624	FLD float ptr [ESI + 0x24]
+004a2fd1	d809	FMUL float ptr [ECX]
+004a2fd3	dec1	FADDP
+004a2fd5	d94604	FLD float ptr [ESI + 0x4]
+004a2fd8	d849f8	FMUL float ptr [ECX + -0x8]
+004a2fdb	dec1	FADDP
+004a2fdd	d84634	FADD float ptr [ESI + 0x34]
+004a2fe0	d95c2424	FSTP float ptr [ESP + 0x24]
+004a2fe4	d9442454	FLD float ptr [ESP + 0x54]
+004a2fe8	d849fc	FMUL float ptr [ECX + -0x4]
+004a2feb	d84e18	FMUL float ptr [ESI + 0x18]
+004a2fee	d94628	FLD float ptr [ESI + 0x28]
+004a2ff1	d809	FMUL float ptr [ECX]
+004a2ff3	dec1	FADDP
+004a2ff5	d94608	FLD float ptr [ESI + 0x8]
+004a2ff8	d849f8	FMUL float ptr [ECX + -0x8]
+004a2ffb	dec1	FADDP
+004a2ffd	d84638	FADD float ptr [ESI + 0x38]
+004a3000	d805d47e4c00	FADD float ptr [0x004c7ed4]
+004a3006	d9542428	FST float ptr [ESP + 0x28]
+004a300a	d81d18714c00	FCOMP float ptr [0x004c7118]
+004a3010	dfe0	FNSTSW AX
+004a3012	f6c401	TEST AH,0x1
+004a3015	7569	JNZ 0x004a3080
+004a3017	d905d47e4c00	FLD float ptr [0x004c7ed4]
+004a301d	d8742428	FDIV float ptr [ESP + 0x28]
+004a3021	a1882c6300	MOV EAX,[0x00632c88]
+004a3026	895c2414	MOV dword ptr [ESP + 0x14],EBX
+004a302a	89442410	MOV dword ptr [ESP + 0x10],EAX
+004a302e	895c241c	MOV dword ptr [ESP + 0x1c],EBX
+004a3032	d9c0	FLD ST0
+004a3034	d8ca	FMUL ST2
+004a3036	d95c242c	FSTP float ptr [ESP + 0x2c]
+004a303a	d84c2424	FMUL float ptr [ESP + 0x24]
+004a303e	df6c2410	FILD qword ptr [ESP + 0x10]
+004a3042	d9c0	FLD ST0
+004a3044	d80dd07e4c00	FMUL float ptr [0x004c7ed0]
+004a304a	d84c242c	FMUL float ptr [ESP + 0x2c]
+004a304e	d9c9	FXCH
+004a3050	d80d4c714c00	FMUL float ptr [0x004c714c]
+004a3056	dec1	FADDP
+004a3058	d95afc	FSTP float ptr [EDX + -0x4]
+004a305b	a1748c6200	MOV EAX,[0x00628c74]
+004a3060	89442418	MOV dword ptr [ESP + 0x18],EAX
+004a3064	df6c2418	FILD qword ptr [ESP + 0x18]
+004a3068	d9c0	FLD ST0
+004a306a	d80d4c714c00	FMUL float ptr [0x004c714c]
+004a3070	d9c9	FXCH
+004a3072	d80dcc7e4c00	FMUL float ptr [0x004c7ecc]
+004a3078	d8ca	FMUL ST2
+004a307a	dee9	FSUBP
+004a307c	d91a	FSTP float ptr [EDX]
+004a307e	ddd8	FSTP ST0
+004a3080	d95af0	FSTP float ptr [EDX + -0x10]
+004a3083	8b442424	MOV EAX,dword ptr [ESP + 0x24]
+004a3087	83c120	ADD ECX,0x20
+004a308a	d9442428	FLD float ptr [ESP + 0x28]
+004a308e	8942f4	MOV dword ptr [EDX + -0xc],EAX
+004a3091	83c220	ADD EDX,0x20
+004a3094	d95c0fe0	FSTP float ptr [EDI + ECX*0x1 + -0x20]
+004a3098	8a41ec	MOV AL,byte ptr [ECX + -0x14]
+004a309b	4d	DEC EBP
+004a309c	8842e4	MOV byte ptr [EDX + -0x1c],AL
+004a309f	8a41ed	MOV AL,byte ptr [ECX + -0x13]
+004a30a2	8842e5	MOV byte ptr [EDX + -0x1b],AL
+004a30a5	8a41ee	MOV AL,byte ptr [ECX + -0x12]
+004a30a8	8842e6	MOV byte ptr [EDX + -0x1a],AL
+004a30ab	8a41ef	MOV AL,byte ptr [ECX + -0x11]
+004a30ae	8842e7	MOV byte ptr [EDX + -0x19],AL
+004a30b1	0f85f2feffff	JNZ 0x004a2fa9
+004a30b7	5f	POP EDI
+004a30b8	5e	POP ESI
+004a30b9	5d	POP EBP
+004a30ba	5b	POP EBX
+004a30bb	83c430	ADD ESP,0x30
+004a30be	c3	RET

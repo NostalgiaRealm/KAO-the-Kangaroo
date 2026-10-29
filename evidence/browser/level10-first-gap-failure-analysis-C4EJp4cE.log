@@ -1,0 +1,82 @@
+{
+  "scope": "Read-only analysis of a failed synthetic C4 route. No new simulation, native or earned result, and no product-defect conclusion.",
+  "sources": {
+    "evidence/browser/level10-authored-first-descent-first-gap-crossing-C4EJp4cE.json": "aeb233ae84ec5ac4e4aa33f7d70a052a3169e438cc17a6efe068a7bfc4f891ad",
+    "evidence/browser/level10-authored-first-descent-first-gap-approach-C4EJp4cE.json": "2610b1a8682a5892defb1b15a8d0eea5db3ef375b997be436c12ae17f1801d4f",
+    "tools/analyze_level10_first_gap_failure.py": "ffc34e6b9bd3fffb1d17b560718c1740c3af009d9c3c4135de0950df34bfa8ba"
+  },
+  "prefixThrough3473Identical": true,
+  "target": [
+    7760,
+    -15300
+  ],
+  "rightTurnStarts": {
+    "tick": 3677,
+    "held": [
+      "backward",
+      "turnRight"
+    ],
+    "waypoint": 21,
+    "velocityHeading": 31503,
+    "desired": 40041,
+    "delta": 8538
+  },
+  "firstObservedNonnegativeXVelocity": {
+    "tick": 3717,
+    "position": {
+      "x": 7586.4814453125,
+      "y": 2047.3009033203125,
+      "z": -15298.185546875
+    },
+    "grounded": true,
+    "health": 100,
+    "coins": 20,
+    "surfaceMaterial": 3
+  },
+  "observedDirectionLagTicks": 40,
+  "nearestTarget": {
+    "tick": 3729,
+    "position": {
+      "x": 7596.6806640625,
+      "y": 2048.09814453125,
+      "z": -15351.548828125
+    },
+    "grounded": false,
+    "health": 100,
+    "coins": 20,
+    "surfaceMaterial": 0,
+    "distance": 171.26145851337006
+  },
+  "firstObservedAirborne": {
+    "tick": 3725,
+    "position": {
+      "x": 7592.099609375,
+      "y": 2048.77392578125,
+      "z": -15333.9775390625
+    },
+    "grounded": false,
+    "health": 100,
+    "coins": 20,
+    "surfaceMaterial": 0
+  },
+  "fatalDetach": {
+    "tick": 3768,
+    "fatal": true,
+    "reason": "obstacle",
+    "center": {
+      "x": 7705.98486328125,
+      "y": 1955.7467041015625,
+      "z": -15492.4130859375
+    },
+    "radius": 10,
+    "contacts": [
+      {
+        "sourceOffset": 302356,
+        "name": "detach8",
+        "faceIndex": 13,
+        "type": 64
+      }
+    ]
+  },
+  "interpretation": "The waypoint controller starts an eastward turn while residual steering/velocity still carries the board west. It never enters the next 50-unit waypoint radius, loses the western track edge and hits the authored detach surface. Static centreline support does not guarantee dynamic steering feasibility. A revised approach must begin turning earlier and account for retained steering; original physics remain unchanged."
+}

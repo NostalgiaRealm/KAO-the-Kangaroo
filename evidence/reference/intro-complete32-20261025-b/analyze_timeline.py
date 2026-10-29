@@ -1,0 +1,18 @@
+import hashlib,json,re,subprocess
+from pathlib import Path
+from PIL import Image,ImageDraw
+base=Path(__file__).parent;p=json.loads((base/'report.json').read_text());r=p['samples'];start=p['recording']['startUnix'];shots=[]
+for i in range(8):
+ q=[s for s in r if s['filmLoaded'] and not s['filmStopped'] and s['filmIndex']==i]
+ lo=q[0]['wall'];hi=q[-1]['wall'];mid=(lo+hi)/2;row=min(q,key=lambda s:abs(s['wall']-mid));name=f'shot-{i+1}-middle.png'
+ subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-n','-ss',str(mid-start),'-i',str(base/'startup.mkv'),'-frames:v','1',str(base/name)],check=True)
+ shots.append({'index':i,'firstTick':q[0]['tick'],'lastTick':q[-1]['tick'],'firstCaptureSeconds':lo-start,'lastCaptureSeconds':hi-start,'samples':len(q),'middle':{'file':name,'captureSeconds':mid-start,'nearestSampleTick':row['tick'],'limit':'Read-only memory and video presentation are not atomic; frame can lag simulation.'}})
+first32=next(i for i,s in enumerate(r) if s['mode']==[640,480,32]);menu=next(s for s in r if s['scene']=='menu' and s['menu']);firstfilm=next(s for s in r if s['filmLoaded'] and not s['filmStopped'])
+probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=index,codec_name,width,height,sample_rate,channels,avg_frame_rate,time_base,start_time,duration','-show_entries','format=duration,size','-of','json',str(base/'startup.mkv')],text=True));log=(base/'ffmpeg.log').read_text();last=re.findall(r'frame=\s*(\d+).*?drop=(\d+)',log)[-1]
+summary={'scope':'Unskipped full native startup and intro through menu, read-only memory and isolated owned-window/audio recording. No gameplay or original-save mutation.','completed':p['completed'],'sentKeys':p['keys'],'initialPEModeDefaults':{'samples':first32,'durationSeconds':r[first32]['wall']-r[0]['wall'],'values':r[0]['mode'],'explanation':'Data-section defaults before configured mode initialization; all subsequent presentation mode samples are640x480x32. The original capture tool asserted all nonzero mode samples and therefore ended with assertion after successful menu capture; raw report is preserved.'},'configuredMode32Throughout':all(s['mode']==[640,480,32] for s in r[first32:]),'shots':shots,'firstFilmToMenuSeconds':menu['wall']-firstfilm['wall'],'authoredSimulationSeconds':7112/125,'audio':json.loads((base/'audio-analysis.json').read_text()),'capture':{'probe':probe,'encodedFrames':int(last[0]),'droppedFrames':int(last[1]),'limit':'FFmpeg dropped video frames; this is full elapsed sequence coverage, not every presented frame. Audio is continuous.'},'cleanup':{'files':p['restored'],'driveLinks':p['driveLinksRestored'],'sinkRemoved':p['sinkRemoved'],'defaultSinkUnchanged':p['defaultSinkUnchanged'],'original21Unchanged':p['protectedAfter']['allUnchanged']},'remaining':['Browser-to-native camera/actor/render and matched audio timing comparison.','No claim of exact physical presentation/audio latency or native Windows reference.']}
+(base/'analysis.json').write_text(json.dumps(summary,indent=2)+'\n')
+sheet=Image.new('RGB',(1280,1040),(25,25,25));draw=ImageDraw.Draw(sheet)
+for i,s in enumerate(shots):
+ x=(i%4)*320;y=(i//4)*260;sheet.paste(Image.open(base/s['middle']['file']).resize((320,240)),(x,y));draw.text((x+5,y+243),f"Shot{i+1}, sampled tick{s['middle']['nearestSampleTick']}",fill='white')
+sheet=sheet.crop((0,0,1280,520));sheet.save(base/'intro-shots.png')
+print(json.dumps({'nativeSeconds':summary['firstFilmToMenuSeconds'],'configuredMode32':summary['configuredMode32Throughout'],'frames':summary['capture']['encodedFrames'],'drop':summary['capture']['droppedFrames'],'cleanup':summary['cleanup']},indent=2))

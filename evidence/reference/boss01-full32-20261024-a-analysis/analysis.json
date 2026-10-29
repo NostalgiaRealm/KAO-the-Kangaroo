@@ -1,0 +1,217 @@
+{
+  "scope": "Analyze the retained complete native Boss1 run; never launch or control a game.\n\nTrace events are observed boundaries, not exact internal transition ticks. Video\nselections use wall clocks plus explicit display delays; latency is unmeasured.\n",
+  "success": true,
+  "label": "boss01-full32-20261024-a",
+  "fight": {
+    "baselineTick": 141,
+    "acceptedHitObservedTicks": [
+      1025,
+      2758,
+      4395
+    ],
+    "rawRows": 7278,
+    "stableRows": 7247,
+    "crossedRows": 31,
+    "distinctStableTicks": 1022,
+    "maxStableObservationGap": 5,
+    "keyChangeEvents": 142,
+    "allObservedHealth100": true,
+    "allObservedLives2": true,
+    "observedFallsAndDeaths": 0
+  },
+  "exit": {
+    "rawRows": 426,
+    "stableOuterRows": 425,
+    "stableNestedRows": 425,
+    "observationHandoffGapTicks": 29,
+    "maxStableOuterGap": 5,
+    "celebrationObservedTick": 4591,
+    "mapObservedTick": 4870,
+    "selectedIndex": 7,
+    "unlocked": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inputFreeTail": true
+  },
+  "save": {
+    "path": "evidence/reference/boss01-full32-20261024-a-result-current.sav",
+    "bytes": 1244,
+    "sha256": "fb91ee320ff81b191eec7b1f967e38398afd6df7d013144614fea040be538413",
+    "exactBrowserCurrentBytes": true,
+    "browserCurrentSource": "evidence/browser/earned-boss01-completed-storage.json"
+  },
+  "capture": {
+    "video": {
+      "path": "evidence/reference/boss01-full32-20261024-a-av.mkv",
+      "bytes": 477535767,
+      "sha256": "9e2dbc3034896c1c6628f8bbe2715bd66b42e7c7ee9474f5899192f2df9451d5"
+    },
+    "videoWallOrigin": 1792806284.115477,
+    "audioWallOrigin": 1792806284.25911,
+    "containerDuration": "60.000000",
+    "videoFramesFromRecorder": 1798,
+    "recorderDuplicatedFrames": 0,
+    "recorderDroppedFrames": 1,
+    "audioStatistics": {
+      "sampleFrames": 2880159,
+      "seconds": 60.0033125,
+      "rmsDbfs": [
+        -12.998977825580972,
+        -12.498838799305275
+      ],
+      "peakDbfs": [
+        0.0,
+        0.0
+      ],
+      "nonzeroSamples": [
+        2875742,
+        2875691
+      ],
+      "fullScaleSamples": [
+        399,
+        528
+      ]
+    },
+    "stages": [
+      {
+        "name": "Entry",
+        "observedTick": 141,
+        "wallUnix": 1792806286.430404,
+        "displayDelaySeconds": 0,
+        "videoSeekSeconds": 2.314926862716675,
+        "frame": "evidence/reference/boss01-full32-20261024-a-analysis/00.png"
+      },
+      {
+        "name": "First hit / two heads",
+        "observedTick": 1025,
+        "wallUnix": 1792806293.4696336,
+        "displayDelaySeconds": 0.1,
+        "videoSeekSeconds": 9.454156494140625,
+        "frame": "evidence/reference/boss01-full32-20261024-a-analysis/01.png"
+      },
+      {
+        "name": "Second hit / one head",
+        "observedTick": 2758,
+        "wallUnix": 1792806307.3349824,
+        "displayDelaySeconds": 0.1,
+        "videoSeekSeconds": 23.319505310058595,
+        "frame": "evidence/reference/boss01-full32-20261024-a-analysis/02.png"
+      },
+      {
+        "name": "Third hit / defeat",
+        "observedTick": 4395,
+        "wallUnix": 1792806320.4375336,
+        "displayDelaySeconds": 0.1,
+        "videoSeekSeconds": 36.42205653190613,
+        "frame": "evidence/reference/boss01-full32-20261024-a-analysis/03.png"
+      },
+      {
+        "name": "Celebration",
+        "observedTick": 4591,
+        "wallUnix": 1792806322.002682,
+        "displayDelaySeconds": 0.15,
+        "videoSeekSeconds": 38.03720488548279,
+        "frame": "evidence/reference/boss01-full32-20261024-a-analysis/04.png"
+      },
+      {
+        "name": "Normal world map",
+        "observedTick": 4870,
+        "wallUnix": 1792806324.2677035,
+        "displayDelaySeconds": 0.2,
+        "videoSeekSeconds": 40.352226448059085,
+        "frame": "evidence/reference/boss01-full32-20261024-a-analysis/05.png"
+      }
+    ]
+  },
+  "preservation": {
+    "originalFilesUnchanged": 21,
+    "cloneFilesRestored": 12,
+    "privateAudioSinkRemoved": true,
+    "desktopDefaultUnchanged": true,
+    "ownedProcessesBeforeRestore": []
+  },
+  "limits": [
+    "Native run begins from a browser-earned Level6 save installed in the writable clone; native-earned Levels1-6 are not claimed.",
+    "Reads are non-atomic. Crossed rows are retained and excluded; observations do not identify every internal transition tick.",
+    "The input-free observer handoff has a recorded gap after hit3; the death state, later celebration and map are separately observed.",
+    "Video timing and audio levels do not establish pixel, waveform, mix or exact synchronization parity with the browser.",
+    "This captures Boss1 only. Other native bosses, ending, complete optional content and target-device validation remain outstanding."
+  ],
+  "sources": [
+    {
+      "path": "tools/analyze_boss01_complete_reference.py",
+      "bytes": 10155,
+      "sha256": "3d3d68fb2737cb390cd8d784f46194e9a67d610428c69ebf2099ec0e6de410c2"
+    },
+    {
+      "path": "evidence/browser/earned-boss01-completed-storage.json",
+      "bytes": 21136,
+      "sha256": "6b713c5a4dba446fafca933b0a0eb1502bde69ab9b8964b1aebf05bcedc53476"
+    },
+    {
+      "path": "evidence/reference/boss01-full32-20261024-a.json",
+      "bytes": 2640709,
+      "sha256": "eb8a979e39cd90e9557f08c8c78c778069efb1c32687e322c0cae6978af7ec86"
+    },
+    {
+      "path": "evidence/reference/boss01-full32-20261024-a.samples.jsonl",
+      "bytes": 44804326,
+      "sha256": "d2fac9aea7aa77377b2f0e5313341dc018522b8511acebdb1a6ce7ab9a3fe7a0"
+    },
+    {
+      "path": "evidence/reference/boss01-full32-20261024-a-wrapper.json",
+      "bytes": 32762,
+      "sha256": "6cd89127a31e2564a879454daa98aca1535f792477ac803c41f64c14c9e72a25"
+    },
+    {
+      "path": "evidence/reference/boss01-full32-20261024-a-exit-tail.jsonl",
+      "bytes": 2764878,
+      "sha256": "bde890ad205be8b9db0985cd8a6a4624ed5bfb5577a29e13e72bbcbfa3f541c9"
+    },
+    {
+      "path": "evidence/reference/boss01-full32-20261024-a-av-recording.json",
+      "bytes": 2189,
+      "sha256": "95e0ea397d571952434a2e07ff018094b8f33c7021f3a907bee6faaab9e96ff6"
+    },
+    {
+      "path": "evidence/reference/boss01-full32-20261024-a-av-ffmpeg.txt",
+      "bytes": 17310,
+      "sha256": "15ae1d7846b1f488f21d2d54203dbb36f2e515180303cc98d0cf2a4705c2e32b"
+    },
+    {
+      "path": "evidence/reference/boss01-full32-20261024-a-cleanup.json",
+      "bytes": 4418,
+      "sha256": "7986f16e8ad18899fe7e5c66cc52903452c8c68f2666ad3001c7af9d049f4949"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+; module=disc-data-sound.dll sha256=b22b824af6d2f91898700721c20215380f233e795596535b01f4299832b74f5b
+; 10001f9a FUN_10001f9a
+10001f9a	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+10001f9e	830004	ADD dword ptr [EAX],0x4
+10001fa1	8b00	MOV EAX,dword ptr [EAX]
+10001fa3	8b40fc	MOV EAX,dword ptr [EAX + -0x4]
+10001fa6	c3	RET

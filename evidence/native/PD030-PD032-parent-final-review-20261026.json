@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "Parent read-only final source/test/handoff review; no re-execution",
+  "inputs": {
+    "src/game/stun-particles.js": "fdaab6e87adf80ee4610e2c2e1db95f3ec59800d7047fa87609b2b25b02cf47a",
+    "src/game/glove-smoke-particles.js": "6379508a492a68d0cfa141e31dd81bcf2548888e998c2c38c56efb9ec90310d8",
+    "src/scene-reflections.js": "44b446fc47f30cd3c1b3966dae1079f77dc1b885c9bdc2498735939c9a8c01b8",
+    "src/game/reflections.js": "72d8c4d4947a7e03ce539194740c609ce6d27f3ded016b3b0a94107b7d129c5e",
+    "tests/retained-post-pool-producers.test.js": "8de445ef1f59302768644ff676b349b5e464b0a2b97f7d7a17662b755b76ea1e",
+    "tests/scene-reflections.test.js": "66f0a768f811e9ac48b9a0017e2b6e6c7a6aea0c374144f1a9cb4501e6cd531d",
+    "evidence/native/PD030-validation-handoff-20261026.json": "b355deecd7cbaf38cf614bce837374fa69f525995e09d732875a7d18dd98ba18",
+    "evidence/native/PD032-reflection-publication-validation-handoff-20261026.json": "e76ff279cfa6a1e8a807e24aae1de1c35a7a41ba16f4b580b1e7ac02bcbd5028"
+  },
+  "verifiedHandoffInputs": {
+    "PD030-validation-handoff-20261026.json": 47,
+    "PD032-reflection-publication-validation-handoff-20261026.json": 24
+  },
+  "conclusions": [
+    "PD030 only retained source selector reads change; live placement, dispatch/latch/counters and fallback preserved. Test scopes capture requests, not child lifetime or pool behavior.",
+    "PD032 gate follows mode-zero/raw-positive original publication; state math and final render alpha unchanged. Tests compose captured original publication decisions with controlled plane inputs; no new native mirror output claim.",
+    "PD032 saved log reports all five passing but wrapper failed after output capture; subprocess exit code remains unavailable and no rerun was performed."
+  ],
+  "testReruns": 0,
+  "browserRuns": 0,
+  "campaignRuns": 0
+}

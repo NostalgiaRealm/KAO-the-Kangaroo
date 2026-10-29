@@ -1,0 +1,14 @@
+--- evidence/native/PD023-before-20261026/src/game/collision.js
++++ src/game/collision.js
+@@ -160,8 +160,10 @@
+   }
+   floorAt(position, { above = 100, below = Infinity, minimumNormal = 1e-5, objectMask = 1, ignoreOwner } = {}) {
+     let result = null;
++    //00444d82/85 adds float arguments and stores the caller limit as float32.
++    const maximumY=Math.fround(Math.fround(position.y)+Math.fround(above));
+     for (const item of this.nearby(position, 0, { objectMask, ignoreOwner })) {
+-      const hit = nativeFloorHit(item, position, position.y + above, minimumNormal);
++      const hit = nativeFloorHit(item, position, maximumY, minimumNormal);
+       if (!hit || hit.y < position.y - below || (result && hit.y <= result.y)) continue;
+       const support=(item.motionId!==undefined||item.kind==='proxy')?{owner:item.sourceOffset,part:item.supportPart??-1,face:item.faceIndex}:null;
+       result = { ...hit, object: item.sourceOffset, category:['moving','proxy'].includes(item.kind)?1:0, motion: item.motionId, support, surfaceFlags: item.type || 0, objectDamage: item.damage, ownerFlags: this.objectStates?.get(item.sourceOffset)?.flags || 0, normal: { x: hit.plane[0], y: hit.plane[1], z: hit.plane[2] } };

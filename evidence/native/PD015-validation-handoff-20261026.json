@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "scope": "PD015 ordinary map-proxy frame-pair selection and shared PD013 selection only; no additional quaternion or pose/matrix arithmetic changes.",
+  "productFiles": [
+    "src/proxy-animation.js",
+    "src/animation.js",
+    "src/scene-events.js",
+    "src/proxy-collision.js"
+  ],
+  "sourceValidation": {
+    "focusedTests": 11,
+    "passed": 11,
+    "failed": 0,
+    "newSelectionAndIntegrationTests": 5,
+    "existingAnimationTests": 6,
+    "originalCallbackSelectionCases": 12,
+    "originalPosedWorldCases": 15,
+    "originalPosedWorldVertices": 452,
+    "originalPreparedModelMatches": 3,
+    "originalPreparedInitializationScriptMatches": 3,
+    "affectedSupportIntegration": {
+      "reviewer": "campaign_route",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "durationMs": 158.042307,
+      "log": "evidence/native/PD013-PD015-support-integration-20261026.txt"
+    }
+  },
+  "independentReview": {
+    "reviewer": "campaign_route",
+    "mode": "read-only source review; four directly affected support tests separately run",
+    "result": "No findings reported.",
+    "checked": [
+      "current integer source retained",
+      "reverse, loop, endpoints, interpolation flag and pause gates",
+      "flag-clear target frame zero with weight zero",
+      "poseFrames cache invalidation through set/apply/blend",
+      "static and vehicle ownership guards",
+      "PD013 raw key at zero weight and one-SLERP at nonzero weight retained"
+    ],
+    "provenance": "Final reviewer handoff delivered through the collaboration channel on 2026-10-26; this record summarizes that review and does not claim a second independent review."
+  },
+  "priorMismatch": {
+    "scope": "Four shipped Bonus16 reverse wheels at sampled frame4",
+    "quarter1WorldUnitsApprox": 3.331,
+    "quarter3WorldUnitsApprox": 9.992,
+    "correctSelectionMaxRemainingWorldUnits": 6.103515625e-05
+  },
+  "retainedMatrixResidualBounds": {
+    "level03Conveyor": 0.00048828125,
+    "level08Bridge": 0.0001220703125,
+    "bonus16Wheels": 6.103515625e-05
+  },
+  "limitations": [
+    "Original-instruction fixtures use controlled supplied input state and isolate posed world vertices; no Wine live session or screenshot parity is claimed.",
+    "Level3/8 and wheel residuals remain within the existing separately recorded bounds; no visible pixel or gameplay impact is established for those small numeric differences.",
+    "Vehicle, film and hero interpolation paths are unchanged.",
+    "Support and rendered poses intentionally retain their distinct original raw-key/single-SLERP and four-key pose paths.",
+    "No build, browser, broad suite or campaign replay was run for PD015.",
+    "Historical PD014 animation hash is preserved in the separate pre-PD015 source snapshot; adding the explicit-pair API changes the current whole-file hash."
+  ],
+  "files": [
+    {
+      "path": "src/proxy-animation.js",
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d"
+    },
+    {
+      "path": "src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "d2502ba213cdf70aec13193bb2f30db03c3609cae7139f295e2b3f581524c7ac"
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "cd7cecaeedb79228c81bb30c6ea31a234efb2c26471c9d9fcb2db7f5ba80047b"
+    },
+    {
+      "path": "src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc"
+    },
+    {
+      "path": "tests/proxy-animation-selection.test.js",
+      "sha256": "4be6310141ae0bceae7aeca89a415af9e50d86bd787ab45ab7cb778a81896237"
+    },
+    {
+      "path": "tests/animation.test.js",
+      "sha256": "4b50246cb083311613073bb0550127484ca83ba63e98140e4fa17b06eab18844"
+    },
+    {
+      "path": "tests/player-support-native.test.js",
+      "sha256": "ec349e543880df731d4ae9284a3bff73b9dd3376dad37a7cb4f6a4b4e9b376d9"
+    },
+    {
+      "path": "tools/native/review_proxy_pose.py",
+      "sha256": "a29a4d319efa2c4700e22d03c792dbd5a36baa20636722658b53a2a9fad171ad"
+    },
+    {
+      "path": "tools/native/verify_proxy_pose_inputs.py",
+      "sha256": "fd70c0ba09c0140175ff18d9f822e75dc06e6b8958b18a63820104758825f300"
+    },
+    {
+      "path": "tools/native/review_proxy_pose_selection.py",
+      "sha256": "ec45e32b151c590297a59b900afbfc194ea85adb09d8ac01fa4a3a3945141ac2"
+    },
+    {
+      "path": "tools/compare_proxy_render_pose.mjs",
+      "sha256": "b324eb2cf39385c97114328ab01469e6a39e021aed0433f33fb61d00a7d9ccfe"
+    },
+    {
+      "path": "docs/native-proxy-pose-selection.md",
+      "sha256": "282d130e61732b4d38fab9c4cc02bb9acc83adad907cd5646d1f5183c4f3cc9b"
+    },
+    {
+      "path": "evidence/native/PD015-before-20261026.json",
+      "sha256": "678028d9cc5250cb3ff6a6987fcf30daba2440363eb421660ebbb59651c52147"
+    },
+    {
+      "path": "evidence/native/PD014-animation-before-PD015-20261026.js",
+      "sha256": "000f3d8450e50d56408078d55a98373c8194c6aebc6b8f433ebc646147adcc77"
+    },
+    {
+      "path": "evidence/native/proxy-render-pose-original-20261026.json",
+      "sha256": "9489c7baa8c6b9ee965e85ccf1362f047182a5c113c539dd182c6e54a8cc82ce"
+    },
+    {
+      "path": "evidence/native/proxy-render-pose-comparison-20261026.json",
+      "sha256": "17995c8864247222d9c64cdd1b65c7704836f381799f1ce11c4d8b622984561d"
+    },
+    {
+      "path": "evidence/native/proxy-render-pose-inputs-20261026.json",
+      "sha256": "e511989a9ecce84fc930e31fb9193217254400b32de76c780c73276546e54f0a"
+    },
+    {
+      "path": "evidence/native/proxy-pose-selection-original-20261026.json",
+      "sha256": "1b78d5c7c9b486fde072e490a54fae6be1bc8ed0fb38e9b9a41d0d379bec99b1"
+    },
+    {
+      "path": "evidence/native/PD015-focused-tests-20261026.txt",
+      "sha256": "29d1671307ffb59818ac36642b480729bce27bad938dc55d62fa43f05070c66e"
+    },
+    {
+      "path": "evidence/native/PD013-PD015-support-integration-20261026.txt",
+      "sha256": "cc5964e58fc2d633a16d2fd8ea54a151e8c9df6373e363c82cbc1a51d9495ec7"
+    }
+  ]
+}

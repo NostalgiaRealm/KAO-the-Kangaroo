@@ -1,0 +1,89 @@
+# Level 5 earned playthrough
+
+Level 5 completed through genuine play on frozen `index-7Ff1pqH5.js`, after a source-backed material-flag correction and a normal replay from the earned entry save. The preparation and earlier CSdXgknD opening below remain historical evidence. Both runs used the existing `.local/reference/earned-level03/profile` through ordinary Continue; no synthetic pose or historical runtime checkpoint was restored.
+
+The committed input is the verified Level 4 completion on frozen `index-CY6SjLO1.js`:190 coins, two lives,five unlocked stages, selected Level 5. Current and Slot 4 are identical 1220-byte native saves with SHA-256 `30f4580989e7a85d52337693472389a2082372946785b402dc77837d57ecb69d`. `earned-level04-completed-storage.json` retains a copy, and `earned-level04-reload.json` proves both Continue and named Load after a clean browser restart.
+
+`tools/interactive_playthrough.mjs` accepts `KAO_EARNED_STAGE=5`, checks the verified current-save hash when reusing this profile, and records the new build's read-only `__kao.playerPhase` alongside samples. It does not modify storage when reopening an existing profile. `tools/routes/level05-course.json` contains bounded trusted-input sections. Only the sections explicitly documented below have actually passed; later movement is not predeclared as successful.
+
+`tools/plan_level05_route.mjs` produces `evidence/browser/level05-route-planning.json` from source assets without a browser connection. The current scene SHA-256 is recorded in the artifact. Its 2,116 static floor probes are a coarse 100-unit grid, not capsule collision or gameplay validation. It includes 17 source mechanisms and 82 Normal-difficulty pickups. The disabled `ENEMY0` path has plausible downhill XZ coordinates, but its disable flag and mismatched heights make it an unverified guide, not an authoritative player route.
+
+The source spawn is approximately `(996,−55,−2944)`. Nearby scripts describe electrical effects over the river and a destructible windmill near `(425,235,−2518)`. Once the windmill's explosion predicate becomes true, the scripts turn off the four electra effects and Prad and disable `zone_death`. The initial objective is to observe the actual spawn and investigate a safe ordinary approach to that mechanism; punch reach and actual shutdown timing remain unverified.
+
+A source trigger near `(−1301,65,−2993)` starts a timed bridge sequence. After 10 source frames, the six paired side sections explode at 2, 6, 10, 14, 18 and 22 frames, and the deck at 26 frames. A large descending course follows. Material5 appears on 264 authored triangles and selects the original sliding mode; the new build's independently captured player phase must be restored in any offline controller simulation. No control or physics change is proposed merely from this map inventory.
+
+The final source zone spans X737.8..1032.2, Y−7916.8..−7440.2, Z−10496.8..−10213.2. It calls `vNext("pieczara.15b")` after 5 source frames. The actual campaign transition and durable completion must be observed through normal play. Optional bonus05 and the high starting-area random pickup are separate branches, not prerequisites established by this investigation.
+
+## Bounded opening candidates
+
+`tools/plan_level05_opening.mjs` now simulates the opening using the current source player, independent `capturePhase()`, sliding, ledge, contact, enemy geometry/AI, combat, pickup, moving wing, follow camera and original scene event programs. It creates a separate hypothetical player from the authored spawn and runs without any browser connection. Particle managers run in source slot order, but every group is treated visible; the native time seed, prior global history, exact first-visible bootstrap and real input latency are not matched. The source hashes and these limitations are saved in `level05-opening-candidates.json`.
+
+A diagonal approach through `(850,−2800)`, `(700,−2650)` and the windmill's eastern base avoids the static obstruction found by the first candidate. Source punches activate the windmill at hypothetical tick 664, and the electrical death zone is disabled by tick 834. The candidate stays at full health. These timestamps are simulation observations, not a prediction of the live run's absolute clock.
+
+Plain walking into the river stops against the far bank at approximately `(−211,−135,−2665)`. Held jump from the east bank reaches the west bank. The subsequent source punch approach passes through `(−700,−3000)` toward `(−1180,−2993)`, defeating plant R2 (state255) without taking damage in the simulated run.
+
+The bridge deck activates at hypothetical tick 2912. Its removal drops the player only to an existing lower floor at Y−31.7; the earlier idea that this trigger directly drops the player into the long descent is not supported by the collision simulation. A further jump clears the far-bank obstruction. The bounded positive candidate ends at hypothetical tick 3449 near `(−2051.466,−32,−2992.935)`, with health 100, 196 coins and two lives, and zero unresolved scene handlers or enemy adapters. Sliding is attached but does not enter mode1 during this opening; the long material5 descent remains unplayed and outside this candidate.
+
+`level05-opening-candidates-initial.json` retains the earlier river and west-bank failures, while `level05-opening-candidates-bridge-walk.json` retains the far-bank walk obstruction. `level05-windmill-static-planning.json` supplies the separate capsule-clearance grid. `tools/routes/level05-course.json` contains the resulting bounded trusted-input sections, each ending at a safe observation point where practical. They are preparation only and must be checked against the actual new-build spawn before use.
+
+The CPU opening runner accepts an optional asset-root path, so it can be rerun against the forthcoming frozen production copy before using the prepared commands. It still imports the current source modules and records their hashes; that remains a separate planning execution.
+
+Before the long descent, inspect the actual carried checkpoint count. The candidate pause near `(−1180,−43,−2993)` precedes the bridge trigger and is supported by the still-intact deck. If a checkpoint is actually available, ordinary Enter there could preserve the opening mechanism and defeated plant before proceeding. This was initially a proposed action. The later actual run placed checkpoint3252 through ordinary Enter, as recorded below; no inferred inventory or checkpoint archive is written offline.
+
+## First actual entry on CSdXgknD
+
+The complete frozen `earned-level05-CSdXgknD-site` copy contains 2,929 files and passes the parent-supplied JavaScript/CSS hashes. The old 4179 server was stopped, and the new copy now serves the same origin so the genuine profile remains intact. A closed-profile backup was made before entry.
+
+The first reopening exposed a local HTTP cache issue: the profile loaded the cached CY6 index, which was detected from its recorded bundle and missing `playerPhase` getter before any route movement. That spawn-only trace remains `earned-level05.json` (one stop command, zero recorded movement key actions). It was closed normally. The harness now disables the network cache and checks `KAO_EXPECT_BUNDLE` before starting gameplay; this is test setup, not a game-engine correction.
+
+The second reopening, `earned-level05-course1.json`, confirms `index-CSdXgknD.js`, ordinary Continue, the genuine Level5 map and source spawn. It paused at tick 138 with health 100, 190 coins, two lives and one carried checkpoint. The actual independent phase is `{phase:2,drawPhase:1,quarterStep:false}`. `level05-course1-spawn-state.json` retains a read-only scene observation. No saved state was rewritten or historical checkpoint injected.
+
+The trusted diagonal windmill approach passed without damage. At tick 767 the player was paused at `(488.767181,−55.497845,−2460.933350)` with all starting inventory intact. The CPU plan therefore remains only supporting evidence; this retained input trace establishes the actual approach.
+
+Ordinary punches activated the windmill at tick852 and its wing object at856. At tick1058, read-only state confirmed `b_wiatrak=false`, `b_prady=false` and `zone_death.enabled=false`. The held-jump river crossing then landed at tick1965 near `(−295.229,−55.498,−2699.163)`, with health100 and the same190coins,two lives andone checkpoint. `level05-course1-windmill-state.json`, `level05-course1-river-runup-state.json` and `level05-course1-river-landed-state.json` retain the observations.
+
+
+The west-bank punch route reached tick3242 at `(−1166.312,−42.358,−2993.446)`, still at full health, with191coins andtwo lives. Plant R2 was in state255. Ordinary Enter then placed checkpoint3252 on the supported pre-trigger ground; after its opening interval the run paused at3483. `level05-course1-checkpoint-state.json` records the archive marker and inventory. It is a runtime checkpoint only; the durable current/Slot4 still represent the genuine Level5 entry.
+
+The actual timed-bridge section and far-bank jump also passed. At tick4189 Kao was paused at `(−2051.5,−32,−2992.0771484375)`, yaw16566, health100,196coins andtwo lives, with zero death/fall counters and checkpoint3252 retained. `level05-course1-plateau-state.json` confirms grounded material0, floorheight−32, sliding mode0, and independent phase `{phase:1,drawPhase:0,quarterStep:true}`. The screenshot is `earned-level05-course1-level05-plateau-before-drop.png`. There were no JavaScript or HTTP errors at this milestone.
+
+This run deliberately stops before the plateau edge around X−2370. A separate offline continuation selected the `ice` animation while the material5 floor remained approximately1870 units below; small alternating animation Y deltas appeared to prevent the candidate from descending. That is an unresolved planning/controller observation, not yet a verified live defect or a justified physics change. The first downstream XZ candidates that never landed must not be treated as a traversable route. Source investigation and, if needed, a bounded actual observation will precede the long descent.
+
+
+The subsequent source audit identified the animation-flag mismatch: material5 belongs to the separate `ANIM5` flag, while original `ICE` uses retained material1 support/history together with grounded state. The current build incorrectly adds `ICE` for material5. The correction is being checked against original instruction fixtures; no gravity or jump retuning is implied. The live run is paused safely before any affected traversal. A corrected production build will use an ordinary restart and replay from the genuine Level5 entry; checkpoint3252 and the runtime pose will not be transferred across versions.
+
+The owned browser was then closed normally using the harness stop command. The final trace contains33 commands,688 samples and130 trusted input actions, with no errors. It retains final localStorage and a final screenshot. Current (slot0) andSlot4 remain the exact1220-byte genuine entry save SHA-256 above. The frozenCSd server remains available, but no browser or live checkpoint survives this closure; the next corrected-build run must replay the opening.
+
+
+## Static downstream survey
+
+`tools/plan_level05_chute_geometry.mjs` and `level05-chute-geometry.json` retain a separate read-only geometry survey. All39 disabled-guide XZ points and the75-unit samples between them have material5 floor support; the authored guide Y is ignored. Actual floor height falls from approximately−1903 at the first guide point to−7700 at the last. The25-unit cross sections generally show475–550units of material5 width, without proving capsule clearance or feasible steering at speed. There are41 Normal pickups belowY−1500 to corroborate the downhill course.
+
+The candidate exit extension remains on material5 through `(0,−10100)` and changes to material0 before `(450,−10250)`. The bare origin at the center of `zone_the_end` lies below its minimumY: floorY at `(885,−10355)` is−7935.25 versus minimumY−7916.84. However, original0043e3b0 tests heroY+64, so the center does satisfy the actual trigger. The earlier inference that only the western edge was safe was incorrect; the updated geometry artifact distinguishes bare-origin and source-trigger membership. The successful actual approach used the western edge, but this is not a required route restriction.
+
+
+## Corrected-source replay preparation
+
+After the48 original-executable material-flag cases passed, the opening planner was rerun against the frozenCSd asset content with corrected current source. The unchanged continuous walk falls onto the chute during the bridge section and begins snowboarding; the old safe-bank timing depended on the incorrect animation flag. `level05-opening-candidates-before-material-fix.json` preserves the old result, and the updated default candidate records the corrected outcome.
+
+A bounded alternate sequence reaches the upper bank in CPU simulation: settle for220neutral ticks before the trigger, then hold jump for the entire legs to `(−1820,−2993)` and `(−2040,−2993)`. Its endpoint is `(−2051.480225,−32,−2992.701416)` at health100. Settling matters: a trial that departed during `fire1m` still fell into the chute. `level05-opening-candidates-settled-jump-bridge.json` retains the favorable candidate and source hashes; `tools/routes/level05-course.json` names it `settled-held-jump-bridge`. The next actual run must first inspect the prebridge checkpoint state and independently validate this crossing. No in-memory progress from the closedCSd run will be transferred.
+
+
+The prepared descent harness now uses `ObservedSlideController`, which receives only sampled position, body yaw and animation. It estimates direction from consecutive positions, holds backward while the visible animation is `snowbord`, and uses a300-unit lookahead along the authored XZ guide. Five isolated CPU schedules (4,8,16,24ticks and variable5/7/9/12) reached the geometric exit athealth100; maximum cross-track error was117.35units. These runs use the exact harness helper, including the public-animation classifier, and omit scripts, AI and campaign persistence. `level05-harness-slide-verification.json` retains the results and stale-feedback/rewind/fall key-release checks.
+
+`tools/routes/level05-chute.json` splits the candidate into five observed sections. The harness presses only ordinary arrows and pauses through the visible UI at boundaries or an out-of-bounds observation. It stops on sample gaps over32ticks, cross-track error over240units, native fall counter or clock rewind. No original velocity field or game state is changed. The final source script disables its exit zone on first activation and schedules `vNext` five frames later; actual map transition and durable save still need observation.
+
+
+## Actual corrected-build completion
+
+`earned-level05-course2.json` records the genuine replay on `index-7Ff1pqH5.js` (JavaScript SHA-256`4131e8dac5456b9feb68156d36bb302882542746560653a7777075596e2bddea`). The exact bundle and original genuine-entry save guards passed before gameplay, with HTTP caching disabled. Ordinary Continue opened Level5 at tick138 with190coins,two lives andone carried checkpoint.
+
+The opening remained at full health. Ordinary Enter placed checkpoint3316 before the bridge. After its animation settled, the held-jump crossing passed in the actual game, landing at tick4207 on `(−2051.442627,−32,−2991.531738)` with194coins andtwo lives. `level05-course2-checkpoint-state.json` and `level05-course2-plateau-state.json` retain the read-only observations.
+
+The actual first descent then reached tick5900 at `(−5309.070313,−2183.903564,−2886.290283)`, health100,195coins andtwo lives. The snapshot directly confirms sliding mode1, material5, animation material5, `iceInertiaActive=false`, and sampled `ANIM5` with no`ICE`. This validates the corrected distinction in earned gameplay rather than only the instruction fixtures. Upper-loop, middle-chute and lower-loop snapshots follow at ticks8264,11832 and14065. Collecting coin200 raised lives fromtwo tothree without any death or retry.
+
+All five observational steering sections passed. The trace contains2,103 steering observations with maximum cross-track error105.0943units and maximum observation gap9ticks. These observations used only sampled positions, body yaw and visible animation to decide ordinary arrow keys. The final grounded approach entered the authored exit zone at tick15875 near `(743.921814,−7911.917969,−10249.774414)`. The original leave animation followed, and the actual world map appeared at tick16018 with Level6 selected, exactlysix unlocked stages,204coins andthree lives.
+
+The completed run contains50commands,2,808sampled states and554trusted key actions. Minimum observed health remained100; there were no death/fall-counter samples, JavaScript errors or HTTP errors. Ordinary Save game→Slot5 saved the result. Current andSlot5 are identical1,232-byte native saves with SHA-256`f251240be5936fccab2a56d0b4a4adfc7dfdf0d9064fb29eae0f3630856b0028`. The browser was closed normally. `earned-level05-completion-summary.json`, `earned-level05-completed-storage.json`, the complete course2trace, and the completed-map/Slot5 screenshots preserve the result. This establishes Level5 normal-route completion on this frozen build, not optional bonus05 traversal or later campaign completion.
+
+Clean restart verification then passed: ordinary Continue and ordinary Load→Slot5 both returned the same Level6 map,204coins,three lives andsix unlocked stages. `earned-level05-reload.json` and its screenshots retain the verification; there were no console or network errors. The closed earned profile was backed up to `.local/reference/earned-level05-completed-profile` before the next level.

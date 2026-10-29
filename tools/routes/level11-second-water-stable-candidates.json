@@ -1,0 +1,926 @@
+{
+  "scene": "level.11",
+  "scope": "UNVERIFIED center-target replacements after the pal10-to-pal11 postlanding reversal. Moving jumps use radius16, settleOnLanding and landingOwner. Existing braking stages preserved except their facing target now points to the destination center. Requires updated controller, fresh paused context, detached model and actual support verification. Historical phase waits must be regenerated. Stable alignment variant:650 yaw tolerance and32 neutral ticks after face; avoids narrow220 tolerance oscillating under10-tick input observations. No game movement rules changed.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -510,
+    "maxObservationGapTicks": 32
+  },
+  "reviewExpectationsNote": "Metadata only; owner checks are manual until supported by driver.",
+  "reviewExpectations": {
+    "second-water-bank-to-pal9-stage-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 61484
+    },
+    "second-water-bank-to-pal9-jump60-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 339718
+    },
+    "second-water-bank-to-pal9-jump75-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 339718
+    },
+    "second-water-bank-to-pal9-jump90-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 339718
+    },
+    "second-water-pal9-to-pal10-stage-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 339718
+    },
+    "second-water-pal9-to-pal10-jump60-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 343386
+    },
+    "second-water-pal9-to-pal10-jump75-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 343386
+    },
+    "second-water-pal9-to-pal10-jump90-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 343386
+    },
+    "second-water-pal10-to-pal11-stage-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 343386
+    },
+    "second-water-pal10-to-pal11-jump60-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 341552
+    },
+    "second-water-pal10-to-pal11-jump75-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 341552
+    },
+    "second-water-pal10-to-pal11-jump90-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 341552
+    },
+    "second-water-pal11-to-pal12-stage-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 341552
+    },
+    "second-water-pal11-to-pal12-jump60-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 319544
+    },
+    "second-water-pal11-to-pal12-jump75-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 319544
+    },
+    "second-water-pal11-to-pal12-jump90-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 319544
+    },
+    "second-water-pal12-to-pal13-stage-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 319544
+    },
+    "second-water-pal12-to-pal13-jump60-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 337884
+    },
+    "second-water-pal12-to-pal13-jump75-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 337884
+    },
+    "second-water-pal12-to-pal13-jump90-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 337884
+    },
+    "second-water-pal13-to-bank-stage-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 337884
+    },
+    "second-water-pal13-to-bank-jump60-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 14552
+    },
+    "second-water-pal13-to-bank-jump75-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 14552
+    },
+    "second-water-pal13-to-bank-jump90-aligned": {
+      "grounded": true,
+      "floorQueryFound": true,
+      "groundObject": 14552
+    }
+  },
+  "sections": {
+    "second-water-bank-to-pal9-stage-aligned": [
+      {
+        "kind": "walk",
+        "target": [
+          10456.84,
+          -1584.99
+        ],
+        "radius": 10,
+        "maxTicks": 500,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "face",
+        "target": [
+          10628,
+          -1384.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-bank-to-pal9-jump60-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          10628,
+          -1384.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10628,
+          -1384.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 60,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 339718
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-bank-to-pal9-jump75-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          10628,
+          -1384.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10628,
+          -1384.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 339718
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-bank-to-pal9-jump90-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          10628,
+          -1384.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10628,
+          -1384.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 90,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 339718
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal9-to-pal10-stage-aligned": [
+      {
+        "kind": "walk",
+        "target": [
+          10649.03,
+          -1370.48
+        ],
+        "radius": 10,
+        "maxTicks": 500,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "face",
+        "target": [
+          10866,
+          -1231.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal9-to-pal10-jump60-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          10866,
+          -1231.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10866,
+          -1231.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 60,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 343386
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal9-to-pal10-jump75-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          10866,
+          -1231.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10866,
+          -1231.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 343386
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal9-to-pal10-jump90-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          10866,
+          -1231.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10866,
+          -1231.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 90,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 343386
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal10-to-pal11-stage-aligned": [
+      {
+        "kind": "walk",
+        "target": [
+          10889.78,
+          -1223.27
+        ],
+        "radius": 10,
+        "maxTicks": 500,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "face",
+        "target": [
+          11146,
+          -1140.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal10-to-pal11-jump60-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11146,
+          -1140.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11146,
+          -1140.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 60,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 341552
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal10-to-pal11-jump75-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11146,
+          -1140.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11146,
+          -1140.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 341552
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal10-to-pal11-jump90-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11146,
+          -1140.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11146,
+          -1140.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 90,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 341552
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal11-to-pal12-stage-aligned": [
+      {
+        "kind": "walk",
+        "target": [
+          11170.6,
+          -1135.52
+        ],
+        "radius": 10,
+        "maxTicks": 500,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "face",
+        "target": [
+          11415,
+          -1091.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal11-to-pal12-jump60-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11415,
+          -1091.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11415,
+          -1091.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 60,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 319544
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal11-to-pal12-jump75-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11415,
+          -1091.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11415,
+          -1091.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 319544
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal11-to-pal12-jump90-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11415,
+          -1091.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11415,
+          -1091.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 90,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 319544
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal12-to-pal13-stage-aligned": [
+      {
+        "kind": "walk",
+        "target": [
+          11439.98,
+          -1091.92
+        ],
+        "radius": 10,
+        "maxTicks": 500,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "face",
+        "target": [
+          11688,
+          -1101.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal12-to-pal13-jump60-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11688,
+          -1101.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11688,
+          -1101.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 60,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 337884
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal12-to-pal13-jump75-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11688,
+          -1101.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11688,
+          -1101.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 337884
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal12-to-pal13-jump90-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11688,
+          -1101.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11688,
+          -1101.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 90,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 337884
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal13-to-bank-stage-aligned": [
+      {
+        "kind": "walk",
+        "target": [
+          11713,
+          -1100.92
+        ],
+        "radius": 10,
+        "maxTicks": 500,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "face",
+        "target": [
+          11887,
+          -1100.36
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal13-to-bank-jump60-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11887,
+          -1100.36
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11887,
+          -1100.36
+        ],
+        "radius": 10,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 60,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal13-to-bank-jump75-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11887,
+          -1100.36
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11887,
+          -1100.36
+        ],
+        "radius": 10,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "second-water-pal13-to-bank-jump90-aligned": [
+      {
+        "kind": "face",
+        "target": [
+          11887,
+          -1100.36
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11887,
+          -1100.36
+        ],
+        "radius": 10,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 90,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "correctionProvenance": {
+    "source": "tools/routes/level11-second-water-braking-candidates.json",
+    "sourceSha256": "0b0d689bc44399909118259abb0e246c8b86e773d5427520c0d6e3d85de910fc",
+    "geometryEvidence": "evidence/native/level11-rest/center-route-correction.json",
+    "failure": "Actual pal11 grounded at29026, then reversed toward old leading-edge target and fell; no product physics defect established."
+  }
+}

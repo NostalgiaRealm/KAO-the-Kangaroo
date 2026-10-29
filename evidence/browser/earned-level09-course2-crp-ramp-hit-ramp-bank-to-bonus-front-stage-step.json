@@ -1,0 +1,308 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-bonus-front-staging-candidate.json",
+  "section": "ramp-bank-to-bonus-front-stage",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-hit-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-ramp-hit-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-hit-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-ramp-hit-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-hit-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "ramp-hit"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-hit-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "ramp-hit",
+        "tools/routes/level09-bonus-front-staging-candidate.json",
+        "ramp-bank-to-bonus-front-stage"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-hit-ramp-bank-to-bonus-front-stage-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-bonus-front-staging-candidate.json",
+        "ramp-bank-to-bonus-front-stage",
+        "ramp-hit"
+      ],
+      "exitCode": 1,
+      "log": "evidence/browser/level09-course2-crp-ramp-hit-ramp-bank-to-bonus-front-stage-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bonus-front-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-bonus-front-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bonus-front-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-bonus-front-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bonus-front-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "bonus-front"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bonus-front-capture3.log"
+    }
+  ],
+  "ramp-hit": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 10866,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 10866,
+      "state": {
+        "x": -1113.4803466796875,
+        "y": 423.8953552246094,
+        "z": 971.96142578125,
+        "yawUnits": 44850,
+        "animation": "fallback",
+        "frame": 0.25,
+        "health": 80,
+        "coins": 363,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-ramp-hit-ramp-bank-to-bonus-front-stage-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 80,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 125.4266417881871,
+      "end": {
+        "tag": "end",
+        "tick": 11716,
+        "position": {
+          "x": -1280.517333984375,
+          "y": 398.65045166015625,
+          "z": 782.30224609375
+        },
+        "yaw": 18390,
+        "animation": "fire1m",
+        "sourceAnimation": "fire1m",
+        "sourceFrame": 1,
+        "targetFrame": 2,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 148618,
+        "health": 80,
+        "coins": 364,
+        "lives": 2,
+        "gloves": 1,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": -196,
+          "forward": 0.9200000166893005,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 17,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 453,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 0,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN3",
+          "state": 2,
+          "position": {
+            "x": -1486.261474609375,
+            "y": 393.3323669433594,
+            "z": 1078.18359375
+          },
+          "distance": 360.3837167414732
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-ramp-bank-to-bonus-front-stage-ramp-hit-continuous.json",
+    "success": false,
+    "reason": "health decreased",
+    "after": {
+      "tick": 11230,
+      "mode": "paused",
+      "scene": "level.09",
+      "sampledScene": "level.09",
+      "state": {
+        "x": -1025.0811767578125,
+        "y": 460.03509521484375,
+        "z": 940.200439453125,
+        "yawUnits": 35442,
+        "animation": "fallfrnt",
+        "frame": 6.25,
+        "health": 60,
+        "coins": 364,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 2,
+        "drawPhase": 1,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 1204
+      },
+      "animation": "fallfrnt",
+      "grounded": true,
+      "groundObject": 148618,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 2,
+        "backward": 0
+      },
+      "rootScale": 0,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "bonus-front": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 11230,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 11230,
+      "state": {
+        "x": -1025.0811767578125,
+        "y": 460.03509521484375,
+        "z": 940.200439453125,
+        "yawUnits": 35442,
+        "animation": "fallfrnt",
+        "frame": 6.25,
+        "health": 60,
+        "coins": 364,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route stopped; no automatic retry"
+}

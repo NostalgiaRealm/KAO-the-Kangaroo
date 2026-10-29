@@ -1,0 +1,15 @@
+import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';
+import{NativeShieldParticles}from'../src/game/shield-particles.js';import{NativeParticleScheduler}from'../src/game/particle-scheduler.js';
+const evidence=JSON.parse(fs.readFileSync(new URL('../evidence/native/shield-particles-emulated.json',import.meta.url)));
+test('class26 mesh/light matches206 original charge samples from both native dispatchers',()=>{
+ for(const c of evidence.cases){const m=new NativeShieldParticles({coordinateZ:1}),id=m.spawnEmitter({classId:26,min:[1,2,3]}),g=m.groups.get(id);assert.deepEqual(g.position,c.initial.position);assert.equal(g.scale,c.initial.scale);assert.deepEqual(g.rgba,[0,0,0,0]);
+  for(const n of c.samples){m.updateEmitter(id,{position:[12.5,-100.125,33.75],param1:n.charge});m.stepGroup(id);const rgba=((g.rgba[3]<<24)|(g.rgba[0]<<16)|(g.rgba[1]<<8)|g.rgba[2])>>>0;assert.equal(rgba,n.rgba);assert.equal(g.age,n.age);assert.equal(g.scale,n.scale,`charge${n.charge}`);assert.deepEqual(g.position,n.position);assert.deepEqual(g.light,n.light);assert.equal(n.randomState,197);assert.deepEqual(n.phase,[0,0,0]);assert.equal(n.interval,50);}
+ }
+});
+test('class26 uses ordinary visible simulation batches, native clear removes it, replay restores the pool',()=>{
+ const m=new NativeShieldParticles(),pool=new NativeParticleScheduler();pool.register('shield',m);const id=m.spawnEmitter({classId:26});m.updateEmitter(id,{position:[12,34,-56],param1:160});pool.updateSimulation(0,null,null,{visible:()=>false});assert.equal(m.groups.get(id).drawn,false);pool.updateSimulation(4);assert.equal(m.groups.get(id).drawn,true);assert.deepEqual(m.lights[0].position,[12,34,56]);const snapshot=m.capture(),p=pool.capture();pool.clearNative(8);assert.equal(m.groups.size,0);m.restore(snapshot);pool.restore(p);assert.deepEqual(m.capture(),snapshot);m.remove(id);assert.equal(m.groups.get(id).dying,true);pool.updateSimulation(8);assert.equal(m.groups.size,1);m.remove(id,true);assert.equal(pool.slots[0],null);
+});
+test('boss shield creates once before charge update, invalid live handle stops update, native archive clears handle',async()=>{
+ const{NativeShieldBoss}=await import('../src/game/boss-shield.js'),{NativeEnemies}=await import('../src/game/enemies.js'),m=new NativeShieldParticles(),actor={index:0,specialType:4,position:{x:12,y:34,z:56},config:{}},owner={enemies:{actors:[actor]},difficulty:2,coordinateZ:-1,pending:new Set(),emit(){},direct(){},player:{health:100}},boss=new NativeShieldBoss(owner,{shieldParticles:m});boss.updateCharge(actor,0);assert.equal(actor.shieldHandle,0);assert.deepEqual(m.groups.get(0).record.position,[12,34,-56]);assert.equal(m.groups.get(0).record.param1,160);boss.updateCharge(actor,1);assert.equal(m.groups.size,1);m.remove(0,true);boss.charge=3000;boss.updateCharge(actor,2);assert.equal(boss.charge,3000);assert.equal(m.groups.size,0);
+ const e=new NativeEnemies([]);e.actors=[actor];const saved=e.snapshot();e.restore(saved,{mode:'native-world'});assert.equal(actor.shieldHandle,null);boss.updateCharge(actor,3);assert.equal(m.groups.size,1);
+});

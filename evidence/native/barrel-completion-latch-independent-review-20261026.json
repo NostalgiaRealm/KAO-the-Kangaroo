@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "reviewer": "campaign_reference",
+  "status": "Closed: no material blocker in the bounded selected-path no-change conclusion.",
+  "scope": "Independent read-only implementation, recovered instruction, selector and receipt review of the Level12 barrel activation/completion/rearm comparison. No product changes, native emulation, product test, browser, Wine or campaign execution.",
+  "reviewedPacket": {
+    "path": "evidence/native/barrel-completion-latch-source-review-20261026.json",
+    "sha256": "35721e20b94a3e6e74784dd2e63a793478a4f66cf3df59ef00cc7f6e9826c8fd"
+  },
+  "integrity": {
+    "packetInputHashesMatched": 46,
+    "originalInstructionListings": [
+      {
+        "function": "0043f9c0",
+        "instructions": 5,
+        "bytes": 18
+      },
+      {
+        "function": "0043f9f0",
+        "instructions": 11,
+        "bytes": 37
+      },
+      {
+        "function": "0043fa30",
+        "instructions": 11,
+        "bytes": 29
+      },
+      {
+        "function": "0043fc30",
+        "instructions": 7,
+        "bytes": 27
+      },
+      {
+        "function": "0043fcf0",
+        "instructions": 53,
+        "bytes": 167
+      },
+      {
+        "function": "0043fdd0",
+        "instructions": 62,
+        "bytes": 182
+      },
+      {
+        "function": "004ab700",
+        "instructions": 119,
+        "bytes": 394
+      },
+      {
+        "function": "004aac30",
+        "instructions": 279,
+        "bytes": 1019
+      },
+      {
+        "function": "004aab00",
+        "instructions": 74,
+        "bytes": 235
+      },
+      {
+        "function": "004429a0",
+        "instructions": 135,
+        "bytes": 401
+      },
+      {
+        "function": "00443080",
+        "instructions": 16,
+        "bytes": 65
+      },
+      {
+        "function": "00443150",
+        "instructions": 45,
+        "bytes": 121
+      },
+      {
+        "function": "004485b0",
+        "instructions": 323,
+        "bytes": 1182
+      }
+    ],
+    "instructionCount": 1140,
+    "instructionBytes": 3877,
+    "registrationEntriesMatched": 6,
+    "selectedPakMembers": [
+      {
+        "member": "world/level.12/map-win.bin",
+        "bytes": 403188,
+        "sha256": "c3f111648a15c87464675b9b0822ece45ff145ae11162e28787083a29b9b17bf",
+        "selectedPakRangeEqualsRetainedSource": true
+      },
+      {
+        "member": "world/level.12/prog_ini.def",
+        "bytes": 595,
+        "sha256": "00f7c4f397826b19ec350c4449fc1dcf2d7475ae13e6ef4ae68af048aafdf641",
+        "selectedPakRangeEqualsRetainedSource": true
+      },
+      {
+        "member": "world/level.12/prog_run.def",
+        "bytes": 8705,
+        "sha256": "e0b1a5e2ee2aacf6d2881e835d2359bc808b217553783f1a21b646295a4deaf3",
+        "selectedPakRangeEqualsRetainedSource": true
+      }
+    ],
+    "additionalCommonTableAllocationProof": {
+      "function": "004554c0",
+      "instructions": 65,
+      "bytes": 243,
+      "rangeStart": "004554c0",
+      "rangeEndExclusive": "004555b3",
+      "sourceBytesMatch": true,
+      "deduction": "The common table starts at the allocated static base and spans the sum of static, pushable, moving and proxy counts. The proxy subtable at00635754 is inside it; therefore004aab00 common expiry includes the selected barrels."
+    }
+  },
+  "findings": [],
+  "confirmedSourceBoundaries": [
+    {
+      "topic": "Selection and eligibility",
+      "finding": "Six supplied ordinary proxy owners carry source0x400 and clear vehicle0x2000. Four are enabled at Normal. vExplode registration targets0043fdd0, which passes0x400 to004ab700; activation requires visible, difficulty-enabled and inactive state. Current NativeObjectStates uses those gates and clears only the explosion completion latch on activation."
+    },
+    {
+      "topic": "Separate latches",
+      "finding": "0043f9f0 reads and clears explosion completion atowner+0x68. It is distinct from animation completion at+0x110 reset byvPlay. NativeObjectStates.exploded and actor.complete preserve this distinction."
+    },
+    {
+      "topic": "Temporal callback order",
+      "finding": "Original004485b0 runs animation/expiry004aac30, then scripts00443080 on quarter0 when unsuspended, then unconditional004aab00. The script dispatcher drains00443150 before evaluating rules; conditions are ordered and destructive predicates are not rolled back. The port selected path has the same relevant completion-before-rule and due-before-rule behavior."
+    },
+    {
+      "topic": "Suspension resolution",
+      "finding": "004aab00 completes all activated common-table objects atquarter0 without a difficulty or suspension gate. Its post-script placement does not produce an additional selected observable difference: scripts are absent when suspended, and a newly activated object haszero elapsed time. The port unconditional object-state expiry therefore does not establish the initially suspected suspension discrepancy."
+    },
+    {
+      "topic": "Strict completion boundary",
+      "finding": "For authored rate0.5 and bounded integer clocks, trunc(elapsed*rate)>500 is the same selected completion condition. The analytical roll2 example starts736, activates1296, remains active at2296, completes2300 and rearms2540. This is a source deduction, not an executed trace."
+    },
+    {
+      "topic": "Rule-order rearm",
+      "finding": "Each start rule precedes its bExplodedOnce rearm rule. Roll delayedvSet(F):60 is drained before running rules at the later dispatch; bounce immediateF is written after the preceding start rule, so restart occurs at the next dispatch. The explicitvVisible/vCollide/vPlay sequence provides restart without invented latch or animation reset."
+    }
+  ],
+  "limits": [
+    "No native or browser execution, test rerun, real-time hero traversal, or full Level12 gameplay equivalence is claimed.",
+    "Motion advancement agreement is limited to the selected difficulty-enabled ordinary motion0 paths. Current general actor advancement lacks the native difficulty gate; this review does not certify inactive actors or establish an observable selected-path defect from that broader source difference.",
+    "Native expiry writes pause again; the selected port path relies on activation pause and authoredvPause(T). Scripted unpause during an active explosion is excluded.",
+    "General delayed callbacks that mutate their queue are excluded: native calls before swap-removal, whereas the port removes before invoking. The selected delayedvSet rearm and barrel commands do not mutate that queue.",
+    "Arbitrary rates, integer clock wrap, spread/speed/gravity arithmetic, collision, damage, sound, explosion geometry, save behavior and full barrel-course behavior remain outside this review.",
+    "Three original PAK member ranges were independently compared; this does not constitute a whole-PAK or complete extraction audit."
+  ],
+  "inputs": {
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "tools/native/review_barrel_completion_latch.py": "0a059d72d40afc70ce68e1c58618fc8692cb7fb44617e9c195bd1bce3c99aa15",
+    "tools/kao_formats.py": "617f77b7dcbc9aa57f4fef89b4a92827ecb7ebd34acbad52f274bae0ab856a23",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043f9c0.asm": "66ad3e46b18c5b0cf2b021c338685c501ff6a1a5b999590eb1ee0c3367422bad",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043f9c0.c": "f5569df0702b6a1dbfd9b4c932ecfcbd2742dd3f887e68e6c20123900451c59d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043f9f0.asm": "012e3584e719fdb7ce0022870758e671274b1f6fa73c2af60236e74b15147a4d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043f9f0.c": "0443466abb3e017f1a2cf7d26b6fabe1da0ff047bad46fe4c9780212e53a3974",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043fa30.asm": "3700c917f72dc5e78cb038d315d3b1435f89906b82fb8ef2d03b23926c3f53a4",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043fa30.c": "7ddb0e98739fa701c2b621f388a384f5ce132a180a4394140a6da430913d325a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043fc30.asm": "65e515fedae603e59d4a2266877513ae8e80c88eb46fb6797ec0fd01d9d60615",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043fc30.c": "cbb08a923b61c15125cbdf4cfdd63e9034be7a3bb2a041745df74b3fc195c555",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043fcf0.asm": "a993ba4787765ae5d0f717f38836278c101c416882c0a316a7689d11211e3300",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043fcf0.c": "4e09fa7fa4fe6f1fee4b720c0f5b53c997f8ea680cdb573471602e64cdfb8f00",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043fdd0.asm": "32aa8f23c9ea202c33da300190ab1bb946e7be67c9c005e4ddad61e1cbfe907e",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043fdd0.c": "3e897915a706569da9cc31a2a47b9905270afb4a9484c5ec52a8b7015a5e59b7",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ab700.asm": "3582557fb4420f6810943272143d0cb1b0b1ecb19dc2a6559e65ed68b88463d1",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ab700.c": "03c64aa372de721c20900dac064eee20f98bd2d00c8d4d7e1f40b0d107e4e3dc",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004aac30.asm": "483cb46f6b9b076d9f23f64cfadca79107c1f098ce5d928a69eec3f36d73e6d0",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004aac30.c": "9a9f907d5ef83bab5d71d699f27306de2383dbadf476569a3ca17e087a436ef5",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004aab00.asm": "5680e2fa32c26161745135d829e536b858e99993c7f00f7c420c35cc82a5d131",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004aab00.c": "b96d929df90bf4df1df2adbb54c8861344699ac4cd8367052fecb34b37cc9736",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004429a0.asm": "71cafdf8a8372830f6941ae0ab93f0a2059c6a32efd6ef167e3dbd42c3efa668",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004429a0.c": "71fa841c6dfb4eeba9d572fbab0661e241215ee602828a42fab5e8ed634bc65a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00443080.asm": "78395bebaaafa3766600420cb004a7b1427a41877dc935174a6f564812f650f6",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00443080.c": "506eb940bc74e63c96a712e5d7c12172a4fa61abd00a3ef5bced5a0efbe144f3",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00443150.asm": "fd6b9b7cb23d52c74b01db257a493da25db71d4a05f9436bb984d75fb2687ae2",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00443150.c": "0a54ef8128b492ab6d4d8dd239d339a9caa904724431d84eee1e865d9c8af0dc",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004485b0.asm": "bb37d4bd41bac34fb2443c9a427e626eb187ba55465f6925c4159f8363149382",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004485b0.c": "e2217876017e5be8e9e2af0c630eb3895bb43c5fe189c4e63d0a97baa98fb024",
+    "evidence/native/script-functions.json": "9dee7366dd6d9873d6c47c61e3f84dca2ccc0ca4849a29e5430dfe901257440b",
+    "extracted/world/level.12/map-win.bin": "c3f111648a15c87464675b9b0822ece45ff145ae11162e28787083a29b9b17bf",
+    "extracted/world/level.12/prog_ini.def": "00f7c4f397826b19ec350c4449fc1dcf2d7475ae13e6ef4ae68af048aafdf641",
+    "extracted/world/level.12/prog_run.def": "e0b1a5e2ee2aacf6d2881e835d2359bc808b217553783f1a21b646295a4deaf3",
+    "public/assets/text/world/level.12/prog_ini.def": "496325d2a861c86f4de26ea0e6712d36042a5225e33d3a265ef82189e06363cd",
+    "public/assets/text/world/level.12/prog_run.def": "77bf749fe2915278b73e64168373d29415d9bbbf0c7b9f62315661b774dbeab1",
+    "public/assets/scenes/level.12.json": "f10f757c5ed6d2a9dbd91edafd3abdadea33938b7127fd006b51faa98323a25f",
+    "public/assets/models/objects/beczka.bnc/output.bin.json": "347b10ea281361cab26e457b5d6a2d6ebb31a89e32c55c4a0ba794110e1defdc",
+    "public/assets/models/objects/beczka.rol/output.bin.json": "265efa4c22d74ad3a86dcacf68c1ea4b3d423a31dfb92dcbb4062f97deca1846",
+    "src/object-state.js": "d204c4f626fe2c5cdbf856cd5e0d0dd8f40bb770baae7ed28d7749e4c901303b",
+    "src/scene-events.js": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829",
+    "src/game/events.js": "21bb61d43884c72eb5e12375e2c00c25182252f7e746738e646d85eb5eb581f0",
+    "src/scene.js": "96d524d1cc049571622aeed4eec124c835a653ba55664a6ed196d524d3e836ad",
+    "docs/native-script-coverage.md": "b8242337b31c6827a5d24ed05b78245ef73257d70c36d34e9ed5b03b712a66fd",
+    "docs/checkpoint-suspension.md": "bfc168e3d5e156697b227c1b1e27500d12997b6e5b300f5f5d92c9c12b69060f",
+    "tests/object-state.test.js": "b192d10379b414db3af5926746f2e1274c5c4206418217ab1a261d711c4ea251",
+    "evidence/native/full-game-port-correspondence-first-pass.json": "ad52958e29c166c15515e7a590b9dc4f27a9953d5bc5edb91289892a3a998936",
+    "evidence/native/barrel-completion-latch-source-review-20261026.json": "35721e20b94a3e6e74784dd2e63a793478a4f66cf3df59ef00cc7f6e9826c8fd",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004554c0.c": "16f2cb6904d7593910a3e2ed852e7a37581fefa1d99ced3ca050cbd9aaaf76ca",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004554c0.asm": "31fdd663d95817e32e73560af2ef8dc07a8d3e87c6c771dbbc67338921e98a4c"
+  }
+}

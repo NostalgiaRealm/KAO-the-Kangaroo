@@ -1,0 +1,82 @@
+{
+  "scope": "Exact7 source-supported analysis boundary repairs; prior proof and failed attempt remain immutable. No repair executed by this agent.",
+  "inputSha256": "63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba",
+  "proofPath": "evidence/native/full-game-disc-autorun-thunk-boundary-review.json",
+  "proofSha256": "29b9d9bb61e68d2bce77f0cea1110bbdfa02335a5ce79e1768dcf815de58aaf1",
+  "manifestPath": "tools/native/full_game/reviewed-entries/disc-autorun.exe-boundaries.tsv",
+  "manifestSha256": "e586c444156ffdc20fdb7250d2e5f68a481d55619d9043053f6d4deda5d897f8",
+  "helperPath": "tools/native/full_game/RepairReviewedBoundaries.java",
+  "helperSha256": "5ae116421a1125b91dc1d3e0cf7569b64db6113aef2b02250ed3a89b15f61802",
+  "repairs": [
+    {
+      "start": "0040d19c",
+      "endInclusive": "0040d1a5",
+      "entry": "0040d1a0",
+      "expectedBytes": "30780000ff250cf74800",
+      "asciiPrefixBytes": "4",
+      "name": "reviewed_ole32_IsEqualGUID_thunk",
+      "evidence": "Native0040d120 uses0040d19c as string; bytes30780000 are ASCII0x plus NUL padding.00447a25 and00447a34 call0040d1a0, whose6bytes JMP through original PE IAT0048f70c=ole32.dll!IsEqualGUID. Existing unowned wrong decode0040d19f..a0 overlaps this entry. Proof full-game-disc-autorun-thunk-boundary-review.json."
+    },
+    {
+      "start": "004199ab",
+      "endInclusive": "004199ad",
+      "entry": "004199ac",
+      "expectedBytes": "005356",
+      "asciiPrefixBytes": "0",
+      "name": "reviewed_launcher_004199ac",
+      "evidence": "TFileFormatsList original VMT00419854 slot00419850 directly names004199ac. Wrong unowned ADD starts at preceding string terminator004199ab and consumes actual PUSH EBX/PUSH ESI; native and current decode resynchronize at004199ae. Full table proof full-game-disc-autorun-reviewed-tables.json and boundary proof full-game-disc-autorun-thunk-boundary-review.json."
+    },
+    {
+      "start": "00425133",
+      "endInclusive": "00425135",
+      "entry": "00425134",
+      "expectedBytes": "005356",
+      "asciiPrefixBytes": "0",
+      "name": "reviewed_launcher_00425134",
+      "evidence": "TMemoStrings original VMT00423ad0 slot00423b14 directly names00425134. Wrong unowned ADD begins in preceding zero byte and consumes PUSH EBX/PUSH ESI; native/current decode resynchronize at00425136. Original pointer and boundary proof retained in full-game-disc-autorun-reviewed-tables.json and full-game-disc-autorun-thunk-boundary-review.json."
+    },
+    {
+      "start": "0043c798",
+      "endInclusive": "0043c79e",
+      "entry": "0043c79c",
+      "expectedBytes": "2d000000b001c3",
+      "asciiPrefixBytes": "0",
+      "name": "reviewed_launcher_0043c79c",
+      "evidence": "TMenuItem dynamic method table00439696 count7 id65522 slot004396be points0043c79c. Actual three-byte method is MOV AL,1;RET. Wrong unowned SUB and ADD began in preceding data0043c798 and consume these bytes; decode resynchronizes at0043c79f. Native resolver00402ff0 confirms table layout."
+    },
+    {
+      "start": "00457b6b",
+      "endInclusive": "00457b6d",
+      "entry": "00457b6c",
+      "expectedBytes": "005356",
+      "asciiPrefixBytes": "0",
+      "name": "reviewed_launcher_00457b6c",
+      "evidence": "TRichEditStrings original VMT00457750 slot00457794 points00457b6c. Wrong unowned ADD begins in preceding zero byte and consumes PUSH EBX/PUSH ESI; native/current decode resynchronize at00457b6e. Table and boundary proof retained."
+    },
+    {
+      "start": "004704e7",
+      "endInclusive": "004704e9",
+      "entry": "004704e8",
+      "expectedBytes": "005356",
+      "asciiPrefixBytes": "0",
+      "name": "reviewed_launcher_004704e8",
+      "evidence": "Original direct CALL0046d3c4 bytesE81F310000 names004704e8. Wrong unowned ADD begins in preceding zero byte and consumes PUSH EBX/PUSH ESI; native/current decode resynchronize at004704ea. Call and boundary proof retained."
+    },
+    {
+      "start": "00470a2f",
+      "endInclusive": "00470a32",
+      "entry": "00470a30",
+      "expectedBytes": "00558bec",
+      "asciiPrefixBytes": "0",
+      "name": "reviewed_launcher_00470a30",
+      "evidence": "Original direct CALL0046d390 bytesE89B360000 names00470a30. Wrong unowned ADD/IN begin at preceding zero byte00470a2f and overlap PUSH EBP;MOV EBP,ESP. Native/current decode resynchronize at00470a33. Call and boundary proof retained."
+    }
+  ],
+  "guards": [
+    "Expected module hash and exact bounded input bytes",
+    "Every touched byte executable/initialized and unowned by any function",
+    "No existing code unit may extend outside exact repair range",
+    "No byte edits; final affected bytes rechecked",
+    "Original point-of-entry has direct call or native dispatch-table pointer evidence, not prologue matching"
+  ]
+}

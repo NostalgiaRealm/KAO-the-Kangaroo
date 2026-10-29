@@ -1,0 +1,41 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0042dd6c reviewed_launcher_0042dd6c
+0042dd6c	55	PUSH EBP
+0042dd6d	8bec	MOV EBP,ESP
+0042dd6f	83c4f8	ADD ESP,-0x8
+0042dd72	53	PUSH EBX
+0042dd73	8955f8	MOV dword ptr [EBP + -0x8],EDX
+0042dd76	8945fc	MOV dword ptr [EBP + -0x4],EAX
+0042dd79	8b45fc	MOV EAX,dword ptr [EBP + -0x4]
+0042dd7c	8b10	MOV EDX,dword ptr [EAX]
+0042dd7e	ff5250	CALL dword ptr [EDX + 0x50]
+0042dd81	84c0	TEST AL,AL
+0042dd83	7412	JZ 0x0042dd97
+0042dd85	8b45fc	MOV EAX,dword ptr [EBP + -0x4]
+0042dd88	83782400	CMP dword ptr [EAX + 0x24],0x0
+0042dd8c	7409	JZ 0x0042dd97
+0042dd8e	55	PUSH EBP
+0042dd8f	e84cffffff	CALL 0x0042dce0
+0042dd94	59	POP ECX
+0042dd95	eb30	JMP 0x0042ddc7
+0042dd97	8b45f8	MOV EAX,dword ptr [EBP + -0x8]
+0042dd9a	8b4008	MOV EAX,dword ptr [EAX + 0x8]
+0042dd9d	8d5044	LEA EDX,[EAX + 0x44]
+0042dda0	8b45fc	MOV EAX,dword ptr [EBP + -0x4]
+0042dda3	e8b0feffff	CALL 0x0042dc58
+0042dda8	8bd8	MOV EBX,EAX
+0042ddaa	85db	TEST EBX,EBX
+0042ddac	7419	JZ 0x0042ddc7
+0042ddae	8b45f8	MOV EAX,dword ptr [EBP + -0x8]
+0042ddb1	8b4008	MOV EAX,dword ptr [EAX + 0x8]
+0042ddb4	895804	MOV dword ptr [EAX + 0x4],EBX
+0042ddb7	8bc3	MOV EAX,EBX
+0042ddb9	e8d6450000	CALL 0x00432394
+0042ddbe	8b55f8	MOV EDX,dword ptr [EBP + -0x8]
+0042ddc1	8b5208	MOV EDX,dword ptr [EDX + 0x8]
+0042ddc4	894208	MOV dword ptr [EDX + 0x8],EAX
+0042ddc7	5b	POP EBX
+0042ddc8	59	POP ECX
+0042ddc9	59	POP ECX
+0042ddca	5d	POP EBP
+0042ddcb	c3	RET

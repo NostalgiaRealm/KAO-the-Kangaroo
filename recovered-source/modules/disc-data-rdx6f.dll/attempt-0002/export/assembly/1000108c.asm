@@ -1,0 +1,3 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 1000108c thunk_FUN_100044e0
+1000108c	e94f340000	JMP 0x100044e0

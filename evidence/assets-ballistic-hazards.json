@@ -1,0 +1,24 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "runtimeSceneEmitterRecords": {"lava22": 101, "bomb31": 27, "trail17": 0, "impact7": 0},
+  "source": {
+    "bomb": ["00486720 constructor", "00485ee0 initializer", "004860b0 update"],
+    "lava": ["004832b0 constructor", "00482ad0 initializer", "00482cd0 update"],
+    "trail": ["004811c0 constructor", "00480ba0 initializer", "00480d30 update", "004790a0 smooth removal"],
+    "impact": ["00477a10 case7", "0047c200 initializer", "0047c380 update"],
+    "rendering": ["004973e0 billboards", "00492d00 texture loading", "004960c0 texture mode", "00453440 original BMP loading"]
+  },
+  "textures": ["particle/bomb.bmp", "particle/lavasprk.bmp", "particle/smoke.bmp", "particle/quake.bmp", "particle/star2.bmp", "particle/star3.bmp", "particle/star4.bmp", "particle/star5.bmp"],
+  "audio": ["engine/bomba", "engine/lavaspark", "engine/xplode", "charact/rozen", "charact/ouch", "engine/punch"],
+  "simulation": "Native constructors, initializers and updates execute under the measured gameplay x87 PC24 in tools/native/emulate_ballistic_hazards.py. Twelve cases capture flight, accepted/rejected contact, looping/single lava, child trails, direct trail texture types and smooth removal, and impact flags99/ordinary behavior.",
+  "scheduling": "Simulation phase, four logical ticks per update, no fast flag. Native477610 initializer exceptions permit lava22 and trail17 updates while the selective-suspension flag is set; bomb31 and impact7 suspend normally. A main group reserves its pool slot before its class17 child. Direct class17 Param1=99 sets always-active. Parent removal and script vOff force immediate destruction; explicit non-immediate trail removal lets particles expire.",
+  "damage": "Both main kernels test hero position plus32Y against particle radius plus48, inclusive, then call original damage20 in hero yaw direction. Accepted bomb damage forces immediate explosion. Accepted lava damage disables further contact until reinitialization and creates class7 at hero plus32Y.",
+  "bombSound": "Looping engine/bomba starts at128/512 distance and updates to128/2000. Pitch multiplier is1-age/180 and base volume age/lifetime. Original updater does not clamp pitch. Explosion sound plays at the positive32-unit corner of the flash bounds, with600/1500 distance.",
+  "impact": "Seventy original star billboards;60-batch lifetime; light RGB510,64,64 and radius(15-age)*48 for the first14 updates. Flags99 suppresses engine/punch and plays charact/ouch at current hero feet on age5, distances1024/2048.",
+  "validation": "Sixteen tests cover12 original instruction fixtures, exact discrete fields and RNG, sound/effect descriptors, scheduler slots, actual player damage immunity, checkpoint replay, source texture/rotation/blend geometry and disposal. Prepared asset validation reports2979 source members,65 scenes,303 models,2914 output hashes and zero errors after adding keyed bomb PNG.",
+  "limits": [
+    "Float comparisons allow2e-5 absolute or2e-7 relative error; this is not a bit-exact x87 transcendental implementation.",
+    "Native effects7/30 are captured at the dispatch boundary in bomb/lava fixtures. Class7 executes independently in two further cases; combined full-scene execution and screenshots are separate validation work.",
+    "The browser adapter uses the shared scheduler's fixed logical tick phases; native visibility gating and original software rasterization are not established by these isolated fixtures."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "PD027 implemented; six focused checks passed firstattempt. Independent implementation review pending. Not built yet.",
+  "inputs": {
+    "evidence/native/pd027-pre-edit-registration-20261026.json": "63b5fb77d4733a5126a28e4bbe042f254ebaa4d180a54258a6bbb00345a71773",
+    "evidence/native/player-body-publication-independent-final-review-20261026.json": "bbf3bcb0baf51829ab6a56e04aeb65e6407399a2d95f4ccdcaf553869d48a750",
+    "evidence/native/player-body-publication-source-conformance-proposal-20261026.json": "61938cc5846da5cbfc458935997de725d66b2a34786cdf8d9334f9e39615dbca",
+    "evidence/native/player-body-publication-original-before-20261026.json": "235bcab32efb76a1e92a496016510a5d58f0bc7ab41591ad9c1d2006c1156b53",
+    "evidence/native/player-body-publication-player-before-20261026.json": "351b3feca7ba4ebc2d2af07c1dc1e9228dcdf9eed79f16d3504ef6d8a0768f08",
+    "tests/player-body-publication.test.js": "ae56218e9f01da50efe160cfc71d3217015fe366d06d2535a42695aa82acb4c9",
+    "tests/checkpoint-retry.test.js": "b53b5f2c956a87bb1f393a3ec4018d226a63b5a135e9537d41b08bc76385cee2",
+    "evidence/native/pd027-body-publication-tests-20261026.txt": "839029fb7db5685b19ac2623a9743790aa607cf90b83b5a282083d50482b5107",
+    "evidence/native/pd027-retry-checks-20261026.txt": "5dfb585f70fc251e063d6f1e09fb4635026b76a438d74bbf0f1da866158f0e95",
+    "evidence/native/pd027-body-publication-source-20261026.patch": "a2dc81d2ae23e04cd99ce260c3a2e4b711af46c019007a53af0fbd4bc01dc190",
+    "src/game/death-angel.js": "508d48032ee47a6377d6bb472bd271d5e0f080b6947e6c6d7b8a2f0cf8c4c425",
+    "src/game/player.js": "e47b4ce0f424d7655452f20a2d211f47c91bd60c5a48e45850db9c26fe5a4803",
+    "evidence/native/pd027-before/src/game/death-angel.js": "e93b8cc344c1461fa0912dd0e17858f4f12d71428a5429718f5d6e72466d0731",
+    "evidence/native/pd027-before/src/game/player.js": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca"
+  },
+  "implementation": "Extract existing integer fade into nativePlayerBodyFade. Snapshot publication uses modezero/rawpositive, retains nullinitialfallback. Current opacity and retrycapture/restore preserved.",
+  "validation": {
+    "newTests": 3,
+    "affectedRetryTests": 3,
+    "originalMatchedRows": 972,
+    "priorOpacityControlCases": 33,
+    "failureCount": 0,
+    "nativeReruns": 0,
+    "broaderTests": false,
+    "campaign": false
+  },
+  "claimBoundary": "Sourceconformance publicationpredicate. Beforefixture had two predicate differences but no retainedvalue/alpha differences. No measuredvisualfixclaim.",
+  "beforeInputResolution": {
+    "src/game/death-angel.js": {
+      "snapshot": "evidence/native/pd027-before/src/game/death-angel.js",
+      "sha256": "e93b8cc344c1461fa0912dd0e17858f4f12d71428a5429718f5d6e72466d0731"
+    },
+    "src/game/player.js": {
+      "snapshot": "evidence/native/pd027-before/src/game/player.js",
+      "sha256": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+--- evidence/native/pd032-before/tests/scene-reflections.test.js
++++ tests/scene-reflections.test.js
+@@ -33,7 +33,46 @@
+  const f=fixture(),c=f.coordinator;f.scene.vehicles.active=f.record;f.hero.mesh.visible=false;f.player.floorPlane=[0,1,0,-12.75];c.snapshotPlayer();assert.deepEqual(c.proxyStates.get(900),{enabled:true,height:12});
+  f.player.floorPlane=[0,1,0,-26.5];c.snapshotPlayer();f.scene.vehicles.active=null;f.player.surfaceFlags=0;c.snapshotPlayer();c.restore({checkpoint:null},{mode:'native-world',reset:true});c.update();assert.deepEqual(c.proxyStates.get(900),{enabled:true,height:26});assert.equal(c.heroState.enabled,false);
+  const mirror=c.visuals.entries.find(e=>e.kind==='proxy');assert.equal(mirror.mesh.visible,true);assert.equal(mirror.mesh.matrixWorld.elements[13],52);
+- const saved=c.heroState.capture();f.player.deathAngel.visualState.heroAlpha=0;f.player.surfaceFlags=0x2000;f.player.floorPlane=[0,1,0,-75];c.snapshotPlayer();assert.deepEqual(c.heroState.capture(),saved);f.dispose();
++ const saved=c.heroState.capture();f.player.deathMode=2;f.player.deathAngel.visualState.heroAlpha=0;f.player.surfaceFlags=0x2000;f.player.floorPlane=[0,1,0,-75];c.snapshotPlayer();assert.deepEqual(c.heroState.capture(),saved);f.dispose();
++});
++test('PD032 coordinator follows972 captured original body-publication decisions for hero and vehicle caches',()=>{
++ const reference=json('evidence/native/player-body-publication-original-before-20261026.json'),inputs=json('evidence/native/player-body-publication-player-before-20261026.json');
++ const deathFrames=json('public/assets/models/charact/denis.win/output.bin.json').motions.find(m=>m.name==='falldie').frameCount;
++ let count=0,rawPositiveAlphaZero=0;
++ for(const original of reference.cases){
++  const f=fixture(),c=f.coordinator,rows=inputs.cases.find(entry=>entry.name===original.name).rows;
++  f.scene.vehicles.active=f.record;let expected={enabled:false,height:0},expectedVehicle;
++  try{for(let i=0;i<original.rows.length;i++){
++   const n=original.rows[i],r=rows[i],height=Math.fround(i+.25);
++   Object.assign(f.player,{position:{...r.position},deathMode:r.deathMode,deathTicks:r.deathTicks,surfaceFlags:0x2000,floorPlane:[0,1,0,-height],deathAngel:{deathFrames,visualState:structuredClone(r.angel)}});
++   // The gate is an observed original write decision. Distinct plane heights
++   // are controlled adapter inputs, not captured native reflection outputs.
++   if(n.originalPublished){expected={enabled:true,height};expectedVehicle={enabled:true,height:Math.trunc(height)};}
++   c.snapshotPlayer();assert.deepEqual(c.heroState.capture(),expected,`${original.name}:${n.tick} hero`);assert.deepEqual(c.proxyStates.get(900),expectedVehicle,`${original.name}:${n.tick} vehicle`);
++   if(n.publicationDiffers){assert.equal(n.rawBodyFade,1);assert.equal(n.originalAlpha,0);rawPositiveAlphaZero++;}count++;
++  }}finally{f.dispose();}
++ }
++ assert.equal(count,972);assert.equal(rawPositiveAlphaZero,2);
++});
++test('PD032 coordinator preserves all20 captured original reflection and vehicle-height cases',()=>{
++ const reference=json('evidence/native/reflection-render-emulated.json').heroCases,f=fixture(),c=f.coordinator;
++ try{for(const [index,r]of reference.entries()){
++  c.probe.hasReflectiveFaces=r.mapReflective;c.heroState.restore(r.initial);c.proxyStates.set(900,{enabled:true,height:123});f.scene.vehicles.active=f.record;
++  Object.assign(f.player,{position:{x:r.position[0],y:r.position[1],z:r.position[2]},floorPlane:r.floorPlane,surfaceFlags:r.surfaceFlags,deathMode:r.bodyVisible?0:1,deathTicks:0,deathAngel:{visualState:{heroAlpha:r.bodyVisible?255:0}}});
++  c.snapshotPlayer();assert.deepEqual(c.heroState.capture(),{enabled:r.native.enabled,height:r.native.height},`original mirror${index}`);assert.deepEqual(c.proxyStates.get(900),{enabled:r.native.vehicleEnabled,height:r.native.vehicleHeight},`original vehicle${index}`);
++ }}finally{f.dispose();}assert.equal(reference.length,20);
++});
++test('PD032 hidden initial and fully faded reflection caches retain state independently of final or retry opacity',()=>{
++ const f=fixture(),c=f.coordinator,p=f.player;f.scene.vehicles.active=f.record;
++ try{
++  Object.assign(p,{deathMode:2,deathTicks:477,floorPlane:[0,1,0,-75.5],deathAngel:{deathFrames:41,visualState:{heroAlpha:255}},retryDraw:{deathAngel:{heroAlpha:255}}});
++  c.snapshotPlayer();assert.deepEqual(c.heroState.capture(),{enabled:false,height:0});assert.equal(c.proxyStates.has(900),false,'No first-body fallback is added to reflection publication');
++  p.deathMode=0;p.deathAngel.visualState.heroAlpha=0;c.snapshotPlayer();assert.deepEqual(c.heroState.capture(),{enabled:true,height:75.5});assert.deepEqual(c.proxyStates.get(900),{enabled:true,height:75});
++  for(const [mode,ticks]of[[1,477],[2,477],[0,480]]){
++   p.deathMode=mode;p.deathTicks=ticks;p.floorPlane=[0,1,0,-99];p.deathAngel.visualState.heroAlpha=255;c.snapshotPlayer();assert.deepEqual(c.heroState.capture(),{enabled:true,height:75.5});assert.deepEqual(c.proxyStates.get(900),{enabled:true,height:75});
++  }
++  delete p.deathMode;delete p.deathTicks;delete p.deathAngel.deathFrames;p.floorPlane=[0,1,0,-80.5];p.deathAngel.visualState.heroAlpha=0;c.snapshotPlayer();assert.deepEqual(c.heroState.capture(),{enabled:true,height:80.5});assert.deepEqual(c.proxyStates.get(900),{enabled:true,height:80});
++ }finally{f.dispose();}
+ });
+ test('coordinator orders hero mirror before body and ordinary owners before mirror without making frame visibility depend on sourcequad culling',()=>{
+  const f=fixture(),c=f.coordinator;c.snapshotPlayer();f.sprite.visible=false;for(const draw of f.scene.modelDraws.values())draw.update();prepareNativeWorldRendering(f.scene);c.update();

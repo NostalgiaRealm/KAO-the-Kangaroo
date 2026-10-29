@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "change": "PD009",
+  "date": "2026-10-26",
+  "scope": "Source-selected keyed mask predicate and registered Section 8 keyed blend2 fade correction. Focused source/WebGL verification; no build, campaign continuation or native butterfly raster-parity claim.",
+  "productFiles": {
+    "src/native-keyed-texture.js": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0",
+    "src/native-texture.js": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c",
+    "src/model-lighting.js": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+    "src/scene.js": "01c70b5bccdab66a477441f2d440a1cb6693cee333ff166270e5ee2dcc7e78d9",
+    "src/ballistic-hazard-visuals.js": "b472eafcf8e3c9052e0538ed2020ffc55bb3be7facfc5894a9c06149f9ecd7db"
+  },
+  "testFiles": {
+    "tests/native-keyed-texture.test.js": "712e8e876e24cd298eb384e056091f2779042ac4cb47f2e9fdb9b9b8dbe0045c",
+    "tests/native-texture.test.js": "5bfb9ae56d62e185ad87dc96fe7523ba64824734e165068bc03d27e8084f72df",
+    "tests/native-additive.test.js": "81afb7cab03bbaaddcaffa6b155fbe89137e6ab06502f9468181dc34a4e0b3d6"
+  },
+  "toolFiles": {
+    "tools/native-keyed-texture-gpu-fixture.html": "1bbe52f06614e773d9cfdb1938899df2a95db1351aa8b98f19824cb641910d1e",
+    "tools/native-keyed-texture-gpu-fixture.js": "cf6a0374c24d07a39704f3c6ca9260b2e8ae8f27f668f5f9f5ce78b2ceeff925",
+    "tools/native/full_game/review_keyed_owners.py": "d399878942d5a9f6379794521ebd1608d2aa868142ae37452ce7d5a0215223a4",
+    "tools/native/capture_keyed_renderer_state32.py": "90a649154f363d33095634a2ae1c772fd8cea15405f207b72cea4040a72c4672"
+  },
+  "documentation": {
+    "docs/native-keyed-owner-review.md": "dd29a5eba519477a217a0a3200c1e82d752e187fbc8bbafbb90075d970adbb38",
+    "docs/native-model-draw.md": "bca7e92eed039cf640d162e9aa0ca404738754924b8868619a139b2fd08c61cd",
+    "docs/native-authored-billboards.md": "cb9176a37c75e70d7a9ef158c5dee5dcaf4083a62cc714fea747c7182c015790",
+    "docs/native-keyed-texture-review.md": "d3a7dff84db6f28d009dff88518259162f7847b789418ea455aa95aa1f1d623f"
+  },
+  "evidence": {
+    "evidence/native/keyed-alpha-audit-20261026.json": "b394fd5385859536c224c403223b703af607bfd39368d24dd27a87890386ca69",
+    "evidence/native/keyed-owner-policy-review-20261026.json": "61343372a56d969350d20897393f6443da9e5392c7ba5bd85b93bf6f1ef62ab8",
+    "evidence/native/keyed-owner-policy-review-20261026-b.json": "9c94c512a07e475f799a93d5e2300197dad07b769c4783ce70ef7f4654f44350",
+    "evidence/reference/keyed-renderer32-20261026-a/report.json": "dd9014727c5af1372dbed6a0508e81f1fbfb8060432b493d741957570efa7ac0",
+    "evidence/browser/PD009-keyed-alpha-webgl-20261026.json": "9b218c1f988802547c6fc12f06a8079ee835104a750e608644d092a384585236",
+    "evidence/browser/PD009-keyed-alpha-webgl-20261026.png": "d814a012ae12fdce72faba602233f1a55bc8f44647f3005be1b2d7540a8728d7",
+    "evidence/browser/PD009-keyed-alpha-webgl-20261026-b.json": "a5326e2473d7ae9964e9881c85d7d2f2b9c521055bdd3e7464b2770e8977a29d",
+    "evidence/browser/PD009-keyed-alpha-webgl-20261026-b.png": "d814a012ae12fdce72faba602233f1a55bc8f44647f3005be1b2d7540a8728d7"
+  },
+  "ownership": {
+    "src/model-lighting.js": "PD009 import + applyNativeColorModulation hook only; hash includes separate PD011 math correction.",
+    "src/native-texture.js": "PD009 explicit keyed metadata only; PD004/PD005 RGB/sampling unchanged.",
+    "src/scene.js": "PD009 keyed URL identity only; other registered changes are separately owned.",
+    "captureHelper": "Current helper additionally contains root-owned optional model-light-table capture. The retained PD009 menu report binds the version executed then.",
+    "PD010": "Asset preparation correction is separately owned by root; no prepared asset mutations by this change."
+  },
+  "policy": {
+    "marker": "texture.userData.nativeKeyedTexture===true, installed by OriginalScene for .keyed.png prepared assets",
+    "coverage": "C is filtered conventional prepared coverage; source inverse mask is 1-C. Full source RGB is preserved.",
+    "blend0and3": "Accept (1-C)*uploadedDiffuseAlpha <= 8/255. Blend3 RGB remains ZERO/SRCCOLOR.",
+    "blend1": "Accept (1-C)<=8/255 because native additive upload forces alpha255; retain sampled mask after additive fragment-alpha replacement.",
+    "blend2": "Explicit original-defect correction: stable cutout (1-C)<=8/255 then use ordinary uploaded diffuse alpha for blending.",
+    "bomb": "Retain native descriptor alpha in RGBA vertex attribute under blend0.",
+    "unmarked": "Prior material alpha policy remains unchanged."
+  },
+  "checks": [
+    {
+      "kind": "focused source tests",
+      "command": "node --test tests/native-keyed-texture.test.js tests/native-texture.test.js",
+      "passed": 8,
+      "failed": 0,
+      "durationMs": 63.116,
+      "receipt": "Observed terminal result during implementation; summarized here without rerunning."
+    },
+    {
+      "kind": "affected existing composition checks",
+      "command": "node --test --test-name-pattern='Additive hook|Render preparation|Cloned materials' tests/native-additive.test.js",
+      "passed": 3,
+      "failed": 0,
+      "durationMs": 78.456,
+      "receipt": "Observed terminal result during implementation; unrelated exhaustive arithmetic test intentionally not run."
+    },
+    {
+      "kind": "isolated production WebGL",
+      "report": "evidence/browser/PD009-keyed-alpha-webgl-20261026-b.json",
+      "passed": 19,
+      "failed": 0,
+      "errors": [],
+      "badResponses": [],
+      "sourceSnapshotStable": true,
+      "sourceFileCount": 190,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "originalArt": {
+        "url": "/assets/images/charact/motyl1/texture.bmp.keyed.png",
+        "pixel": [
+          55,
+          0
+        ],
+        "rgb": [
+          10,
+          91,
+          255
+        ],
+        "keyed": true
+      }
+    }
+  ],
+  "currentSourceVsAcceptedGpuSnapshot": {
+    "ownedProductFilesUnchanged": true,
+    "allSnapshotDifferences": []
+  },
+  "review": {
+    "root": "Read-only hook review passed: additive coverage retention, mode3 factors, diffuse alpha, clone paths, Three callback/uniform timing and source texture identity. No duplicate tests.",
+    "audio_completion": "Independent read-only review passed: metadata, clone/cache composition, uploaded alpha and the explicit blend2 correction. No duplicate tests/browser."
+  },
+  "retainedFirstAttempt": "All19 pixel expectations passed; incidental favicon404 failed the wrapper. Only fixture HTML favicon changed before clean retry; both report/image pairs are preserved.",
+  "limits": [
+    "The actual original capture selected the normal inverse-key renderer path; other original devices and legacy hardware-key/indexed32 exceptions remain conditional.",
+    "Source-composite proof establishes the original nonkey fade defect under the selected path; no live butterfly fade clip was captured.",
+    "Full RGB and framebuffer color precision remain preserved; no original16-bit texture RGB quantization was copied.",
+    "GPU checks are isolated working-source material tests, not full-scene/native raster/final-build parity.",
+    "No campaign traversal or additional Wine run was performed."
+  ]
+}

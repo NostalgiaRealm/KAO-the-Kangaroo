@@ -1,0 +1,22 @@
+--- before/src/game/collision.js
++++ src/game/collision.js
+@@ -225,7 +225,7 @@
+     const bodyCollisionRan=!(context.noCollision || player?.health<=0 || player?.vehicles?.active);
+     const collision = !bodyCollisionRan ? {position:{x:p.x,y:p.y,z:p.z},contacts:[],success:true,ceiling:false} : nativePlayerCollision(this, p, from);
+     return { position: collision.position, floorHeight, floorQueryFound:!!floor, grounded, ceiling: collision.ceiling, groundNormalY, groundObject,
+-      groundNormal:floor?.normal, floorPlane:floor?.plane, surfaceFlags, objectDamage, contacts: collision.contacts, collisionSucceeded: collision.success, bodyCollisionRan, floorProbePosition: floorOrigin,
++      groundNormal:floor?.normal, floorPlane:context.noGravity?[0,0,0,0]:floor?floor.plane:[0,1,0,65536], surfaceFlags, objectDamage, contacts: collision.contacts, collisionSucceeded: collision.success, bodyCollisionRan, floorProbePosition: floorOrigin,
+       floorTailResolved:floorState.floorTailResolved,floorTailHeight:floorState.floorTailHeight,floorTailStartY:floorState.floorTailStartY };
+   }
+ }
+--- before/src/game/vehicles.js
++++ src/game/vehicles.js
+@@ -196,7 +196,7 @@
+   p.fallRecovery?.update({position:query,floorFound:!!floor});
+   const h=Number.isFinite(floor?.y??floor?.height)?f((floor.y??floor.height)+this.heightOffset):null,material=((floor?.surfaceFlags||0)&0x3c)>>>2;
+   p.grounded=h!==null&&p.position.y<=h+10;p.floorHeight=h;p.surfaceMaterial=material;
+-  p.floorPlane=floor?.plane;p.surfaceFlags=floor?.surfaceFlags??0;
++  p.floorPlane=p.noGravity?.has(p.animation)?[0,0,0,0]:floor?floor.plane:[0,1,0,65536];p.surfaceFlags=floor?.surfaceFlags??0;
+   if(h!==null){if(p.position.y<=h+1){p.position.y=h;p.verticalVelocity=0;}else if(p.descending){p.position.y=f(Math.max(h,p.position.y+p.verticalVelocity));p.verticalVelocity=f(p.verticalVelocity-profile.gravity);}}
+   else if(p.descending){p.position.y=f(p.position.y+p.verticalVelocity);p.verticalVelocity=f(p.verticalVelocity-profile.gravity);}
+   p.recordFloorInput?.({floorHeight:h,floorQueryFound:!!floor,normal:floor?.normal,surfaceFlags:floor?.surfaceFlags??0},{preGravityPosition,velocity:floorVelocity,noGravity:p.noGravity?.has(p.animation)});

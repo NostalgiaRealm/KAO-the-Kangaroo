@@ -1,0 +1,59 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0047aac0 FUN_0047aac0
+0047aac0	83ec08	SUB ESP,0x8
+0047aac3	55	PUSH EBP
+0047aac4	56	PUSH ESI
+0047aac5	8b742414	MOV ESI,dword ptr [ESP + 0x14]
+0047aac9	57	PUSH EDI
+0047aaca	8b7c241c	MOV EDI,dword ptr [ESP + 0x1c]
+0047aace	33ed	XOR EBP,EBP
+0047aad0	896e48	MOV dword ptr [ESI + 0x48],EBP
+0047aad3	8b470c	MOV EAX,dword ptr [EDI + 0xc]
+0047aad6	8906	MOV dword ptr [ESI],EAX
+0047aad8	8b4f10	MOV ECX,dword ptr [EDI + 0x10]
+0047aadb	894e04	MOV dword ptr [ESI + 0x4],ECX
+0047aade	8b5714	MOV EDX,dword ptr [EDI + 0x14]
+0047aae1	895608	MOV dword ptr [ESI + 0x8],EDX
+0047aae4	896e0c	MOV dword ptr [ESI + 0xc],EBP
+0047aae7	e8da6cf8ff	CALL 0x004017c6
+0047aaec	dc0d98784c00	FMUL double ptr [0x004c7898]
+0047aaf2	8b4738	MOV EAX,dword ptr [EDI + 0x38]
+0047aaf5	896c2410	MOV dword ptr [ESP + 0x10],EBP
+0047aaf9	8944240c	MOV dword ptr [ESP + 0xc],EAX
+0047aafd	896e14	MOV dword ptr [ESI + 0x14],EBP
+0047ab00	dc0550734c00	FADD double ptr [0x004c7350]
+0047ab06	df6c240c	FILD qword ptr [ESP + 0xc]
+0047ab0a	896e18	MOV dword ptr [ESI + 0x18],EBP
+0047ab0d	896e1c	MOV dword ptr [ESI + 0x1c],EBP
+0047ab10	dec9	FMULP
+0047ab12	896e20	MOV dword ptr [ESI + 0x20],EBP
+0047ab15	dc0d80714c00	FMUL double ptr [0x004c7180]
+0047ab1b	d95e10	FSTP float ptr [ESI + 0x10]
+0047ab1e	d9471c	FLD float ptr [EDI + 0x1c]
+0047ab21	d86710	FSUB float ptr [EDI + 0x10]
+0047ab24	d9e1	FABS
+0047ab26	d87610	FDIV float ptr [ESI + 0x10]
+0047ab29	e812850300	CALL 0x004b3040
+0047ab2e	89464c	MOV dword ptr [ESI + 0x4c],EAX
+0047ab31	8b4654	MOV EAX,dword ptr [ESI + 0x54]
+0047ab34	8b4f44	MOV ECX,dword ptr [EDI + 0x44]
+0047ab37	83f8ff	CMP EAX,-0x1
+0047ab3a	894e44	MOV dword ptr [ESI + 0x44],ECX
+0047ab3d	896e40	MOV dword ptr [ESI + 0x40],EBP
+0047ab40	7527	JNZ 0x0047ab69
+0047ab42	c7465801000000	MOV dword ptr [ESI + 0x58],0x1
+0047ab49	8b1500cc5800	MOV EDX,dword ptr [0x0058cc00]
+0047ab4f	8b474c	MOV EAX,dword ptr [EDI + 0x4c]
+0047ab52	52	PUSH EDX
+0047ab53	50	PUSH EAX
+0047ab54	e8247ef8ff	CALL 0x0040297d
+0047ab59	894654	MOV dword ptr [ESI + 0x54],EAX
+0047ab5c	896834	MOV dword ptr [EAX + 0x34],EBP
+0047ab5f	8b4e54	MOV ECX,dword ptr [ESI + 0x54]
+0047ab62	83c408	ADD ESP,0x8
+0047ab65	c6413e01	MOV byte ptr [ECX + 0x3e],0x1
+0047ab69	5f	POP EDI
+0047ab6a	5e	POP ESI
+0047ab6b	5d	POP EBP
+0047ab6c	83c408	ADD ESP,0x8
+0047ab6f	c3	RET

@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "reviewer": "audio_completion",
+  "status": "closed_no_material_blocker",
+  "scope": "Independent read-only review of the original 00444990 floor-query probe, source caller eligibility, diagnostic comparison and registered PD019 proposal. No emulator, analyzer, test, build, browser, Wine or product edit was performed by the reviewer.",
+  "findings": [],
+  "reviewedConclusions": [
+    "The six-argument cdecl ABI matches 00444990: face indices, plane, metadata, 16-byte-stride world vertex buffer, corner reversal, metadata. Supplied metadata constants are copied to the result and are not dereferenced.",
+    "Query pointer 0x0054dd68, best height 0x0054dd6c, maximum height 0x0054dd64 and result pointer 0x0054dd70 are initialized explicitly. Best=-1e30 isolates the per-face test and is below every retained accepted height.",
+    "Original A,C,B index order and B,C,A reversal for negative normal Y match the diagnostic. Prepared Z is reflected once to native coordinates.",
+    "Original 00444e90 caller eligibility includes upward normals or downward two-sided 0x80 faces, excludes 0x4000, and dispatches triangles when 0x40 is clear. Retained queried faces are triangles. Owner broadphase, callback scheduling and competing floor ranking are deliberately outside this probe.",
+    "The PC24 edge predicate rounds each subtraction and product before comparing left<=right. The diagnostic negated comparison preserves the original unordered rejection.",
+    "The height path rounds the two X/Z products and their sum, then adds plane distance, divides by normal Y, and negates after division. The candidate preserves original signed-zero order.",
+    "The probe executes the complete unchanged original function with x87 control word 0x007f. No replacement math hook supplies its result; the stack and result record are reset between controlled queries.",
+    "The source uses double 1e-5 caller thresholds; the probe f32 threshold does not change admission on the retained float32 normals. This review does not broaden the result to arbitrary caller thresholds.",
+    "The registered correction is appropriately restricted to explicit ordinary-proxy producer metadata. Generic map, unmarked dynamic and vehicle paths, custom slope gates, owner masks, broadphase, enumeration, floor ranking and support identity remain outside the correction."
+  ],
+  "retainedResults": {
+    "cases": 21,
+    "queries": 2216,
+    "originalAccepted": 1595,
+    "currentPortAdmissionDifferences": 7,
+    "currentPortAcceptedHeightBitDifferences": 595,
+    "diagnosticAdmissionDifferences": 0,
+    "diagnosticHeightBitDifferences": 0,
+    "maximumCurrentPortHeightDifference": 36.088321685791016,
+    "maximumForAbsoluteNormalYAbove0_05": 0.00347137451171875,
+    "acceptedNativeHeightRange": [
+      -2580.55859375,
+      172.56492614746094
+    ],
+    "reviewerReranChecks": false,
+    "note": "Counts cite retained reports; moderate-normal maximum and accepted range were independently inspected from retained data. Large maxima are nearly vertical controlled face queries, not observed gameplay defects."
+  },
+  "integrity": {
+    "receiptInputsVerified": [
+      {
+        "path": "evidence/native/PD019-floor-proposal-20261026.json",
+        "inputFilesVerified": 6,
+        "mismatches": []
+      },
+      {
+        "path": "evidence/native/proxy-floor-queries-original-20261026.json",
+        "inputFilesVerified": 8,
+        "mismatches": []
+      },
+      {
+        "path": "evidence/native/proxy-floor-queries-comparison-20261026.json",
+        "inputFilesVerified": 4,
+        "mismatches": []
+      }
+    ],
+    "mismatches": []
+  },
+  "limitations": [
+    "Controlled centroid, edge, vertex and outside coordinates are explicit float32 inputs, not observed player query construction or live player contacts.",
+    "No original owner broadphase, competing-floor ranking, map quad, vehicle, callback cadence, projected rendering or campaign traversal is validated.",
+    "This is a probe/proposal review, not a review of a later product implementation or a new runtime validation.",
+    "PD017 plane arithmetic and PD018 loader flag initialization remain separately reviewed changes."
+  ],
+  "files": [
+    {
+      "path": "docs/native-proxy-floor-query-precision.md",
+      "sha256": "15604690e43917e67b523f200a8aa29e2a7977da90308d442bafdb1210abe7e4"
+    },
+    {
+      "path": "evidence/native/PD017-independent-review-20261026.json",
+      "sha256": "8e5fd025340266aa686bce86e51f366ce7661f191383e82c8067848d42247005"
+    },
+    {
+      "path": "evidence/native/PD019-floor-proposal-20261026.json",
+      "sha256": "7bb2745396e59ef0d45955b4f2526f56b60c43ed8e7896a48e8e6e0422bfaa56"
+    },
+    {
+      "path": "evidence/native/proxy-collision-planes-original-20261026.json",
+      "sha256": "5ee0f139a4a182a8d452f9659dff56bfc67a9363f3922ef306358da59e4fedfc"
+    },
+    {
+      "path": "evidence/native/proxy-floor-queries-comparison-20261026.json",
+      "sha256": "672c352ecb42eedc5de12a0ef75022f4b35c77ff9c781c93bb5d56c686fd6a06"
+    },
+    {
+      "path": "evidence/native/proxy-floor-queries-original-20261026.json",
+      "sha256": "ea359cc832da55c825aa9dae5dcca27f97e4f1b7ca6560d7f58f578847c74457"
+    },
+    {
+      "path": "recovered-source/inputs/installed-kao.exe/kao.exe",
+      "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444990.asm",
+      "sha256": "a4e7075a87ad09234eabf3cd6decfae6700d01c85b87470e93cb7affd3fb485a"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444e90.asm",
+      "sha256": "89c0f1eab9a8131f3b0fe375cb21c88a24ccf83b73f8b5769cecfffc180bae37"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444990.c",
+      "sha256": "ee31d93e7aac205dd01efa50555e33ea4fb39a7d57f58a5e7fa5075f270c8c40"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444e90.c",
+      "sha256": "26ae2f63006e334d26d4e9f47706ca51dda32aac5fa11da63331b8031048e9bb"
+    },
+    {
+      "path": "src/game/collision.js",
+      "sha256": "63b722186420933272ac951400fe0be93cfcb6624a1169c6ff7fe52947559816"
+    },
+    {
+      "path": "src/proxy-collision-plane.js",
+      "sha256": "0e83db1b8a8aacefe7ccc8fa7cd47e8a170479a72f97bd42c3b7aa47944e7fd8"
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7"
+    },
+    {
+      "path": "tools/compare_proxy_floor_queries.mjs",
+      "sha256": "c32953573a1545b1519724cc643c0647bd1f1d27537c65730a3c55ffdffddfa7"
+    },
+    {
+      "path": "tools/native/emulate_particle_scheduler.py",
+      "sha256": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a"
+    },
+    {
+      "path": "tools/native/review_proxy_floor_queries.py",
+      "sha256": "149f17cab21a0a7491823621d843e2aa4d21a1afb5f72db5d526e5397772a107"
+    }
+  ]
+}

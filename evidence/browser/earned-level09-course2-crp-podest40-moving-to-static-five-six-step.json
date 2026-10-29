@@ -1,0 +1,277 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-course2-moving-to-static-five-six.json",
+  "section": "moving-to-static-five-six",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-podest40-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "podest40",
+        "tools/routes/level09-course2-moving-to-static-five-six.json",
+        "moving-to-static-five-six"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-podest40-moving-to-static-five-six-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-course2-moving-to-static-five-six.json",
+        "moving-to-static-five-six",
+        "podest40"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-podest40-moving-to-static-five-six-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-podest60-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-podest60-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-podest60-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-podest60-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-podest60-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "podest60"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-podest60-capture3.log"
+    }
+  ],
+  "podest40": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 22745,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 22745,
+      "state": {
+        "x": 3765.436279296875,
+        "y": 1856.0836181640625,
+        "z": -916.539306640625,
+        "yawUnits": 33368,
+        "animation": "stop",
+        "frame": 5.5,
+        "health": 20,
+        "coins": 435,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-podest40-moving-to-static-five-six-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 20,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 564.0628327556274,
+      "end": {
+        "tag": "end",
+        "tick": 23225,
+        "position": {
+          "x": 3567.330322265625,
+          "y": 2087.84912109375,
+          "z": -1404.470703125
+        },
+        "yaw": 27096,
+        "animation": "run",
+        "sourceAnimation": "run",
+        "sourceFrame": 3,
+        "targetFrame": 4,
+        "phase": {
+          "phase": 3,
+          "drawPhase": 2,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 12232,
+        "health": 20,
+        "coins": 436,
+        "lives": 3,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 17,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 5,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 46,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "SNOWMAN0",
+          "state": 1,
+          "position": {
+            "x": 3188.888916015625,
+            "y": 2102.13134765625,
+            "z": -869.151611328125
+          },
+          "distance": 655.5794597199554
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-moving-to-static-five-six-podest40-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 23230,
+      "mode": "paused",
+      "scene": "level.09",
+      "sampledScene": "level.09",
+      "state": {
+        "x": 3565.0009765625,
+        "y": 2087.84912109375,
+        "z": -1407.787109375,
+        "yawUnits": 27880,
+        "animation": "stop",
+        "frame": 4.75,
+        "health": 20,
+        "coins": 436,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 13778,
+        "suspended": false,
+        "checkpointTick": 1204
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 12232,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 16,
+        "backward": 0
+      },
+      "rootScale": 0.1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "podest60": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 23230,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 23230,
+      "state": {
+        "x": 3565.0009765625,
+        "y": 2087.84912109375,
+        "z": -1407.787109375,
+        "yawUnits": 27880,
+        "animation": "stop",
+        "frame": 4.75,
+        "health": 20,
+        "coins": 436,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

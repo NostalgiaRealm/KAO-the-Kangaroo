@@ -1,0 +1,15 @@
+[WebServer] (node:252923) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Cannot use({ trace }) in a describe group, because it forces a new worker.
+Make it top-level in the test file or put in the configuration file.
+
+   at vehicles.spec.js:18
+
+  16 |   // Tracing every API call makes feedback stale; the bounded observations,
+  17 |   // JS/network errors and terminal screenshot remain the evidence here.
+> 18 |   if(scene==='level.27')test.use({trace:'off'});
+     |                              ^
+  19 |   test(`${scene} controlled save fixture boards the original vehicle through keyboard movement`,async({page})=>{
+  20 |   await page.setViewportSize({width:640,height:480});
+  21 |   const errors=[],missing=[],approach=[];let boarded=false;page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push({url:r.url(),status:r.status()});});
+

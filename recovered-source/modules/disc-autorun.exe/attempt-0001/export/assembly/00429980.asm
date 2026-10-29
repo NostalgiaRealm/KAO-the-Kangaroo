@@ -1,0 +1,23 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00429980 FUN_00429980
+00429980	8b4a04	MOV ECX,dword ptr [EDX + 0x4]
+00429983	894804	MOV dword ptr [EAX + 0x4],ECX
+00429986	8b4a08	MOV ECX,dword ptr [EDX + 0x8]
+00429989	894808	MOV dword ptr [EAX + 0x8],ECX
+0042998c	8b4a0c	MOV ECX,dword ptr [EDX + 0xc]
+0042998f	89480c	MOV dword ptr [EAX + 0xc],ECX
+00429992	8b4a10	MOV ECX,dword ptr [EDX + 0x10]
+00429995	894810	MOV dword ptr [EAX + 0x10],ECX
+00429998	8b4a14	MOV ECX,dword ptr [EDX + 0x14]
+0042999b	894814	MOV dword ptr [EAX + 0x14],ECX
+0042999e	8b4a18	MOV ECX,dword ptr [EDX + 0x18]
+004299a1	894818	MOV dword ptr [EAX + 0x18],ECX
+004299a4	8b4a20	MOV ECX,dword ptr [EDX + 0x20]
+004299a7	894820	MOV dword ptr [EAX + 0x20],ECX
+004299aa	8b4a24	MOV ECX,dword ptr [EDX + 0x24]
+004299ad	894824	MOV dword ptr [EAX + 0x24],ECX
+004299b0	8b4a28	MOV ECX,dword ptr [EDX + 0x28]
+004299b3	894828	MOV dword ptr [EAX + 0x28],ECX
+004299b6	8b4a2c	MOV ECX,dword ptr [EDX + 0x2c]
+004299b9	89482c	MOV dword ptr [EAX + 0x2c],ECX
+004299bc	c3	RET

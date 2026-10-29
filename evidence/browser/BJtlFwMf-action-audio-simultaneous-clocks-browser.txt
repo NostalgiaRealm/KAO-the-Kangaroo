@@ -1,0 +1,32 @@
+[WebServer] (node:290785) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:290854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/player-action-audio.spec.js:8:1 › ordinary cube pushing and jumping produce the native action sounds (7.0s)
+
+
+  1) tests/browser/player-action-audio.spec.js:8:1 › ordinary cube pushing and jumping produce the native action sounds 
+
+    Error: pushing: simulation bound exceeded
+
+      78 |         if(row.state.health!==100||row.state.lives!==3)throw Error(`${label}: unexpected damage`);
+      79 |         if(done(row)){report[label]=row;return row;}
+    > 80 |         if(row.tick>start.tick+maxTicks)throw Error(`${label}: simulation bound exceeded`);
+         |                                               ^
+      81 |         await page.waitForTimeout(16);
+      82 |       }
+      83 |       throw Error(`${label}: wall-clock timeout`);
+        at observeUntil (/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js:80:47)
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js:88:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/player-action-audio-ordina-6bd4f-ce-the-native-action-sounds/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/player-action-audio-ordina-6bd4f-ce-the-native-action-sounds/error-context.md
+
+  1 failed
+    tests/browser/player-action-audio.spec.js:8:1 › ordinary cube pushing and jumping produce the native action sounds 

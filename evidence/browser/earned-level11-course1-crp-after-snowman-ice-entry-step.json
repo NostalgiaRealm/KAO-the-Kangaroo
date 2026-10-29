@@ -1,0 +1,262 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course1-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level11-ice-entry.json",
+  "section": "ice-entry",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course1-crp",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-after-snowman-ice-entry-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "after-snowman",
+        "tools/routes/level11-ice-entry.json",
+        "ice-entry"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-after-snowman-ice-entry-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course1-crp",
+        "tools/routes/level11-ice-entry.json",
+        "ice-entry",
+        "after-snowman"
+      ],
+      "exitCode": 1,
+      "log": "evidence/browser/level11-course1-crp-after-snowman-ice-entry-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course1-crp",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-before-ice-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course1-crp-before-ice-state",
+        "earned-level11-course1-crp",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-before-ice-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course1-crp",
+        "level11-course1-crp-before-ice-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-before-ice-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course1-crp",
+        "before-ice"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-before-ice-capture3.log"
+    }
+  ],
+  "after-snowman": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 2869,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 2869,
+      "state": {
+        "x": -425.634033203125,
+        "y": -357.7552490234375,
+        "z": -1733.50146484375,
+        "yawUnits": 35260,
+        "animation": "stop",
+        "frame": 8,
+        "health": 100,
+        "coins": 549,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course1-crp-after-snowman-ice-entry-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 120.27560934032844,
+      "end": {
+        "tag": "end",
+        "tick": 3939,
+        "position": {
+          "x": 428.06182861328125,
+          "y": -357.75628662109375,
+          "z": -1958.8631591796875
+        },
+        "yaw": 49372,
+        "animation": "stop",
+        "sourceAnimation": "stop",
+        "sourceFrame": 2,
+        "targetFrame": 3,
+        "phase": {
+          "phase": 3,
+          "drawPhase": 2,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 26610,
+        "health": 100,
+        "coins": 549,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 10,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 429,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 38,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "SNOWMAN4",
+          "state": 1,
+          "position": {
+            "x": -490.4591064453125,
+            "y": -357.75531005859375,
+            "z": -1527.5322265625
+          },
+          "distance": 1014.7546903431028
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course1-crp-ice-entry-after-snowman-continuous.json",
+    "success": false,
+    "reason": "health decreased",
+    "after": {
+      "tick": 3412,
+      "mode": "paused",
+      "scene": "level.11",
+      "state": {
+        "x": -109.79424285888672,
+        "y": -357.7544250488281,
+        "z": -1940.01611328125,
+        "yawUnits": 49372,
+        "animation": "fallback",
+        "frame": 2.75,
+        "health": 80,
+        "coins": 549,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 2228
+      }
+    }
+  },
+  "before-ice": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 3412,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 3412,
+      "state": {
+        "x": -109.79424285888672,
+        "y": -357.7544250488281,
+        "z": -1940.01611328125,
+        "yawUnits": 49372,
+        "animation": "fallback",
+        "frame": 2.75,
+        "health": 80,
+        "coins": 549,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route stopped; no automatic retry"
+}

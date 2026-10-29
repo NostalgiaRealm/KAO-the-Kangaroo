@@ -1,0 +1,178 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-course2-cave-run.json",
+  "section": "bonus-front-to-lower-cave-approach",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-pursuer-hit-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-cave-pursuer-hit-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-pursuer-hit-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-cave-pursuer-hit-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-pursuer-hit-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "cave-pursuer-hit"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-pursuer-hit-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "cave-pursuer-hit",
+        "tools/routes/level09-course2-cave-run.json",
+        "bonus-front-to-lower-cave-approach"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-pursuer-hit-bonus-front-to-lower-cave-approach-model.log"
+    }
+  ],
+  "cave-pursuer-hit": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 11879,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 11879,
+      "state": {
+        "x": -1290.547607421875,
+        "y": 395.6627197265625,
+        "z": 781.4218139648438,
+        "yawUnits": 22898,
+        "animation": "fallfrnt",
+        "frame": 6.5,
+        "health": 20,
+        "coins": 364,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-cave-pursuer-hit-bonus-front-to-lower-cave-approach-CRP2wjzP.json",
+    "result": {
+      "ok": false,
+      "stopReason": "damage",
+      "minimumHealth": 0,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 113.53654425171422,
+      "end": {
+        "tag": "end",
+        "tick": 12394,
+        "position": {
+          "x": -1299.3841552734375,
+          "y": 405.5491027832031,
+          "z": 701.6550903320312
+        },
+        "yaw": 32306,
+        "animation": "run",
+        "sourceAnimation": "stop",
+        "sourceFrame": 12,
+        "targetFrame": 3,
+        "phase": {
+          "phase": 2,
+          "drawPhase": 1,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 253732,
+        "health": 0,
+        "coins": 364,
+        "lives": 2,
+        "gloves": 1,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 16,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 623,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 797,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 0.7,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN3",
+          "state": 1,
+          "position": {
+            "x": -1410.7896728515625,
+            "y": 393.3548278808594,
+            "z": 862.6471557617188
+          },
+          "distance": 195.7795558227843
+        }
+      }
+    }
+  },
+  "result": "Prediction rejected; actual pause unchanged"
+}

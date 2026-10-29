@@ -1,0 +1,50 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "renderer": {
+    "source": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/rdx6f.dll",
+    "sha256": "7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f",
+    "queryInterface": "10004a10",
+    "exportTable": "1001e2b0",
+    "stateEntryOffset": 128,
+    "stateThunk": "10001041",
+    "stateFunction": "10005760",
+    "disassembly": "evidence/assets-render-state-rdx6.asm",
+    "states": {
+      "1": "D3DRENDERSTATE_ZWRITEENABLE=14",
+      "5:0": "alpha blending disabled, source ONE, destination ZERO",
+      "5:1": "alpha blending enabled, source ONE, destination ONE, hardware fog disabled",
+      "5:2": "alpha blending enabled, source SRCALPHA, destination INVSRCALPHA",
+      "5:3": "alpha blending enabled, source ZERO, destination SRCCOLOR"
+    }
+  },
+  "class10": {
+    "create": "0047d430",
+    "geometry": "two world-space ribbons; second normal from first ribbon edge and next unjittered point",
+    "update": "0047dcc0",
+    "batch": "00477270",
+    "draw": "00497900",
+    "textureLoad": "00492d00",
+    "texture": "particle/cross/ring1.bmp",
+    "textureUrl": "/assets/images/particle/cross/ring1.bmp.png",
+    "segments": "1..63 renderer range; native constructor may enforce more restrictive bounds",
+    "width": "16 + shared jitterWidth[i]",
+    "endpointFactor": 0.30000001192092896,
+    "jitterY": "random()*45-25, applied only to interior centers",
+    "jitterWidth": "random()*16-8",
+    "jitterClock": "64 Y values then 64 width values generated AFTER particle updates; geometry consumes prior tables",
+    "vertexColor": "RGBffffff remaps to646eff; alpha forced100",
+    "uv": "source byte corners0/255 multiplied by1/256, image repeated per segment",
+    "blend": "ONE+ONE additive; source alpha100 is stored but does not attenuate RGB",
+    "depthWrite": false,
+    "depthTest": true,
+    "twoSided": true,
+    "fog": false
+  },
+  "runtime": "src/electricity-visuals.js",
+  "validation": "five source-derived geometry/material tests; native rendered beam capture comparison remains unperformed",
+  "limits": [
+    "JavaScript float32 stores do not emulate extended x87 intermediates.",
+    "GPU texture filtering and RGB framebuffer precision differ from the original 16-bit D3D target.",
+    "Geometry updates must receive prior jitter tables and the captured pre-follow endpoint from the caller."
+  ]
+}

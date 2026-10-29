@@ -1,0 +1,9 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00426ca8 reviewed_launcher_00426ca8
+00426ca8	53	PUSH EBX
+00426ca9	66837a0600	CMP word ptr [EDX + 0x6],0x0
+00426cae	7509	JNZ 0x00426cb9
+00426cb0	66bbecff	MOV BX,0xffec
+00426cb4	e867c3fdff	CALL 0x00403020
+00426cb9	5b	POP EBX
+00426cba	c3	RET

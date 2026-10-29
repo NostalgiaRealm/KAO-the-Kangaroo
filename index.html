@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:,">
+  <title>KAO the Kangaroo</title>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="display-gamma" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="1" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="1" offset="0"/></feComponentTransfer></filter></defs></svg>
+  <main id="game" aria-label="KAO the Kangaroo">
+    <div id="stage"><canvas id="view" aria-label="Game view" tabindex="0"></canvas></div>
+    <canvas id="inventory-hud" role="img" aria-label="Inventory" hidden></canvas>
+    <div id="fade" hidden></div>
+    <section id="splash" hidden aria-label="Titus"><img alt="Titus"></section>
+    <video id="movie" playsinline preload="auto" hidden></video>
+    <div id="movie-skip" hidden>
+      <button id="movie-skip-button" type="button" aria-describedby="movie-skip-hint" aria-keyshortcuts="E">Skip</button>
+      <progress id="movie-skip-progress" max="1500" value="0" aria-label="Hold to skip progress"></progress>
+      <span id="movie-skip-hint">Hold E or the button for 1.5 seconds</span>
+    </div>
+    <section id="gate" class="panel centered" hidden aria-label="Startup error">
+      <img class="logo" src="./assets/images/misc/menu/denis_eu.tga.png" alt="KAO the Kangaroo">
+      <p>Unable to start the game.</p>
+      <button id="retry-start">Retry</button>
+    </section>
+    <section id="loading" hidden aria-live="polite"><canvas id="loading-art" width="640" height="480" aria-hidden="true"></canvas><p id="loading-text" class="visually-hidden">LOADING</p></section>
+    <nav id="menu" aria-label="Main menu" hidden>
+      <img class="logo" src="./assets/images/misc/menu/denis_eu.tga.png" alt="KAO the Kangaroo">
+      <div class="menu-items">
+        <button data-menu="continue" disabled title="No saved game">CONTINUE</button><button data-menu="new">NEW GAME</button>
+        <button data-menu="load" disabled title="No saved game slots">LOAD GAME</button><button data-menu="options">OPTIONS</button>
+        <button data-menu="credits">CREDITS</button><button data-menu="exit" disabled title="Close this browser tab to exit">EXIT</button>
+      </div>
+    </nav>
+    <section id="credits" aria-label="Original credits" hidden></section>
+    <div id="status" role="status"></div>
+    <div id="hud" hidden><span id="level-name"></span><button id="pause-button" aria-label="Pause">Ⅱ</button></div>
+    <section id="world-map" aria-label="World map" hidden>
+      <div class="map-art"><canvas width="640" height="480" aria-label="Original world map"></canvas><div class="map-regions"></div></div>
+      <p class="map-description" aria-live="polite"></p>
+      <div class="map-actions"><button data-map="menu">Menu</button></div>
+    </section>
+    <section id="pause" class="panel centered" hidden>
+      <h1>PAUSED</h1><button id="resume">Continue</button><button id="back-map">Back to map</button><button id="load-slot" hidden>Load game</button><button id="save-slot" hidden>Save game</button><button id="pause-settings">Options</button><button id="back-menu">Main menu</button>
+    </section>
+    <dialog id="save-slots" class="original-submenu" aria-label="Save slots"></dialog>
+    <dialog id="frontend-options" class="original-submenu" aria-label="Options"></dialog>
+    <dialog id="options" class="panel">
+      <h1>OPTIONS</h1>
+      <form id="settings-form">
+        <label>Resolution <select name="resolution" id="resolution"></select></label>
+        <label>Render scale <input name="renderScale" type="range" min="25" max="200" step="5"><output id="scale-value"></output></label>
+        <p id="render-dimensions" class="small" aria-live="polite"></p>
+        <label>Master volume <input name="masterVolume" type="range" min="0" max="1" step="0.01"></label>
+        <label>Music volume <input name="musicVolume" type="range" min="0" max="1" step="0.01"></label>
+        <label>Sound volume <input name="effectsVolume" type="range" min="0" max="1" step="0.01"></label>
+        <label>Video volume <input name="videoVolume" type="range" min="0" max="1" step="0.01"></label>
+        <label>Touch controls <select name="touch"><option value="auto">Auto</option><option value="on">Always on</option><option value="off">Off</option></select></label>
+        <label>Controller deadzone <input name="deadzone" type="range" min="0.05" max="0.7" step="0.05"></label>
+        <details><summary>Customize controls</summary><p class="small">Select a key binding, then press a key. Original directional controls are preserved.</p><div id="bindings"></div><button type="button" id="restore-bindings">Restore keys</button></details>
+        <p id="storage-error" role="alert"></p>
+        <button type="submit">Save options</button><button type="button" id="close-options">Back</button>
+      </form>
+    </dialog>
+    <dialog id="message" class="panel"><h1 id="message-title"></h1><p id="message-body"></p><button id="close-message">Back</button></dialog>
+    <dialog id="difficulty" aria-label="New game difficulty"><button data-difficulty="easy">EASY</button><button data-difficulty="normal">NORMAL</button><button data-difficulty="hard">HARD</button><button id="cancel-difficulty">Back</button></dialog>
+    <aside id="inspection" class="panel" hidden>
+      <h2>Asset inspection</h2><p class="small">Direct scene loading does not unlock or verify campaign progression.</p>
+      <label>Original scene <select id="scene-list"></select></label><button id="load-scene">Inspect scene</button><button id="replay-intro">Replay intro</button>
+      <p class="small">Drag to orbit; wheel to zoom. This camera is for inspection.</p><p id="scene-details" class="small"></p>
+    </aside>
+    <div id="touch" hidden aria-label="Touch controls">
+      <div id="touch-move" class="touch-control" role="group" data-stick-actions="forward backward turnLeft turnRight" aria-label="Move: up runs, down walks back, left and right turn; aims the camera while Look is held"><span class="touch-move-knob" aria-hidden="true"></span></div>
+      <div class="touch-left-extra"><button data-action="turnAround" aria-label="Turn around">180°</button></div>
+      <div class="touch-utility">
+        <button data-action="strafeLeft" aria-label="Step left">◀ Step</button><button data-action="strafeRight" aria-label="Step right">Step ▶</button>
+        <button data-action="look" aria-label="Look (hold, aim with the stick)">Look</button><button data-action="cameraHome" aria-label="Reset camera (hold for close view)">Camera</button><button data-action="checkpoint" aria-label="Drop checkpoint">Flag</button>
+      </div>
+      <div class="touch-actions">
+        <button data-action="tail" class="touch-tail" aria-label="Hit with tail">Tail</button><button data-action="glove" class="touch-glove" aria-label="Throw glove">Glove</button>
+        <button data-action="punch" class="touch-punch" aria-label="Punch">Punch</button><button data-action="jump" class="touch-jump" aria-label="Jump (hold for height)">Jump</button>
+      </div>
+    </div>
+    <footer><button id="browser-options">Browser settings</button><button id="fullscreen">Fullscreen</button></footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

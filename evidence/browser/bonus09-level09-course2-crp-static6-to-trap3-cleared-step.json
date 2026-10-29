@@ -1,0 +1,383 @@
+{
+  "scope": "Predict one Bonus09 section from an actual pause, then use ordinary keys.\n\nNo browser creation, runtime restoration, storage writes or automatic retry.\nHistorical route templates are copied with explicit current-context provenance.\n",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "template": "tools/routes/bonus09-earned-static6-trap3-pickup-quarter.json",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "bonus.09"
+      ],
+      "log": "evidence/browser/bonus09-level09-course2-crp-static6-reuse-handle.log",
+      "exitCode": 0
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_bonus09_collection.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "evidence/browser/bonus09-level09-course2-crp-static6-to-trap3-cleared-route.json",
+        "course2-crp-static6-to-trap3-cleared",
+        "2",
+        "evidence/browser/bonus09-level09-course2-crp-static6-context.json",
+        "evidence/browser/bonus09-level09-course2-crp-static6-state.json",
+        "evidence/browser/bonus09-level09-course2-crp-static6-planning-state.json"
+      ],
+      "log": "evidence/browser/bonus09-level09-course2-crp-static6-to-trap3-cleared-model.log",
+      "exitCode": 0
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "evidence/browser/bonus09-level09-course2-crp-static6-to-trap3-cleared-route.json",
+        "collection",
+        "static6-to-trap3-cleared"
+      ],
+      "log": "evidence/browser/bonus09-level09-course2-crp-static6-to-trap3-cleared-live.log",
+      "exitCode": 0
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "bonus.09"
+      ],
+      "log": "evidence/browser/bonus09-level09-course2-crp-trap3-cleared-handle.log",
+      "exitCode": 0
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "bonus09-level09-course2-crp-trap3-cleared-state",
+        "earned-level09-course2-crp",
+        "[-8000,8000,-8000,8000]"
+      ],
+      "log": "evidence/browser/bonus09-level09-course2-crp-trap3-cleared-capture0.log",
+      "exitCode": 0
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "bonus09-level09-course2-crp-trap3-cleared-planning-state"
+      ],
+      "log": "evidence/browser/bonus09-level09-course2-crp-trap3-cleared-capture1.log",
+      "exitCode": 0
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_bonus09_context.mjs",
+        "earned-level09-course2-crp",
+        "trap3-cleared"
+      ],
+      "log": "evidence/browser/bonus09-level09-course2-crp-trap3-cleared-capture2.log",
+      "exitCode": 0
+    }
+  ],
+  "static6": {
+    "tick": 2057,
+    "state": {
+      "x": -4407.19189453125,
+      "y": 0,
+      "z": 697.1990356445312,
+      "yawUnits": 31214,
+      "animation": "stop",
+      "frame": 14,
+      "health": 20,
+      "coins": 372,
+      "gloves": 0,
+      "lives": 2,
+      "checkpoints": 0,
+      "deathTicks": 0,
+      "fallTicks": 0
+    },
+    "context": "evidence/browser/bonus09-level09-course2-crp-static6-context.json"
+  },
+  "model": {
+    "path": "evidence/browser/bonus09-collection-course2-crp-static6-to-trap3-cleared-CRP2wjzP.json",
+    "result": {
+      "ok": false,
+      "boundedPrefixComplete": true,
+      "stopReason": "audited prefix endpoint",
+      "terminal": null,
+      "minimumHealth": 20,
+      "maximumFall": 0,
+      "elapsedWallMilliseconds": 265.76523799999995,
+      "collected": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "missing": [
+        0,
+        1,
+        2,
+        3,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "end": {
+        "tag": "end",
+        "tick": 2412,
+        "position": {
+          "x": -4442.14501953125,
+          "y": 2.8409135341644287,
+          "z": 260.1980285644531
+        },
+        "yaw": 35381,
+        "animation": "stop",
+        "sourceAnimation": "edgeup",
+        "sourceFrame": 18,
+        "targetFrame": 0,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 67386,
+        "health": 20,
+        "coins": 374,
+        "lives": 2,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 10,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 0,
+          "stationaryJump": 0,
+          "previousGrounded": 0,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 51,
+          "groundFrames": 0,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 3,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "rootScale": 1,
+        "collected": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "camera": {
+          "config": {
+            "distance": 200,
+            "target": 60,
+            "origin": 200,
+            "angle": 0,
+            "lookOrigin": 80,
+            "lookDisabled": false
+          },
+          "follow": true,
+          "targetHeight": 60,
+          "originHeight": 200,
+          "distance": 200,
+          "configAngle": 0,
+          "currentAngle": 0,
+          "desiredYaw": 62923,
+          "forcedFollowTicks": 0,
+          "forceHome": false,
+          "failTicks": 0,
+          "currentYaw": 62923,
+          "currentHeight": 202.84091186523438,
+          "currentDistance": 228,
+          "endpoint": {
+            "x": -4498.73095703125,
+            "y": 202.84091186523438,
+            "z": -481.0645446777344
+          },
+          "smooth": {
+            "x": -4501.35009765625,
+            "y": 211.10084533691406,
+            "z": -495.6239318847656
+          },
+          "smoothYaw": 62924,
+          "target": {
+            "x": -4442.14501953125,
+            "y": 62.840911865234375,
+            "z": -260.1980285644531
+          },
+          "endpointYaw": 62920,
+          "originBase": {
+            "x": -4442.14501953125,
+            "y": 202.84091186523438,
+            "z": -260.1980285644531
+          },
+          "scripted": {
+            "active": null,
+            "time": 0,
+            "point": [
+              0,
+              0,
+              0
+            ],
+            "distance": 0
+          }
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-collection-static6-to-trap3-cleared-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 2542,
+      "mode": "paused",
+      "scene": "bonus.09",
+      "sampledScene": "bonus.09",
+      "state": {
+        "x": -4443.8935546875,
+        "y": 0.805694580078125,
+        "z": 259.8115539550781,
+        "yawUnits": 11077,
+        "animation": "run",
+        "frame": 9.25,
+        "health": 20,
+        "coins": 374,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 2,
+        "drawPhase": 1,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 0
+      },
+      "animation": "run",
+      "grounded": true,
+      "groundObject": 67386,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 3,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "trap3-cleared": {
+    "tick": 2542,
+    "state": {
+      "x": -4443.8935546875,
+      "y": 0.805694580078125,
+      "z": 259.8115539550781,
+      "yawUnits": 11077,
+      "animation": "run",
+      "frame": 9.25,
+      "health": 20,
+      "coins": 374,
+      "gloves": 0,
+      "lives": 2,
+      "checkpoints": 0,
+      "deathTicks": 0,
+      "fallTicks": 0
+    },
+    "context": "evidence/browser/bonus09-level09-course2-crp-trap3-cleared-context.json"
+  },
+  "missingRequiredCoins": [],
+  "result": "Observed route and requested pickups passed"
+}

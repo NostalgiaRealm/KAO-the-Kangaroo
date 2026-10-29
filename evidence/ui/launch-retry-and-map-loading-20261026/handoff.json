@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "createdAt": "2026-10-26T20:53:23.709404+00:00",
+  "status": "Three source-review findings corrected within parent-authorized PD034 scope; five focused checks pass. Main released for parent build/browser validation.",
+  "inputs": {
+    "evidence/ui/launch-retry-and-map-loading-20261026/after/index.html": "665e105dcc8c89488b4019ab3135cb6d2c99da94e2b4afbcea59c4a6892e51b2",
+    "evidence/ui/launch-retry-and-map-loading-20261026/after/src/main.js": "279a9c360ca4288cc98c52c78112ab442f880281d07d905d5115fbe827889a26",
+    "evidence/ui/launch-retry-and-map-loading-20261026/after/src/world-map.js": "4fd599bd981d555d3b6434e4296bcf13eedbe29a9e3cf7899f6a1a6ca90dd811",
+    "evidence/ui/launch-retry-and-map-loading-20261026/after/tests/launch-retry-lifecycle.test.js": "6a1dd75b46aa4fe6bea2e13f4214dd4781a8348f6ad2a7b2da256b5a033d2221",
+    "evidence/ui/launch-retry-and-map-loading-20261026/before/index.html": "665e105dcc8c89488b4019ab3135cb6d2c99da94e2b4afbcea59c4a6892e51b2",
+    "evidence/ui/launch-retry-and-map-loading-20261026/before/src/frontend-menus.js": "aa9e1db756b362d505a6ef0cf1d8363413fa912bfa46263b2781d4b5fedc7206",
+    "evidence/ui/launch-retry-and-map-loading-20261026/before/src/game/campaign.js": "68fa6b691547f9066f3e36aab92e60221c94f840af87371f981c6cd690cc07c8",
+    "evidence/ui/launch-retry-and-map-loading-20261026/before/src/main.js": "e2078123d25b2bd6acc2e70776d21f693ce7249b4919fff08c45b3680dbc457a",
+    "evidence/ui/launch-retry-and-map-loading-20261026/before/src/platform/input.js": "23df7dacd66e4d50d63e453261f895614a67938eeee88c5e006027a6c3f5affe",
+    "evidence/ui/launch-retry-and-map-loading-20261026/before/src/platform/menu-input.js": "b4e5e1e741a4296fe7ad7ddbfbe84a584080a3fd07a716f0482a8c27a570b873",
+    "evidence/ui/launch-retry-and-map-loading-20261026/before/src/startup-ui.js": "d8b79a7421838b3b90365792aabc7c9fc7a9e540225a9153647efc4f1ae3066e",
+    "evidence/ui/launch-retry-and-map-loading-20261026/before/src/world-map.js": "4fd599bd981d555d3b6434e4296bcf13eedbe29a9e3cf7899f6a1a6ca90dd811",
+    "evidence/ui/launch-retry-and-map-loading-20261026/focused-run-attempt-a.json": "239ba2c4809d25b049379d3fbda330018aac33edbae7dd00e747bf6948deea38",
+    "evidence/ui/launch-retry-and-map-loading-20261026/focused-tests-attempt-a.txt": "47a3497f7eca319e8b9cdda76e7aa7dfa5e488b576330584ce44403c1a94ff0e",
+    "evidence/ui/launch-retry-and-map-loading-20261026/source.patch": "bb95cfca957eadf341cc426002826e080a8ab20c75589ec2eef92e05c677d35d"
+  },
+  "currentSources": {
+    "src/main.js": "279a9c360ca4288cc98c52c78112ab442f880281d07d905d5115fbe827889a26",
+    "index.html": "665e105dcc8c89488b4019ab3135cb6d2c99da94e2b4afbcea59c4a6892e51b2",
+    "src/world-map.js": "4fd599bd981d555d3b6434e4296bcf13eedbe29a9e3cf7899f6a1a6ca90dd811",
+    "tests/launch-retry-lifecycle.test.js": "6a1dd75b46aa4fe6bea2e13f4214dd4781a8348f6ad2a7b2da256b5a033d2221"
+  },
+  "productEdits": [
+    "src/main.js"
+  ],
+  "changes": [
+    "Publish originalFont only after successful glyph loading, so failed load leaves retry initialization eligible.",
+    "Use frontendReady for successful asset/audio/listener completion; keep and reload allocated menu views on asynchronous failure without duplicate DOM or handlers.",
+    "Consume worldmap menu input while loading or campaign.active; prevents active campaign selection exceptions and map pause during level load."
+  ],
+  "unchangedReview": {
+    "duplicateStart": "bootStarted guards start synchronously before first await; WorldMapView.activating spans awaited level launch.",
+    "previewGuards": "select callback rejects non-worldmap, dialog, transition or loading before mutation; show remains passive and focusSelected is explicit.",
+    "focus": "openWorldMap focuses after showMode; directional navigation focuses only after an action, native Enter/Space button activation is not forwarded twice.",
+    "levelOutcome": "startSelectedLevel awaits loadEntry and returns playing or false; no campaign save or progression logic changed.",
+    "markup": "Retry only appears on error; no initial Begin or map Start level control."
+  },
+  "checks": {
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "attempts": 1,
+    "durationMilliseconds": 41.368408,
+    "scope": "Actual source function extraction; asynchronous font/image/audio failures, duplicate start while pending, listener/DOM ownership, worldmap loading/active guard including frame pause fallthrough.",
+    "sourceStableDuringRun": true
+  },
+  "limits": [
+    "No browser/native/gameplay/full-suite execution. Parent owns final integrated browser checks.",
+    "Controlled asynchronous load failures are covered; arbitrary synchronous DOM constructor exceptions are not claimed recoverable.",
+    "Startup media helper, audio unlock and native pixel/audio behavior are outside these focused checks."
+  ],
+  "provenance": "Earlier read-only snapshot main SHA23317234\u2026 precedes root movie-click status fix. Exact pre-edit main SHAe2078123d25b2bd6acc2e70776d21f693ce7249b4919fff08c45b3680dbc457a is preserved here, including that root fix."
+}

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "proposal": "PD021",
+  "status": "implemented_focused_checks_passed_independent_final_review_pending",
+  "productFiles": [
+    "src/map-floor-query.js",
+    "src/game/collision.js"
+  ],
+  "scope": "Static source-map floor containment/height only, selected by explicit valid source polygon/plane/type metadata. Prior PD019 ordinary proxy branch and all other-owner/malformed fallback remain separate.",
+  "originalComparison": {
+    "faces": 24,
+    "queries": 300,
+    "accepted": 223,
+    "helperAdmissionsAndAcceptedHeightBitsExact": true,
+    "actualStaticAdapterAdmissionsAndAcceptedHeightBitsExact": true,
+    "sampledNegativeNormalFaces": 0,
+    "adapterBoundary": "Real static TriangleWorld constructor and floorAt; nearby is restricted to the admitted source face, matching the retained native per-face probe.",
+    "inputs": "Controlled float32 positions and maximum; production query setup unchanged."
+  },
+  "sequence": {
+    "stableBaselineAfterPD020Review": {
+      "path": "evidence/native/PD021-before-integration-20261026/src/game/collision.js",
+      "sha256": "fcb0a761fb0b8c20fa09fa28d2cdb87382f0f4be683c986010a52a9abec78852"
+    },
+    "pd020FinalReview": {
+      "path": "evidence/native/PD020-independent-final-review-20261026.json",
+      "sha256": "1f1baf2bd7bccb05371782627114902fe4cd213d9709c73227de06b478e4701b"
+    },
+    "earlierProposalConsumer": "Intermediate/unvalidated-at-registration snapshot kept with its original label, even though final PD020 bytes match.",
+    "originalComparisonConsumer": "Historical PD019 snapshot c484dbdf2e4570735dacc760c9bf5f36d3c5405d2a7066ca39dedb312e790694 is preserved; diagnostic not rerun."
+  },
+  "validation": [
+    {
+      "path": "evidence/native/PD021-helper-tests-20261026.txt",
+      "passed": 2,
+      "failed": 0,
+      "durationMs": 108.504959,
+      "scope": "Original300-query helper/223 accepted bits and explicit source metadata eligibility."
+    },
+    {
+      "path": "evidence/native/PD021-integration-tests-20261026.txt",
+      "passed": 4,
+      "failed": 0,
+      "durationMs": 93.706947,
+      "scope": "Actual static items/floorAt300 queries, unchanged ineligible fallback, caller/synthetic downward controls, ranking and owner policy."
+    },
+    {
+      "path": "evidence/native/PD021-proxy-isolation-tests-20261026.txt",
+      "passed": 1,
+      "failed": 0,
+      "durationMs": 90.940245,
+      "scope": "Existing PD019 marked proxy adapter2216-query check; ordinary proxy path remains isolated."
+    },
+    {
+      "path": "evidence/native/PD021-floor-fallback-tests-20261026.txt",
+      "passed": 2,
+      "failed": 0,
+      "durationMs": 64.493811,
+      "scope": "Existing moving-floor carry and generic source-plane/one-sided/two-sided fallback checks."
+    }
+  ],
+  "uniqueFocusedTestsPassed": 9,
+  "initialFailures": [],
+  "limitations": [
+    "No owner broadphase, complete native dispatcher, competing-source-face ranking or live contact validation.",
+    "All original sampled faces are upward; the reversed/two-sided test is synthetic and explicitly labeled.",
+    "No moving/pushable/vehicle/proxy arithmetic generalization, grid/face-box/owner-box change, rendering change or source metadata rewrite.",
+    "No new native run, full test suite, build, browser, Wine or campaign run. Root owns later independent review and combined runtime validation."
+  ],
+  "files": {
+    "docs/native-map-floor-query-precision.md": "102b5946ca247905238617b22d457175765cf277a57c64444fa6a39ae84d15e6",
+    "evidence/native/PD019-source-snapshot-20261026/src/game/collision.js": "c484dbdf2e4570735dacc760c9bf5f36d3c5405d2a7066ca39dedb312e790694",
+    "evidence/native/PD020-implementation-handoff-20261026.json": "81c965da6a1549e19bc9b8cd228b1260f9d9b7745d5e48d021be52665cb26562",
+    "evidence/native/PD020-independent-final-review-20261026.json": "1f1baf2bd7bccb05371782627114902fe4cd213d9709c73227de06b478e4701b",
+    "evidence/native/PD021-before-integration-20261026/receipt.json": "d0c66d528933f1cf7a5eed088d61dca265d452d64a7e089c1fb187942865884b",
+    "evidence/native/PD021-before-integration-20261026/src/game/collision.js": "fcb0a761fb0b8c20fa09fa28d2cdb87382f0f4be683c986010a52a9abec78852",
+    "evidence/native/PD021-collision-delta-20261026.diff": "619234d20f80cf590fdb644d0b39f8d0a41118348b2392ec36a33551be1d1c20",
+    "evidence/native/PD021-floor-fallback-tests-20261026.txt": "1dbb735a0b9a6011889fcc45baf48a8510f95f0b1b11c262a1a1edb568302873",
+    "evidence/native/PD021-helper-before-20261026.json": "03fb72828d733d6cdc2e9b9dffe4e9cddefacd1dbf0246fdcb0b984f9945c1cf",
+    "evidence/native/PD021-helper-tests-20261026.txt": "00c809f3df79563e7a7340965cdb4860be018baf2d92a7720944d355d9ee3e40",
+    "evidence/native/PD021-independent-probe-review-20261026.json": "52b50ce9207acb60eedb5d5e7bf6fa79be91dc83f648bcd7931ff8469bc93d13",
+    "evidence/native/PD021-integration-tests-20261026.txt": "845bb44289fc7a5822f3d09af9e94be54e29b75808fcf60d233adec4c6dce50e",
+    "evidence/native/PD021-map-floor-proposal-20261026.json": "10f45f58dc841f37057b28dea482d588b76cca3f3e66c60487dd913bccc80eb7",
+    "evidence/native/PD021-proposal-before-20261026.md": "68f6a9427a65e1d1bc7399175b208406d1e65dbf8753b5e6a21bac5d0dc708da",
+    "evidence/native/PD021-proposal-consumer-snapshot-20261026.js": "fcb0a761fb0b8c20fa09fa28d2cdb87382f0f4be683c986010a52a9abec78852",
+    "evidence/native/PD021-proposal-consumer-snapshot-20261026.json": "e6512c6e2b77c7640ad4e8e38f551980b4a797aac31360c30c9e1dc7e4a1ad0f",
+    "evidence/native/PD021-proxy-isolation-tests-20261026.txt": "7705c0e4e78b54af4fb3a3c062a45d1704a22102df87640ccccb4f12bb49fd5b",
+    "evidence/native/PD021-source-snapshot-20261026/docs/native-map-floor-query-precision.md": "102b5946ca247905238617b22d457175765cf277a57c64444fa6a39ae84d15e6",
+    "evidence/native/PD021-source-snapshot-20261026/src/game/collision.js": "1dae485bae278b72f63966bd8ece1d7f2351fb0eeaf869b8a620d9650bf27e2e",
+    "evidence/native/PD021-source-snapshot-20261026/src/map-floor-query.js": "1165deac334eb9cbebbce64a017af297b9af95be91bd01a08f9085dfc35831f1",
+    "evidence/native/PD021-source-snapshot-20261026/tests/map-floor-query.test.js": "fd4ef03465cbeea03489ae3963a8cf711100a71b16fe6512a759f8cf4c660e6d",
+    "evidence/native/map-floor-queries-comparison-20261026.json": "39f0c7c93825b60caf6c1c0e048acba8e7fd7f3b872f811a9f0e189752faaecd",
+    "evidence/native/map-floor-queries-original-20261026.json": "d9a2d815da1e759a906c2c0a628711ab3663fe0825fd46fbe2a4dcd38c5157dd",
+    "extracted/world/level.01/map-win.bin": "b6e0f07d9d5688bd33ef80d9041f1d3bf31165e802f7f5dd8260e1b6ee0273b2",
+    "extracted/world/level.08/map-win.bin": "30982fa202ecf92b23035be03674b82cb6d6c80c2b095b4b114c2d2fd9b73534",
+    "public/assets/scenes/level.01.json": "2a2f9439598f8bdea83693cfe1495ecb8bdb9f723d1c486816cb6ecbb8ba786c",
+    "public/assets/scenes/level.08.json": "2914a7efcef76df6563cae6b25efb801822dbc80315f7834a46ccb986a5c3d00",
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444990.asm": "a4e7075a87ad09234eabf3cd6decfae6700d01c85b87470e93cb7affd3fb485a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444b50.asm": "805d04c004def45d952ddb0bd93a536b47a7a2c5e3ce4abf3ee09f921c3fe280",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444e90.asm": "89c0f1eab9a8131f3b0fe375cb21c88a24ccf83b73f8b5769cecfffc180bae37",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444990.c": "ee31d93e7aac205dd01efa50555e33ea4fb39a7d57f58a5e7fa5075f270c8c40",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444b50.c": "d64797c6b460a00974526b514197e3de9cbf4707399f320b873d2cc64737c07b",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444e90.c": "26ae2f63006e334d26d4e9f47706ca51dda32aac5fa11da63331b8031048e9bb",
+    "src/game/collision.js": "1dae485bae278b72f63966bd8ece1d7f2351fb0eeaf869b8a620d9650bf27e2e",
+    "src/map-floor-query.js": "1165deac334eb9cbebbce64a017af297b9af95be91bd01a08f9085dfc35831f1",
+    "tests/collision.test.js": "3d06aed9d5b18399dc7e32f54b84e30996bcb9bacd78fe5c8e7aeff4040182b2",
+    "tests/map-floor-query.test.js": "fd4ef03465cbeea03489ae3963a8cf711100a71b16fe6512a759f8cf4c660e6d",
+    "tests/proxy-floor-query.test.js": "e8758a409b5196a4010a24203a2c21f505479e901df0a94ae0b9207da9694511",
+    "tools/compare_map_floor_queries.mjs": "5094643acf08f195c304ba85fd32621a4337ce440eb35a138757a2929bf83892",
+    "tools/kao_formats.py": "617f77b7dcbc9aa57f4fef89b4a92827ecb7ebd34acbad52f274bae0ab856a23",
+    "tools/native/emulate_particle_scheduler.py": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a",
+    "tools/native/review_map_floor_queries.py": "05a0a6094ed5e2106c588ade263f07668e5bc0e8c6a96352e216ae120719a38f"
+  }
+}

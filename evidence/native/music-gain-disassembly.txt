@@ -1,0 +1,46 @@
+
+/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004070e0 <.text+0x60e0>:
+  4070e0:	a1 78 cf 5c 00       	mov    eax,ds:0x5ccf78
+  4070e5:	56                   	push   esi
+  4070e6:	85 c0                	test   eax,eax
+  4070e8:	74 60                	je     0x40714a
+  4070ea:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  4070ee:	dc 2d 70 70 4c 00    	fsubr  QWORD PTR ds:0x4c7070
+  4070f4:	d9 ed                	fldln2
+  4070f6:	d9 c9                	fxch   st(1)
+  4070f8:	d9 f1                	fyl2x
+  4070fa:	dc 0d 60 70 4c 00    	fmul   QWORD PTR ds:0x4c7060
+  407100:	d9 ea                	fldl2e
+  407102:	de c9                	fmulp  st(1),st
+  407104:	d9 c0                	fld    st(0)
+  407106:	d9 fc                	frndint
+  407108:	d9 c9                	fxch   st(1)
+  40710a:	d8 e1                	fsub   st,st(1)
+  40710c:	d9 f0                	f2xm1
+  40710e:	d9 e8                	fld1
+  407110:	de c1                	faddp  st(1),st
+  407112:	d9 fd                	fscale
+  407114:	dd d9                	fstp   st(1)
+  407116:	dc 0d 50 70 4c 00    	fmul   QWORD PTR ds:0x4c7050
+  40711c:	d9 15 d0 bd 50 00    	fst    DWORD PTR ds:0x50bdd0
+  407122:	e8 19 bf 0a 00       	call   0x4b3040
+  407127:	8b f0                	mov    esi,eax
+  407129:	a1 c8 bd 50 00       	mov    eax,ds:0x50bdc8
+  40712e:	56                   	push   esi
+  40712f:	50                   	push   eax
+  407130:	8b 08                	mov    ecx,DWORD PTR [eax]
+  407132:	ff 51 3c             	call   DWORD PTR [ecx+0x3c]
+  407135:	83 3d 7c cf 5c 00 02 	cmp    DWORD PTR ds:0x5ccf7c,0x2
+  40713c:	75 0c                	jne    0x40714a
+  40713e:	a1 94 4c 4e 00       	mov    eax,ds:0x4e4c94
+  407143:	56                   	push   esi
+  407144:	50                   	push   eax
+  407145:	8b 10                	mov    edx,DWORD PTR [eax]
+  407147:	ff 52 3c             	call   DWORD PTR [edx+0x3c]
+  40714a:	5e                   	pop    esi
+  40714b:	c3                   	ret

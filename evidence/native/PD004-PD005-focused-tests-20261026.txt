@@ -1,0 +1,81 @@
+✔ 120 original414840 executions match command alpha truncation, masks and culling mode decisions (2.730353ms)
+✔ forced two-sided model state overrides winding without changing authored defaults or other draw state (1.895148ms)
+✔ all303 shipped model command ranges match the inventory and loader alpha exception (390.087778ms)
+✔ ordinary character split preserves boss4 opaque body and76alpha double-sided commands; fading actor moves all to pass1 (2.479315ms)
+✔ caller policy retains alpha0 clock draws, hero blend/depth and later color/geometry attributes (2.651163ms)
+✔ pickup mesh clones share live animated buffers but own view materials and suppression reference counts (0.918494ms)
+✔ explosion clone draws all expanded command triangles, follows replacement colors and owns only its views (1.408301ms)
+✔ view culling compensates Three automatic negative determinant winding and sync follows geometry replacement (2.387115ms)
+✔ explicit owner mask and hard-coded actoralpha represent cached proxy alpha subset without character fade (1.084743ms)
+✔ native view-space X lighting lookup keeps asymmetric clamp and byte rounding (0.800695ms)
+✔ shared source normals are averaged independent of display duplication (0.604516ms)
+✔ encoded modulation hook composes and is idempotent (0.334948ms)
+✔ encoded modulation reinstalls on a Three material clone (0.346678ms)
+✔ Windows flare pass executes only its thunk and RET with no memory writes (0.978244ms)
+✔ all25 shipped sky sprites and54 boundaries reproduce original vertices, intensity and UVs exactly (153.083976ms)
+✔ all1580 original projected vertices match fixed projection, camera rotation and near-plane decisions (3.545827ms)
+✔ native draw consumes duplicated fourth UV; narrow correction restores only that corner (0.193359ms)
+✔ sky sprites use full-color original PNGs, additive background ordering and cache-owned textures (10.132435ms)
+✔ native sky includes sprites after background layers, and disabled sky does not draw a moon (0.510197ms)
+✔ Original DLL uploads match all65536 channel-alpha pairs and1760 source fog/mode vertices (10.581543ms)
+✔ Additive hook converts vertex diffuse before interpolation and composes with both fog hook orders (0.782485ms)
+✔ Render preparation refreshes alpha, color, global fog and line path while allowing blend changes (0.733345ms)
+✔ Cloned materials reinstall real additive and encoded hooks; unrelated and custom shaders stay untouched (0.507557ms)
+✔ Celestial renderer converts original alpha254 marker at the later additive upload without changing geometry evidence (0.826634ms)
+✔ Original DLL fog upload matches linear vertex quantization including ties-to-even (1.59519ms)
+✔ Dynamically added standard fog materials are installed while custom shader and disabled-fog paths remain explicit (0.611876ms)
+✔ Original sky frontend applies fog coefficient to dome depth but exempts alpha254 celestial vertices (0.322278ms)
+✔ Native fog hook composes with encoded modulation, interpolates fog not depth and preserves output-space blend (0.600546ms)
+✔ Material clones reinstall both shader hooks despite copied diagnostic userData (0.424667ms)
+✔ Original mode0/2 inherit scene fog while mode1/3 disable raster fog (0.681946ms)
+✖ scene image loading caches one full-color single-level texture and retains owner disposal (1.153163ms)
+✖ procedural image inherits byte sampling, explicit owner filter override and original RGBA (0.299288ms)
+✔ cloned native materials retain post-filter decode while ordinary sRGB maps keep their existing path (0.598486ms)
+✔ Sea converts source quads once, with reflected positions and original per-vertex color/alpha (4.506691ms)
+✔ Sea shares enable state, phase and layer; retirement frees generated resources exactly once (2.373045ms)
+✔ Cancellation while water PNG loads releases generated mesh/material/texture and never attaches (2.319685ms)
+✔ Disabled sea needs no texture and missing authored procedural data is an explicit failure (0.337588ms)
+✔ native dome has49 quads, original height, tiling and axis conversion (1.100813ms)
+✔ 500px panorama has96 quads, padded halves and alpha fade bands (1.107523ms)
+✔ fixed original sky projection and clock do not depend on camera FOV or redraws (0.146319ms)
+✔ dome movement follows original quad V fields while panorama stays fixed (1.691729ms)
+✔ sky type zero requests no textures (0.176089ms)
+✔ viewport adaptation preserves4:3 and expands view without stretching (0.248489ms)
+✔ Dome fog is quantized at the vertex using source sky coefficient; panorama remains fog-free (0.818875ms)
+✔ Live fog color/range and restored state reach dome uniforms without fogging panorama or moons (1.672459ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 43
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 480.678491
+
+✖ failing tests:
+
+test at tests/native-texture.test.js:9:1
+✖ scene image loading caches one full-color single-level texture and retains owner disposal (1.153163ms)
+  TypeError: Cannot read properties of undefined (reading 'BASE_URL')
+      at assetURL (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/assets.js:4:29)
+      at Object.texture (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene.js:88:93)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/native-texture.test.js:14:52)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/native-texture.test.js:24:1
+✖ procedural image inherits byte sampling, explicit owner filter override and original RGBA (0.299288ms)
+  TypeError [ERR_INVALID_ARG_VALUE]: The argument 'propertyName' is not a property of the object. Received 'document'
+      at new MockPropertyContext (node:internal/test_runner/mock/mock:295:13)
+      at MockTracker.property (node:internal/test_runner/mock/mock:709:7)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/native-texture.test.js:26:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    code: 'ERR_INVALID_ARG_VALUE'
+  }

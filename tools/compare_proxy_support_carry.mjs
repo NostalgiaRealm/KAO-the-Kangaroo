@@ -1,0 +1,35 @@
+/** Read-only source comparison of the native shipped-proxy carry receipt. */
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {Object3D,Vector3} from 'three';
+import {poseModel} from '../src/animation.js';
+import {applyNativeProxyRotation} from '../src/proxy-transform.js';
+import {NativeProxyCollision} from '../src/proxy-collision.js';
+import {TriangleWorld} from '../src/game/collision.js';
+const input=process.argv[2]??'evidence/native/proxy-support-carry-review-20261026.json';
+const output=process.argv[3]??'evidence/native/proxy-support-carry-comparison-20261026.json';
+if(fs.existsSync(output))throw Error('Fresh output required');
+const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex'),fixture=JSON.parse(fs.readFileSync(input));
+for(const [p,h]of Object.entries(fixture.inputs))if(hash(p)!==h)throw Error(`Bound input changed: ${p}`);
+const results=fixture.cases.map(c=>{
+ const data=JSON.parse(fs.readFileSync(c.modelPath)),placement=c.placement;
+ if(!(placement.flags&2))throw Error('Expected Normal enabled source owner');
+ const obj=new Object3D();obj.position.fromArray(placement.position);obj.scale.setScalar(placement.scale);applyNativeProxyRotation(obj,placement.rotationRaw);obj.updateMatrixWorld(true);
+ const collider=new NativeProxyCollision(data,placement),world=new TriangleWorld([]),positions=new Float32Array(data.mesh.sourcePositions.length);
+ const pose=(frame,quarter)=>{poseModel(data,data.motions[0],frame+quarter/4,positions);collider.update(positions,obj.matrixWorld);world.updateDynamicPart(collider.part);};
+ const point=v=>({x:v[0],y:v[1],z:v[2]});
+ pose(c.oldFrame,c.oldQuarter);
+ const start=point(c.start),oldFloor=world.floorAt(start,{above:50,objectMask:9});
+ if(oldFloor?.object!==placement.sourceOffset||Math.abs(oldFloor.y-start.y)>.002)throw Error(`Prior support not reproduced: ${c.name}`);
+ const oldVertices=c.nativeSourceIndices.map(i=>Array.from(collider.part.positions.slice(i*3,i*3+3)));
+ pose(c.newFrame,c.newQuarter);
+ const newVertices=c.nativeSourceIndices.map(i=>Array.from(collider.part.positions.slice(i*3,i*3+3)));
+ const player={grounded:true,groundObject:oldFloor.object,groundMotion:oldFloor.motion,yawUnits:c.startYaw,config:{MovingObjMaxDelta:100}};
+ const actual=world.move(start,start,player,{noCollision:true}),end=[actual.position.x,actual.position.y,actual.position.z];
+ const vertexError=(actual,native)=>Math.max(...actual.flatMap((v,j)=>v.map((n,i)=>Math.abs(n-native[j][i]*(i===2?-1:1)))));
+ return{scene:c.scene,name:c.name,owner:placement.sourceOffset,bone:c.bone,faceIndex:c.faceIndex,toFrame:c.newFrame,toQuarter:c.newQuarter,sourceScript:c.scriptActivation,priorSupport:{owner:oldFloor.object,motion:oldFloor.motion??null,normalY:oldFloor.normalY,height:oldFloor.y},oldVertexMaxDifference:vertexError(oldVertices,c.nativeOldVertices),newVertexMaxDifference:vertexError(newVertices,c.nativeNewVertices),start:c.start,nativeDelta:c.nativeDelta,portDelta:end.map((v,i)=>v-c.start[i]),nativeYaw:c.nativeYaw,portYaw:player.yawUnits,nativeSupportRetained:c.supportRetained,portSupportRetained:actual.grounded&&actual.groundObject===placement.sourceOffset,positionDifference:end.map((v,i)=>v-c.nativeEnd[i]),yawDifference:player.yawUnits-c.nativeYaw};
+});
+const sources=Object.fromEntries([input,'tools/compare_proxy_support_carry.mjs','src/animation.js','src/proxy-transform.js','src/proxy-collision.js','src/game/collision.js','src/scene.js','src/scene-events.js','src/game/player.js'].map(p=>[p,hash(p)]));
+const report={schema:1,scope:'Current production pose/proxy collider/floor/carry path on original shipped conveyor and rotating-bridge fixtures. Body response is disabled to isolate support carry. No live game, input, saves or product edits.',sources,results,finding:'All four actual proxy floor contacts retain the owner but have no motionId/groundMotion, so the port applies no XZ or heading carry. Original same-part support matrices carry the position in all four and change yaw on both rotating-bridge cases.',limits:['Actual source geometry, keys, placement, source-normal admission and isolated original carry are compared. The full native floor traversal and complete player update are not executed.','Small vertex differences are retained independently; this report does not assign their cause or claim they caused a changed floor decision.','No earned route, current campaign traversal or native live screenshot claim.']};
+fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({output,sha256:hash(output),cases:results.length,results:results.map(r=>({name:r.name,to:[r.toFrame,r.toQuarter],nativeDelta:r.nativeDelta,portDelta:r.portDelta,nativeYaw:r.nativeYaw,portYaw:r.portYaw,support:r.portSupportRetained,vertexError:Math.max(r.oldVertexMaxDifference,r.newVertexMaxDifference)}))}));

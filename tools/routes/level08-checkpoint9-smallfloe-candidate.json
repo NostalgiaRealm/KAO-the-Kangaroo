@@ -1,0 +1,80 @@
+{
+  "scope": "Bounded frozen0u CPU candidate from actual retry2 big-floe5890, using grounded turn-only alignment, a supported run-up and one small-floe landing. No checkpoint collection yet; post-landing yaw is not suitable for an immediate next jump. Actual observation required at pause. No native or earned success claim.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-5f8c5d1c.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused5890,100health323coins2lives,0carriedCP,CP2492.",
+    "CPU takeoff6050 grounded at [1333.829,-685.827,2261.871], forwardCounter16, headingError942.",
+    "Stop on tiny kra04 before any new jump; next departure requires a grounded facing check."
+  ],
+  "sections": {
+    "cp9-bigfloe-to-smallfloe": [
+      {
+        "kind": "face",
+        "target": [
+          1484,
+          2390
+        ],
+        "tolerance": 650,
+        "maxTicks": 300
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1338,
+          2265
+        ],
+        "radius": 6,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1484,
+          2390
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry2-cp9-bigfloe-state.json",
+    "level08-course1-retry2-cp9-bigfloe-planning-state.json",
+    "level08-continuation-retry2-cp9-bigfloe-checkpoint9small-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 6325,
+    "position": {
+      "x": 1488.2677001953125,
+      "y": -730.3929443359375,
+      "z": 2393.431640625
+    },
+    "yaw": 24538,
+    "health": 100,
+    "fallTicks": 0,
+    "coins": 323,
+    "lives": 2,
+    "checkpoints": 0
+  }
+}

@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {Object3D} from 'three';
+import {poseModel,poseBlendedModel} from '../src/animation.js';
+import {applyNativeProxyRotation} from '../src/proxy-transform.js';
+import {NativeProxyCollision} from '../src/proxy-collision.js';
+const [input,output]=process.argv.slice(2);if(!input||!output)throw new Error('Expected input and exclusive output paths');
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),fixture=JSON.parse(fs.readFileSync(input));
+for(const[p,h]of Object.entries(fixture.inputs))if(hash(p)!==h)throw new Error(`Input changed:${p}`);
+const results=fixture.cases.map(c=>{
+ const data=JSON.parse(fs.readFileSync(c.modelPath)),p=c.placement,obj=new Object3D();obj.position.fromArray(p.position);obj.scale.setScalar(p.scale);applyNativeProxyRotation(obj,p.rotationRaw);obj.updateMatrixWorld(true);
+ const collider=new NativeProxyCollision(data,p),values=new Float32Array(data.mesh.sourcePositions.length),native=c.nativeWorldVertices.map(v=>[v[0],v[1],-v[2]]);
+ const evaluate=fn=>{fn();collider.update(values,obj.matrixWorld);const actual=Array.from(collider.part.positions),errors=actual.map((v,i)=>Math.abs(v-native[Math.floor(i/3)][i%3]));return{maxAbsoluteVertexDifference:Math.max(...errors),differentComponents:errors.filter(Boolean).length,worldVertices:actual};};
+ const current=evaluate(()=>poseModel(data,data.motions[0],c.frame+(c.paused?0:c.quarter/4),values));
+ const selected=c.selected;
+ const sourceSelection=evaluate(()=>poseBlendedModel(data,data.motions[selected.sourceMotion],selected.sourceFrame,data.motions[selected.targetMotion],selected.targetFrame,selected.weight,values));
+ return{scene:c.scene,name:c.name,frame:c.frame,quarter:c.quarter,reverse:c.reverse,paused:c.paused,sourceSelection:selected,current,sourceSelectionDiagnostic:sourceSelection};
+});
+const sources=[input,'src/animation.js','src/proxy-transform.js','src/proxy-collision.js','src/scene-events.js','tools/compare_proxy_render_pose.mjs'];
+const report={schema:1,scope:'Actual original4ac6e0 world-vertex comparison. The diagnostic changes only selected source/target integer frames and weight, retaining current pose/matrix arithmetic. No product edits, runtime or pixel claim.',sources:Object.fromEntries(sources.map(p=>[p,hash(p)])),results,limits:['Original source support matrices are not used as expected rendered vertices.','Remaining small arithmetic differences are separate from the reverse interpolation direction and endpoint selection.','The proposed frame selection is diagnostic here; product source remains unchanged.']};
+fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({output,results:results.map(r=>({name:r.name,frame:r.frame,quarter:r.quarter,paused:r.paused,current:r.current.maxAbsoluteVertexDifference,sourceSelection:r.sourceSelectionDiagnostic.maxAbsoluteVertexDifference}))}));

@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "reviewer": "campaign_reference",
+  "recordedAt": "2026-10-26T15:10:41.889605+00:00",
+  "scope": "Independent read-only PD013 source/order/archive/evidence review at its pre-PD015 handoff. No product edits, tests, models, browser, Wine or campaign execution.",
+  "result": "No material blocker found in reviewed production support-carry scope.",
+  "handoff": {
+    "path": "evidence/native/PD013-validation-handoff-20261026.json",
+    "sha256": "afe031f76266539e5a383781d9f6fbaff391c1777d025ddb745178cb09762709",
+    "sourceBoundary": "Reviewed stable pre-PD015 blocks. At record creation the separately authorized PD015 integration has changed the listed shared inputs; their earlier reviewed hashes are retained, not silently rebound.",
+    "laterSharedIntegrationChanges": [
+      {
+        "path": "src/proxy-collision.js",
+        "reviewedPrePD015Sha256": "f699eb137b9ddf3c2c520233c4cbfece4187d3175e40448b09f0f42d2108f297",
+        "currentSharedIntegrationSha256": "cd7cecaeedb79228c81bb30c6ea31a234efb2c26471c9d9fcb2db7f5ba80047b"
+      },
+      {
+        "path": "src/scene-events.js",
+        "reviewedPrePD015Sha256": "91da5e5bccccb5a87b5b11b3a135ad524614aa059065d4dcd62df19b152f0d6c",
+        "currentSharedIntegrationSha256": "d2502ba213cdf70aec13193bb2f30db03c3609cae7139f295e2b3f581524c7ac"
+      },
+      {
+        "path": "src/animation.js",
+        "reviewedPrePD015Sha256": "000f3d8450e50d56408078d55a98373c8194c6aebc6b8f433ebc646147adcc77",
+        "currentSharedIntegrationSha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+      },
+      {
+        "path": "tests/player-support-native.test.js",
+        "reviewedPrePD015Sha256": "b274a16cc8d363c048ae3fb8ed4f05508e709da68ba558611b3ebc753f201666",
+        "currentSharedIntegrationSha256": "ec349e543880df731d4ae9284a3bff73b9dd3376dad37a7cb4f6a4b4e9b376d9"
+      },
+      {
+        "path": "docs/native-proxy-support-carry-review.md",
+        "reviewedPrePD015Sha256": "616988e54ac1532fb00ef13f303ef45e3c1a35576c31910d1446fb3689474ecf",
+        "currentSharedIntegrationSha256": "b1b66813eaee932b1a7f8dcbe1d682b4f218841ce043beb318b3c38c35b2606d"
+      }
+    ]
+  },
+  "reviewedBehavior": [
+    "Original46a7b0 calls4671c0 before previous position/yaw capture and ordinary input motion. NativePlayer.support.begin follows that order. Tail467550 and support.finish follow movement/floor/contact/leave/push work before draw snapshot.",
+    "4554c0 same-part face ownership is retained. Mixed/static faces use owner placement, without invented triangle transport. Current part-key transform remains separate from posed-face normal.",
+    "4671c0 normal-product<=0 detaches. Inclusive MovingObjMaxDelta admits equality; larger motion retains support until ordinary floor resolution. Managed early carry suppresses legacy TriangleWorld carry.",
+    "467550 retains unchanged local anchors, refreshes only heading on turn, refreshes both on owner/part change, uses0.001 positional threshold, and does not treat every same-part face change as an anchor change.",
+    "460600 clears transient support. Native26-byte hero and native-world archives exclude it; detached replay stores numeric identity/anchors. Main native player restore invokes reset. SceneEvents replay preserves exact poseTick.",
+    "OriginalScene supplies support motion/frame/flags on every collision update, even when posed geometry need not be rebuilt. Runtime owner masks affect later floor admission, not retained-face carry.",
+    "Supplied loader uses20-byte keys; retained audit covers2001placements/85models. The12nested movie scenes omitted by its top-level glob independently containzero proxies."
+  ],
+  "evidenceRead": {
+    "newFocusedTestsPassed": 10,
+    "existingCarryArchiveTestsPassed": 5,
+    "testsRerunByReviewer": 0,
+    "shippedNativeCases": 4,
+    "exactFields": [
+      "support matrix",
+      "local anchor",
+      "heading anchor",
+      "carried position",
+      "carried yaw"
+    ],
+    "fullOriginalPlayerExecuted": false,
+    "retainedLog": "evidence/native/PD013-focused-tests-20261026.txt"
+  },
+  "separateFollowUps": [
+    {
+      "record": "PD015",
+      "detail": "Existing proxy geometry sampled forward unconditionally, while original/support select reverse/gated/clamped pairs. Separate selector implementation, final source hashes and focused review belong to PD015; no silent transfer of earlier checks."
+    },
+    {
+      "record": "future detached-campaign tool compatibility",
+      "path": "tools/campaign_engine.mjs",
+      "detail": "Its own collider updater lacks setSupportPose. Current admitted bundle list excludes this source. Requires separately recorded maintenance before any PD013 bundle admission. Campaign remains stopped; this does not block the production source fix."
+    }
+  ],
+  "limits": [
+    "Four shipped source cases and controlled branch checks are not full native floor/body/player execution or whole-course parity.",
+    "No browser/device/full-game result is inferred.",
+    "Dormant translation-only replacement-model branch is outside supplied loader path.",
+    "Final PD015 integration and its changed test require separate hash-bound results."
+  ],
+  "nestedMovieProxyInventory": [
+    {
+      "path": "public/assets/scenes/movies/intro/intro-1a.json",
+      "proxies": 0,
+      "sha256": "a0a3b0070c7fbb5450bed4e7460b9f3028c826042bf3f30b40defc1b1f0a0d95"
+    },
+    {
+      "path": "public/assets/scenes/movies/intro/intro-2a.json",
+      "proxies": 0,
+      "sha256": "dc37710d4bc262a73379e643b65d2ad844d6dfd296573d625eb07d416370aba7"
+    },
+    {
+      "path": "public/assets/scenes/movies/intro/intro-3a.json",
+      "proxies": 0,
+      "sha256": "7804b570f3d20a82c09f20e21ebe0594e4940c1fff4f8d732548bd1162c9ef58"
+    },
+    {
+      "path": "public/assets/scenes/movies/intro/intro-4a.json",
+      "proxies": 0,
+      "sha256": "7987c58933dfbf94be1cbe42b1676496718a2ba79a4636077f102ff5eac59604"
+    },
+    {
+      "path": "public/assets/scenes/movies/intro/intro-5a.json",
+      "proxies": 0,
+      "sha256": "23b7ffdfdf398a19d7fc21d6c990be9141da92351195b734785b101e8c782ee4"
+    },
+    {
+      "path": "public/assets/scenes/movies/intro/intro-6a.json",
+      "proxies": 0,
+      "sha256": "260b3ad9c47fc4dab0e46699a963fd78748411d3de8a9fc6321b393bff7015e7"
+    },
+    {
+      "path": "public/assets/scenes/movies/intro/intro-7a.json",
+      "proxies": 0,
+      "sha256": "f305b6e65ef7ac6a94c758d69608e61b673a3e396aa4da7af302e1f478fe4ac7"
+    },
+    {
+      "path": "public/assets/scenes/movies/intro/intro-8a.json",
+      "proxies": 0,
+      "sha256": "fcd5288f9d484a5d4a87cf9b0370f974577e00ed6e2c9ef012f9e16a8ff509b7"
+    },
+    {
+      "path": "public/assets/scenes/movies/outro/outro-1a.json",
+      "proxies": 0,
+      "sha256": "3713588c7d7c810bf1758d38598c589f042434d6a4bfd3756f12b113876ed428"
+    },
+    {
+      "path": "public/assets/scenes/movies/outro/outro-2a.json",
+      "proxies": 0,
+      "sha256": "540a6aa72d95d2bcd3cc21d569377d8327044a563cb029f5848b79ab8e823207"
+    },
+    {
+      "path": "public/assets/scenes/movies/outro/outro-3a.json",
+      "proxies": 0,
+      "sha256": "c104dabd76e819793f7464f3861336b4ce200b3411baec56d38055cd142c9395"
+    },
+    {
+      "path": "public/assets/scenes/movies/outro/outro-4a.json",
+      "proxies": 0,
+      "sha256": "3ebef8e70a84ca86ab2f0e4ec1959739bb71e6feabce6a6efe180a3121e64125"
+    }
+  ],
+  "reviewedPrePD015Files": [
+    {
+      "path": "evidence/native/PD013-validation-handoff-20261026.json",
+      "sha256": "afe031f76266539e5a383781d9f6fbaff391c1777d025ddb745178cb09762709"
+    },
+    {
+      "path": "src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc"
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "f699eb137b9ddf3c2c520233c4cbfece4187d3175e40448b09f0f42d2108f297"
+    },
+    {
+      "path": "src/game/collision.js",
+      "sha256": "902d5cf0c2dc9622e7cc64ff4ffccab270dc18dba2b99b41f3ca31c8c02e146a"
+    },
+    {
+      "path": "src/game/player.js",
+      "sha256": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca"
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "d287d8eb0464b98ab89ca294b5c71cf73afd932811114ae4bba40a331bf1a359"
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "91da5e5bccccb5a87b5b11b3a135ad524614aa059065d4dcd62df19b152f0d6c"
+    },
+    {
+      "path": "src/animation.js",
+      "sha256": "000f3d8450e50d56408078d55a98373c8194c6aebc6b8f433ebc646147adcc77"
+    },
+    {
+      "path": "tests/player-support-native.test.js",
+      "sha256": "b274a16cc8d363c048ae3fb8ed4f05508e709da68ba558611b3ebc753f201666"
+    },
+    {
+      "path": "tests/platform-carry-native.test.js",
+      "sha256": "edab6df4e52dd379b6bc39e71f70fff42081d537f68496192b9e9f22806e4e1c"
+    },
+    {
+      "path": "tests/player-archive.test.js",
+      "sha256": "9470c408d4a61f2ca31aacd23f63a7dc4acc9738c2c3ef98357d426c76e4b63e"
+    },
+    {
+      "path": "tools/validate_built_proxy_support.mjs",
+      "sha256": "1370128b1aaf94e9a0ed6876df786f1dcc53c3649a531c0a764153ef6fc91179"
+    },
+    {
+      "path": "tools/native/full_game/audit_proxy_support_key_format.py",
+      "sha256": "1403c53516c3c472721ded82fbdbec149cd8235777a138cc7dc30c2ebcf38bd2"
+    },
+    {
+      "path": "evidence/native/PD013-focused-tests-20261026.txt",
+      "sha256": "0ac5f1276012514bb8a7fad309fca71d2411581f958946e4e691adf3d985d7ad"
+    },
+    {
+      "path": "evidence/native/proxy-support-carry-review-20261026.json",
+      "sha256": "acb496716bccd49fe04bd24d0e8ec660fef7e8e63fb6d0d972bb0060edd4a024"
+    },
+    {
+      "path": "evidence/native/proxy-support-carry-comparison-20261026.json",
+      "sha256": "5f2b4b039d1d45e98dc88549294d02ff7bbb76b5d7ea5c49c3ac02d97eb33548"
+    },
+    {
+      "path": "evidence/native/PD013-proxy-key-format-20261026.json",
+      "sha256": "d09a8120d48446417c57e683b5ae927b622920d513dc60e86dfba313faec798d"
+    },
+    {
+      "path": "docs/native-proxy-support-carry-review.md",
+      "sha256": "616988e54ac1532fb00ef13f303ef45e3c1a35576c31910d1446fb3689474ecf"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00460600.c",
+      "sha256": "5b80bad60b3c79d85a10ddb85b427f8bf2ce761c131b76f172a7d7b27dae8dd0"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00460600.asm",
+      "sha256": "bfaf25736680ac09b204a9594ba63d1ec25920326ea36e4090c4ac064e8bec1b"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0046d2f0.c",
+      "sha256": "faefe8b9ad89150ffb1351547b3d57d13b41768dd060316700a10e8a55e74920"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0046d2f0.asm",
+      "sha256": "9c064db951d1e4ff73785e7caea529585dbe006d8c5756e0286b73a5c5c5d2a8"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0046a7b0.c",
+      "sha256": "10181925f75a8be7163f5624752ae2d07013b2850f1f6489039e4a3d5ed55bc3"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0046a7b0.asm",
+      "sha256": "4883cf734d9ff5072d7c5e4d57d7799426f162f6d4ff065ba2f5c0328bf01da6"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac660.c",
+      "sha256": "675a06add39edd547119dd817f2906b01cbcdca0f06116c6d48e82cf7d150a95"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ac660.asm",
+      "sha256": "83095a0414c1ef441867f3c6886982cea2273fc9ddf353e19387b128c2974aba"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00467550.c",
+      "sha256": "f0da390fbca2f0abbbab370755f958e1e20e911d4a7662d26b64fbbc63ea1818"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00467550.asm",
+      "sha256": "105a96b764ae50fc7c7b89aaee272024456f134392e1b40d495ca617f1800edc"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004671c0.c",
+      "sha256": "f9df636f6473b7510d00d4e522537d405bf405255d9f85fa12379c07f7322ab2"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004671c0.asm",
+      "sha256": "9602f2c7c496460897e9a1f780d95b37fe806b75cace43dbacd3ddf385b0897b"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00466f50.c",
+      "sha256": "e6969952617bb81854fef7c3e830bf7200ed8b3cf73334aaa8cfa3252c45689d"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00466f50.asm",
+      "sha256": "f74348d0e4e6c490ab6b9717ebd297800a55c099022cdb8f3f03b34a370549d6"
+    }
+  ],
+  "additionalReadFiles": [
+    {
+      "path": "src/main.js",
+      "sha256": "f60e9f0f541d7fb66df15c51a40aedfcee386487d53aebff749a7383f8848fa3"
+    },
+    {
+      "path": "src/game/player-archive.js",
+      "sha256": "01eb4d3e70998c7e10ec992b4fa1f85183c54e907964e02d89de9b9ec1c4047f"
+    },
+    {
+      "path": "tools/campaign_engine.mjs",
+      "sha256": "36b173b2bc2c099ba8f17e880de46f8f244fdfe2ff9c31cec519f9840094a33d"
+    },
+    {
+      "path": "tools/campaign_contract.mjs",
+      "sha256": "cfc9e8a7c4871ab63c43ecc7734383a0ae6a6c36f8dc7a5f5b4a4a70297d905a"
+    },
+    {
+      "path": "evidence/native/level12-platform-carry-bounded.json",
+      "sha256": "0c0fc2dd527559c47556600b7bbaba9e0c80db361f24d401f311c8131bf94930"
+    },
+    {
+      "path": "evidence/native/correspondence-closure-followup-20261026.json",
+      "sha256": "40abeb5de013f6c65977c5b46b66b6352d70e42dc6d4608bbff20e57da82d7b5"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0045f4b0.c",
+      "sha256": "ae97f0cc30793ed7f5e85041862b5756b196540db5b934061ece5ec1b09d3a37"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0045f4b0.asm",
+      "sha256": "4241386959d8525d729f9d5ff2324abbaf9c2e31addd23949e6d4186764aafae"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004554c0.c",
+      "sha256": "16f2cb6904d7593910a3e2ed852e7a37581fefa1d99ced3ca050cbd9aaaf76ca"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004554c0.asm",
+      "sha256": "31fdd663d95817e32e73560af2ef8dc07a8d3e87c6c771dbbc67338921e98a4c"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+; module=derived-kaodll32-live sha256=92d86539b13d652aad8cee46973008d7715f5e852010a7c49cef78aa1f2e7ece
+; 1000c840 FUN_1000c840
+1000c840	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+1000c844	8b08	MOV ECX,dword ptr [EAX]
+1000c846	83c104	ADD ECX,0x4
+1000c849	8908	MOV dword ptr [EAX],ECX
+1000c84b	668b41fc	MOV AX,word ptr [ECX + -0x4]
+1000c84f	c3	RET

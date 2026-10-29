@@ -1,0 +1,11 @@
+--- src/scene.js (before PD018)
++++ src/scene.js (PD018)
+@@ -169,7 +169,7 @@
+           object.mesh.userData.sourceOffset = p.sourceOffset;
+           this.worldOwner(object.mesh,{kind:'proxy',sourceIndex:p.sourceOffset,sourceOffset:p.sourceOffset});
+           object.mesh.visible = Boolean(p.flags & difficulty) && !(p.flags & 64);
+-          const actor = { ...object, sourceOffset: p.sourceOffset, flags: p.flags, frame: 0, playing: false, reverse: false, complete: false };
++          const actor = { ...object, sourceOffset: p.sourceOffset, flags: p.flags | 0x100000, frame: 0, playing: false, reverse: false, complete: false };
+           this.proxyActors.set(p.name.toLowerCase(), actor);
+           this.proxyColliders.set(p.sourceOffset, { actor, collider: new NativeProxyCollision(object.data, p), version: -1, matrix: new THREE.Matrix4() });
+           if (p.colorsBGRA?.length) {

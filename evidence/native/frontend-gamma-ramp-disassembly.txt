@@ -1,0 +1,61 @@
+
+/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/rdx6f.dll:     file format pei-i386
+
+
+Disassembly of section .text:
+
+10001d80 <.text+0xd80>:
+10001d80:	81 ec 04 06 00 00    	sub    esp,0x604
+10001d86:	d9 05 14 5d 02 10    	fld    DWORD PTR ds:0x10025d14
+10001d8c:	dc 3d 40 80 01 10    	fdivr  QWORD PTR ds:0x10018040
+10001d92:	56                   	push   esi
+10001d93:	57                   	push   edi
+10001d94:	66 c7 44 24 0c 00 00 	mov    WORD PTR [esp+0xc],0x0
+10001d9b:	66 c7 84 24 0c 02 00 	mov    WORD PTR [esp+0x20c],0x0
+10001da2:	00 00 00 
+10001da5:	66 c7 84 24 0c 04 00 	mov    WORD PTR [esp+0x40c],0x0
+10001dac:	00 00 00 
+10001daf:	c7 44 24 08 01 00 00 	mov    DWORD PTR [esp+0x8],0x1
+10001db6:	00 
+10001db7:	8d b4 24 0e 02 00 00 	lea    esi,[esp+0x20e]
+10001dbe:	bf ff 00 00 00       	mov    edi,0xff
+10001dc3:	db 44 24 08          	fild   DWORD PTR [esp+0x8]
+10001dc7:	dc 0d 30 80 01 10    	fmul   QWORD PTR ds:0x10018030
+10001dcd:	d9 ed                	fldln2
+10001dcf:	d9 c9                	fxch   st(1)
+10001dd1:	d9 f1                	fyl2x
+10001dd3:	d8 c9                	fmul   st,st(1)
+10001dd5:	d9 ea                	fldl2e
+10001dd7:	de c9                	fmulp  st(1),st
+10001dd9:	d9 c0                	fld    st(0)
+10001ddb:	d9 fc                	frndint
+10001ddd:	d9 c9                	fxch   st(1)
+10001ddf:	d8 e1                	fsub   st,st(1)
+10001de1:	d9 f0                	f2xm1
+10001de3:	d9 e8                	fld1
+10001de5:	de c1                	faddp  st(1),st
+10001de7:	d9 fd                	fscale
+10001de9:	dd d9                	fstp   st(1)
+10001deb:	dc 0d 20 80 01 10    	fmul   QWORD PTR ds:0x10018020
+10001df1:	e8 e6 53 00 00       	call   0x100071dc
+10001df6:	8b 54 24 08          	mov    edx,DWORD PTR [esp+0x8]
+10001dfa:	66 89 86 00 fe ff ff 	mov    WORD PTR [esi-0x200],ax
+10001e01:	66 89 06             	mov    WORD PTR [esi],ax
+10001e04:	66 89 86 00 02 00 00 	mov    WORD PTR [esi+0x200],ax
+10001e0b:	42                   	inc    edx
+10001e0c:	83 c6 02             	add    esi,0x2
+10001e0f:	4f                   	dec    edi
+10001e10:	89 54 24 08          	mov    DWORD PTR [esp+0x8],edx
+10001e14:	75 ad                	jne    0x10001dc3
+10001e16:	a1 50 ed 0b 10       	mov    eax,ds:0x100bed50
+10001e1b:	8d 54 24 0c          	lea    edx,[esp+0xc]
+10001e1f:	52                   	push   edx
+10001e20:	6a 00                	push   0x0
+10001e22:	8b 08                	mov    ecx,DWORD PTR [eax]
+10001e24:	50                   	push   eax
+10001e25:	dd d8                	fstp   st(0)
+10001e27:	ff 51 10             	call   DWORD PTR [ecx+0x10]
+10001e2a:	5f                   	pop    edi
+10001e2b:	5e                   	pop    esi
+10001e2c:	81 c4 04 06 00 00    	add    esp,0x604
+10001e32:	c3                   	ret

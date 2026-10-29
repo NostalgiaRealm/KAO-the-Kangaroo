@@ -1,0 +1,147 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course1-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level11-ice-coins.json",
+  "section": "ice-coins",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course1-crp",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-ice-edge-ice-coins-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "ice-edge",
+        "tools/routes/level11-ice-coins.json",
+        "ice-coins"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course1-crp-ice-edge-ice-coins-model.log"
+    }
+  ],
+  "ice-edge": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 4226,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 4226,
+      "state": {
+        "x": 430.4992370605469,
+        "y": -357.75628662109375,
+        "z": -1959.127685546875,
+        "yawUnits": 49372,
+        "animation": "stop",
+        "frame": 11.25,
+        "health": 80,
+        "coins": 549,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course1-crp-ice-edge-ice-coins-CRP2wjzP.json",
+    "result": {
+      "ok": false,
+      "stopReason": "damage",
+      "minimumHealth": 60,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 683.14030921751,
+      "end": {
+        "tag": "end",
+        "tick": 4586,
+        "position": {
+          "x": 982.1624755859375,
+          "y": -357.7562255859375,
+          "z": -1956.316162109375
+        },
+        "yaw": 49372,
+        "animation": "ice",
+        "sourceAnimation": "ice",
+        "sourceFrame": 46,
+        "targetFrame": 47,
+        "phase": {
+          "phase": 2,
+          "drawPhase": 1,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 20376,
+        "health": 60,
+        "coins": 552,
+        "lives": 2,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 16,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 121,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 0,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 1,
+        "iceInertia": [
+          2.593240976333618,
+          0,
+          -0.05371043458580971
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN2",
+          "state": 1,
+          "position": {
+            "x": 1490.457763671875,
+            "y": -357.7545471191406,
+            "z": -1499.8990478515625
+          },
+          "distance": 683.14030921751
+        }
+      }
+    }
+  },
+  "result": "Prediction rejected; actual pause unchanged"
+}

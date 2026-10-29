@@ -1,0 +1,23 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00498bb0 reviewed_ilt_target_00498bb0
+00498bb0	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+00498bb4	d9400c	FLD float ptr [EAX + 0xc]
+00498bb7	d94008	FLD float ptr [EAX + 0x8]
+00498bba	d94004	FLD float ptr [EAX + 0x4]
+00498bbd	d900	FLD float ptr [EAX]
+00498bbf	d9c0	FLD ST0
+00498bc1	d8c9	FMUL ST1
+00498bc3	d9c2	FLD ST2
+00498bc5	d8cb	FMUL ST3
+00498bc7	dec1	FADDP
+00498bc9	d9c3	FLD ST3
+00498bcb	d8cc	FMUL ST4
+00498bcd	dec1	FADDP
+00498bcf	d9c4	FLD ST4
+00498bd1	d8cd	FMUL ST5
+00498bd3	dec1	FADDP
+00498bd5	dddc	FSTP ST4
+00498bd7	ddd8	FSTP ST0
+00498bd9	ddd8	FSTP ST0
+00498bdb	ddd8	FSTP ST0
+00498bdd	c3	RET

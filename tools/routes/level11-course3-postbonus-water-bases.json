@@ -1,0 +1,96 @@
+{
+  "scene": "level.11",
+  "scope": "UNVERIFIED ordinary-input post-Bonus11 bases adapted from historical earned routes. No phase wait is embedded. Uses650 yaw tolerance and32 neutral ticks for cadence-stable alignment, then releases jump on requested landing owner. Must regenerate phase from fresh actual context, pass both detached cadences and verify actual support. No gameplay or state changes.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -500,
+    "maxObservationGapTicks": 32
+  },
+  "sections": {
+    "island-to-pal3": [
+      {
+        "kind": "face",
+        "target": [
+          2438,
+          -2272
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          2438,
+          -2272
+        ],
+        "radius": 22,
+        "maxTicks": 900,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 315876
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "pal3-to-east-bank": [
+      {
+        "kind": "face",
+        "target": [
+          2610,
+          -2480
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          2610,
+          -2480
+        ],
+        "radius": 16,
+        "maxTicks": 900,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true,
+        "settleOnLanding": true,
+        "landingOwner": 203954
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "east-bank-stage": [
+      {
+        "kind": "walk",
+        "target": [
+          2730,
+          -2570
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

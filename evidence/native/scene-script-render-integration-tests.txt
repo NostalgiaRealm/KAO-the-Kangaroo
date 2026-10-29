@@ -1,0 +1,46 @@
+✔ pooled class26 is the only shield mesh, procedural texture and light owner (1.724764ms)
+✔ cloud rendering combines its phase alpha with per-tick camera-depth fade without mutating the boss (1.509264ms)
+✔ removing duplicate shield keeps cloud and cork attachments intact (0.697558ms)
+✔ native Look ramps32 ticks, queues next-tick yaw, and clamps vertical arrows (6.036117ms)
+✔ native Home repeats at four-tick input samples and only changes camera state (0.307258ms)
+✔ abyss timer keeps camera endpoint while its target and smoothing continue (0.261019ms)
+✔ prepared Z reflection transforms camera position and orientation without changing native angles (0.212309ms)
+✔ native pitch compositor reproduces every recorded spawn and forward camera pitch (2.420021ms)
+✔ native camera replay close-camera-home agrees within one float32 position step and one angle unit (3.433106ms)
+✔ native camera replay look-kp0 agrees within one float32 position step and one angle unit (7.014583ms)
+✔ native camera replay look-kp0-right agrees within one float32 position step and one angle unit (4.320224ms)
+✔ native look-disable early return also prevents Home/input sampling (0.299369ms)
+✔ script camera targets preserve native smoothing while follow switches immediately (0.651797ms)
+✔ 182 original camera-depth fade steps match all4 logical phases and strict boundaries (3.788095ms)
+✔ original sequential fade ignores reversing depth until its current fade finishes (0.974116ms)
+✔ 35 original alpha products truncate byte-alpha timesPC24 fade, rather than continuous opacity (0.176699ms)
+✔ new instances initialize separately; replay snapshots retain phase and normalized limits (0.355189ms)
+✔ 30 original Continue dispatches stop subsequent rules, complete the current action list and reset between programs (3.792465ms)
+✔ 32 original sea toggles control the shared water query independently of configured sea.enable (0.654878ms)
+✔ native world archive preserves sea activity without replacing the shared query object (0.577288ms)
+✔ scripted attack expansion matches16 original object-query cases in both coordinate systems (0.730497ms)
+✔ actual bonus14 and21 scripts stop replay-only puzzle work after bPlayerAgain (4.550383ms)
+✔ source world/sea/particle/shadow passes preserve shared depth and restore renderer state (2.009573ms)
+✔ common particle billboards and rain lines render after sea; hero shadow follows particles while pickup shadows stay in world (2.54714ms)
+✔ all4 shipped camera paths reproduce original tangent construction and36 key samples exactly (3.643237ms)
+✔ 160 original path-follow samples preserve attach half-key, saved time0.1, distance search, yaw and path-end detachment (3.969344ms)
+✔ 9 original origin-position resets preserve native trigonometry, current distance+16 and origin height (0.552828ms)
+✔ 12 original script-control cases match follow-angle compensation, conditional invertY and Home latch (1.140235ms)
+✔ scripted camera uses native path without collision search, reflects once and preserves checkpoint/replay path state (1.233335ms)
+✔ zone OriginPos references use prepared AABB center and copy source endpoint into smoothing (0.254049ms)
+✔ Sea converts source quads once, with reflected positions and original per-vertex color/alpha (5.23111ms)
+✔ Sea shares enable state, phase and layer; retirement frees generated resources exactly once (2.245682ms)
+✔ Cancellation while water PNG loads releases generated mesh/material/texture and never attaches (1.876322ms)
+✔ Disabled sea needs no texture and missing authored procedural data is an explicit failure (0.317259ms)
+✔ Original sea grids retain every PC24 position and packed edge alpha (12.491092ms)
+✔ Original sea draw order, wrapped per-quad UVs, alpha rejection and wave match (18.777058ms)
+✔ All600 original sea queries use strict static point1Y and ignoreXZ, even for sloping grids (0.502418ms)
+✔ Sea defaults and authored sloped endpoints remain distinct from gameplay surface height (0.249419ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.820796

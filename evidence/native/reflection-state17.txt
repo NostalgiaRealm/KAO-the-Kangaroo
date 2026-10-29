@@ -1,0 +1,29 @@
+rdx6f.dll SHA256 7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+State selector is raw argument; selector17 stores cache then skips selectors0..16 dispatch.
+10005760 mov eax, dword ptr [esp + 4]
+10005764 sub esp, 8
+10005767 mov ecx, dword ptr [eax*4 + 0x100de144]
+1000576e push esi
+1000576f mov esi, dword ptr [esp + 0x14]
+10005773 cmp ecx, esi
+10005775 je 0x10005b3c
+1000577b cmp eax, 0x10
+1000577e mov dword ptr [eax*4 + 0x100de144], esi
+10005785 ja 0x10005b36
+1000578b jmp dword ptr [eax*4 + 0x10005b44]
+10005792 mov eax, dword ptr [0x100bed48]
+10005797 neg esi
+10005799 mov ecx, dword ptr [eax]
+1000579b sbb esi, esi
+1000579d add esi, 2
+100057a0 push esi
+100057a1 push 0x10
+100057a3 push 0
+100057a5 push eax
+100057a6 call dword ptr [ecx + 0xa0]
+100057ac mov eax, dword ptr [0x100bed48]
+100057b1 push esi
+10005b36 inc dword ptr [0x100de17c]
+10005b3c pop esi
+10005b3d add esp, 8
+10005b40 ret 

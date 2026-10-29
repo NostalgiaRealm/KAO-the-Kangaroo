@@ -1,0 +1,160 @@
+
+/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004946d0 <.text+0x936d0>:
+  4946d0:	81 ec 2c 04 00 00    	sub    $0x42c,%esp
+  4946d6:	8b 0d 84 45 5b 00    	mov    0x5b4584,%ecx
+  4946dc:	53                   	push   %ebx
+  4946dd:	8b 9c 24 34 04 00 00 	mov    0x434(%esp),%ebx
+  4946e4:	33 c0                	xor    %eax,%eax
+  4946e6:	81 e1 ff ff 00 00    	and    $0xffff,%ecx
+  4946ec:	55                   	push   %ebp
+  4946ed:	66 8b 83 4c 24 00 00 	mov    0x244c(%ebx),%ax
+  4946f4:	56                   	push   %esi
+  4946f5:	0f af c1             	imul   %ecx,%eax
+  4946f8:	89 44 24 0c          	mov    %eax,0xc(%esp)
+  4946fc:	57                   	push   %edi
+  4946fd:	db 44 24 10          	fildl  0x10(%esp)
+  494701:	8b bb 3c 20 00 00    	mov    0x203c(%ebx),%edi
+  494707:	33 f6                	xor    %esi,%esi
+  494709:	85 ff                	test   %edi,%edi
+  49470b:	d8 0d dc 7d 4c 00    	fmuls  0x4c7ddc
+  494711:	89 74 24 1c          	mov    %esi,0x1c(%esp)
+  494715:	89 7c 24 14          	mov    %edi,0x14(%esp)
+  494719:	d9 5c 24 20          	fstps  0x20(%esp)
+  49471d:	db 43 30             	fildl  0x30(%ebx)
+  494720:	d8 4c 24 20          	fmuls  0x20(%esp)
+  494724:	d8 0d 6c 73 4c 00    	fmuls  0x4c736c
+  49472a:	d9 5c 24 24          	fstps  0x24(%esp)
+  49472e:	db 43 34             	fildl  0x34(%ebx)
+  494731:	d8 4c 24 20          	fmuls  0x20(%esp)
+  494735:	d8 0d 6c 73 4c 00    	fmuls  0x4c736c
+  49473b:	d9 5c 24 18          	fstps  0x18(%esp)
+  49473f:	7e 58                	jle    0x494799
+  494741:	33 d2                	xor    %edx,%edx
+  494743:	33 c0                	xor    %eax,%eax
+  494745:	8a 93 5c 20 00 00    	mov    0x205c(%ebx),%dl
+  49474b:	8a 83 5a 20 00 00    	mov    0x205a(%ebx),%al
+  494751:	89 54 24 10          	mov    %edx,0x10(%esp)
+  494755:	8d 6c 24 3c          	lea    0x3c(%esp),%ebp
+  494759:	db 44 24 10          	fildl  0x10(%esp)
+  49475d:	89 44 24 10          	mov    %eax,0x10(%esp)
+  494761:	dc 0d d0 7d 4c 00    	fmull  0x4c7dd0
+  494767:	da 74 24 14          	fidivl 0x14(%esp)
+  49476b:	db 44 24 10          	fildl  0x10(%esp)
+  49476f:	db 44 24 1c          	fildl  0x1c(%esp)
+  494773:	d8 44 24 20          	fadds  0x20(%esp)
+  494777:	d8 ca                	fmul   %st(2),%st
+  494779:	d9 fe                	fsin
+  49477b:	d8 c9                	fmul   %st(1),%st
+  49477d:	d8 44 24 18          	fadds  0x18(%esp)
+  494781:	e8 ba e8 01 00       	call   0x4b3040
+  494786:	89 45 00             	mov    %eax,0x0(%ebp)
+  494789:	46                   	inc    %esi
+  49478a:	83 c5 04             	add    $0x4,%ebp
+  49478d:	3b f7                	cmp    %edi,%esi
+  49478f:	89 74 24 1c          	mov    %esi,0x1c(%esp)
+  494793:	7c da                	jl     0x49476f
+  494795:	dd d8                	fstp   %st(0)
+  494797:	dd d8                	fstp   %st(0)
+  494799:	8b 8b 5c 81 00 00    	mov    0x815c(%ebx),%ecx
+  49479f:	8b 83 40 20 00 00    	mov    0x2040(%ebx),%eax
+  4947a5:	8b b3 48 20 00 00    	mov    0x2048(%ebx),%esi
+  4947ab:	89 4c 24 28          	mov    %ecx,0x28(%esp)
+  4947af:	8d 57 ff             	lea    -0x1(%edi),%edx
+  4947b2:	8d 48 ff             	lea    -0x1(%eax),%ecx
+  4947b5:	83 ff 10             	cmp    $0x10,%edi
+  4947b8:	89 54 24 30          	mov    %edx,0x30(%esp)
+  4947bc:	89 44 24 10          	mov    %eax,0x10(%esp)
+  4947c0:	89 4c 24 2c          	mov    %ecx,0x2c(%esp)
+  4947c4:	75 0a                	jne    0x4947d0
+  4947c6:	c7 44 24 14 04 00 00 	movl   $0x4,0x14(%esp)
+  4947cd:	00 
+  4947ce:	eb 36                	jmp    0x494806
+  4947d0:	83 ff 20             	cmp    $0x20,%edi
+  4947d3:	75 0a                	jne    0x4947df
+  4947d5:	c7 44 24 14 05 00 00 	movl   $0x5,0x14(%esp)
+  4947dc:	00 
+  4947dd:	eb 27                	jmp    0x494806
+  4947df:	83 ff 40             	cmp    $0x40,%edi
+  4947e2:	75 0a                	jne    0x4947ee
+  4947e4:	c7 44 24 14 06 00 00 	movl   $0x6,0x14(%esp)
+  4947eb:	00 
+  4947ec:	eb 18                	jmp    0x494806
+  4947ee:	81 ff 80 00 00 00    	cmp    $0x80,%edi
+  4947f4:	c7 44 24 14 07 00 00 	movl   $0x7,0x14(%esp)
+  4947fb:	00 
+  4947fc:	74 08                	je     0x494806
+  4947fe:	c7 44 24 14 08 00 00 	movl   $0x8,0x14(%esp)
+  494805:	00 
+  494806:	33 ed                	xor    %ebp,%ebp
+  494808:	85 c0                	test   %eax,%eax
+  49480a:	89 6c 24 1c          	mov    %ebp,0x1c(%esp)
+  49480e:	0f 86 c4 00 00 00    	jbe    0x4948d8
+  494814:	33 d2                	xor    %edx,%edx
+  494816:	89 6c 24 34          	mov    %ebp,0x34(%esp)
+  49481a:	8a 93 5b 20 00 00    	mov    0x205b(%ebx),%dl
+  494820:	c7 44 24 38 00 00 00 	movl   $0x0,0x38(%esp)
+  494827:	00 
+  494828:	89 54 24 18          	mov    %edx,0x18(%esp)
+  49482c:	33 c0                	xor    %eax,%eax
+  49482e:	db 44 24 18          	fildl  0x18(%esp)
+  494832:	8a 83 59 20 00 00    	mov    0x2059(%ebx),%al
+  494838:	89 44 24 18          	mov    %eax,0x18(%esp)
+  49483c:	dc 0d d0 7d 4c 00    	fmull  0x4c7dd0
+  494842:	da 74 24 10          	fidivl 0x10(%esp)
+  494846:	df 6c 24 34          	fildll 0x34(%esp)
+  49484a:	d8 44 24 20          	fadds  0x20(%esp)
+  49484e:	de c9                	fmulp  %st,%st(1)
+  494850:	d9 fe                	fsin
+  494852:	db 44 24 18          	fildl  0x18(%esp)
+  494856:	de c9                	fmulp  %st,%st(1)
+  494858:	d8 44 24 24          	fadds  0x24(%esp)
+  49485c:	e8 df e7 01 00       	call   0x4b3040
+  494861:	8b 93 3c 20 00 00    	mov    0x203c(%ebx),%edx
+  494867:	8b fe                	mov    %esi,%edi
+  494869:	03 fa                	add    %edx,%edi
+  49486b:	3b f7                	cmp    %edi,%esi
+  49486d:	73 52                	jae    0x4948c1
+  49486f:	8b 4c 24 14          	mov    0x14(%esp),%ecx
+  494873:	8b d0                	mov    %eax,%edx
+  494875:	81 e1 ff 00 00 00    	and    $0xff,%ecx
+  49487b:	8d 44 24 3c          	lea    0x3c(%esp),%eax
+  49487f:	89 4c 24 18          	mov    %ecx,0x18(%esp)
+  494883:	eb 08                	jmp    0x49488d
+  494885:	8b 4c 24 18          	mov    0x18(%esp),%ecx
+  494889:	8b 6c 24 1c          	mov    0x1c(%esp),%ebp
+  49488d:	8b 18                	mov    (%eax),%ebx
+  49488f:	83 c0 04             	add    $0x4,%eax
+  494892:	03 dd                	add    %ebp,%ebx
+  494894:	8b 6c 24 2c          	mov    0x2c(%esp),%ebp
+  494898:	23 dd                	and    %ebp,%ebx
+  49489a:	8b 6c 24 30          	mov    0x30(%esp),%ebp
+  49489e:	d3 e3                	shl    %cl,%ebx
+  4948a0:	8b ca                	mov    %edx,%ecx
+  4948a2:	23 cd                	and    %ebp,%ecx
+  4948a4:	8b 6c 24 28          	mov    0x28(%esp),%ebp
+  4948a8:	03 eb                	add    %ebx,%ebp
+  4948aa:	46                   	inc    %esi
+  4948ab:	42                   	inc    %edx
+  4948ac:	3b f7                	cmp    %edi,%esi
+  4948ae:	8a 0c 29             	mov    (%ecx,%ebp,1),%cl
+  4948b1:	88 4e ff             	mov    %cl,-0x1(%esi)
+  4948b4:	72 cf                	jb     0x494885
+  4948b6:	8b 6c 24 1c          	mov    0x1c(%esp),%ebp
+  4948ba:	8b 9c 24 40 04 00 00 	mov    0x440(%esp),%ebx
+  4948c1:	8b 83 40 20 00 00    	mov    0x2040(%ebx),%eax
+  4948c7:	45                   	inc    %ebp
+  4948c8:	3b e8                	cmp    %eax,%ebp
+  4948ca:	89 6c 24 1c          	mov    %ebp,0x1c(%esp)
+  4948ce:	89 44 24 10          	mov    %eax,0x10(%esp)
+  4948d2:	0f 82 3c ff ff ff    	jb     0x494814
+  4948d8:	5f                   	pop    %edi
+  4948d9:	5e                   	pop    %esi
+  4948da:	5d                   	pop    %ebp
+  4948db:	5b                   	pop    %ebx
+  4948dc:	81 c4 2c 04 00 00    	add    $0x42c,%esp
+  4948e2:	c3                   	ret

@@ -1,0 +1,108 @@
+{
+  "scope": "Safe six-leg prefix only of a frozen0u southern-chain model from actual16502. Continues the normal course to second bank before the timed podest. Later modeled podest-to-bonus jumps failed and are excluded. No earned bonus-entry claim.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-eafa8c84.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused16502,80health284coins2lives,CP2492.",
+    "Stop on second bank; do not cross toward podest100 or bonus pillar until a separate checked handoff."
+  ],
+  "sections": {
+    "bonus-bank-to-southern-bank": [
+      {
+        "kind": "walk",
+        "target": [
+          6300,
+          8380
+        ],
+        "radius": 14,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6260,
+          8530
+        ],
+        "radius": 14,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6190,
+          8750
+        ],
+        "radius": 14,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6180,
+          8835
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6150,
+          9020
+        ],
+        "radius": 16,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          5970,
+          9020
+        ],
+        "radius": 12,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-bonus-bank-state.json",
+    "level08-course1-retry1-bonus-bank-planning-state.json",
+    "level08-continuation-retry1-bonus-bank-bonussouth-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 17152,
+    "position": {
+      "x": 5977.74658203125,
+      "y": 93.29014587402344,
+      "z": 9020.8671875
+    },
+    "health": 80,
+    "fallTicks": 0,
+    "coins": 288,
+    "lives": 2
+  }
+}

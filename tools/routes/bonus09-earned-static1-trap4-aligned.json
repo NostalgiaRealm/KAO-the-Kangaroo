@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "scene": "bonus.09",
+  "scope": "One bounded actual2955 Trap4 alignment correction: earlier supported static stage and ordinary face before the same coin0 entry/jump. No hold/delay counter changes, no live-state writes.",
+  "externalController": "bonus09-climb-v1",
+  "detachedContext": {
+    "kind": "trap-crossing",
+    "context": "evidence/browser/bonus09-level09-course1-static1-context.json",
+    "allowedMoving": [
+      84222
+    ]
+  },
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "stopOnDamage": true
+  },
+  "sourceRoute": {
+    "path": "tools/routes/bonus09-collection-candidate13-trap6.json",
+    "sha256": "1f737c465927895c60801a14a8c755e70e306985aabfae8040c4c0b2c4dd022f",
+    "waypoints": [
+      17,
+      18,
+      19
+    ],
+    "scope": "Retain earlier supported approach and marked ledge-control instructions; no synthetic timing/state reuse."
+  },
+  "sections": {
+    "collection": [
+      {
+        "kind": "walk",
+        "target": [
+          -4370,
+          -424
+        ],
+        "radius": 6,
+        "maxTicks": 700,
+        "note": "Static stage53.54units north of trap boundary, allowing ordinary turn before any stand-trigger; supported rawgeometry sampled separately."
+      },
+      {
+        "kind": "face",
+        "target": [
+          -4311,
+          -550
+        ],
+        "tolerance": 650,
+        "maxTicks": 240,
+        "note": "Ordinary grounded turn along the coin0\u2192far-rim line before advancing onto trap; keeps turning out of the falling takeoff."
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -4311,
+          -550
+        ],
+        "radius": 5,
+        "maxTicks": 700,
+        "coinIndices": [
+          0
+        ],
+        "note": "Coin0 southeast pickup-box interior (delta+26.18,\u221214.07), near end of source40-tick hold before falling; no state override"
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -4204,
+          -779
+        ],
+        "radius": 10,
+        "maxTicks": 500,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true,
+        "coinIndices": [
+          26
+        ],
+        "note": "Single ordinary jump toward documented south static rim/coin26 pickup corridor; original automatic ledge behavior permitted; same72-tick hold and10-unit grounded acceptance as preceding traps",
+        "climbOnHang": true
+      }
+    ]
+  },
+  "revision": {
+    "previousRoute": "tools/routes/bonus09-earned-static1-trap4.json",
+    "previousSha256": "2201fe92d77c2dce9aa11937588f0f76687e1cfdda19163ee6f11d71f53073a7",
+    "failureReport": "evidence/browser/bonus09-collection-actual-static1-trap4-BJtlFwMf.json",
+    "changes": "Move staging north-west and add explicit static face only; coin0 target/radius and far target/jump hold/climb policy retained."
+  }
+}

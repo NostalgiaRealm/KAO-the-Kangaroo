@@ -1,0 +1,308 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-bonus-lower-cave-approach-candidate.json",
+  "section": "bonus-front-to-lower-cave-approach",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-front-punch-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-cave-front-punch-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-front-punch-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-cave-front-punch-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-front-punch-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "cave-front-punch"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-front-punch-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "cave-front-punch",
+        "tools/routes/level09-bonus-lower-cave-approach-candidate.json",
+        "bonus-front-to-lower-cave-approach"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-front-punch-bonus-front-to-lower-cave-approach-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-bonus-lower-cave-approach-candidate.json",
+        "bonus-front-to-lower-cave-approach",
+        "cave-front-punch"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-front-punch-bonus-front-to-lower-cave-approach-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-lower-cave-punch-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-lower-cave-punch-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-lower-cave-punch-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-lower-cave-punch-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-lower-cave-punch-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "lower-cave-punch"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-lower-cave-punch-capture3.log"
+    }
+  ],
+  "cave-front-punch": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 13124,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 13124,
+      "state": {
+        "x": -1294.809326171875,
+        "y": 393.3745422363281,
+        "z": 788.6777954101562,
+        "yawUnits": 32770,
+        "animation": "stop",
+        "frame": 12.75,
+        "health": 20,
+        "coins": 364,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-cave-front-punch-bonus-front-to-lower-cave-approach-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 20,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 1663.554230107143,
+      "end": {
+        "tag": "end",
+        "tick": 13404,
+        "position": {
+          "x": -1299.1094970703125,
+          "y": 397.6781921386719,
+          "z": 552.297607421875
+        },
+        "yaw": 31986,
+        "animation": "fire1m",
+        "sourceAnimation": "fire1m",
+        "sourceFrame": 4,
+        "targetFrame": 5,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 252950,
+        "health": 20,
+        "coins": 364,
+        "lives": 2,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0.9200000166893005,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 17,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 265,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 0,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN1",
+          "state": 1,
+          "position": {
+            "x": 506.0769348144531,
+            "y": 1064.3306884765625,
+            "z": 773.2481689453125
+          },
+          "distance": 1818.658077951536
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-bonus-front-to-lower-cave-approach-cave-front-punch-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 13405,
+      "mode": "paused",
+      "scene": "level.09",
+      "sampledScene": "level.09",
+      "state": {
+        "x": -1299.218017578125,
+        "y": 397.6933288574219,
+        "z": 551.549560546875,
+        "yawUnits": 31986,
+        "animation": "fire1m",
+        "frame": 5,
+        "health": 20,
+        "coins": 364,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 1,
+        "drawPhase": 0,
+        "quarterStep": true
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 1204
+      },
+      "animation": "fire1m",
+      "grounded": true,
+      "groundObject": 252950,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 16,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "lower-cave-punch": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 13405,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 13405,
+      "state": {
+        "x": -1299.218017578125,
+        "y": 397.6933288574219,
+        "z": 551.549560546875,
+        "yawUnits": 31986,
+        "animation": "fire1m",
+        "frame": 5,
+        "health": 20,
+        "coins": 364,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

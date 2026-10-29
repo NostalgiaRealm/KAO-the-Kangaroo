@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "scope": "Direct parsing of preserved original ring model compared with prepared model; no visual or runtime claim.",
+  "originalModelSha256": "efb08fcc12c84fa45c280dff26fdce67bea2c1fb6cdf4aa68726b42c2ca74e39",
+  "preparedModelSha256": "2ea90fec438621fdc7c7cb83870ac092b3bec030687c875f64a6a5c459f63272",
+  "sourceExeSha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "allParsedFieldsMatch": false,
+  "parsedFieldComparisons": {
+    "coordinates": true,
+    "modelFlags": true,
+    "boundBoxRaw": true,
+    "mesh": true,
+    "objects": false,
+    "motions": true,
+    "commands": true,
+    "facesRaw": true,
+    "normalFaces": true,
+    "sourceBytesConsumed": true
+  },
+  "nativeUvScale": {
+    "address": "004c73a4",
+    "value": 0.00390625,
+    "exactlyOneOver256": true,
+    "evidence": "0040fb60 initializes00522154 lookup from this float constant; model display callbacks read normalized command byte values from that table."
+  },
+  "uvs": {
+    "rawUByteMinMax": [
+      0,
+      254
+    ],
+    "rawVByteMinMax": [
+      1,
+      255
+    ],
+    "preparedURange": [
+      0.0,
+      0.9921875
+    ],
+    "preparedVRange": [
+      0.00390625,
+      0.99609375
+    ],
+    "conversion": "U=u/256; V=1-v/256",
+    "originalBitmapRows": "004524a0 reverses BMP bottom-up rows to top-down. TextureLoader default flipY plus prepared1-v is the corresponding WebGL convention.",
+    "runtimeFlipYNotObserved": true
+  },
+  "mesh": {
+    "sourceVertices": 46,
+    "preparedVertices": 92,
+    "triangles": 46,
+    "commandCount": 23,
+    "commandLengths": [
+      4
+    ],
+    "commandModes": [
+      "strip"
+    ],
+    "commandAlpha": [
+      255
+    ],
+    "commandAuthoredDoubleSided": [
+      false
+    ],
+    "preparedTriangleNormalYMinMax": [
+      0.9948343979897671,
+      0.994898333306155
+    ],
+    "allTriangleNormalsPointUp": true
+  },
+  "importantSidednessDistinction": "Authored modelFlags0 and single-sided command lists do not include dynamic particle descriptor flags. Native00497730 calls00415c80(model,(drawFlags&4)>>2), which can force two-sided drawing per descriptor.",
+  "parserMetadataDifference": {
+    "field": "objects[0].parentIndex",
+    "originalParsed": -1,
+    "prepared": "field absent",
+    "effect": "This unanimated single-object model has identical prepared mesh positions, UVs, indices, source vertices and source index mapping. The newly exposed parentIndex field was not in the older prepared JSON. No geometry difference."
+  },
+  "geometryAndCommandDataMatches": true,
+  "comparisonMethod": "JSON-normalized original parser output; this avoids treating Python tuple versus JSON list as a data difference."
+}

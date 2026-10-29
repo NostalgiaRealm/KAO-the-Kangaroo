@@ -1,0 +1,8 @@
+; module=installed-kaodll32.dll sha256=cc8d12584de4fbb28bb07cb264c0bfa91012a56df7362343275c04e6bcceba0e
+; 1000c810 FUN_1000c810
+1000c810	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+1000c814	8b08	MOV ECX,dword ptr [EAX]
+1000c816	83c104	ADD ECX,0x4
+1000c819	8908	MOV dword ptr [EAX],ECX
+1000c81b	8b41fc	MOV EAX,dword ptr [ECX + -0x4]
+1000c81e	c3	RET

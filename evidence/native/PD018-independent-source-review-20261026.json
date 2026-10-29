@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "proposal": "PD018",
+  "reviewer": "audio_completion",
+  "status": "closed_no_material_blocker_source_only",
+  "scope": "Independent read-only original loader instruction, one-line scene initialization and consumer/evidence review. No tests, emulation, browser, Wine, build or product edit by reviewer.",
+  "findings": [],
+  "originalInstructions": {
+    "input": "recovered-source/inputs/installed-kao.exe/kao.exe",
+    "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "sequencesVerified": 6,
+    "addresses": [
+      "00456556",
+      "00456565",
+      "00456570",
+      "00466f9a",
+      "004ac971",
+      "004ac976"
+    ],
+    "conclusion": "OR EDX,0x100000 is unconditionally stored to owner+0x34 before the later vehicle branch. Raw prepared metadata must remain unchanged."
+  },
+  "sourceDelta": {
+    "beforePath": "evidence/native/PD018-scene-before-20261026.js",
+    "beforeSha256": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93",
+    "afterPath": "src/scene.js",
+    "afterSha256": "d8b05da950563a7f87488a36dd7a2ee475bd1bd7fec9f7b9c0ed7fdea145bc4c",
+    "exactSingleReplacementVerified": true,
+    "before": "flags: p.flags, frame: 0, playing: false",
+    "after": "flags: p.flags | 0x100000, frame: 0, playing: false"
+  },
+  "reviewedConclusions": [
+    "The actor is distinct from its original placement and NativeObjectStates descriptors. Setting the runtime interpolation bit here agrees with original loader initialization and existing nativeFlags without overwriting raw flags or the separate collision/zone runtime mask.",
+    "OR preserves other flag bits and is idempotent when 0x100000 is already present. Generic selector behavior for explicit controlled flag-clear callers remains unchanged.",
+    "SceneEvents.render passes actor.flags to the shared selector; scene.updateCollisionWorld passes the same flags to setSupportPose. PD016 pose revision admission includes flags, so the corrected initialization is not silently cached away.",
+    "The no-motion selector returns null and canonical collision returns to the existing fallback. Adding the bit does not start playback. Dedicated vehicle ownership and ordinary exclusion still use the preserved 0x2000 bit.",
+    "Pause/reverse and loop controls remain distinct. Actor capture/restore updates the listed mutable animation fields and does not replace initialized flags. NativeObjectStates snapshots likewise retain raw/native source metadata.",
+    "Source vPlay/vPause/vReverse writes and proxy reset preserve the interpolation bit in the reviewed paths. This is not proof against arbitrary indirect native writes.",
+    "The production browser helper is an isolated fresh-profile Level1 observation with no scene/script/save replacement; its pending result must be reported separately from this source review."
+  ],
+  "integrity": {
+    "handoffFilesVerified": 18,
+    "historicalMutableFile": {
+      "path": "docs/post-decompilation-changes.md",
+      "recordedSha256": "1ffa67ac8e89f3b64ce943c47597d05ae1097b21823edaff0549a9545e5a6e0a",
+      "currentSha256": "68a3b786997f7427b04accfc27c541a1e9ce2a61257b9228ba96db71d96d93a3"
+    },
+    "historicalMutableFileNote": "The root-owned change ledger advanced after handoff; immutable registration snapshot and proposal are separately bound and match. This is expected document evolution, not a product hash mismatch."
+  },
+  "validation": {
+    "reviewerReranChecks": false,
+    "actualBrowserBoundary": "pending",
+    "sourceOnly": true
+  },
+  "limitations": [
+    "Static authored vPlay text counts do not establish runtime reachability or visible animation changes.",
+    "Controlled flag-clear native callback cases bypass loader initialization and retain their original evidence labels.",
+    "No live contact, earned campaign, pixel parity or whole-game equivalence is established by this review."
+  ],
+  "files": [
+    {
+      "path": "docs/native-proxy-loader-flags.md",
+      "sha256": "f90b86318ce410de0ff1e5a9c02794567f4fec010b3dfd2f75428f21d2221f61"
+    },
+    {
+      "path": "evidence/native/PD018-before-source-20261026.json",
+      "sha256": "a0cd21a9d044d417c02592d19fafe371c411f9093992855d4e6e321c358709ae"
+    },
+    {
+      "path": "evidence/native/PD018-implementation-handoff-20261026.json",
+      "sha256": "72105a6daf51480015b921c86a2bab35f945dc1adbc645aeac06dde52ff95582"
+    },
+    {
+      "path": "evidence/native/PD018-proxy-loader-flags-proposal-20261026.json",
+      "sha256": "36a04b179f430d0032eae810fb2db31b93ef0044d3357aadd5deb57955be9dff"
+    },
+    {
+      "path": "evidence/native/PD018-proxy-loader-flags-proposal-before-20261026.md",
+      "sha256": "f90b86318ce410de0ff1e5a9c02794567f4fec010b3dfd2f75428f21d2221f61"
+    },
+    {
+      "path": "evidence/native/PD018-register-before-20261026.md",
+      "sha256": "529d24c5ad0942ab5e47eb690f8419446f05655d45d7d4145471cf420711a2bb"
+    },
+    {
+      "path": "evidence/native/PD018-scene-before-20261026.js",
+      "sha256": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93"
+    },
+    {
+      "path": "evidence/native/PD018-scene-delta-20261026.diff",
+      "sha256": "1493d7c573ceed2ff6ba919cc1e3c1f172e5fd3c5fb61e8d060bd0e087e121e2"
+    },
+    {
+      "path": "recovered-source/inputs/installed-kao.exe/kao.exe",
+      "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043fca0.asm",
+      "sha256": "d40e08eccbf6808bfa44c491f4438964d062e4cd1b1b836e14316713a2620349"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043fcf0.asm",
+      "sha256": "a993ba4787765ae5d0f717f38836278c101c416882c0a316a7689d11211e3300"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043ff40.asm",
+      "sha256": "8bccd0ea3ada89f4ae441bcc702dc28581174a7085f12eb29ab7de8188cb8132"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004564b0.asm",
+      "sha256": "c87fd25e9cf6e76b035a6a8cf51eaf004414c8dee7c2e7558b159bd106ccac4a"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00466f50.asm",
+      "sha256": "f74348d0e4e6c490ab6b9717ebd297800a55c099022cdb8f3f03b34a370549d6"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a8310.asm",
+      "sha256": "322bec577f2def0408e199a1fd34d3cb001cf871cd0aef416a41960e4ad5bdb9"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ac6e0.asm",
+      "sha256": "f54ac4c72d8c9ebf9b84cdd6f0e967593f7990bd7cb3c6d2c035af84ac4fb4ef"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043fca0.c",
+      "sha256": "fac53436c8f36bcba138a42b79c2823ada318b3a758938804cbe3daec12aa6d9"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043fcf0.c",
+      "sha256": "4e09fa7fa4fe6f1fee4b720c0f5b53c997f8ea680cdb573471602e64cdfb8f00"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043ff40.c",
+      "sha256": "9377020c312adcfeef7a35ecce10486a0f3bf4c2ec120bbb59331bf1baa83514"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004564b0.c",
+      "sha256": "1a2d3a4a4e31e9610026973c50d8f50ea7aed4c506f2ab17b58b2778b676a90d"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00466f50.c",
+      "sha256": "e6969952617bb81854fef7c3e830bf7200ed8b3cf73334aaa8cfa3252c45689d"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a8310.c",
+      "sha256": "f6b69523612b4865df8e094fca9593746c893a0b4a0fbe52558dee180c54432d"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac6e0.c",
+      "sha256": "00a4422925a31642f9a44c8a679363c8852cd2191ad96b5dcfa8374d191f35fe"
+    },
+    {
+      "path": "src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+    },
+    {
+      "path": "src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc"
+    },
+    {
+      "path": "src/object-state.js",
+      "sha256": "d204c4f626fe2c5cdbf856cd5e0d0dd8f40bb770baae7ed28d7749e4c901303b"
+    },
+    {
+      "path": "src/proxy-animation.js",
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d"
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7"
+    },
+    {
+      "path": "src/proxy-sound.js",
+      "sha256": "494d03625d10598af5bbbd70ff1e138fd79aff52cced73fc22d070d2729b615d"
+    },
+    {
+      "path": "src/proxy-world-pose.js",
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "d2502ba213cdf70aec13193bb2f30db03c3609cae7139f295e2b3f581524c7ac"
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "d8b05da950563a7f87488a36dd7a2ee475bd1bd7fec9f7b9c0ed7fdea145bc4c"
+    },
+    {
+      "path": "src/vehicle-visuals.js",
+      "sha256": "01a6294e758805b4041e762de91eb28f7a944b72f5f82a48d1a6b8d7a7b1650e"
+    },
+    {
+      "path": "tools/kao_formats.py",
+      "sha256": "617f77b7dcbc9aa57f4fef89b4a92827ecb7ebd34acbad52f274bae0ab856a23"
+    },
+    {
+      "path": "tools/validate_built_proxy_loader.mjs",
+      "sha256": "ebab6663189b8ee02819ed276057772993d86149379ac90b4f8a4d6a43e2beaa"
+    }
+  ]
+}

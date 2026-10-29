@@ -1,0 +1,69 @@
+{
+  "scope": "Source and original-code fixture validation; no live campaign or browser input",
+  "sourceEvidence": [
+    "0043bac0",
+    "0043cb50",
+    "0043be50",
+    "004161c0",
+    "00466840"
+  ],
+  "range": [
+    256,
+    1200
+  ],
+  "nativeCases": 14,
+  "coordinateConventionsChecked": [
+    1,
+    -1
+  ],
+  "focusedTests": {
+    "command": "node --test tests/audio-parity-scene-start.test.js tests/sound-events.test.js",
+    "passed": 18,
+    "failed": 0
+  },
+  "files": {
+    "src/main.js": "209aef458d1446fa94d2ccc34e57ff812e6a4f95cd424a139c296b27a525b9a6",
+    "src/game/sound-events.js": "ca9db85c7b5705e0c6438ac1489c6a49bc2bbd45307f7b1768555451a8598e5f",
+    "tests/audio-parity-scene-start.test.js": "65bbe68230c480ee6d547148e29dd8d29e842f6f7ea7677c48e714e118529e9a",
+    "tools/native/emulate_enemy_sound_center.py": "2fda5d7e4043d882c10ce8e8ef7b344eb234b0d74eb9f3606ad35dec380db3ff",
+    "evidence/native/enemy-sound-center-emulated.json": "e2d21805344102e23ba5edf7703cc12f626f91a19d7e1b526f516108075cb96d"
+  },
+  "testLog": "evidence/audio-parity-enemy-focused-tests-20261025.txt",
+  "beforeRuntime": {
+    "menu": {
+      "browserReport": "evidence/browser/audio-parity-browser-menu-xk-a/report.json",
+      "nativeReport": "evidence/reference/audio-sample32-menu-20261025-a/report.json",
+      "unexpectedSamples": [
+        "charact/splash",
+        "charact/splashb"
+      ],
+      "browserRawRange": [
+        0.9120573997497559,
+        0.931185245513916
+      ],
+      "nativeBaselinePhysicalVoices": 0
+    },
+    "level17": {
+      "comparison": "evidence/audio-parity-metadata-level17-xk-20261025.json",
+      "nativeAmbientBaseline": {
+        "observed": 391,
+        "total": 391,
+        "rawVolume": 1
+      },
+      "browserAmbientBaseline": {
+        "observed": 0,
+        "total": 167
+      },
+      "nativeAmbientEffectsOnly": {
+        "observed": 391,
+        "total": 391,
+        "rawVolume": 1
+      },
+      "browserAmbientEffectsOnly": {
+        "observed": 0,
+        "total": 166
+      },
+      "qualification": "Different sample cadence and AI/idle trajectory; exact same-named positional volumes require geometry matching. Missing stable interior ambient is direct evidence, not an RNG variant."
+    }
+  }
+}

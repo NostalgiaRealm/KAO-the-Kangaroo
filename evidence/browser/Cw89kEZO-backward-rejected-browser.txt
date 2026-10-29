@@ -1,0 +1,34 @@
+[WebServer] (node:274972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:275041) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/player-fall-voice.spec.js:6:1 › ordinary backward fall produces the native cue and keeps the camera endpoint (12.6s)
+
+
+  1) tests/browser/player-fall-voice.spec.js:6:1 › ordinary backward fall produces the native cue and keeps the camera endpoint 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "fly"
+    Received: "back"
+
+      58 |     }
+      59 |     await page.keyboard.up('ArrowDown');
+    > 60 |     const started=report.rows.at(-1);expect(started.state.animation).toBe('fly');expect(started.voice.active).toBe(true);
+         |                                                                      ^
+      61 |     expect(started.floorQueryFound).toBe(false);expect(started.kill2).toBe(false);
+      62 |     expect(started.sounds).toHaveLength(1);expect(started.sounds[0]).toMatchObject({sample:'engine/fall',near:512,far:1024,loop:false});
+      63 |     expect(started.physical).toHaveLength(1);expect(started.physical[0].descriptor.url).toMatch(/engine\/fall\.wav$/);
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-fall-voice.spec.js:60:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/player-fall-voice-ordinary-1a006-d-keeps-the-camera-endpoint/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/player-fall-voice-ordinary-1a006-d-keeps-the-camera-endpoint/error-context.md
+
+  1 failed
+    tests/browser/player-fall-voice.spec.js:6:1 › ordinary backward fall produces the native cue and keeps the camera endpoint 

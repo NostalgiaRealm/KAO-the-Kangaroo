@@ -1,0 +1,1572 @@
+{
+  "scope": "Focused cached-control/order follow-up with2000 ticks each at simulated60Hz and irregular render scheduling. Player/control/cache, input/delay, camera, pickup/checkpoint/death reset, body/angel sound events plus authored speed and ice entry/exit and explicit/stall pauses are compared through the existing controlled adapters. Cache values are included in state hashes. No AI/boss/hazard fixture, full seven-schedule suite, browser, native timing comparison or physical display test was repeated.",
+  "sources": {
+    "src/game/player.js": "61184b90cd9e5b4930ed4bf08c3f1de54021f2de894a83465a758be6ca2d8256",
+    "src/game/native-trig.js": "730df5912f47fbf63735c84b988a1c2505c781d7770ce3a3146f44b4a809c438",
+    "src/game/player-control-cache.js": "0421c039f447dbcf94bf5a37241a81445178307a668f147f48e50ab28c1162f9",
+    "src/game/player-floor-boarding.js": "b1f8f509dafa89815b5be6ee4e643a69a0552f00f5f4f2176aa11be74fb961c5",
+    "src/game/player-input-state.js": "00eb05d942394f5ab5dfd7215b025a5a8b1472dd421dff1c92d537ca1c5db820",
+    "src/game/player-direction-delay.js": "2ee12d23bf2b423f8d86ab8e6b08274012cac72c4bb079fa6b9a35dcf0403a87",
+    "src/game/vehicles.js": "fc2fee4861eaa4d630ae4823786cb3e737a2e645a4b715ba8a1b4ae650823f0b",
+    "src/game/lifecycle.js": "6f42c8db8b2087a91969d0e0d24afdf1b7da3afc1b91b22896554d99db8220e5",
+    "src/game/player-archive.js": "01eb4d3e70998c7e10ec992b4fa1f85183c54e907964e02d89de9b9ec1c4047f",
+    "src/scene-events.js": "e53a10584097d0d5b4adc43a0f4aaf83d33447c4468fd356fce0aeac76caad08",
+    "tools/validate_timing.mjs": "51abc38e05b226d62098269687d87fd4bb40cef55408da3305166e1ef6cf8b58",
+    "tools/validate_control_cache_timing.mjs": "c30760ef8b3f7d346f10b5734f9acec10b6e9a6aabb24a708e25ebe913988c77"
+  },
+  "criterion": "Identical state/event/audio hashes between these two schedules",
+  "results": [
+    {
+      "rate": 60,
+      "player": {
+        "ticks": 2000,
+        "samples": 2000,
+        "trajectorySHA256": "e93a97f4cd72e9f4fcfffc35e4f4deb406def67b119aff1dc8351380bd15aa0f",
+        "eventsSHA256": "76fea65d8057918dcc7b0db25b06cfb5ee114c9c302df23f285a68700a488775",
+        "events": [
+          {
+            "type": "pickup",
+            "item": 0,
+            "sourceType": 0,
+            "effectType": 0,
+            "name": "coin",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "pickup",
+            "item": 1,
+            "sourceType": 5,
+            "effectType": 5,
+            "name": "glove",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "pickup",
+            "item": 2,
+            "sourceType": 7,
+            "effectType": 7,
+            "name": "freeze",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "pickup",
+            "item": 3,
+            "sourceType": 9,
+            "effectType": 9,
+            "name": "speed7",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "animation",
+            "name": "speedup",
+            "previous": "stop",
+            "tick": 12,
+            "elapsed": 12
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "speedup",
+            "tick": 92,
+            "elapsed": 92
+          },
+          {
+            "type": "animation",
+            "name": "speedup",
+            "previous": "stop",
+            "tick": 112,
+            "elapsed": 112
+          },
+          {
+            "type": "animation",
+            "name": "jmp1",
+            "previous": "speedup",
+            "tick": 132,
+            "elapsed": 132
+          },
+          {
+            "type": "animation",
+            "name": "jmp2",
+            "previous": "jmp1",
+            "tick": 136,
+            "elapsed": 136
+          },
+          {
+            "type": "animation",
+            "name": "jmp3",
+            "previous": "jmp2",
+            "tick": 152,
+            "elapsed": 152
+          },
+          {
+            "type": "animation",
+            "name": "jmp4",
+            "previous": "jmp3",
+            "tick": 164,
+            "elapsed": 164
+          },
+          {
+            "type": "land",
+            "tick": 201,
+            "elapsed": 201
+          },
+          {
+            "type": "animation",
+            "name": "speedup",
+            "previous": "jmp4",
+            "tick": 204,
+            "elapsed": 204
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "speedup",
+            "tick": 240,
+            "elapsed": 240
+          },
+          {
+            "type": "checkpoint-request",
+            "tick": 280,
+            "elapsed": 280
+          },
+          {
+            "type": "checkpoint-placed",
+            "tick": 284,
+            "position": {
+              "x": -43.54801940917969,
+              "y": 120,
+              "z": -360.5389709472656
+            },
+            "elapsed": 284
+          },
+          {
+            "type": "script",
+            "tick": 300
+          },
+          {
+            "type": "animation",
+            "name": "fire1m",
+            "previous": "stop",
+            "tick": 320,
+            "elapsed": 320
+          },
+          {
+            "type": "attack-window",
+            "attack": "punch",
+            "tick": 328,
+            "frame": 1,
+            "elapsed": 328
+          },
+          {
+            "type": "animation",
+            "name": "fire1e",
+            "previous": "fire1m",
+            "tick": 376,
+            "elapsed": 376
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "fire1e",
+            "tick": 376,
+            "elapsed": 376
+          },
+          {
+            "type": "damage",
+            "elapsed": 400,
+            "accepted": true
+          },
+          {
+            "type": "animation",
+            "name": "fallback",
+            "previous": "stop",
+            "tick": 400,
+            "elapsed": 400
+          },
+          {
+            "type": "damage",
+            "elapsed": 420,
+            "accepted": false
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "fallback",
+            "tick": 564,
+            "elapsed": 564
+          },
+          {
+            "type": "camera-home",
+            "tick": 600,
+            "elapsed": 600
+          },
+          {
+            "type": "damage",
+            "elapsed": 650,
+            "accepted": true
+          },
+          {
+            "type": "animation",
+            "name": "falldie",
+            "previous": "stop",
+            "tick": 652,
+            "elapsed": 652
+          },
+          {
+            "type": "death-fade",
+            "color": 4294967295,
+            "durationTicks": 500,
+            "startTick": 1000,
+            "mask": null,
+            "elapsed": 1000
+          },
+          {
+            "type": "retry-pending",
+            "tick": 1501,
+            "elapsed": 1501
+          },
+          {
+            "type": "respawn",
+            "sceneId": "level.01",
+            "tick": 284,
+            "position": {
+              "x": -43.54801940917969,
+              "y": 0,
+              "z": -360.5389709472656
+            },
+            "checkpoint": true,
+            "renderTick": 284,
+            "nextTick": 285,
+            "bootstrap": false,
+            "elapsed": 1501
+          },
+          {
+            "type": "land",
+            "tick": 285,
+            "elapsed": 1502
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "enter",
+            "tick": 405,
+            "elapsed": 1622
+          },
+          {
+            "type": "script",
+            "tick": 471
+          }
+        ],
+        "audioSHA256": "5f1f429c84c7b1a96b4779df9dd1f8b9e5a8c2267032ce47d72807e608366533",
+        "angelStates": [
+          "alive",
+          "body",
+          "active"
+        ],
+        "angelSounds": [
+          {
+            "type": "play",
+            "id": "animation:angel:oneShot",
+            "sample": "charact/aniolek",
+            "url": "/assets/audio/waves.win/charact/aniolek.wav",
+            "duration": 4.910975056689343,
+            "loop": false,
+            "near": 0,
+            "far": 100000,
+            "actor": "angel",
+            "position": [
+              3.1156067848205566,
+              -0.7844878435134888,
+              -310.6143798828125
+            ],
+            "tick": 836,
+            "elapsed": 836
+          },
+          {
+            "type": "play",
+            "id": "animation:angel:oneShot",
+            "sample": "charact/aniolek",
+            "url": "/assets/audio/waves.win/charact/aniolek.wav",
+            "duration": 4.910975056689343,
+            "loop": false,
+            "near": 0,
+            "far": 100000,
+            "actor": "angel",
+            "position": [
+              3.1156067848205566,
+              1.068390130996704,
+              -310.6143798828125
+            ],
+            "tick": 876,
+            "elapsed": 876
+          }
+        ],
+        "maximumY": 131.6084747314453,
+        "delayedReleaseTicks": 56,
+        "enemyDispatches": 1817,
+        "skippedEnemyDispatches": 183,
+        "frozenEnemyDispatches": 1315,
+        "final": [
+          1999,
+          783,
+          {
+            "phase": 2,
+            "drawPhase": 1,
+            "quarterStep": false
+          },
+          -43.54801940917969,
+          0,
+          -360.5389709472656,
+          7840,
+          "stop",
+          16,
+          17,
+          100,
+          2,
+          1,
+          1,
+          0,
+          0,
+          405,
+          0,
+          1,
+          -43.54801940917969,
+          0,
+          -360.5389709472656,
+          {
+            "active": false,
+            "frame": 171,
+            "position": {
+              "x": 3.1156067848205566,
+              "y": 194.52757263183594,
+              "z": -310.6143798828125
+            },
+            "angles": [
+              0,
+              7840,
+              0
+            ],
+            "quarter": 1,
+            "lastTick": 782,
+            "presentation": {
+              "heroAlpha": 255,
+              "angelAlpha": 0,
+              "hurt": 1
+            },
+            "mode": 0
+          },
+          98.48375701904297,
+          250.00018310546875,
+          -208.5817413330078,
+          60079,
+          24929,
+          0,
+          {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 449,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 498,
+            "forcedGround": 0
+          },
+          {
+            "forward": 0,
+            "backward": 0
+          },
+          false,
+          {
+            "x": -43.54801940917969,
+            "y": 0,
+            "z": -360.5389709472656
+          },
+          {
+            "turn": 0,
+            "forward": 0,
+            "strafe": 0
+          }
+        ]
+      },
+      "movement": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "bf46bc4a4b451cae0be20f64b9f67e24897acba3169fbf45492bb1a90825714e",
+        "eventsSHA256": "06553e5efd7b0047a7ee650a7b8bce77e78d561cf48a5388f8352dfa9caef955",
+        "events": [
+          {
+            "type": "pickup",
+            "item": 0,
+            "sourceType": 9,
+            "effectType": 9,
+            "name": "speed7",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "animation",
+            "name": "speedup",
+            "previous": "stop",
+            "tick": 4,
+            "actor": "speed",
+            "elapsed": 4
+          },
+          {
+            "type": "animation",
+            "name": "run",
+            "previous": "stop",
+            "tick": 19,
+            "actor": "ice",
+            "elapsed": 12
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "run",
+            "tick": 99,
+            "actor": "ice",
+            "elapsed": 92
+          },
+          {
+            "type": "animation",
+            "name": "ice",
+            "previous": "stop",
+            "tick": 119,
+            "actor": "ice",
+            "elapsed": 112
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "speedup",
+            "tick": 300,
+            "actor": "speed",
+            "elapsed": 300
+          },
+          {
+            "type": "animation",
+            "name": "run",
+            "previous": "stop",
+            "tick": 920,
+            "actor": "speed",
+            "elapsed": 920
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "run",
+            "tick": 1052,
+            "actor": "speed",
+            "elapsed": 1052
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "ice",
+            "tick": 1111,
+            "actor": "ice",
+            "elapsed": 1104
+          },
+          {
+            "type": "animation",
+            "name": "run",
+            "previous": "stop",
+            "tick": 1700,
+            "actor": "speed",
+            "elapsed": 1700
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "run",
+            "tick": 1780,
+            "actor": "speed",
+            "elapsed": 1780
+          }
+        ],
+        "timerOrdering": [
+          {
+            "elapsed": 4,
+            "tick": 4,
+            "before": 0,
+            "after": 218
+          },
+          {
+            "elapsed": 8,
+            "tick": 8,
+            "before": 217,
+            "after": 217
+          }
+        ],
+        "floorEdges": [
+          {
+            "elapsed": 100,
+            "before": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "elapsed": 101,
+            "before": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": true,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "elapsed": 102,
+            "before": {
+              "active": true,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": true,
+              "vector": [
+                0.0832827091217041,
+                0,
+                -3.640401757820655e-9
+              ]
+            }
+          },
+          {
+            "elapsed": 1100,
+            "before": {
+              "active": true,
+              "vector": [
+                1.3157157897949219,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": true,
+              "vector": [
+                0.9196024537086487,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "elapsed": 1101,
+            "before": {
+              "active": true,
+              "vector": [
+                0.9196024537086487,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "elapsed": 1102,
+            "before": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "interruptions": [
+          {
+            "reason": "explicit-pause",
+            "atTick": 250,
+            "beforeSHA256": "c256fc94a120cf2fedb503bb805be916bbed717b3ece918dce34880a0da0c0c0",
+            "afterSHA256": "c256fc94a120cf2fedb503bb805be916bbed717b3ece918dce34880a0da0c0c0",
+            "counter": 157,
+            "vector": [
+              1.821099877357483,
+              0,
+              0
+            ],
+            "interrupted": false
+          },
+          {
+            "reason": "oversized-gap",
+            "atTick": 750,
+            "beforeSHA256": "95f9632c909247185de6540e9c955abf8dedcb2fb6d97dbe3cb3f2d53e0ad210",
+            "afterSHA256": "95f9632c909247185de6540e9c955abf8dedcb2fb6d97dbe3cb3f2d53e0ad210",
+            "counter": 32,
+            "vector": [
+              2.1664462089538574,
+              0,
+              0
+            ],
+            "interrupted": true
+          }
+        ],
+        "speedAnimations": [
+          "stop",
+          "speedup",
+          "run"
+        ],
+        "iceAnimations": [
+          "stop",
+          "run",
+          "ice"
+        ],
+        "poweredTicks": 296,
+        "expiredRunTicks": 212,
+        "postExpiryPoweredTicks": 0,
+        "maximumInertia": 3.716383457183838,
+        "final": [
+          1999,
+          [
+            2000,
+            {
+              "phase": 4,
+              "drawPhase": 3,
+              "quarterStep": false
+            },
+            22405.25,
+            -166.78338623046875,
+            -2042.0596923828125,
+            32768,
+            "stop",
+            "stop",
+            14,
+            15,
+            0,
+            0,
+            0,
+            100,
+            null,
+            false,
+            true,
+            [
+              0,
+              0,
+              0
+            ],
+            {
+              "stationaryCount": 0,
+              "stationaryCooldown": 0,
+              "stationaryReady": 0,
+              "walkableGrace": 1,
+              "stationaryJump": 0,
+              "previousGrounded": 1,
+              "jumpPrevious": 0,
+              "jumpStart": 0,
+              "airFrames": 0,
+              "groundFrames": 499,
+              "groundLow": 1,
+              "groundHigh": 0,
+              "noGround": 0,
+              "gravityTicks": 2000,
+              "forcedGround": 0
+            },
+            {
+              "forward": 0,
+              "backward": 0
+            },
+            false,
+            {
+              "x": 22405.25,
+              "y": -166.78338623046875,
+              "z": -2042.0596923828125
+            },
+            {
+              "turn": 0,
+              "forward": 0,
+              "strafe": 0
+            }
+          ],
+          [
+            2007,
+            {
+              "phase": 4,
+              "drawPhase": 3,
+              "quarterStep": false
+            },
+            7479.33349609375,
+            -357.7562255859375,
+            -2400,
+            49152,
+            "stop",
+            "stop",
+            27,
+            28,
+            0,
+            0,
+            0,
+            100,
+            0,
+            false,
+            true,
+            [
+              0,
+              0,
+              0
+            ],
+            {
+              "stationaryCount": 0,
+              "stationaryCooldown": 0,
+              "stationaryReady": 0,
+              "walkableGrace": 1,
+              "stationaryJump": 0,
+              "previousGrounded": 1,
+              "jumpPrevious": 0,
+              "jumpStart": 0,
+              "airFrames": 0,
+              "groundFrames": 499,
+              "groundLow": 1,
+              "groundHigh": 0,
+              "noGround": 0,
+              "gravityTicks": 867,
+              "forcedGround": 0
+            },
+            {
+              "forward": 0,
+              "backward": 0
+            },
+            false,
+            {
+              "x": 7479.33349609375,
+              "y": -357.7562255859375,
+              "z": -2400
+            },
+            {
+              "turn": 0,
+              "forward": 0,
+              "strafe": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "rate": "irregular",
+      "player": {
+        "ticks": 2000,
+        "samples": 2000,
+        "trajectorySHA256": "e93a97f4cd72e9f4fcfffc35e4f4deb406def67b119aff1dc8351380bd15aa0f",
+        "eventsSHA256": "76fea65d8057918dcc7b0db25b06cfb5ee114c9c302df23f285a68700a488775",
+        "events": [
+          {
+            "type": "pickup",
+            "item": 0,
+            "sourceType": 0,
+            "effectType": 0,
+            "name": "coin",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "pickup",
+            "item": 1,
+            "sourceType": 5,
+            "effectType": 5,
+            "name": "glove",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "pickup",
+            "item": 2,
+            "sourceType": 7,
+            "effectType": 7,
+            "name": "freeze",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "pickup",
+            "item": 3,
+            "sourceType": 9,
+            "effectType": 9,
+            "name": "speed7",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "animation",
+            "name": "speedup",
+            "previous": "stop",
+            "tick": 12,
+            "elapsed": 12
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "speedup",
+            "tick": 92,
+            "elapsed": 92
+          },
+          {
+            "type": "animation",
+            "name": "speedup",
+            "previous": "stop",
+            "tick": 112,
+            "elapsed": 112
+          },
+          {
+            "type": "animation",
+            "name": "jmp1",
+            "previous": "speedup",
+            "tick": 132,
+            "elapsed": 132
+          },
+          {
+            "type": "animation",
+            "name": "jmp2",
+            "previous": "jmp1",
+            "tick": 136,
+            "elapsed": 136
+          },
+          {
+            "type": "animation",
+            "name": "jmp3",
+            "previous": "jmp2",
+            "tick": 152,
+            "elapsed": 152
+          },
+          {
+            "type": "animation",
+            "name": "jmp4",
+            "previous": "jmp3",
+            "tick": 164,
+            "elapsed": 164
+          },
+          {
+            "type": "land",
+            "tick": 201,
+            "elapsed": 201
+          },
+          {
+            "type": "animation",
+            "name": "speedup",
+            "previous": "jmp4",
+            "tick": 204,
+            "elapsed": 204
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "speedup",
+            "tick": 240,
+            "elapsed": 240
+          },
+          {
+            "type": "checkpoint-request",
+            "tick": 280,
+            "elapsed": 280
+          },
+          {
+            "type": "checkpoint-placed",
+            "tick": 284,
+            "position": {
+              "x": -43.54801940917969,
+              "y": 120,
+              "z": -360.5389709472656
+            },
+            "elapsed": 284
+          },
+          {
+            "type": "script",
+            "tick": 300
+          },
+          {
+            "type": "animation",
+            "name": "fire1m",
+            "previous": "stop",
+            "tick": 320,
+            "elapsed": 320
+          },
+          {
+            "type": "attack-window",
+            "attack": "punch",
+            "tick": 328,
+            "frame": 1,
+            "elapsed": 328
+          },
+          {
+            "type": "animation",
+            "name": "fire1e",
+            "previous": "fire1m",
+            "tick": 376,
+            "elapsed": 376
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "fire1e",
+            "tick": 376,
+            "elapsed": 376
+          },
+          {
+            "type": "damage",
+            "elapsed": 400,
+            "accepted": true
+          },
+          {
+            "type": "animation",
+            "name": "fallback",
+            "previous": "stop",
+            "tick": 400,
+            "elapsed": 400
+          },
+          {
+            "type": "damage",
+            "elapsed": 420,
+            "accepted": false
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "fallback",
+            "tick": 564,
+            "elapsed": 564
+          },
+          {
+            "type": "camera-home",
+            "tick": 600,
+            "elapsed": 600
+          },
+          {
+            "type": "damage",
+            "elapsed": 650,
+            "accepted": true
+          },
+          {
+            "type": "animation",
+            "name": "falldie",
+            "previous": "stop",
+            "tick": 652,
+            "elapsed": 652
+          },
+          {
+            "type": "death-fade",
+            "color": 4294967295,
+            "durationTicks": 500,
+            "startTick": 1000,
+            "mask": null,
+            "elapsed": 1000
+          },
+          {
+            "type": "retry-pending",
+            "tick": 1501,
+            "elapsed": 1501
+          },
+          {
+            "type": "respawn",
+            "sceneId": "level.01",
+            "tick": 284,
+            "position": {
+              "x": -43.54801940917969,
+              "y": 0,
+              "z": -360.5389709472656
+            },
+            "checkpoint": true,
+            "renderTick": 284,
+            "nextTick": 285,
+            "bootstrap": false,
+            "elapsed": 1501
+          },
+          {
+            "type": "land",
+            "tick": 285,
+            "elapsed": 1502
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "enter",
+            "tick": 405,
+            "elapsed": 1622
+          },
+          {
+            "type": "script",
+            "tick": 471
+          }
+        ],
+        "audioSHA256": "5f1f429c84c7b1a96b4779df9dd1f8b9e5a8c2267032ce47d72807e608366533",
+        "angelStates": [
+          "alive",
+          "body",
+          "active"
+        ],
+        "angelSounds": [
+          {
+            "type": "play",
+            "id": "animation:angel:oneShot",
+            "sample": "charact/aniolek",
+            "url": "/assets/audio/waves.win/charact/aniolek.wav",
+            "duration": 4.910975056689343,
+            "loop": false,
+            "near": 0,
+            "far": 100000,
+            "actor": "angel",
+            "position": [
+              3.1156067848205566,
+              -0.7844878435134888,
+              -310.6143798828125
+            ],
+            "tick": 836,
+            "elapsed": 836
+          },
+          {
+            "type": "play",
+            "id": "animation:angel:oneShot",
+            "sample": "charact/aniolek",
+            "url": "/assets/audio/waves.win/charact/aniolek.wav",
+            "duration": 4.910975056689343,
+            "loop": false,
+            "near": 0,
+            "far": 100000,
+            "actor": "angel",
+            "position": [
+              3.1156067848205566,
+              1.068390130996704,
+              -310.6143798828125
+            ],
+            "tick": 876,
+            "elapsed": 876
+          }
+        ],
+        "maximumY": 131.6084747314453,
+        "delayedReleaseTicks": 56,
+        "enemyDispatches": 1817,
+        "skippedEnemyDispatches": 183,
+        "frozenEnemyDispatches": 1315,
+        "final": [
+          1999,
+          783,
+          {
+            "phase": 2,
+            "drawPhase": 1,
+            "quarterStep": false
+          },
+          -43.54801940917969,
+          0,
+          -360.5389709472656,
+          7840,
+          "stop",
+          16,
+          17,
+          100,
+          2,
+          1,
+          1,
+          0,
+          0,
+          405,
+          0,
+          1,
+          -43.54801940917969,
+          0,
+          -360.5389709472656,
+          {
+            "active": false,
+            "frame": 171,
+            "position": {
+              "x": 3.1156067848205566,
+              "y": 194.52757263183594,
+              "z": -310.6143798828125
+            },
+            "angles": [
+              0,
+              7840,
+              0
+            ],
+            "quarter": 1,
+            "lastTick": 782,
+            "presentation": {
+              "heroAlpha": 255,
+              "angelAlpha": 0,
+              "hurt": 1
+            },
+            "mode": 0
+          },
+          98.48375701904297,
+          250.00018310546875,
+          -208.5817413330078,
+          60079,
+          24929,
+          0,
+          {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 449,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 498,
+            "forcedGround": 0
+          },
+          {
+            "forward": 0,
+            "backward": 0
+          },
+          false,
+          {
+            "x": -43.54801940917969,
+            "y": 0,
+            "z": -360.5389709472656
+          },
+          {
+            "turn": 0,
+            "forward": 0,
+            "strafe": 0
+          }
+        ]
+      },
+      "movement": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "bf46bc4a4b451cae0be20f64b9f67e24897acba3169fbf45492bb1a90825714e",
+        "eventsSHA256": "06553e5efd7b0047a7ee650a7b8bce77e78d561cf48a5388f8352dfa9caef955",
+        "events": [
+          {
+            "type": "pickup",
+            "item": 0,
+            "sourceType": 9,
+            "effectType": 9,
+            "name": "speed7",
+            "tick": 4,
+            "elapsed": 4
+          },
+          {
+            "type": "animation",
+            "name": "speedup",
+            "previous": "stop",
+            "tick": 4,
+            "actor": "speed",
+            "elapsed": 4
+          },
+          {
+            "type": "animation",
+            "name": "run",
+            "previous": "stop",
+            "tick": 19,
+            "actor": "ice",
+            "elapsed": 12
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "run",
+            "tick": 99,
+            "actor": "ice",
+            "elapsed": 92
+          },
+          {
+            "type": "animation",
+            "name": "ice",
+            "previous": "stop",
+            "tick": 119,
+            "actor": "ice",
+            "elapsed": 112
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "speedup",
+            "tick": 300,
+            "actor": "speed",
+            "elapsed": 300
+          },
+          {
+            "type": "animation",
+            "name": "run",
+            "previous": "stop",
+            "tick": 920,
+            "actor": "speed",
+            "elapsed": 920
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "run",
+            "tick": 1052,
+            "actor": "speed",
+            "elapsed": 1052
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "ice",
+            "tick": 1111,
+            "actor": "ice",
+            "elapsed": 1104
+          },
+          {
+            "type": "animation",
+            "name": "run",
+            "previous": "stop",
+            "tick": 1700,
+            "actor": "speed",
+            "elapsed": 1700
+          },
+          {
+            "type": "animation",
+            "name": "stop",
+            "previous": "run",
+            "tick": 1780,
+            "actor": "speed",
+            "elapsed": 1780
+          }
+        ],
+        "timerOrdering": [
+          {
+            "elapsed": 4,
+            "tick": 4,
+            "before": 0,
+            "after": 218
+          },
+          {
+            "elapsed": 8,
+            "tick": 8,
+            "before": 217,
+            "after": 217
+          }
+        ],
+        "floorEdges": [
+          {
+            "elapsed": 100,
+            "before": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "elapsed": 101,
+            "before": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": true,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "elapsed": 102,
+            "before": {
+              "active": true,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": true,
+              "vector": [
+                0.0832827091217041,
+                0,
+                -3.640401757820655e-9
+              ]
+            }
+          },
+          {
+            "elapsed": 1100,
+            "before": {
+              "active": true,
+              "vector": [
+                1.3157157897949219,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": true,
+              "vector": [
+                0.9196024537086487,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "elapsed": 1101,
+            "before": {
+              "active": true,
+              "vector": [
+                0.9196024537086487,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "elapsed": 1102,
+            "before": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "after": {
+              "active": false,
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "interruptions": [
+          {
+            "reason": "explicit-pause",
+            "atTick": 250,
+            "beforeSHA256": "c256fc94a120cf2fedb503bb805be916bbed717b3ece918dce34880a0da0c0c0",
+            "afterSHA256": "c256fc94a120cf2fedb503bb805be916bbed717b3ece918dce34880a0da0c0c0",
+            "counter": 157,
+            "vector": [
+              1.821099877357483,
+              0,
+              0
+            ],
+            "interrupted": false
+          },
+          {
+            "reason": "oversized-gap",
+            "atTick": 775,
+            "beforeSHA256": "c1ff398a8b84908555aff5d2db10000587cd1613510df466f8304d07428e9467",
+            "afterSHA256": "c1ff398a8b84908555aff5d2db10000587cd1613510df466f8304d07428e9467",
+            "counter": 26,
+            "vector": [
+              2.5636801719665527,
+              0,
+              0
+            ],
+            "interrupted": true
+          }
+        ],
+        "speedAnimations": [
+          "stop",
+          "speedup",
+          "run"
+        ],
+        "iceAnimations": [
+          "stop",
+          "run",
+          "ice"
+        ],
+        "poweredTicks": 296,
+        "expiredRunTicks": 212,
+        "postExpiryPoweredTicks": 0,
+        "maximumInertia": 3.716383457183838,
+        "final": [
+          1999,
+          [
+            2000,
+            {
+              "phase": 4,
+              "drawPhase": 3,
+              "quarterStep": false
+            },
+            22405.25,
+            -166.78338623046875,
+            -2042.0596923828125,
+            32768,
+            "stop",
+            "stop",
+            14,
+            15,
+            0,
+            0,
+            0,
+            100,
+            null,
+            false,
+            true,
+            [
+              0,
+              0,
+              0
+            ],
+            {
+              "stationaryCount": 0,
+              "stationaryCooldown": 0,
+              "stationaryReady": 0,
+              "walkableGrace": 1,
+              "stationaryJump": 0,
+              "previousGrounded": 1,
+              "jumpPrevious": 0,
+              "jumpStart": 0,
+              "airFrames": 0,
+              "groundFrames": 499,
+              "groundLow": 1,
+              "groundHigh": 0,
+              "noGround": 0,
+              "gravityTicks": 2000,
+              "forcedGround": 0
+            },
+            {
+              "forward": 0,
+              "backward": 0
+            },
+            false,
+            {
+              "x": 22405.25,
+              "y": -166.78338623046875,
+              "z": -2042.0596923828125
+            },
+            {
+              "turn": 0,
+              "forward": 0,
+              "strafe": 0
+            }
+          ],
+          [
+            2007,
+            {
+              "phase": 4,
+              "drawPhase": 3,
+              "quarterStep": false
+            },
+            7479.33349609375,
+            -357.7562255859375,
+            -2400,
+            49152,
+            "stop",
+            "stop",
+            27,
+            28,
+            0,
+            0,
+            0,
+            100,
+            0,
+            false,
+            true,
+            [
+              0,
+              0,
+              0
+            ],
+            {
+              "stationaryCount": 0,
+              "stationaryCooldown": 0,
+              "stationaryReady": 0,
+              "walkableGrace": 1,
+              "stationaryJump": 0,
+              "previousGrounded": 1,
+              "jumpPrevious": 0,
+              "jumpStart": 0,
+              "airFrames": 0,
+              "groundFrames": 499,
+              "groundLow": 1,
+              "groundHigh": 0,
+              "noGround": 0,
+              "gravityTicks": 867,
+              "forcedGround": 0
+            },
+            {
+              "forward": 0,
+              "backward": 0
+            },
+            false,
+            {
+              "x": 7479.33349609375,
+              "y": -357.7562255859375,
+              "z": -2400
+            },
+            {
+              "turn": 0,
+              "forward": 0,
+              "strafe": 0
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

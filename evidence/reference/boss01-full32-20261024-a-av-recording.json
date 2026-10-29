@@ -1,0 +1,78 @@
+{
+  "scope": "Record one bounded, owned reference window and its isolated output monitor.\n\nNo input, memory writes, focus changes, launches, or desktop audio changes.\nThe caller owns the Wine lifecycle and temporary sink. Capture timestamps do\nnot measure presentation/monitor latency or establish exact AV synchronization.\n",
+  "command": [
+    "ffmpeg",
+    "-hide_banner",
+    "-n",
+    "-thread_queue_size",
+    "512",
+    "-f",
+    "x11grab",
+    "-window_id",
+    "0x1800007",
+    "-video_size",
+    "640x480",
+    "-framerate",
+    "30",
+    "-draw_mouse",
+    "0",
+    "-i",
+    ":0",
+    "-thread_queue_size",
+    "512",
+    "-f",
+    "pulse",
+    "-sample_rate",
+    "48000",
+    "-channels",
+    "2",
+    "-i",
+    "kao_full_0d23f0aa3a2c.monitor",
+    "-t",
+    "60",
+    "-c:v",
+    "ffv1",
+    "-level",
+    "3",
+    "-c:a",
+    "pcm_s16le",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/reference/boss01-full32-20261024-a-av.mkv"
+  ],
+  "ownedGame": {
+    "pid": 314244,
+    "command": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix/drive_c/Program Files (x86)/KAO the Kangaroo/kao.exe",
+    "startTicks": 2883439
+  },
+  "window": {
+    "id": "0x1800007",
+    "name": "KAOReference - Wine Bureaublad",
+    "size": [
+      640,
+      480
+    ],
+    "ownerPid": 314217,
+    "active": true,
+    "prefix": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix"
+  },
+  "displayMode": [
+    640,
+    480,
+    32
+  ],
+  "audioRouting": "evidence/reference/boss01-full32-20261024-a-audio-routing.json",
+  "tool": {
+    "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/native/record_reference_av.py",
+    "sha256": "d5cd1830f2d9a843676d9ff9b9961b251671a5ed811883a77f610e19c101719f"
+  },
+  "startUnix": 1792806284.0070305,
+  "startMonotonic": 28896.963705348,
+  "ffmpegPid": 314457,
+  "exitCode": 0,
+  "endUnix": 1792806344.4154634,
+  "endMonotonic": 28957.372138849,
+  "recording": {
+    "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/reference/boss01-full32-20261024-a-av.mkv",
+    "bytes": 477535767,
+    "sha256": "9e2dbc3034896c1c6628f8bbe2715bd66b42e7c7ee9474f5899192f2df9451d5"
+  }
+}

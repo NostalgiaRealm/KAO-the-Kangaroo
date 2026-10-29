@@ -1,0 +1,434 @@
+{
+  "scene": "level.11",
+  "scope": "UNVERIFIED static preparation from approximately6650/-1370 through B80health50, B70checkpoint and first long-water bank. Reuses historical geometry only, with stopOnDamage always true and independently paused supported sections. Southern waypoint moved from6750/-1430 (steep normalY.433) to6750/-1380; point support is not swept clearance or hazard timing. Jump alignment650/neutral32/settled owner are candidates, not passes. No runtime input, state or model evidence. Future player models must use fresh actual Cc context; checkpoint placement requires actual carried pickup and ordinary Enter. Bank-to-pal4 base has no phase wait and requires fresh phase generation.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -500,
+    "maxObservationGapTicks": 32
+  },
+  "reviewExpectations": {
+    "health-south-staging": {
+      "grounded": true,
+      "groundObject": 221898,
+      "pointFloorY": -397.4169616699219,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "health-bank-hop": {
+      "grounded": true,
+      "groundObject": 201586,
+      "pointFloorY": -358.00006103515625,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "health-to-east-bend": {
+      "grounded": true,
+      "groundObject": 198658,
+      "pointFloorY": -357.75433349609375,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "east-bend-to-checkpoint-bank": {
+      "grounded": true,
+      "groundObject": 200368,
+      "pointFloorY": -357.7560119628906,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "checkpoint-plateau-hop": {
+      "grounded": true,
+      "groundObject": 212418,
+      "pointFloorY": -307.25848388671875,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "checkpoint-return-mainbank": {
+      "grounded": true,
+      "groundObject": 200368,
+      "pointFloorY": -357.75384521484375,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "first-water-preseal": {
+      "grounded": true,
+      "groundObject": 198658,
+      "pointFloorY": -357.7543029785156,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "first-water-seal-pass": {
+      "grounded": true,
+      "groundObject": 198658,
+      "pointFloorY": -357.7542724609375,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "first-water-bank-edge": {
+      "grounded": true,
+      "groundObject": 198658,
+      "pointFloorY": -357.9111328125,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    },
+    "first-water-bank-to-pal4": {
+      "grounded": true,
+      "groundObject": 332382,
+      "pointFloorY": null,
+      "source": "Authored point support only; requires fresh actual confirmation"
+    }
+  },
+  "sections": {
+    "health-south-staging": [
+      {
+        "kind": "walk",
+        "target": [
+          6750,
+          -1380
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6990,
+          -1420
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7040,
+          -1290
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "health-bank-hop": [
+      {
+        "kind": "face",
+        "target": [
+          7152.4501953125,
+          -1139.6199951171875
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7152.4501953125,
+          -1139.6199951171875
+        ],
+        "radius": 16,
+        "maxTicks": 700,
+        "land": true,
+        "jump": true,
+        "jumpTicks": 75,
+        "settleOnLanding": true,
+        "landingOwner": 201586
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "health-to-east-bend": [
+      {
+        "kind": "walk",
+        "target": [
+          7440,
+          -1180
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7780,
+          -1230
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7990,
+          -1300
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "east-bend-to-checkpoint-bank": [
+      {
+        "kind": "walk",
+        "target": [
+          8010,
+          -1800
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7800,
+          -1800
+        ],
+        "radius": 18,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "checkpoint-plateau-hop": [
+      {
+        "kind": "face",
+        "target": [
+          7549.85009765625,
+          -1775.52001953125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7549.85009765625,
+          -1775.52001953125
+        ],
+        "radius": 16,
+        "maxTicks": 700,
+        "land": true,
+        "jump": true,
+        "jumpTicks": 75,
+        "settleOnLanding": true,
+        "landingOwner": 212418
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "checkpoint-return-mainbank": [
+      {
+        "kind": "walk",
+        "target": [
+          7800,
+          -1800
+        ],
+        "radius": 22,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          8000,
+          -1800
+        ],
+        "radius": 22,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "first-water-preseal": [
+      {
+        "kind": "walk",
+        "target": [
+          8060,
+          -1900
+        ],
+        "radius": 12,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          8120,
+          -2020
+        ],
+        "radius": 12,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          8170,
+          -2140
+        ],
+        "radius": 12,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "first-water-seal-pass": [
+      {
+        "kind": "walk",
+        "target": [
+          8230,
+          -2250
+        ],
+        "radius": 12,
+        "maxTicks": 700,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          8330,
+          -2320
+        ],
+        "radius": 12,
+        "maxTicks": 700,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          8460,
+          -2320
+        ],
+        "radius": 12,
+        "maxTicks": 700,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          8610,
+          -2320
+        ],
+        "radius": 12,
+        "maxTicks": 700,
+        "land": true,
+        "attack": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "first-water-bank-edge": [
+      {
+        "kind": "walk",
+        "target": [
+          8770,
+          -2316
+        ],
+        "radius": 12,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          8840,
+          -2316
+        ],
+        "radius": 10,
+        "maxTicks": 700,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "face",
+        "target": [
+          9092,
+          -2306.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "first-water-bank-to-pal4": [
+      {
+        "kind": "face",
+        "target": [
+          9092,
+          -2306.0001220703125
+        ],
+        "tolerance": 650,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 32
+      },
+      {
+        "kind": "walk",
+        "target": [
+          9092,
+          -2306.0001220703125
+        ],
+        "radius": 16,
+        "maxTicks": 700,
+        "land": true,
+        "jump": true,
+        "jumpTicks": 90,
+        "settleOnLanding": true,
+        "landingOwner": 332382
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

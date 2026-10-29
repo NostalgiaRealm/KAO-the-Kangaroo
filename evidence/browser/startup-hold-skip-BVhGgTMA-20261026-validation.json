@@ -1,0 +1,218 @@
+{
+  "format": "kao-startup-movie-skip-validation-v1",
+  "createdAt": "2026-10-26T11:24:07.454Z",
+  "scope": "Explicit user-requested startup-video adaptation. Isolated Chromium against the single built dist on port4173; no earned campaign, Wine or native input. No build or archive performed by this validation run.",
+  "runtime": {
+    "bundle": {
+      "path": "dist/assets/index-BVhGgTMA.js",
+      "bytes": 1175073,
+      "sha256": "384f9d9fe07d1f31a5c48ecfe4c1aeefd9817b666094596751967faabd06d830"
+    },
+    "css": {
+      "path": "dist/assets/index-BQLDB77J.css",
+      "bytes": 12626,
+      "sha256": "0e527850a74a4fe73c93794bbf0f3013187ae250079baa54415fda44f2c830be"
+    },
+    "html": {
+      "path": "dist/index.html",
+      "bytes": 7443,
+      "sha256": "8d1a69c42d9c91c65984879928aafc60bdf4e7f7ff73f31dbcbf5a076c8c7446"
+    },
+    "servedFrom": "dist via dedicated Vite preview"
+  },
+  "unitChecks": {
+    "movieSkip": {
+      "command": "node --test tests/movie-skip.test.js",
+      "passed": 17,
+      "failed": 0,
+      "durationMs": 48.064345
+    },
+    "pauseResume": {
+      "command": "node --test --test-name-pattern='real pause/resume handlers' tests/input.test.js",
+      "passed": 1,
+      "failed": 0,
+      "durationMs": 39.744472
+    },
+    "syntaxPassed": [
+      "src/main.js",
+      "src/platform/movie-skip.js",
+      "tests/browser/movie-skip.spec.js"
+    ],
+    "stdoutRetention": "The completed unit command output is retained in the task tool transcript; it was not separately redirected to a file, and checks were not repeated to manufacture a log."
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-10-26T11:20:02.124Z",
+      "duration": 53898.18,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "E hold cancels on release and blur, skips each video separately and preserves engine-intro Escape",
+        "ok": true,
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 15558
+          }
+        ]
+      },
+      {
+        "title": "bottom-right touch button cancels taps, dragging out and pointer cancellation",
+        "ok": true,
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 12807
+          }
+        ]
+      },
+      {
+        "title": "both startup movies complete naturally in order and resume after focus loss",
+        "ok": true,
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 24834
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "keyboardFirstObservedHoldMs": 1791.2000000001863,
+    "skippedMoviesEmittedEndedEvents": 0,
+    "naturalEnded": [
+      {
+        "file": "x-ray.mp4",
+        "duration": 4.703991,
+        "time": 4.703991
+      },
+      {
+        "file": "tate.mp4",
+        "duration": 13.046367,
+        "time": 13.046367
+      }
+    ],
+    "reportOriginalPath": ".local/reference/evidence/browser/movie-skip-BVhGgTMA-20261026-results.json",
+    "reportCopyByteIdentical": true
+  },
+  "visualReview": {
+    "screenshot": "evidence/browser/startup-hold-skip-BVhGgTMA-20261026-portrait.png",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "buttonBox": {
+      "x": 171.484375,
+      "y": 736.234375,
+      "width": 192.125,
+      "height": 48
+    },
+    "bottomRightVisible": true,
+    "textAndProgressReadable": true,
+    "noViewportOverflow": true,
+    "reviewedBy": [
+      "audio_completion",
+      "root"
+    ]
+  },
+  "cleanup": {
+    "isolatedPort4173Closed": true,
+    "isolatedPlaywrightWorkersExited": true,
+    "earnedPort4179PIDBeforeAndAfter": 21613,
+    "earnedInspector9229PIDBeforeAndAfter": 21691,
+    "earnedSessionAccessed": false
+  },
+  "files": [
+    {
+      "path": "src/platform/movie-skip.js",
+      "bytes": 3822,
+      "sha256": "18d162a693739fc2f25dc00a61b4097272b48ce4f6d32785d23173fd98dddf74"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 84695,
+      "sha256": "9eb87c9ac55df67388cacc656c8fcaaae07fd950755cd2da5876c22c57d5cb4f"
+    },
+    {
+      "path": "src/style.css",
+      "bytes": 11283,
+      "sha256": "b8447011c5ad6ccce623e7217246afbb68f055c0ad43db27cdd908c21fcc137e"
+    },
+    {
+      "path": "index.html",
+      "bytes": 7344,
+      "sha256": "01672beddf77dcf724d5d249dd12f5fa43fe8978ee86c034ad6b642764ace272"
+    },
+    {
+      "path": "tests/movie-skip.test.js",
+      "bytes": 8097,
+      "sha256": "d40dd36402dd91b5dc04286741cb0ef38ed086549440c61bfbb0aa24b364caf6"
+    },
+    {
+      "path": "tests/input.test.js",
+      "bytes": 17792,
+      "sha256": "377116c813048555024e3d9c2d8a79801b5a7e0e6ce9cf70901bd07a1c38c7fb"
+    },
+    {
+      "path": "tests/browser/movie-skip.spec.js",
+      "bytes": 5634,
+      "sha256": "976ffbaa1cb6f439e06d35c8a4c204ec2aa15d2174f7292c1a2bf3ba48ee977b"
+    },
+    {
+      "path": "tests/browser/startup-ui.spec.js",
+      "bytes": 7780,
+      "sha256": "bb646ecf562e195cea97f38193f8f7b4a4d2274e5153d86faa521e38b5805522"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11358,
+      "sha256": "587a5f014d434cb36724c2cf218be12ac37bfe851738134f1747f37f43e3f449"
+    },
+    {
+      "path": "docs/intentional-differences.md",
+      "bytes": 17156,
+      "sha256": "e2812ca1d8509076f115640c55958804523993053c9b3bb5d7654784f6c09425"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/browser/movie-skip-BVhGgTMA-20261026-results.json",
+      "bytes": 7467,
+      "sha256": "cf61f8e5eec643738a25c4faaa051d7aae3134df4181f3c2b7c31b748119ba07"
+    },
+    {
+      "path": "evidence/browser/startup-hold-skip-BVhGgTMA-20261026-keyboard.json",
+      "bytes": 265,
+      "sha256": "06c1da7a676ed6675260f2bbb5fbcc43012b353a606c59fe4911fd8a0f7401c5"
+    },
+    {
+      "path": "evidence/browser/startup-hold-skip-BVhGgTMA-20261026-touch.json",
+      "bytes": 327,
+      "sha256": "74ee71cb674865dae415dc700ddfb46c6aca272f6391674f5d0c3fd726910065"
+    },
+    {
+      "path": "evidence/browser/startup-hold-skip-BVhGgTMA-20261026-natural-videos.json",
+      "bytes": 2420,
+      "sha256": "919d46774d96ac12880153cea3ca027459a69c16d4155adbec9cd4709d9129d8"
+    },
+    {
+      "path": "evidence/browser/startup-hold-skip-BVhGgTMA-20261026-portrait.png",
+      "bytes": 48095,
+      "sha256": "f7c3bf45e62d45403d159c1b9f752a0b5ea201b9fd498d49a6f3964af67620df"
+    },
+    {
+      "path": ".local/reference/movie-skip-BVhGgTMA-playwright.config.mjs",
+      "bytes": 802,
+      "sha256": "2e27caf90d5ec3f1be19634302e1b8ac83745a391818c5778f50461d72f131a7"
+    }
+  ],
+  "limitations": [
+    "Trusted browser touch input was emulated, not physical touch hardware.",
+    "The real elapsed threshold is exactly checked by unit cases; browser polling observes the transition later.",
+    "These checks do not establish native audiovisual synchronization or campaign completion."
+  ]
+}

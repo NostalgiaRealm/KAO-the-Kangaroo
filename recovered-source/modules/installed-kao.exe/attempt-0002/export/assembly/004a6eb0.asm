@@ -1,0 +1,24 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004a6eb0 FUN_004a6eb0
+004a6eb0	83ec10	SUB ESP,0x10
+004a6eb3	a1acfb4d00	MOV EAX,[0x004dfbac]
+004a6eb8	8b0db0fb4d00	MOV ECX,dword ptr [0x004dfbb0]
+004a6ebe	8b15b4fb4d00	MOV EDX,dword ptr [0x004dfbb4]
+004a6ec4	89442400	MOV dword ptr [ESP],EAX
+004a6ec8	a1b8fb4d00	MOV EAX,[0x004dfbb8]
+004a6ecd	894c2404	MOV dword ptr [ESP + 0x4],ECX
+004a6ed1	8944240c	MOV dword ptr [ESP + 0xc],EAX
+004a6ed5	89542408	MOV dword ptr [ESP + 0x8],EDX
+004a6ed9	33c0	XOR EAX,EAX
+004a6edb	8a4c0400	MOV CL,byte ptr [ESP + EAX*0x1]
+004a6edf	80c1ee	ADD CL,0xee
+004a6ee2	884c0400	MOV byte ptr [ESP + EAX*0x1],CL
+004a6ee6	40	INC EAX
+004a6ee7	83f80f	CMP EAX,0xf
+004a6eea	7cef	JL 0x004a6edb
+004a6eec	8d4c2400	LEA ECX,[ESP]
+004a6ef0	51	PUSH ECX
+004a6ef1	6898fb4d00	PUSH 0x4dfb98
+004a6ef6	e81faaf5ff	CALL 0x0040191a
+004a6efb	83c418	ADD ESP,0x18
+004a6efe	c3	RET

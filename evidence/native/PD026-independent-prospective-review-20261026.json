@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "reviewedAt": "2026-10-26T18:15:56.758512+00:00",
+  "reviewer": "campaign_reference",
+  "status": "No material blocker to the proposed one-line callback exclusion; focused execution and GPU validation are outside this review.",
+  "proposal": {
+    "path": "evidence/native/PD026-model-draw-callback-proposal-20261026.json",
+    "sha256": "7adcf1c69822c9103a6cbfd0dc1a0468a577087d98561ac04219fd5b3fb2d891"
+  },
+  "findings": [],
+  "confirmed": [
+    "Supplied Level1 motyl1 instances select native keyed texture mode1. Retained original renderer key/alpha evidence supports the existing native-keyed-texture shader policy; this proposal changes callback ownership only.",
+    "NativeModelDrawViews clones materials and independently installs native color/key hooks, but the pre-edit update copies the enumerable control onBeforeRender closure over each view hook. The copied closure writes its captured control uniforms, not the distinct uniforms compiled into the view shader.",
+    "The retained actual-model diagnostic contains four opaque/faded command observations with view enable0/control enable1 and a standalone own-hook control with enable1. This is a selected callback-state defect, with no claim of observed GPU pixels.",
+    "Excluding onBeforeRender alongside onBeforeCompile/customProgramCacheKey retains independently installed per-view hooks and subsequent owned wrappers while preserving ordinary property synchronization and clone ownership.",
+    "All current source onBeforeRender assignments are in native-keyed-texture and the separate pending proxy-display adapter. No current legitimate custom callback consumer depends on generic control-to-view callback copying. Repeat views install their own color hooks and Three material.copy does not copy custom callbacks."
+  ],
+  "timing": "The no-blocker prospective decision was sent to root before its edit. While this receipt was being assembled root applied the change; exact equality against the preserved source plus only the proposed ignored-set member was checked. No other model-draw change is present.",
+  "focusedValidationDesignReview": {
+    "path": "tests/model-draw-keyed-callback.test.js",
+    "readOnly": true,
+    "executed": false,
+    "scope": [
+      "Actual motyl1 opaque/faded repeated synchronization",
+      "Marked/unmarked texture replacement and per-view uniform ownership",
+      "Later owned wrapper preservation",
+      "Independent cloned-view shader state",
+      "Unchanged geometry/ranges and ordinary material property copies"
+    ],
+    "assessment": "Appropriate focused regression controls. GPU key-mask acceptance remains separately planned."
+  },
+  "limits": [
+    "No product edits or test/probe/browser/Wine executions by reviewer.",
+    "No new original execution; retained native key policy is reused.",
+    "No GPU/live visible outcome or general arbitrary third-party callback propagation claim.",
+    "PD025 draw registry and world-position behavior are independently reviewed and not accepted by this receipt."
+  ],
+  "proposalInputHashesVerified": 12,
+  "boundFiles": {
+    "evidence/native/model-draw-keyed-callback-diagnostic-20261026.json": "fe86cd5820b20f91bdcfc66166d497f35cab8e0c11ddeaf486f3047357f635c8",
+    "evidence/native/keyed-owner-policy-review-20261026-b.json": "9c94c512a07e475f799a93d5e2300197dad07b769c4783ce70ef7f4654f44350",
+    "public/assets/models/charact/motyl1/output.bin.json": "ee186c3394c6ecec1e809fc91f4e0f60aff03f2dd91baebceb183745960af588",
+    "public/assets/scenes/level.01.json": "2a2f9439598f8bdea83693cfe1495ecb8bdb9f723d1c486816cb6ecbb8ba786c",
+    "evidence/native/PD026-before/src/model-draw.js": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+    "evidence/native/PD026-before/src/model-lighting.js": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+    "evidence/native/PD026-before/src/native-keyed-texture.js": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0",
+    "evidence/native/PD026-before/src/native-texture.js": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c",
+    "evidence/native/PD026-before/src/scene.js": "96d524d1cc049571622aeed4eec124c835a653ba55664a6ed196d524d3e836ad",
+    "evidence/native/PD026-before/src/world-rendering.js": "1f4417c34f620de622acbdb0ff098268894885e50aa1251783dd634fd633fcf0",
+    "tools/review_model_draw_keyed_callback.mjs": "ad7906863b2bbfc7dcb6428020e9dd621548f58e59678469a25744a7a943d1f7",
+    "evidence/native/PD026-proposal-register-before-20261026.md": "26cf3c94500d7259e774972b2d0ffa74ac6ca5a0b508ea45ecc6d0ae0b7b507c",
+    "evidence/native/PD026-model-draw-callback-proposal-20261026.json": "7adcf1c69822c9103a6cbfd0dc1a0468a577087d98561ac04219fd5b3fb2d891",
+    "src/model-draw.js": "ac0d69869ba2effef91d138912526f9f553fb87a08cf10182871e7d775fba258",
+    "src/native-keyed-texture.js": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0",
+    "src/model-lighting.js": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+    "src/world-rendering.js": "1f4417c34f620de622acbdb0ff098268894885e50aa1251783dd634fd633fcf0",
+    "src/proxy-display.js": "01048061e1135ccd04798e4de4ccf5a42812e7a8002af3e8f497d256c28b469c",
+    "tests/model-draw-keyed-callback.test.js": "1d013e14eb72d2ced1d21cfae31f2628b5d26fe768adebaf670c57741320d18e"
+  }
+}

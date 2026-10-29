@@ -1,0 +1,40 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000dfa5 ___add_12
+1000dfa5	56	PUSH ESI
+1000dfa6	8b742408	MOV ESI,dword ptr [ESP + 0x8]
+1000dfaa	57	PUSH EDI
+1000dfab	8b7c2410	MOV EDI,dword ptr [ESP + 0x10]
+1000dfaf	56	PUSH ESI
+1000dfb0	ff37	PUSH dword ptr [EDI]
+1000dfb2	ff36	PUSH dword ptr [ESI]
+1000dfb4	e8cbffffff	CALL 0x1000df84
+1000dfb9	83c40c	ADD ESP,0xc
+1000dfbc	85c0	TEST EAX,EAX
+1000dfbe	7417	JZ 0x1000dfd7
+1000dfc0	8d4604	LEA EAX,[ESI + 0x4]
+1000dfc3	50	PUSH EAX
+1000dfc4	6a01	PUSH 0x1
+1000dfc6	ff30	PUSH dword ptr [EAX]
+1000dfc8	e8b7ffffff	CALL 0x1000df84
+1000dfcd	83c40c	ADD ESP,0xc
+1000dfd0	85c0	TEST EAX,EAX
+1000dfd2	7403	JZ 0x1000dfd7
+1000dfd4	ff4608	INC dword ptr [ESI + 0x8]
+1000dfd7	8d4604	LEA EAX,[ESI + 0x4]
+1000dfda	50	PUSH EAX
+1000dfdb	ff7704	PUSH dword ptr [EDI + 0x4]
+1000dfde	ff30	PUSH dword ptr [EAX]
+1000dfe0	e89fffffff	CALL 0x1000df84
+1000dfe5	83c40c	ADD ESP,0xc
+1000dfe8	85c0	TEST EAX,EAX
+1000dfea	7403	JZ 0x1000dfef
+1000dfec	ff4608	INC dword ptr [ESI + 0x8]
+1000dfef	8d4608	LEA EAX,[ESI + 0x8]
+1000dff2	50	PUSH EAX
+1000dff3	ff7708	PUSH dword ptr [EDI + 0x8]
+1000dff6	ff30	PUSH dword ptr [EAX]
+1000dff8	e887ffffff	CALL 0x1000df84
+1000dffd	83c40c	ADD ESP,0xc
+1000e000	5f	POP EDI
+1000e001	5e	POP ESI
+1000e002	c3	RET

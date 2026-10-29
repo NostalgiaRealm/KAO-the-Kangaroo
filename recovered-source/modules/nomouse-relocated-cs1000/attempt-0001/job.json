@@ -1,0 +1,516 @@
+{
+  "module_id": "nomouse-relocated-cs1000",
+  "kind": "derived-dos-rebased-tool-workaround",
+  "state": "export_verified",
+  "input_sha256": "ccaaa6a61f9cde57d2d7f8d76357041859d51966b655a6a4203f820dd2fed44f",
+  "started_utc": "2026-10-26T13:10:13Z",
+  "attempt_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-relocated-cs1000/attempt-0001",
+  "command": [
+    "/home/rick/.local/bin/ghidra-headless",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/projects/nomouse-relocated-cs1000",
+    "analysis",
+    "-import",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/inputs/nomouse-relocated-cs1000/NOMOUSE-file20-cs1000.bin",
+    "-loader",
+    "BinaryLoader",
+    "-processor",
+    "x86:LE:16:Real Mode",
+    "-cspec",
+    "default",
+    "-loader-baseAddr",
+    "1000:0000",
+    "-preScript",
+    "PrepareRawView.java",
+    "ccaaa6a61f9cde57d2d7f8d76357041859d51966b655a6a4203f820dd2fed44f",
+    "1000:0000",
+    "nomouse_relocated_cs1000_entry",
+    "-scriptPath",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-relocated-cs1000/attempt-0001/scripts",
+    "-max-cpu",
+    "1",
+    "-analysisTimeoutPerFile",
+    "1800",
+    "-log",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-relocated-cs1000/attempt-0001/ghidra.log",
+    "-scriptlog",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-relocated-cs1000/attempt-0001/script.log",
+    "-postScript",
+    "ExportAuditedModule.java",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-relocated-cs1000/attempt-0001/export",
+    "nomouse-relocated-cs1000",
+    "ccaaa6a61f9cde57d2d7f8d76357041859d51966b655a6a4203f820dd2fed44f",
+    "45",
+    "180"
+  ],
+  "scripts_sha256": {
+    "ExportAuditedModule.java": "30f6ac5dda8cf6b054b8f9a43b53aa505fb7c4f30963f78e6fcdea9eb5ddbb9f",
+    "workflow.py": "26c26a2f99f6a6555457de92db2e4f55e498e07e9034ebf7e777e8a23b6c46fe",
+    "verify_exports.py": "cd41e3619fcb48bafe5a209d1459aba4c4c39275e6b505700fbe4bf678d7e76e",
+    "PrepareRawView.java": "1c8fcaca914b4fb8bd220e78329cd987d62550fd58bde4226ce2647f7be0cb28"
+  },
+  "owned_project_before": [],
+  "exit_code": 0,
+  "verification": {
+    "module_id": "nomouse-relocated-cs1000",
+    "export_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-relocated-cs1000/attempt-0001/export",
+    "errors": [],
+    "summary": {
+      "schema": 1,
+      "export_complete": true,
+      "module_id": "nomouse-relocated-cs1000",
+      "input_sha256": "ccaaa6a61f9cde57d2d7f8d76357041859d51966b655a6a4203f820dd2fed44f",
+      "program": "NOMOUSE-file20-cs1000.bin",
+      "program_source_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/inputs/nomouse-relocated-cs1000/NOMOUSE-file20-cs1000.bin",
+      "language": "x86:LE:16:Real Mode",
+      "compiler": "default",
+      "image_base": "0000:0000",
+      "ghidra_version": "12.1.4",
+      "functions": 23,
+      "decompiled": 23,
+      "failed": 0,
+      "retried_functions": 0,
+      "strings": 10,
+      "references": 146,
+      "instructions": 578,
+      "computed_control_flow_sites": 30,
+      "executable_bytes": 20448,
+      "executable_instruction_bytes": 1287,
+      "executable_defined_data_bytes": 251,
+      "executable_undefined_bytes": 18910,
+      "instruction_bytes_outside_functions": 0,
+      "pcode_origins_outside_executable": 0,
+      "scope": "All currently discovered nonexternal functions exported with explicit failures. Undefined ranges, indirect targets, protected code and decompiler diagnostics require adjudication. This is not proof of original-source recovery or port parity."
+    },
+    "instruction_bytes_compared": 1287,
+    "pe_executable_mapping": {
+      "expected_file_backed_ranges": [
+        [
+          65536,
+          85984
+        ]
+      ],
+      "ghidra_initialized_executable_ranges": [
+        [
+          65536,
+          85984
+        ]
+      ],
+      "matches": true,
+      "scope": "Independent PE executable section raw extents or declared raw-view extent; file padding remains included."
+    },
+    "initialized_memory_audit": [
+      {
+        "name": "ram",
+        "start": "1000:0000",
+        "bytes": 20448,
+        "recorded_sha256": "ccaaa6a61f9cde57d2d7f8d76357041859d51966b655a6a4203f820dd2fed44f",
+        "expected_sha256": "ccaaa6a61f9cde57d2d7f8d76357041859d51966b655a6a4203f820dd2fed44f",
+        "classification": "input bytes or PE zero-fill"
+      }
+    ],
+    "initialized_memory_hashes_available": true,
+    "scope": "Output/index/byte integrity only. Decompiler failure, undefined code and indirect-target counts remain findings even when this verification passes."
+  },
+  "preservation_error": null,
+  "finished_utc": "2026-10-26T13:10:18Z",
+  "elapsed_seconds": 5.357,
+  "owned_project_after": [
+    {
+      "path": "analysis.gpr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "analysis.rep/idata/00/00000000.prp",
+      "bytes": 503,
+      "sha256": "290a556148c00ab2f4fe33ce7421d6ba23ebe630ec59cefe48595ca2f91635a8"
+    },
+    {
+      "path": "analysis.rep/idata/00/~00000000.db/db.1.gbf",
+      "bytes": 868352,
+      "sha256": "d174a90997d445bdc8fcd6b571a17a1878167570906fec703e3f314914c9c294"
+    },
+    {
+      "path": "analysis.rep/idata/~index.bak",
+      "bytes": 59,
+      "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
+    },
+    {
+      "path": "analysis.rep/idata/~index.dat",
+      "bytes": 123,
+      "sha256": "7e2b61d4480cf1c9fadb930aa6dcaa2f43cf26f906ff6d98887c49da98d51226"
+    },
+    {
+      "path": "analysis.rep/idata/~journal.bak",
+      "bytes": 101,
+      "sha256": "c80ece5069c1e3bfa090a05bc9613fb66f5bcf365b368f72453cb021d564809b"
+    },
+    {
+      "path": "analysis.rep/project.prp",
+      "bytes": 157,
+      "sha256": "86cdb8e6c69e180422bf3efe50de64ab37594c433c7eee425e755cce3e173bf2"
+    },
+    {
+      "path": "analysis.rep/user/~index.dat",
+      "bytes": 59,
+      "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
+    },
+    {
+      "path": "analysis.rep/versioned/~index.bak",
+      "bytes": 59,
+      "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
+    },
+    {
+      "path": "analysis.rep/versioned/~index.dat",
+      "bytes": 59,
+      "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
+    }
+  ],
+  "export_files": [
+    {
+      "path": "STARTED.json",
+      "bytes": 170,
+      "sha256": "f2f600963b2b9a3c1438b65af09017083684355bb11a10d5a0e80196d63674e8"
+    },
+    {
+      "path": "assembly/1000_0000.asm",
+      "bytes": 182,
+      "sha256": "330ef26c5784375828d8465497808f95cdc4c34f34462f828f80827c23cb3d8b"
+    },
+    {
+      "path": "assembly/1000_00fe.asm",
+      "bytes": 2607,
+      "sha256": "4c6c3d19bb286789efb6ee5f83b5d22f04a1c27a0bc339336ccd791bb8dd42e8"
+    },
+    {
+      "path": "assembly/1000_124c.asm",
+      "bytes": 1599,
+      "sha256": "f1e033b2fea0aeeda10945fb5419e4cebd454fd4a5cf5faf26a4b7901090715d"
+    },
+    {
+      "path": "assembly/1000_12cf.asm",
+      "bytes": 611,
+      "sha256": "5eab051be56a0bb512d00d2ae95927fe94162d20390296a81820c0f300e94239"
+    },
+    {
+      "path": "assembly/1000_12fb.asm",
+      "bytes": 626,
+      "sha256": "cb329ab871e162228ed1f8a3ff4d6b1c12f8250657bf81baa2a13bd38e5b8f57"
+    },
+    {
+      "path": "assembly/1000_1320.asm",
+      "bytes": 1446,
+      "sha256": "cdf62bdd6a427572d4d266fef10e56ede5306dd64d6b10bae1088aa6e6d0feb6"
+    },
+    {
+      "path": "assembly/1000_137e.asm",
+      "bytes": 661,
+      "sha256": "e26e3f9c6045c0ef048c2f9d8f943cff13864db647feddf922ed09095f34c0db"
+    },
+    {
+      "path": "assembly/1000_13b1.asm",
+      "bytes": 921,
+      "sha256": "31a81fa4b4ec5de58849075064e93e7e856591aca6c3849470c81e5ab04aea66"
+    },
+    {
+      "path": "assembly/1000_13f1.asm",
+      "bytes": 341,
+      "sha256": "7a842d34ea0822780166f87f7bf85fd94ea6805dd568342713ce8d1ffb07d589"
+    },
+    {
+      "path": "assembly/1000_1407.asm",
+      "bytes": 507,
+      "sha256": "7608085f20fd588c371c4c468fe46aef438987d6b6ee73a3fc1267eabe102ff1"
+    },
+    {
+      "path": "assembly/1000_1428.asm",
+      "bytes": 417,
+      "sha256": "3764f0863ad87f0f0c6fccfd7f38d7f9092110c9b300f49418034d526886a1ae"
+    },
+    {
+      "path": "assembly/1000_143f.asm",
+      "bytes": 565,
+      "sha256": "f51a6a31d5ec802b202b8aa336cf164532f57f41221bbb565d0a237415e7af73"
+    },
+    {
+      "path": "assembly/1000_2d5f.asm",
+      "bytes": 890,
+      "sha256": "4e644c048b3a8a1245a3cf4ef0882ccff155198c059f8fa381d5783d06f45f76"
+    },
+    {
+      "path": "assembly/1000_2d94.asm",
+      "bytes": 1084,
+      "sha256": "d5cf3ea8ac726a48dee0df2acb43305858943f507368b333e6810c32c720b410"
+    },
+    {
+      "path": "assembly/1000_2de5.asm",
+      "bytes": 332,
+      "sha256": "91c3f43be7d6c3fa2b856a88cf2345ab31f7bbd5083bedcd73c0e9156d47555d"
+    },
+    {
+      "path": "assembly/1000_2df2.asm",
+      "bytes": 542,
+      "sha256": "4de1e9283529c07befad1e01543d7eece2ef16cf7f093b8c274b31945a6da31f"
+    },
+    {
+      "path": "assembly/1000_2ed2.asm",
+      "bytes": 582,
+      "sha256": "afb99f41ad8b10463427e76449607f5a6c7c3ef9fe1e061a27b708404b5a4c6b"
+    },
+    {
+      "path": "assembly/1000_2ef7.asm",
+      "bytes": 1892,
+      "sha256": "58403ab524b3951e3da887f2a40210aa6586cc381412db657b848febb6003055"
+    },
+    {
+      "path": "assembly/1000_2fa8.asm",
+      "bytes": 356,
+      "sha256": "1f5b7fef86d34e722491bb163d03d2de304b1c035e27696efc03c25b1f8a794b"
+    },
+    {
+      "path": "assembly/1000_2fbc.asm",
+      "bytes": 589,
+      "sha256": "33aba79de298dc441991df84536a6ecad6fb47adb5215bc83e99add71ff2e29f"
+    },
+    {
+      "path": "assembly/1000_308e.asm",
+      "bytes": 785,
+      "sha256": "ce56cbb3db44bb9cb4994aef7c106a176a5c9b87b94db9318c13a23686bcc238"
+    },
+    {
+      "path": "assembly/1000_30e3.asm",
+      "bytes": 906,
+      "sha256": "38545f9f3e993b7897c480aba5e4a94cdfc7c5d64f7d78f33c928699b3f47540"
+    },
+    {
+      "path": "assembly/1000_331e.asm",
+      "bytes": 623,
+      "sha256": "d280c11a4b31ad2fcf9ae4bd83baa02731325d2bdae4d017d89cc246931e0e27"
+    },
+    {
+      "path": "assembly.tsv",
+      "bytes": 21826,
+      "sha256": "b3a13c622274d8cb29eb39f98299e7b4cf9cf2bd3977c9872f95f96230f1a6ce"
+    },
+    {
+      "path": "bookmarks.tsv",
+      "bytes": 30,
+      "sha256": "a52324b7a1ea82c73b558512955cf9a4b3e501a69f506e60c0097112e05b05b7"
+    },
+    {
+      "path": "calls.tsv",
+      "bytes": 3483,
+      "sha256": "99de9edacfd7857ec7299b92747212e64994d88a8f44ccf03d6bdd04226286a3"
+    },
+    {
+      "path": "decompile_attempts.jsonl",
+      "bytes": 3539,
+      "sha256": "19fc6dade20d66f5b715d1b994a55bb1d5571b09f2841577d594e74cb8cf7be1"
+    },
+    {
+      "path": "defined_data.tsv",
+      "bytes": 1222,
+      "sha256": "f36668ee53f4b4ca336be5d61930ae61fe7a9a8751e84e0098811b841af0104d"
+    },
+    {
+      "path": "executable_defined_data_ranges.tsv",
+      "bytes": 1332,
+      "sha256": "a2d5167cb9a68f926a40f2b5529db66decd478f0d7d64662ab5f8d673a8de87e"
+    },
+    {
+      "path": "executable_instruction_ranges.tsv",
+      "bytes": 960,
+      "sha256": "735648db0966c3e3bf5dff968a4190ba52883dbbaa0251ae886b94619a946cf8"
+    },
+    {
+      "path": "executable_undefined_ranges.tsv",
+      "bytes": 3271,
+      "sha256": "4c5168e419f6ce3290cf00cad0fce4fa9dfaa4317cf339fa9aa38dcbad9bed5b"
+    },
+    {
+      "path": "exports.tsv",
+      "bytes": 54,
+      "sha256": "3f32e78be82e925950de91611608a15f6fe2e7924ded5c7f2390876d262db957"
+    },
+    {
+      "path": "failures.tsv",
+      "bytes": 39,
+      "sha256": "4f44e7d7e17f1e4f6efeb4709377c5be375254dbc1d236eed4cc544ce26ba867"
+    },
+    {
+      "path": "full_decompilation.c",
+      "bytes": 23686,
+      "sha256": "bf3d035bf9b8962fb55f91e1e9e6f7ddc6ebab513c1a1feb9e99e670d9b99b09"
+    },
+    {
+      "path": "function_bodies.tsv",
+      "bytes": 797,
+      "sha256": "6939b1d65bbbe72f8e4185dc25ebac1e651ebede6d09e9acecc20376c21c026d"
+    },
+    {
+      "path": "functions/1000_0000.c",
+      "bytes": 3565,
+      "sha256": "fec52f42135f8b4bcd555e5561f6c6fb47078ed6b92980399546abbf35fef9dc"
+    },
+    {
+      "path": "functions/1000_00fe.c",
+      "bytes": 3531,
+      "sha256": "503b6afabf8ff2b3babff8ad9a4a837b5de51f14f9e1089cf7efceed7373e6b2"
+    },
+    {
+      "path": "functions/1000_124c.c",
+      "bytes": 1091,
+      "sha256": "b6cfa160aa28352d1dd642cd28bdd4be46205c570aebda5078b5e49f0de87ebb"
+    },
+    {
+      "path": "functions/1000_12cf.c",
+      "bytes": 660,
+      "sha256": "39c319e9cbf2cf31f6f4339ffe5c20578e1b8c3eb5b529b9f9533296a675ef72"
+    },
+    {
+      "path": "functions/1000_12fb.c",
+      "bytes": 848,
+      "sha256": "dbb0fbc330a76a6c6a6963987851b2a2acd59494f965064e1e1e84e4a3d88296"
+    },
+    {
+      "path": "functions/1000_1320.c",
+      "bytes": 1369,
+      "sha256": "a0581eb5d6f76533f80d54900fef8763d7eb1d2e574fa7d370351bc118a342a0"
+    },
+    {
+      "path": "functions/1000_137e.c",
+      "bytes": 711,
+      "sha256": "0ceec5e82459d749bcac19a14c67aa41162ffa8ff89ac6bef857987754496ce9"
+    },
+    {
+      "path": "functions/1000_13b1.c",
+      "bytes": 1279,
+      "sha256": "5e4831f847bdb81afee69d561440c2681e727a5c56a16f47453e31de54b2689e"
+    },
+    {
+      "path": "functions/1000_13f1.c",
+      "bytes": 461,
+      "sha256": "54119b6ec2aebc07f680450db5a9c1526cce53d2816f2baa284c0cb78a1f8bee"
+    },
+    {
+      "path": "functions/1000_1407.c",
+      "bytes": 452,
+      "sha256": "aa4b7c6b4081a69e856c055447089602c0cce4addfed538778c0d34e9270011e"
+    },
+    {
+      "path": "functions/1000_1428.c",
+      "bytes": 402,
+      "sha256": "6aa3dba1e60e249e9f4b74ce9a1ba0eaa5c7e0e8285693ee56d20394c971cd97"
+    },
+    {
+      "path": "functions/1000_143f.c",
+      "bytes": 707,
+      "sha256": "c66acf86980310f5d14ba32bc42f95ddec6bd6ac66928af7ccf82bdca3fc84ba"
+    },
+    {
+      "path": "functions/1000_2d5f.c",
+      "bytes": 926,
+      "sha256": "ac2c0c67c6076db8e9d6123b1e48c1fdfb2ac7dcb9de568526e064f78017c949"
+    },
+    {
+      "path": "functions/1000_2d94.c",
+      "bytes": 975,
+      "sha256": "18ccae02ccec700d9750a325f91095e7b29c3463592af4be3243581daa1a5b2c"
+    },
+    {
+      "path": "functions/1000_2de5.c",
+      "bytes": 712,
+      "sha256": "ad74f6297eb83198d1d5142854902ae9a99980b942747092b93b403495f9bd82"
+    },
+    {
+      "path": "functions/1000_2df2.c",
+      "bytes": 714,
+      "sha256": "d157d0c7a752e409ce14c557b163732d301e054724ba8efea1faeb2f7709e2c5"
+    },
+    {
+      "path": "functions/1000_2ed2.c",
+      "bytes": 518,
+      "sha256": "a9be3d8fea13ec072ed275772e9d14721d3d488e11d27d0de9a821ca8f9ca677"
+    },
+    {
+      "path": "functions/1000_2ef7.c",
+      "bytes": 991,
+      "sha256": "d2022aa73bb72f4551e19245b58229de8a9de28419297e0cde9037f3929d12d8"
+    },
+    {
+      "path": "functions/1000_2fa8.c",
+      "bytes": 443,
+      "sha256": "8de3be2cb0c66a609472c7624f4397ebaa70f1e03c953722156ec270ca70b3cc"
+    },
+    {
+      "path": "functions/1000_2fbc.c",
+      "bytes": 570,
+      "sha256": "3393140de288a723d5883759c52a0694953dcc8ec4386bfa96638473e608785a"
+    },
+    {
+      "path": "functions/1000_308e.c",
+      "bytes": 879,
+      "sha256": "b258e23359e929321ab8761f33dc98131e7ad9c8a5e7757dad72b3249b993689"
+    },
+    {
+      "path": "functions/1000_30e3.c",
+      "bytes": 1051,
+      "sha256": "784c4983727f074bcf700e6259e5d62470dfdc232ba8ec832bc20d766ace6064"
+    },
+    {
+      "path": "functions/1000_331e.c",
+      "bytes": 607,
+      "sha256": "ab4d4d0cbc5ff1357e243d5adf45f43cf4a7dd167cc11af5eb735c9f6107d3c7"
+    },
+    {
+      "path": "functions.tsv",
+      "bytes": 3777,
+      "sha256": "779cae624dea48bbe378c8989200397b5428ec0c4f34137822df5fb2d4c23197"
+    },
+    {
+      "path": "imports.tsv",
+      "bytes": 18,
+      "sha256": "43b40704dc7721909ab891b5e65e257d962b41c0439f2676793ebd8ce2f29f9e"
+    },
+    {
+      "path": "instructions_outside_functions.tsv",
+      "bytes": 32,
+      "sha256": "4cee8a5f72aa61ec704c7517013a0bc583f6545ac11a3eae50bea72e2aad408b"
+    },
+    {
+      "path": "memory.tsv",
+      "bytes": 185,
+      "sha256": "413d5be00f1e5b27683689a4283346518b979b0cc9d7fced940f431118558a0e"
+    },
+    {
+      "path": "pcode_origins.tsv",
+      "bytes": 10446,
+      "sha256": "e9418fe4c71a4d1b8f264fd6f69245edfba717452c64165ebdc2422db868bb86"
+    },
+    {
+      "path": "references.tsv",
+      "bytes": 8381,
+      "sha256": "9abc54d9fba0b2cb6d7e04ff1cce07f6c404349ca6550d7cd7b2c234184b243d"
+    },
+    {
+      "path": "strings.tsv",
+      "bytes": 431,
+      "sha256": "05b6a77351812f84b51447f344d43aabbb85602445d63ab9984fea2b4b33c55a"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1079,
+      "sha256": "c75ee64b5ee5923e9bd7ec4b8b02006ce45079dafa0bd27a0dc14deb88cbb1ee"
+    },
+    {
+      "path": "symbols.tsv",
+      "bytes": 5057,
+      "sha256": "c952c76ceed95b591f34d668eaf6aa0b1c308e34c204fd444fe0c557d359767c"
+    },
+    {
+      "path": "unresolved_control_flow.tsv",
+      "bytes": 4534,
+      "sha256": "ae387829132da7c01796126227f30c22156cb27f7a3c63640d18ef9eb6035a4d"
+    }
+  ]
+}

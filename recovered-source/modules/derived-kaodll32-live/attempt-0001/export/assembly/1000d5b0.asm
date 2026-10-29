@@ -1,0 +1,6 @@
+; module=derived-kaodll32-live sha256=92d86539b13d652aad8cee46973008d7715f5e852010a7c49cef78aa1f2e7ece
+; 1000d5b0 FUN_1000d5b0
+1000d5b0	6afd	PUSH -0x3
+1000d5b2	e839fdffff	CALL 0x1000d2f0
+1000d5b7	83c404	ADD ESP,0x4
+1000d5ba	c3	RET

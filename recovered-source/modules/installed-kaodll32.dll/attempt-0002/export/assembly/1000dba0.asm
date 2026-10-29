@@ -1,0 +1,19 @@
+; module=installed-kaodll32.dll sha256=cc8d12584de4fbb28bb07cb264c0bfa91012a56df7362343275c04e6bcceba0e
+; 1000dba0 FUN_1000dba0
+1000dba0	8b4c2404	MOV ECX,dword ptr [ESP + 0x4]
+1000dba4	390d10cf0110	CMP dword ptr [0x1001cf10],ECX
+1000dbaa	761d	JBE 0x1000dbc9
+1000dbac	8bc1	MOV EAX,ECX
+1000dbae	83e11f	AND ECX,0x1f
+1000dbb1	83e0e7	AND EAX,0xffffffe7
+1000dbb4	c1f803	SAR EAX,0x3
+1000dbb7	8b9020cf0110	MOV EDX,dword ptr [EAX + 0x1001cf20]
+1000dbbd	8d04ca	LEA EAX,[EDX + ECX*0x8]
+1000dbc0	f6400401	TEST byte ptr [EAX + 0x4],0x1
+1000dbc4	7403	JZ 0x1000dbc9
+1000dbc6	8b00	MOV EAX,dword ptr [EAX]
+1000dbc8	c3	RET
+1000dbc9	c705606b011009000000	MOV dword ptr [0x10016b60],0x9
+1000dbd3	c705646b011000000000	MOV dword ptr [0x10016b64],0x0
+1000dbdd	b8ffffffff	MOV EAX,0xffffffff
+1000dbe2	c3	RET

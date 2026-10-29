@@ -1,0 +1,5 @@
+/** Ungated authored support around the uncollected checkpoint9 side bank. */
+import fs from 'node:fs';import {TriangleWorld} from '../src/game/collision.js';
+const d=JSON.parse(fs.readFileSync('public/assets/scenes/level.08.json')),w=new TriangleWorld(d.collisions.filter(p=>p.kind==='static'));
+const points=[];for(let z=1800;z<=2900;z+=50)for(let x=1000;x<=2400;x+=50){const h=w.floorAt({x,y:200,z},{above:0,objectMask:1});if(h&&h.y>-790&&h.y<0)points.push({x,z,y:h.y,owner:h.object,normal:h.normal});}
+const report={scope:'Read-only static floor grid for optional genuine checkpoint9 collection on earned retry. Ungated regions; not a player route, visibility or pickup admission proof.',sourceBundle:process.env.KAO_PLANNING_SOURCE_BUNDLE,planningManifest:process.env.KAO_PLANNING_MANIFEST,pickup:d.bonuses[9],points};fs.writeFileSync('evidence/browser/level08-checkpoint9-floor-survey.json',JSON.stringify(report,null,2)+'\n');for(let z=1800;z<=2900;z+=50)console.log(z,points.filter(p=>p.z===z).map(p=>`${p.x}:${Math.round(p.y)}`).join(' '));

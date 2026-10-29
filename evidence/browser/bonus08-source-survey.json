@@ -1,0 +1,2231 @@
+{
+  "scope": "Read-only authored bonus.08 geometry/data survey. Initial static floor only; animated TNT proxy/body collision, inertia and actual timed traversal are not simulated. Candidate targets are geometric leads, not verified inputs. No browser, native process, saved-state mutation or earned optional-content claim.",
+  "sources": {
+    "public/assets/scenes/bonus.08.json": "5024b3e866f5390d1622d23093982752d41f277f94e3c57d3b2e17d987a55a5c",
+    "src/game/collision.js": "6b30eeef5a111c0f21632dedc1d78e441000a8d7253ea543df02cb2d50216a95",
+    "src/game/pickups.js": "f8d39e75f439ae9cccde33a6538cd10da01a545b550036c4f39b4d8e36fa3b1d",
+    "src/game/vehicles.js": "c12436e83e6f6599c6acbcc33e5ccd51f3505192a48790a22ef0ed312313f902",
+    "tools/survey_bonus08_route.mjs": "2c4d07bd46e011f4163a137bc5c2b8a858a4f0b27eeac4f757ae8f9c43b03bef"
+  },
+  "spawn": {
+    "position": [
+      -505.3598327636719,
+      -788,
+      -608.2113037109375
+    ],
+    "rotationRaw": [
+      0,
+      3040,
+      0
+    ],
+    "enabled": 1097814501
+  },
+  "spawnFloor": {
+    "y": -788,
+    "material": 1,
+    "normal": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    }
+  },
+  "materials": {
+    "0": 416,
+    "1": 110
+  },
+  "timer": {
+    "source": "vSetDSPLevels (10,15)\n\n#define total_time 1800\n\nvCountStart(0)\nvCountStop():total_time\ns_game.vNext(\"bonus_3\"):total_time\n\n\n\n",
+    "scriptFrames": 1800,
+    "logicalTicks": 7200,
+    "secondsAt125Hz": 57.6,
+    "returnToken": "bonus_3"
+  },
+  "enemyRecords": [
+    {
+      "id": "swinia",
+      "enemyname": "COINS",
+      "enabledWin": false,
+      "flags": 7683,
+      "disabledReason": "native flags low byte disables record"
+    }
+  ],
+  "triggerBehavior": {
+    "source": "z_zone_tnt1.bInside(c_Denis) -> \\\np_tnt1.vOff(T),\\\nz_zone_tnt1.vEnable(F),\\\na_tnt1.vExplode(100010,200250),\\\na_tnt1m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt2.bInside(c_Denis) -> \\\np_tnt2.vOff(T),\\\nz_zone_tnt2.vEnable(F),\\\na_tnt2.vExplode(100010,200250),\\\na_tnt2m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt3.bInside(c_Denis) -> \\\np_tnt3.vOff(T),\\\nz_zone_tnt3.vEnable(F),\\\na_tnt3.vExplode(100010,200250),\\\na_tnt3m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt4.bInside(c_Denis) -> \\\np_tnt4.vOff(T),\\\nz_zone_tnt4.vEnable(F),\\\na_tnt4.vExplode(100010,200250),\\\na_tnt4m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt5.bInside(c_Denis) -> \\\np_tnt5.vOff(T),\\\nz_zone_tnt5.vEnable(F),\\\na_tnt5.vExplode(100010,200250),\\\na_tnt5m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt6.bInside(c_Denis) -> \\\np_tnt6.vOff(T),\\\nz_zone_tnt6.vEnable(F),\\\na_tnt6.vExplode(100010,200250),\\\na_tnt6m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt7.bInside(c_Denis) -> \\\np_tnt7.vOff(T),\\\nz_zone_tnt7.vEnable(F),\\\na_tnt7.vExplode(100010,200250),\\\na_tnt7m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt8.bInside(c_Denis) -> \\\np_tnt8.vOff(T),\\\nz_zone_tnt8.vEnable(F),\\\na_tnt8.vExplode(100010,200250),\\\na_tnt8m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt9.bInside(c_Denis) -> \\\np_tnt9.vOff(T),\\\nz_zone_tnt9.vEnable(F),\\\na_tnt9.vExplode(100010,200250),\\\na_tnt9m.vVisible(F),\\\nc_Denis.vHurt (20)\n\nz_zone_tnt10.bInside(c_Denis) -> \\\np_tnt10.vOff(T),\\\nz_zone_tnt10.vEnable(F),\\\na_tnt10.vExplode(100010,200250),\\\na_tnt10m.vVisible(F),\\\nc_Denis.vHurt (20)\n",
+    "count": 10,
+    "damage": 20,
+    "referencePoint": "hero position plus64 on Y; no radius expansion in bInside",
+    "oneShot": true
+  },
+  "groups": [
+    {
+      "first": 0,
+      "last": 5,
+      "center": [
+        525.6783345540365,
+        521.7299957275391
+      ],
+      "hazard": {
+        "name": "zone_tnt8",
+        "min": [
+          480.12091064453125,
+          -796.4702758789062,
+          472.9609069824219
+        ],
+        "max": [
+          575.8790893554688,
+          -614.5297241210938,
+          574.0391235351562
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 0,
+          "position": [
+            474.6400146484375,
+            -738,
+            469.6099853515625
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            457.1486699658322,
+            451.7479344840307
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 1,
+          "position": [
+            545.1500244140625,
+            -738,
+            451.7699890136719
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            551.8533783294106,
+            427.6854494439482
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 2,
+          "position": [
+            595.8499755859375,
+            -738,
+            503.57000732421875
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            620.0526322046062,
+            497.30650889292576
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 3,
+          "position": [
+            576.9299926757812,
+            -738,
+            573.6699829101562
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            594.4893545222549,
+            591.4651735959737
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 4,
+          "position": [
+            506.2900085449219,
+            -738,
+            591.8300170898438
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            499.62568976583447,
+            615.92538708515
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 5,
+          "position": [
+            455.2099914550781,
+            -738,
+            539.9299926757812
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            431.00427372471523,
+            546.1816507884739
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 6,
+      "last": 11,
+      "center": [
+        -23.321666955947876,
+        61.730000019073486
+      ],
+      "hazard": {
+        "name": "zone_tnt2",
+        "min": [
+          -74.87909698486328,
+          -796.4702758789062,
+          14.96090030670166
+        ],
+        "max": [
+          20.879100799560547,
+          -614.5297241210938,
+          116.03910064697266
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 6,
+          "position": [
+            -74.36000061035156,
+            -738,
+            9.609999656677246
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -91.85134941378476,
+            -8.252047175548793
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 7,
+          "position": [
+            -3.8499999046325684,
+            -738,
+            -8.229999542236328
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            2.8533473591540286,
+            -32.314540963261656
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 8,
+          "position": [
+            46.849998474121094,
+            -738,
+            43.56999969482422
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            71.05265462374004,
+            37.30649945108571
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 9,
+          "position": [
+            27.93000030517578,
+            -738,
+            113.66999816894531
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            45.48936185957755,
+            131.46518914296402
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 10,
+          "position": [
+            -42.709999084472656,
+            -738,
+            131.8300018310547
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -49.37432154405356,
+            155.92537080840646
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 11,
+          "position": [
+            -93.79000091552734,
+            -738,
+            79.93000030517578
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -117.99571817197254,
+            86.18166025282417
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 12,
+      "last": 17,
+      "center": [
+        336.67833455403644,
+        -172.2699991861979
+      ],
+      "hazard": {
+        "name": "zone_tnt9",
+        "min": [
+          286.12091064453125,
+          -796.4702758789062,
+          -219.03909301757812
+        ],
+        "max": [
+          381.87908935546875,
+          -614.5297241210938,
+          -117.96089935302734
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 12,
+          "position": [
+            285.6400146484375,
+            -738,
+            -224.38999938964844
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            268.148668223102,
+            -242.25204855061824
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 13,
+          "position": [
+            356.1499938964844,
+            -738,
+            -242.22999572753906
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            362.8533389657655,
+            -266.3145377593516
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 14,
+          "position": [
+            406.8500061035156,
+            -738,
+            -190.42999267578125
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            431.0526629573853,
+            -196.69349019823915
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 15,
+          "position": [
+            387.92999267578125,
+            -738,
+            -120.33000183105469
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            405.48935277980235,
+            -102.53480942587649
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 16,
+          "position": [
+            317.2900085449219,
+            -738,
+            -102.16999816894531
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            310.6256879691008,
+            -78.07462867058136
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 17,
+          "position": [
+            266.2099914550781,
+            -738,
+            -154.07000732421875
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            242.00427330170018,
+            -147.81835084939308
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 18,
+      "last": 23,
+      "center": [
+        786.6783345540365,
+        -160.2699991861979
+      ],
+      "hazard": {
+        "name": "zone_tnt7",
+        "min": [
+          739.1209106445312,
+          -796.4702758789062,
+          -209.03909301757812
+        ],
+        "max": [
+          834.8790893554688,
+          -614.5297241210938,
+          -107.96089935302734
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 18,
+          "position": [
+            735.6400146484375,
+            -738,
+            -212.38999938964844
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            718.1486682231019,
+            -230.2520485506182
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 19,
+          "position": [
+            806.1500244140625,
+            -738,
+            -230.22999572753906
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            812.8533792340342,
+            -254.3145350454825
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 20,
+          "position": [
+            856.8499755859375,
+            -738,
+            -178.42999267578125
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            881.0526317791056,
+            -184.69349275124256
+          ],
+          "targetFloor": {
+            "y": -787.981201171875,
+            "material": 1,
+            "normal": {
+              "x": -0.0022466119844466448,
+              "y": 0.9999973773956299,
+              "z": -0.0004908338887616992
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 21,
+          "position": [
+            837.9299926757812,
+            -738,
+            -108.33000183105469
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            855.4893527798023,
+            -90.53480942587647
+          ],
+          "targetFloor": {
+            "y": -787.992431640625,
+            "material": 1,
+            "normal": {
+              "x": -0.0022466119844466448,
+              "y": 0.9999973773956299,
+              "z": -0.0004908338887616992
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 22,
+          "position": [
+            767.2899780273438,
+            -738,
+            -90.16999816894531
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            760.6256477071761,
+            -66.07463136568428
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 23,
+          "position": [
+            716.2100219726562,
+            -738,
+            -142.07000732421875
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            692.0043044747961,
+            -135.81834831130197
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 24,
+      "last": 29,
+      "center": [
+        509.67833455403644,
+        -696.2699991861979
+      ],
+      "hazard": {
+        "name": "zone_tnt6",
+        "min": [
+          461.12091064453125,
+          -796.4702758789062,
+          -748.0391235351562
+        ],
+        "max": [
+          556.8790893554688,
+          -614.5297241210938,
+          -646.9608764648438
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 24,
+          "position": [
+            458.6400146484375,
+            -738,
+            -748.3900146484375
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            441.14867083719724,
+            -766.2520663692502
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 25,
+          "position": [
+            529.1500244140625,
+            -738,
+            -766.22998046875
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            535.8533805909698,
+            -790.3145194090229
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 26,
+          "position": [
+            579.8499755859375,
+            -738,
+            -714.4299926757812
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            604.0526317791056,
+            -720.6934927512426
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 27,
+          "position": [
+            560.9299926757812,
+            -738,
+            -644.3300170898438
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            578.4893553934812,
+            -626.5348272637068
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 28,
+          "position": [
+            490.2900085449219,
+            -738,
+            -626.1699829101562
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            483.6256893166511,
+            -602.0746130390855
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 29,
+          "position": [
+            439.2099914550781,
+            -738,
+            -678.0700073242188
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            415.0042733017002,
+            -671.8183508493931
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 30,
+      "last": 35,
+      "center": [
+        -301.32166544596356,
+        -689.2699991861979
+      ],
+      "hazard": {
+        "name": "zone_tnt5",
+        "min": [
+          -352.87908935546875,
+          -796.4702758789062,
+          -737.0391235351562
+        ],
+        "max": [
+          -257.12091064453125,
+          -614.5297241210938,
+          -635.9608764648438
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 30,
+          "position": [
+            -352.3599853515625,
+            -738,
+            -741.3900146484375
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -369.85132916280276,
+            -759.2520663692502
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 31,
+          "position": [
+            -281.8500061035156,
+            -738,
+            -759.22998046875
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -275.14665967730053,
+            -783.314522122893
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 32,
+          "position": [
+            -231.14999389648438,
+            -738,
+            -707.4299926757812
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -206.94733704261472,
+            -713.6934901982391
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 33,
+          "position": [
+            -250.07000732421875,
+            -738,
+            -637.3300170898438
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -232.5106446065188,
+            -619.5348272637068
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 34,
+          "position": [
+            -320.7099914550781,
+            -738,
+            -619.1699829101562
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -327.3743106833489,
+            -595.0746130390855
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 35,
+          "position": [
+            -371.7900085449219,
+            -738,
+            -671.0700073242188
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -395.9957266982998,
+            -664.8183508493931
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 36,
+      "last": 41,
+      "center": [
+        -767.3216654459635,
+        -561.2699991861979
+      ],
+      "hazard": {
+        "name": "zone_tnt1",
+        "min": [
+          -814.8790893554688,
+          -796.4702758789062,
+          -616.0391235351562
+        ],
+        "max": [
+          -719.1209106445312,
+          -614.5297241210938,
+          -514.9608764648438
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 36,
+          "position": [
+            -818.3599853515625,
+            -738,
+            -613.3900146484375
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -835.8513291628028,
+            -631.2520663692502
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 37,
+          "position": [
+            -747.8499755859375,
+            -738,
+            -631.22998046875
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -741.1466194090302,
+            -655.3145194090229
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 38,
+          "position": [
+            -697.1500244140625,
+            -738,
+            -579.4299926757812
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -672.9473682208944,
+            -585.6934927512426
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 39,
+          "position": [
+            -716.0700073242188,
+            -738,
+            -509.3299865722656
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -698.5106498338761,
+            -491.53479158804737
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 40,
+          "position": [
+            -786.7100219726562,
+            -738,
+            -491.1700134277344
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -793.3743536403765,
+            -467.0746469971814
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 41,
+          "position": [
+            -837.7899780273438,
+            -738,
+            -543.0700073242188
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -861.9956955252039,
+            -536.818348311302
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 42,
+      "last": 47,
+      "center": [
+        -668.3216654459635,
+        -67.26999918619792
+      ],
+      "hazard": {
+        "name": "zone_tnt4",
+        "min": [
+          -712.8790893554688,
+          -796.4702758789062,
+          -117.03910064697266
+        ],
+        "max": [
+          -617.1209106445312,
+          -614.5297241210938,
+          -15.96090030670166
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 42,
+          "position": [
+            -719.3599853515625,
+            -738,
+            -119.38999938964844
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -736.8513317768981,
+            -137.2520485506182
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 43,
+          "position": [
+            -648.8499755859375,
+            -738,
+            -137.22999572753906
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -642.1466207659658,
+            -161.3145350454825
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 44,
+          "position": [
+            -598.1500244140625,
+            -738,
+            -85.43000030517578
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -573.9473688591456,
+            -91.69350284688937
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 45,
+          "position": [
+            -617.0700073242188,
+            -738,
+            -15.329999923706055
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -599.5106475469075,
+            2.4651928038522364
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 46,
+          "position": [
+            -687.7100219726562,
+            -738,
+            2.8299999237060547
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -694.374352461268,
+            26.9253666803786
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 47,
+          "position": [
+            -738.7899780273438,
+            -738,
+            -49.06999969482422
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -762.9956948906809,
+            -42.818338225106054
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 48,
+      "last": 53,
+      "center": [
+        -519.3216654459635,
+        504.72999572753906
+      ],
+      "hazard": {
+        "name": "zone_tnt3",
+        "min": [
+          -564.8790893554688,
+          -796.4702758789062,
+          452.9609069824219
+        ],
+        "max": [
+          -469.12091064453125,
+          -614.5297241210938,
+          554.0391235351562
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 48,
+          "position": [
+            -570.3599853515625,
+            -738,
+            452.6099853515625
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -587.8513300341679,
+            434.7479344840307
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 49,
+          "position": [
+            -499.8500061035156,
+            -738,
+            434.7699890136719
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -493.1466619388569,
+            410.6854467300798
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 50,
+          "position": [
+            -449.1499938964844,
+            -738,
+            486.57000732421875
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -424.9473366171144,
+            480.30651144592855
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 51,
+          "position": [
+            -468.07000732421875,
+            -738,
+            556.6699829101562
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -450.51064547774513,
+            574.4651735959737
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 52,
+          "position": [
+            -538.7100219726562,
+            -738,
+            574.8300170898438
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -545.374350496088,
+            598.9253843900484
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 53,
+          "position": [
+            -589.7899780273438,
+            -738,
+            522.9299926757812
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            -613.9956951021886,
+            529.1816533265657
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    },
+    {
+      "first": 54,
+      "last": 59,
+      "center": [
+        168.6783307393392,
+        824.7300008138021
+      ],
+      "hazard": {
+        "name": "zone_tnt10",
+        "min": [
+          119.12090301513672,
+          -796.4702758789062,
+          777.9608764648438
+        ],
+        "max": [
+          214.8791046142578,
+          -614.5297241210938,
+          879.0391235351562
+        ],
+        "sample": -1,
+        "type": 0
+      },
+      "coins": [
+        {
+          "index": 54,
+          "position": [
+            117.63999938964844,
+            -738,
+            772.6099853515625
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            100.14865357628527,
+            754.747935591321
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 55,
+          "position": [
+            188.14999389648438,
+            -738,
+            754.77001953125
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            194.85334154153617,
+            730.6854782163406
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 56,
+          "position": [
+            238.85000610351562,
+            -738,
+            806.5700073242188
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            263.0526630399729,
+            800.3065101208862
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 57,
+          "position": [
+            219.92999267578125,
+            -738,
+            876.6699829101562
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            237.48935605567652,
+            894.4651720828734
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 58,
+          "position": [
+            149.2899932861328,
+            -738,
+            894.8300170898438
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            142.62567040373236,
+            918.9253859502517
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        },
+        {
+          "index": 59,
+          "position": [
+            98.20999908447266,
+            -738,
+            842.9299926757812
+          ],
+          "floor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "pointInsideTrigger": false,
+          "candidateTarget": [
+            74.00428117691376,
+            849.1816501023908
+          ],
+          "targetFloor": {
+            "y": -788,
+            "material": 1,
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            }
+          },
+          "targetInsideExpandedTrigger": false
+        }
+      ]
+    }
+  ]
+}

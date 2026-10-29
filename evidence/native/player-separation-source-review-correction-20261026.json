@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "createdUtc": "2026-10-26T17:24:19.259140+00:00",
+  "scope": "Read-only correction to wording in the retained source review. No native execution, tests, product change or change to the historical review receipt.",
+  "supersedesOnly": {
+    "path": "evidence/native/player-separation-source-review-20261026.json",
+    "fields": [
+      "callerEvidence.004234e0 threshold wording",
+      "outerDistanceArithmeticReasoning.threshold",
+      "callerEvidence.00422fd0 threshold shorthand"
+    ]
+  },
+  "originalBytes": [
+    {
+      "address": "004c75e8",
+      "fileOffset": 816616,
+      "bytes": "000000a09999b93f",
+      "double": 0.10000000149011612
+    },
+    {
+      "address": "004c75d8",
+      "fileOffset": 816600,
+      "bytes": "000000a09999e93f",
+      "double": 0.800000011920929
+    },
+    {
+      "address": "004c7020",
+      "fileOffset": 815136,
+      "bytes": "fca9f1d24d62503f",
+      "double": 0.001
+    }
+  ],
+  "correction": {
+    "distanceThreshold": "Original FCOMP loads a double whose exact value is 0.10000000149011612, identical to Math.fround(0.1). The prior prose calling it mathematical double0.1 and reasoning between adjacent float32 values was unnecessary and inaccurate; the originalDoubleConstants field already retained the correct value.",
+    "normalThreshold": "Original FCOMP loads double0.800000011920929, identical to Math.fround(0.8); double0.8 in caller prose was shorthand, not the exact constant.",
+    "conclusion": "No product correction is supported by the retained20 cases. Identical distance threshold strengthens the no-change result; the finite fixed-radius midpoint scaling and exact bracket subtraction arguments remain unchanged.",
+    "boundary": "The distinct perimeter orientation constant at004c7020 is exact double0.001. This correction does not establish perimeter/root/clip equivalence or new meaningful contact differences."
+  },
+  "independentRead": "campaign_route read4234e0 C/assembly and current helper without tests/native probes, agreeing with midpoint and subtraction invariants for fixed radius25. Exact constant correction was subsequently communicated.",
+  "files": [
+    {
+      "path": "evidence/native/player-separation-source-review-20261026.json",
+      "sha256": "d48ece7fd213af4f03710ad097de06cfe5109f9e9ac085b30498e187155ddd00",
+      "bytes": 6960
+    },
+    {
+      "path": "evidence/native/player-separation-retained-review-20261026.json",
+      "sha256": "2fa100d60eb4f2d415eb41760b9a14b20438d0f112c9b651f1271bfb08e8e980",
+      "bytes": 13665
+    },
+    {
+      "path": "recovered-source/inputs/installed-kao.exe/kao.exe",
+      "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+      "bytes": 1019970
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004234e0.asm",
+      "sha256": "d639bba59e0abe6b3c1d44a41bcdf3ea79e67e8981e2b1e90c5ade0ffedaa273",
+      "bytes": 3150
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00422fd0.asm",
+      "sha256": "9bebe4d5664202f0a3f2e04d2bd1821e79f4c87f8fde264f598c8b964f3443dd",
+      "bytes": 7491
+    },
+    {
+      "path": "src/game/native-player-collision.js",
+      "sha256": "d60d8fde923b89270bfa9d29fd431664da4f74acd0256141066554b5e1b9e533",
+      "bytes": 11752
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "functions": [
+    "0040fb60",
+    "00415580",
+    "00418100",
+    "00411970",
+    "004136d0",
+    "004173d0",
+    "004142f0",
+    "00494f00"
+  ],
+  "faces": "T83d16byte face has source indices u16 at0/4/8; preserved normalFaces and all facesRaw",
+  "normal": "negative unit face cross in native LH view; equivalent positive cross in prepared RH view. Equal-weight incident faces summed per shared source vertex, then normalized for lookup.",
+  "lookup": "signed index floor(normalX/length*252), float32 argument index/252, acos argument then abs*0.31830987732601135+0.25 clamped0.25..0.98 and storedfloat32",
+  "color": "floor(float32(baseRGBbyte*intensity)); degenerate zero normal gives255,255,255",
+  "axis": "camera-relative X, not world light",
+  "material": "MeshBasic hook converts sampled linear diffuse to encoded RGB before original vertex color multiplication, then back tolinear for output transfer. Native D3D diffuse is packed BGRA bytes.",
+  "limits": [
+    "GPU sRGB texture filtering still differs from original encoded texture filtering.",
+    "Per-command alpha, environment textures, and special effect colors remain separate renderer features.",
+    "Float math follows float32 storage points but is not bit-exact x87 extended precision."
+  ]
+}

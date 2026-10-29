@@ -1,0 +1,444 @@
+
+/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00487490 <.text+0x86490>:
+  487490:	51                   	push   ecx
+  487491:	56                   	push   esi
+  487492:	8b 74 24 0c          	mov    esi,DWORD PTR [esp+0xc]
+  487496:	8b 8e 88 00 00 00    	mov    ecx,DWORD PTR [esi+0x88]
+  48749c:	8d 46 1c             	lea    eax,[esi+0x1c]
+  48749f:	41                   	inc    ecx
+  4874a0:	89 8e 88 00 00 00    	mov    DWORD PTR [esi+0x88],ecx
+  4874a6:	8b 4e 14             	mov    ecx,DWORD PTR [esi+0x14]
+  4874a9:	d9 05 84 b2 5a 00    	fld    DWORD PTR ds:0x5ab284
+  4874af:	d8 25 64 7a 4c 00    	fsub   DWORD PTR ds:0x4c7a64
+  4874b5:	8b 10                	mov    edx,DWORD PTR [eax]
+  4874b7:	89 11                	mov    DWORD PTR [ecx],edx
+  4874b9:	d8 0d 74 72 4c 00    	fmul   DWORD PTR ds:0x4c7274
+  4874bf:	8b 50 04             	mov    edx,DWORD PTR [eax+0x4]
+  4874c2:	89 51 04             	mov    DWORD PTR [ecx+0x4],edx
+  4874c5:	dc 15 70 70 4c 00    	fcom   QWORD PTR ds:0x4c7070
+  4874cb:	8b 40 08             	mov    eax,DWORD PTR [eax+0x8]
+  4874ce:	89 41 08             	mov    DWORD PTR [ecx+0x8],eax
+  4874d1:	df e0                	fnstsw ax
+  4874d3:	f6 c4 01             	test   ah,0x1
+  4874d6:	74 08                	je     0x4874e0
+  4874d8:	dd d8                	fstp   st(0)
+  4874da:	d9 05 7c 70 4c 00    	fld    DWORD PTR ds:0x4c707c
+  4874e0:	d8 05 40 72 4c 00    	fadd   DWORD PTR ds:0x4c7240
+  4874e6:	d9 5c 24 0c          	fstp   DWORD PTR [esp+0xc]
+  4874ea:	e8 d7 a2 f7 ff       	call   0x4017c6
+  4874ef:	d9 44 24 0c          	fld    DWORD PTR [esp+0xc]
+  4874f3:	dc 0d c8 79 4c 00    	fmul   QWORD PTR ds:0x4c79c8
+  4874f9:	8b 86 88 00 00 00    	mov    eax,DWORD PTR [esi+0x88]
+  4874ff:	3d 13 01 00 00       	cmp    eax,0x113
+  487504:	d9 54 24 04          	fst    DWORD PTR [esp+0x4]
+  487508:	de c9                	fmulp  st(1),st
+  48750a:	89 44 24 04          	mov    DWORD PTR [esp+0x4],eax
+  48750e:	d8 44 24 0c          	fadd   DWORD PTR [esp+0xc]
+  487512:	d9 c0                	fld    st(0)
+  487514:	dc 0d 20 7c 4c 00    	fmul   QWORD PTR ds:0x4c7c20
+  48751a:	dc 05 b0 72 4c 00    	fadd   QWORD PTR ds:0x4c72b0
+  487520:	d9 5c 24 0c          	fstp   DWORD PTR [esp+0xc]
+  487524:	7d 38                	jge    0x48755e
+  487526:	db 44 24 04          	fild   DWORD PTR [esp+0x4]
+  48752a:	d9 c0                	fld    st(0)
+  48752c:	dc 0d 10 7c 4c 00    	fmul   QWORD PTR ds:0x4c7c10
+  487532:	d9 fe                	fsin
+  487534:	dc 05 70 70 4c 00    	fadd   QWORD PTR ds:0x4c7070
+  48753a:	dc 0d 08 71 4c 00    	fmul   QWORD PTR ds:0x4c7108
+  487540:	d9 c9                	fxch   st(1)
+  487542:	dc 0d 00 7c 4c 00    	fmul   QWORD PTR ds:0x4c7c00
+  487548:	dc 05 40 71 4c 00    	fadd   QWORD PTR ds:0x4c7140
+  48754e:	de c9                	fmulp  st(1),st
+  487550:	dc 05 08 71 4c 00    	fadd   QWORD PTR ds:0x4c7108
+  487556:	d8 4c 24 0c          	fmul   DWORD PTR [esp+0xc]
+  48755a:	d9 5c 24 0c          	fstp   DWORD PTR [esp+0xc]
+  48755e:	d9 44 24 0c          	fld    DWORD PTR [esp+0xc]
+  487562:	d8 1d 6c 77 4c 00    	fcomp  DWORD PTR ds:0x4c776c
+  487568:	df e0                	fnstsw ax
+  48756a:	f6 c4 01             	test   ah,0x1
+  48756d:	74 0a                	je     0x487579
+  48756f:	c7 44 24 0c 00 00 40 	mov    DWORD PTR [esp+0xc],0x42400000
+  487576:	42 
+  487577:	eb 19                	jmp    0x487592
+  487579:	d9 44 24 0c          	fld    DWORD PTR [esp+0xc]
+  48757d:	d8 1d ac 73 4c 00    	fcomp  DWORD PTR ds:0x4c73ac
+  487583:	df e0                	fnstsw ax
+  487585:	f6 c4 41             	test   ah,0x41
+  487588:	75 08                	jne    0x487592
+  48758a:	c7 44 24 0c 00 00 7f 	mov    DWORD PTR [esp+0xc],0x437f0000
+  487591:	43 
+  487592:	8b 4e 14             	mov    ecx,DWORD PTR [esi+0x14]
+  487595:	53                   	push   ebx
+  487596:	55                   	push   ebp
+  487597:	57                   	push   edi
+  487598:	8b 41 54             	mov    eax,DWORD PTR [ecx+0x54]
+  48759b:	33 ff                	xor    edi,edi
+  48759d:	d9 50 1c             	fst    DWORD PTR [eax+0x1c]
+  4875a0:	d9 58 20             	fstp   DWORD PTR [eax+0x20]
+  4875a3:	8b 56 14             	mov    edx,DWORD PTR [esi+0x14]
+  4875a6:	d9 44 24 18          	fld    DWORD PTR [esp+0x18]
+  4875aa:	8b 42 54             	mov    eax,DWORD PTR [edx+0x54]
+  4875ad:	89 38                	mov    DWORD PTR [eax],edi
+  4875af:	89 78 04             	mov    DWORD PTR [eax+0x4],edi
+  4875b2:	89 78 08             	mov    DWORD PTR [eax+0x8],edi
+  4875b5:	e8 86 ba 02 00       	call   0x4b3040
+  4875ba:	8b 4e 14             	mov    ecx,DWORD PTR [esi+0x14]
+  4875bd:	c1 e0 18             	shl    eax,0x18
+  4875c0:	8b 51 54             	mov    edx,DWORD PTR [ecx+0x54]
+  4875c3:	0d ff ff ff 00       	or     eax,0xffffff
+  4875c8:	89 42 34             	mov    DWORD PTR [edx+0x34],eax
+  4875cb:	8b 56 14             	mov    edx,DWORD PTR [esi+0x14]
+  4875ce:	8b 8e 88 00 00 00    	mov    ecx,DWORD PTR [esi+0x88]
+  4875d4:	8b 42 54             	mov    eax,DWORD PTR [edx+0x54]
+  4875d7:	8b 2a                	mov    ebp,DWORD PTR [edx]
+  4875d9:	c1 e1 06             	shl    ecx,0x6
+  4875dc:	8d 58 0c             	lea    ebx,[eax+0xc]
+  4875df:	81 f9 00 00 ff ff    	cmp    ecx,0xffff0000
+  4875e5:	89 2b                	mov    DWORD PTR [ebx],ebp
+  4875e7:	8b 6a 04             	mov    ebp,DWORD PTR [edx+0x4]
+  4875ea:	89 6b 04             	mov    DWORD PTR [ebx+0x4],ebp
+  4875ed:	8b 52 08             	mov    edx,DWORD PTR [edx+0x8]
+  4875f0:	66 89 48 3c          	mov    WORD PTR [eax+0x3c],cx
+  4875f4:	66 89 78 38          	mov    WORD PTR [eax+0x38],di
+  4875f8:	0f 94 c1             	sete   cl
+  4875fb:	89 53 08             	mov    DWORD PTR [ebx+0x8],edx
+  4875fe:	8a 50 3f             	mov    dl,BYTE PTR [eax+0x3f]
+  487601:	80 e1 01             	and    cl,0x1
+  487604:	80 e2 ef             	and    dl,0xef
+  487607:	c0 e1 04             	shl    cl,0x4
+  48760a:	0a ca                	or     cl,dl
+  48760c:	66 89 78 3a          	mov    WORD PTR [eax+0x3a],di
+  487610:	80 c9 0c             	or     cl,0xc
+  487613:	88 48 3f             	mov    BYTE PTR [eax+0x3f],cl
+  487616:	a1 54 c8 4d 00       	mov    eax,ds:0x4dc854
+  48761b:	83 f8 ff             	cmp    eax,0xffffffff
+  48761e:	74 40                	je     0x487660
+  487620:	db 86 88 00 00 00    	fild   DWORD PTR [esi+0x88]
+  487626:	57                   	push   edi
+  487627:	51                   	push   ecx
+  487628:	dc 0d f0 7b 4c 00    	fmul   QWORD PTR ds:0x4c7bf0
+  48762e:	dc 2d 08 71 4c 00    	fsubr  QWORD PTR ds:0x4c7108
+  487634:	d9 1c 24             	fstp   DWORD PTR [esp]
+  487637:	50                   	push   eax
+  487638:	e8 5b 9d f7 ff       	call   0x401398
+  48763d:	a1 54 c8 4d 00       	mov    eax,ds:0x4dc854
+  487642:	57                   	push   edi
+  487643:	68 00 00 80 44       	push   0x44800000
+  487648:	68 00 00 80 44       	push   0x44800000
+  48764d:	68 24 8d 57 00       	push   0x578d24
+  487652:	50                   	push   eax
+  487653:	e8 35 ad f7 ff       	call   0x40238d
+  487658:	a1 54 c8 4d 00       	mov    eax,ds:0x4dc854
+  48765d:	83 c4 20             	add    esp,0x20
+  487660:	81 be 88 00 00 00 13 	cmp    DWORD PTR [esi+0x88],0x113
+  487667:	01 00 00 
+  48766a:	7e 0f                	jle    0x48767b
+  48766c:	83 f8 ff             	cmp    eax,0xffffffff
+  48766f:	74 0a                	je     0x48767b
+  487671:	c7 05 54 c8 4d 00 ff 	mov    DWORD PTR ds:0x4dc854,0xffffffff
+  487678:	ff ff ff 
+  48767b:	a1 50 c8 4d 00       	mov    eax,ds:0x4dc850
+  487680:	83 f8 ff             	cmp    eax,0xffffffff
+  487683:	0f 84 8b 00 00 00    	je     0x487714
+  487689:	d9 44 24 18          	fld    DWORD PTR [esp+0x18]
+  48768d:	dc 0d e0 7b 4c 00    	fmul   QWORD PTR ds:0x4c7be0
+  487693:	57                   	push   edi
+  487694:	51                   	push   ecx
+  487695:	dc 05 40 74 4c 00    	fadd   QWORD PTR ds:0x4c7440
+  48769b:	d9 1c 24             	fstp   DWORD PTR [esp]
+  48769e:	50                   	push   eax
+  48769f:	e8 4e ac f7 ff       	call   0x4022f2
+  4876a4:	8b 0d 50 c8 4d 00    	mov    ecx,DWORD PTR ds:0x4dc850
+  4876aa:	57                   	push   edi
+  4876ab:	68 00 00 80 44       	push   0x44800000
+  4876b0:	68 00 00 80 44       	push   0x44800000
+  4876b5:	68 24 8d 57 00       	push   0x578d24
+  4876ba:	51                   	push   ecx
+  4876bb:	e8 cd ac f7 ff       	call   0x40238d
+  4876c0:	8b 86 88 00 00 00    	mov    eax,DWORD PTR [esi+0x88]
+  4876c6:	83 c4 20             	add    esp,0x20
+  4876c9:	3d 13 01 00 00       	cmp    eax,0x113
+  4876ce:	89 44 24 10          	mov    DWORD PTR [esp+0x10],eax
+  4876d2:	57                   	push   edi
+  4876d3:	7d 1d                	jge    0x4876f2
+  4876d5:	db 44 24 14          	fild   DWORD PTR [esp+0x14]
+  4876d9:	8b 15 50 c8 4d 00    	mov    edx,DWORD PTR ds:0x4dc850
+  4876df:	51                   	push   ecx
+  4876e0:	dc 0d d0 7b 4c 00    	fmul   QWORD PTR ds:0x4c7bd0
+  4876e6:	dc 05 00 74 4c 00    	fadd   QWORD PTR ds:0x4c7400
+  4876ec:	d9 1c 24             	fstp   DWORD PTR [esp]
+  4876ef:	52                   	push   edx
+  4876f0:	eb 1a                	jmp    0x48770c
+  4876f2:	d9 44 24 1c          	fld    DWORD PTR [esp+0x1c]
+  4876f6:	dc 0d f8 79 4c 00    	fmul   QWORD PTR ds:0x4c79f8
+  4876fc:	a1 50 c8 4d 00       	mov    eax,ds:0x4dc850
+  487701:	51                   	push   ecx
+  487702:	dc 05 08 71 4c 00    	fadd   QWORD PTR ds:0x4c7108
+  487708:	d9 1c 24             	fstp   DWORD PTR [esp]
+  48770b:	50                   	push   eax
+  48770c:	e8 88 a0 f7 ff       	call   0x401799
+  487711:	83 c4 0c             	add    esp,0xc
+  487714:	d9 44 24 18          	fld    DWORD PTR [esp+0x18]
+  487718:	dc 0d 08 79 4c 00    	fmul   QWORD PTR ds:0x4c7908
+  48771e:	8b 56 14             	mov    edx,DWORD PTR [esi+0x14]
+  487721:	8d 46 1c             	lea    eax,[esi+0x1c]
+  487724:	51                   	push   ecx
+  487725:	dc 25 c0 7b 4c 00    	fsub   QWORD PTR ds:0x4c7bc0
+  48772b:	d9 1c 24             	fstp   DWORD PTR [esp]
+  48772e:	8d 48 24             	lea    ecx,[eax+0x24]
+  487731:	51                   	push   ecx
+  487732:	50                   	push   eax
+  487733:	8b 82 b4 00 00 00    	mov    eax,DWORD PTR [edx+0xb4]
+  487739:	50                   	push   eax
+  48773a:	e8 89 99 f7 ff       	call   0x4010c8
+  48773f:	8b 8e 88 00 00 00    	mov    ecx,DWORD PTR [esi+0x88]
+  487745:	83 c4 10             	add    esp,0x10
+  487748:	8d 14 8d c0 ff ff ff 	lea    edx,[ecx*4-0x40]
+  48774f:	5f                   	pop    edi
+  487750:	89 54 24 14          	mov    DWORD PTR [esp+0x14],edx
+  487754:	5d                   	pop    ebp
+  487755:	db 44 24 10          	fild   DWORD PTR [esp+0x10]
+  487759:	5b                   	pop    ebx
+  48775a:	d8 15 84 70 4c 00    	fcom   DWORD PTR ds:0x4c7084
+  487760:	df e0                	fnstsw ax
+  487762:	f6 c4 01             	test   ah,0x1
+  487765:	75 2e                	jne    0x487795
+  487767:	d8 15 ac 73 4c 00    	fcom   DWORD PTR ds:0x4c73ac
+  48776d:	df e0                	fnstsw ax
+  48776f:	f6 c4 41             	test   ah,0x41
+  487772:	74 0f                	je     0x487783
+  487774:	d8 1d 34 71 4c 00    	fcomp  DWORD PTR ds:0x4c7134
+  48777a:	df e0                	fnstsw ax
+  48777c:	f6 c4 41             	test   ah,0x41
+  48777f:	75 16                	jne    0x487797
+  487781:	eb 02                	jmp    0x487785
+  487783:	dd d8                	fstp   st(0)
+  487785:	8b 46 14             	mov    eax,DWORD PTR [esi+0x14]
+  487788:	5e                   	pop    esi
+  487789:	8b 80 b4 00 00 00    	mov    eax,DWORD PTR [eax+0xb4]
+  48778f:	80 48 21 01          	or     BYTE PTR [eax+0x21],0x1
+  487793:	59                   	pop    ecx
+  487794:	c3                   	ret
+  487795:	dd d8                	fstp   st(0)
+  487797:	5e                   	pop    esi
+  487798:	59                   	pop    ecx
+  487799:	c3                   	ret
+  48779a:	90                   	nop
+  48779b:	90                   	nop
+  48779c:	90                   	nop
+  48779d:	90                   	nop
+  48779e:	90                   	nop
+  48779f:	90                   	nop
+  4877a0:	cc                   	int3
+  4877a1:	cc                   	int3
+  4877a2:	cc                   	int3
+  4877a3:	cc                   	int3
+  4877a4:	cc                   	int3
+  4877a5:	cc                   	int3
+  4877a6:	cc                   	int3
+  4877a7:	cc                   	int3
+  4877a8:	cc                   	int3
+  4877a9:	cc                   	int3
+  4877aa:	cc                   	int3
+  4877ab:	cc                   	int3
+  4877ac:	cc                   	int3
+  4877ad:	cc                   	int3
+  4877ae:	cc                   	int3
+  4877af:	cc                   	int3
+  4877b0:	cc                   	int3
+  4877b1:	cc                   	int3
+  4877b2:	cc                   	int3
+  4877b3:	cc                   	int3
+  4877b4:	cc                   	int3
+  4877b5:	cc                   	int3
+  4877b6:	cc                   	int3
+  4877b7:	cc                   	int3
+  4877b8:	cc                   	int3
+  4877b9:	cc                   	int3
+  4877ba:	cc                   	int3
+  4877bb:	cc                   	int3
+  4877bc:	cc                   	int3
+  4877bd:	cc                   	int3
+  4877be:	cc                   	int3
+  4877bf:	cc                   	int3
+  4877c0:	cc                   	int3
+  4877c1:	cc                   	int3
+  4877c2:	cc                   	int3
+  4877c3:	cc                   	int3
+  4877c4:	cc                   	int3
+  4877c5:	cc                   	int3
+  4877c6:	cc                   	int3
+  4877c7:	cc                   	int3
+  4877c8:	cc                   	int3
+  4877c9:	cc                   	int3
+  4877ca:	cc                   	int3
+  4877cb:	cc                   	int3
+  4877cc:	cc                   	int3
+  4877cd:	cc                   	int3
+  4877ce:	cc                   	int3
+  4877cf:	cc                   	int3
+  4877d0:	cc                   	int3
+  4877d1:	cc                   	int3
+  4877d2:	cc                   	int3
+  4877d3:	cc                   	int3
+  4877d4:	cc                   	int3
+  4877d5:	cc                   	int3
+  4877d6:	cc                   	int3
+  4877d7:	cc                   	int3
+  4877d8:	cc                   	int3
+  4877d9:	cc                   	int3
+  4877da:	cc                   	int3
+  4877db:	cc                   	int3
+  4877dc:	cc                   	int3
+  4877dd:	cc                   	int3
+  4877de:	cc                   	int3
+  4877df:	cc                   	int3
+  4877e0:	cc                   	int3
+  4877e1:	cc                   	int3
+  4877e2:	cc                   	int3
+  4877e3:	cc                   	int3
+  4877e4:	cc                   	int3
+  4877e5:	cc                   	int3
+  4877e6:	cc                   	int3
+  4877e7:	cc                   	int3
+  4877e8:	cc                   	int3
+  4877e9:	cc                   	int3
+  4877ea:	cc                   	int3
+  4877eb:	cc                   	int3
+  4877ec:	cc                   	int3
+  4877ed:	cc                   	int3
+  4877ee:	cc                   	int3
+  4877ef:	cc                   	int3
+  4877f0:	cc                   	int3
+  4877f1:	cc                   	int3
+  4877f2:	cc                   	int3
+  4877f3:	cc                   	int3
+  4877f4:	cc                   	int3
+  4877f5:	cc                   	int3
+  4877f6:	cc                   	int3
+  4877f7:	cc                   	int3
+  4877f8:	cc                   	int3
+  4877f9:	cc                   	int3
+  4877fa:	cc                   	int3
+  4877fb:	cc                   	int3
+  4877fc:	cc                   	int3
+  4877fd:	cc                   	int3
+  4877fe:	cc                   	int3
+  4877ff:	cc                   	int3
+  487800:	cc                   	int3
+  487801:	cc                   	int3
+  487802:	cc                   	int3
+  487803:	cc                   	int3
+  487804:	cc                   	int3
+  487805:	cc                   	int3
+  487806:	cc                   	int3
+  487807:	cc                   	int3
+  487808:	cc                   	int3
+  487809:	cc                   	int3
+  48780a:	cc                   	int3
+  48780b:	cc                   	int3
+  48780c:	cc                   	int3
+  48780d:	cc                   	int3
+  48780e:	cc                   	int3
+  48780f:	cc                   	int3
+  487810:	cc                   	int3
+  487811:	cc                   	int3
+  487812:	cc                   	int3
+  487813:	cc                   	int3
+  487814:	cc                   	int3
+  487815:	cc                   	int3
+  487816:	cc                   	int3
+  487817:	cc                   	int3
+  487818:	cc                   	int3
+  487819:	cc                   	int3
+  48781a:	cc                   	int3
+  48781b:	cc                   	int3
+  48781c:	cc                   	int3
+  48781d:	cc                   	int3
+  48781e:	cc                   	int3
+  48781f:	cc                   	int3
+  487820:	cc                   	int3
+  487821:	cc                   	int3
+  487822:	cc                   	int3
+  487823:	cc                   	int3
+  487824:	cc                   	int3
+  487825:	cc                   	int3
+  487826:	cc                   	int3
+  487827:	cc                   	int3
+  487828:	cc                   	int3
+  487829:	cc                   	int3
+  48782a:	cc                   	int3
+  48782b:	cc                   	int3
+  48782c:	cc                   	int3
+  48782d:	cc                   	int3
+  48782e:	cc                   	int3
+  48782f:	cc                   	int3
+  487830:	cc                   	int3
+  487831:	cc                   	int3
+  487832:	cc                   	int3
+  487833:	cc                   	int3
+  487834:	cc                   	int3
+  487835:	cc                   	int3
+  487836:	cc                   	int3
+  487837:	cc                   	int3
+  487838:	cc                   	int3
+  487839:	cc                   	int3
+  48783a:	cc                   	int3
+  48783b:	cc                   	int3
+  48783c:	cc                   	int3
+  48783d:	cc                   	int3
+  48783e:	cc                   	int3
+  48783f:	cc                   	int3
+  487840:	cc                   	int3
+  487841:	cc                   	int3
+  487842:	cc                   	int3
+  487843:	cc                   	int3
+  487844:	cc                   	int3
+  487845:	cc                   	int3
+  487846:	cc                   	int3
+  487847:	cc                   	int3
+  487848:	cc                   	int3
+  487849:	cc                   	int3
+  48784a:	cc                   	int3
+  48784b:	cc                   	int3
+  48784c:	cc                   	int3
+  48784d:	cc                   	int3
+  48784e:	cc                   	int3
+  48784f:	cc                   	int3
+  487850:	cc                   	int3
+  487851:	cc                   	int3
+  487852:	cc                   	int3
+  487853:	cc                   	int3
+  487854:	cc                   	int3
+  487855:	cc                   	int3
+  487856:	cc                   	int3
+  487857:	cc                   	int3
+  487858:	cc                   	int3
+  487859:	cc                   	int3
+  48785a:	cc                   	int3
+  48785b:	cc                   	int3
+  48785c:	cc                   	int3
+  48785d:	cc                   	int3
+  48785e:	cc                   	int3
+  48785f:	cc                   	int3
+  487860:	cc                   	int3
+  487861:	cc                   	int3
+  487862:	cc                   	int3
+  487863:	cc                   	int3
+  487864:	cc                   	int3
+  487865:	cc                   	int3
+  487866:	cc                   	int3
+  487867:	cc                   	int3
+  487868:	cc                   	int3
+  487869:	cc                   	int3
+  48786a:	cc                   	int3
+  48786b:	cc                   	int3
+  48786c:	cc                   	int3
+  48786d:	cc                   	int3
+  48786e:	cc                   	int3
+  48786f:	cc                   	int3

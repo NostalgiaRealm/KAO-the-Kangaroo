@@ -1,0 +1,137 @@
+✔ original x86 point lighting: linear-distance-and-edge (1.703843ms)
+✔ original x86 point lighting: per-light-clamp-before-next-light (0.275609ms)
+✔ original x86 point lighting: fractional-negative-truncation (0.16231ms)
+✔ original x86 point lighting: excluded-source-flag80 (0.152599ms)
+✔ original x86 point lighting: zero-radius (0.179419ms)
+✔ original x86 point lighting: strict-owner-boundary (0.12714ms)
+✔ electricity light uses prior target and source mode, byte RGB and radius (0.202589ms)
+✔ world lighting restores baked bytes after removal, follows transforms and honors source flag80 (0.338069ms)
+✔ original x86 explosion particle19 state, birth, reset and lifetime (1.470515ms)
+✔ original x86 explosion particle30 state, birth, reset and lifetime (0.187309ms)
+✔ particle updates only on original four tick batches and checkpoint replay consumes identical random draws (1.234806ms)
+✔ object particle sampler uses original polygon count and bbox flash selection (0.334148ms)
+✔ moving object smoke samples untriangulated source polygons in world coordinates (0.349039ms)
+✔ explosion particle adapter restores render entries, atlas frames and additive state without private RNG (1.590844ms)
+✔ original x86 flame simulation: torch (3.792856ms)
+✔ original x86 flame simulation: flamer (5.071251ms)
+✔ original x86 flame simulation: flamer-hero (1.517855ms)
+✔ original x86 flame simulation: flamer-hero-excluded (1.166455ms)
+✔ original x86 flame simulation: flamer-diagonal (1.389525ms)
+✔ original x86 flame simulation: torch-delayed-fade (1.160086ms)
+✔ flame checkpoint restore preserves shared RNG and future sounds, removal and lights (3.523267ms)
+✔ flamer kills eligible actors with original segment spheres and preserves Flags1 hero exclusion (0.572018ms)
+✔ flame renderer uses original encoded RGB, reflected position, additive state and source rotation quantization (1.551124ms)
+✔ original CRT collision sort preserves unstable ties and large-partition order (1.294446ms)
+✔ original x86 player narrowphase: wall-front (1.260255ms)
+✔ original x86 player narrowphase: wall-back-one-sided (0.256079ms)
+✔ original x86 player narrowphase: wall-back-two-sided (0.757787ms)
+✔ original x86 player narrowphase: orthogonal-corner (0.530718ms)
+✔ original x86 player narrowphase: lower-cone-ledge (0.243329ms)
+✔ original x86 player narrowphase: lower-cone-clear (0.128419ms)
+✔ original x86 player narrowphase: ceiling-contact (0.268379ms)
+✔ original x86 player narrowphase: ceiling-too-deep (0.16249ms)
+✔ original x86 player narrowphase: steep-ramp (0.16654ms)
+✔ original x86 player narrowphase: wall-radius-boundary (0.260539ms)
+✔ original x86 player narrowphase: wall-radius-outside (0.153309ms)
+✔ original x86 player narrowphase: wall-correction-over-limit (0.12001ms)
+✔ original x86 player narrowphase: narrow-corridor-rollback (0.746717ms)
+✖ original x86 player narrowphase: diagonal-wall (0.839967ms)
+✔ original x86 player narrowphase: obtuse-corner (0.309188ms)
+✔ original x86 player narrowphase: acute-corner (0.248089ms)
+✔ original x86 player narrowphase: sloping-ceiling (0.10437ms)
+✔ original x86 player narrowphase: ceiling-contact-upper-boundary (0.08824ms)
+✔ original x86 player narrowphase: ceiling-contact-lower-boundary (0.056919ms)
+✔ original x86 player narrowphase: cone-apex-edge (0.10626ms)
+✔ ordinary floor query uses the pre-gravity origin, +50 search and separate +10/+1 thresholds (1.039156ms)
+✔ ordinary body query uses source object mask9 and excludes noncollision face0x4000 (0.395939ms)
+✔ sphere query preserves native category/face order, cap and ignored vehicle owner (0.451388ms)
+✔ native jump replay through recovered collision adapter: jump-tap-4 (43.75279ms)
+✔ native jump replay through recovered collision adapter: jump-held-50 (37.415203ms)
+✔ original x86 object breakup: elapsed-0 (0.926747ms)
+✔ original x86 object breakup: elapsed-1 (0.149589ms)
+✔ original x86 object breakup: elapsed-4 (0.13231ms)
+✔ original x86 object breakup: elapsed-31 (0.121109ms)
+✔ original x86 object breakup: elapsed-64 (0.11995ms)
+✖ original x86 object breakup: elapsed-128 (0.385279ms)
+✔ original x86 object breakup: elapsed-499 (0.121719ms)
+✖ original x86 object breakup: fractional-rate-and-tuned-flight (0.12938ms)
+✔ proxy face ordinals follow native opaque/alpha and one/two-sided grouping (1.131596ms)
+✔ exploded render clones preserve source pose, materials, visibility and restored checkpoint state (4.285344ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 56
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.452118
+
+✖ failing tests:
+
+test at tests/native-player-collision.test.js:19:38
+✖ original x86 player narrowphase: diagonal-wall (0.839967ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   7.714559078216553,
+  -   7.714559555053711,
+      0,
+  +   7.714559078216553
+  -   7.714559555053711
+    ]
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/native-player-collision.test.js:27:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 7.714559078216553, 0, 7.714559078216553 ],
+    expected: [ 7.714559555053711, 0, 7.714559555053711 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/object-explosion.test.js:7:37
+✖ original x86 object breakup: elapsed-128 (0.385279ms)
+  AssertionError [ERR_ASSERTION]: component9: 20.84714126586914 vs 20.847126007080078
+      at file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/object-explosion.test.js:12:43
+      at Array.forEach (<anonymous>)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/object-explosion.test.js:12:17)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/object-explosion.test.js:7:37
+✖ original x86 object breakup: fractional-rate-and-tuned-flight (0.12938ms)
+  AssertionError [ERR_ASSERTION]: component10: 50.61220169067383 vs 50.612186431884766
+      at file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/object-explosion.test.js:12:43
+      at Array.forEach (<anonymous>)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/object-explosion.test.js:12:17)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

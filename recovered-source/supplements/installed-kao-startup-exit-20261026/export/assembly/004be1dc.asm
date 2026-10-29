@@ -1,0 +1,3 @@
+004be1dc	004be1dc	ff35047e6400	PUSH dword ptr [0x00647e04]
+004be1dc	004be1e2	ff1588b06400	CALL dword ptr [0x0064b088]
+004be1dc	004be1e8	c3	RET

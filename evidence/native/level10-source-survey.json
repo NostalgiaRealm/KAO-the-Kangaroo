@@ -1,0 +1,731 @@
+{
+  "scope": "Read-only authored Level10 source inventory with exact DjH1NqmF prepared assets/product source and previously exported original pseudocode. No simulation, floor query, test, runtime, browser, Wine or save mutation. Positions are prepared X,Y,-nativeZ unless marked native (authoredCamera and particle text).",
+  "bundle": "index-DjH1NqmF.js",
+  "sources": {
+    ".local/reference/validated-DjH1NqmF-site/assets/scenes/level.10.json": "1f41da7f170144f59594f7e2b659f43f1b457e7896deff2ca0c6d87d5d82a94f",
+    ".local/reference/validated-DjH1NqmF-site/assets/progression.json": "04e2d934d1e8eee0378d3cb056d6ce4ae865374ed89d91f80309f9aef3cdea7e",
+    ".local/reference/validated-DjH1NqmF-site/assets/text/objects/decha/control.def": "212012709e7ca8ed04528374643ac0580a15a379a068b91d53488c21a06ed5e8",
+    ".local/reference/validated-DjH1NqmF-site/assets/models/objects/decha/output.bin.json": "759a6714746a848821a43755bdd64fd355eb6dd1143d83625bd768aa73967aac",
+    "evidence/native/pseudocode/00456be0.c": "713a515d6ff003d4fb9e6c2e566f817fb4ddf7f1733b4ae1bbc09079ed4aee1e",
+    "evidence/native/pseudocode/00467ce0.c": "992d5f31dc8eaae8339e926d86b1e3763d3d34431d8a45939675b5bc0f8b512f",
+    "evidence/native/pseudocode/004681e0.c": "606e2c8fc474355f3bcb6e07b35a0aa6b017b3fb6bd9baa7796937e7e53d486f",
+    "evidence/native/pseudocode/00469380.c": "ed8523c884a3b0ee16e112a56b54da100f44fffde302954f87667c81e90a7782",
+    "evidence/native/pseudocode/004a61d0.c": "3ba6058ec67170b3f74243d2c5dd0e604fc1494e5256a0a24e4c3f0c0a65bce0",
+    "evidence/browser/build-DjH1NqmF/src/game/vehicles.js": "fc2fee4861eaa4d630ae4823786cb3e737a2e645a4b715ba8a1b4ae650823f0b",
+    "evidence/browser/build-DjH1NqmF/src/game/pickups.js": "f8d39e75f439ae9cccde33a6538cd10da01a545b550036c4f39b4d8e36fa3b1d",
+    "evidence/browser/build-DjH1NqmF/src/vehicle-visuals.js": "c73aed9802c531ae5f6493ebc4ad8e5d50d42b28ab15a3e3b2715ed5a1c6f648",
+    "evidence/browser/build-DjH1NqmF/src/scene-events.js": "e53a10584097d0d5b4adc43a0f4aaf83d33447c4468fd356fce0aeac76caad08"
+  },
+  "spawn": {
+    "position": [
+      5629.32373046875,
+      2872.911376953125,
+      -4044.081787109375
+    ],
+    "rotationRaw": [
+      0,
+      38469,
+      0
+    ],
+    "enabled": 1
+  },
+  "vehicle": [
+    {
+      "name": "maxobj",
+      "model": "DECHA",
+      "position": [
+        5729.0,
+        2872.911865234375,
+        -4230.0
+      ],
+      "rotationRaw": [
+        0,
+        37684,
+        0
+      ],
+      "flags": 73743,
+      "sourceOffset": 380858,
+      "spawnXZDistance": 210.95246050262168
+    }
+  ],
+  "controlDefinition": {
+    "1.object.wait": "wait   , 0",
+    "1.object.normal.gnd": "normal , 0",
+    "1.object.normal.fly": "fly    , 0",
+    "1.object.slowdown": "brake  , 0",
+    "1.object.speedup": "speedup, 0",
+    "1.object.leave": "normal , 0",
+    "1.object.enter": "start  , 0",
+    "1.object.slowdown.once": "1",
+    "1.object.speedup.once": "1",
+    "2.object.wait": "wait  , 0",
+    "2.object.normal.gnd": "normal  , 0",
+    "2.object.normal.fly": "fly  , 0",
+    "2.object.slowdown": "brake  , 0",
+    "2.object.speedup": "speedup , 0",
+    "2.object.leave": "normal  , 0",
+    "2.object.enter": "start   ,  0",
+    "2.object.slowdown.once": "1",
+    "2.object.speedup.once": "1",
+    "1.denis.normal.gnd": "decha.normal.gnd  , 0",
+    "1.denis.normal.fly": "decha.normal.fly  , 0",
+    "1.denis.slowdown": "decha.slowdown    , 0",
+    "1.denis.speedup": "decha.speedup     , 0",
+    "1.denis.leave": "fallfrnt          , 0",
+    "1.denis.enter": "decha.enter       , 0",
+    "1.denis.slowdown.once": "1",
+    "1.denis.speedup.once": "1",
+    "2.denis.normal.gnd": "decha.normal.gnd  , 0",
+    "2.denis.normal.fly": "decha.normal.fly  , 0",
+    "2.denis.slowdown": "decha.slowdown    , 0",
+    "2.denis.speedup": "decha.speedup     , 0",
+    "2.denis.leave": "fallfrnt          , 0",
+    "2.denis.enter": "decha.enter       , 0",
+    "2.denis.slowdown.once": "1",
+    "2.denis.speedup.once": "1",
+    "em_minspeed": "0.5",
+    "em_maxspeed": "3.0",
+    "em_maxstrafe": "1.0",
+    "em_hspeed": "1.0",
+    "em_vspeed": "1.0",
+    "em_acceleration": "0.02",
+    "em_strx": "0.0",
+    "em_forw": "0.5",
+    "em_back": "0.0",
+    "em_trnx": "1.2",
+    "em_gravity": "0.12",
+    "nm_minspeed": "1.5",
+    "nm_maxspeed": "3.5",
+    "nm_maxstrafe": "1.0",
+    "nm_hspeed": "1.0",
+    "nm_vspeed": "1.0",
+    "nm_acceleration": "0.025",
+    "nm_strx": "0.0",
+    "nm_forw": "0.5",
+    "nm_back": "0.0",
+    "nm_trnx": "1.25",
+    "nm_gravity": "0.12",
+    "hm_minspeed": "3.1",
+    "hm_maxspeed": "4.1",
+    "hm_maxstrafe": "1.0",
+    "hm_hspeed": "1.0",
+    "hm_vspeed": "1.0",
+    "hm_acceleration": "0.03",
+    "hm_strx": "0.0",
+    "hm_forw": "0.5",
+    "hm_back": "0.0",
+    "hm_trnx": "1.35",
+    "hm_gravity": "0.12",
+    "banking": "-1.0",
+    "collide.mesh": "FALSE",
+    "collide.rad": "10",
+    "object.rotate.z": "30",
+    "object.rotate.y": "0.10",
+    "object.strafe.z": "20",
+    "object.strafe.y": "0.30",
+    "particle.class": "CLASS_SNOWBOARD",
+    "particle.anims": "normal.gnd, normal.fly, speedup, slowdown, fire",
+    "particle.param1": "9489663",
+    "particle.param2": "0",
+    "particle.param3": "0",
+    "particle.param4": "1",
+    "particle.color": "9489663",
+    "particle.min": "0, 0, 0",
+    "particle.max": "0, 0, 0",
+    "fire.anims": "normal.gnd, speedup, slowdown",
+    "denis.fire": "boardjmp,    0",
+    "object.fire": "jump,        0"
+  },
+  "config": {
+    "moon.enable": "TRUE",
+    "moon.texture": "sun",
+    "moon.height": "350.0",
+    "moon.alpha": "90",
+    "moon.scale": "0.4",
+    "moon.angle": "190.0",
+    "sky.type": "1",
+    "sky.tex1name": "sky_r",
+    "sky.movedelta": "1.0",
+    "sky.color": "160,180,210",
+    "sky.urepeat": "3.0",
+    "sky.fogcoef": "0.9",
+    "background.color1": "160,180,210",
+    "background.color2": "160,180,210",
+    "fog.enable": "1",
+    "fog.color": "160,180,210",
+    "fog.min": "1700",
+    "fog.max": "3500",
+    "cma.follow": "1",
+    "cma.dist": "130",
+    "cma.target": "70",
+    "cma.origin": "150",
+    "cma.angle": "0",
+    "sound_track": "10",
+    "dsp_effect": "bhall"
+  },
+  "authoredCamera": {
+    "position": [
+      5548.6904296875,
+      3022.914306640625,
+      3908.19580078125
+    ],
+    "angles": [
+      62950,
+      59832,
+      0
+    ],
+    "enabled": 1,
+    "smoothing": 2888184064,
+    "endpoint": [
+      5547.162109375,
+      3022.911376953125,
+      3909.12451171875
+    ],
+    "endpointYaw": 59832,
+    "smooth": [
+      5548.6904296875,
+      3022.914306640625,
+      3908.19580078125
+    ],
+    "smoothYaw": 59832,
+    "configAngle": 0,
+    "follow": 1,
+    "currentYaw": 59835,
+    "currentDistance": 158.0,
+    "currentHeight": 3022.911376953125,
+    "source": "world/level.10/savegame.bin",
+    "sourceOffset": 42,
+    "sourceLength": 70,
+    "sourceSha256": "b636be463bad3c69d69d72fb63a2dccb97a841c5c4394807ebdb7d5c4da72da0",
+    "coordinates": "native_Y_up",
+    "evidence": [
+      "004a4310",
+      "00429a10"
+    ]
+  },
+  "scripts": {
+    "prog_ini": "vSetDSPLevels (3,15)\n\nx_face1.vCollideFO(F), x_face2.vCollideFO(F)\n\na_drzewo_00.vPlay(0,0)\na_drzewo_01.vPlay(0,0)\na_drzewo_02.vPlay(0,0)\na_drzewo_03.vPlay(0,0)\na_drzewo_04.vPlay(0,0)\na_drzewo_05.vPlay(0,0)\na_drzewo_06.vPlay(0,0)\na_drzewo_07.vPlay(0,0)\na_drzewo_08.vPlay(0,0)\na_drzewo_09.vPlay(0,0)\na_drzewo_10.vPlay(0,0)\na_drzewo_11.vPlay(0,0)\na_drzewo_12.vPlay(0,0)\na_drzewo_13.vPlay(0,0)\na_drzewo_14.vPlay(0,0)\na_drzewo_15.vPlay(0,0)\na_drzewo_16.vPlay(0,0)\na_drzewo_17.vPlay(0,0)\na_drzewo_18.vPlay(0,0)\na_drzewo_19.vPlay(0,0)\n\n",
+    "prog_run": "z_zone_the_end.bInside(c_Denis) -> \\\nvNext(\"Wawoz.23\"):5,\\\nz_zone_the_end.vEnable(F)\n\n\n",
+    "bonus": "\n\n\n\nMaxBonuses = 10\n\n[BonusItems/Easy]\nBonus0 = 0\nBonus1 = 0\nBonus2 = 0\nBonus3 = 0\nBonus4 = 0\nBonus5 = 0\nBonus6 = 10\nBonus7 = 0\nBonus8 = 0\n\n[BonusItems/Normal]\nBonus0 = 0\nBonus1 = 0\nBonus2 = 0\nBonus3 = 0\nBonus4 = 0\nBonus5 = 0\nBonus6 = 10\nBonus7 = 0\nBonus8 = 0\n\n[BonusItems/Hard]\nBonus0 = 0\nBonus1 = 0\nBonus2 = 0\nBonus3 = 0\nBonus4 = 0\nBonus5 = 0\nBonus6 = 10\nBonus7 = 0\nBonus8 = 0\n\n",
+    "particle": "Num = 8\nEmiter Class  = CLASS_SNOW\nEmiter Name   = emiter0\nEmiter Min    = 5231.5, 1485.0, 4863.0\nEmiter Max    = 11525.8, 4804.0, 8266.7\nEmiter Flags  = 0\nEmiter Param1 = 256\nEmiter Param2 = 0\nEmiter Param3 = 0\nEmiter Param4 = 0\nEmiter Color  = 16777215\nEmiter Active = 1\nEmiter Skill = 15\n\nEmiter Class  = CLASS_SNOW\nEmiter Name   = emiter1\nEmiter Min    = 8468.8, 853.0, 16949.9\nEmiter Max    = 19954.5, 3200.0, 21605.0\nEmiter Flags  = 0\nEmiter Param1 = 1024\nEmiter Param2 = 0\nEmiter Param3 = 0\nEmiter Param4 = 0\nEmiter Color  = 16777215\nEmiter Active = 1\nEmiter Skill = 15\n\nEmiter Class  = CLASS_SNOW\nEmiter Name   = emiter2\nEmiter Min    = 25032.1, -635.0, 3061.3\nEmiter Max    = 18234.5, 2599.0, -11891.4\nEmiter Flags  = 0\nEmiter Param1 = 512\nEmiter Param2 = 0\nEmiter Param3 = 0\nEmiter Param4 = 0\nEmiter Color  = 16777215\nEmiter Active = 1\nEmiter Skill = 15\n\nEmiter Class  = CLASS_TELEPORT\nEmiter Name   = emiter3\nEmiter Min    = 15160.0, 316.0, -16572.7\nEmiter Max    = 15159.0, 306.0, -16571.6\nEmiter Flags  = 0\nEmiter Param1 = 256\nEmiter Param2 = 0\nEmiter Param3 = 0\nEmiter Param4 = 0\nEmiter Color  = 16777215\nEmiter Active = 1\nEmiter Skill = 15\n\nEmiter Class  = CLASS_WIND\nEmiter Name   = wind_easy\nEmiter Min    = 15411.6, 2016.0, 25245.7\nEmiter Max    = 15385.6, 2016.0, 22577.1\nEmiter Flags  = 0\nEmiter Param1 = 0\nEmiter Param2 = 0\nEmiter Param3 = 0\nEmiter Param4 = 0\nEmiter Color  = 6579300\nEmiter Active = 0\nEmiter Skill = 15\n\nEmiter Class  = CLASS_WIND\nEmiter Name   = wind_off\nEmiter Min    = 15411.6, 2016.0, 25245.7\nEmiter Max    = 15385.6, 2016.0, 22577.1\nEmiter Flags  = 0\nEmiter Param1 = 0\nEmiter Param2 = 0\nEmiter Param3 = 0\nEmiter Param4 = 0\nEmiter Color  = 6579300\nEmiter Active = 0\nEmiter Skill = 15\n\nEmiter Class  = CLASS_DENISFEET\nEmiter Name   = feet\nEmiter Min    = 3825.0, 2150.0, 1678.1\nEmiter Max    = 3828.1, 2164.0, 1680.4\nEmiter Flags  = 1\nEmiter Param1 = 32\nEmiter Param2 = 0\nEmiter Param3 = 0\nEmiter Param4 = 512\nEmiter Color  = 14704672\nEmiter Active = 1\nEmiter Skill = 15\n\nEmiter Class  = CLASS_DENISSTEAMC\nEmiter Name   = emiter9\nEmiter Min    = -1974.1, -960.0, -6742.7\nEmiter Max    = -2154.1, -960.0, -6761.7\nEmiter Flags  = 0\nEmiter Param1 = 0\nEmiter Param2 = 0\nEmiter Param3 = 0\nEmiter Param4 = 0\nEmiter Color  = 0\nEmiter Active = 1\nEmiter Skill = 15\n\n",
+    "pictgrms": "\n\n",
+    "cmapaths": "Num: 0\n"
+  },
+  "progression": {
+    "index": 9,
+    "scene": "level.10",
+    "neighbors": {
+      "left": 10,
+      "right": 8,
+      "up": 9,
+      "down": 9
+    },
+    "required": {
+      "1": {
+        "coins": 100,
+        "lives": 0,
+        "gloves": 0
+      },
+      "2": {
+        "coins": 100,
+        "lives": 0,
+        "gloves": 0
+      },
+      "4": {
+        "coins": 100,
+        "lives": 0,
+        "gloves": 0
+      }
+    },
+    "maxItems": 10,
+    "bonusScenes": [],
+    "map": {
+      "alphaRegion": 109,
+      "sourceRect": [
+        242,
+        118,
+        71,
+        80
+      ],
+      "logicalRect": [
+        201,
+        98,
+        60,
+        67
+      ]
+    }
+  },
+  "inventory": {
+    "proxyModels": {
+      "KMIEN3B": 19,
+      "DRZEWO4": 158,
+      "KMIEN1B": 39,
+      "DECHA": 1
+    },
+    "movingCount": 0,
+    "collisionParts": 233,
+    "collisionTriangleMaterials": {
+      "3": 4608,
+      "0": 2019
+    },
+    "objectStates": 450,
+    "enabledEnemies": 0,
+    "disabledEnemies": 4,
+    "coinItems": 10,
+    "coinValue": 100
+  },
+  "bonuses": [
+    {
+      "index": 0,
+      "position": [
+        10506.3798828125,
+        2524.550048828125,
+        -9978.009765625
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 1,
+      "position": [
+        9891.3798828125,
+        2156.409912109375,
+        -19634.009765625
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 2,
+      "position": [
+        16034.3798828125,
+        1883.199951171875,
+        -18244.009765625
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 3,
+      "position": [
+        7490.22998046875,
+        2846.8701171875,
+        -6762.43994140625
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 4,
+      "position": [
+        19793.619140625,
+        1472.31005859375,
+        -11467.1298828125
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 5,
+      "position": [
+        22181.619140625,
+        1192.989990234375,
+        -7057.1298828125
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 6,
+      "position": [
+        23749.619140625,
+        1241.9599609375,
+        -4753.1298828125
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 7,
+      "position": [
+        22661.619140625,
+        479.1300048828125,
+        4350.8798828125
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 8,
+      "position": [
+        21637.619140625,
+        509.1700134277344,
+        8542.8798828125
+      ],
+      "difficulty": 15,
+      "type": 6
+    },
+    {
+      "index": 9,
+      "position": [
+        19349.619140625,
+        200.88999938964844,
+        10782.8798828125
+      ],
+      "difficulty": 15,
+      "type": 6
+    }
+  ],
+  "zones": [
+    {
+      "name": "zone_the_end",
+      "min": [
+        14962.0,
+        285.0,
+        16469.0
+      ],
+      "max": [
+        15436.0,
+        556.0,
+        16667.0
+      ],
+      "sample": -1,
+      "type": 0
+    },
+    {
+      "name": "zone_windon",
+      "min": [
+        17102.24609375,
+        915.8419799804688,
+        -17883.751953125
+      ],
+      "max": [
+        19378.75390625,
+        2570.354248046875,
+        -16563.248046875
+      ],
+      "sample": -1,
+      "type": 0
+    },
+    {
+      "name": "zone_windoff",
+      "min": [
+        8369.24609375,
+        1935.842041015625,
+        -18864.751953125
+      ],
+      "max": [
+        11000.75390625,
+        3512.354248046875,
+        -17544.248046875
+      ],
+      "sample": -1,
+      "type": 0
+    },
+    {
+      "name": "zone_amb00",
+      "min": [
+        12665.1787109375,
+        -11254.8408203125,
+        -4862.81640625
+      ],
+      "max": [
+        29051.8203125,
+        12878.841796875,
+        15379.81640625
+      ],
+      "sample": 0,
+      "type": 16
+    },
+    {
+      "name": "zone_amb10",
+      "min": [
+        13351.1787109375,
+        -769.8406982421875,
+        15364.18359375
+      ],
+      "max": [
+        16744.8203125,
+        4103.841796875,
+        17205.81640625
+      ],
+      "sample": 1,
+      "type": 16
+    },
+    {
+      "name": "zone_amb0",
+      "min": [
+        1291.1787109375,
+        -11254.8408203125,
+        -27414.81640625
+      ],
+      "max": [
+        31463.8203125,
+        12878.841796875,
+        -4846.1845703125
+      ],
+      "sample": 0,
+      "type": 16
+    },
+    {
+      "name": "zone_amb1",
+      "min": [
+        3806.1787109375,
+        1787.1593017578125,
+        -4918.8154296875
+      ],
+      "max": [
+        7199.8203125,
+        6660.841796875,
+        -2521.1845703125
+      ],
+      "sample": 1,
+      "type": 16
+    },
+    {
+      "name": "zone_nojump00",
+      "min": [
+        14162.0,
+        -2077.0,
+        13097.0
+      ],
+      "max": [
+        16612.0,
+        1692.0,
+        17414.0
+      ],
+      "sample": -1,
+      "type": 0
+    }
+  ],
+  "particleRecords": [
+    {
+      "Class": "CLASS_SNOW",
+      "Name": "emiter0",
+      "Min": "5231.5, 1485.0, 4863.0",
+      "Max": "11525.8, 4804.0, 8266.7",
+      "Flags": "0",
+      "Param1": "256",
+      "Param2": "0",
+      "Param3": "0",
+      "Param4": "0",
+      "Color": "16777215",
+      "Active": "1",
+      "Skill": "15"
+    },
+    {
+      "Class": "CLASS_SNOW",
+      "Name": "emiter1",
+      "Min": "8468.8, 853.0, 16949.9",
+      "Max": "19954.5, 3200.0, 21605.0",
+      "Flags": "0",
+      "Param1": "1024",
+      "Param2": "0",
+      "Param3": "0",
+      "Param4": "0",
+      "Color": "16777215",
+      "Active": "1",
+      "Skill": "15"
+    },
+    {
+      "Class": "CLASS_SNOW",
+      "Name": "emiter2",
+      "Min": "25032.1, -635.0, 3061.3",
+      "Max": "18234.5, 2599.0, -11891.4",
+      "Flags": "0",
+      "Param1": "512",
+      "Param2": "0",
+      "Param3": "0",
+      "Param4": "0",
+      "Color": "16777215",
+      "Active": "1",
+      "Skill": "15"
+    },
+    {
+      "Class": "CLASS_TELEPORT",
+      "Name": "emiter3",
+      "Min": "15160.0, 316.0, -16572.7",
+      "Max": "15159.0, 306.0, -16571.6",
+      "Flags": "0",
+      "Param1": "256",
+      "Param2": "0",
+      "Param3": "0",
+      "Param4": "0",
+      "Color": "16777215",
+      "Active": "1",
+      "Skill": "15"
+    },
+    {
+      "Class": "CLASS_WIND",
+      "Name": "wind_easy",
+      "Min": "15411.6, 2016.0, 25245.7",
+      "Max": "15385.6, 2016.0, 22577.1",
+      "Flags": "0",
+      "Param1": "0",
+      "Param2": "0",
+      "Param3": "0",
+      "Param4": "0",
+      "Color": "6579300",
+      "Active": "0",
+      "Skill": "15"
+    },
+    {
+      "Class": "CLASS_WIND",
+      "Name": "wind_off",
+      "Min": "15411.6, 2016.0, 25245.7",
+      "Max": "15385.6, 2016.0, 22577.1",
+      "Flags": "0",
+      "Param1": "0",
+      "Param2": "0",
+      "Param3": "0",
+      "Param4": "0",
+      "Color": "6579300",
+      "Active": "0",
+      "Skill": "15"
+    },
+    {
+      "Class": "CLASS_DENISFEET",
+      "Name": "feet",
+      "Min": "3825.0, 2150.0, 1678.1",
+      "Max": "3828.1, 2164.0, 1680.4",
+      "Flags": "1",
+      "Param1": "32",
+      "Param2": "0",
+      "Param3": "0",
+      "Param4": "512",
+      "Color": "14704672",
+      "Active": "1",
+      "Skill": "15"
+    },
+    {
+      "Class": "CLASS_DENISSTEAMC",
+      "Name": "emiter9",
+      "Min": "-1974.1, -960.0, -6742.7",
+      "Max": "-2154.1, -960.0, -6761.7",
+      "Flags": "0",
+      "Param1": "0",
+      "Param2": "0",
+      "Param3": "0",
+      "Param4": "0",
+      "Color": "0",
+      "Active": "1",
+      "Skill": "15"
+    }
+  ],
+  "selectedObjects": [
+    {
+      "id": 520,
+      "object": "x_start01",
+      "name": "start01",
+      "kind": "static",
+      "flags": 81935,
+      "damage": 0,
+      "bounds": {
+        "min": [
+          5597.4521484375,
+          2618.537109375,
+          -4884.50341796875
+        ],
+        "max": [
+          6152.3291015625,
+          2872.9208984375,
+          -4050.336181640625
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": 6136,
+      "object": "x_detach5",
+      "name": "detach5",
+      "kind": "static",
+      "flags": 81935,
+      "damage": 0,
+      "bounds": {
+        "min": [
+          14474.4033203125,
+          27.555419921875,
+          14924.3466796875
+        ],
+        "max": [
+          16459.67578125,
+          1095.826904296875,
+          16125.3896484375
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": 8330,
+      "object": "x_detach3",
+      "name": "detach3",
+      "kind": "static",
+      "flags": 81935,
+      "damage": 0,
+      "bounds": {
+        "min": [
+          14967.8603515625,
+          272.4033203125,
+          15619.8828125
+        ],
+        "max": [
+          15573.28125,
+          272.440185546875,
+          16817.3359375
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": 46160,
+      "object": "x_face1",
+      "name": "face1",
+      "kind": "static",
+      "flags": 151567,
+      "damage": 0,
+      "bounds": {
+        "min": [
+          5546.55908203125,
+          2872.893310546875,
+          -4521.4853515625
+        ],
+        "max": [
+          6038.83349609375,
+          3322.591552734375,
+          -4115.17236328125
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": 46816,
+      "object": "x_face2",
+      "name": "face2",
+      "kind": "static",
+      "flags": 151567,
+      "damage": 0,
+      "bounds": {
+        "min": [
+          15148.5439453125,
+          272.4033203125,
+          15575.794921875
+        ],
+        "max": [
+          15724.4921875,
+          722.1015625,
+          15850.9462890625
+        ]
+      },
+      "local": false
+    }
+  ],
+  "sourceFinding": {
+    "loader": "456be0 assigns name-derived0x20 from case-insensitive zone_nojump prefix and clears it on other names.",
+    "consumers": [
+      "467ce0 hero fire eligibility",
+      "4681e0 object fire argument"
+    ],
+    "membership": "4a61d0 inclusive player base XYZ point; no extent inflation and no enabled-byte check in either consumer.",
+    "frozenGap": "Dj raw zone type0 retained; vehicle fire path does not inspect zones. New correction is separate work, not included in this frozen source inventory."
+  }
+}

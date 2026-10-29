@@ -1,0 +1,277 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-second-trap-staging-resolved-candidate.json",
+  "section": "first-trap-bank-to-second-staging-resolved",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-first-trap-cleared-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "first-trap-cleared",
+        "tools/routes/level09-second-trap-staging-resolved-candidate.json",
+        "first-trap-bank-to-second-staging-resolved"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-first-trap-cleared-first-trap-bank-to-second-staging-resolved-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-second-trap-staging-resolved-candidate.json",
+        "first-trap-bank-to-second-staging-resolved",
+        "first-trap-cleared"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-first-trap-cleared-first-trap-bank-to-second-staging-resolved-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-second-trap-stage-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-second-trap-stage-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-second-trap-stage-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-second-trap-stage-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-second-trap-stage-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "second-trap-stage"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-second-trap-stage-capture3.log"
+    }
+  ],
+  "first-trap-cleared": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 7280,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 7280,
+      "state": {
+        "x": -2719.920654296875,
+        "y": -184.31968688964844,
+        "z": 2287.607177734375,
+        "yawUnits": 32383,
+        "animation": "stop",
+        "frame": 12.75,
+        "health": 80,
+        "coins": 355,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-first-trap-cleared-first-trap-bank-to-second-staging-resolved-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 80,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 911.1519845290682,
+      "end": {
+        "tag": "end",
+        "tick": 7405,
+        "position": {
+          "x": -2636.509521484375,
+          "y": -184.2916259765625,
+          "z": 2196.734130859375
+        },
+        "yaw": 41007,
+        "animation": "run",
+        "sourceAnimation": "run",
+        "sourceFrame": 6,
+        "targetFrame": 7,
+        "phase": {
+          "phase": 1,
+          "drawPhase": 0,
+          "quarterStep": true
+        },
+        "grounded": true,
+        "groundObject": 173030,
+        "health": 80,
+        "coins": 356,
+        "lives": 2,
+        "gloves": 1,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 16,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 45,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 176,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "ESKIMOS2",
+          "state": 1,
+          "position": {
+            "x": -3065.930908203125,
+            "y": -384.21014404296875,
+            "z": 3045.617431640625
+          },
+          "distance": 951.3178153050244
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-first-trap-bank-to-second-staging-resolved-first-trap-cleared-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 7411,
+      "mode": "paused",
+      "scene": "level.09",
+      "sampledScene": "level.09",
+      "state": {
+        "x": -2632.3564453125,
+        "y": -184.29043579101562,
+        "z": 2191.1767578125,
+        "yawUnits": 40223,
+        "animation": "stop",
+        "frame": 7.5,
+        "health": 80,
+        "coins": 356,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 3,
+        "drawPhase": 2,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 1204
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 173030,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 15,
+        "backward": 0
+      },
+      "rootScale": 0.1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "second-trap-stage": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 7411,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 7411,
+      "state": {
+        "x": -2632.3564453125,
+        "y": -184.29043579101562,
+        "z": 2191.1767578125,
+        "yawUnits": 40223,
+        "animation": "stop",
+        "frame": 7.5,
+        "health": 80,
+        "coins": 356,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

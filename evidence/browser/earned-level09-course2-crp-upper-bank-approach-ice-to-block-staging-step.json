@@ -1,0 +1,277 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-raised-block-stage-candidate.json",
+  "section": "ice-to-block-staging",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-upper-bank-approach-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "upper-bank-approach",
+        "tools/routes/level09-raised-block-stage-candidate.json",
+        "ice-to-block-staging"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-upper-bank-approach-ice-to-block-staging-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-raised-block-stage-candidate.json",
+        "ice-to-block-staging",
+        "upper-bank-approach"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-upper-bank-approach-ice-to-block-staging-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-block-stage-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-block-stage-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-block-stage-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-block-stage-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-block-stage-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "block-stage"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-block-stage-capture3.log"
+    }
+  ],
+  "upper-bank-approach": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 2788,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 2788,
+      "state": {
+        "x": -3184.861328125,
+        "y": -1046.360595703125,
+        "z": 4523.65478515625,
+        "yawUnits": 31148,
+        "animation": "ice",
+        "frame": 19.75,
+        "health": 80,
+        "coins": 349,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-upper-bank-approach-ice-to-block-staging-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 80,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 575.0745697596171,
+      "end": {
+        "tag": "end",
+        "tick": 2848,
+        "position": {
+          "x": -3184.42236328125,
+          "y": -1044.2293701171875,
+          "z": 4429.4755859375
+        },
+        "yaw": 32128,
+        "animation": "stop",
+        "sourceAnimation": "ice",
+        "sourceFrame": 34,
+        "targetFrame": 0,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 161290,
+        "health": 80,
+        "coins": 349,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 744,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": -196,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 17,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 362,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 0,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN0",
+          "state": 1,
+          "position": {
+            "x": -3342.283447265625,
+            "y": -714.0106201171875,
+            "z": 3876.4921875
+          },
+          "distance": 575.0745697596171
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-ice-to-block-staging-upper-bank-approach-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 2852,
+      "mode": "paused",
+      "scene": "level.09",
+      "sampledScene": "level.09",
+      "state": {
+        "x": -3184.945556640625,
+        "y": -1043.017822265625,
+        "z": 4422.9921875,
+        "yawUnits": 31932,
+        "animation": "stop",
+        "frame": 35.75,
+        "health": 80,
+        "coins": 349,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 1204
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 161290,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 16,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "block-stage": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 2852,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 2852,
+      "state": {
+        "x": -3184.945556640625,
+        "y": -1043.017822265625,
+        "z": 4422.9921875,
+        "yawUnits": 31932,
+        "animation": "stop",
+        "frame": 35.75,
+        "health": 80,
+        "coins": 349,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

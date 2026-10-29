@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "implemented_focused_checks_passed_independent_review_pending",
+  "scope": "Original ordinary-proxy plane arithmetic only, explicitly marked by NativeProxyCollision. Vehicle, unmarked, static map planes, bounds, cadence, support identity and degenerate enabled policy unchanged.",
+  "productFiles": [
+    "src/proxy-collision-plane.js",
+    "src/proxy-collision.js",
+    "src/game/collision.js"
+  ],
+  "originalEvidence": {
+    "faces": 937,
+    "cases": 21,
+    "helperAndProducerWorldBitExact": true,
+    "controlledBranches": 6,
+    "activeSampleClassificationChanges": 0,
+    "liveGameplayEffectClaimed": false
+  },
+  "validation": [
+    {
+      "log": "evidence/native/PD017-focused-tests-initial-20261026.txt",
+      "passed": 5,
+      "failed": 0,
+      "ms": 87.587433,
+      "scope": "Original937planes twice, guards, original6controls, map planes; before static-proxy extension to one test."
+    },
+    {
+      "log": "evidence/native/PD017-pose-cache-check-20261026.txt",
+      "passed": 1,
+      "failed": 0,
+      "ms": 103.368846,
+      "scope": "Existing PD016 changed-pose refresh / unchanged-pose cache reuse only."
+    },
+    {
+      "log": "evidence/native/PD017-static-proxy-control-final-20261026.txt",
+      "passed": 1,
+      "failed": 0,
+      "ms": 65.958926,
+      "scope": "Only modified zero-cross/control test after static-proxy extension and equal-input fixture correction; other4tests unchanged since initial pass."
+    }
+  ],
+  "initialFailures": [
+    {
+      "phase": "pre-implementation diagnostic",
+      "tool": "tools/compare_proxy_collision_planes.mjs",
+      "error": "SyntaxError: missing ) after argument list in squared-length expression",
+      "resolution": "Split squared length into named intermediate before successful comparison; no failed artifact or product/original changes."
+    },
+    {
+      "log": "evidence/native/PD017-static-proxy-control-check-20261026.txt",
+      "scope": "Added static-proxy signed-zero comparison incorrectly assumed unchanged fallback transform preserved input-0. Direct helper/world signed-zero control passed.",
+      "resolution": "Preserve existing transform behavior; assert that sign conversion and compare only5equal-input static-proxy controls. Reran only affected test, no product change."
+    }
+  ],
+  "limits": [
+    "No campaign, Wine, browser or whole-suite run.",
+    "No timing/broadphase/degeneracy-policy correction.",
+    "Vehicle callback plane arithmetic excluded.",
+    "Original937source planes and6controls are immutable.",
+    "Current source hashes are scoped snapshots; root owns later combined build/ledger."
+  ],
+  "files": {
+    "docs/native-proxy-collision-plane-precision.md": "203175577bece70846b8bd60f8dfe02681127daf776b788a2c73bcf97f31a3f0",
+    "evidence/native/PD017-proxy-plane-proposal-before-20261026.md": "aaff9e3d0d020a804d94bd3d7c0ef4251261c717f40ce0b0a741325651fd2759",
+    "evidence/native/PD017-plane-proposal-20261026.json": "13a90fbb4e6a04c79e277d912c092afb5432b596b055c2802f1f951364908295",
+    "evidence/native/proxy-collision-planes-original-20261026.json": "5ee0f139a4a182a8d452f9659dff56bfc67a9363f3922ef306358da59e4fedfc",
+    "evidence/native/proxy-collision-planes-comparison-20261026.json": "1a08aebf6445dba58785493ad16aa7bba00f2e6f66038a6fb34759affe9504de",
+    "evidence/native/proxy-collision-plane-controls-original-20261026.json": "90d582cf84f62480e4a76f4f5edf90a734ea37974b9bfbf1636d4fc62d365a82",
+    "tools/native/review_proxy_collision_planes.py": "3b5b925722332352199482ad0e373553a7a822aeb15390d2cf38ed8cbc5bab8b",
+    "tools/compare_proxy_collision_planes.mjs": "1cd9728ce2899d5da5b1f4c577fc200a02b934efdad77d4384cde18dbed0345b",
+    "tools/native/review_proxy_plane_controls.py": "799dd89c0f4521ed4b88bdddabf9d66e5f478a92098db6fa94735214e9c0b2aa",
+    "src/proxy-collision-plane.js": "0e83db1b8a8aacefe7ccc8fa7cd47e8a170479a72f97bd42c3b7aa47944e7fd8",
+    "src/proxy-collision.js": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7",
+    "src/game/collision.js": "63b722186420933272ac951400fe0be93cfcb6624a1169c6ff7fe52947559816",
+    "src/scene.js": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93",
+    "tests/proxy-collision-planes.test.js": "7ce882bebdb5cd64237176bfb7cf6775489516d798d1629001b452bc7029a740",
+    "tests/proxy-world-pose.test.js": "8627e35e034c1b74e2e682e8fb7ac2c17ec61897f0292de34c63ec38f4438885",
+    "evidence/native/PD017-focused-tests-initial-20261026.txt": "e9475ff2cfa802b79f4fa31a95a61f3553b56fa479dd4ab184d864c47ebf866d",
+    "evidence/native/PD017-pose-cache-check-20261026.txt": "99d417d82550eeaf6212d6d5072d793613736096638c9a487bacf4848c278963",
+    "evidence/native/PD017-static-proxy-control-check-20261026.txt": "c3b3e27d10eaa931eb341f9ea1b7e6cd2bba572c0d7e6142b0895d32f1ad7eff",
+    "evidence/native/PD017-static-proxy-control-final-20261026.txt": "0eda3ef62171ef19131b2418b508e5a56ce594b60afa854822a54769dbd433f8",
+    "evidence/native/PD017-source-snapshot-20261026/src/proxy-collision-plane.js": "0e83db1b8a8aacefe7ccc8fa7cd47e8a170479a72f97bd42c3b7aa47944e7fd8",
+    "evidence/native/PD017-source-snapshot-20261026/src/proxy-collision.js": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7",
+    "evidence/native/PD017-source-snapshot-20261026/tests/proxy-collision-planes.test.js": "7ce882bebdb5cd64237176bfb7cf6775489516d798d1629001b452bc7029a740",
+    "evidence/native/PD017-source-snapshot-20261026/src/game/collision.js": "63b722186420933272ac951400fe0be93cfcb6624a1169c6ff7fe52947559816"
+  }
+}

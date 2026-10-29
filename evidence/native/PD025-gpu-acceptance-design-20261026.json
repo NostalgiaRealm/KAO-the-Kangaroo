@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "createdUtc": "2026-10-26T18:13:59.577535+00:00",
+  "status": "Harness prepared; GPU/browser execution deferred until root coordinates stable PD025/PD026 implementation review. This is an acceptance design, not a validation result.",
+  "ownership": "audio_completion owns only the two new harness tools and this design artifact; no product edits.",
+  "usage": "node tools/validate_proxy_display_gpu.mjs PD025-PD026-proxy-display-webgl-20261026-a 4193",
+  "executionSoFar": {
+    "syntaxChecks": [
+      {
+        "command": "node --check tools/proxy-display-gpu-fixture.js",
+        "exitCode": 0
+      },
+      {
+        "command": "node --check tools/validate_proxy_display_gpu.mjs",
+        "exitCode": 0
+      }
+    ],
+    "fixtureRuns": 0,
+    "browserRuns": 0,
+    "nativeRuns": 0,
+    "builds": 0,
+    "campaign": false
+  },
+  "productAPI": {
+    "module": "src/proxy-display.js",
+    "class": "NativeProxyDisplay",
+    "construction": "new NativeProxyDisplay(actor,placement,draw,{getState})",
+    "lifecycle": [
+      "prepare(tick)",
+      "dispose()"
+    ],
+    "observedFields": [
+      "active",
+      "attribute"
+    ],
+    "attribute": "kaoProxyWorldPosition",
+    "shaderDefine": "KAO_NATIVE_PROXY_WORLD",
+    "sequence": "draw.update -> prepareNativeWorldRendering -> explicit synthetic repeat/material-copy controls if selected -> display.prepare -> native fog/additive preparation -> renderer.render"
+  },
+  "referenceBoundary": "Four retained original world captures for Level3tasciag1/Level8kladka_1 frame0 quarters0/1,232vertices. Reference meshes use those unchanged world vertices and identity root, with the same browser materials/projection. The fixture does not compute expectations through the new helper, run original494f00, or claim native pixels/live visibility.",
+  "cases": [
+    "Retained conveyor frame0 quarter0 primary: exact additional native attribute, exact browser reference image, nonidentity owner/no-double-transform witness, absolute RGB200/100/40.",
+    "Retained conveyor quarter1: accepted98% keyed edge with raw-component sampling and native fog.",
+    "Retained bridge quarter0: additive diffuse/alpha and depth visibility.",
+    "Synthetic local-Z+500 fog-order witness: canonical/native reference is unchanged, so late mvPosition repair cannot be accepted.",
+    "Synthetic local-Z+500 additive-depth witness with the same qualification.",
+    "Retained bridge quarter1 under existing adapted wide projection192x108.",
+    "Retained bridge quarter1 under existing adapted portrait projection96x128.",
+    "Absolute zero-key coverage discard.",
+    "Absolute75% coverage discard: must not pass ordinary alphaTest0.5.",
+    "Absolute98% key coverage accepted RGB196/98/39.2 within1 byte.",
+    "Unkeyed raw-component midpoint RGB100/50/20 within1 byte.",
+    "Synthetic registered repeat-only draw and material.copy refresh; no authored repeated ordinary pass claimed.",
+    "Same hooked material: eligible primary, unregistered borrower, eligible synthetic repeat in one frame.",
+    "Same hooked material: borrower first then eligible draws, including cached-program use.",
+    "Previously eligible adapter becomes inactive for active explosion state.",
+    "Previously eligible adapter becomes inactive for deform bit0x10.",
+    "Previously eligible adapter becomes inactive for vehicle bit0x2000.",
+    "Previously eligible adapter becomes inactive for unmarked/generic owner.",
+    "Unsupported receiveShadow feature falls back to local/model-view path.",
+    "Clone copies canonical attribute but uses ordinary cloned draw views and must not inherit eligibility."
+  ],
+  "nonVacuousControls": [
+    "Compare full RGBA framebuffer bytes, not only a sampled center or a shader string. Ordinary visible cases require at least32 foreground pixels; deliberately discarded cases require zero.",
+    "Borrowed-material cases separately hide the reference borrower and require at least32 changed channels, proving it contributes visible pixels. Same-frame draw observations require enabled/disabled/enabled identity behavior.",
+    "After-draw observers exclude suppressed zero-range control roots because Three can invoke callbacks even when renderBufferDirect submits no geometry.",
+    "The wrong double-transform reference must differ by at least32 framebuffer channels.",
+    "Negative eligibility cases start with a valid populated adapter and hooked material, then use distinctive local positions to catch a stale canonical override. They are artificial guard controls, not original poses.",
+    "Absolute75%/98% keyed assertions and RGB byte expectations prevent two identically broken comparison pipelines from passing. Root separately records a known source callback-copy issue as prospectivePD026; this fixture is not run deliberately against the known pre-fix path."
+  ],
+  "resourcesAndProvenance": "Runner uses a private local Vite source-module server and fresh isolated Chromium profile, checks the22 retained native-capture input hashes, hashes all current product source plus direct Three shader/upload dependencies and fixture/model inputs before/after, records all resource statuses and errors, stores one exclusive JSON and full-page comparison image, verifies untouched localStorage, closes only its own browser/server. It does not build, attach the user app, modify a game scene or use Wine.",
+  "acceptance": "All20 bounded rows pass, exact current-browser reference pixels, fixed byte-color controls within1, visible witnesses and draw gating pass, source unchanged, no page/console/HTTP/request failures, cleanup successful.",
+  "limitations": [
+    "No production bundle/browser session or whole-scene game traversal is exercised by this source-module component harness. A root build has separate identity/evidence.",
+    "No original projected arithmetic, clipping, rasterization or screenshot parity claim.",
+    "Synthetic repeat, fallback, borrowed material and depth sentinels intentionally test adapter boundaries rather than authored gameplay.",
+    "An independently source-proven PD026 issue is not silently repaired by the harness; parent owns its proposal/implementation."
+  ],
+  "files": [
+    {
+      "path": "tools/proxy-display-gpu-fixture.js",
+      "sha256": "b2ce5d928f9a8eb0fe3ed4a253aade362aa03fd4991921cf3e69b89323f01721",
+      "bytes": 20155
+    },
+    {
+      "path": "tools/validate_proxy_display_gpu.mjs",
+      "sha256": "fc77a019c0b1db468854738cbb764df84e3c529279ea422679b01ae251a2d44c",
+      "bytes": 7030
+    },
+    {
+      "path": "evidence/native/PD025-proxy-display-proposal-20261026.json",
+      "sha256": "d3b746bc970f9052e885cf563510abb89a527ae3ee99f9ae1209c24119eb32dc",
+      "bytes": 13805
+    },
+    {
+      "path": "evidence/native/PD025-independent-proposal-review-20261026.json",
+      "sha256": "3c2a511e0c0a9bf5162dd926fb08a2fd9267836971fbf42a04c247205e74ed88",
+      "bytes": 26737
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-original-20261026.json",
+      "sha256": "d5f1058f1917431820c2fa9517a53dc3551c1eb2dee91ba1d1c1fa47ab621db3",
+      "bytes": 313215
+    },
+    {
+      "path": "evidence/native/proxy-display-consumer-constraints-20261026.json",
+      "sha256": "795ba0da9eddfc56ee122e28721dabdfd5a2c96cdb9499c5ea0eeedb17768f12",
+      "bytes": 29223
+    },
+    {
+      "path": "evidence/native/model-draw-keyed-callback-diagnostic-20261026.json",
+      "sha256": "fe86cd5820b20f91bdcfc66166d497f35cab8e0c11ddeaf486f3047357f635c8",
+      "bytes": 5108
+    }
+  ]
+}

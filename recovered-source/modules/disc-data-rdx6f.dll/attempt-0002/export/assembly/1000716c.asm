@@ -1,0 +1,17 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 1000716c __ftol
+1000716c	55	PUSH EBP
+1000716d	8bec	MOV EBP,ESP
+1000716f	83c4f4	ADD ESP,-0xc
+10007172	9bd97dfe	FSTCW word ptr [EBP + -0x2]
+10007176	9b	WAIT
+10007177	668b45fe	MOV AX,word ptr [EBP + -0x2]
+1000717b	80cc0c	OR AH,0xc
+1000717e	668945fc	MOV word ptr [EBP + -0x4],AX
+10007182	d96dfc	FLDCW word ptr [EBP + -0x4]
+10007185	df7df4	FISTP qword ptr [EBP + -0xc]
+10007188	d96dfe	FLDCW word ptr [EBP + -0x2]
+1000718b	8b45f4	MOV EAX,dword ptr [EBP + -0xc]
+1000718e	8b55f8	MOV EDX,dword ptr [EBP + -0x8]
+10007191	c9	LEAVE
+10007192	c3	RET

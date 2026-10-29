@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "scope": "Diagnostic source-operation formulas only. No product edit, complete pose/camera validation or visible-impact claim.",
+  "inputs": [
+    {
+      "path": "evidence/native/animation-quaternion-original-20261026.json",
+      "sha256": "b1cb6d00f229a3f5ae47443aa191e6b1572192a7a7d079ef59e2fdb4a8c529f0"
+    },
+    {
+      "path": "tools/analyze_animation_quaternion_precision.mjs",
+      "sha256": "db1908c2c42a9cb6d4ec42ba0f1f243620144b567aace64eae3e1d24a188dfd3"
+    },
+    {
+      "path": "evidence/reference/native-sine-table.bin",
+      "sha256": "9b7e3d537cafbc7e5e13d1484e337bcd9395f797c9069363d311e854f1ba3703"
+    }
+  ],
+  "sine": {
+    "entries": 10240,
+    "mismatches": []
+  },
+  "packedKeys": {
+    "cases": 72,
+    "mismatches": []
+  },
+  "slerp": {
+    "cases": 195,
+    "mismatches": []
+  },
+  "proposedScope": [
+    "Round the remaining packed-key products before the final sum/subtraction in keyQuaternion.",
+    "Preserve native dot and squared-norm accumulation order, PC24 arithmetic, CRT acos product/sqrt/atan2, rounded weights, and one rounded reciprocal normalization in nativeSlerp.",
+    "Keep sine table construction, packed angle quantization, pose/frame selection, translation/group interpolation, quaternion-to-matrix construction, per-part overrides, geometry and camera untouched."
+  ],
+  "limits": [
+    "Equal-input components are exact only for the reported samples; no claim about all JavaScript engines or every transcendental input.",
+    "Whole-model pose still has other arithmetic boundaries outside this scope.",
+    "Observed current differences are small numerical differences; no rendered pixel or gameplay outcome change has been established."
+  ]
+}

@@ -1,0 +1,40 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 004076f0
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 FUN_004076f0(float *param_1,float *param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  float10 fVar3;
+  
+  fVar1 = *param_1;
+  fVar2 = *param_2;
+  if (fVar2 * fVar1 + param_2[1] * param_1[1] + param_2[2] * param_1[2] == _DAT_004c7084) {
+    return (float10)_DAT_004c7084;
+  }
+  fVar3 = (float10)FUN_004b3070();
+  fVar3 = fVar3 * (float10)_DAT_004c70b0;
+  if (fVar3 == (float10)_DAT_004c7084) {
+    return (float10)_DAT_004c7084;
+  }
+  if ((float10)_DAT_004c7084 < fVar3) {
+    if (fVar2 < fVar1) {
+      fVar3 = fVar3 + (float10)_DAT_004c70a8;
+    }
+    else {
+      fVar3 = (float10)_DAT_004c70a8 - fVar3;
+    }
+  }
+  if (fVar3 < (float10)_DAT_004c7084) {
+    if (fVar2 < fVar1) {
+      return ABS(fVar3 + (float10)_DAT_004c7094);
+    }
+    fVar3 = -fVar3;
+  }
+  return ABS(fVar3);
+}
+
+

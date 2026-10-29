@@ -1,0 +1,46 @@
+{
+  "scene": "level.11",
+  "scope": "Bounded prefix of the historical east corridor, ending after seal/Eskimo combat before the snowman projectile approach. Fresh both-cadence prediction and actual health/support inspection required. Stops on damage.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -500,
+    "maxObservationGapTicks": 32
+  },
+  "sections": {
+    "east-corridor-prefix": [
+      {
+        "kind": "walk",
+        "target": [
+          2980,
+          -2660
+        ],
+        "radius": 25,
+        "maxTicks": 900,
+        "attack": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          3280,
+          -2590
+        ],
+        "radius": 25,
+        "maxTicks": 1000,
+        "attack": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "reviewExpectations": {
+    "grounded": true,
+    "floorQueryFound": true
+  }
+}

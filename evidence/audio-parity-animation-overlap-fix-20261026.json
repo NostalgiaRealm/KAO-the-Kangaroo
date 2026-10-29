@@ -1,0 +1,91 @@
+{
+  "scope": "Confirmed original-instruction scheduler correction; before-build Level28 output metadata. Final-build browser recording is separate.",
+  "beforeEvidence": "evidence/audio-parity-animation-overlap-before-20261026.json",
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "finding": {
+    "scheduler": "45ada0/45af4b calls49f840(previous,0), which clears emitter+40 completion-link; it does not call49e950 or stop/release DirectSound.",
+    "position": "45ada0 first moves latest one-shot and loop handles. After a newer cue, old one-shot keeps that last position while new cue continues following the actor.",
+    "completion": "Only newest one-shot writes the shared actor completion flag. Old detached tails retain independent emitter and physical lifetime.",
+    "copyAttenuation": "Concurrent tails contribute to existing32-buffer same-sample copy count and spatial attenuation. No attenuation formula changed."
+  },
+  "focusedChecks": {
+    "nativeScenarios": 5,
+    "nativeSteps": 26,
+    "javascriptCommand": "node --test tests/animation-sound-overlap-native.test.js tests/sound-events.test.js",
+    "passed": 19,
+    "failed": 0,
+    "rawVolumeTolerance": 6e-08,
+    "replay": "Retains both tails and latest follow target with unique subsequent IDs."
+  },
+  "beforeLevel28": [
+    {
+      "runtime": "native",
+      "report": "evidence/reference/audio-sample32-level28-20261025-a/report.json",
+      "reportSha256": "54346d25bfea7f7d2f2bb3bf9a18d369376994dfc44a170b872f5092de02b732",
+      "phase": "stationary-baseline",
+      "physicalCopyHistogram": {
+        "4": 305,
+        "6": 85
+      }
+    },
+    {
+      "runtime": "native",
+      "report": "evidence/reference/audio-sample32-level28-20261025-a/report.json",
+      "reportSha256": "54346d25bfea7f7d2f2bb3bf9a18d369376994dfc44a170b872f5092de02b732",
+      "phase": "stationary-effects-only",
+      "physicalCopyHistogram": {
+        "4": 302,
+        "6": 88
+      }
+    },
+    {
+      "runtime": "browser",
+      "report": "evidence/browser/audio-parity-browser-level28-b9-a/report.json",
+      "reportSha256": "f3faa75d3dfca3bd79664710246f03f7eb455aedf4368010a662c2c32a882715",
+      "phase": "baseline-music1-effects1",
+      "physicalCopyHistogram": {
+        "0": 2,
+        "2": 166
+      }
+    },
+    {
+      "runtime": "browser",
+      "report": "evidence/browser/audio-parity-browser-level28-b9-a/report.json",
+      "reportSha256": "f3faa75d3dfca3bd79664710246f03f7eb455aedf4368010a662c2c32a882715",
+      "phase": "effects-only-stationary",
+      "physicalCopyHistogram": {
+        "2": 169
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "src/game/sound-events.js",
+      "sha256": "6629f3f31b7f433eb42c31853d2a4220f9cdc77cd852df3924d326ef8bcc9832"
+    },
+    {
+      "path": "tests/sound-events.test.js",
+      "sha256": "e697e39a97917fbf0568c85df28766127a546c53159d6c6a2436e71f8da35a9c"
+    },
+    {
+      "path": "tests/animation-sound-overlap-native.test.js",
+      "sha256": "34e835d07249c8dfd27e18f6b6b97d18baea42e6e571c78827f74a1c88ddaa29"
+    },
+    {
+      "path": "tools/native/emulate_animation_sound_overlap.py",
+      "sha256": "4491d04bf91eb5290213a02582b14cb7c60d3e0a6f6989f26be6396c26fc1e47"
+    },
+    {
+      "path": "evidence/native/animation-sound-overlap-emulated.json",
+      "sha256": "c01596743732c97f4fd36ffdc9b5bb1abbe63ab668e1922e0960437e04b27727"
+    },
+    {
+      "path": "docs/asset-formats.md",
+      "sha256": "1d5236808204a9c6142a86f203f948195297d3b178e8e9272682f30f235ccb52"
+    },
+    {
+      "path": "evidence/audio-parity-metadata-level28-b9-20261025.json",
+      "sha256": "deed6982460084629feb94b92e6d89febc054b77f24a2bd50aebe8b16251bdf0"
+    }
+  ]
+}

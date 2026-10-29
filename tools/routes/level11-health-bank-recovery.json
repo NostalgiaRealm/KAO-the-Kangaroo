@@ -1,0 +1,34 @@
+{
+  "scene": "level.11",
+  "scope": "Short natural hurt recovery then ordinary jump onto health bank; no state writes.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -500,
+    "maxObservationGapTicks": 32
+  },
+  "sections": {
+    "health-bank-recovery": [
+      {
+        "kind": "wait",
+        "ticks": 160
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7152,
+          -1140
+        ],
+        "radius": 20,
+        "maxTicks": 700,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

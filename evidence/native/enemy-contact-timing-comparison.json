@@ -1,0 +1,6500 @@
+{
+  "schema": 1,
+  "cases": 43,
+  "nativeUpdates": 47,
+  "comparisons": 94,
+  "exact": 94,
+  "mismatches": 0,
+  "scope": "Both Z conventions; actual stepActor contact/animation/lifecycle and damagePlayer, shipped ESKIMOS bounds. Movement, visibility and floor leaves controlled to match original fixture. Contact event snapshots observe before/after actual damage through the shared counter setter and contactSound callback.",
+  "sourceHashes": {
+    "src/game/enemies.js": "69aa3a4de2dd2e2b5d3603effe4694d6859e7f246c7df0faa98f4ea7468d3902",
+    "src/game/combat.js": "596952a8022b63f49a7f61cb03c9387e5741d6d447d0dbe1c596028e5bbfe1bc",
+    "src/game/pickups.js": "f8d39e75f439ae9cccde33a6538cd10da01a545b550036c4f39b4d8e36fa3b1d",
+    "src/game/enemy-particles.js": "b6c67dd33ed5a00c2144d1f6415075c844dc1aea7498ce2187594079650914c0",
+    "tools/compare_enemy_contact_timing.mjs": "f8c34658f371d0603d047ef8406d2aea4c70b73412bbe2fb676e8aaeda3dd69d"
+  },
+  "rows": [
+    {
+      "name": "ESKIMOS0-state1-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state5-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state5-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state255-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state255-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-small-scale",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.07500000298023224,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.125,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-attack-motion",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 1,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 1,
+        "motion": 0,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 0,
+            "frame": 1,
+            "scale": 1,
+            "bounds": [
+              -38.047542572021484,
+              1.1005581617355347,
+              -177.49264526367188,
+              33.001766204833984,
+              128.83822631835938,
+              31.725894927978516
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state1-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state1-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state5-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS2-state5-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS2-state6-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state6-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state255-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS2-state255-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS2-state6-small-scale",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.07500000298023224,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.125,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state6-attack-motion",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 1,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 1,
+        "motion": 0,
+        "hurtDirection": 1,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 0,
+            "frame": 1,
+            "scale": 1,
+            "bounds": [
+              -38.047542572021484,
+              1.1005581617355347,
+              -177.49264526367188,
+              33.001766204833984,
+              128.83822631835938,
+              31.725894927978516
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state1-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state1-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state5-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS3-state5-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS3-state6-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state6-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state255-accepted",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS3-state255-declined",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS3-state6-small-scale",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.07500000298023224,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.125,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state6-attack-motion",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 1,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 1,
+        "motion": 0,
+        "hurtDirection": 1,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 0,
+            "frame": 1,
+            "scale": 1,
+            "bounds": [
+              -38.047542572021484,
+              1.1005581617355347,
+              -177.49264526367188,
+              33.001766204833984,
+              128.83822631835938,
+              31.725894927978516
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-cooldown1-then-contact",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-cooldown1-then-contact",
+      "coordinateZ": 1,
+      "step": 1,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1001,
+        "tick": 1001,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-cooldown2-then-contact",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-cooldown2-then-contact",
+      "coordinateZ": 1,
+      "step": 1,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1001,
+        "tick": 1001,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-shared-cooldown",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 1,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-zero-power",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-outside",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-cooldown1-then-contact",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-cooldown1-then-contact",
+      "coordinateZ": 1,
+      "step": 1,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.8999999761581421,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1001,
+        "tick": 1001,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.949999988079071,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-cooldown2-then-contact",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-cooldown2-then-contact",
+      "coordinateZ": 1,
+      "step": 1,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.8999999761581421,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1001,
+        "tick": 1001,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.949999988079071,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-shared-cooldown",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 1,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-zero-power",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-outside",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-subtick1",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 0,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 0,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 0,
+            "scale": 1,
+            "bounds": [
+              -74.01704406738281,
+              -12.277722358703613,
+              -57.047607421875,
+              63.227901458740234,
+              133.9067840576172,
+              81.76180267333984
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-subtick2",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 0,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 0,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 0,
+            "scale": 1,
+            "bounds": [
+              -74.01704406738281,
+              -12.277722358703613,
+              -57.047607421875,
+              63.227901458740234,
+              133.9067840576172,
+              81.76180267333984
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-subtick3",
+      "coordinateZ": 1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 0,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 0,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 0,
+            "scale": 1,
+            "bounds": [
+              -74.01704406738281,
+              -12.277722358703613,
+              -57.047607421875,
+              63.227901458740234,
+              133.9067840576172,
+              81.76180267333984
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state5-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state5-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state255-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state255-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-small-scale",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.07500000298023224,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.125,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-attack-motion",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 1,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 1,
+        "motion": 0,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 0,
+            "frame": 1,
+            "scale": 1,
+            "bounds": [
+              -38.047542572021484,
+              1.1005581617355347,
+              -177.49264526367188,
+              33.001766204833984,
+              128.83822631835938,
+              31.725894927978516
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state1-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state1-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state5-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS2-state5-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS2-state6-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state6-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state255-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS2-state255-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS2-state6-small-scale",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.07500000298023224,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.125,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS2-state6-attack-motion",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 1,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 1,
+        "motion": 0,
+        "hurtDirection": 1,
+        "position": [
+          -3442.997314453125,
+          -271,
+          -2957.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -3442.997314453125,
+              -207,
+              -2957.17822265625
+            ],
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 34224,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 0,
+            "frame": 1,
+            "scale": 1,
+            "bounds": [
+              -38.047542572021484,
+              1.1005581617355347,
+              -177.49264526367188,
+              33.001766204833984,
+              128.83822631835938,
+              31.725894927978516
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state1-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state1-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state5-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS3-state5-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 5,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS3-state6-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state6-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            },
+            "result": 0,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 999
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state255-accepted",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS3-state255-declined",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 255,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 999,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS3-state6-small-scale",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.07500000298023224,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.125,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.125,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS3-state6-attack-motion",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 1,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 1,
+        "motion": 0,
+        "hurtDirection": 1,
+        "position": [
+          -949.4495239257812,
+          659,
+          -694.6182861328125
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -949.4495239257812,
+              723,
+              -694.6182861328125
+            ],
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 19656,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 1,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 0,
+            "frame": 1,
+            "scale": 1,
+            "bounds": [
+              -38.047542572021484,
+              1.1005581617355347,
+              -177.49264526367188,
+              33.001766204833984,
+              128.83822631835938,
+              31.725894927978516
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-cooldown1-then-contact",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-cooldown1-then-contact",
+      "coordinateZ": -1,
+      "step": 1,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1001,
+        "tick": 1001,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-cooldown2-then-contact",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-cooldown2-then-contact",
+      "coordinateZ": -1,
+      "step": 1,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1001,
+        "tick": 1001,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 1,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-shared-cooldown",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 1,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-zero-power",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state1-outside",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 1,
+        "scale": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-cooldown1-then-contact",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-cooldown1-then-contact",
+      "coordinateZ": -1,
+      "step": 1,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.8999999761581421,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1001,
+        "tick": 1001,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.949999988079071,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-cooldown2-then-contact",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-cooldown2-then-contact",
+      "coordinateZ": -1,
+      "step": 1,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.8999999761581421,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1001,
+        "tick": 1001,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 5,
+              "state": 6,
+              "scale": 0.949999988079071,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1001
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 0.949999988079071,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-shared-cooldown",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 1,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-zero-power",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": []
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-outside",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 5,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "contactTicks": 0,
+        "health": 100,
+        "lastDamageTick": 0,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 5,
+        "motion": 1,
+        "hurtDirection": 0,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 5,
+            "scale": 1,
+            "bounds": [
+              -71.7495346069336,
+              0.28563928604125977,
+              -91.265869140625,
+              70.2050552368164,
+              143.86624145507812,
+              63.77310562133789
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-subtick1",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 0,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 0,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 0,
+            "scale": 1,
+            "bounds": [
+              -74.01704406738281,
+              -12.277722358703613,
+              -57.047607421875,
+              63.227901458740234,
+              133.9067840576172,
+              81.76180267333984
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-subtick2",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 0,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 0,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 0,
+            "scale": 1,
+            "bounds": [
+              -74.01704406738281,
+              -12.277722358703613,
+              -57.047607421875,
+              63.227901458740234,
+              133.9067840576172,
+              81.76180267333984
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ESKIMOS0-state6-subtick3",
+      "coordinateZ": -1,
+      "step": 0,
+      "exact": true,
+      "differences": [],
+      "actual": {
+        "frame": 0,
+        "state": 6,
+        "scale": 0.949999988079071,
+        "cooldown": 98,
+        "contactCooldown": 48,
+        "contactTicks": 260,
+        "health": 80,
+        "lastDamageTick": 1000,
+        "tick": 1000,
+        "flags": 3,
+        "sourceFrame": 0,
+        "motion": 1,
+        "hurtDirection": 1,
+        "position": [
+          -2911.997314453125,
+          -1079,
+          -6074.17822265625
+        ],
+        "events": [
+          {
+            "type": "particle",
+            "classId": 8,
+            "position": [
+              -2911.997314453125,
+              -1015,
+              -6074.17822265625
+            ],
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 0,
+              "contactCooldown": 0,
+              "contactTicks": 0,
+              "health": 100,
+              "lastDamageTick": 0
+            }
+          },
+          {
+            "type": "damage",
+            "direction": 42416,
+            "power": 20,
+            "mode": 0,
+            "before": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 100,
+              "lastDamageTick": 0
+            },
+            "result": 1,
+            "after": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          },
+          {
+            "type": "contact-sound-check",
+            "at": {
+              "frame": 0,
+              "state": 6,
+              "scale": 1,
+              "cooldown": 100,
+              "contactCooldown": 50,
+              "contactTicks": 260,
+              "health": 80,
+              "lastDamageTick": 1000
+            }
+          }
+        ],
+        "boundsQueries": [
+          {
+            "motion": 1,
+            "frame": 0,
+            "scale": 1,
+            "bounds": [
+              -74.01704406738281,
+              -12.277722358703613,
+              -57.047607421875,
+              63.227901458740234,
+              133.9067840576172,
+              81.76180267333984
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

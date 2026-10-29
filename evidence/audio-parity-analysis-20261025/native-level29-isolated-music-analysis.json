@@ -1,0 +1,226 @@
+{
+  "scope": "Offline source-referenced audio analysis. Never launches a player or capture.\n\nInputs are an explicit JSON manifest; all paths are relative to that manifest.\nGain claims require accepted isolated-source windows. Mixed residuals include\nunmodelled effects, DSP, resampling and alignment error, not effects alone.\n",
+  "criteria": {
+    "gainToleranceDb": 0.5,
+    "minimumCorrelation": 0.9,
+    "minimumCompetingLagMargin": 0.05,
+    "coarseRate": 8000,
+    "fitRate": 48000,
+    "competingLagExclusionSeconds": 0.5,
+    "fineSearchSeconds": 0.006,
+    "windowSeconds": 2.0,
+    "scope": "Fixed before capture analysis. Only isolated-music/isolated-effect comparisons can satisfy gain parity; mixed-music fits are diagnostic. No unmatched mix RMS parity claim."
+  },
+  "manifestSha256": "7859804f7759a70d1ed7d3e53a5ee1685030b91ce9b90b9c7f9dac7c8c8e8a76",
+  "toolSha256": "a5370e44ab2dad9332367456c41e03f614df0d3cfd7d16306a2534aa04e40c88",
+  "inputs": {
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/reference/audio-sample32-level29-music-20261025-a/submenu-audio.wav": {
+      "sha256": "f347e2d5399a79fa90ba63167c6ce24af50fa604540dd4e8f1ef390cb4b0de4f",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 914400
+    },
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/public/assets/audio/waves.win/stracks/29.adp.wav": {
+      "sha256": "fc76be2c754479b9249064953b63add6286d69590342ae56e3d0b2b478566ff6",
+      "rate": 44100,
+      "channels": 2,
+      "frames": 2776140
+    }
+  },
+  "observations": [
+    {
+      "id": "native-level.29-music-only-stationary",
+      "kind": "isolated-music",
+      "capture": "../reference/audio-sample32-level29-music-20261025-a/submenu-audio.wav",
+      "source": "../../public/assets/audio/waves.win/stracks/29.adp.wav",
+      "sourceIdentityEvidence": {
+        "report": "../reference/audio-sample32-level29-music-20261025-a/report.json",
+        "phase": "stationary-music-only",
+        "scene": "level.29",
+        "basis": "prepared scene sound_track=29"
+      },
+      "settings": {
+        "musicVolume": 1.0,
+        "effectsVolume": 0.0
+      },
+      "windows": [
+        {
+          "captureStartSeconds": 9.39654998779297,
+          "sourceStartSeconds": 3.2945837585034,
+          "sourceDurationSeconds": 62.95102040816327,
+          "fitSeconds": 2.0,
+          "coarseCorrelation": 0.9977339780799135,
+          "strongestCompetingLagCorrelation": 0.810848466077053,
+          "peakMargin": 0.18688551200286052,
+          "alignmentAccepted": true,
+          "isolatedGainEligible": true,
+          "gain": 0.998837023027549,
+          "gainDb": -0.010107368092353072,
+          "channelGains": [
+            0.998046515620394,
+            0.9996311710923721
+          ],
+          "correlation": 0.9989172992681726,
+          "sourceRms": 0.16886958467729898,
+          "captureRms": 0.16885601376865272,
+          "residualRms": 0.007855397406106494,
+          "sourceDbfs": -15.448971294702591,
+          "captureDbfs": -15.449669349072149,
+          "residualDbfs": -42.09663678049203,
+          "residualToCaptureDb": -26.64696743141988,
+          "captureClippedFraction": 0.0,
+          "sourceBandPower": {
+            "0-250Hz": 0.023067821528068282,
+            "250-1000Hz": 0.004316186459882066,
+            "1000-4000Hz": 0.0010284871235391405,
+            "4000-12000Hz": 0.000409069736108594,
+            "12000-24000Hz": 9.843866719824406e-05
+          },
+          "captureBandPower": {
+            "0-250Hz": 0.023067281898651676,
+            "250-1000Hz": 0.004314499576752863,
+            "1000-4000Hz": 0.0010266587299162587,
+            "4000-12000Hz": 0.00040857475903219146,
+            "12000-24000Hz": 9.812897922004826e-05
+          },
+          "residualBandPower": {
+            "0-250Hz": 4.5727941467512636e-07,
+            "250-1000Hz": 1.7469281451718463e-06,
+            "1000-4000Hz": 4.902432871198121e-06,
+            "4000-12000Hz": 2.9171174305113558e-05,
+            "12000-24000Hz": 2.763848622250221e-05
+          },
+          "captureMinusSourceBandDb": {
+            "0-250Hz": -0.00010159642463455977,
+            "250-1000Hz": -0.001697672794139004,
+            "1000-4000Hz": -0.007727543710156289,
+            "4000-12000Hz": -0.005258173704768918,
+            "12000-24000Hz": -0.013684438285929015
+          }
+        },
+        {
+          "captureStartSeconds": 12.755115413665772,
+          "sourceStartSeconds": 6.6531666666666665,
+          "sourceDurationSeconds": 62.95102040816327,
+          "fitSeconds": 2.0,
+          "coarseCorrelation": 0.9945972700417475,
+          "strongestCompetingLagCorrelation": 0.7643606849421566,
+          "peakMargin": 0.23023658509959088,
+          "alignmentAccepted": true,
+          "isolatedGainEligible": true,
+          "gain": 0.9982060599080955,
+          "gainDb": -0.015595958949958114,
+          "channelGains": [
+            0.9972757657986985,
+            0.9992841288695767
+          ],
+          "correlation": 0.9983115193616683,
+          "sourceRms": 0.18216615944763195,
+          "captureRms": 0.1821469158114901,
+          "residualRms": 0.010580384739011425,
+          "sourceDbfs": -14.790645953425521,
+          "captureDbfs": -14.791563560348083,
+          "residualDbfs": -39.50997079159017,
+          "residualToCaptureDb": -24.718407231242082,
+          "captureClippedFraction": 0.0,
+          "sourceBandPower": {
+            "0-250Hz": 0.024801240680392213,
+            "250-1000Hz": 0.006153280859463352,
+            "1000-4000Hz": 0.0013822411990440109,
+            "4000-12000Hz": 0.0010611239843477545,
+            "12000-24000Hz": 0.00015832381519895067
+          },
+          "captureBandPower": {
+            "0-250Hz": 0.024800822863753454,
+            "250-1000Hz": 0.006150765791457665,
+            "1000-4000Hz": 0.0013798629292706183,
+            "4000-12000Hz": 0.0010598714217289397,
+            "12000-24000Hz": 0.00015775353242903964
+          },
+          "residualBandPower": {
+            "0-250Hz": 6.258887021039484e-07,
+            "250-1000Hz": 2.0766119064803167e-06,
+            "1000-4000Hz": 6.013099668734474e-06,
+            "4000-12000Hz": 6.735499867041316e-05,
+            "12000-24000Hz": 3.8378507021119185e-05
+          },
+          "captureMinusSourceBandDb": {
+            "0-250Hz": -7.316448054749011e-05,
+            "250-1000Hz": -0.0017754811935998668,
+            "1000-4000Hz": -0.007478861377629381,
+            "4000-12000Hz": -0.005129488685072922,
+            "12000-24000Hz": -0.015671539305500345
+          }
+        },
+        {
+          "captureStartSeconds": 16.113680839538574,
+          "sourceStartSeconds": 10.011729591836733,
+          "sourceDurationSeconds": 62.95102040816327,
+          "fitSeconds": 2.0,
+          "coarseCorrelation": 0.999876046721021,
+          "strongestCompetingLagCorrelation": 0.7218266211871672,
+          "peakMargin": 0.2780494255338538,
+          "alignmentAccepted": true,
+          "isolatedGainEligible": true,
+          "gain": 0.9984807986297629,
+          "gainDb": -0.013205649001693354,
+          "channelGains": [
+            0.9974529736647259,
+            0.9995420190667115
+          ],
+          "correlation": 0.9985758775220396,
+          "sourceRms": 0.1723571629212465,
+          "captureRms": 0.1723407520219895,
+          "residualRms": 0.009194369964000821,
+          "sourceDbfs": -15.271413264264254,
+          "captureDbfs": -15.27224032618564,
+          "residualDbfs": -40.72956050096495,
+          "residualToCaptureDb": -25.457320174779312,
+          "captureClippedFraction": 0.0,
+          "sourceBandPower": {
+            "0-250Hz": 0.021886450913152028,
+            "250-1000Hz": 0.006676721439541507,
+            "1000-4000Hz": 0.0011927951752146845,
+            "4000-12000Hz": 0.0005292226243770048,
+            "12000-24000Hz": 0.00013643718194678803
+          },
+          "captureBandPower": {
+            "0-250Hz": 0.02188603338333739,
+            "250-1000Hz": 0.0066745182914639736,
+            "1000-4000Hz": 0.0011907159932601405,
+            "4000-12000Hz": 0.0005285574432161372,
+            "12000-24000Hz": 0.0001360198844814438
+          },
+          "residualBandPower": {
+            "0-250Hz": 4.94095447715662e-07,
+            "250-1000Hz": 2.313028100344375e-06,
+            "1000-4000Hz": 5.6986312728863e-06,
+            "4000-12000Hz": 3.843263815406526e-05,
+            "12000-24000Hz": 3.82251642121793e-05
+          },
+          "captureMinusSourceBandDb": {
+            "0-250Hz": -8.285154358853666e-05,
+            "250-1000Hz": -0.0014332977024618435,
+            "1000-4000Hz": -0.007576868031597645,
+            "4000-12000Hz": -0.005462090931013876,
+            "12000-24000Hz": -0.013303389821995786
+          }
+        }
+      ],
+      "acceptedFitCount": 3,
+      "medianFittedGainDb": -0.013205649001693354,
+      "eligibleWindowCount": 3,
+      "medianGainDb": -0.013205649001693354,
+      "gainRangeDb": 0.005488590857605042
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Wall-clock capture origin is approximate; waveform alignment does not measure absolute output latency.",
+    "Mixed residual includes effects, DSP, source decoding, resampling, drift and alignment error.",
+    "No pass can be inferred from unmatched total mix RMS.",
+    "Correlation can be ambiguous for repeated music or periodic effects; rejected/ambiguous windows remain reported.",
+    "Capture chain gain must be matched or independently calibrated before attributing gain differences to the game."
+  ],
+  "executedToolSnapshot": "evidence/audio-parity-analysis-20261025/native-level29-isolated-music-analysis.tool.py"
+}

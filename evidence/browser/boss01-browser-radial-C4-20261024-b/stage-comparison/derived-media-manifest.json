@@ -1,0 +1,31 @@
+{
+  "scope": "Derived viewing copy; PNG timestamp intervals retained as VFR with millisecond Matroska timing. Audio trimmed by first PNG epoch minus Pulse start epoch, 0.051964seconds. This timestamp alignment does not correct or measure physical output, monitor or display latency. Raw frames, PCM and journals remain authoritative.",
+  "command": "ffmpeg -v warning -n -threads 2 -safe 0 -f concat -i frames.ffconcat -ss 0.051964 -i ../audio.wav -map 0:v -map 1:a -c:v ffv1 -level 3 -threads 2 -fps_mode vfr -c:a pcm_s16le -t 5.998401 browser-av.mkv",
+  "files": [
+    {
+      "path": "evidence/browser/boss01-browser-radial-C4-20261024-b/stage-comparison/browser-av.mkv",
+      "bytes": 87237878,
+      "sha256": "278b01c053a83af90e5c5e5ee8d5a79a20e6d0a492968ae57878b95b91bde226"
+    },
+    {
+      "path": "evidence/browser/boss01-browser-radial-C4-20261024-b/stage-comparison/frames.ffconcat",
+      "bytes": 26966,
+      "sha256": "f6fde42e8ef8e7cd3e2da3f57caf22c5385531d2029611dbf6bd1d3912259096"
+    },
+    {
+      "path": "evidence/browser/boss01-browser-radial-C4-20261024-b/stage-comparison/mux.log",
+      "bytes": 69,
+      "sha256": "7cda3e0f9457dfaa4ce005983f07bce95e18930b76209a1aac663b549ab2e122"
+    },
+    {
+      "path": "evidence/browser/boss01-browser-radial-C4-20261024-b/stage-comparison/stages.png",
+      "bytes": 2845467,
+      "sha256": "f08d07a8989dc18a6733c43f5a071b073e7e703d2e36e475c6bf537dbcaac444"
+    },
+    {
+      "path": "evidence/browser/boss01-browser-radial-C4-20261024-b/stage-comparison/comparison.json",
+      "bytes": 84316,
+      "sha256": "a35fb06a8d2b0a7b9a335b352886148efc6bb85671921ba9104ef7af369d201d"
+    }
+  ]
+}

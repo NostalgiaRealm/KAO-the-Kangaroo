@@ -1,0 +1,13 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 004173d0
+
+void FUN_004173d0(int param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4)
+
+{
+  *(undefined1 *)(param_1 + 0xa6) = param_2;
+  *(undefined1 *)(param_1 + 0xa5) = param_3;
+  *(undefined1 *)(param_1 + 0xa4) = param_4;
+  return;
+}
+
+

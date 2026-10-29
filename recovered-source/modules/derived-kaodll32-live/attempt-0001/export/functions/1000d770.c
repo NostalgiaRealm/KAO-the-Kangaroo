@@ -1,0 +1,24 @@
+/* Module: derived-kaodll32-live; SHA256: 92d86539b13d652aad8cee46973008d7715f5e852010a7c49cef78aa1f2e7ece
+ * Function: 1000d770 __FF_MSGBANNER
+ * Signature and identifiers may be inferred. Body: 1000d770-1000d7ac
+ * Decompiler message: 
+ */
+
+/* Library Function - Single Match
+    __FF_MSGBANNER
+   
+   Library: Visual Studio 1998 Release */
+
+void __cdecl __FF_MSGBANNER(void)
+
+{
+  if ((DAT_100168b8 == 1) || ((DAT_100168b8 == 0 && (DAT_100168bc == 1)))) {
+    FUN_1000d7b0(0xfc);
+    if (DAT_10017230 != (code *)0x0) {
+      (*DAT_10017230)();
+    }
+    FUN_1000d7b0(0xff);
+  }
+  return;
+}
+

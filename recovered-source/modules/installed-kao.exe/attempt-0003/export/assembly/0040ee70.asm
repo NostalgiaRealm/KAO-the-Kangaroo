@@ -1,0 +1,8 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0040ee70 reviewed_ilt_target_0040ee70
+0040ee70	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+0040ee74	50	PUSH EAX
+0040ee75	6814de4c00	PUSH 0x4cde14
+0040ee7a	e86533ffff	CALL 0x004021e4
+0040ee7f	83c408	ADD ESP,0x8
+0040ee82	c3	RET

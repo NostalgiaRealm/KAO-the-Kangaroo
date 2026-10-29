@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "status": "Prospective bounded extension design only. No extended search, native/player execution, product edits or gameplay run performed.",
+  "question": "Can authored ordinary jump/landing, punch or tail interruptions, or retained shared footprint latches, defeat the3-emission bound established only for cold-entry grounded six-direction motion?",
+  "priorResult": {
+    "path": "evidence/native/footprint-legal-motion-search-b-20261026.json",
+    "states": 60645,
+    "edges": 1665093,
+    "maxConsecutiveEmissions": 3,
+    "qualification": "Complete only for uninterrupted grounded/material0 six-direction motion with zero-latch enter0/1 entry. Not arbitrary late activation/reset history."
+  },
+  "selectedPaths": [
+    {
+      "path": "Level11 ordinary jump+punch",
+      "evidence": "tools/routes/level11-course3-first-coins-recovered.json contains attack+jump and later attack walks. Actual first-coins-continuous receipt is retained; this design does not rerun it. observed_route_controller maps attack to ControlLeft and jump to Space."
+    },
+    {
+      "path": "Level11 later jump+punch",
+      "evidence": "course3-east-corridor-crossing-hop route and linked actual receipt retain two ordinary jumps, second with attack; no future traversal requested."
+    },
+    {
+      "path": "Tail",
+      "evidence": "The same shipped anim3.def selects FIRE2 from all ordinary movement states and returns via fire2m/fire2e, including the distinct run frame1 return. This is a supplied ordinary control path, not a claim of a retained live tail input."
+    },
+    {
+      "path": "Level6 late controller creation",
+      "evidence": "zone_krata rule ends in p_feet.vOn(); the only Level6 controller starts Active0.0048ddc0 creates an empty handle list but does not reset the shared previous-animation/foot-frame globals."
+    }
+  ],
+  "minimalExtension": {
+    "keep": "Actual model counts, ordered rules, source-before-target per-motion trigger priority, one shared previousFootFrame, and the4phase prior-draw quotient from the reviewed first search.",
+    "addMotions": {
+      "jmp1": 2,
+      "jmp2": 10,
+      "jmp3": 4,
+      "jmp4": 13,
+      "fire1m": 15,
+      "fire1e": 1,
+      "fire2m": 19,
+      "fire2e": 1,
+      "fly": 9,
+      "splash": 71
+    },
+    "effectiveControls": "The prior27 directional outcomes times all8 effective JUMP/FIRE1/FIRE2 combinations =216. Opposite directions cancel. STOP derives from absence of all effective action flags; NONE remains set. Actual held-control/attack-admission/jump-timeout evolution is overapproximated, not claimed to be replayed. Any enabled effective action can be represented by a corresponding held key; suppression is represented by its absent combination.",
+    "groundEventAlphabet": {
+      "ONGND": [
+        false,
+        true
+      ],
+      "GNDXX": [
+        false,
+        true
+      ],
+      "NOGND": [
+        false,
+        true
+      ],
+      "ANIMBREAK": [
+        false,
+        true
+      ],
+      "exclusiveNoGroundThreshold": [
+        "none",
+        "NOGND1",
+        "NOGND2",
+        "NOGND3"
+      ],
+      "size": 64,
+      "meaning": "Independent event predicates deliberately overapproximate physical floor/latch histories. No invented geometry, impulses or timing is implied. GNDLO/GNDHI collapse to their unionGNDXX because no selected rule uses them separately. NoGround thresholds remain mutually exclusive as in source. ANIM0 remains set; ICE/GORIL and other material/power flags remain false."
+    },
+    "idleBlocking": "At an actual source wrap with idleCount>=0, allow original idle-blocked or unblocked branch. This overapproximates look/vertical admission; it does not add a frame hold. Keep idle selection only at the original admission point and all5 authored choices/delays4..7.",
+    "physicalMeaning": "This is a negative-screen overapproximation. A complete negative result covers the chosen original control/graph branches even if some admitted event combinations are physically impossible. Every positive trace remains a candidate until real NativePlayer sampler/collision and original-chain replay.",
+    "excluded": "Hurt/lava/death/turn180/glove/speedup/ice/vehicle/push/ledge/scripted animation, disabled player or frozen draw, resets during a streak, and foreign-pool allocation remain separate."
+  },
+  "seedAndAlgorithm": {
+    "phaseA": "First build animation-only reachability from authored enter0/1 and all4 legal initial idle delays under the enlarged predicate alphabet. No arbitrary source/target frame seed. Retain ordered immediate rule chaining; never discard fly/splash or any unexpected exit. An unexpected selected exit halts with an explicit unsupported boundary.",
+    "phaseB": "At each phaseA reachable animation snapshot, start a separate emitting-only walk with streak0 and the full shared-latch quotient: previousAnimation inside5..7 or outside; previousFootFrame0,7,9,11,or OTHER. This deliberately overapproximates retained cross-level/late-activation history; it is not a real reset of those globals. Stop each walk at renewal. Retain predecessor labels for any26-emission candidate.",
+    "whyLateActivationIsCovered": "Any newly activated controller in this animation language reads one of these reachable prior snapshots and some latch quotient. It starts with zero retained child handles; the search only screens whether a subsequent long nonrenewal stretch can occur. No existing stale handles are assumed.",
+    "equivalenceReduction": "Group effective control/event combinations only when they match the same authored rule-condition vector, and group equal successor states while retaining all original combination multiplicities plus one witness label. This preserves all source rule choices and avoids spending the edge budget on irrelevant combinations.",
+    "hardBounds": {
+      "totalDiscoveredStates": 100000,
+      "uniqueSuccessorEdges": 3000000,
+      "wallSeconds": 90,
+      "currentRssMiB": 512,
+      "perWalkGoal": 26
+    },
+    "capPolicy": "Report incomplete separately for each phase; no universal negative conclusion if either phase truncates. Use current-process VmRSS, not inherited ru_maxrss."
+  },
+  "upperBoundAssessment": [
+    "Max3 from the prior subset cannot simply be extended to all motions. A non-footprint source may retain a footprint target during blending, and departure from source5..7 emits two before renewal.",
+    "A genuine non-emitting visit resets the run and renews retained children. This is a useful cut, but whether every excluded path reaches it must be checked, not assumed.",
+    "Frozen identical snapshots can alternate different eligible source/target trigger values through the shared latch; the one-graph-advance-per-particle-visit premise is therefore material."
+  ],
+  "parallelFreezeGateReview": {
+    "owner": "campaign_reference",
+    "status": "Separate read-only source gate inventory; no frozen-draw branch added to this proposed graph.",
+    "example": "A repeated sourceRun/frame7,targetBack/frame0 snapshot can emit7 then0 then7 through the literal controller loop. This is conditional algebra only; a selected dispatcher freeze permitting41/40 to keep updating is not yet established.",
+    "sources": "4485b0 dispatches477610 before its4daacc player gate;46a7b0 earlyreturns at55b07c==0. Reference owns exact writers/selectors and skipped graph/draw paths, plus suspension/scene-lifecycle adjudication."
+  },
+  "nextOnlyIfPositive": [
+    "Retain the complete control/event/latch witness and identify every overapproximate choice.",
+    "Replay only that candidate through the actual player/input/floor path, then separately designed original graph/draw/controller/pool probe if still admitted.",
+    "Do not claim stale-slot aliasing until a retained child actually expires, the slot is reused by a selected foreign producer, and subsequent renewal reads that same live slot."
+  ],
+  "newSelectedOrExitRules": [
+    {
+      "line": 17,
+      "source": "stop,     all, jmp1,    0,  0, ONGND&JUMP        , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 23,
+      "source": "stop,     all, fire1m,  0,  0, FIRE1             , 1,0.4,1,1 ,  1, 1"
+    },
+    {
+      "line": 24,
+      "source": "stop,     all, fire2m,  0,  0, FIRE2             , 1,0.4,1,1 ,  1, 1"
+    },
+    {
+      "line": 27,
+      "source": "stop,     all, jmp4,    0,  0, !GNDXX&!FORW      , 1,1,1,1   ,  1, 1"
+    },
+    {
+      "line": 33,
+      "source": "fire1m,   end, fire1e,  0,  0, NOGND             , 1,1,1,1   ,  1, 1"
+    },
+    {
+      "line": 34,
+      "source": "fire1m,   end, back,    0,  0, BACK              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 35,
+      "source": "fire1m,   end, run,     0,  0, FORW              , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 36,
+      "source": "fire1m,   end, trnr,    0,  0, TRNR              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 37,
+      "source": "fire1m,   end, trnl,    0,  0, TRNL              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 38,
+      "source": "fire1m,   end, strr,    0,  0, STRR              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 39,
+      "source": "fire1m,   end, strl,    0,  0, STRL              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 40,
+      "source": "fire1m,   end, fire1e,  0,  0, NONE              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 42,
+      "source": "fire1e,   all, run,     0,  0, GNDXX&FORW        , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 43,
+      "source": "fire1e,   all, stop,    0,  0, GNDXX             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 44,
+      "source": "fire1e,   all, jmp4,    0,  0, !GNDXX            , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 46,
+      "source": "fire2m,   end, fire2e,  0,  0, NOGND             , 1,1,1,1   ,  1, 1"
+    },
+    {
+      "line": 47,
+      "source": "fire2m,   end, back,    0,  0, BACK              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 48,
+      "source": "fire2m,   end, run,     1,  0, FORW              , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 49,
+      "source": "fire2m,   end, trnr,    0,  0, TRNR              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 50,
+      "source": "fire2m,   end, trnl,    0,  0, TRNL              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 51,
+      "source": "fire2m,   end, strr,    0,  0, STRR              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 52,
+      "source": "fire2m,   end, strl,    0,  0, STRL              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 53,
+      "source": "fire2m,   end, fire2e,  0,  0, NONE              , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 55,
+      "source": "fire2e,   all, run,     0,  0, GNDXX&FORW        , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 56,
+      "source": "fire2e,   all, stop,    0,  0, GNDXX             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 57,
+      "source": "fire2e,   all, jmp4,    0,  0, !GNDXX            , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 70,
+      "source": "fire3e,   all, jmp4,    0,  0, !GNDXX            , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 73,
+      "source": "run,      all, jmp1,    0,  0, ONGND&JUMP        , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 74,
+      "source": "run,      all, fire1m,  0,  0, FIRE1             , 1,0.4,1,1 ,  1, 1"
+    },
+    {
+      "line": 75,
+      "source": "run,      all, fire2m,  0,  0, FIRE2             , 1,0.4,1,1 ,  1, 1"
+    },
+    {
+      "line": 88,
+      "source": "back,     all, fire1m,  0,  0, FIRE1             , 1,0,0.4,1 ,  1, 1"
+    },
+    {
+      "line": 89,
+      "source": "back,     all, fire2m,  0,  0, FIRE2             , 1,0,0.4,1 ,  1, 1"
+    },
+    {
+      "line": 91,
+      "source": "back,     all, jmp1,    0,  0, ONGND&JUMP        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 98,
+      "source": "strr,     all, fire1m,  0,  0, FIRE1             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 99,
+      "source": "strr,     all, fire2m,  0,  0, FIRE2             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 101,
+      "source": "strr,     all, jmp1,    0,  0, ONGND&JUMP        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 106,
+      "source": "strl,     all, fire1m,  0,  0, FIRE1             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 107,
+      "source": "strl,     all, fire2m,  0,  0, FIRE2             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 108,
+      "source": "strl,     all, jmp1,    0,  0, ONGND&JUMP        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 113,
+      "source": "trnr,     all, fire1m,  0,  0, FIRE1             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 114,
+      "source": "trnr,     all, fire2m,  0,  0, FIRE2             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 116,
+      "source": "trnr,     all, jmp1,    0,  0, ONGND&JUMP        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 121,
+      "source": "trnl,     all, fire1m,  0,  0, FIRE1             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 122,
+      "source": "trnl,     all, fire2m,  0,  0, FIRE2             , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 124,
+      "source": "trnl,     all, jmp1,    0,  0, ONGND&JUMP        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 126,
+      "source": "jmp1,     end, jmp2,    0,  0, NONE              , 2,1,1,1   ,  1, 0"
+    },
+    {
+      "line": 127,
+      "source": "jmp2,     end, jmp3,    0,  0, NONE              , 2,1,1,1   ,  1, 0"
+    },
+    {
+      "line": 128,
+      "source": "jmp2,     all, jmp3,    0,  0, !JUMP             , 2,1,1,1   ,  1, 0"
+    },
+    {
+      "line": 129,
+      "source": "jmp2,     all, jmp3,    0,  0, ANIMBREAK         , 2,1,1,1   ,  1, 0"
+    },
+    {
+      "line": 130,
+      "source": "jmp2,     all, fire1m,  0,  0, FIRE1             , 2,0.4,1,1 ,0.4, 1"
+    },
+    {
+      "line": 131,
+      "source": "jmp2,     all, fire2m,  0,  0, FIRE2             , 2,0.4,1,1 ,0.4, 1"
+    },
+    {
+      "line": 132,
+      "source": "jmp2,     all, fire3m,  0,  0, FIRE3             , 0,0,0,0   ,  0, 0"
+    },
+    {
+      "line": 133,
+      "source": "jmp3,     end, jmp4,    0,  0, NONE              , 2,1,1,1   ,  1, 1"
+    },
+    {
+      "line": 135,
+      "source": "jmp4,     all, run,     0,  0, GNDXX&FORW        , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 136,
+      "source": "jmp4,     all, stop,    0,  0, GNDXX             , 0,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 137,
+      "source": "jmp4,     all, fly,     0,  0, NOGND1            , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 138,
+      "source": "jmp4,     all, fly,     0,  0, NOGND2            , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 139,
+      "source": "jmp4,     all, fly,     0,  0, NOGND3            , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 141,
+      "source": "fly,      all, splash,  0,  0, GNDXX             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 143,
+      "source": "splash,    30, stop,    0, 10, NONE              , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 146,
+      "source": "jmp4,     all, run,     0,  0, GNDXX&FORW        , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 147,
+      "source": "jmp4,     all, stop,    0,  0, GNDXX             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 149,
+      "source": "jmp4,     all, fire1m,  0,  0, FIRE1             , 1,0.4,1,1 ,  1, 1"
+    },
+    {
+      "line": 150,
+      "source": "jmp4,     all, fire2m,  0,  0, FIRE2             , 1,0.4,1,1 ,  1, 1"
+    },
+    {
+      "line": 151,
+      "source": "jmp4,     all, fire3m,  0,  0, FIRE3             , 0,0,0,0   ,  0, 0"
+    },
+    {
+      "line": 155,
+      "source": "jmp1,     all, ice,     0,  0, ICE&GNDXX         , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 156,
+      "source": "jmp2,     all, ice,     0,  0, ICE&GNDXX         , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 157,
+      "source": "jmp3,     all, ice,     0,  0, ICE&GNDXX         , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 158,
+      "source": "jmp4,     all, ice,     0,  0, ICE&GNDXX         , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 160,
+      "source": "fire1m,   all, ice,     0,  5, ICE&GNDXX         , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 161,
+      "source": "fire1e,   all, ice,     0,  5, ICE&GNDXX         , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 162,
+      "source": "fire2m,   all, ice,     0,  5, ICE&GNDXX         , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 163,
+      "source": "fire2e,   all, ice,     0,  5, ICE&GNDXX         , 1,0,0,1   ,  1, 1"
+    },
+    {
+      "line": 174,
+      "source": "fallfrnt, end, jmp1,    0,  2, ONGND&JUMP        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 180,
+      "source": "fallfrnt, end, fire1m,  0,  3, FIRE1             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 181,
+      "source": "fallfrnt, end, fire2m,  0,  3, FIRE2             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 187,
+      "source": "fallback, end, jmp1,    0,  2, ONGND&JUMP        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 193,
+      "source": "fallback, end, fire1m,  0,  3, FIRE1             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 194,
+      "source": "fallback, end, fire2m,  0,  3, FIRE2             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 202,
+      "source": "hang,     all, jmp4,    0,  0, BACK              , 1,0,0,1   ,  1, 0"
+    },
+    {
+      "line": 203,
+      "source": "hang,     all, jmp4,    0,  0, EDGEBREAK         , 1,0,0,1   ,  1, 0"
+    },
+    {
+      "line": 210,
+      "source": "gforw,    all, jmp3,    0,  7, !GORIL            , 1,0,0,1   ,  0, 1"
+    },
+    {
+      "line": 211,
+      "source": "gstop,    all, jmp3,    0,  7, !GORIL            , 1,0,0,1   ,  0, 1"
+    },
+    {
+      "line": 212,
+      "source": "gtrnx,    all, jmp3,    0,  7, !GORIL            , 1,0,0,1   ,  0, 1"
+    },
+    {
+      "line": 214,
+      "source": "gforw,    all, jmp3,    0,  7, BACK              , 1,0,0,1   ,  0, 1"
+    },
+    {
+      "line": 215,
+      "source": "gstop,    all, jmp3,    0,  7, BACK              , 1,0,0,1   ,  0, 1"
+    },
+    {
+      "line": 216,
+      "source": "gtrnx,    all, jmp3,    0,  7, BACK              , 1,0,0,1   ,  0, 1"
+    },
+    {
+      "line": 219,
+      "source": "jmp1,     all, gforw,   0,  7, FORW&GORIL        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 220,
+      "source": "jmp2,     all, gforw,   0,  7, FORW&GORIL        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 221,
+      "source": "jmp3,     all, gforw,   0,  7, FORW&GORIL        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 222,
+      "source": "jmp4,     all, gforw,   0,  7, FORW&GORIL        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 223,
+      "source": "fire1m,   all, gforw,   0,  7, FORW&GORIL        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 224,
+      "source": "fire2m,   all, gforw,   0,  7, FORW&GORIL        , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 227,
+      "source": "jmp1,     all, gstop,   0,  7, GORIL             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 228,
+      "source": "jmp2,     all, gstop,   0,  7, GORIL             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 229,
+      "source": "jmp3,     all, gstop,   0,  7, GORIL             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 230,
+      "source": "jmp4,     all, gstop,   0,  7, GORIL             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 231,
+      "source": "fire1m,   all, gstop,   0,  7, GORIL             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 232,
+      "source": "fire2m,   all, gstop,   0,  7, GORIL             , 0,0,0,0   ,  1, 1"
+    },
+    {
+      "line": 243,
+      "source": "lavajump, end, jmp4,    0,  0, NONE              , 1,1,1,1   ,  1, 1"
+    }
+  ],
+  "inputs": {
+    "evidence/native/footprint-legal-motion-search-design-20261026.json": "8aa64089c90ece0d26fc145b820d321d282452c6e34da1d454086c737d3d1aff",
+    "evidence/native/footprint-legal-motion-search-b-20261026.json": "e239bc572c493d0a043658b0712e4ee7f2e8f86245564d2eda3cc6127de42ce6",
+    "evidence/native/footprint-legal-motion-independent-review-20261026.json": "d9ce8519f8a1f3de0e3dddd27257bbdc7e11b78d58db37dc518596194b7c88ae",
+    "evidence/native/footprint-lifetime-selection-20261026.json": "9f577413339624c2145f52da8959831ab00821ff788428224e70f29824e13ba9",
+    "tools/native/review_footprint_legal_motion.py": "0345da2586bd4695758c3c423eb8ad4472f4ea7e7aa290dccaf6007c68542e68",
+    "src/game/player.js": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca",
+    "src/game/player-input-state.js": "00eb05d942394f5ab5dfd7215b025a5a8b1472dd421dff1c92d537ca1c5db820",
+    "src/game/player-particles.js": "744d1230e0e4c65fcb56b39506ad2307f4e5a6d4a182682efe38cefc1b69b0ca",
+    "src/game/particle-scheduler.js": "f722890d5501808635c5068a1e8f4dda4ff4fb793184a8b38e22cc6484fbc36b",
+    "public/assets/text/charact/denis.win/anim3.def": "5449d3a06969183946308cf0181ac7911735486671266d12f1a4071d56fd5476",
+    "public/assets/models/charact/denis.win/output.bin.json": "e82e68e34c582143cca33ddcc4e86393e4ba1e3e3da3f66714499b60929e84de",
+    "public/assets/text/world/level.06/prog_run.def": "9dc2d4946574195f43193b897ae7baf07c3a5e8ab73c2056d191014e2cacb06c",
+    "public/assets/text/world/level.06/particle.def": "401972237dbe7f553a3411409d867995b7e38da43670acccef44b3c7c4185844",
+    "public/assets/text/world/level.11/particle.def": "35441df667b63734df2792859db1914ae0c066d1f77a767e33af99f11a47f770",
+    "tools/routes/level11-course3-first-coins-recovered.json": "0dc9dd8fb11fec9141deb1bc6c4c1cdaf640c68c92a55acb2a2e6789f6f0cb97",
+    "tools/routes/level11-course3-east-corridor-crossing-hop.json": "ca2bc2425ab8141a16ec65390e0b49f89216919dc9a73af096694bb951bcf5cd",
+    "tools/observed_route_controller.mjs": "a450efd8033b2fb380d4e333c0334801188f647c97f0c0aab4471fe36bde2d83",
+    "evidence/browser/earned-level11-course3-latest-first-coins-recovered-first-coins-continuous.json": "5b46f1d4db959dae4dc864d497a0e8afaca11c7b64fe26867137bcedc79d5cb8",
+    "evidence/browser/earned-level11-course3-latest-east-corridor-prefix-east-corridor-crossing-hop-linked-receipt.json": "5bcc8436c2799d281fe877c2be3f7c6b24b885298f6c25cd764918947e044adf",
+    "docs/native-player-phase.md": "6bfbc594b671f76e0b0c3f325e9f98e10d9e6d9d04deec0297485d580f127055",
+    "docs/native-player-jump-input.md": "53f4bed30a47cdd0fe04c54e970a0b9160946caf8fd517c96102fa8e56a1f179",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00464b90.c": "cb0e8110d3e84311b147b5b8acd534e432b318ca6a99e35c5c134f93ace14fba",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00464b90.asm": "79d8be426f614b5a301492f0181864d179be607f9ff8f1221fbe254db5c16034",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004695f0.c": "66b18487fffcd8f7977b6a08b23c39a79541bb510b328e8fa05615ee6a08708a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004695f0.asm": "19ee9fb0f07d63aec6fc338dea719cab2330eb1c97553e4766ca5910a6dcd0ab",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048d6b0.c": "4b66d1234d9202cf926b9da96e6bd00e742747649b491e91f6420841ca24fa41",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0048d6b0.asm": "c8f04e9e451cf18fe267cd29127b21170f3b1877c2f8b49ee5259c4e929ab2d7",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048ddc0.c": "d0652c7372ac2c9f422f2f33dd12732b1bdcf1bd23e101ae19e270d9f2f3321b",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0048ddc0.asm": "d798fc17cadbea2f21af96e9563bcda232e6887f50b50f53cd3d9f37c5176f1b",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0045d6f0.c": "ed88b38511fdec33998836556eb866c13dfa7e36e2df520b0be6d1a33282a5c0",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0045d6f0.asm": "6a38070e094642107adcaed062bfc2dda8b8fb9dd671faf2c194c019dd43134d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0045f4b0.c": "ae97f0cc30793ed7f5e85041862b5756b196540db5b934061ece5ec1b09d3a37",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0045f4b0.asm": "4241386959d8525d729f9d5ff2324abbaf9c2e31addd23949e6d4186764aafae"
+  }
+}

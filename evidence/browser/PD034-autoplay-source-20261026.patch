@@ -1,0 +1,301 @@
+--- before/src/audio.js
++++ after/src/audio.js
+@@ -73,6 +73,10 @@
+   presentNative(){
+     if(!this.nativeRuntime)return Promise.resolve();
+     this.collectNativeHistory();
++    if(!this.audioUnlocked&&this.context?.state==='suspended'){
++      this.compactBeforeUnlock();return Promise.resolve();
++    }
++    if(this.context?.state==='running')this.markAudioUnlocked();
+     const pending=[];
+     for(const [id,history]of this.nativeHistories){
+       const voice=this.voices.get(id);
+@@ -140,9 +144,41 @@
+     // above; surviving native orphans must not remain permanently stopped.
+     runtime.resumeBuffers();this.gameplayPaused=false;this.pausedMusicPreview=false;
+   }
+-  // Leave sampleRate unspecified: use the browser/device rate. The reference
+-  // install's mixer setting only informs native pitch arithmetic, not output.
+-  async unlock() { this.context ||= new AudioContext(); if (this.context.state === 'suspended') await this.context.resume(); }
++  /** Before browser permission, advance native audio normally but present only
++   * its current live phase when permission arrives. Never replay an intro's
++   * expired cues in a burst. Once unlocked, catch-up remains lossless. */
++  compactBeforeUnlock(){
++    this.startupHistoryBlocked=true;this.nativeAudioOrigin=null;
++    for(const [id,history]of this.nativeHistories??[]){
++      const physical=this.nativeRuntime.physical.get(id),current=this.nativeRuntime.describeVoice(id);
++      if(!current||this.nativeRuntime.pool.voices[physical.physicalSlot]?.paused){this.nativeHistories.delete(id);continue;}
++      history.descriptor={...current,type:'play'};history.updates=[];history.stopTick=null;
++    }
++  }
++  markAudioUnlocked(){
++    if(this.audioUnlocked)return;
++    if(this.startupHistoryBlocked){this.collectNativeHistory();this.compactBeforeUnlock();}
++    this.audioUnlocked=true;
++  }
++  // Leave sampleRate unspecified: use the browser/device rate. Creating a
++  // suspended context permits decoding without waiting for user activation.
++  ensureContext(){
++    this.context ||= new AudioContext();
++    if(this.context.state==='running')this.markAudioUnlocked();
++    else if(this.context.state==='suspended'&&!this.audioUnlocked)this.startupHistoryBlocked=true;
++    return this.context;
++  }
++  async unlock(){
++    const context=this.ensureContext();
++    // Invoke both APIs in the trusted event, before either promise is awaited.
++    const resumed=context.state==='suspended'?context.resume():Promise.resolve();
++    const music=this.track&&!this.outputPaused&&(!this.gameplayPaused||this.pausedMusicPreview)?this.playCurrentMusic():Promise.resolve();
++    await Promise.all([Promise.resolve(resumed).then(()=>{
++      this.markAudioUnlocked();
++      // Focus may have been lost while the browser was granting permission.
++      if(this.outputPaused)return context.suspend();
++    }),music]);
++  }
+   volumes(settings) { this.settings = settings; this.music.volume = settings.masterVolume * (settings.musicVolume===0?0:nativeMusicGain(settings.musicVolume)); this.spatial(this.listener); }
+   async playMusic(url,{start=true}={}) {
+     this.musicGeneration++;
+@@ -150,16 +186,17 @@
+     if (url !== this.track) { this.music.pause(); this.music.src = assetURL(url); this.track = url; }
+     this.volumes(this.settings); if(start)await this.playCurrentMusic();
+   }
+-  async playCurrentMusic(){const generation=this.musicGeneration;try{await this.music.play();}catch(error){
++  async playCurrentMusic(){const generation=this.musicGeneration;try{await this.music.play();if(generation===this.musicGeneration)this.musicBlocked=false;}catch(error){
++    if(error.name==='NotAllowedError'){if(generation===this.musicGeneration)this.musicBlocked=true;return;}
+     // A deliberate pause/track replacement cancels pending HTMLMedia playback.
+     if(error.name!=='AbortError'||generation===this.musicGeneration)throw error;
+   }}
+   async buffer(url, signal) {
+-    if (!this.context) throw new Error('Audio needs the initial Start interaction');
++    const context=this.ensureContext();
+     return cachedAudioBuffer(this.buffers,url,async()=>{
+       const response=await fetch(assetURL(url),{signal});
+       if(!response.ok)throw new Error(`Sound load failed: ${url} (${response.status})`);
+-      return this.context.decodeAudioData(await response.arrayBuffer());
++      return context.decodeAudioData(await response.arrayBuffer());
+     });
+   }
+   async prepare(urls, signal) { await Promise.all([...new Set(urls)].map(url => this.buffer(url, signal))); }
+@@ -245,7 +282,7 @@
+       const [left,right]=nativeChannelGains(spatial.pan); voice.left.gain.value=gain*left;voice.right.gain.value=gain*right;
+     }
+   }
+-  pause() { this.musicGeneration++; this.music.pause(); this.context?.suspend().catch(()=>{}); }
++  pause() { this.outputPaused=true;this.musicGeneration++; this.music.pause(); this.context?.suspend().catch(()=>{}); }
+   /** Ordinary game pause preserves existing buffers but permits new menu
+    * sounds. Focus loss still uses pause() to suspend every output source. */
+   pauseGameplay(){
+@@ -264,7 +301,13 @@
+     if(enabled&&this.track)await this.playCurrentMusic();
+     else{this.musicGeneration++;this.music.pause();}
+   }
+-  async resume() { await Promise.all([this.context?.resume(), ...(this.track&&(!this.gameplayPaused||this.pausedMusicPreview) ? [this.playCurrentMusic()] : [])]); }
++  async resume() {
++    this.outputPaused=false;const context=this.ensureContext();
++    // A pre-gesture resume promise may stay pending indefinitely. Scene loading
++    // must not await it; the trusted listener calls unlock() when permitted.
++    await Promise.all([...(context.state!=='suspended'||this.audioUnlocked?[context.resume()]:[]),
++      ...(this.track&&(!this.gameplayPaused||this.pausedMusicPreview)?[this.playCurrentMusic()]:[])]);
++  }
+   stopEffects() { this.generation++; this.nativeRuntime?.stopAll(); this.nativeHistories?.clear();this.nativeAudioOrigin=null; for (const id of [...this.voices.keys()]) this.stop(id); this.buffers.clear(); }
+   dispose() { this.musicGeneration++;this.music.pause(); this.music.removeAttribute('src'); this.music.load(); this.track=null;this.stopEffects();this.context?.close(); }
+ }
+--- before/src/platform/startup-playback.js
++++ after/src/platform/startup-playback.js
+@@ -0,0 +1,47 @@
++/** Autoplay is a browser permission boundary, not an extra game screen. Each
++ * instance owns one movie; stale play promises must never touch its successor. */
++export class StartupVideoPlayback {
++  constructor(element,{isCurrent=()=>true,canPlay=()=>true,onMuted=()=>{}}={}) {
++    this.element=element;this.isCurrent=isCurrent;this.canPlay=canPlay;this.onMuted=onMuted;
++    this.generation=0;this.disposed=false;
++  }
++  current(generation){return !this.disposed&&generation===this.generation&&this.isCurrent();}
++  async play(){
++    const generation=++this.generation;
++    if(!this.current(generation)||!this.canPlay()||this.element.ended)return 'cancelled';
++    const attempt=async muted=>{
++      this.element.muted=muted;this.onMuted(muted);
++      await this.element.play();
++      if(!this.current(generation))return 'cancelled';
++      if(!this.canPlay()){this.element.pause();return 'cancelled';}
++      return 'playing';
++    };
++    try{return await attempt(false);}
++    catch(error){
++      if(!this.current(generation)||!this.canPlay())return 'cancelled';
++      if(error.name!=='NotAllowedError')throw error;
++      try{return await attempt(true);}
++      catch(fallbackError){
++        if(!this.current(generation)||!this.canPlay())return 'cancelled';
++        if(fallbackError.name==='NotAllowedError')return 'blocked';
++        throw fallbackError;
++      }
++    }
++  }
++  unlock(){return this.play();}
++  pause(){this.generation++;if(!this.disposed&&this.isCurrent())this.element.pause();}
++  dispose(){this.generation++;this.disposed=true;}
++}
++
++/** Register before capture listeners which consume skip keys. Both attempts
++ * start inside the trusted event: awaiting WebAudio first loses activation. */
++export function installStartupAudioUnlock({target,document,unlockAudio,getVideo=()=>null,onError=()=>{}}){
++  const attempt=action=>{try{Promise.resolve(action()).catch(onError);}catch(error){onError(error);}};
++  const unlock=event=>{
++    if(!event.isTrusted||document.hidden||(event.type==='keydown'&&event.repeat))return;
++    attempt(unlockAudio);attempt(()=>getVideo()?.unlock());
++  };
++  const types=['pointerdown','pointerup','keydown'];
++  for(const type of types)target.addEventListener(type,unlock,true);
++  return()=>{for(const type of types)target.removeEventListener(type,unlock,true);};
++}
+--- before/tests/audio-autoplay.test.js
++++ after/tests/audio-autoplay.test.js
+@@ -0,0 +1,69 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {GameAudio} from '../src/audio.js';
++import {NativeSoundEvents} from '../src/game/sound-events.js';
++
++const policy=()=>Object.assign(new Error('Browser permission required'),{name:'NotAllowedError'});
++const listener={position:[0,0,0],yawUnits:0};
++function backend(state='suspended'){
++  const calls=[],sources=[],a=Object.create(GameAudio.prototype);
++  const param=()=>({value:1,cancelScheduledValues(){},setValueAtTime(value){this.value=value;}});
++  const node=()=>({gain:param(),playbackRate:param(),connect(){},disconnect(){},stop(when){this.stopTime=when;},start(when,offset){this.startTime=when;this.offset=offset;}});
++  Object.assign(a,{settings:{masterVolume:1,effectsVolume:1,musicVolume:1},musicGeneration:0,generation:0,track:null,buffers:new Map(),voices:new Map(),music:{pause(){calls.push('pause music');},play(){calls.push('play music');return Promise.resolve();}},
++    context:{state,currentTime:0,destination:{},resume(){calls.push('resume');this.state='running';return Promise.resolve();},suspend(){calls.push('suspend');this.state='suspended';return Promise.resolve();},createBufferSource(){const source=node();sources.push(source);return source;},createGain:node,createChannelSplitter:node,createChannelMerger:node}});
++  return{a,calls,sources};
++}
++test('pre-gesture resume never waits for a permission-pending AudioContext and music policy refusal is nonfatal',async()=>{
++  const {a,calls}=backend();a.context.resume=()=>{calls.push('resume');return new Promise(()=>{});};a.track='/intro.wav';a.music.play=()=>Promise.reject(policy());
++  await a.resume();assert.deepEqual(calls,[]);assert.equal(a.musicBlocked,true);assert.equal(a.audioUnlocked,undefined);assert.equal(a.outputPaused,false);
++});
++test('prepare can create a suspended device-rate context without requesting permission',async t=>{
++  const original=globalThis.AudioContext,constructed=[];t.after(()=>{if(original===undefined)delete globalThis.AudioContext;else globalThis.AudioContext=original;});
++  globalThis.AudioContext=class{constructor(...args){constructed.push(args);this.state='suspended';this.sampleRate=96000;}resume(){throw new Error('Preparation must not request activation');}};
++  const a=Object.create(GameAudio.prototype),decoded={duration:3};a.buffers=new Map([['/prepared',Promise.resolve(decoded)]]);
++  await a.prepare(['/prepared','/prepared']);assert.deepEqual(constructed,[[]]);assert.equal(a.context.sampleRate,96000);assert.equal(await a.buffer('/prepared'),decoded);
++});
++test('trusted unlock starts context and eligible music within the same synchronous activation',async()=>{
++  const {a,calls}=backend();a.track='/intro.wav';let resolve;a.context.resume=()=>{calls.push('resume');return new Promise(ok=>{resolve=()=>{a.context.state='running';ok();};});};
++  const pending=a.unlock();assert.deepEqual(calls,['resume','play music']);assert.equal(a.audioUnlocked,undefined);resolve();await pending;assert.equal(a.audioUnlocked,true);
++});
++test('trusted events do not restart focus-paused music and focus loss during unlock remains suspended',async()=>{
++  const {a,calls}=backend();a.track='/intro.wav';a.pause();await a.unlock();assert(!calls.includes('play music'));assert.equal(a.context.state,'suspended');
++  await a.resume();assert.equal(a.context.state,'running');assert.equal(calls.filter(v=>v==='play music').length,1);
++  let resolve;a.context.state='suspended';a.context.resume=()=>new Promise(ok=>{resolve=()=>{a.context.state='running';ok();};});
++  const pending=a.unlock();a.pause();resolve();await pending;assert.equal(a.context.state,'suspended');
++});
++test('music policy block is retried on unlock but unsupported media remains an error',async()=>{
++  const {a}=backend();a.track='/intro.wav';a.music.play=()=>Promise.reject(policy());await a.playCurrentMusic();assert.equal(a.musicBlocked,true);
++  a.music.play=()=>Promise.resolve();await a.unlock();assert.equal(a.musicBlocked,false);
++  const error=Object.assign(new Error('Bad media'),{name:'NotSupportedError'});a.music.play=()=>Promise.reject(error);await assert.rejects(a.playCurrentMusic(),error);
++});
++const assets=[{source:'waves.win/short.wav',url:'/short.wav',duration:.024,loop:false},{source:'waves.win/loop.wav',url:'/loop.wav',duration:1,loop:true}];
++test('locked intro histories retain current native phase without a backlog; post-unlock short cues remain lossless',async()=>{
++  const {a,sources}=backend(),sounds=new NativeSoundEvents(assets);a.attachSounds(sounds);a.buffer=async()=>({duration:1});
++  sounds.play('short',0,{id:'expired'});sounds.play('loop',0,{id:'loop'});
++  for(let i=0;i<12;i++){a.tickNative(listener);await a.presentNative();}
++  assert.equal(sources.length,0);assert.equal(a.nativeHistories.size,1);const live=[...a.nativeRuntime.physical.values()][0];assert.equal(live.descriptor.logicalId,'loop');
++  const phase=live.playheadSeconds;await a.unlock();await a.presentNative();assert.equal(sources.length,1);assert.equal(sources[0].offset,phase);
++  sounds.play('short',12,{id:'after'});for(let i=0;i<5;i++)a.tickNative(listener);
++  await a.presentNative();assert.equal(sources.length,2,'A post-unlock cue entirely inside a catch-up batch is still presented');assert.equal(sources[1].offset,0);
++});
++test('unlock trims the final unseen locked interval and does not revive paused native voices',async()=>{
++  const {a,sources}=backend(),sounds=new NativeSoundEvents(assets);a.attachSounds(sounds);a.buffer=async()=>({duration:1});
++  sounds.play('short',0,{id:'expired'});sounds.play('loop',0,{id:'paused'});a.tickNative(listener);await a.presentNative();
++  for(let i=0;i<5;i++)a.tickNative(listener);a.nativeRuntime.pauseBuffers();await a.unlock();await a.presentNative();assert.equal(sources.length,0);
++  a.nativeRuntime.resumeBuffers();await a.presentNative();assert.equal(sources.length,1);
++});
++test('unlock before the first display still drops expired pre-permission cues and retains the live phase',async()=>{
++  const {a,sources}=backend(),sounds=new NativeSoundEvents(assets);a.attachSounds(sounds);a.buffer=async()=>({duration:1});
++  sounds.play('short',0,{id:'expired'});sounds.play('loop',0,{id:'loop'});for(let i=0;i<12;i++)a.tickNative(listener);
++  const phase=[...a.nativeRuntime.physical.values()][0].playheadSeconds;
++  await a.unlock();await a.presentNative();assert.equal(sources.length,1);assert.equal(sources[0].offset,phase);
++});
++test('already-running contexts and legacy state-less backends preserve first catch-up cues',async()=>{
++  for(const state of ['running',undefined]){
++    const {a,sources}=backend(state);if(state===undefined)delete a.context.state;
++    const sounds=new NativeSoundEvents(assets);a.attachSounds(sounds);a.buffer=async()=>({duration:1});
++    sounds.play('short',0);for(let i=0;i<5;i++)a.tickNative(listener);await a.presentNative();assert.equal(sources.length,1);
++  }
++});
+--- before/tests/startup-playback.test.js
++++ after/tests/startup-playback.test.js
+@@ -0,0 +1,73 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {StartupVideoPlayback,installStartupAudioUnlock} from '../src/platform/startup-playback.js';
++
++const policy=()=>Object.assign(new Error('Browser permission required'),{name:'NotAllowedError'});
++const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return{promise,resolve,reject};};
++function movie(play=()=>Promise.resolve(),options={}){
++  const calls=[],element={muted:true,ended:false,paused:true,play(){calls.push(this.muted);return play.call(this);},pause(){this.paused=true;this.pauses=(this.pauses??0)+1;}};
++  return{element,calls,control:new StartupVideoPlayback(element,options)};
++}
++test('startup attempts audible playback without a gate and preserves normal progression ownership',async()=>{
++  const f=movie();assert.equal(await f.control.play(),'playing');assert.deepEqual(f.calls,[false]);assert.equal(f.element.muted,false);
++  assert.equal(f.element.onended,undefined,'Main retains the ended handler and movie sequencing');
++});
++test('only browser policy rejection falls back to muted autoplay and a trusted retry restores sound',async()=>{
++  const muted=[],f=movie(function(){return this.muted?Promise.resolve():Promise.reject(policy());},{onMuted:value=>muted.push(value)});
++  assert.equal(await f.control.play(),'playing');assert.deepEqual(f.calls,[false,true]);assert.deepEqual(muted,[false,true]);
++  f.element.play=function(){f.calls.push(this.muted);return Promise.resolve();};
++  assert.equal(await f.control.unlock(),'playing');assert.equal(f.element.muted,false);
++});
++test('a second policy refusal is a nonfatal blocked movie, while actual media errors reject',async()=>{
++  const blocked=movie(()=>Promise.reject(policy()));assert.equal(await blocked.control.play(),'blocked');assert.deepEqual(blocked.calls,[false,true]);
++  const error=Object.assign(new Error('Unsupported video'),{name:'NotSupportedError'}),bad=movie(()=>Promise.reject(error));
++  await assert.rejects(bad.control.play(),error);assert.deepEqual(bad.calls,[false]);
++  let calls=0;const badFallback=movie(()=>Promise.reject(++calls===1?policy():error));await assert.rejects(badFallback.control.play(),error);
++});
++test('disposed or replaced movie promises cannot mute or start the next movie',async()=>{
++  for(const dispose of [true,false]){
++    let current=true;const pending=deferred(),f=movie(()=>pending.promise,{isCurrent:()=>current});
++    const result=f.control.play();if(dispose)f.control.dispose();else current=false;
++    f.element.muted=false;pending.reject(policy());assert.equal(await result,'cancelled');assert.deepEqual(f.calls,[false]);assert.equal(f.element.muted,false);
++    assert.equal(await f.control.unlock(),'cancelled');
++  }
++});
++test('focus pause cancels pending autoplay and unrelated unlock cannot resume a paused movie',async()=>{
++  let permitted=true;const pending=deferred(),f=movie(()=>pending.promise,{canPlay:()=>permitted});
++  const result=f.control.play();permitted=false;f.control.pause();pending.resolve();assert.equal(await result,'cancelled');
++  assert.equal(f.element.pauses,1);assert.equal(await f.control.unlock(),'cancelled');assert.equal(f.calls.length,1);
++  permitted=true;f.element.play=()=>Promise.resolve();assert.equal(await f.control.play(),'playing');
++});
++test('focus loss while a play promise succeeds pauses only its current movie',async()=>{
++  let permitted=true;const pending=deferred(),f=movie(()=>pending.promise,{canPlay:()=>permitted});
++  const result=f.control.play();permitted=false;pending.resolve();assert.equal(await result,'cancelled');assert.equal(f.element.pauses,1);
++});
++test('a trusted audible retry invalidates an older pending muted fallback',async()=>{
++  const old=deferred();let count=0;const f=movie(()=>++count===1?old.promise:Promise.resolve());
++  const initial=f.control.play();assert.equal(await f.control.unlock(),'playing');old.reject(policy());assert.equal(await initial,'cancelled');
++  assert.deepEqual(f.calls,[false,false]);assert.equal(f.element.muted,false);
++});
++test('ended media cannot restart through an unrelated trusted gesture',async()=>{
++  const f=movie();f.element.ended=true;assert.equal(await f.control.unlock(),'cancelled');assert.equal(f.calls.length,0);
++});
++function targetFixture(){
++  const listeners=new Map(),removed=[];
++  return{listeners,removed,target:{addEventListener(type,handler,capture){listeners.set(type,{handler,capture});},removeEventListener(type,handler,capture){removed.push([type,handler,capture]);listeners.delete(type);}},
++    fire(type,extra={}){listeners.get(type)?.handler({type,isTrusted:true,repeat:false,...extra});}};
++}
++test('trusted capture starts audio and video synchronously without consuming hold-to-skip input',async()=>{
++  const f=targetFixture(),calls=[],audio=deferred();const dispose=installStartupAudioUnlock({target:f.target,document:{hidden:false},unlockAudio:()=>{calls.push('audio');return audio.promise;},getVideo:()=>({unlock(){calls.push('video');}})});
++  f.fire('keydown',{code:'KeyE'});assert.deepEqual(calls,['audio','video']);assert([...f.listeners.values()].every(row=>row.capture===true));
++  audio.resolve();await Promise.resolve();dispose();assert.equal(f.listeners.size,0);assert.equal(f.removed.length,3);
++});
++test('untrusted, hidden and repeated events cannot unlock media; each trusted pointer type can',()=>{
++  const f=targetFixture(),document={hidden:false};let calls=0;
++  installStartupAudioUnlock({target:f.target,document,unlockAudio:()=>calls++});
++  f.fire('keydown',{isTrusted:false});f.fire('keydown',{repeat:true});document.hidden=true;f.fire('pointerdown');assert.equal(calls,0);
++  document.hidden=false;f.fire('pointerdown');f.fire('pointerup');assert.equal(calls,2);
++});
++test('one synchronous or asynchronous unlock error does not prevent the other media attempt',async()=>{
++  const f=targetFixture(),errors=[],error=new Error('Audio failure');let videos=0;
++  installStartupAudioUnlock({target:f.target,document:{hidden:false},unlockAudio:()=>{throw error;},getVideo:()=>({unlock(){videos++;return Promise.reject(new Error('Video failure'));}}),onError:e=>errors.push(e)});
++  f.fire('keydown');assert.equal(videos,1);await Promise.resolve();assert.equal(errors.length,2);assert.equal(errors[0],error);
++});

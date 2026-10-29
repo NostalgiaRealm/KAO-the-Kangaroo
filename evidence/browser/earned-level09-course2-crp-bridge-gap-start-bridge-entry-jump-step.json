@@ -1,0 +1,308 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-course2-bridge-entry-jump.json",
+  "section": "bridge-entry-jump",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-gap-start-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-bridge-gap-start-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-gap-start-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-bridge-gap-start-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-gap-start-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "bridge-gap-start"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-gap-start-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "bridge-gap-start",
+        "tools/routes/level09-course2-bridge-entry-jump.json",
+        "bridge-entry-jump"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-gap-start-bridge-entry-jump-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-course2-bridge-entry-jump.json",
+        "bridge-entry-jump",
+        "bridge-gap-start"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-gap-start-bridge-entry-jump-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-entry-landed-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-bridge-entry-landed-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-entry-landed-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-bridge-entry-landed-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-entry-landed-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "bridge-entry-landed"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-entry-landed-capture3.log"
+    }
+  ],
+  "bridge-gap-start": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 19809,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 19809,
+      "state": {
+        "x": 850.1629638671875,
+        "y": 1424.238525390625,
+        "z": 833.4044799804688,
+        "yawUnits": 48264,
+        "animation": "stop",
+        "frame": 4.5,
+        "health": 20,
+        "coins": 425,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-bridge-gap-start-bridge-entry-jump-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 20,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 1729.458714935426,
+      "end": {
+        "tag": "end",
+        "tick": 20129,
+        "position": {
+          "x": 1189.596923828125,
+          "y": 1409.6473388671875,
+          "z": 710.6083374023438
+        },
+        "yaw": 49832,
+        "animation": "jmp4",
+        "sourceAnimation": "jmp4",
+        "sourceFrame": 10,
+        "targetFrame": 11,
+        "phase": {
+          "phase": 3,
+          "drawPhase": 2,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 3738,
+        "health": 20,
+        "coins": 426,
+        "lives": 3,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 2.012500047683716,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 14,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 0,
+          "stationaryJump": 0,
+          "previousGrounded": 0,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 23,
+          "groundFrames": 0,
+          "groundLow": 0,
+          "groundHigh": 1,
+          "noGround": 0,
+          "gravityTicks": 0,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "ORZEL0",
+          "state": 1,
+          "position": {
+            "x": 2887.982421875,
+            "y": 1986.270751953125,
+            "z": 384.2432861328125
+          },
+          "distance": 1729.458714935426
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-bridge-entry-jump-bridge-gap-start-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 20131,
+      "mode": "paused",
+      "scene": "level.09",
+      "sampledScene": "level.09",
+      "state": {
+        "x": 1194.50390625,
+        "y": 1407.2154541015625,
+        "z": 709.352783203125,
+        "yawUnits": 49048,
+        "animation": "stop",
+        "frame": 1,
+        "health": 20,
+        "coins": 426,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 1,
+        "drawPhase": 0,
+        "quarterStep": true
+      },
+      "lifecycle": {
+        "lastLoadTick": 13778,
+        "suspended": false,
+        "checkpointTick": 1204
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 3738,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 12,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "bridge-entry-landed": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 20131,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 20131,
+      "state": {
+        "x": 1194.50390625,
+        "y": 1407.2154541015625,
+        "z": 709.352783203125,
+        "yawUnits": 49048,
+        "animation": "stop",
+        "frame": 1,
+        "health": 20,
+        "coins": 426,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

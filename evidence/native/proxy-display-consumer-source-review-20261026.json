@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "scope": "Verify retained original display-call bytes and preserve prospective source.\n\nReads existing original bytes/listings only. No emulation or decompiler run.\n",
+  "status": "Source consumer chain verified; no original projected execution or GPU measurement.",
+  "verifiedOriginal": [
+    {
+      "function": "004a8310",
+      "instructions": 144,
+      "bytes": 526
+    },
+    {
+      "function": "004a9f30",
+      "instructions": 287,
+      "bytes": 899
+    },
+    {
+      "function": "004aa480",
+      "instructions": 279,
+      "bytes": 823
+    },
+    {
+      "function": "004ac6e0",
+      "instructions": 414,
+      "bytes": 1303
+    },
+    {
+      "function": "004ad5c0",
+      "instructions": 72,
+      "bytes": 229
+    },
+    {
+      "function": "00415ad0",
+      "instructions": 4,
+      "bytes": 12
+    },
+    {
+      "function": "00411d70",
+      "instructions": 652,
+      "bytes": 2029
+    },
+    {
+      "function": "00494f00",
+      "instructions": 140,
+      "bytes": 432
+    }
+  ],
+  "counts": {
+    "functions": 8,
+    "instructions": 1992,
+    "bytes": 6253
+  },
+  "projectionCalls": [
+    {
+      "call": "004aa085",
+      "bytes": "e8a888f5ff",
+      "ilt": "00402932",
+      "iltBytes": "e9c9250900",
+      "body": "00494f00"
+    },
+    {
+      "call": "004aa5ad",
+      "bytes": "e88083f5ff",
+      "ilt": "00402932",
+      "iltBytes": "e9c9250900",
+      "body": "00494f00"
+    }
+  ],
+  "callerFacts": [
+    "004a9f30 first ordinary pass checks visibility+5c, calls owner+20(owner,1), then for negative explosion tick+6c and cleardeformflag10 passes worldvertices+38/count+44 to00494f00 with view0057d728.",
+    "004aa480 repeats this per-owner path. Projected32-byte records+3c become model+18 for drawing; alpha pass reuses them.",
+    "004ad5c0 installs004ac6e0 for animated proxies;004ac6e0 selects output buffer through00415ad0, invokes4136d0/413360, and clears the world output binding afterwards.",
+    "004a8310 initializes owner+6c to-1 and type6 immutable authored transform. Source tasciag1 andkladka_1 flags0x11000f select ordinary nonvehicle/nondeforming visible content; their initialization scripts play motion0.",
+    "00494f00 assembly rounds separate view components in X-product+Z-product+Y-product+translation order, then applies reciprocal/projected viewport constants. The decompiler expression order is not an arithmetic oracle."
+  ],
+  "sourceSnapshots": {
+    "src/animation.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+    },
+    "src/proxy-transform.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/proxy-transform.js",
+      "sha256": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843"
+    },
+    "src/model-draw.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/model-draw.js",
+      "sha256": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f"
+    },
+    "src/model-lighting.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/model-lighting.js",
+      "sha256": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377"
+    },
+    "src/native-keyed-texture.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/native-keyed-texture.js",
+      "sha256": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0"
+    },
+    "src/native-texture.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/native-texture.js",
+      "sha256": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c"
+    },
+    "src/proxy-world-pose.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/proxy-world-pose.js",
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+    },
+    "src/proxy-animation.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/proxy-animation.js",
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d"
+    },
+    "src/scene-events.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/scene-events.js",
+      "sha256": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829"
+    },
+    "src/scene.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/scene.js",
+      "sha256": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f"
+    },
+    "src/game/player-support.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc"
+    },
+    "src/projection.js": {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/projection.js",
+      "sha256": "c1bda56597b99fdee367956fa476eb2ffa80bb25271d9806c719b2f658e3afb8"
+    }
+  },
+  "limitations": [
+    "The producer diagnostic materializes local+owner positions on CPU only; Three uses a fused model-view matrix on GPU.",
+    "No source display-path evidence justifies replacing GPU projection, clipping, aspect adaptation, color policy or frame scheduling.",
+    "No visible pixel error, original camera state or live draw was measured. A source-conformance producer change requires a separate prospective review and focused GPU integration check."
+  ],
+  "inputs": {
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "tools/native/review_proxy_display_consumer.py": "a9bafc65eaa0bc0b77f0cdd6da4c708a54e7f0246f8f52a21cbf31a6baacace9",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a8310.asm": "322bec577f2def0408e199a1fd34d3cb001cf871cd0aef416a41960e4ad5bdb9",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a8310.c": "f6b69523612b4865df8e094fca9593746c893a0b4a0fbe52558dee180c54432d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a9f30.asm": "e71b9af57fe4f0cf1fe01425652d4e530bdcb7fe51bcc50c3f57d0e059a53f4e",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9f30.c": "63c799f37a0fe042f71cfd12da0516731b249107a31580eb894b1e868b323c10",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004aa480.asm": "a9522e0bb37dd2c8a322bf754635a72cbc88d6e37885e4174a5ab58c1b443034",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004aa480.c": "bb63571657e9991880ca9ac8598dbb1d5d2bf6ea905f1a2623c8f9c785d279ab",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ac6e0.asm": "f54ac4c72d8c9ebf9b84cdd6f0e967593f7990bd7cb3c6d2c035af84ac4fb4ef",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac6e0.c": "00a4422925a31642f9a44c8a679363c8852cd2191ad96b5dcfa8374d191f35fe",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ad5c0.asm": "f0025bcade1bb09f06014751eaeb9bd1a39376de7a1bdcf69371d5193a4a4f8f",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ad5c0.c": "e54b39adc361deb5669eacab94762221c45ae3937bbc5b0901d049437695d3f3",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00415ad0.asm": "c188e8b1d1cc3afd8c99e61ce278a356d2cfdc44e63d9f89768eaab90b4b7d30",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00415ad0.c": "cfa0b4da2046f0a77080a1779b0af3e46b081d691f3d5eccc05ef2b18864a537",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00411d70.asm": "28587d3ebb2f8df9c90bfb2d56c6b3d2867fbfe4d517c0bea1aebfb7ffe51fd3",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00411d70.c": "535236ff24c4c129b4183f706d4e23a55e9bf85b99bad074540d52b78476d7ce",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00494f00.asm": "8f1f54b3b53e95d704d2d6990fc29f3bf329f621c369b8b3fa35c82284296789",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494f00.c": "68e056bc7050a1afd462e4e3f784462cdfbc9c23c672001bdf452044057f7990",
+    "evidence/native/proxy-display-producer-comparison-20261026.json": "b751c1f363f2380a1b6d223753f2ca0ddf2d665e14f68e9556d1726430501b24",
+    "evidence/native/proxy-pose-arithmetic-original-20261026.json": "d5f1058f1917431820c2fa9517a53dc3551c1eb2dee91ba1d1c1fa47ab621db3",
+    "src/animation.js": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674",
+    "evidence/native/proxy-display-producer-before-20261026/src/animation.js": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674",
+    "src/proxy-transform.js": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843",
+    "evidence/native/proxy-display-producer-before-20261026/src/proxy-transform.js": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843",
+    "src/model-draw.js": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+    "evidence/native/proxy-display-producer-before-20261026/src/model-draw.js": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+    "src/model-lighting.js": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+    "evidence/native/proxy-display-producer-before-20261026/src/model-lighting.js": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+    "src/native-keyed-texture.js": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0",
+    "evidence/native/proxy-display-producer-before-20261026/src/native-keyed-texture.js": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0",
+    "src/native-texture.js": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c",
+    "evidence/native/proxy-display-producer-before-20261026/src/native-texture.js": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c",
+    "src/proxy-world-pose.js": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493",
+    "evidence/native/proxy-display-producer-before-20261026/src/proxy-world-pose.js": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493",
+    "src/proxy-animation.js": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d",
+    "evidence/native/proxy-display-producer-before-20261026/src/proxy-animation.js": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d",
+    "src/scene-events.js": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829",
+    "evidence/native/proxy-display-producer-before-20261026/src/scene-events.js": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829",
+    "src/scene.js": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f",
+    "evidence/native/proxy-display-producer-before-20261026/src/scene.js": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f",
+    "src/game/player-support.js": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc",
+    "evidence/native/proxy-display-producer-before-20261026/src/game/player-support.js": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc",
+    "src/projection.js": "c1bda56597b99fdee367956fa476eb2ffa80bb25271d9806c719b2f658e3afb8",
+    "evidence/native/proxy-display-producer-before-20261026/src/projection.js": "c1bda56597b99fdee367956fa476eb2ffa80bb25271d9806c719b2f658e3afb8",
+    "node_modules/three/package.json": "f9c474a27c920b9435353a6235968f4453436bee0444fac7e5fd289c8fa463de",
+    "node_modules/three/src/renderers/WebGLRenderer.js": "9e8740aad691246b31b3704014e8f3bbd38a8e7bf4b1b4d23868541b023cc63a",
+    "node_modules/three/src/renderers/webgl/WebGLUniforms.js": "a1910ebdedfb7903b8d6155515ffb414add03108c222de95868eee790bef2317",
+    "node_modules/three/src/renderers/shaders/ShaderChunk/project_vertex.glsl.js": "74632caa5cc4a9812b1bb423aac7574748e648613c18898c6bf57d26b85600d3",
+    "tools/review_proxy_display_producer.mjs": "7664d6e60e1aa288dbbedf71f0d2c2e98fac83179c2ec3ef0a4f1b919934b5bc",
+    "public/assets/scenes/level.03.json": "3577cbb5e3990d87705d59d02b365e6f593e516847379a37b3d5a0eef161b0df",
+    "public/assets/models/objects/tasciag/output.bin.json": "eca60140cc821f49b0c7040146f75946823f5c776c8ae4aa3198e21c75ee0f30",
+    "public/assets/scenes/level.08.json": "2914a7efcef76df6563cae6b25efb801822dbc80315f7834a46ccb986a5c3d00",
+    "public/assets/models/objects/obr_klad.snw/output.bin.json": "ceb316fcc1ebaf06c562faa623b28f611577d84bba51cdd39a3dc019ed5ddc2d"
+  }
+}

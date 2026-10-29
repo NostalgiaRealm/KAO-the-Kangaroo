@@ -1,0 +1,42 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000edb0 FUN_1000edb0
+1000edb0	53	PUSH EBX
+1000edb1	56	PUSH ESI
+1000edb2	8b74240c	MOV ESI,dword ptr [ESP + 0xc]
+1000edb6	33db	XOR EBX,EBX
+1000edb8	57	PUSH EDI
+1000edb9	8b460c	MOV EAX,dword ptr [ESI + 0xc]
+1000edbc	8bc8	MOV ECX,EAX
+1000edbe	83e103	AND ECX,0x3
+1000edc1	80f902	CMP CL,0x2
+1000edc4	7537	JNZ 0x1000edfd
+1000edc6	66a90801	TEST AX,0x108
+1000edca	7431	JZ 0x1000edfd
+1000edcc	8b4608	MOV EAX,dword ptr [ESI + 0x8]
+1000edcf	8b3e	MOV EDI,dword ptr [ESI]
+1000edd1	2bf8	SUB EDI,EAX
+1000edd3	85ff	TEST EDI,EDI
+1000edd5	7e26	JLE 0x1000edfd
+1000edd7	57	PUSH EDI
+1000edd8	50	PUSH EAX
+1000edd9	ff7610	PUSH dword ptr [ESI + 0x10]
+1000eddc	e8fbceffff	CALL 0x1000bcdc
+1000ede1	83c40c	ADD ESP,0xc
+1000ede4	3bc7	CMP EAX,EDI
+1000ede6	750e	JNZ 0x1000edf6
+1000ede8	8b460c	MOV EAX,dword ptr [ESI + 0xc]
+1000edeb	a880	TEST AL,0x80
+1000eded	740e	JZ 0x1000edfd
+1000edef	24fd	AND AL,0xfd
+1000edf1	89460c	MOV dword ptr [ESI + 0xc],EAX
+1000edf4	eb07	JMP 0x1000edfd
+1000edf6	834e0c20	OR dword ptr [ESI + 0xc],0x20
+1000edfa	83cbff	OR EBX,0xffffffff
+1000edfd	8b4608	MOV EAX,dword ptr [ESI + 0x8]
+1000ee00	83660400	AND dword ptr [ESI + 0x4],0x0
+1000ee04	8906	MOV dword ptr [ESI],EAX
+1000ee06	5f	POP EDI
+1000ee07	8bc3	MOV EAX,EBX
+1000ee09	5e	POP ESI
+1000ee0a	5b	POP EBX
+1000ee0b	c3	RET

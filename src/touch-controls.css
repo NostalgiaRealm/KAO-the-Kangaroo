@@ -1,0 +1,138 @@
+/* On-screen controls overlay the full-screen game; the stick graphic follows
+   the RedCat Spookkasteel port. Only the controls themselves take touches. */
+#touch {
+  --touch-size: 58px;
+  --touch-gap: 8px;
+  --touch-stick: 144px;
+  --touch-pill: 40px;
+  /* The right-hand cluster clears the original bottom inventory row. */
+  --touch-right-bottom: max(22px, calc(var(--inventory-bottom-row, 0px) + 10px), env(safe-area-inset-bottom));
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  color: #fff3d9;
+}
+#touch .touch-control, #touch button {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  pointer-events: auto;
+}
+#touch-move {
+  position: absolute;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  width: var(--touch-stick);
+  height: var(--touch-stick);
+  display: grid;
+  place-items: center;
+  border: 2px solid #e6d5b84d;
+  border-radius: 50%;
+  background: radial-gradient(circle, #121c2480 40%, #121c2438 41%, #121c2466 68%);
+  box-shadow: 0 3px 18px #0003;
+}
+#touch-move::before, #touch-move::after {
+  content: '';
+  position: absolute;
+  background: #fff2;
+  pointer-events: none;
+}
+#touch-move::before { width: 1px; height: 75%; }
+#touch-move::after { height: 1px; width: 75%; }
+.touch-move-knob {
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  border: 2px solid #ffe0ad99;
+  background: #d1a96b66;
+  box-shadow: 0 2px 9px #0005;
+  pointer-events: none;
+}
+#touch-move.is-pressed { border-color: #ffe0ad99; }
+#touch button {
+  margin: 0;
+  padding: 3px;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #e6d5b866;
+  border-radius: 18px;
+  background: #152a34b8;
+  color: #fff2d8;
+  text-shadow: 0 1px 4px #0009;
+  font: 700 12px/1.15 Arial, Helvetica, sans-serif;
+  box-shadow: 0 3px 12px #0003;
+  transition: background .1s, border-color .1s;
+}
+#touch button:hover, #touch button:focus-visible { background: #152a34b8; outline: none; }
+#touch button.held { background: #b58e49da; border-color: #ffe0a2; }
+.touch-actions {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: var(--touch-right-bottom);
+  display: grid;
+  grid-template-columns: repeat(2, var(--touch-size));
+  grid-template-rows: repeat(2, var(--touch-size));
+  gap: var(--touch-gap);
+}
+#touch .touch-actions button { width: 100%; height: 100%; }
+#touch .touch-punch { background-color: #753c31b8; }
+#touch .touch-tail { background-color: #4b3a6cb8; }
+#touch .touch-glove { background-color: #284638b8; }
+#touch .touch-jump { background-color: #826338b8; font-size: 14px; }
+#touch .touch-actions button.held { background-color: #b58e49ed; }
+.touch-utility {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(var(--touch-right-bottom) + var(--touch-size) * 2 + var(--touch-gap) + 12px);
+  width: calc(var(--touch-size) * 2 + var(--touch-gap) + 52px);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: var(--touch-pill);
+  gap: 6px;
+}
+#touch .touch-utility button { grid-column: span 2; border-radius: 14px; font-size: 11px; }
+#touch .touch-utility button:nth-child(-n+2) { grid-column: span 3; }
+.touch-left-extra {
+  position: absolute;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + var(--touch-stick) + 12px);
+}
+#touch .touch-left-extra button { width: 64px; height: var(--touch-pill); border-radius: 14px; }
+/* The browser pause control sits top centre over the original inventory row. */
+#game.touch-active #hud { bottom: auto; }
+#game.touch-active #pause-button {
+  min-width: 76px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid #e6d5b866;
+  border-radius: 22px;
+  background: #152a34d9;
+  color: #fff2d8;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 1;
+  box-shadow: 0 2px 12px #0004;
+}
+#game.touch-active footer { display: none; }
+@media (orientation: portrait) {
+  #touch { --touch-stick: 132px; --touch-size: 54px; --touch-gap: 7px; }
+  #touch-move, .touch-left-extra { left: max(14px, env(safe-area-inset-left)); }
+  .touch-actions, .touch-utility { right: max(14px, env(safe-area-inset-right)); }
+}
+@media (max-width: 360px), (max-height: 400px) {
+  #touch { --touch-stick: 112px; --touch-size: 46px; --touch-gap: 6px; --touch-pill: 34px;
+    --touch-right-bottom: max(12px, calc(var(--inventory-bottom-row, 0px) + 6px), env(safe-area-inset-bottom)); }
+  #touch-move { left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .touch-actions { right: max(12px, env(safe-area-inset-right)); }
+  .touch-utility { right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--touch-right-bottom) + var(--touch-size) * 2 + var(--touch-gap) + 8px); }
+  .touch-left-extra { left: max(12px, env(safe-area-inset-left)); bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--touch-stick) + 8px); }
+  #touch button { border-radius: 14px; font-size: 10px; }
+  #touch .touch-utility button { font-size: 10px; }
+}
+@media (max-height: 320px) {
+  #touch { --touch-stick: 100px; --touch-size: 42px; --touch-pill: 30px; }
+  .touch-left-extra { display: none; }
+}

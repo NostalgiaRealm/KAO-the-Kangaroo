@@ -1,0 +1,83 @@
+✔ hole height matches original426eb0/4a6260 boundary, overlap and authored cases in both Z conventions (0.802185ms)
+✔ every authored hole receives the original loader bit from its actual scene name (436.048258ms)
+✔ actual camera update normalizes raw named holes and raises the endpoint outside their Y range (1.044124ms)
+✔ nonmatching names clear raw hole bits and leave the camera endpoint unchanged (0.202529ms)
+✔ original fall and scripted-tracking branches keep the hole clamp inactive (0.306558ms)
+✔ all56 native target/admission cases agree exactly in both coordinate conventions (2.339725ms)
+✖ kill persists, kill2 pauses once, and both-name prefix can latch kill later (1.299962ms)
+✖ real camera freezes endpoint but updates target/smoothing and detaches tracking; angel bypasses retained latches (2.260645ms)
+✔ real floor query distinguishes deep floor, miss and NoGravity retention across allfive original boundaries (8.013288ms)
+✔ attached vehicle floor passes retain the same raw result across distance, miss and skipped NoGravity state (4.501081ms)
+✔ player prefix invokes fall voice before movement and current camera admission on ordinary, vehicle and dead paths (1.58289ms)
+✔ component replay restores floor/latches/voice while native archive and real lifecycle reset clear only reset-owned state (6.334319ms)
+✔ native Look ramps32 ticks, queues next-tick yaw, and clamps vertical arrows (3.729496ms)
+✔ native Home repeats at four-tick input samples and only changes camera state (0.214399ms)
+✔ abyss timer keeps camera endpoint while its target and smoothing continue (0.193559ms)
+✔ prepared Z reflection transforms camera position and orientation without changing native angles (0.150739ms)
+✔ native pitch compositor reproduces every recorded spawn and forward camera pitch (2.128767ms)
+✔ native camera replay close-camera-home agrees within one float32 position step and one angle unit (3.477837ms)
+✔ native camera replay look-kp0 agrees within one float32 position step and one angle unit (4.303442ms)
+✔ native camera replay look-kp0-right agrees within one float32 position step and one angle unit (2.559234ms)
+✔ native look-disable early return also prevents Home/input sampling (0.163819ms)
+✔ script camera targets preserve native smoothing while follow switches immediately (0.364208ms)
+✔ 126 source floor admission/query/attachment/tail comparisons are exact in both coordinate conventions (82.50279ms)
+✔ real player and TriangleWorld preserve contact material but snap the copied vehicle pose before displacement (6.819466ms)
+✔ shipped snowboard collision retains native proxy category through the production dynamic-part path (0.943444ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 23
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 481.609915
+
+✖ failing tests:
+
+test at tests/camera-kill-zones.test.js:25:1
+✖ kill persists, kill2 pauses once, and both-name prefix can latch kill later (1.299962ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      0,
+      60,
+  +   -0
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/camera-kill-zones.test.js:33:11)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 60, -0 ],
+    expected: [ 0, 60, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/camera-kill-zones.test.js:38:1
+✖ real camera freezes endpoint but updates target/smoothing and detaches tracking; angel bypasses retained latches (2.260645ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  210 !== 400
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/camera-kill-zones.test.js:45:44)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 210,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

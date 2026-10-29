@@ -1,0 +1,49 @@
+--- evidence/native/PD025-gpu-fixture-before-repair-20261026/tools/proxy-display-gpu-fixture.js
++++ tools/proxy-display-gpu-fixture.js
+@@ -49,15 +49,19 @@
+   const animation=new ModelAnimation(data,mesh);animation.motion=data.motions[c.selected.sourceMotion];
+   animation.poseFrames(c.selected.sourceFrame,c.selected.targetFrame,c.selected.weight);
+   const actor={data,mesh,animation,flags:c.placement.flags|0x100000,frame:c.frame,playing:!c.paused,reverse:c.reverse,sourceOffset:c.placement.sourceOffset};
+-  const state={activatedTick:-1,nativeFlags:actor.flags,alpha};
++  // Owner traversal stays opaque for these controlled material-composition
++  // probes. Synthetic diffuse alpha is applied after native pass selection.
++  const state={activatedTick:-1,nativeFlags:actor.flags,alpha:255};
+   const localBefore=Array.from(geometry.getAttribute('position').array),animationBefore=Array.from(animation.vertices);
+   if(reference&&!local){
+    const world=getWorld(c),position=geometry.getAttribute('position');
+    data.mesh.sourceIndices.forEach((index,i)=>position.setXYZ(i,...world.slice(index*3,index*3+3)));
+    position.needsUpdate=true;mesh.position.set(0,0,0);mesh.quaternion.identity();mesh.scale.setScalar(1);
+   }
+-  mesh.updateMatrixWorld(true);const matrixBefore=mesh.matrixWorld.toArray();
+   const draw=createNativeModelDrawViews(mesh,data);draw.attach();scene.add(mesh);
++  // Match the actual parented draw stage, preserving strict signed-zero checks.
++  // The first identity-parent multiplication can normalize matrix -0 values.
++  mesh.updateWorldMatrix(true,false);const matrixBefore=mesh.matrixWorld.toArray();
+   const wrapper={scene,modelDraws:new Map([[mesh,draw]]),objectStates:{get:()=>state},own};
+   const display=reference?null:new NativeProxyDisplay(actor,c.placement,draw,{getState:()=>state});
+   const result={c,data,scene,mesh,actor,state,draw,display,wrapper,localBefore,animationBefore,matrixBefore,extra:[],drawLog:[],shaderLog:[]};
+@@ -171,7 +175,7 @@
+   prepare(actual,spec,view);prepare(reference,spec,view);
+   if(spec.borrowed){
+    addRepeat(actual,{borrowMaterial:true});addRepeat(reference,{borrowMaterial:false});
+-   addBorrowed(actual);addBorrowed(reference);
++   addBorrowed(actual);addBorrowed(reference,{reference:true});
+    // Deliberately exercise the same material in enabled/disabled/enabled draws.
+    // The reference shares neither display callbacks nor canonical attributes.
+    prepare(actual,spec,view);prepare(reference,spec,view);
+@@ -191,11 +195,14 @@
+   if(spec.borrowed){const relevant=draws.filter(row=>row.name==='unregistered-borrowed-material'||row.name==='synthetic-registered-repeat'||row.name.startsWith('native-model-commands-'));gate=relevant.length===3&&relevant.every(row=>row.enabled===(row.name!=='unregistered-borrowed-material'));}
+   else if(spec.fallback||spec.clone)gate=draws.length>0&&draws.every(row=>!row.enabled);
+   else gate=draws.length>0&&draws.every(row=>row.enabled);
+-  const record={name:spec.name,kind:spec.fallback?'artificial eligibility fallback':spec.borrowed?'artificial same-material draw alternation':spec.clone?'artificial cloned substitute':spec.repeatOnly?'artificial repeated command view':'retained original world-position reference',sample:{scene:c.scene,name:c.name,frame:c.frame,quarter:c.quarter},size:[view.width,view.height],projection:view.projection,adapterActive:actual.display.active,draws,gatePassed:gate,preserved,actualSha256:await sha(a.pixels),referenceSha256:await sha(b.pixels),...diff,foregroundPixels:a.foreground.length};
++  const record={name:spec.name,kind:spec.fallback?'artificial eligibility fallback':spec.borrowed?'artificial same-material draw alternation':spec.clone?'artificial cloned substitute':spec.repeatOnly?'artificial repeated command view':'retained original world-position reference',sample:{scene:c.scene,name:c.name,frame:c.frame,quarter:c.quarter},size:[view.width,view.height],projection:view.projection,adapterActive:actual.display.active,draws,referenceDraws:[...reference.drawLog],gatePassed:gate,preserved,actualSha256:await sha(a.pixels),referenceSha256:await sha(b.pixels),...diff,foregroundPixels:a.foreground.length};
+   record.passed=diff.differentChannels===0&&gate&&(spec.fallback||Object.values(preserved).every(Boolean))&&(spec.expectBlank?a.foreground.length===0:a.foreground.length>=32);
+   if(spec.localDepthSentinel)record.localDepthSentinel='Actual local position Z+500 only; canonical attribute and retained reference unchanged. Detects depth consumers reading the discarded local/model-view input.';
+   if(spec.expectedRGB){record.expectedRGB=spec.expectedRGB;record.rgbMaxDifference=Math.max(0,...a.foreground.flatMap(i=>spec.expectedRGB.map((v,c)=>Math.abs(a.pixels[i+c]-v))));record.passed&&=record.rgbMaxDifference<=1;}
+   if(spec.borrowed){
++   const borrowerDetails=ctx=>({visible:ctx.borrowed.visible,materialVisible:ctx.borrowed.material.visible,range:{...ctx.borrowed.geometry.drawRange},side:ctx.borrowed.material.side,matrix:ctx.borrowed.matrixWorld.toArray(),localPositionMatches:same(ctx.localBefore,Array.from(ctx.borrowed.geometry.getAttribute('position').array))});
++   record.borrowerInputs={actual:borrowerDetails(actual),reference:borrowerDetails(reference)};
++   record.passed&&=record.borrowerInputs.actual.localPositionMatches&&record.borrowerInputs.reference.localPositionMatches;
+    reference.borrowed.visible=false;const absent=raster(reference,view);reference.borrowed.visible=true;
+    record.borrowedVisibleWitness=difference(b.pixels,absent.pixels);record.passed&&=record.borrowedVisibleWitness.differentChannels>=32;
+   }

@@ -1,0 +1,76 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bde71 FUN_004bde71
+004bde71	55	PUSH EBP
+004bde72	8bec	MOV EBP,ESP
+004bde74	53	PUSH EBX
+004bde75	56	PUSH ESI
+004bde76	8b750c	MOV ESI,dword ptr [EBP + 0xc]
+004bde79	33db	XOR EBX,EBX
+004bde7b	3bf3	CMP ESI,EBX
+004bde7d	7415	JZ 0x004bde94
+004bde7f	395d10	CMP dword ptr [EBP + 0x10],EBX
+004bde82	7410	JZ 0x004bde94
+004bde84	8a06	MOV AL,byte ptr [ESI]
+004bde86	3ac3	CMP AL,BL
+004bde88	7510	JNZ 0x004bde9a
+004bde8a	8b4508	MOV EAX,dword ptr [EBP + 0x8]
+004bde8d	3bc3	CMP EAX,EBX
+004bde8f	7403	JZ 0x004bde94
+004bde91	668918	MOV word ptr [EAX],BX
+004bde94	33c0	XOR EAX,EAX
+004bde96	5e	POP ESI
+004bde97	5b	POP EBX
+004bde98	5d	POP EBP
+004bde99	c3	RET
+004bde9a	391d9c7c6400	CMP dword ptr [0x00647c9c],EBX
+004bdea0	7513	JNZ 0x004bdeb5
+004bdea2	8b4d08	MOV ECX,dword ptr [EBP + 0x8]
+004bdea5	3bcb	CMP ECX,EBX
+004bdea7	7407	JZ 0x004bdeb0
+004bdea9	660fb6c0	MOVZX AX,AL
+004bdead	668901	MOV word ptr [ECX],AX
+004bdeb0	6a01	PUSH 0x1
+004bdeb2	58	POP EAX
+004bdeb3	ebe1	JMP 0x004bde96
+004bdeb5	8b0df0084e00	MOV ECX,dword ptr [0x004e08f0]
+004bdebb	0fb6c0	MOVZX EAX,AL
+004bdebe	f644410180	TEST byte ptr [ECX + EAX*0x2 + 0x1],0x80
+004bdec3	744d	JZ 0x004bdf12
+004bdec5	a1fc0a4e00	MOV EAX,[0x004e0afc]
+004bdeca	83f801	CMP EAX,0x1
+004bdecd	7e2a	JLE 0x004bdef9
+004bdecf	394510	CMP dword ptr [EBP + 0x10],EAX
+004bded2	7c2f	JL 0x004bdf03
+004bded4	33c9	XOR ECX,ECX
+004bded6	395d08	CMP dword ptr [EBP + 0x8],EBX
+004bded9	0f95c1	SETNZ CL
+004bdedc	51	PUSH ECX
+004bdedd	ff7508	PUSH dword ptr [EBP + 0x8]
+004bdee0	50	PUSH EAX
+004bdee1	56	PUSH ESI
+004bdee2	6a09	PUSH 0x9
+004bdee4	ff35ac7c6400	PUSH dword ptr [0x00647cac]
+004bdeea	ff1588b06400	CALL dword ptr [0x0064b088]
+004bdef0	85c0	TEST EAX,EAX
+004bdef2	a1fc0a4e00	MOV EAX,[0x004e0afc]
+004bdef7	759d	JNZ 0x004bde96
+004bdef9	394510	CMP dword ptr [EBP + 0x10],EAX
+004bdefc	7205	JC 0x004bdf03
+004bdefe	385e01	CMP byte ptr [ESI + 0x1],BL
+004bdf01	7593	JNZ 0x004bde96
+004bdf03	c705bc7b64002a000000	MOV dword ptr [0x00647bbc],0x2a
+004bdf0d	83c8ff	OR EAX,0xffffffff
+004bdf10	eb84	JMP 0x004bde96
+004bdf12	33c0	XOR EAX,EAX
+004bdf14	395d08	CMP dword ptr [EBP + 0x8],EBX
+004bdf17	0f95c0	SETNZ AL
+004bdf1a	50	PUSH EAX
+004bdf1b	ff7508	PUSH dword ptr [EBP + 0x8]
+004bdf1e	6a01	PUSH 0x1
+004bdf20	56	PUSH ESI
+004bdf21	6a09	PUSH 0x9
+004bdf23	ff35ac7c6400	PUSH dword ptr [0x00647cac]
+004bdf29	ff1588b06400	CALL dword ptr [0x0064b088]
+004bdf2f	85c0	TEST EAX,EAX
+004bdf31	0f8579ffffff	JNZ 0x004bdeb0
+004bdf37	ebca	JMP 0x004bdf03

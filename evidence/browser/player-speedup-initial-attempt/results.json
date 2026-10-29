@@ -1,0 +1,195 @@
+{
+  "config": {
+    "argv": [
+      "/home/rick/.nvm/versions/node/v24.13.1/bin/node",
+      "/home/rick/Documents/Rebuilds/KAO the Kangaroo/node_modules/.bin/playwright",
+      "test",
+      "tests/browser/player-speedup.spec.js"
+    ],
+    "configFile": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/playwright.config.js",
+    "rootDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "snapshotDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "viewport": {
+            "width": 1280,
+            "height": 960
+          },
+          "launchOptions": {
+            "executablePath": "/usr/bin/chromium-browser",
+            "args": [
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "evidence/browser/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "player-speedup.spec.js",
+      "file": "player-speedup.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "authored Level1 speed pickup powers movement, pauses, and expires through normal input",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 91076,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-speedup.spec.js",
+                        "column": 16,
+                        "line": 31
+                      },
+                      "message": "Error: page.waitForFunction: Test timeout of 90000ms exceeded.\n\n  29 |     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();\n  30 |     await page.keyboard.press('Escape');await page.getByRole('button',{name:'NEW GAME',exact:true}).click();await page.getByRole('button',{name:'NORMAL',exact:true}).click();\n> 31 |     await page.waitForFunction(()=>__kao.scene==='level.01'&&__kao.state?.animation==='stop'&&document.querySelector('#loading').hidden);\n     |                ^\n  32 |     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();\n  33 |     report.powered=await move('speedup');await page.waitForFunction(()=>__kao.state.animation==='stop');\n  34 |     await page.locator('#pause-button').click();report.paused=await sample();await page.waitForTimeout(250);\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-speedup.spec.js:31:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T20:30:19.908Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/player-speedup-authored-Le-7f8b9-xpires-through-normal-input/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/player-speedup-authored-Le-7f8b9-xpires-through-normal-input/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/player-speedup-authored-Le-7f8b9-xpires-through-normal-input/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "afb55e8dba505875977e-00749ced265302af9a79",
+          "file": "player-speedup.spec.js",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-23T20:30:19.241Z",
+    "duration": 93026.694,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

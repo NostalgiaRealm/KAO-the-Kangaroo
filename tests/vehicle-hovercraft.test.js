@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {compareVehicleHovercraft} from '../tools/compare_vehicle_hovercraft.mjs';
+import {NativeVehicleHovercraftParticles} from '../src/game/vehicle-hovercraft-particles.js';
+import {NativeParticleScheduler} from '../src/game/particle-scheduler.js';
+import {NativeRandom} from '../src/game/pickups.js';
+const evidence=JSON.parse(fs.readFileSync(new URL('../evidence/native/vehicle-hovercraft-emulated.json',import.meta.url)));
+test('hovercraft33 matches1164 original snapshots and27936 crossed exhaust vertices exactly',()=>{const r=compareVehicleHovercraft(evidence);assert.deepEqual(r.errors,[]);assert.deepEqual(r.maxErrors,{});});
+test('hovercraft is fast, freezes during suspension, releases startup handle at276 without stopping it',()=>{
+ const player={position:{x:100,y:34,z:-300},yawUnits:33051},pool=new NativeParticleScheduler(),m=pool.register('hover',new NativeVehicleHovercraftParticles({random:new NativeRandom(12),getPlayer:()=>player})),id=m.spawnEmitter({classId:33,position:[50,2,-200],normal:[0,1,0]});
+ for(let tick=0;tick<275;tick++)pool.updateSimulation(tick,player);assert.equal(m.groups.get(id).age,275);assert.notEqual(m.shared.secondLoopSound,null);pool.updateSimulation(275,player,null,{suspended:true});assert.equal(m.groups.get(id).age,275);pool.updateSimulation(276,player);assert.equal(m.shared.secondLoopSound,null);assert.equal(m.audio.some(s=>s.kind==='stop'),false);const snapshot=m.capture();m.stepGroup(id,277,player);m.restore(snapshot);assert.deepEqual(m.capture(),snapshot);m.remove(id);assert.equal(m.shared.loopSound,null);
+});
+test('hovercraft renderer loads original textures and additive crossed strips',async()=>{
+ const THREE=await import('three'),{createVehicleHovercraftParticleVisuals}=await import('../src/vehicle-hovercraft-particle-visuals.js'),textures=[],scene={scene:new THREE.Scene(),camera:new THREE.PerspectiveCamera(),texture:async url=>{assert.ok(fs.existsSync(new URL(`../public${url}`,import.meta.url)),url);textures.push(url);return new THREE.Texture();}},sample=evidence.cases[0].native.samples[30],p={...sample.particles[1],triangles:evidence.cases[0].native.triangles,drawn:true},manager={coordinateZ:-1,groups:new Map([[1,{record:{classId:33},capacity:2,particles:[{...sample.particles[0],drawn:true},p]}]])};
+ const visuals=await createVehicleHovercraftParticleVisuals(scene);visuals.update(manager);assert.deepEqual(textures.sort(),['/assets/images/particle/cross/slizg.bmp.png','/assets/images/particle/showd.bmp.png']);const e=visuals.entries.get(1);assert.equal(e.geometry.drawRange.count,60);assert.equal(e.material.blendSrc,THREE.OneFactor);assert.equal(e.material.blendDst,THREE.OneFactor);assert.equal(e.material.depthWrite,false);assert.equal(e.material.fog,false);const t=p.triangles[0];assert.deepEqual([...e.geometry.getAttribute('position').array].slice(0,9),t.vertices.flatMap(i=>{const v=p.vertices[i];return[v[0],v[1],-v[2]];}));manager.groups.clear();visuals.update(manager);assert.equal(scene.scene.children.length,0);visuals.dispose();
+});

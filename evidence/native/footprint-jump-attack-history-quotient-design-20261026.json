@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "Prospective history-seed quotient only; not implemented or executed. First capped attempt remains unchanged.",
+  "problem": "The complete animation closure has25369 states, but enumerating every previous-jump seed creates a landing-emission root for nearly every animation/foot-latch pair, reaching100000states before PhaseB expansion.",
+  "lemma": [
+    "Let R be the already closed animation-state set and M the maximum consecutive nonrenewing visits over all seeds(a,previousAnimationOutside5..7,f), for every a in R and f in{0,7,9,11,OTHER}, using unchanged transition/footprint semantics afterward.",
+    "For a seed whose current source lies inside5..7, changing previousAnimation class cannot affect the landing condition; both classes take the same source/target trigger scan and then record the current class. Its run is therefore included in M.",
+    "For a seed whose current source lies outside5..7 and previousAnimation lies inside5..7, the controller emits landing-two exactly once, records previousAnimation2(outside), leaves previousFootFrame unchanged, then returns.",
+    "If that landing run continues to another visit, its next animation state belongs to R by PhaseA closure, and its latch pair is exactly one of the ordinary-history seeds used to define M. Therefore the remainder is at most M.",
+    "Thus all2x5 history seeds have a conservative upper bound1+M. This is not necessarily the exact maximum; record both M and the all-history upper bound separately."
+  ],
+  "proposedExecutionDelta": [
+    "Keep all PhaseA rules, controls, condition-vector quotient, bounds and seed/frame semantics unchanged.",
+    "PhaseB explicitly enumerates only previousAnimationOutside seeds, with all5 previousFootFrame classes; its internal previousAnimation class still updates normally on every visit, never forced outside.",
+    "A complete closure with1+M<26 rules out26visits for the original full2x5 seed set under this lemma. If1+M>=26 but no direct26core witness, report inconclusive and refine only the landing prefix, not a confirmed candidate.",
+    "Preserve the first capped helper/output. Add a separately hash-bound source-only exact patch and fresh output; do not relabel the first attempt.",
+    "During the necessary revised run, retain one actual PhaseA predecessor chain to a source/target dual-trigger snapshot if found. This is an abstract graph witness only, not a freeze/physical/pool witness."
+  ],
+  "limits": [
+    "The hidden/frozen-body dispatcher question remains separate; no constant-snapshot edge is added.",
+    "No new NativePlayer/native/browser/gameplay execution.",
+    "This refinement is a prospective sound quotient, not an authorization or execution result."
+  ],
+  "inputs": {
+    "evidence/native/footprint-jump-attack-extension-design-20261026.json": "56792cfa26ac6b93773ddafa49f1b0cb6504ef204e167f4eea29a5ff4bd28850",
+    "evidence/native/footprint-jump-attack-extension-independent-design-review-20261026.json": "e7874537e108ba9946f78b017ef676cec8f7f40857be04ba69fd54f51eacd969",
+    "evidence/native/footprint-jump-attack-search-20261026.json": "3982d0b451d90ce5f81ee7b9a4b77419b8e1e7784a3dcfa00eb996dba2f30ba9",
+    "evidence/native/footprint-jump-attack-helper-first-run-20261026.py": "430b557a90e2e359e2e3648e29153e3bf88f62f32da6fb862007a5cac082b014",
+    "tools/native/review_footprint_jump_attack.py": "430b557a90e2e359e2e3648e29153e3bf88f62f32da6fb862007a5cac082b014",
+    "src/game/player-particles.js": "744d1230e0e4c65fcb56b39506ad2307f4e5a6d4a182682efe38cefc1b69b0ca",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0048d6b0.c": "4b66d1234d9202cf926b9da96e6bd00e742747649b491e91f6420841ca24fa41"
+  }
+}

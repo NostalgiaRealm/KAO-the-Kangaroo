@@ -1,0 +1,286 @@
+{
+  "config": {
+    "argv": [
+      "/home/rick/.nvm/versions/node/v24.13.1/bin/node",
+      "/home/rick/Documents/Rebuilds/KAO the Kangaroo/node_modules/.bin/playwright",
+      "test",
+      "tests/browser/bonus-return-pickups.spec.js",
+      "--workers=1",
+      "--reporter=line,json",
+      "--output=.local/test-results/DAkDqJGT-bonus-return"
+    ],
+    "configFile": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/playwright.config.js",
+    "rootDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "snapshotDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "viewport": {
+            "width": 1280,
+            "height": 960
+          },
+          "launchOptions": {
+            "executablePath": "/usr/bin/chromium-browser",
+            "args": [
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "bonus-return-pickups.spec.js",
+      "file": "bonus-return-pickups.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "bonus return preserves consumed parent healing without a bonus retry",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 47379,
+                  "error": {
+                    "message": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.",
+                    "stack": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js:71:14",
+                    "location": {
+                      "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js",
+                      "column": 14,
+                      "line": 71
+                    },
+                    "snippet": "  69 |   expect(consumed.state.health).toBe(85);\n  70 |   await page.locator('#resume').click();\n> 71 |   await page.waitForFunction(()=>window.__kao.scene==='bonus.01'&&window.__kao.mode==='playing'&&document.querySelector('#loading').hidden,null,{timeout:15000});\n     |              ^\n  72 |   const bonusStart=await page.evaluate(()=>({tick:__kao.tick,state:__kao.state,archive:__kao.playerLeave.parentArchive}));\n  73 |   expect(bonusStart.state.lives).toBe(consumed.state.lives);expect(bonusStart.archive.sceneId).toBe('level.01');\n  74 |   if(retry){"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js",
+                        "column": 14,
+                        "line": 71
+                      },
+                      "message": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n\n  69 |   expect(consumed.state.health).toBe(85);\n  70 |   await page.locator('#resume').click();\n> 71 |   await page.waitForFunction(()=>window.__kao.scene==='bonus.01'&&window.__kao.mode==='playing'&&document.querySelector('#loading').hidden,null,{timeout:15000});\n     |              ^\n  72 |   const bonusStart=await page.evaluate(()=>({tick:__kao.tick,state:__kao.state,archive:__kao.playerLeave.parentArchive}));\n  73 |   expect(bonusStart.state.lives).toBe(consumed.state.lives);expect(bonusStart.archive.sceneId).toBe('level.01');\n  74 |   if(retry){\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js:71:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:21.218Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "bonus-return-pickups",
+                      "contentType": "application/json",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return/bonus-return-pickups-bonus-c8ccb-aling-without-a-bonus-retry/attachments/bonus-return-pickups-3083c94f3a891256c7a48c8f700b15ed348c6fd1.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return/bonus-return-pickups-bonus-c8ccb-aling-without-a-bonus-retry/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return/bonus-return-pickups-bonus-c8ccb-aling-without-a-bonus-retry/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return/bonus-return-pickups-bonus-c8ccb-aling-without-a-bonus-retry/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js",
+                    "column": 14,
+                    "line": 71
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b8d972d26a59dbba77f0-799b2996270e832b96ff",
+          "file": "bonus-return-pickups.spec.js",
+          "line": 38,
+          "column": 33
+        },
+        {
+          "title": "bonus return reapplies temporary pickups after a committed production retry",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 47456,
+                  "error": {
+                    "message": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.",
+                    "stack": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js:71:14",
+                    "location": {
+                      "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js",
+                      "column": 14,
+                      "line": 71
+                    },
+                    "snippet": "  69 |   expect(consumed.state.health).toBe(85);\n  70 |   await page.locator('#resume').click();\n> 71 |   await page.waitForFunction(()=>window.__kao.scene==='bonus.01'&&window.__kao.mode==='playing'&&document.querySelector('#loading').hidden,null,{timeout:15000});\n     |              ^\n  72 |   const bonusStart=await page.evaluate(()=>({tick:__kao.tick,state:__kao.state,archive:__kao.playerLeave.parentArchive}));\n  73 |   expect(bonusStart.state.lives).toBe(consumed.state.lives);expect(bonusStart.archive.sceneId).toBe('level.01');\n  74 |   if(retry){"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js",
+                        "column": 14,
+                        "line": 71
+                      },
+                      "message": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.\n\n  69 |   expect(consumed.state.health).toBe(85);\n  70 |   await page.locator('#resume').click();\n> 71 |   await page.waitForFunction(()=>window.__kao.scene==='bonus.01'&&window.__kao.mode==='playing'&&document.querySelector('#loading').hidden,null,{timeout:15000});\n     |              ^\n  72 |   const bonusStart=await page.evaluate(()=>({tick:__kao.tick,state:__kao.state,archive:__kao.playerLeave.parentArchive}));\n  73 |   expect(bonusStart.state.lives).toBe(consumed.state.lives);expect(bonusStart.archive.sceneId).toBe('level.01');\n  74 |   if(retry){\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js:71:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:33:10.435Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "bonus-return-pickups",
+                      "contentType": "application/json",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return/bonus-return-pickups-bonus-06306--committed-production-retry/attachments/bonus-return-pickups-277f7798c294d286506b56ad159f2926cf6b62ed.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return/bonus-return-pickups-bonus-06306--committed-production-retry/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return/bonus-return-pickups-bonus-06306--committed-production-retry/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/DAkDqJGT-bonus-return/bonus-return-pickups-bonus-06306--committed-production-retry/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/bonus-return-pickups.spec.js",
+                    "column": 14,
+                    "line": 71
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b8d972d26a59dbba77f0-28f16c124ec2c7b59240",
+          "file": "bonus-return-pickups.spec.js",
+          "line": 38,
+          "column": 33
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-25T12:32:20.496Z",
+    "duration": 99011.766,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

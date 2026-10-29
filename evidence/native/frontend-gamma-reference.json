@@ -1,0 +1,22 @@
+{
+  "source": "rdx6f.dll supplied disc installation",
+  "sourceSha256": "7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f",
+  "evidenceType": "static x86 disassembly and binary constants, not runtime gamma measurement",
+  "interface": "kao 0x499350 copies rdx interface0x1001e2b0 to0x5ccd28; gamma slot0x5ccd80 maps rdx0x1001e308 to0x1000108c ->0x100044e0 ->0x10001d80",
+  "constants": {
+    "0x10018020": 65535.0,
+    "0x10018030": 0.00390625,
+    "0x10018040": 1.0
+  },
+  "formula": "ramp[0]=0; ramp[i]=trunc(65535*pow(i/256,1/gamma)) for i=1..255; identical WORD arrays for R,G,B",
+  "output": "0x10001e27 calls gamma-control vtable+0x10 with flags0 and1536-byte ramp",
+  "uiMapping": "kao0x45a410: gamma=slider*2.5+0.5; neutral gamma1 corresponds slider0.2",
+  "nativeEndpoint": {
+    "gamma1WhiteRamp": 65279
+  },
+  "browserAdaptation": "Continuous full-range output-space exponent1/gamma is the proposed browser adaptation; native ramp hardware quantization and i/256 endpoint are not required color limits.",
+  "limitations": [
+    "Hardware gamma application through Wine/d7vk may differ; no measured native desktop gamma readback.",
+    "Browser filter must use sRGB component transfer, not default linearRGB, to correspond to display output."
+  ]
+}

@@ -1,0 +1,20 @@
+--- evidence/native/pd029-before/src/game/player.js
++++ src/game/player.js
+@@ -88,7 +88,7 @@
+     this.animation = options.initialAnimation || 'enter'; this.sourceAnimation = this.animation;
+     this.sourceFrame = 0; this.targetFrame = 1; this.frame = 0;
+     this.blendFrames = 0; this.blendProgress = 0;
+-    this.multipliers = [0, 0, 0, 1]; this.rootScale = 1;
++    this.multipliers = [.001, 0, 0, 0]; this.rootScale = 1;
+     this.sampledFlags = new Set();
+     this.animationBreak=false; //565fc8 starts in BSS; reset deliberately retains it.
+     this.inputState=createPlayerInputState();this.inputPreviousPosition=copy(this.position);this.stationary=false;
+@@ -218,7 +218,7 @@
+     this.cachedControls={turn:0,forward:0,strafe:0};
+     this.animation = this.sourceAnimation = animation; this.sourceFrame = 0; this.targetFrame = 1;
+     this.blendFrames = 0; this.blendProgress = 0; this.sampledFlags.clear();
+-    this.multipliers = [0, 0, 0, 1]; this.rootScale = 1;
++    this.multipliers = [.001, 0, 0, 0]; this.rootScale = 1;
+     this.cameraLookActive = false;
+     this.cameraInvertY=0;this.pitchUnits=0;this.rollUnits=0;
+     this.deathTicks = 0;this.deathMode=0;this.deathAngel?.reset();this.fallRecovery?.reset();

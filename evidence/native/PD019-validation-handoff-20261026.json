@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "status": "implemented_focused_checks_passed_independent_final_review_pending",
+  "scope": "PD019 ordinary-proxy floor containment and height only. Explicit producer marker routed through reused TriangleWorld items; unmarked/map/vehicle evaluator, caller policy and plane arithmetic unchanged.",
+  "productFiles": [
+    "src/proxy-floor-query.js",
+    "src/game/collision.js"
+  ],
+  "originalComparison": {
+    "queries": 2216,
+    "cases": 21,
+    "accepted": 1595,
+    "helperAdmissionsAndAcceptedHeightBitsExact": true,
+    "actualMarkedTriangleWorldAdmissionsAndAcceptedHeightBitsExact": true,
+    "adapterBoundary": "Real NativeProxyCollision and TriangleWorld update/floorAt. Only nearby is replaced with the already admitted single face, matching the native controlled per-face probe. No native broadphase or competing-face claim.",
+    "nativeInputs": "Float32 query positions and maximum; production input quantization and query maximum construction are unchanged."
+  },
+  "validation": [
+    {
+      "log": "evidence/native/PD019-focused-tests-initial-20261026.txt",
+      "passed": 5,
+      "failed": 1,
+      "ms": 114.574566,
+      "scope": "All native helper/adapter queries plus exact prior unmarked evaluator, reused marker, ranking/owner/static controls passed. One extra caller-control assumption failed."
+    },
+    {
+      "log": "evidence/native/PD019-caller-gates-tests-20261026.txt",
+      "passed": 1,
+      "failed": 0,
+      "ms": 69.864284,
+      "scope": "Only corrected caller-gates test; synthetic downward reversal explicitly distinguished from original capture. No product change or other test rerun."
+    },
+    {
+      "log": "evidence/native/PD019-support-tests-20261026.txt",
+      "passed": 2,
+      "failed": 0,
+      "ms": 163.047343,
+      "scope": "Only four shipped native support cases and actual NativePlayer carry-before-input/no-double-carry test."
+    }
+  ],
+  "initialFailures": [
+    {
+      "log": "evidence/native/PD019-focused-tests-initial-20261026.txt",
+      "initialTestSource": "evidence/native/PD019-floor-test-initial-20261026.js",
+      "error": "assert.ok(downward): the native sample set contains no accepted downward face.",
+      "resolution": "Changed only the caller-control fixture to explicitly reverse an accepted face and set two-sided eligibility. Reran that one test; no product change."
+    }
+  ],
+  "limits": [
+    "No full test suite, plane suite, build, browser, Wine or campaign run.",
+    "No timing, broadphase, degeneracy, vehicle arithmetic or caller query-construction correction.",
+    "Controlled original prior-best/max bounds isolate the face; general ranking remains the existing port caller contract.",
+    "Original probe, proposal and pre-PD019 source are preserved unchanged.",
+    "Final product hashes are a scoped source snapshot; root owns later combined build and change ledger."
+  ],
+  "files": {
+    "evidence/native/proxy-collision-planes-original-20261026.json": "5ee0f139a4a182a8d452f9659dff56bfc67a9363f3922ef306358da59e4fedfc",
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/native/review_proxy_floor_queries.py": "149f17cab21a0a7491823621d843e2aa4d21a1afb5f72db5d526e5397772a107",
+    "tools/native/emulate_particle_scheduler.py": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444990.c": "ee31d93e7aac205dd01efa50555e33ea4fb39a7d57f58a5e7fa5075f270c8c40",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444990.asm": "a4e7075a87ad09234eabf3cd6decfae6700d01c85b87470e93cb7affd3fb485a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444e90.c": "26ae2f63006e334d26d4e9f47706ca51dda32aac5fa11da63331b8031048e9bb",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444e90.asm": "89c0f1eab9a8131f3b0fe375cb21c88a24ccf83b73f8b5769cecfffc180bae37",
+    "src/proxy-floor-query.js": "ca6960fa9ba81a3b0513ad401a082e2ac07439d0240f1d8415a6177a48f825bb",
+    "src/game/collision.js": "c484dbdf2e4570735dacc760c9bf5f36d3c5405d2a7066ca39dedb312e790694",
+    "tests/proxy-floor-query.test.js": "e8758a409b5196a4010a24203a2c21f505479e901df0a94ae0b9207da9694511",
+    "tests/player-support-native.test.js": "ec349e543880df731d4ae9284a3bff73b9dd3376dad37a7cb4f6a4b4e9b376d9",
+    "docs/native-proxy-floor-query-precision.md": "afcf1367bd2921f0e88e5ad0854b42446cabdc3147e7cc220bed16d3f9a6f7ba",
+    "evidence/native/PD019-before-20261026/src/game/collision.js": "63b722186420933272ac951400fe0be93cfcb6624a1169c6ff7fe52947559816",
+    "evidence/native/PD019-before-20261026/docs/native-proxy-floor-query-precision.md": "15604690e43917e67b523f200a8aa29e2a7977da90308d442bafdb1210abe7e4",
+    "evidence/native/PD019-floor-proposal-20261026.json": "7bb2745396e59ef0d45955b4f2526f56b60c43ed8e7896a48e8e6e0422bfaa56",
+    "evidence/native/PD019-independent-probe-review-20261026.json": "075b1042930a8960d600f240786b5e30f16181bd616924709343425d47befb6b",
+    "evidence/native/proxy-floor-queries-original-20261026.json": "ea359cc832da55c825aa9dae5dcca27f97e4f1b7ca6560d7f58f578847c74457",
+    "evidence/native/proxy-floor-queries-comparison-20261026.json": "672c352ecb42eedc5de12a0ef75022f4b35c77ff9c781c93bb5d56c686fd6a06",
+    "evidence/native/PD019-floor-test-initial-20261026.js": "6c45fecd0574d5c4181bf17db213b8abb57b403257d5165c19b291f783dc1584",
+    "evidence/native/PD019-focused-tests-initial-20261026.txt": "ad2e53e22abfdbc0f05e29e48a9d3546faff01753a73b935bd72af9e258d9087",
+    "evidence/native/PD019-caller-gates-tests-20261026.txt": "a4f16f2c802d71503932d31fcb8e8fdc653fa4c3872390facba821976dea6f07",
+    "evidence/native/PD019-support-tests-20261026.txt": "2e385288d54e257683e9e54c158066f046fa33f6ed44893d0e34a1b13d261753",
+    "src/proxy-collision.js": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7",
+    "src/proxy-collision-plane.js": "0e83db1b8a8aacefe7ccc8fa7cd47e8a170479a72f97bd42c3b7aa47944e7fd8",
+    "src/game/player-support.js": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc",
+    "src/game/player.js": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca",
+    "evidence/native/PD019-source-snapshot-20261026/src/proxy-floor-query.js": "ca6960fa9ba81a3b0513ad401a082e2ac07439d0240f1d8415a6177a48f825bb",
+    "evidence/native/PD019-source-snapshot-20261026/src/game/collision.js": "c484dbdf2e4570735dacc760c9bf5f36d3c5405d2a7066ca39dedb312e790694",
+    "evidence/native/PD019-source-snapshot-20261026/tests/proxy-floor-query.test.js": "e8758a409b5196a4010a24203a2c21f505479e901df0a94ae0b9207da9694511",
+    "evidence/native/PD019-source-snapshot-20261026/tests/player-support-native.test.js": "ec349e543880df731d4ae9284a3bff73b9dd3376dad37a7cb4f6a4b4e9b376d9",
+    "evidence/native/PD019-source-snapshot-20261026/docs/native-proxy-floor-query-precision.md": "afcf1367bd2921f0e88e5ad0854b42446cabdc3147e7cc220bed16d3f9a6f7ba"
+  }
+}

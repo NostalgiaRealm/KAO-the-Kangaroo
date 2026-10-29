@@ -1,0 +1,57 @@
+{
+  "scene": "level.11",
+  "scope": "Shorter single jump from observed supported pal3 edge to surveyed flat bank. Landing pause before any encounter.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -500,
+    "maxObservationGapTicks": 32
+  },
+  "sections": {
+    "east-bank-land-and-stage": [
+      {
+        "kind": "face",
+        "target": [
+          2610,
+          -2480
+        ],
+        "tolerance": 250,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 8
+      },
+      {
+        "kind": "walk",
+        "target": [
+          2610,
+          -2480
+        ],
+        "radius": 16,
+        "maxTicks": 900,
+        "jump": true,
+        "jumpTicks": 75,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": false
+      },
+      {
+        "kind": "walk",
+        "target": [
+          2730,
+          -2570
+        ],
+        "radius": 18,
+        "maxTicks": 700
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

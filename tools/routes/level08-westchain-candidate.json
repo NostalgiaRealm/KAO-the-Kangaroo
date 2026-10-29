@@ -1,0 +1,587 @@
+{
+  "scope": "CPU-only continuation reconstructed from actual paused Level08 tick1064 after one20damage hit. Starting80health is preserved. One bounded5tick cadence candidate reached the west bank without further damage; first onward center launches were rejected and retained. No actual continuation or native playthrough claim. Short initial section intentionally pauses on kra_05 for a fresh observation before extending.",
+  "scene": "level.08",
+  "preconditions": [
+    "Actual paused earned state is level08-course1-kra00-state.json plus planning/extra snapshots at1064; no CPU state transfer.",
+    "Starting80health247coins2lives1checkpoint. Actual source hurt safety deadline1299 and contact deadline1311 retained in CPU reconstruction.",
+    "Use continuous trusted key driver with timed jump and grounded gate; do not insert implicit per-leg UI pauses."
+  ],
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "jumpTicksMeaning": "Hold jump only while elapsed logical ticks since this leg started is less than72; then release even before arrival. Do not restart the pulse on landing or observation.",
+    "landMeaning": "A jump leg completes only inside its radius AND grounded. Continue steering after jump release if still outside radius.",
+    "waitMeaning": "Release all keys for the exact stated logical ticks, then continue within the same loop.",
+    "failStops": [
+      "health below starting value",
+      "playerY below -780 (conservative planner stop, not a native death predicate)",
+      "clock rewind",
+      "observation gap above32",
+      "leg maxTicks exceeded",
+      "unexpected scene or mode change"
+    ],
+    "stopOnDamage": true,
+    "minimumY": -780
+  },
+  "sections": {
+    "kra00-to-kra05": [
+      {
+        "kind": "walk",
+        "target": [
+          -180,
+          600
+        ],
+        "radius": 14,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -200,
+          825
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "kra00-to-westbank": [
+      {
+        "kind": "walk",
+        "target": [
+          -180,
+          600
+        ],
+        "radius": 14,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -200,
+          825
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -210,
+          960
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -239,
+          1170
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -285,
+          1275
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -455,
+          1521
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -485,
+          1625
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -554,
+          1946
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -590,
+          2065
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -665,
+          2320
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ],
+    "kra05-to-westbank": [
+      {
+        "kind": "walk",
+        "target": [
+          -210,
+          960
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -239,
+          1170
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -285,
+          1275
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -455,
+          1521
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -485,
+          1625
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -554,
+          1946
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -590,
+          2065
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -665,
+          2320
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ],
+    "westbank-to-upperbank": [
+      {
+        "kind": "walk",
+        "target": [
+          -660,
+          2420
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -700,
+          2520
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -700,
+          2720
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-continuation-edgelate-cadence5.json",
+    "level08-continuation-kra05-bank-cadence5.json",
+    "level08-continuation-kra05-bank-cadence8.json",
+    "level08-continuation-westbank-stairs-cadence5.json",
+    "level08-continuation-westbank-stairs-cadence8.json"
+  ],
+  "cpuMilestones": [
+    {
+      "tick": 1064,
+      "position": {
+        "x": -104.09697723388672,
+        "y": -696.9649047851562,
+        "z": 442.59326171875
+      },
+      "health": 80,
+      "target": null
+    },
+    {
+      "tick": 1379,
+      "position": {
+        "x": -171.5230255126953,
+        "y": -664.0942993164062,
+        "z": 592.5169677734375
+      },
+      "health": 80,
+      "target": [
+        -180,
+        600
+      ]
+    },
+    {
+      "tick": 1499,
+      "position": {
+        "x": -199.39932250976562,
+        "y": -714.5542602539062,
+        "z": 808.2578125
+      },
+      "health": 80,
+      "target": [
+        -200,
+        825
+      ]
+    },
+    {
+      "tick": 1523,
+      "position": {
+        "x": -199.8040771484375,
+        "y": -713.8119506835938,
+        "z": 813.3216552734375
+      },
+      "health": 80,
+      "target": null
+    },
+    {
+      "tick": 1623,
+      "position": {
+        "x": -210.38047790527344,
+        "y": -700.5110473632812,
+        "z": 953.895263671875
+      },
+      "health": 80,
+      "target": [
+        -210,
+        960
+      ]
+    },
+    {
+      "tick": 1713,
+      "position": {
+        "x": -237.66648864746094,
+        "y": -653.211669921875,
+        "z": 1148.3731689453125
+      },
+      "health": 80,
+      "target": [
+        -239,
+        1170
+      ]
+    },
+    {
+      "tick": 1737,
+      "position": {
+        "x": -238.33668518066406,
+        "y": -655.0069580078125,
+        "z": 1156.7579345703125
+      },
+      "health": 80,
+      "target": null
+    },
+    {
+      "tick": 1827,
+      "position": {
+        "x": -283.4635009765625,
+        "y": -668.9207153320312,
+        "z": 1268.9559326171875
+      },
+      "health": 80,
+      "target": [
+        -285,
+        1275
+      ]
+    },
+    {
+      "tick": 1967,
+      "position": {
+        "x": -445.0555725097656,
+        "y": -682.1395263671875,
+        "z": 1503.354736328125
+      },
+      "health": 80,
+      "target": [
+        -455,
+        1521
+      ]
+    },
+    {
+      "tick": 1991,
+      "position": {
+        "x": -447.6534423828125,
+        "y": -682.1395263671875,
+        "z": 1507.720458984375
+      },
+      "health": 80,
+      "target": null
+    },
+    {
+      "tick": 2076,
+      "position": {
+        "x": -482.14483642578125,
+        "y": -682.1395263671875,
+        "z": 1618.4512939453125
+      },
+      "health": 80,
+      "target": [
+        -485,
+        1625
+      ]
+    },
+    {
+      "tick": 2236,
+      "position": {
+        "x": -551.0531005859375,
+        "y": -678.1395263671875,
+        "z": 1926.3968505859375
+      },
+      "health": 80,
+      "target": [
+        -554,
+        1946
+      ]
+    },
+    {
+      "tick": 2260,
+      "position": {
+        "x": -551.5800170898438,
+        "y": -678.1395263671875,
+        "z": 1929.7705078125
+      },
+      "health": 80,
+      "target": null
+    },
+    {
+      "tick": 2355,
+      "position": {
+        "x": -588.8746337890625,
+        "y": -678.1395263671875,
+        "z": 2058.67431640625
+      },
+      "health": 80,
+      "target": [
+        -590,
+        2065
+      ]
+    },
+    {
+      "tick": 2475,
+      "position": {
+        "x": -659.9951171875,
+        "y": -708.8743286132812,
+        "z": 2299.7587890625
+      },
+      "health": 80,
+      "target": [
+        -665,
+        2320
+      ]
+    }
+  ],
+  "kra05Handoff": {
+    "observedTick": 1528,
+    "observedStateFiles": [
+      "level08-course1-kra05-state.json",
+      "level08-course1-kra05-planning-state.json"
+    ],
+    "scope": "Two bounded current-source CPU reconstructions from actual observed state; no actual onwards traversal claim.",
+    "outcomes": [
+      {
+        "cadence": 5,
+        "tick": 2480,
+        "health": 80,
+        "coins": 249
+      },
+      {
+        "cadence": 8,
+        "tick": 2456,
+        "health": 80,
+        "coins": 249
+      }
+    ],
+    "postArrival": "Trusted driver releases keys and pauses. Resume neutral to settle, then ordinary Enter checkpoint may be placed after verifying actual grounded stable shelf. No checkpoint action is automated by this route."
+  },
+  "westbankHandoff": {
+    "observedTick": 2511,
+    "health": 80,
+    "checkpointTick": 2492,
+    "scope": "Two CPU-only5/8tick continuation trials pass first source ledge catch/climb and second jump. East-side walk ramp failed at collision and is not handed off.",
+    "sourceAnimations": "First jump naturally enters catch\u2192hang\u2192edgeup while held forward; no special input or state write.",
+    "endTicks": [
+      2969,
+      2967
+    ],
+    "endRegion": [
+      -700,
+      -394,
+      2710
+    ]
+  }
+}

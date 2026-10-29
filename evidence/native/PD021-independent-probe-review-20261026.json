@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "reviewer": "audio_completion",
+  "prospectiveProposal": "PD021",
+  "status": "closed_no_material_probe_blocker",
+  "scope": "Independent read-only review of selected static-map original per-face floor probes and diagnostic comparison. No emulator, analyzer, test, browser, Wine, build or product edit by reviewer.",
+  "findings": [],
+  "reviewedConclusions": [
+    "All six arguments and the query/best/maximum/result globals match the original 00444990 and 00444b50 ABI. Metadata constants are copied, not dereferenced. Unmodified source vertices retain 16-byte stride and raw face records retain 32 bytes.",
+    "The probe copies selected raw map bytes rather than regenerating planes or vertices. Independent read-only inspection confirms all 24 raw face slices and corner values, source offsets, and reversed prepared polygon indices against the bound Level1/8 maps.",
+    "Original quads read all four source indices; negative-normal mode reverses the entire index sequence. The diagnostic uses full original source polygons, not the display-triangle diagonal.",
+    "Edge subtractions and products round independently under PC24 before comparison. Height rounds X/Z products, their sum, addition of plane distance and division; FCHS is last.",
+    "Quad 00444b50 requires best<height and height<maximum. Triangle 00444990 requires best<height and height<=maximum. Static 00444e90 uses an inline triangle body with equivalent per-operation arithmetic and the same inclusive maximum; quad calls 00444b50.",
+    "The probe uses minimum normal magnitude .05 as sample selection, not as the original caller threshold. Original caller type/slope and owner admission remain separate policies.",
+    "The current comparison constructs actual TriangleWorld items and combines display triangles for one source face. It does not execute owner masks, broadphase or ranking against other source faces.",
+    "A future correction should be explicitly limited to static source polygons with their original planes and 3/4-corner source identity. Ordinary proxy PD019, moving transforms, vehicle ownership and broadphase remain outside this probe."
+  ],
+  "retainedResults": {
+    "faces": 24,
+    "level1Triangles": 6,
+    "level1Quads": 6,
+    "level8Triangles": 6,
+    "level8Quads": 6,
+    "controlledQueries": 300,
+    "originalAccepted": 223,
+    "currentAdmissionDifferences": 33,
+    "currentAcceptedHeightBitDifferences": 122,
+    "maximumHeightDifference": 0.00290679931640625,
+    "diagnosticAdmissionDifferences": 0,
+    "diagnosticHeightBitDifferences": 0,
+    "allAdmissionDifferencesAreMaximumBoundarySamples": true,
+    "sampledNegativeNormalFaces": 0,
+    "acceptedOriginalHeightRange": [
+      -393.3721008300781,
+      752.8221435546875
+    ],
+    "reviewerReranChecks": false
+  },
+  "integrity": {
+    "receipts": [
+      {
+        "path": "evidence/native/map-floor-queries-original-20261026.json",
+        "inputFilesVerified": 14,
+        "unresolvedMismatches": []
+      },
+      {
+        "path": "evidence/native/map-floor-queries-comparison-20261026.json",
+        "inputFilesVerified": 5,
+        "unresolvedMismatches": []
+      }
+    ],
+    "rawFaceAndCornerRecordsIndependentlyInspected": 24,
+    "historicalInputs": [
+      {
+        "path": "src/game/collision.js",
+        "expectedSha256": "c484dbdf2e4570735dacc760c9bf5f36d3c5405d2a7066ca39dedb312e790694",
+        "preservedSnapshot": "evidence/native/PD019-source-snapshot-20261026/src/game/collision.js",
+        "note": "Concurrent registered PD020 work follows the retained PD019 capture; no comparison was rerun."
+      }
+    ]
+  },
+  "limitations": [
+    "All 24 selected normals are upward. Downward/two-sided reversal is source-reviewed but not exercised by these retained native samples.",
+    "Controlled float32 positions and maximums do not establish production caller query construction.",
+    "Best=-1e30 is below every sampled accepted height and isolates per-face evaluation; original competing-face ranking is not executed.",
+    "Only selected Level1/8 source correspondence is verified, not every scene or authored face.",
+    "No live contacts, rendered outcome, campaign completion, moving-map transform or vehicle/proxy behavior is validated.",
+    "This closes probe/source review only; no product implementation or later combined build is reviewed here."
+  ],
+  "files": [
+    {
+      "path": "evidence/native/PD019-source-snapshot-20261026/src/game/collision.js",
+      "sha256": "c484dbdf2e4570735dacc760c9bf5f36d3c5405d2a7066ca39dedb312e790694"
+    },
+    {
+      "path": "evidence/native/map-floor-queries-comparison-20261026.json",
+      "sha256": "39f0c7c93825b60caf6c1c0e048acba8e7fd7f3b872f811a9f0e189752faaecd"
+    },
+    {
+      "path": "evidence/native/map-floor-queries-original-20261026.json",
+      "sha256": "d9a2d815da1e759a906c2c0a628711ab3663fe0825fd46fbe2a4dcd38c5157dd"
+    },
+    {
+      "path": "extracted/world/level.01/map-win.bin",
+      "sha256": "b6e0f07d9d5688bd33ef80d9041f1d3bf31165e802f7f5dd8260e1b6ee0273b2"
+    },
+    {
+      "path": "extracted/world/level.08/map-win.bin",
+      "sha256": "30982fa202ecf92b23035be03674b82cb6d6c80c2b095b4b114c2d2fd9b73534"
+    },
+    {
+      "path": "public/assets/scenes/level.01.json",
+      "sha256": "2a2f9439598f8bdea83693cfe1495ecb8bdb9f723d1c486816cb6ecbb8ba786c"
+    },
+    {
+      "path": "public/assets/scenes/level.08.json",
+      "sha256": "2914a7efcef76df6563cae6b25efb801822dbc80315f7834a46ccb986a5c3d00"
+    },
+    {
+      "path": "recovered-source/inputs/installed-kao.exe/kao.exe",
+      "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444990.asm",
+      "sha256": "a4e7075a87ad09234eabf3cd6decfae6700d01c85b87470e93cb7affd3fb485a"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444b50.asm",
+      "sha256": "805d04c004def45d952ddb0bd93a536b47a7a2c5e3ce4abf3ee09f921c3fe280"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444e90.asm",
+      "sha256": "89c0f1eab9a8131f3b0fe375cb21c88a24ccf83b73f8b5769cecfffc180bae37"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444990.c",
+      "sha256": "ee31d93e7aac205dd01efa50555e33ea4fb39a7d57f58a5e7fa5075f270c8c40"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444b50.c",
+      "sha256": "d64797c6b460a00974526b514197e3de9cbf4707399f320b873d2cc64737c07b"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00444e90.c",
+      "sha256": "26ae2f63006e334d26d4e9f47706ca51dda32aac5fa11da63331b8031048e9bb"
+    },
+    {
+      "path": "tools/compare_map_floor_queries.mjs",
+      "sha256": "5094643acf08f195c304ba85fd32621a4337ce440eb35a138757a2929bf83892"
+    },
+    {
+      "path": "tools/kao_formats.py",
+      "sha256": "617f77b7dcbc9aa57f4fef89b4a92827ecb7ebd34acbad52f274bae0ab856a23"
+    },
+    {
+      "path": "tools/native/emulate_particle_scheduler.py",
+      "sha256": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a"
+    },
+    {
+      "path": "tools/native/review_map_floor_queries.py",
+      "sha256": "05a0a6094ed5e2106c588ade263f07668e5bc0e8c6a96352e216ae120719a38f"
+    }
+  ]
+}

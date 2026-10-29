@@ -1,0 +1,373 @@
+{
+  "config": {
+    "argv": [
+      "/home/rick/.nvm/versions/node/v24.13.1/bin/node",
+      "/home/rick/Documents/Rebuilds/KAO the Kangaroo/node_modules/.bin/playwright",
+      "test",
+      "tests/browser/vehicles.spec.js"
+    ],
+    "configFile": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/playwright.config.js",
+    "rootDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "snapshotDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "viewport": {
+            "width": 1280,
+            "height": 960
+          },
+          "launchOptions": {
+            "executablePath": "/usr/bin/chromium-browser",
+            "args": [
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "evidence/browser/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "vehicles.spec.js",
+      "file": "vehicles.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "level.03 controlled save fixture boards the original vehicle through keyboard movement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7985,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T21:47:46.246Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cb1b3e2fec3d1cfc9b4-739de5cde8140685faa3",
+          "file": "vehicles.spec.js",
+          "line": 11,
+          "column": 121
+        },
+        {
+          "title": "level.27 controlled save fixture boards the original vehicle through keyboard movement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 24865,
+                  "error": {
+                    "message": "TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.",
+                    "stack": "TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js:45:14",
+                    "location": {
+                      "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js",
+                      "column": 14,
+                      "line": 45
+                    },
+                    "snippet": "  43 |   await page.keyboard.up('Space');\n  44 |   const expectedClass={'level.03':48,'level.27':36,'level.10':35,'level.15':34,'level.22':33,extra:35}[scene];\n> 45 |   await page.waitForFunction(classId=>window.__kao.particles?.slots.some(s=>s.classId===classId),expectedClass,{timeout:5000});\n     |              ^\n  46 |   const activeEffects=await page.evaluate(()=>({tick:window.__kao.tick,particles:window.__kao.particles,pending:window.__kao.pendingSystems,state:window.__kao.state,vehicle:window.__kao.vehicle}));\n  47 |   expect(activeEffects.state.health).toBeGreaterThan(0);expect(activeEffects.vehicle.active).toBeTruthy();\n  48 |   const start=await page.evaluate(()=>window.__kao.tick);await page.waitForFunction(start=>window.__kao.tick>=start+125,start);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js",
+                        "column": 14,
+                        "line": 45
+                      },
+                      "message": "TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.\n\n  43 |   await page.keyboard.up('Space');\n  44 |   const expectedClass={'level.03':48,'level.27':36,'level.10':35,'level.15':34,'level.22':33,extra:35}[scene];\n> 45 |   await page.waitForFunction(classId=>window.__kao.particles?.slots.some(s=>s.classId===classId),expectedClass,{timeout:5000});\n     |              ^\n  46 |   const activeEffects=await page.evaluate(()=>({tick:window.__kao.tick,particles:window.__kao.particles,pending:window.__kao.pendingSystems,state:window.__kao.state,vehicle:window.__kao.vehicle}));\n  47 |   expect(activeEffects.state.health).toBeGreaterThan(0);expect(activeEffects.vehicle.active).toBeTruthy();\n  48 |   const start=await page.evaluate(()=>window.__kao.tick);await page.waitForFunction(start=>window.__kao.tick>=start+125,start);\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js:45:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T21:47:54.415Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js",
+                    "column": 14,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8cb1b3e2fec3d1cfc9b4-f64df3ab3d87dec63f3c",
+          "file": "vehicles.spec.js",
+          "line": 11,
+          "column": 121
+        },
+        {
+          "title": "level.10 controlled save fixture boards the original vehicle through keyboard movement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T21:48:20.885Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cb1b3e2fec3d1cfc9b4-e3e0531d0a4e17b85815",
+          "file": "vehicles.spec.js",
+          "line": 11,
+          "column": 121
+        },
+        {
+          "title": "level.15 controlled save fixture boards the original vehicle through keyboard movement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6060,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T21:48:26.898Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cb1b3e2fec3d1cfc9b4-daf3c46685b2c9fb10ec",
+          "file": "vehicles.spec.js",
+          "line": 11,
+          "column": 121
+        },
+        {
+          "title": "level.22 controlled save fixture boards the original vehicle through keyboard movement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5339,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T21:48:32.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cb1b3e2fec3d1cfc9b4-7b46f44463126cc90de8",
+          "file": "vehicles.spec.js",
+          "line": 11,
+          "column": 121
+        },
+        {
+          "title": "extra controlled save fixture boards the original vehicle through keyboard movement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T21:48:38.314Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8cb1b3e2fec3d1cfc9b4-512f9bb0f625b4e0bdcf",
+          "file": "vehicles.spec.js",
+          "line": 11,
+          "column": 121
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-23T21:47:45.515Z",
+    "duration": 59535.885,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

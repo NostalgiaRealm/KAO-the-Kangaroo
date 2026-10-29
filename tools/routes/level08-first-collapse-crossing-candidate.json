@@ -1,0 +1,82 @@
+{
+  "status": "prepared-from-earned-collapse-bank28044",
+  "scope": "One fresh frozen0u CPU candidate using wider supported static takeoff then ordinary jump across the first collapsing-ledge region onto staticbank. Isolated CPU lower16 test changes17 to16 only in the model; live route has no state/counter override. Sampled ground owners remain134908, so this modeled crossing does not stand on skarpa1 or demonstrate its collapse timer.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-cb34a154.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Use actual28044 staticbank pose12099.537/7589.443,60health.",
+    "Keep run-up and jump continuous; existing damage/fall guards remain.",
+    "Static takeoff12210/7655 is within134908/20,about40units from nearest triangle edge; target12360/7800 is on134908/8. Center support is not a universal body/input margin claim.",
+    "Stop on landing bank; ESKIMOS0 and second collapsing ledge are excluded."
+  ],
+  "sections": {
+    "first-collapse-bank-to-static-exit": [
+      {
+        "kind": "face",
+        "target": [
+          12360,
+          7800
+        ],
+        "tolerance": 650,
+        "maxTicks": 300
+      },
+      {
+        "kind": "walk",
+        "target": [
+          12210,
+          7655
+        ],
+        "radius": 6,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          12360,
+          7800
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry3-collapse1-bank-state.json",
+    "level08-course1-retry3-collapse1-bank-planning-state.json",
+    "level08-continuation-retry3-collapse1-bank-collapse1late-cadence5-0uLME36y.json",
+    "level08-final-approach-floor-survey.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 28244,
+    "position": {
+      "x": 12359.650390625,
+      "y": -48.095401763916016,
+      "z": 7800.55078125
+    },
+    "yaw": 58233,
+    "health": 60,
+    "fallTicks": 0,
+    "coins": 323,
+    "lives": 1
+  }
+}

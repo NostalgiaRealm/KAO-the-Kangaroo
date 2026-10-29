@@ -1,0 +1,65 @@
+{
+  "reviewedAt": "2026-10-25T14:40:02.137948+00:00",
+  "scope": "Independent offline evidence review only; no browser, simulation, or product edits. Raw failed report preserved. Supports a separate narrow adjudication, not rewriting the raw passed flag.",
+  "rawReport": "evidence/browser/runtime-soak-xkoljxto-a.json",
+  "rawReportSha256": "0d3e9749993e4ac35d2682778d2bf38ae5f443e8bd232dd38e5a67ea2fead9bd",
+  "rawPassed": false,
+  "copiedFileRecord": "evidence/browser/runtime-soak-xkoljxto-a-copied-files.json",
+  "copiedFileRecordSha256": "084fe5415be2b8eb809e3c87bfc2a8a06d0b0f086c0049fc2aa6fdf36e21b472",
+  "independentPostRunCopyCheck": {
+    "fileCount": 2931,
+    "allHashesMatch": true,
+    "symlinks": [],
+    "bundleSha256": "77bb395ef603f03de315c3436860ac75bbd5bffcbdf38205ab7122896501cd1b",
+    "bundleMatchesRecorded": true,
+    "reason": "Original final copy hash assertion was after the failing network assertion and did not execute; this independently closes that skipped check."
+  },
+  "requestClassification": {
+    "counts": {
+      "80.adp.wav": 1,
+      "100.adp.wav": 1,
+      "1.adp.wav": 12,
+      "101.adp.wav": 11
+    },
+    "observedOrderMatchesTransitions": true,
+    "exactError": "net::ERR_ABORTED",
+    "expectedSequence": "80,100, then (1,101) eleven times, then1",
+    "basis": "Twelve Level1 departures and eleven world-map departures replace HTMLMediaElement.src; each entry track advances during its active sample and each settled map track101 is unpaused with positive media time. Built playMusic contains the inspected pause/src replacement branch.",
+    "limitation": "Request records have no per-event timestamps. Attribution is a supported sequence/count inference, not a timestamp-correlated network trace or proof of audible output."
+  },
+  "allTwelveDisposalsZero": true,
+  "errors": [],
+  "httpFailures": [],
+  "outsideRequests": [],
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "assessmentIndependentlyRecomputed": {
+    "warmHeapRange": 456092,
+    "warmHeapSlopePerCycle": 60759.26666666667,
+    "warmHeapMedian": 12679284,
+    "domNodeRange": 2,
+    "listenerRange": 0,
+    "audioBufferCounts": [
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97
+    ]
+  },
+  "conclusion": "The reported assertion failure is an overly narrow known-cancellation classifier. Resource criteria are satisfied in this bounded run; no repeat of twelve cycles is indicated by these records.",
+  "limits": [
+    "Warm heap slope remains positive60759.27 bytes/cycle, below declared65536; this does not prove absence of a longer-term leak.",
+    "Twelve ordinary Level1 entries with4-second active samples, Linux headless Chromium155 and SwiftShader640x480; no campaign completion, native output parity, physical-device display or mobile benchmark.",
+    "Final success screenshot was skipped by the failed network assertion."
+  ]
+}

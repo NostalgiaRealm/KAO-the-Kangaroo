@@ -1,0 +1,7234 @@
+{
+  "scope": "Separate CPU-only hypothetical continuation from observed paused earned Level08 retry1-stal2-exit tick16194,80health. Full observed enemy AI/proxy/moving/object/zone state, player phase/animation/input and script queue are reconstructed in a new process. Particle states, GPU visibility, audio, some historical player/global state and browser input delivery are not an exact archive replay. Source groups run but all treated visible. NativeFallRecovery runs at the original local phase with scene sea and owner bounds. The planner stops on any positive fall counter or safety Y below-920; it does not simulate fade/retry. Dynamic region enable uses posed owner bounds and enemy zone callbacks. Earlier reports using Y-780 remain immutable conservative trials. No browser/GPU/save changes, no native playthrough or earned continuation claim.",
+  "sources": {
+    "public/assets/scenes/level.08.json": "2914a7efcef76df6563cae6b25efb801822dbc80315f7834a46ccb986a5c3d00",
+    "src/game/player.js": "6d21e189c39cc2b36ef3bb9a114eb4269f6a301551b0d6e69dfcf5af329ac003",
+    "src/game/player-input-state.js": "f9e07e4c68f04cea8bb4922a31ae2fb151a0d25d985b9e6b6bd3a42a5b914463",
+    "src/game/player-direction-delay.js": "2ee12d23bf2b423f8d86ab8e6b08274012cac72c4bb079fa6b9a35dcf0403a87",
+    "src/game/player-effects.js": "a33f9d5fe03b79a4434045cb3a22331b5bda53eefd853f96a9a8bd1a4f5a0d1a",
+    "src/game/collision.js": "6b30eeef5a111c0f21632dedc1d78e441000a8d7253ea543df02cb2d50216a95",
+    "src/game/enemies.js": "021806c8499001a89c0f6d04c414d2ac6111ec1712511271ec06143b2286322a",
+    "src/game/sliding.js": "630f4a13f3d63c9f85194abb020177e40eb8e2a5c2261f43be8b0a5f6ca69d78",
+    "src/game/fall-recovery.js": "529e6cd84cc72eb61e121b09ff4c026927aeba755cec380f5807705661ea05e6",
+    "src/scene-events.js": "4c25909447f29f8b2eea4bef29f275f63e84452d67727067773d6546df5f3853",
+    "tools/plan_level08_continuation.mjs": "04f88b56f7eb271e51395844b68dc7277f848ee0e636040ed4d1ef4de9e4534c",
+    "evidence/browser/level08-course1-retry1-stal2-exit-state.json": "781a1f9875317ff9ea2192db07fa59a9a8ab8ad0cdc7808d324a0321127b01b5",
+    "evidence/browser/level08-course1-retry1-stal2-exit-planning-state.json": "48ab6f8a92f292ee6daf032fc0bca97d41a4e8ff50bbbfd406abf08f39ce4f07"
+  },
+  "results": [
+    {
+      "floorGrid": [],
+      "endFloor": [],
+      "variant": "stalgap",
+      "cadence": 5,
+      "planningSeed": 1677470848,
+      "extra": null,
+      "legs": [
+        {
+          "target": [
+            6400,
+            7980
+          ],
+          "radius": 8
+        },
+        {
+          "target": [
+            6360,
+            8235
+          ],
+          "jump": true,
+          "land": true,
+          "radius": 18
+        },
+        {
+          "wait": 24
+        }
+      ],
+      "controls": {
+        "turnDeadband": 650,
+        "forwardCone": 4096,
+        "arrivalDefault": 22,
+        "jumpHeldTicks": 72
+      },
+      "ok": true,
+      "minY": -12.139474868774414,
+      "end": {
+        "tag": "end",
+        "tick": 16493,
+        "position": {
+          "x": 6361.05224609375,
+          "y": -5.7398905754089355,
+          "z": 8226.404296875
+        },
+        "yaw": 1249,
+        "animation": "stop",
+        "frame": 5,
+        "fallTicks": 0,
+        "health": 80,
+        "coins": 284,
+        "lives": 2,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "slide": {
+          "mode": 0,
+          "steepFrames": 0,
+          "previousSample": {
+            "x": 6361.05224609375,
+            "y": -5.7398905754089355,
+            "z": 8226.404296875
+          },
+          "normal": {
+            "x": -0.1239718645811081,
+            "y": 0.9261687397956848,
+            "z": -0.3561495244503021
+          },
+          "floorPresent": true,
+          "material": 0,
+          "normalModeReady": true,
+          "exitAnimation": "stop",
+          "motion": {
+            "velocity": {
+              "x": 2.0805301666259766,
+              "y": 0,
+              "z": -0.36461305618286133
+            },
+            "strafe": -0.1899999976158142,
+            "bank": -0.1899999976158142,
+            "pitch": 0,
+            "roll": 0,
+            "yaw": 43818,
+            "control": {
+              "forward": true,
+              "backward": false,
+              "left": true,
+              "right": false,
+              "strafeLeft": false,
+              "strafeRight": false
+            }
+          }
+        },
+        "grounded": true,
+        "groundObject": 22606,
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 11,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 44,
+          "forcedGround": 0
+        },
+        "directionDelay": {
+          "forward": 11,
+          "backward": 0
+        },
+        "rootScale": 1,
+        "variables": [
+          [
+            "b_boom",
+            true
+          ],
+          [
+            "b_kra_02",
+            true
+          ]
+        ],
+        "platforms": [
+          {
+            "name": "kra_00",
+            "frame": 237,
+            "active": -1
+          },
+          {
+            "name": "kra_05",
+            "frame": 262,
+            "active": -1
+          },
+          {
+            "name": "kra_09",
+            "frame": 282,
+            "active": -1
+          },
+          {
+            "name": "kra_13",
+            "frame": 302,
+            "active": -1
+          },
+          {
+            "name": "kra_20",
+            "frame": 9,
+            "active": -1
+          },
+          {
+            "name": "kra_14",
+            "frame": 307,
+            "active": -1
+          },
+          {
+            "name": "stopien_1",
+            "frame": 320,
+            "active": -1
+          },
+          {
+            "name": "stopien_2",
+            "frame": 320,
+            "active": -1
+          }
+        ],
+        "requests": []
+      },
+      "floorSamples": [
+        {
+          "x": -104,
+          "z": 600
+        },
+        {
+          "x": -200,
+          "z": 800
+        },
+        {
+          "x": -200,
+          "z": 900
+        },
+        {
+          "x": -239,
+          "z": 1120
+        },
+        {
+          "x": -239,
+          "z": 1250
+        },
+        {
+          "x": -455,
+          "z": 1450
+        },
+        {
+          "x": -455,
+          "z": 1521
+        },
+        {
+          "x": -455,
+          "z": 1610
+        },
+        {
+          "x": -554,
+          "z": 1840
+        },
+        {
+          "x": -554,
+          "z": 1946
+        },
+        {
+          "x": -554,
+          "z": 2050
+        },
+        {
+          "x": -665,
+          "z": 2300
+        },
+        {
+          "x": -700,
+          "z": 2480
+        },
+        {
+          "x": -700,
+          "z": 2700
+        },
+        {
+          "x": 94,
+          "z": 1587
+        },
+        {
+          "x": 1184,
+          "z": 2202
+        }
+      ],
+      "actors": {
+        "tick": 16493,
+        "randomState": 778524527,
+        "previousPlayerPosition": {
+          "x": 6361.05224609375,
+          "y": -5.7398905754089355,
+          "z": 8226.404296875
+        },
+        "actors": [
+          {
+            "index": 0,
+            "sourceIndex": 0,
+            "id": "eskimos",
+            "name": "ESKIMOS1",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 6064.58154296875,
+              "y": 121,
+              "z": 9261.8642578125
+            },
+            "range": 300,
+            "attackRange": 300,
+            "alternativeRange": 0,
+            "attackCooldown": 28,
+            "secondaryCooldown": 125,
+            "randomProbability": 1200,
+            "position": {
+              "x": 6191.68505859375,
+              "y": 96.76591491699219,
+              "z": 9227.71484375
+            },
+            "yawDegrees": 145.55648803710938,
+            "yawIndex": 3312,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 1,
+            "sourceMotion": 1,
+            "frame": 6,
+            "sourceFrame": 6,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 2,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 4,
+            "pathFraction": 0.10499997437000275,
+            "pathDirection": -1,
+            "pathBlockedTicks": 194,
+            "clock": 566,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 6,
+              "targetFrame": 7,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -5.681864838328415
+          },
+          {
+            "index": 1,
+            "sourceIndex": 1,
+            "id": "eskimos",
+            "name": "ESKIMOS2",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": -146.8560028076172,
+              "y": -666,
+              "z": 453.4525146484375
+            },
+            "range": 300,
+            "attackRange": 300,
+            "alternativeRange": 0,
+            "attackCooldown": 28,
+            "secondaryCooldown": 125,
+            "randomProbability": 1200,
+            "position": {
+              "x": -125.52287292480469,
+              "y": -662.1939086914062,
+              "z": 302.52386474609375
+            },
+            "yawDegrees": 270.4555969238281,
+            "yawIndex": 6154,
+            "state": 1,
+            "flags": 35,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 1,
+            "sourceMotion": 1,
+            "frame": 5,
+            "sourceFrame": 5,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 2,
+            "speedDelta": 0.25,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 0,
+            "pathFraction": 0.01249999925494194,
+            "pathDirection": 1,
+            "pathBlockedTicks": 0,
+            "clock": 231,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 5,
+              "targetFrame": 6,
+              "blend": 0.75,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -7.861651537913911,
+            "pendingMotion": null
+          },
+          {
+            "index": 2,
+            "sourceIndex": 2,
+            "id": "foka",
+            "name": "FOKA1",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 11874.3447265625,
+              "y": 64,
+              "z": 7377.98388671875
+            },
+            "range": 200,
+            "attackRange": 200,
+            "alternativeRange": 0,
+            "attackCooldown": 93,
+            "secondaryCooldown": 375,
+            "randomProbability": 1050,
+            "position": {
+              "x": 11893.13671875,
+              "y": -56.21100616455078,
+              "z": 7389.7353515625
+            },
+            "yawDegrees": 348.776611328125,
+            "yawIndex": 7936,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 2,
+            "sourceMotion": 2,
+            "frame": 17,
+            "sourceFrame": 17,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 2,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 1,
+            "pathFraction": 0.5300084948539734,
+            "pathDirection": -1,
+            "pathBlockedTicks": 0,
+            "clock": 36,
+            "bobScale": 1,
+            "randomReady": false,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 17,
+              "targetFrame": 18,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -9.228428419920018
+          },
+          {
+            "index": 3,
+            "sourceIndex": 3,
+            "id": "eskimos",
+            "name": "ESKIMOS0",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 12421.130859375,
+              "y": 64,
+              "z": 8217.3896484375
+            },
+            "range": 200,
+            "attackRange": 300,
+            "alternativeRange": 0,
+            "attackCooldown": 28,
+            "secondaryCooldown": 125,
+            "randomProbability": 1200,
+            "position": {
+              "x": 12306.6171875,
+              "y": -54.0368537902832,
+              "z": 8110.67333984375
+            },
+            "yawDegrees": 186.35235595703125,
+            "yawIndex": 4240,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 1,
+            "sourceMotion": 1,
+            "frame": 4,
+            "sourceFrame": 4,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 2,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 7,
+            "pathFraction": 0.6950074434280396,
+            "pathDirection": -1,
+            "pathBlockedTicks": 0,
+            "clock": 247,
+            "bobScale": 1,
+            "randomReady": false,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 4,
+              "targetFrame": 5,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -6.3936319239073525
+          },
+          {
+            "index": 4,
+            "sourceIndex": 4,
+            "id": "foka",
+            "name": "FOKA2",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 12793.412109375,
+              "y": 64,
+              "z": 9573.458984375
+            },
+            "range": 300,
+            "attackRange": 200,
+            "alternativeRange": 0,
+            "attackCooldown": 93,
+            "secondaryCooldown": 375,
+            "randomProbability": 1050,
+            "position": {
+              "x": 12711.7568359375,
+              "y": -43.3292236328125,
+              "z": 9903.40625
+            },
+            "yawDegrees": 282.2900390625,
+            "yawIndex": 6423,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 2,
+            "sourceMotion": 2,
+            "frame": 17,
+            "sourceFrame": 17,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 2,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 3,
+            "pathFraction": 0.6475039124488831,
+            "pathDirection": -1,
+            "pathBlockedTicks": 0,
+            "clock": 913,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 17,
+              "targetFrame": 18,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -8.06797195388453
+          },
+          {
+            "index": 5,
+            "sourceIndex": 5,
+            "id": "eskimos",
+            "name": "ESKIMOS3",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 106.09239959716797,
+              "y": -298,
+              "z": 3680.44140625
+            },
+            "range": 300,
+            "attackRange": 300,
+            "alternativeRange": 0,
+            "attackCooldown": 28,
+            "secondaryCooldown": 125,
+            "randomProbability": 1200,
+            "position": {
+              "x": -136.24813842773438,
+              "y": -385.6199951171875,
+              "z": 3901.8359375
+            },
+            "yawDegrees": 268.1632080078125,
+            "yawIndex": 6102,
+            "state": 1,
+            "flags": 35,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 1,
+            "sourceMotion": 1,
+            "frame": 20,
+            "sourceFrame": 20,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 2,
+            "speedDelta": 0.25,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 4,
+            "pathFraction": 0.5575442314147949,
+            "pathDirection": -1,
+            "pathBlockedTicks": 0,
+            "clock": 207,
+            "bobScale": 1,
+            "randomReady": false,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 20,
+              "targetFrame": 0,
+              "blend": 0.75,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -7.8217680374288845,
+            "pendingMotion": null
+          },
+          {
+            "index": 6,
+            "sourceIndex": 6,
+            "id": "eskimos",
+            "name": "ESKIMOS4",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": -249.10130310058594,
+              "y": -256,
+              "z": 3130.28369140625
+            },
+            "range": 300,
+            "attackRange": 300,
+            "alternativeRange": 0,
+            "attackCooldown": 28,
+            "secondaryCooldown": 125,
+            "randomProbability": 1200,
+            "position": {
+              "x": -776.6375122070312,
+              "y": -383.43939208984375,
+              "z": 2889.228759765625
+            },
+            "yawDegrees": 355.1815185546875,
+            "yawIndex": 8082,
+            "state": 1,
+            "flags": 35,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 1,
+            "sourceMotion": 1,
+            "frame": 8,
+            "sourceFrame": 8,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 2,
+            "speedDelta": 0.25,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 19,
+            "pathFraction": 0.08249998837709427,
+            "pathDirection": 1,
+            "pathBlockedTicks": 0,
+            "clock": 393,
+            "bobScale": 1,
+            "randomReady": false,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 8,
+              "targetFrame": 9,
+              "blend": 0.25,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -9.340409017435668,
+            "pendingMotion": null
+          },
+          {
+            "index": 7,
+            "sourceIndex": 7,
+            "id": "snowman",
+            "name": "SNOWMAN0",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 4766.078125,
+              "y": -721,
+              "z": 2146.812255859375
+            },
+            "range": 300,
+            "attackRange": 256,
+            "alternativeRange": 0,
+            "attackCooldown": 31,
+            "secondaryCooldown": 135,
+            "randomProbability": 18000,
+            "position": {
+              "x": 4762.17822265625,
+              "y": -744.1392822265625,
+              "z": 2128.9619140625
+            },
+            "yawDegrees": 234,
+            "yawIndex": 5324,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 0,
+            "sourceMotion": 0,
+            "frame": 9,
+            "sourceFrame": 9,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 0,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 0,
+            "pathFraction": 0,
+            "pathDirection": 1,
+            "pathBlockedTicks": 0,
+            "clock": 623,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 9,
+              "targetFrame": 10,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -7.2250495109413695,
+            "pendingMotion": null
+          },
+          {
+            "index": 8,
+            "sourceIndex": 8,
+            "id": "snowman",
+            "name": "SNOWMAN1",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 5881.74462890625,
+              "y": -710,
+              "z": 4007.478759765625
+            },
+            "range": 300,
+            "attackRange": 256,
+            "alternativeRange": 0,
+            "attackCooldown": 31,
+            "secondaryCooldown": 135,
+            "randomProbability": 18000,
+            "position": {
+              "x": 5875.17822265625,
+              "y": -734.6687622070312,
+              "z": 4019.9619140625
+            },
+            "yawDegrees": 11.238067626953125,
+            "yawIndex": 255,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 0,
+            "sourceMotion": 0,
+            "frame": 12,
+            "sourceFrame": 12,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 0,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 0,
+            "pathFraction": 0,
+            "pathDirection": 1,
+            "pathBlockedTicks": 0,
+            "clock": 867,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 12,
+              "targetFrame": 13,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -3.3371752040452125,
+            "pendingMotion": null
+          },
+          {
+            "index": 9,
+            "sourceIndex": 9,
+            "id": "snowman",
+            "name": "SNOWMAN2",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 8712.4111328125,
+              "y": -52,
+              "z": 9597.1455078125
+            },
+            "range": 300,
+            "attackRange": 256,
+            "alternativeRange": 0,
+            "attackCooldown": 31,
+            "secondaryCooldown": 135,
+            "randomProbability": 18000,
+            "position": {
+              "x": 8734.177734375,
+              "y": -84.70864868164062,
+              "z": 9573.9619140625
+            },
+            "yawDegrees": 232,
+            "yawIndex": 5279,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 0,
+            "sourceMotion": 0,
+            "frame": 29,
+            "sourceFrame": 29,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 0,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 0,
+            "pathFraction": 0,
+            "pathDirection": 1,
+            "pathBlockedTicks": 0,
+            "clock": 558,
+            "bobScale": 1,
+            "randomReady": false,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 29,
+              "targetFrame": 30,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -7.190534943213943
+          },
+          {
+            "index": 10,
+            "sourceIndex": 10,
+            "id": "snowman",
+            "name": "SNOWMAN3",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 9516.4111328125,
+              "y": -27,
+              "z": 8898.1455078125
+            },
+            "range": 300,
+            "attackRange": 256,
+            "alternativeRange": 0,
+            "attackCooldown": 31,
+            "secondaryCooldown": 135,
+            "randomProbability": 18000,
+            "position": {
+              "x": 9506.177734375,
+              "y": -83.88258361816406,
+              "z": 8884.9619140625
+            },
+            "yawDegrees": 175,
+            "yawIndex": 3982,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 0,
+            "sourceMotion": 0,
+            "frame": 29,
+            "sourceFrame": 29,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 0,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 0,
+            "pathFraction": 0,
+            "pathDirection": -1,
+            "pathBlockedTicks": 0,
+            "clock": 617,
+            "bobScale": 1,
+            "randomReady": false,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 29,
+              "targetFrame": 30,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -6.195748402270104
+          },
+          {
+            "index": 11,
+            "sourceIndex": 11,
+            "id": "pingwin",
+            "name": "PINGWIN2",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 4168.37353515625,
+              "y": -609,
+              "z": 1841.6064453125
+            },
+            "range": 300,
+            "attackRange": 0,
+            "alternativeRange": 0,
+            "attackCooldown": 93,
+            "secondaryCooldown": 0,
+            "randomProbability": 1200,
+            "position": {
+              "x": 4142.7587890625,
+              "y": -689.2232055664062,
+              "z": 1880.369873046875
+            },
+            "yawDegrees": 231.1011962890625,
+            "yawIndex": 5258,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 1,
+            "sourceMotion": 1,
+            "frame": 2,
+            "sourceFrame": 2,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 1.8125,
+            "speedDelta": -0.08750000000000002,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 1,
+            "pathFraction": 0.4799996614456177,
+            "pathDirection": -1,
+            "pathBlockedTicks": 249,
+            "clock": 127,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 2,
+              "targetFrame": 3,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -7.174428144941143,
+            "pendingMotion": null
+          },
+          {
+            "index": 12,
+            "sourceIndex": 12,
+            "id": "pingwin",
+            "name": "PINGWIN0",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 6661.31884765625,
+              "y": 164,
+              "z": 6971.44287109375
+            },
+            "range": 500,
+            "attackRange": 0,
+            "alternativeRange": 0,
+            "attackCooldown": 93,
+            "secondaryCooldown": 0,
+            "randomProbability": 1200,
+            "position": {
+              "x": 6639.376953125,
+              "y": -28,
+              "z": 7079.47802734375
+            },
+            "yawDegrees": 22.347808837890625,
+            "yawIndex": 508,
+            "state": 255,
+            "flags": 2,
+            "alpha": 0,
+            "health": 100,
+            "scale": 0,
+            "motion": 0,
+            "sourceMotion": 0,
+            "frame": 11,
+            "sourceFrame": 11,
+            "animationSlot": 1,
+            "sourceSlot": 1,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 2.6875,
+            "speedDelta": 0.08750000000000002,
+            "cooldown": 202,
+            "contactCooldown": 0,
+            "pathIndex": 3,
+            "pathFraction": 0.7950207591056824,
+            "pathDirection": -1,
+            "pathBlockedTicks": 0,
+            "clock": 792,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "attack1",
+              "targetAnimation": "attack1",
+              "sourceFrame": 11,
+              "targetFrame": 12,
+              "blend": 0,
+              "source": "attack1",
+              "target": "attack1"
+            },
+            "rotationY": -3.531223773712746,
+            "pendingMotion": null
+          },
+          {
+            "index": 13,
+            "sourceIndex": 13,
+            "id": "pingwin",
+            "name": "PINGWIN1",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 7767.1669921875,
+              "y": 96,
+              "z": 9786.287109375
+            },
+            "range": 500,
+            "attackRange": 0,
+            "alternativeRange": 0,
+            "attackCooldown": 93,
+            "secondaryCooldown": 0,
+            "randomProbability": 1200,
+            "position": {
+              "x": 7825.01220703125,
+              "y": -47.73612976074219,
+              "z": 9572.640625
+            },
+            "yawDegrees": 284.1850280761719,
+            "yawIndex": 6466,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 1,
+            "sourceMotion": 1,
+            "frame": 6,
+            "sourceFrame": 6,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 1.899999976158142,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 0,
+            "pathFraction": 0.06750000268220901,
+            "pathDirection": 1,
+            "pathBlockedTicks": 0,
+            "clock": 7,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 6,
+              "targetFrame": 7,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -8.100952540824071
+          },
+          {
+            "index": 14,
+            "sourceIndex": 19,
+            "id": "eskimos",
+            "name": "ESKIMOS7",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 5106.724609375,
+              "y": -568,
+              "z": 2825.26708984375
+            },
+            "range": 500,
+            "attackRange": 300,
+            "alternativeRange": 0,
+            "attackCooldown": 28,
+            "secondaryCooldown": 125,
+            "randomProbability": 1200,
+            "position": {
+              "x": 5205.9541015625,
+              "y": -739.214111328125,
+              "z": 2916.313232421875
+            },
+            "yawDegrees": 112.45208740234375,
+            "yawIndex": 2558,
+            "state": 1,
+            "flags": 3,
+            "alpha": 255,
+            "health": 100,
+            "scale": 1,
+            "motion": 1,
+            "sourceMotion": 1,
+            "frame": 9,
+            "sourceFrame": 9,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 1.875,
+            "speedDelta": -0.125,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 6,
+            "pathFraction": 0.3975291848182678,
+            "pathDirection": -1,
+            "pathBlockedTicks": 0,
+            "clock": 77,
+            "bobScale": 1,
+            "randomReady": true,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 9,
+              "targetFrame": 10,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -5.1035540812955285,
+            "pendingMotion": null
+          },
+          {
+            "index": 15,
+            "sourceIndex": 20,
+            "id": "snowman",
+            "name": "SNOWMAN4",
+            "enemyType": 0,
+            "specialType": 0,
+            "destroyable": 1,
+            "useGravity": true,
+            "useCollisions": true,
+            "attackPower": 20,
+            "center": {
+              "x": 2006.0780029296875,
+              "y": -721,
+              "z": 2807.812255859375
+            },
+            "range": 300,
+            "attackRange": 256,
+            "alternativeRange": 0,
+            "attackCooldown": 31,
+            "secondaryCooldown": 135,
+            "randomProbability": 18000,
+            "position": {
+              "x": 2000.17822265625,
+              "y": -721,
+              "z": 2818.9619140625
+            },
+            "yawDegrees": 11,
+            "yawIndex": 0,
+            "state": 1,
+            "flags": 32,
+            "alpha": 0,
+            "health": 100,
+            "scale": 1,
+            "motion": 0,
+            "sourceMotion": 0,
+            "frame": 1,
+            "sourceFrame": 1,
+            "animationSlot": 0,
+            "sourceSlot": 0,
+            "blendFrames": 0,
+            "blendProgress": 0,
+            "speed": 0,
+            "speedDelta": 0,
+            "cooldown": 0,
+            "contactCooldown": 0,
+            "pathIndex": 0,
+            "pathFraction": 0,
+            "pathDirection": -1,
+            "pathBlockedTicks": 300,
+            "clock": 629,
+            "bobScale": 1,
+            "randomReady": false,
+            "noRespawn": false,
+            "avoidTicks": 0,
+            "avoidAngle": 0,
+            "chaseBlockedTicks": 0,
+            "color": 4294967295,
+            "visualState": {
+              "sourceAnimation": "walk",
+              "targetAnimation": "walk",
+              "sourceFrame": 1,
+              "targetFrame": 2,
+              "blend": 0,
+              "source": "walk",
+              "target": "walk"
+            },
+            "rotationY": -3.141592653589793
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tag": "observed-pose-cpu-reconstruction",
+          "tick": 16194,
+          "position": {
+            "x": 6464.03564453125,
+            "y": -12.139474868774414,
+            "z": 7746.25390625
+          },
+          "yaw": 2033,
+          "animation": "fire1m",
+          "frame": 7,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 1,
+            "drawPhase": 0,
+            "quarterStep": true
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6464.03564453125,
+              "y": -12.139474868774414,
+              "z": 7746.25390625
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 496,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 0,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 13,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 162,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 187,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 207,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 227,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 254,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 232,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "walk",
+          "tick": 16354,
+          "position": {
+            "x": 6402.3759765625,
+            "y": -0.7532145380973816,
+            "z": 7973.5966796875
+          },
+          "yaw": 4385,
+          "animation": "run",
+          "frame": 3,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 1,
+            "drawPhase": 0,
+            "quarterStep": true
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6402.3759765625,
+              "y": -0.7532145380973816,
+              "z": 7973.5966796875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 536,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 156,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 202,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 227,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 247,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 267,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 294,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 272,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": [],
+          "target": [
+            6400,
+            7980
+          ],
+          "jump": false,
+          "land": false,
+          "reached": true,
+          "elapsed": 160
+        },
+        {
+          "tag": "walk",
+          "tick": 16469,
+          "position": {
+            "x": 6361.45947265625,
+            "y": -4.382299423217773,
+            "z": 8223.015625
+          },
+          "yaw": 1249,
+          "animation": "run",
+          "frame": 5,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 284,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6362.0556640625,
+              "y": -2.3951900005340576,
+              "z": 8218.0556640625
+            },
+            "normal": {
+              "x": -0.1239718645811081,
+              "y": 0.9261687397956848,
+              "z": -0.3561495244503021
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 22606,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 5,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 20,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 231,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 256,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 276,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 296,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 3,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 301,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": [],
+          "target": [
+            6360,
+            8235
+          ],
+          "jump": true,
+          "land": true,
+          "reached": true,
+          "elapsed": 115
+        },
+        {
+          "tag": "wait",
+          "tick": 16493,
+          "position": {
+            "x": 6361.05224609375,
+            "y": -5.7398905754089355,
+            "z": 8226.404296875
+          },
+          "yaw": 1249,
+          "animation": "stop",
+          "frame": 5,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 284,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6361.05224609375,
+              "y": -5.7398905754089355,
+              "z": 8226.404296875
+            },
+            "normal": {
+              "x": -0.1239718645811081,
+              "y": 0.9261687397956848,
+              "z": -0.3561495244503021
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 22606,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 11,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 44,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 11,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 237,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 262,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 282,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 302,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 9,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 307,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        }
+      ],
+      "changes": [],
+      "samples": [
+        {
+          "tag": "sample",
+          "tick": 16201,
+          "position": {
+            "x": 6463.400390625,
+            "y": -12.00644302368164,
+            "z": 7748.939453125
+          },
+          "yaw": 2621,
+          "animation": "fire1m",
+          "frame": 8,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6464.03564453125,
+              "y": -12.139474868774414,
+              "z": 7746.25390625
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 497,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 3,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 15,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 164,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 189,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 209,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 229,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 256,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 234,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16209,
+          "position": {
+            "x": 6461.435546875,
+            "y": -11.650513648986816,
+            "z": 7756.033203125
+          },
+          "yaw": 2817,
+          "animation": "fire1m",
+          "frame": 10,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6462.17236328125,
+              "y": -11.783987045288086,
+              "z": 7753.373046875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 499,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 11,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 166,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 191,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 211,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 231,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 258,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 236,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16217,
+          "position": {
+            "x": 6459.470703125,
+            "y": -11.294583320617676,
+            "z": 7763.126953125
+          },
+          "yaw": 2817,
+          "animation": "fire1m",
+          "frame": 12,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6460.20751953125,
+              "y": -11.428056716918945,
+              "z": 7760.466796875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 501,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 19,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 168,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 193,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 213,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 233,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 260,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 238,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16225,
+          "position": {
+            "x": 6457.505859375,
+            "y": -10.938652992248535,
+            "z": 7770.220703125
+          },
+          "yaw": 2817,
+          "animation": "fire1m",
+          "frame": 14,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6458.24267578125,
+              "y": -11.072126388549805,
+              "z": 7767.560546875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 503,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 27,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 170,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 195,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 215,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 235,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 262,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 240,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16233,
+          "position": {
+            "x": 6454.14990234375,
+            "y": -10.330317497253418,
+            "z": 7782.345703125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 2,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6455.48291015625,
+              "y": -10.571965217590332,
+              "z": 7777.529296875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 505,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 35,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 172,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 197,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 217,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 237,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 264,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 242,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16241,
+          "position": {
+            "x": 6450.59521484375,
+            "y": -9.685924530029297,
+            "z": 7795.189453125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 4,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6451.92822265625,
+              "y": -9.927571296691895,
+              "z": 7790.373046875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 507,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 43,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 174,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 199,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 219,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 239,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 266,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 244,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16249,
+          "position": {
+            "x": 6447.04052734375,
+            "y": -9.04153060913086,
+            "z": 7808.033203125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 6,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6448.37353515625,
+              "y": -9.283178329467773,
+              "z": 7803.216796875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 509,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 51,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 176,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 201,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 221,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 241,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 268,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 246,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16257,
+          "position": {
+            "x": 6443.48583984375,
+            "y": -8.397137641906738,
+            "z": 7820.876953125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 8,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6444.81884765625,
+              "y": -8.638785362243652,
+              "z": 7816.060546875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 511,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 59,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 178,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 203,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 223,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 243,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 270,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 248,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16265,
+          "position": {
+            "x": 6439.93115234375,
+            "y": -7.752744197845459,
+            "z": 7833.720703125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 10,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6441.26416015625,
+              "y": -7.994391918182373,
+              "z": 7828.904296875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 513,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 67,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 180,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 205,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 225,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 245,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 272,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 250,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16273,
+          "position": {
+            "x": 6436.37646484375,
+            "y": -7.108351230621338,
+            "z": 7846.564453125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 12,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6437.70947265625,
+              "y": -7.349998474121094,
+              "z": 7841.748046875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 515,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 75,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 182,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 207,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 227,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 247,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 274,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 252,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16281,
+          "position": {
+            "x": 6432.82177734375,
+            "y": -6.463957786560059,
+            "z": 7859.408203125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 14,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6434.15478515625,
+              "y": -6.705605506896973,
+              "z": 7854.591796875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 517,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 83,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 184,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 209,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 229,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 249,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 276,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 254,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16289,
+          "position": {
+            "x": 6429.26708984375,
+            "y": -5.819564342498779,
+            "z": 7872.251953125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 1,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6430.60009765625,
+              "y": -6.061212062835693,
+              "z": 7867.435546875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 519,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 91,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 186,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 211,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 231,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 251,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 278,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 256,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16297,
+          "position": {
+            "x": 6425.71240234375,
+            "y": -5.175171375274658,
+            "z": 7885.095703125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 3,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6427.04541015625,
+              "y": -5.416818618774414,
+              "z": 7880.279296875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 521,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 99,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 188,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 213,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 233,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 253,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 280,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 258,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16305,
+          "position": {
+            "x": 6422.15771484375,
+            "y": -4.530777931213379,
+            "z": 7897.939453125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 5,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6423.49072265625,
+              "y": -4.772425651550293,
+              "z": 7893.123046875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 523,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 107,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 190,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 215,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 235,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 255,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 282,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 260,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16313,
+          "position": {
+            "x": 6418.60302734375,
+            "y": -3.8863847255706787,
+            "z": 7910.783203125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 7,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6419.93603515625,
+              "y": -4.128032207489014,
+              "z": 7905.966796875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 525,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 115,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 192,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 217,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 237,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 257,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 284,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 262,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16321,
+          "position": {
+            "x": 6415.04833984375,
+            "y": -3.2419915199279785,
+            "z": 7923.626953125
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 9,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6416.38134765625,
+              "y": -3.4836390018463135,
+              "z": 7918.810546875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 527,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 123,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 194,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 219,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 239,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 259,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 286,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 264,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16329,
+          "position": {
+            "x": 6414.8271484375,
+            "y": -2.730867385864258,
+            "z": 7934.0498046875
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 11,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6414.24658203125,
+              "y": -2.8725650310516357,
+              "z": 7930.623046875
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 529,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 131,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 196,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 221,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 241,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 261,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 288,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 266,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16337,
+          "position": {
+            "x": 6412.876953125,
+            "y": -2.1215603351593018,
+            "z": 7947.34228515625
+          },
+          "yaw": 2817,
+          "animation": "run",
+          "frame": 13,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6414.2099609375,
+              "y": -2.365370273590088,
+              "z": 7942.52587890625
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 531,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 139,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 198,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 223,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 243,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 263,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 290,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 268,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16345,
+          "position": {
+            "x": 6408.4931640625,
+            "y": -1.4766101837158203,
+            "z": 7959.912109375
+          },
+          "yaw": 4189,
+          "animation": "run",
+          "frame": 0,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6410.35791015625,
+              "y": -1.7183418273925781,
+              "z": 7955.27734375
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 533,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 147,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 200,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 225,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 245,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 265,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 292,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 270,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16353,
+          "position": {
+            "x": 6403.0556640625,
+            "y": -0.8335918188095093,
+            "z": 7972.076171875
+          },
+          "yaw": 4385,
+          "animation": "run",
+          "frame": 2,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6405.0947265625,
+              "y": -1.074723720550537,
+              "z": 7967.5146484375
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 159336,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 535,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 155,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 202,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 227,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 247,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 267,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 294,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 272,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16361,
+          "position": {
+            "x": 6399.6572265625,
+            "y": 27.46004295349121,
+            "z": 7979.6787109375
+          },
+          "yaw": 3797,
+          "animation": "jmp1",
+          "frame": 1,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6399.6572265625,
+              "y": -0.4317053258419037,
+              "z": 7979.6787109375
+            },
+            "normal": {
+              "x": 0.015784205868840218,
+              "y": 0.9988284707069397,
+              "z": 0.045744460076093674
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 0,
+            "groundFrames": 537,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 0,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 204,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 229,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 249,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 269,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 296,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 274,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16369,
+          "position": {
+            "x": 6395.1015625,
+            "y": 87.94253540039062,
+            "z": 7996.154296875
+          },
+          "yaw": 2229,
+          "animation": "jmp2",
+          "frame": 2,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6396.7880859375,
+              "y": 69.17819213867188,
+              "z": 7989.02099609375
+            },
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "floorPresent": false,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 2,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 0,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 206,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 231,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 251,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 271,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 298,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 276,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16377,
+          "position": {
+            "x": 6392.59130859375,
+            "y": 126.5381088256836,
+            "z": 8015.5244140625
+          },
+          "yaw": 661,
+          "animation": "jmp2",
+          "frame": 4,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6393.1904296875,
+              "y": 115.26595306396484,
+              "z": 8008.21826171875
+            },
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "floorPresent": false,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 4,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 0,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 208,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 233,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 253,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 273,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 300,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 278,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16385,
+          "position": {
+            "x": 6391.44775390625,
+            "y": 147.24806213378906,
+            "z": 8035.03759765625
+          },
+          "yaw": 1053,
+          "animation": "jmp2",
+          "frame": 6,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6392.046875,
+              "y": 142.12962341308594,
+              "z": 8027.7314453125
+            },
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "floorPresent": false,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 6,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 0,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 210,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 235,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 255,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 275,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 302,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 280,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16393,
+          "position": {
+            "x": 6388.1171875,
+            "y": 154.77301025390625,
+            "z": 8054.2939453125
+          },
+          "yaw": 2033,
+          "animation": "jmp2",
+          "frame": 8,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6389.53662109375,
+              "y": 153.43380737304688,
+              "z": 8047.1015625
+            },
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "floorPresent": false,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 8,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 0,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 212,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 237,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 257,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 277,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 304,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 282,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16401,
+          "position": {
+            "x": 6384.33203125,
+            "y": 156.3929901123047,
+            "z": 8073.4736328125
+          },
+          "yaw": 2033,
+          "animation": "jmp3",
+          "frame": 1,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6385.75146484375,
+              "y": 156.2181854248047,
+              "z": 8066.28125
+            },
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "floorPresent": false,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 0,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 10,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 0,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 214,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 239,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 259,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 279,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 306,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 284,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16409,
+          "position": {
+            "x": 6380.546875,
+            "y": 155.39108276367188,
+            "z": 8092.6533203125
+          },
+          "yaw": 2033,
+          "animation": "jmp3",
+          "frame": 3,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6381.96630859375,
+              "y": 156.5432586669922,
+              "z": 8085.4609375
+            },
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "floorPresent": false,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 0,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 12,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 3,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 216,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 241,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 261,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 281,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 308,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 286,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16417,
+          "position": {
+            "x": 6376.76171875,
+            "y": 151.1924591064453,
+            "z": 8111.8330078125
+          },
+          "yaw": 2033,
+          "animation": "jmp4",
+          "frame": 2,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6378.18115234375,
+              "y": 154.1924591064453,
+              "z": 8104.640625
+            },
+            "normal": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "floorPresent": false,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 0,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 14,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 7,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 218,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 243,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 263,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 283,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 310,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 288,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16425,
+          "position": {
+            "x": 6372.9765625,
+            "y": 134.3924560546875,
+            "z": 8131.0126953125
+          },
+          "yaw": 2033,
+          "animation": "jmp4",
+          "frame": 4,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6374.39599609375,
+              "y": 142.1924591064453,
+              "z": 8123.8203125
+            },
+            "normal": {
+              "x": -0.1285037249326706,
+              "y": 0.9204461574554443,
+              "z": -0.3691417872905731
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 0,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 1,
+            "jumpStart": 16357,
+            "airFrames": 16,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 15,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 220,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 245,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 265,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 285,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 312,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 290,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16433,
+          "position": {
+            "x": 6370.19091796875,
+            "y": 104.7924575805664,
+            "z": 8150.35546875
+          },
+          "yaw": 1249,
+          "animation": "jmp4",
+          "frame": 6,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6371.0654296875,
+              "y": 117.3924560546875,
+              "z": 8143.07666015625
+            },
+            "normal": {
+              "x": -0.1285037249326706,
+              "y": 0.9204461574554443,
+              "z": -0.3691417872905731
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 0,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 18,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 23,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 222,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 247,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 267,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 287,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 314,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 292,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16441,
+          "position": {
+            "x": 6367.85888671875,
+            "y": 62.3924560546875,
+            "z": 8169.765625
+          },
+          "yaw": 1249,
+          "animation": "jmp4",
+          "frame": 8,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6368.7333984375,
+              "y": 79.7924575805664,
+              "z": 8162.48681640625
+            },
+            "normal": {
+              "x": -0.1418105959892273,
+              "y": 0.9021871089935303,
+              "z": -0.40736737847328186
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": false,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 0,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 20,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 1,
+            "gravityTicks": 31,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 224,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 249,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 269,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 289,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 316,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 294,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16449,
+          "position": {
+            "x": 6365.52685546875,
+            "y": 9.919517517089844,
+            "z": 8189.17578125
+          },
+          "yaw": 1249,
+          "animation": "jmp4",
+          "frame": 10,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6366.4013671875,
+              "y": 29.3924560546875,
+              "z": 8181.89697265625
+            },
+            "normal": {
+              "x": -0.1418105959892273,
+              "y": 0.9021871089935303,
+              "z": -0.40736737847328186
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 22606,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 0,
+            "stationaryJump": 0,
+            "previousGrounded": 0,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 22,
+            "groundFrames": 0,
+            "groundLow": 0,
+            "groundHigh": 1,
+            "noGround": 0,
+            "gravityTicks": 0,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 226,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 251,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 271,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 291,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 318,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 296,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16457,
+          "position": {
+            "x": 6363.84423828125,
+            "y": 3.566138505935669,
+            "z": 8203.17578125
+          },
+          "yaw": 1249,
+          "animation": "run",
+          "frame": 2,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 283,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6364.4404296875,
+              "y": 7.919517517089844,
+              "z": 8198.2158203125
+            },
+            "normal": {
+              "x": -0.1239718645811081,
+              "y": 0.9261687397956848,
+              "z": -0.3561495244503021
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 22606,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 2,
+            "groundLow": 0,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 8,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 228,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 253,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 273,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 293,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 0,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 298,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16465,
+          "position": {
+            "x": 6362.25439453125,
+            "y": -1.7328201532363892,
+            "z": 8216.40234375
+          },
+          "yaw": 1249,
+          "animation": "run",
+          "frame": 4,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 284,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6362.8505859375,
+              "y": 0.25428926944732666,
+              "z": 8211.4423828125
+            },
+            "normal": {
+              "x": -0.1239718645811081,
+              "y": 0.9261687397956848,
+              "z": -0.3561495244503021
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 22606,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 4,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 16,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 17,
+            "backward": 0
+          },
+          "rootScale": 1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 230,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 255,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 275,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 295,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 2,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 300,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16473,
+          "position": {
+            "x": 6361.20654296875,
+            "y": -5.223540306091309,
+            "z": 8225.115234375
+          },
+          "yaw": 1249,
+          "animation": "stop",
+          "frame": 0,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 284,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6361.2607421875,
+              "y": -5.044669151306152,
+              "z": 8224.6689453125
+            },
+            "normal": {
+              "x": -0.1239718645811081,
+              "y": 0.9261687397956848,
+              "z": -0.3561495244503021
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 22606,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 6,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 24,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 16,
+            "backward": 0
+          },
+          "rootScale": 0.1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 232,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 257,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 277,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 297,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 4,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 302,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16481,
+          "position": {
+            "x": 6361.09912109375,
+            "y": -5.581151962280273,
+            "z": 8226.0078125
+          },
+          "yaw": 1249,
+          "animation": "stop",
+          "frame": 2,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 284,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6361.12841796875,
+              "y": -5.481846332550049,
+              "z": 8225.759765625
+            },
+            "normal": {
+              "x": -0.1239718645811081,
+              "y": 0.9261687397956848,
+              "z": -0.3561495244503021
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 22606,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 8,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 32,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 14,
+            "backward": 0
+          },
+          "rootScale": 0.1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 234,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 259,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 279,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 299,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 6,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 304,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        },
+        {
+          "tag": "sample",
+          "tick": 16489,
+          "position": {
+            "x": 6361.05615234375,
+            "y": -5.72659969329834,
+            "z": 8226.37109375
+          },
+          "yaw": 1249,
+          "animation": "stop",
+          "frame": 4,
+          "fallTicks": 0,
+          "health": 80,
+          "coins": 284,
+          "lives": 2,
+          "phase": {
+            "phase": 4,
+            "drawPhase": 3,
+            "quarterStep": false
+          },
+          "slide": {
+            "mode": 0,
+            "steepFrames": 0,
+            "previousSample": {
+              "x": 6361.06201171875,
+              "y": -5.7070393562316895,
+              "z": 8226.322265625
+            },
+            "normal": {
+              "x": -0.1239718645811081,
+              "y": 0.9261687397956848,
+              "z": -0.3561495244503021
+            },
+            "floorPresent": true,
+            "material": 0,
+            "normalModeReady": true,
+            "exitAnimation": "stop",
+            "motion": {
+              "velocity": {
+                "x": 2.0805301666259766,
+                "y": 0,
+                "z": -0.36461305618286133
+              },
+              "strafe": -0.1899999976158142,
+              "bank": -0.1899999976158142,
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 43818,
+              "control": {
+                "forward": true,
+                "backward": false,
+                "left": true,
+                "right": false,
+                "strafeLeft": false,
+                "strafeRight": false
+              }
+            }
+          },
+          "grounded": true,
+          "groundObject": 22606,
+          "inputState": {
+            "stationaryCount": 0,
+            "stationaryCooldown": 0,
+            "stationaryReady": 0,
+            "walkableGrace": 1,
+            "stationaryJump": 0,
+            "previousGrounded": 1,
+            "jumpPrevious": 0,
+            "jumpStart": 0,
+            "airFrames": 0,
+            "groundFrames": 10,
+            "groundLow": 1,
+            "groundHigh": 0,
+            "noGround": 0,
+            "gravityTicks": 40,
+            "forcedGround": 0
+          },
+          "directionDelay": {
+            "forward": 12,
+            "backward": 0
+          },
+          "rootScale": 0.1,
+          "variables": [
+            [
+              "b_boom",
+              true
+            ],
+            [
+              "b_kra_02",
+              true
+            ]
+          ],
+          "platforms": [
+            {
+              "name": "kra_00",
+              "frame": 236,
+              "active": -1
+            },
+            {
+              "name": "kra_05",
+              "frame": 261,
+              "active": -1
+            },
+            {
+              "name": "kra_09",
+              "frame": 281,
+              "active": -1
+            },
+            {
+              "name": "kra_13",
+              "frame": 301,
+              "active": -1
+            },
+            {
+              "name": "kra_20",
+              "frame": 8,
+              "active": -1
+            },
+            {
+              "name": "kra_14",
+              "frame": 306,
+              "active": -1
+            },
+            {
+              "name": "stopien_1",
+              "frame": 320,
+              "active": -1
+            },
+            {
+              "name": "stopien_2",
+              "frame": 320,
+              "active": -1
+            }
+          ],
+          "requests": []
+        }
+      ],
+      "unsupported": [],
+      "pendingEnemies": [],
+      "zones": [
+        {
+          "name": "zone_cma_dn_5",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_up_5",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_up_0",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_dn_0",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_up_3",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_dn_4",
+          "enabled": true
+        },
+        {
+          "name": "zone_stopien_2",
+          "enabled": true
+        },
+        {
+          "name": "zone_stopien_1",
+          "enabled": true
+        },
+        {
+          "name": "zone_the_end",
+          "enabled": true
+        },
+        {
+          "name": "zone_wybuch",
+          "enabled": true
+        },
+        {
+          "name": "zone_t22",
+          "enabled": true
+        },
+        {
+          "name": "zone_wybuch_2",
+          "enabled": true
+        },
+        {
+          "name": "zone_skarpa_2",
+          "enabled": true
+        },
+        {
+          "name": "zone_wybuch_1",
+          "enabled": true
+        },
+        {
+          "name": "zone_skarpa_1",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_dn_1",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_up_1",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_up_2",
+          "enabled": true
+        },
+        {
+          "name": "zone_stal2",
+          "enabled": false
+        },
+        {
+          "name": "zone_cma_dn_2",
+          "enabled": true
+        },
+        {
+          "name": "zone_stal1",
+          "enabled": false
+        },
+        {
+          "name": "zone_amb100",
+          "enabled": true
+        },
+        {
+          "name": "zone_cma_up_4",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb110",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb1",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb101",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb111",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb112",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb102",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb113",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb114",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb11",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb103",
+          "enabled": true
+        },
+        {
+          "name": "zone_amb10",
+          "enabled": true
+        },
+        {
+          "name": "zone_bonus",
+          "enabled": true
+        },
+        {
+          "name": "zone_z0",
+          "enabled": true
+        },
+        {
+          "name": "zone_z3",
+          "enabled": true
+        },
+        {
+          "name": "zone_z2",
+          "enabled": true
+        },
+        {
+          "name": "zone_z11",
+          "enabled": true
+        },
+        {
+          "name": "zone_lont",
+          "enabled": false
+        },
+        {
+          "name": "zone_t21",
+          "enabled": true
+        },
+        {
+          "name": "zone_t02",
+          "enabled": true
+        },
+        {
+          "name": "zone_t01",
+          "enabled": true
+        },
+        {
+          "name": "zone_t41",
+          "enabled": true
+        },
+        {
+          "name": "zone_t42",
+          "enabled": true
+        },
+        {
+          "name": "zone_t12",
+          "enabled": true
+        },
+        {
+          "name": "zone_t11",
+          "enabled": true
+        },
+        {
+          "name": "zone_t32",
+          "enabled": true
+        },
+        {
+          "name": "zone_t31",
+          "enabled": true
+        },
+        {
+          "name": "zone_z1",
+          "enabled": true
+        },
+        {
+          "name": "zone_offdsp",
+          "enabled": true
+        },
+        {
+          "name": "zone_hole0",
+          "enabled": true
+        },
+        {
+          "name": "zone_hole1",
+          "enabled": true
+        },
+        {
+          "name": "zone_hole2",
+          "enabled": true
+        },
+        {
+          "name": "zone_hole",
+          "enabled": true
+        }
+      ],
+      "objectCount": 143,
+      "variables": [
+        [
+          "b_puk-puk_1",
+          false
+        ],
+        [
+          "b_stopien_1",
+          false
+        ],
+        [
+          "b_stopien_2",
+          false
+        ],
+        [
+          "b_boom",
+          true
+        ],
+        [
+          "b_kra_02",
+          true
+        ],
+        [
+          "b_stopien_1_was",
+          false
+        ],
+        [
+          "b_stopien_1_ply",
+          false
+        ],
+        [
+          "b_stopien_2_was",
+          false
+        ],
+        [
+          "b_stopien_2_ply",
+          false
+        ]
+      ]
+    }
+  ],
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-e80bdc9d.json",
+  "planningTag": "0uLME36y"
+}

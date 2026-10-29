@@ -1,0 +1,26 @@
+✔ 40 original dispatcher calls rotate Turn180 after root, floor and body collision (1.580351ms)
+✔ real player turnaround preserves old movement yaw and applies rotation after callback corrections (53.569245ms)
+✔ the turnaround target before the quarter graph owns this tick, including death and attachment paths (46.087373ms)
+✔ original attachment retains control cache and floor/body acquisition have distinct dispatcher boundaries (1.422382ms)
+✔ 540 actual player/vehicle cache, phase and animation rows match original boarding boundaries exactly (56.985197ms)
+✔ stored controls survive between-wrap profile changes and attachment; the next graph computes their replacement (1.882721ms)
+✔ real TriangleWorld floor boarding skips ordinary body spheres and runs vehicle motion before same-wrap input (3.469553ms)
+✔ body attachment occurs after resolved position and does not run the already-completed vehicle motion phase twice (1.543753ms)
+✔ a same-tick floor boarding obstacle preserves attach/destroy notifications once after fatal detach (1.315023ms)
+✔ native reset/archive load clear cached controls; component replay restores them separately (5.83016ms)
+✔ 47 original full vehicle routines select ground/fly/fire and slope carry from filtered globals (2.425957ms)
+✔ actual vehicle uses jump admission and timeout instead of raw held Jump in both coordinates (12.011008ms)
+✔ actual vehicle respects eligible Look, opposite cancellation and unavailable attack flags (9.147413ms)
+✔ public standalone vehicle update delegates to the player; internal fallback samples once without raw bypass (1.572512ms)
+✔ vehicle displacement uses the old air sample and animations the new sample at the same wrap (7.74277ms)
+✔ ground grace within ten units resets quarter air count and slope carry despite missing the one-unit snap (2.248138ms)
+✔ no quarter wrap means no air counter change, and attachment/reset do not reset the native retained counter (2.155769ms)
+✔ actual vehicle slopeRise matches original467ce0 floor boundaries after the quarter sampler (7.099283ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 278.120961

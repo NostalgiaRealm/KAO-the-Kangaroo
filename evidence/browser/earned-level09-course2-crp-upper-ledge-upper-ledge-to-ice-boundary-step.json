@@ -1,0 +1,262 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-plateau-to-ice-boundary-candidate.json",
+  "section": "upper-ledge-to-ice-boundary",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-upper-ledge-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "upper-ledge",
+        "tools/routes/level09-plateau-to-ice-boundary-candidate.json",
+        "upper-ledge-to-ice-boundary"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-upper-ledge-upper-ledge-to-ice-boundary-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-plateau-to-ice-boundary-candidate.json",
+        "upper-ledge-to-ice-boundary",
+        "upper-ledge"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-upper-ledge-upper-ledge-to-ice-boundary-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ice-boundary-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-ice-boundary-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ice-boundary-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-ice-boundary-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ice-boundary-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "ice-boundary"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ice-boundary-capture3.log"
+    }
+  ],
+  "upper-ledge": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 1483,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 1483,
+      "state": {
+        "x": -2939.732421875,
+        "y": -1008.9279174804688,
+        "z": 5863.779296875,
+        "yawUnits": 29580,
+        "animation": "stop",
+        "frame": 1.5,
+        "health": 100,
+        "coins": 331,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-upper-ledge-upper-ledge-to-ice-boundary-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 696.3516907592492,
+      "end": {
+        "tag": "end",
+        "tick": 2223,
+        "position": {
+          "x": -2898.60107421875,
+          "y": -1046.5675048828125,
+          "z": 5510.95263671875
+        },
+        "yaw": 34284,
+        "animation": "ice",
+        "sourceAnimation": "run",
+        "sourceFrame": 5,
+        "targetFrame": 4,
+        "phase": {
+          "phase": 3,
+          "drawPhase": 2,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 164704,
+        "health": 100,
+        "coins": 342,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 16,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 206,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 826,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 1,
+        "iceInertia": [
+          0.3346518278121948,
+          0,
+          2.2923665046691895
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "ESKIMOS0",
+          "state": 1,
+          "position": {
+            "x": -2917.488037109375,
+            "y": -1204.6334228515625,
+            "z": 6440.51416015625
+          },
+          "distance": 929.753377634455
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-upper-ledge-to-ice-boundary-upper-ledge-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 2235,
+      "mode": "paused",
+      "scene": "level.09",
+      "state": {
+        "x": -2896.751953125,
+        "y": -1046.5040283203125,
+        "z": 5500.248046875,
+        "yawUnits": 33500,
+        "animation": "ice",
+        "frame": 6.5,
+        "health": 100,
+        "coins": 342,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 3,
+        "drawPhase": 2,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 1204
+      }
+    }
+  },
+  "ice-boundary": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 2235,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 2235,
+      "state": {
+        "x": -2896.751953125,
+        "y": -1046.5040283203125,
+        "z": 5500.248046875,
+        "yawUnits": 33500,
+        "animation": "ice",
+        "frame": 6.5,
+        "health": 100,
+        "coins": 342,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

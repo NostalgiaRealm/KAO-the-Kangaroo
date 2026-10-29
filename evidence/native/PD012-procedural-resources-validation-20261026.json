@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "proposal": "PD012",
+  "recordedAt": "2026-10-26T14:55:22.425646+00:00",
+  "status": "implemented; focused source and original-instruction comparison passed; independent review passed; combined-build browser lifecycle check remains separate",
+  "originalInputSha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "scope": "Per-resource procedural activation, dirty upload, shared collection lifecycle and original source-owner admission; PD007 session-clock lifetime remains unchanged.",
+  "ownedProductFiles": [
+    "src/game/procedural-resources.js",
+    "src/procedural-texture.js",
+    "src/procedural-activation.js",
+    "src/main.js",
+    "src/scene.js",
+    "src/sea-visuals.js",
+    "src/shield-particle-visuals.js",
+    "src/authored-billboards.js"
+  ],
+  "sharedFileOwnership": {
+    "src/scene.js": "PD012 constructor, preparation, render admission and disposal only. PD013 owns updateCollisionWorld; full-file hash binds the current handoff, not ownership of its other changes.",
+    "src/main.js": "PD012 collection lifetime, dispatcher integration, shared film factory and read-only diagnostic. Other prior feature changes are retained."
+  },
+  "nativeEvidence": {
+    "resourceStateObservations": 19,
+    "resourceInterfaceEvents": 41,
+    "uniqueUploadedImages": 6,
+    "uniqueImagePixels": 24576,
+    "uploadedImageObservations": 23,
+    "uploadedObservationPixels": 94208,
+    "allRecordedStatesAndImageHashesMatched": true,
+    "originalAdmissionCases": 14,
+    "nativeInputsUnchangedAtHandoff": true,
+    "interfaceSubstitutionBoundary": "Original acquisition, strcmpi, BMP loader, mode1 generator, dispatcher, activation, upload and cleanup execute unchanged. Controlled heap, archive file IO, filename formatting and renderer interfaces are substituted. Admission fixture stubs renderer/model projection; sea stops only after activation write."
+  },
+  "focusedChecks": {
+    "command": "node --test tests/procedural-resources.test.js tests/procedural-clock.test.js tests/procedural-texture.test.js tests/procedural-cinematics.test.js tests/sea-visuals.test.js tests/shield-particle-visuals.test.js tests/film-collection.test.js tests/authored-billboards.test.js",
+    "tests": 87,
+    "passed": 87,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "newResourceTests": 18,
+    "durationMs": 279.872963,
+    "log": "evidence/native/PD012-procedural-resources-focused-20261026.log",
+    "additionalChecks": [
+      "node --check src/main.js",
+      "ES-module import of src/scene.js"
+    ],
+    "rerunByIndependentReviewer": false
+  },
+  "independentReview": {
+    "path": "evidence/native/PD012-independent-review-20261026.json",
+    "sha256": "c76e955461341f9330bb535026da9ee3628b330b4bc3fac9a8ae8972afa0f67e",
+    "result": "No material blocker found in reviewed scope.",
+    "allCurrentOwnedProductHashesMatchIndependentReview": true
+  },
+  "runtimeValidation": {
+    "browser": "pending root-owned combined build; previous build results are not transferred",
+    "wineRun": false,
+    "campaignRun": false,
+    "fullSuiteRun": false
+  },
+  "limitations": [
+    "Bounded source fixtures cover original pw-6 and362 at recorded phases, not every asset and phase.",
+    "Supported shipped mode1 is stateless; mode0 is not established.",
+    "World/shield owner admission reuses established native AABB helper and viewport adaptation; arbitrary moving transform precision is not independently proven.",
+    "No shipped procedural billboard was found; hook tests establish boundary support only.",
+    "Case-insensitive resources deduplicate concurrently; asynchronous completion order is not claimed to reproduce original sequential resource indices.",
+    "Whole-file hashes may later change through separately owned PD013/PD014 integration; combined build must bind its final sources."
+  ],
+  "files": [
+    {
+      "role": "product",
+      "path": "src/game/procedural-resources.js",
+      "bytes": 1096,
+      "sha256": "78f5367a150ce0399995cacc90c4fbe9fd3ac9b44519a513c0e411a1ed6a2ce1"
+    },
+    {
+      "role": "product",
+      "path": "src/procedural-texture.js",
+      "bytes": 7449,
+      "sha256": "d9a49543793dbb8caa60db2a622087cb6441cdfba3eebd4b90c516850bd87b42"
+    },
+    {
+      "role": "product",
+      "path": "src/procedural-activation.js",
+      "bytes": 1909,
+      "sha256": "8240af63bb03b8f63c7451d4cab36761009341d4a4a7c1b14f99521f9f1b63c6"
+    },
+    {
+      "role": "product",
+      "path": "src/main.js",
+      "bytes": 86338,
+      "sha256": "f60e9f0f541d7fb66df15c51a40aedfcee386487d53aebff749a7383f8848fa3"
+    },
+    {
+      "role": "product",
+      "path": "src/scene.js",
+      "bytes": 35856,
+      "sha256": "aafc785fabb517437e0c9566a84c40e5cb44374bbb42581b0cc3aaa45ca8f406"
+    },
+    {
+      "role": "product",
+      "path": "src/sea-visuals.js",
+      "bytes": 4316,
+      "sha256": "8ebc0fc9c841832289393d4835310429c4c0ab73de1cd7caa3bf0e35c0967489"
+    },
+    {
+      "role": "product",
+      "path": "src/shield-particle-visuals.js",
+      "bytes": 2778,
+      "sha256": "acd77e62cc321c017e55cdd0caccec873accb712779c39d678806029f658423e"
+    },
+    {
+      "role": "product",
+      "path": "src/authored-billboards.js",
+      "bytes": 7112,
+      "sha256": "a76ee2a2f6aab7e4dd1139e648a955df6848d094f249001c9313c5eb9c4c632a"
+    },
+    {
+      "role": "focused-test",
+      "path": "tests/procedural-resources.test.js",
+      "bytes": 10418,
+      "sha256": "cc7be45968a2381491a6558839dca343c8d237e48941259b5ceb27214d7eba01"
+    },
+    {
+      "role": "focused-test",
+      "path": "tests/procedural-clock.test.js",
+      "bytes": 5162,
+      "sha256": "4ca7a2438a3eef94b4b307baf6158a0fd40d4f56f2736adb3f2c80ca2c1c4949"
+    },
+    {
+      "role": "focused-test",
+      "path": "tests/procedural-texture.test.js",
+      "bytes": 2208,
+      "sha256": "9e65e24dc02f14404237ed231ff637ab089a15ec36e04751eb1889a36cf593f3"
+    },
+    {
+      "role": "focused-test",
+      "path": "tests/procedural-cinematics.test.js",
+      "bytes": 1388,
+      "sha256": "ba20ff5f88d25bbd10a6c29aa4325530a1ef4b2921f803b6642df6d490d9ae80"
+    },
+    {
+      "role": "focused-test",
+      "path": "tests/sea-visuals.test.js",
+      "bytes": 4249,
+      "sha256": "ab05cb84b54ae3707e9a68552c285f27b5eacb320210c1bd606ebaa3723e433a"
+    },
+    {
+      "role": "focused-test",
+      "path": "tests/shield-particle-visuals.test.js",
+      "bytes": 1692,
+      "sha256": "3ceed6a71ff484506d7d453f014adb8d58b0909ae45168ffe1b358537c686459"
+    },
+    {
+      "role": "focused-test",
+      "path": "tests/film-collection.test.js",
+      "bytes": 4927,
+      "sha256": "63f11c09a815847008360ccc1b5267a344015fec4acf0aa864b1e3b0efbd5980"
+    },
+    {
+      "role": "focused-test",
+      "path": "tests/authored-billboards.test.js",
+      "bytes": 5075,
+      "sha256": "479ff000464c33c41749f4c77b58e28674a52f6f6ebf4829ea968940ccc577e8"
+    },
+    {
+      "role": "native-tool",
+      "path": "tools/native/review_procedural_resources.py",
+      "bytes": 7332,
+      "sha256": "9afec387bf4fbb35a47a5d36a588c5447d3277544e29ce1befa51143c7590eda"
+    },
+    {
+      "role": "native-tool",
+      "path": "tools/native/review_procedural_activation.py",
+      "bytes": 4849,
+      "sha256": "c8c41beb874dd9560b726fc429e41b3233b9cad7018267fb1deec33fa29b1b24"
+    },
+    {
+      "role": "native-tool",
+      "path": "tools/native/emulate_particle_scheduler.py",
+      "bytes": 4814,
+      "sha256": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a"
+    },
+    {
+      "role": "evidence",
+      "path": "evidence/native/PD012-procedural-resource-proposal-20261026.json",
+      "bytes": 88382,
+      "sha256": "59bac0714521a3d23ef4e075cccbebd723f1b61407b3604f6ebc0fa3566d0393"
+    },
+    {
+      "role": "evidence",
+      "path": "evidence/native/PD012-procedural-resource-proposal-20261026.md",
+      "bytes": 7959,
+      "sha256": "01c0cbb2cfd355c75aae8c3bff34500fd321c641b570c2e465c497372b1cbad2"
+    },
+    {
+      "role": "evidence",
+      "path": "evidence/native/PD012-procedural-resource-native-20261026.json",
+      "bytes": 192062,
+      "sha256": "d2f907d134c6fc037f8fe31138b1c9ac5ca3c434e9876ea4330a3108ff5c8f2c"
+    },
+    {
+      "role": "evidence",
+      "path": "evidence/native/PD012-procedural-activation-native-20261026.json",
+      "bytes": 5781,
+      "sha256": "5a020005220eea827056334ca595f3f7dadb1347d7e3366346dbfc8de0083524"
+    },
+    {
+      "role": "evidence",
+      "path": "evidence/native/PD012-procedural-resources-first-20261026.log",
+      "bytes": 1408,
+      "sha256": "881b4de80eb563abe2e1073fbe91af54a4ff929e9e05eb723519d4ad1704ffe6"
+    },
+    {
+      "role": "evidence",
+      "path": "evidence/native/PD012-procedural-resources-focused-20261026.log",
+      "bytes": 6599,
+      "sha256": "e6f83128885a3606d42ec99eb54679e632346558370be7c632e209d1982ef550"
+    },
+    {
+      "role": "evidence",
+      "path": "evidence/native/PD012-independent-review-20261026.json",
+      "bytes": 8049,
+      "sha256": "c76e955461341f9330bb535026da9ee3628b330b4bc3fac9a8ae8972afa0f67e"
+    },
+    {
+      "role": "reused-dependency-or-asset",
+      "path": "src/film-collection.js",
+      "bytes": 2619,
+      "sha256": "84cf9df8d3f7faa879921afacf2acc34ffdac0d374e891b80a44bae163ae7bcf"
+    },
+    {
+      "role": "reused-dependency-or-asset",
+      "path": "src/game/procedural-clock.js",
+      "bytes": 590,
+      "sha256": "5dea3d11fb4b5b595fc9aae3225fcd2338ab95be81acf14673d1c7eeb4baaa1e"
+    },
+    {
+      "role": "reused-dependency-or-asset",
+      "path": "src/particle-visibility.js",
+      "bytes": 6841,
+      "sha256": "72ede9222dd3601192e3d0a78233a44b2bcc8745bfb8669a74c091dd700ada0c"
+    },
+    {
+      "role": "reused-dependency-or-asset",
+      "path": "public/assets/scenes/movies/intro/intro-1a.json",
+      "bytes": 1609496,
+      "sha256": "a0a3b0070c7fbb5450bed4e7460b9f3028c826042bf3f30b40defc1b1f0a0d95"
+    },
+    {
+      "role": "reused-dependency-or-asset",
+      "path": "public/assets/models/particle/shield/shield.msh.json",
+      "bytes": 58241,
+      "sha256": "8dae4f9ce190c275fe369f64c5ad89a261b8273588cebad8b0511e7ba1f6abbe"
+    },
+    {
+      "role": "native-input",
+      "path": "extracted/world/textures/8bit/pw-6.pt",
+      "bytes": 10064,
+      "sha256": "79e7551d30a8813dac7caf0df47933c708555902c0fa0148146ae8718bb7a5e3"
+    },
+    {
+      "role": "native-input",
+      "path": "extracted/world/textures/8bit/pw-6.bmp",
+      "bytes": 5174,
+      "sha256": "4dd3c8734a923121f66aedd0417bc0b4905bee485a89a619b336b87c6ce35cc4"
+    },
+    {
+      "role": "native-input",
+      "path": "extracted/world/textures/8bit/362.pt",
+      "bytes": 10064,
+      "sha256": "5602064d68a21ecc6ee90e241b409de4ca047ebc2c62833c10842f3f31d39f47"
+    },
+    {
+      "role": "native-input",
+      "path": "extracted/world/textures/8bit/362.bmp",
+      "bytes": 5174,
+      "sha256": "9a3523f148dba7c29e6201713eef21008ba625fdb5169596d38b2360ada7c481"
+    },
+    {
+      "role": "documentation",
+      "path": "docs/native-procedural-resource-lifecycle.md",
+      "bytes": 11822,
+      "sha256": "100bc2ceffedfa99f911fc9ed42046eb568b856a56ec74b2c35773f0516c5ad6"
+    }
+  ]
+}

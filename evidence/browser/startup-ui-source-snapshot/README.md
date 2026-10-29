@@ -1,0 +1,92 @@
+# KAO the Kangaroo browser reconstruction
+
+This is an **incomplete reconstruction** of the supplied Windows disc edition of KAO the Kangaroo (2000). The project contains reproducible original-asset conversion, a Three.js browser runtime, and native behavior analysis. Normal progression has been played through Levels1–6, Boss1 and Level08; the complete campaign, optional content and native audiovisual parity remain unverified. See [PLAN.md](PLAN.md) and [feature parity](docs/feature-parity.md) for outstanding work.
+
+## Prepare and run
+
+Run commands from this project directory:
+
+```bash
+cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
+npm ci
+python3 tools/prepare_assets.py \
+  --source '/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo'
+npm run dev
+```
+
+Open `http://127.0.0.1:5173/`. Select Start once to permit audio/video. Escape skips startup videos and the in-engine intro. Original font/logo/menu geometry are loaded from converted assets. New Game starts the ordinary campaign. The separate **Inspect assets** panel can directly load the original scene inventory; this is a development tool and does not unlock or verify campaign progression.
+
+Requirements: Node.js22.12+ (tested24.13.1), npm, Python3 with Pillow, FFmpeg/ffprobe, and a C compiler for the original ADPCM converter. System packages were already available on the development machine. The preparation script takes an explicit source directory; substitute the location of your own supplied installation. It reads original files and writes only to this project. Prepared assets currently take approximately700MB; extracted sources, analysis evidence, cloned reference prefix and build output require additional space. Runtime asset URLs are relative to the deployment and contain no `/home/rick` dependency.
+
+The original assets remain the original rights holders' content. Source reconstructions/converters are kept separate from generated original-game media. Format research provenance is documented in [asset formats](docs/asset-formats.md).
+
+## Production build
+
+```bash
+cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
+npm run build
+npm run preview
+```
+
+Open `http://127.0.0.1:4173/`. Deploy the entire `dist/` directory to a static HTTP host to run independently of Wine, D7VK, mounted media or the original executable. Vite uses a relative base for subdirectory hosting. Opening `index.html` directly with `file://` is not supported because assets are fetched as modules/JSON. No deployment has been published.
+
+## Controls and settings
+
+The original keyboard defaults are preserved: arrows run/backward/turn, Z/X strafe, Space jump, left Ctrl punch, left Alt tail, right Shift glove, left Shift turn180°, Enter place checkpoint, Numpad0 look, Home hold camera close/reset. Escape pauses. Action availability in the input layer does **not** mean every corresponding mechanic has been completed. The current gameplay limitations are shown in the browser and the parity inventory.
+
+Options exposes every action's keyboard binding and implemented standard-controller mapping. Controllers can adjust options, open the binding list and navigate menus; physical-controller validation remains outstanding. Resolution chooses the exact base3D dimensions; Auto uses viewport dimensions×DPR once. Render scale25–200% scales both dimensions. UI remains at display resolution; explicit aspect ratios are fitted without stretching. Settings are stored in local browser storage and failures are reported visibly. The world map supports current-save Continue and nine named browser save slots with the original v4 data fields. Save is available from the map; selecting an occupied slot overwrites it immediately, as observed in the supplied Windows edition. Back to map discards unfinished level pickup/inventory changes. Full campaign reachability and every special stage are still unverified.
+
+## Validation
+
+For iteration, select only checks affected by the change. For example, an
+ordinary-player movement change can use the relevant source and browser files:
+
+```bash
+node --test tests/native-trig.test.js tests/player-turnaround.test.js
+npm run build
+npx playwright test tests/browser/player-jump.spec.js tests/browser/player-turnaround.spec.js
+```
+
+Keep existing reports for unaffected systems. Repeat or broaden checks only
+when new changes, a failure, or an unresolved concern warrants it. The following
+are available full-suite/reference commands, not a checklist for every edit:
+
+```bash
+cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
+npm test
+python3 -m unittest discover -s tests -p 'test_*.py'
+npm run test:browser
+node tools/validate_timing.mjs
+node tools/compare_native_enemies.mjs
+```
+
+Browser automation uses installed Linux Chromium (`/usr/bin/chromium-browser`); override with `CHROMIUM_PATH` where needed. Its headless tests explicitly use SwiftShader. Installed Linux Firefox is checked separately with `node tools/validate_firefox.mjs` after building. Neither check establishes physical-device, Safari, Windows/macOS, controller or high-refresh hardware coverage. The desktop in-app Chromium preview is inspected separately. Native captures, decompilation and data tables are under `evidence/`; reports distinguish observed, static and unresolved behavior.
+
+The latest source build is `CRP2wjzP`, with the original patrol reset/query/facing correction and restored boss-head HUD. Eight affected patrol checks pass. A focused current-build full Boss1 capture completes all three hits, celebration and map at full health; its completion save exactly matches the newly recorded complete32-bit Wine reference. Both captures preserve their independent input/camera paths, so matched-input pixel/audio parity remains unverified. The genuine Level09/Bonus09 run remains on frozen `BJtlFwMf`; live checkpoints are not migrated. No full suite was repeated for these corrections or captures. See [validation](docs/validation.md), [patrol correction](docs/enemy-patrol-admission-port.md) and [complete Boss1 captures](docs/boss01-complete-browser-native-av.md).
+
+The prior `DjH1NqmF` build uses native float32 trig coefficients for ordinary player movement. All80 Turn180 positions now match the original exactly;10 relevant source checks, two timing schedules and only the two affected Chromium jump/turnaround cases pass. No full suite or vehicle batch was repeated.
+
+The previous `CUJ2D9ww` build corrects cached controls and both vehicle boarding boundaries. The follow-up adds126 exact original floor comparisons,51 relevant source checks and matching60Hz/irregular timing hashes. All six affected vehicle browser checks now pass on that build; the first batch passed five, and only Level27 was repeated after a feedback-observation guard stopped its run. The earlier mixed `CKzThVmZ` result and failures remain archived. The prior `DCRAtiXF` build corrects turnaround movement/collision order;18 focused source checks and one trusted-key browser test pass. The previous `0uLME36y` build adds filtered vehicle input and the original quarter-sampled airborne counter. Its32 focused source tests and six affected Chromium vehicle checks pass; unrelated suites were not repeated. The `DSZTXMt6` controller snapshot previously passed1,034 source/evidence tests and25 Chromium checks, including a fresh ordinary jump/release/pause/landing run. Exact source/runtime/report snapshots are indexed separately under `evidence/browser/`. The earlier `Bq65D7IE` snapshot includes original ice inertia and speed power-up behavior, with1014 source/evidence tests,19 Chromium checks,23 trusted Firefox actions and a fresh ordinary checkpoint/death route. Earned Level6 completed on frozen7F and Boss1 on Bq65D7IE; both durable saves passed clean-restart Continue and named Load. Five new32-bit Wine jump captures include275 exact observed forward-scalar comparisons, with bounded sampling and branch assumptions. Controller/touch tests use synthetic input APIs; physical devices remain unverified. Source changes and earned routes retain their own evidence scopes in [validation](docs/validation.md).
+
+Browser tests serve the static production output on4173; they do not use the
+live development server. `npm run test:browser` builds first; a direct
+`playwright test` invocation uses the existing `dist`, so rebuild after product
+changes and record its bundle. The dev watcher excludes the cloned Wine
+environment and does not follow its filesystem links.
+
+Committed coin requirements can be audited from an already exported storage
+snapshot without opening a browser profile or changing a save:
+
+```bash
+node tools/audit_earned_coin_backlog.mjs evidence/browser/earned-boss01-completed-storage.json evidence/browser/new-coin-audit.json
+```
+
+The output path must be new. The optional final argument selects save slot0–9
+(default0/current). This records the EXTRA coin deficit and the source/save
+hashes; it does not infer completed routes or bonus visits from save flags.
+
+## Reference investigation
+
+See [reference environment](docs/reference-environment.md) for isolated prefix creation and launch commands, source hashes, disc mappings, D7VK version, original640×4804:3 vs wrapper2560×1440, and captures. The original installation, configuration and saves must remain untouched. Native testing uses `.local/reference/`, never the original prefix. See [original behavior](docs/original-behavior.md), [validation](docs/validation.md), and [intentional differences](docs/intentional-differences.md).
+
+The current intro/menu/loading work and remaining front-end gaps are documented in [docs/startup-menu-loading.md](docs/startup-menu-loading.md). Startup now includes the original Titus splash before both videos; the in-engine intro retains its music across all eight shots. Main/difficulty menus and loading screens use the recovered original artwork/layout. Run only the focused checks relevant to a change (for example `node --test tests/startup-ui.test.js` and `npx playwright test tests/browser/startup-ui.spec.js` after building); do not rerun the full suite at every step.

@@ -1,0 +1,11 @@
+{
+  "scope": "Rejected isolated planner adapter attempt; not a gameplay or route failure, native comparison, or live observation. Product and browser unchanged.",
+  "bundle": "index-BJtlFwMf.js",
+  "observation": "first-coin",
+  "actualTick": 365,
+  "attempt": "first-coin-to-lower-bank",
+  "error": "TypeError: Cannot read properties of undefined (reading 'groups') in NativeParticleScheduler.visit",
+  "cause": "SceneEvents replay pool included two explosions groups, but the initial CPU scene did not register the external explosion manager.",
+  "correction": "Instantiate the existing source NativeObjectExplosionParticles manager and restore its captured state; reject any remaining unknown scheduler owner before execution. No captured groups are dropped.",
+  "candidateOutcome": "Not established by this adapter attempt."
+}

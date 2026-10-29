@@ -1,0 +1,177 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-course2-ramp-glove.json",
+  "section": "ramp-bank-grounded-glove",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-bank-glove-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-ramp-bank-glove-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-bank-glove-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-ramp-bank-glove-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-bank-glove-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "ramp-bank-glove"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-bank-glove-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "ramp-bank-glove",
+        "tools/routes/level09-course2-ramp-glove.json",
+        "ramp-bank-grounded-glove"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-ramp-bank-glove-ramp-bank-grounded-glove-model.log"
+    }
+  ],
+  "ramp-bank-glove": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 10706,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 10706,
+      "state": {
+        "x": -1241.36669921875,
+        "y": 393.37164306640625,
+        "z": 1028.4774169921875,
+        "yawUnits": 43282,
+        "animation": "fire1m",
+        "frame": 3.25,
+        "health": 100,
+        "coins": 363,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-ramp-bank-glove-ramp-bank-grounded-glove-CRP2wjzP.json",
+    "result": {
+      "ok": false,
+      "stopReason": "damage",
+      "minimumHealth": 80,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 160.25013584557644,
+      "end": {
+        "tag": "end",
+        "tick": 10866,
+        "position": {
+          "x": -1241.36669921875,
+          "y": 444.9017333984375,
+          "z": 1028.4774169921875
+        },
+        "yaw": 50338,
+        "animation": "fire3m",
+        "sourceAnimation": "fire3m",
+        "sourceFrame": 27,
+        "targetFrame": 28,
+        "phase": {
+          "phase": 2,
+          "drawPhase": 1,
+          "quarterStep": false
+        },
+        "grounded": false,
+        "health": 80,
+        "coins": 363,
+        "lives": 2,
+        "gloves": 0,
+        "gloveInFlight": true,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 0,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 0,
+          "stationaryJump": 0,
+          "previousGrounded": 0,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 15,
+          "groundFrames": 0,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 1,
+          "gravityTicks": 17,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "ESKIMOS3",
+          "state": 1,
+          "position": {
+            "x": -1092.4141845703125,
+            "y": 411.7746887207031,
+            "z": 1087.5811767578125
+          },
+          "distance": 160.25013584557644
+        }
+      }
+    }
+  },
+  "result": "Prediction rejected; actual pause unchanged"
+}

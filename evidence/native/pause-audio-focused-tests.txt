@@ -1,0 +1,42 @@
+✔ audio output follows the browser device rate without a reference-rate constraint (0.977535ms)
+✔ intentional pause cancels a pending music play without reporting a load failure (0.203879ms)
+✔ uncancelled music playback errors remain visible (0.349558ms)
+✔ browser backend applies moving sound ranges and pitch to an active source (0.210829ms)
+✔ prepared film music can remain stopped after focus loss (0.184599ms)
+✔ game pause keeps music held through submenu resume except explicit music-row preview (0.385428ms)
+✔ late attachment migrates initial play/update/stop commands in exact order (2.749948ms)
+✔ a one-shot waiting behind32 buffers starts its lifetime at physical allocation (3.211355ms)
+✔ out-of-range one-shot retains an orphan buffer and cannot delete a reused logical id (0.465378ms)
+✔ native scene clear preserves orphan completion, ambient counter and slot-range residue (2.490418ms)
+✔ virtual zone loops restart with the original deterministic byte phase, independent of RNG (0.288999ms)
+✔ managed pitch changes duration only after the native update accepts its frequency (0.454758ms)
+✔ component replay preserves physical playheads and canonical metadata; it invalidates old callbacks (2.161809ms)
+✔ render-drain schedules do not change source pools, admission, phase or completion (63.741373ms)
+✔ ordinary pause retains game buffers and playheads while new menu cues use the same pool (6.987108ms)
+✔ pause cancels pending game decode and resumes exactly one source at its retained phase (6.970537ms)
+✔ repeated gameplay pause leaves new UI cues alone and scene replacement releases frozen game owners (0.905786ms)
+✔ paused physical snapshots stay silent until their explicit buffer resume (0.747107ms)
+✔ managed presentation refreshes after decoding, does not remix, and keeps device sample rates (1.188794ms)
+✔ a decode finishing after logical stop cannot resurrect a physical voice (0.209949ms)
+✔ replay epoch blocks a stale decode even when physical token ids are restored (0.974335ms)
+✔ slow decoding retains the unpresented cue beginning and old ended callbacks cannot end a reused buffer (0.546508ms)
+✔ hard output stop cancels pending native decode while scene reset retains only native orphans (0.252679ms)
+✔ scene reset releases old owner closures and disposing an aborted candidate cannot stop another owner (0.326778ms)
+✔ a failed audio fetch/decode is evicted so a later scene can retry the same source (0.461628ms)
+✔ an older rejected buffer load does not evict a replacement cache entry (0.296878ms)
+✔ slow decode schedules recorded gain and pitch changes at their source-time offsets (0.272539ms)
+✔ shipped31.84ms tick cue remains audible when all five lifecycle ticks arrive in one frame (6.631029ms)
+✔ one failed dynamic sample cannot strand later voices and is retried after bounded backoff (0.463248ms)
+✔ scene reset cancels a pending active history but preserves an orphan history for presentation (0.406328ms)
+✔ component replay initializes restored loop gain/pan/rate from saved physical mix without another update (1.217424ms)
+✔ disposing an aborted owner cancels a positive-duration pending decode while other scenes remain attached (0.308518ms)
+✔ failed completed one-shots are reported then retired instead of accumulating or bursting on recovery (2.901537ms)
+✔ failed moving loops keep bounded history and recover at current phase/mix rather than replaying stale automation (17.329309ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.222013

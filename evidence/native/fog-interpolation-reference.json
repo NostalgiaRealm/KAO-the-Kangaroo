@@ -1,0 +1,26 @@
+{
+  "repository": "/home/rick/Documents/d7vk_XP",
+  "commit": "18b3643bddb0d7e384eb5f2046f6d89bd86b97ae",
+  "files": {
+    "src/d3d9/shaders/d3d9_fixed_function_vert.vert": "5bfca325de61f1e7d49ab9aa8492760c416030683b91baefb30ad25cf94db6ef",
+    "src/d3d9/shaders/d3d9_fixed_function_frag.glsl": "5faedb632bda861f1c82393feaa0bf9fc59873d7e31ee5cbe85cb60e23adf422",
+    "src/d3d9/shaders/d3d9_fixed_function_frag_sample.frag": "38ffee09e75d26cc00533a71f998624bd7bdcc1760d97c75f4118578d5ef94d7"
+  },
+  "findings": {
+    "vertex": [
+      "calculateFog uses specular.w for vertexHasPositionT",
+      "out_Fog location11 is an ordinary float output"
+    ],
+    "fragment": [
+      "location11 INTERP_MODE in float in_Fog; default INTERP_MODE empty, no noperspective",
+      "D3DFOG_NONE uses in_Fog",
+      "calculateFog returns mix(fogColor,oColor,fogFactor)",
+      "sample variant changes interpolation sampling location, not perspective mode"
+    ]
+  },
+  "scope": "Static reference-wrapper source comparison; not a claim of universal historical GPU behavior or a new native GPU rasterization measurement.",
+  "primaryReferences": [
+    "https://learn.microsoft.com/en-us/windows/win32/direct3d9/vertex-fog",
+    "https://learn.microsoft.com/en-us/windows/win32/direct3d9/triangle-interpolation"
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-resume-middle-checkpoint.json",
+  "section": "resume-middle-checkpoint",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-user-stop19492-resume-middle-checkpoint-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "user-stop19492",
+        "tools/routes/level11-resume-middle-checkpoint.json",
+        "resume-middle-checkpoint"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-user-stop19492-resume-middle-checkpoint-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-resume-middle-checkpoint.json",
+        "resume-middle-checkpoint",
+        "user-stop19492"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-user-stop19492-resume-middle-checkpoint-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-middle-checkpoint-resume-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-middle-checkpoint-resume-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-middle-checkpoint-resume-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-middle-checkpoint-resume-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-middle-checkpoint-resume-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "middle-checkpoint-resume"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-middle-checkpoint-resume-capture3.log"
+    }
+  ],
+  "user-stop19492": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 19492,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 19492,
+      "state": {
+        "x": 8008.484375,
+        "y": -357.7536926269531,
+        "z": -1781.8870849609375,
+        "yawUnits": 33433,
+        "animation": "fire1m",
+        "frame": 4.25,
+        "health": 50,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 9366,
+        "suspended": false,
+        "checkpointTick": 2472
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-user-stop19492-resume-middle-checkpoint-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 50,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 571.76869988418,
+      "end": {
+        "tag": "end",
+        "tick": 19972,
+        "position": {
+          "x": 7571.6240234375,
+          "y": -307.45733642578125,
+          "z": -1751.6236572265625
+        },
+        "yaw": 23866,
+        "animation": "stop",
+        "sourceAnimation": "stop",
+        "sourceFrame": 4,
+        "targetFrame": 5,
+        "phase": {
+          "phase": 2,
+          "drawPhase": 1,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 212418,
+        "health": 50,
+        "coins": 587,
+        "lives": 2,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 1,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 11,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 32,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 161,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "FOKA2",
+          "state": 1,
+          "position": {
+            "x": 8413.345703125,
+            "y": -357.7544250488281,
+            "z": -2285.31640625
+          },
+          "distance": 996.6560772985534
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-resume-middle-checkpoint-user-stop19492-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 19998,
+      "mode": "paused",
+      "scene": "level.11",
+      "sampledScene": "level.11",
+      "state": {
+        "x": 7571.42041015625,
+        "y": -307.45635986328125,
+        "z": -1751.55859375,
+        "yawUnits": 23805,
+        "animation": "stop",
+        "frame": 9.75,
+        "health": 50,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 1,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 9366,
+        "suspended": false,
+        "checkpointTick": 2472
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 212418,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 5,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "middle-checkpoint-resume": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 19998,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 19998,
+      "state": {
+        "x": 7571.42041015625,
+        "y": -307.45635986328125,
+        "z": -1751.55859375,
+        "yawUnits": 23805,
+        "animation": "stop",
+        "frame": 9.75,
+        "health": 50,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 1,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 9366,
+        "suspended": false,
+        "checkpointTick": 2472
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

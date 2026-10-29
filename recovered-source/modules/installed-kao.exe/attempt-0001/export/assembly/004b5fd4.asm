@@ -1,0 +1,20 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004b5fd4 __ctrandisp2
+004b5fd4	55	PUSH EBP
+004b5fd5	8bec	MOV EBP,ESP
+004b5fd7	81c460fdffff	ADD ESP,0xfffffd60
+004b5fdd	53	PUSH EBX
+004b5fde	ff750c	PUSH dword ptr [EBP + 0xc]
+004b5fe1	ff7508	PUSH dword ptr [EBP + 0x8]
+004b5fe4	e888010000	CALL 0x004b6171
+004b5fe9	83c408	ADD ESP,0x8
+004b5fec	ff7514	PUSH dword ptr [EBP + 0x14]
+004b5fef	ff7510	PUSH dword ptr [EBP + 0x10]
+004b5ff2	e87a010000	CALL 0x004b6171
+004b5ff7	83c408	ADD ESP,0x8
+004b5ffa	9bd9bd5cffffff	FSTCW word ptr [EBP + 0xffffff5c]
+004b6001	e801fcffff	CALL 0x004b5c07
+004b6006	e803000000	CALL 0x004b600e
+004b600b	5b	POP EBX
+004b600c	c9	LEAVE
+004b600d	c3	RET

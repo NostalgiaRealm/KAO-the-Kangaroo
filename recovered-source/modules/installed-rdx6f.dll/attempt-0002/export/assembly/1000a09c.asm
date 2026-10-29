@@ -1,0 +1,11 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000a09c explicit_callback_body_1000a09c
+1000a09c	8b4c2404	MOV ECX,dword ptr [ESP + 0x4]
+1000a0a0	f7410406000000	TEST dword ptr [ECX + 0x4],0x6
+1000a0a7	b801000000	MOV EAX,0x1
+1000a0ac	740f	JZ 0x1000a0bd
+1000a0ae	8b442408	MOV EAX,dword ptr [ESP + 0x8]
+1000a0b2	8b542410	MOV EDX,dword ptr [ESP + 0x10]
+1000a0b6	8902	MOV dword ptr [EDX],EAX
+1000a0b8	b803000000	MOV EAX,0x3
+1000a0bd	c3	RET

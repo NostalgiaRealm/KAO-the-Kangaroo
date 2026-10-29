@@ -1,0 +1,287 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-first-water-detached-candidates.json",
+  "section": "first-water-pal5-to-pal6-jump60",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal5-east-edge-retry-first-water-pal5-to-pal6-jump60-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "pal5-east-edge-retry",
+        "tools/routes/level11-first-water-detached-candidates.json",
+        "first-water-pal5-to-pal6-jump60"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal5-east-edge-retry-first-water-pal5-to-pal6-jump60-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-first-water-detached-candidates.json",
+        "first-water-pal5-to-pal6-jump60",
+        "pal5-east-edge-retry"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal5-east-edge-retry-first-water-pal5-to-pal6-jump60-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal6-land-retry-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-pal6-land-retry-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal6-land-retry-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-pal6-land-retry-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal6-land-retry-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "pal6-land-retry"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal6-land-retry-capture3.log"
+    }
+  ],
+  "pal5-east-edge-retry": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 22848,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 22848,
+      "state": {
+        "x": 9436.8359375,
+        "y": -395.431640625,
+        "z": -2364.507568359375,
+        "yawUnits": 48573,
+        "animation": "stop",
+        "frame": 6.5,
+        "health": 100,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 20020,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-pal5-east-edge-retry-first-water-pal5-to-pal6-jump60-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 1049.10337716249,
+      "end": {
+        "tag": "end",
+        "tick": 23038,
+        "position": {
+          "x": 9658.0556640625,
+          "y": -475.6110534667969,
+          "z": -2348.83935546875
+        },
+        "yaw": 50141,
+        "animation": "stop",
+        "sourceAnimation": "stop",
+        "sourceFrame": 5,
+        "targetFrame": 6,
+        "phase": {
+          "phase": 1,
+          "drawPhase": 0,
+          "quarterStep": true
+        },
+        "grounded": true,
+        "groundObject": 328714,
+        "health": 100,
+        "coins": 587,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 9,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 8,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 84,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "FOKA2",
+          "state": 1,
+          "position": {
+            "x": 8318.80859375,
+            "y": -357.7549743652344,
+            "z": -2365.391845703125
+          },
+          "distance": 1339.349357066174
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-first-water-pal5-to-pal6-jump60-pal5-east-edge-retry-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 23231,
+      "mode": "paused",
+      "scene": "level.11",
+      "sampledScene": "level.11",
+      "state": {
+        "x": 9642.8525390625,
+        "y": -367.606689453125,
+        "z": -2349.70361328125,
+        "yawUnits": 17213,
+        "animation": "stop",
+        "frame": 9.25,
+        "health": 100,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 2,
+        "drawPhase": 1,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 20020,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 328714,
+      "groundKind": "moving",
+      "directionDelay": {
+        "forward": 5,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "pal6-land-retry": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 23231,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 23231,
+      "state": {
+        "x": 9642.8525390625,
+        "y": -367.606689453125,
+        "z": -2349.70361328125,
+        "yawUnits": 17213,
+        "animation": "stop",
+        "frame": 9.25,
+        "health": 100,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 20020,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

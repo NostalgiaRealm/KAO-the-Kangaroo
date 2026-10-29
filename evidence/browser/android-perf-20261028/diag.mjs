@@ -1,0 +1,30 @@
+// Trap three.js material-property writes that happen only inside getProgram, per frame, with the cause.
+import {chromium} from 'playwright';
+const browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
+const context = browser.contexts()[0]; const page = context.pages()[0];
+await page.goto('http://127.0.0.1:4177/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://127.0.0.1:4177/'); await page.waitForTimeout(800);
+await page.keyboard.press('KeyA');
+await page.waitForFunction(() => /x-ray\.mp4/.test(document.querySelector('#movie')?.src || ''), null, {timeout: 30000}); await page.keyboard.press('Escape');
+await page.waitForFunction(() => /tate\.mp4/.test(document.querySelector('#movie')?.src || ''), null, {timeout: 30000}); await page.keyboard.press('Escape');
+await page.waitForFunction(() => ['intro', 'paused'].includes(window.__kao.mode), null, {timeout: 60000});
+if (await page.locator('#pause').isVisible()) await page.evaluate(() => document.querySelector('#resume').click());
+await page.keyboard.press('Escape'); await page.waitForSelector('#menu', {state: 'visible'});
+await page.evaluate(() => document.querySelector('[data-menu=new]').click()); await page.waitForTimeout(400);
+await page.evaluate(() => document.querySelector('[data-difficulty=normal]').click());
+await page.waitForFunction(() => window.__kao.scene === 'level.01' && window.__kao.state && document.querySelector('#loading').hidden, null, {timeout: 180000});
+await page.waitForTimeout(2500); if (await page.evaluate(() => window.__kao.mode === 'paused')) await page.evaluate(() => document.querySelector('#resume').click());
+await page.waitForTimeout(1000);
+const out = await page.evaluate(() => new Promise(done => {
+  let proto = null; window.__kaoDiag.scene.scene.traverse(o => { if (!proto && o.material && !Array.isArray(o.material)) { proto = o.material; } });
+  while (proto && !Object.getOwnPropertyDescriptor(proto, 'needsUpdate')) proto = Object.getPrototypeOf(proto);
+  const d = Object.getOwnPropertyDescriptor(proto, 'needsUpdate'), stacks = new Map(); let n = 0;
+  Object.defineProperty(proto, 'needsUpdate', {configurable: true, set(v) { if (v === true) { n++; const st = new Error().stack.split('\n').slice(2, 6).map(l => l.trim().replace(/^at /, '')).join(' | '); stacks.set(st, (stacks.get(st) || 0) + 1); } d.set.call(this, v); }});
+  let frames = 0; const step = () => { if (++frames < 60) requestAnimationFrame(step); else { Object.defineProperty(proto, 'needsUpdate', d); done({frames, n, stacks: [...stacks].sort((a, b) => b[1] - a[1]).slice(0, 10)}); } };
+  requestAnimationFrame(step);
+}));
+import fs from 'node:fs';
+import {SourceMapConsumer} from 'source-map-js';
+const mapFile = fs.readdirSync('dist-diag/assets').find(f => f.endsWith('.js.map')), map = new SourceMapConsumer(JSON.parse(fs.readFileSync('dist-diag/assets/' + mapFile)));
+for (const s of out.stacks) s[0] = s[0].replace(/(\S*?)\s*\(?https?:\/\/[^)\s]*:(\d+):(\d+)\)?/g, (m, fn, l, c) => { const o = map.originalPositionFor({line: +l, column: +c - 1}); return `${o.name || fn} ${(o.source || '?').replace(/^.*?src\//, 'src/')}:${o.line}`; });
+console.log(JSON.stringify(out, null, 1));
+await browser.close().catch(() => {});

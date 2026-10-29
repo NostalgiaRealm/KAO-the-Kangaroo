@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Matrix4 } from 'three';
+import { NativeProxyCollision } from '../src/proxy-collision.js';
+import { NativePushables } from '../src/game/pushables.js';
+import { TriangleWorld } from '../src/game/collision.js';
+test('proxy original collision topology and material flags survive pose transform', () => {
+  const data = { mesh: { sourcePositions: [0,0,0,1,0,0,0,1,0] }, facesRaw: [[0,0,1,0,2,0,5,255]] };
+  const c = new NativeProxyCollision(data, { name: 'door', sourceOffset: 4, flags: 2 });
+  const part = c.update(data.mesh.sourcePositions, new Matrix4().makeTranslation(5,10,15));
+  assert.deepEqual(part.indices,[0,1,2]); assert.deepEqual(part.types,[0x4080]);
+  assert.deepEqual(part.bounds,{min:[5,10,15],max:[6,11,15]});
+});
+const floor = { positions: [-10,0,-10,10,0,-10,10,0,10,-10,0,10], indices: [0,2,1,0,3,2], types: [0x1024,0x1024], damage: 17, sourceOffset: 8, flags: 2 };
+test('posed proxy bucket follows far motion, face flags and collision state without modifying static cells', () => {
+  let enabled = true;
+  const world = new TriangleWorld([],256,{objectStates:{get:()=>({runtimeFlags:enabled?0:1})}}), cells = world.cells;
+  world.setDynamicParts([floor]);
+  assert.equal(world.floorAt({x:0,y:0,z:0}).objectDamage,17);
+  assert.equal(world.floorAt({x:0,y:0,z:0}).surfaceFlags,0x1024);
+  const bucket = world.dynamicParts.get(8);
+  const moved = {...floor, positions: floor.positions.map((v,i)=>v+(i%3===0?10000:i%3===1?20:0))};
+  world.updateDynamicPart(moved);
+  assert.equal(world.dynamicParts.get(8),bucket); assert.equal(world.cells,cells); assert.equal(cells.size,0);
+  assert.equal(world.floorAt({x:0,y:0,z:0}),null);
+  assert.equal(world.floorAt({x:10000,y:20,z:0}).y,20);
+  assert.equal(world.sphereBlocked({x:10000,y:20,z:0},1),true);
+  assert.equal(world.traceRay({x:10000,y:30,z:0},{x:10000,y:10,z:0}),false);
+  enabled = false; assert.equal(world.sphereBlocked({x:10000,y:20,z:0},1),false);
+  enabled = true; world.updateDynamicPart({...moved,types:[0x4000,0x4000]});
+  assert.equal(world.floorAt({x:10000,y:20,z:0}),null);
+  assert.equal(world.sphereBlocked({x:10000,y:20,z:0},1),false);
+  world.setDynamicParts([]); assert.equal(world.dynamicParts.size,0);
+});
+test('posed degenerate faces can become collidable and pushable translation carries surface data', () => {
+  const world = new TriangleWorld([{...floor,kind:'pushable'}]);
+  const record = {flags:2,matrix:new Matrix4().makeTranslation(1000,20,0),previousMatrix:new Matrix4().makeTranslation(1000,20,0)};
+  world.setMotionTransforms(new Map([[8,record]]));
+  const result = world.move({x:1000,y:20,z:0},{x:1000,y:19,z:0},{grounded:true});
+  assert.equal(result.floorHeight,20); assert.equal(result.objectDamage,17); assert.equal(result.surfaceFlags,0x1024);
+  world.updateDynamicPart({...floor,sourceOffset:9,positions:floor.positions.map(()=>0)});
+  assert.equal(world.dynamicParts.get(9).items[0].enabled,false);
+  world.updateDynamicPart({...floor,sourceOffset:9}); assert.ok(world.floorAt({x:0,y:0,z:0}).y === 0);
+});
+test('native push commits monotonic projection and rolls blocked/probe movement back', () => {
+  let blocked = false, updated = 0;
+  const state = new NativePushables({ collisions: [{ kind: 'pushable', sourceOffset: 7, name: 'box', flags: 2, positions: [0,0,0,10,10,10] }] }, { isBlocked: () => blocked, onUpdate: () => updated++ });
+  assert.equal(state.begin(7,[10,0,10],[1,0,0]),true);
+  assert.equal(state.advance([15,0,10]),0); assert.deepEqual(state.records.get(7).offset,[5,0,0]);
+  assert.equal(state.advance([14,0,10]),1); assert.deepEqual(state.records.get(7).offset,[5,0,0]);
+  blocked = true; assert.equal(state.advance([20,0,10]),1); assert.deepEqual(state.records.get(7).offset,[5,0,0]);
+  blocked = false; assert.equal(state.advance([20,0,10],{testOnly:true}),0); assert.deepEqual(state.records.get(7).offset,[5,0,0]);
+  const snapshot = state.capture(); state.advance([20,0,10]); state.restore(snapshot);
+  assert.deepEqual(state.records.get(7).bounds,{min:[5,0,0],max:[15,10,10]}); assert.ok(updated>=5);
+});

@@ -1,0 +1,22 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 004b3a52
+
+/* Library Function - Single Match
+    __abnormal_termination
+   
+   Library: Visual Studio */
+
+int __cdecl __abnormal_termination(void)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  if ((*(undefined1 **)((int)ExceptionList + 4) == &LAB_004b39c8) &&
+     (*(int *)((int)ExceptionList + 8) == *(int *)(*(int *)((int)ExceptionList + 0xc) + 0xc))) {
+    iVar1 = 1;
+  }
+  return iVar1;
+}
+
+

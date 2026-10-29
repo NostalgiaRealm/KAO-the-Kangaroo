@@ -1,0 +1,51 @@
+{
+  "scene": "level.11",
+  "scope": "Unverified phase wait from actualpal9edge27822; model and expected343386 landing required.",
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -510,
+    "maxObservationGapTicks": 32
+  },
+  "reviewExpectations": {
+    "grounded": true,
+    "groundObject": 343386
+  },
+  "sections": {
+    "pal9-pal10-wait80-jump60": [
+      {
+        "kind": "wait",
+        "ticks": 80
+      },
+      {
+        "kind": "face",
+        "target": [
+          10825.2,
+          -1257.23
+        ],
+        "tolerance": 220,
+        "maxTicks": 400
+      },
+      {
+        "kind": "wait",
+        "ticks": 8
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10825.2,
+          -1257.23
+        ],
+        "radius": 10,
+        "maxTicks": 400,
+        "jump": true,
+        "jumpTicks": 60,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0043ce4c reviewed_launcher_0043ce4c
+0043ce4c	8b5058	MOV EDX,dword ptr [EAX + 0x58]
+0043ce4f	85d2	TEST EDX,EDX
+0043ce51	740a	JZ 0x0043ce5d
+0043ce53	837a6400	CMP dword ptr [EDX + 0x64],0x0
+0043ce57	7404	JZ 0x0043ce5d
+0043ce59	8b4264	MOV EAX,dword ptr [EDX + 0x64]
+0043ce5c	c3	RET
+0043ce5d	8bc2	MOV EAX,EDX
+0043ce5f	c3	RET

@@ -1,0 +1,81 @@
+{
+  "status": "prepared-with-one-modeled-ordinary-contact",
+  "scope": "One frozen0u CPU model from actual first-gap exit28250. Supported static bank with ordinary punch; model takes20 enemy contact near8135 then reaches supported second-gap approach. Live damage guard must stop and preserve actual contact before any recovery continuation. No immunity claim or second-gap jump included.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-73aaf668.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual28250,60health/fall0,one life, earlier checkpoint13516 retained.",
+    "Expected modeled ESKIMOS0 contact28642 near12431/8135 reduces60 to40; keep stopOnDamage.",
+    "If hit occurs, refresh actual hurt/heading before resuming, no damage-free retry."
+  ],
+  "sections": {
+    "first-collapse-exit-to-second-bank": [
+      {
+        "kind": "walk",
+        "target": [
+          12400,
+          7950
+        ],
+        "radius": 14,
+        "attack": true,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          12430,
+          8130
+        ],
+        "radius": 16,
+        "attack": true,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          12470,
+          8340
+        ],
+        "radius": 14,
+        "attack": true,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry3-collapse1-exit-state.json",
+    "level08-course1-retry3-collapse1-exit-planning-state.json",
+    "level08-continuation-retry3-collapse1-exit-collapse2bank-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 29070,
+    "position": {
+      "x": 12468.3798828125,
+      "y": -46.874977111816406,
+      "z": 8327.8955078125
+    },
+    "yaw": 64113,
+    "health": 40,
+    "fallTicks": 0,
+    "coins": 323,
+    "lives": 1
+  }
+}

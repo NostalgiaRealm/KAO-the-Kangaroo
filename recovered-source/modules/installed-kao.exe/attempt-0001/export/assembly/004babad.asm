@@ -1,0 +1,87 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004babad FUN_004babad
+004babad	55	PUSH EBP
+004babae	8bec	MOV EBP,ESP
+004babb0	51	PUSH ECX
+004babb1	8b4d08	MOV ECX,dword ptr [EBP + 0x8]
+004babb4	53	PUSH EBX
+004babb5	56	PUSH ESI
+004babb6	57	PUSH EDI
+004babb7	8b7110	MOV ESI,dword ptr [ECX + 0x10]
+004babba	8b4108	MOV EAX,dword ptr [ECX + 0x8]
+004babbd	33db	XOR EBX,EBX
+004babbf	85c0	TEST EAX,EAX
+004babc1	7c05	JL 0x004babc8
+004babc3	d1e0	SHL EAX,0x1
+004babc5	43	INC EBX
+004babc6	ebf7	JMP 0x004babbf
+004babc8	8bc3	MOV EAX,EBX
+004babca	6a3f	PUSH 0x3f
+004babcc	69c004020000	IMUL EAX,EAX,0x204
+004babd2	5a	POP EDX
+004babd3	8d843044010000	LEA EAX,[EAX + ESI*0x1 + 0x144]
+004babda	8945fc	MOV dword ptr [EBP + -0x4],EAX
+004babdd	894008	MOV dword ptr [EAX + 0x8],EAX
+004babe0	894004	MOV dword ptr [EAX + 0x4],EAX
+004babe3	83c008	ADD EAX,0x8
+004babe6	4a	DEC EDX
+004babe7	75f4	JNZ 0x004babdd
+004babe9	8bfb	MOV EDI,EBX
+004babeb	6a04	PUSH 0x4
+004babed	c1e70f	SHL EDI,0xf
+004babf0	03790c	ADD EDI,dword ptr [ECX + 0xc]
+004babf3	6800100000	PUSH 0x1000
+004babf8	6800800000	PUSH 0x8000
+004babfd	57	PUSH EDI
+004babfe	ff1588b06400	CALL dword ptr [0x0064b088]
+004bac04	85c0	TEST EAX,EAX
+004bac06	7508	JNZ 0x004bac10
+004bac08	83c8ff	OR EAX,0xffffffff
+004bac0b	e993000000	JMP 0x004baca3
+004bac10	8d9700700000	LEA EDX,[EDI + 0x7000]
+004bac16	3bfa	CMP EDI,EDX
+004bac18	773c	JA 0x004bac56
+004bac1a	8d4710	LEA EAX,[EDI + 0x10]
+004bac1d	8348f8ff	OR dword ptr [EAX + -0x8],0xffffffff
+004bac21	8388ec0f0000ff	OR dword ptr [EAX + 0xfec],0xffffffff
+004bac28	8d88fc0f0000	LEA ECX,[EAX + 0xffc]
+004bac2e	c740fcf00f0000	MOV dword ptr [EAX + -0x4],0xff0
+004bac35	8908	MOV dword ptr [EAX],ECX
+004bac37	8d88fcefffff	LEA ECX,[EAX + 0xffffeffc]
+004bac3d	894804	MOV dword ptr [EAX + 0x4],ECX
+004bac40	c780e80f0000f00f0000	MOV dword ptr [EAX + 0xfe8],0xff0
+004bac4a	0500100000	ADD EAX,0x1000
+004bac4f	8d48f0	LEA ECX,[EAX + -0x10]
+004bac52	3bca	CMP ECX,EDX
+004bac54	76c7	JBE 0x004bac1d
+004bac56	8b45fc	MOV EAX,dword ptr [EBP + -0x4]
+004bac59	8d4f0c	LEA ECX,[EDI + 0xc]
+004bac5c	05f8010000	ADD EAX,0x1f8
+004bac61	6a01	PUSH 0x1
+004bac63	5f	POP EDI
+004bac64	894804	MOV dword ptr [EAX + 0x4],ECX
+004bac67	894108	MOV dword ptr [ECX + 0x8],EAX
+004bac6a	8d4a0c	LEA ECX,[EDX + 0xc]
+004bac6d	894808	MOV dword ptr [EAX + 0x8],ECX
+004bac70	894104	MOV dword ptr [ECX + 0x4],EAX
+004bac73	83649e4400	AND dword ptr [ESI + EBX*0x4 + 0x44],0x0
+004bac78	89bc9ec4000000	MOV dword ptr [ESI + EBX*0x4 + 0xc4],EDI
+004bac7f	8a4643	MOV AL,byte ptr [ESI + 0x43]
+004bac82	8ac8	MOV CL,AL
+004bac84	fec1	INC CL
+004bac86	84c0	TEST AL,AL
+004bac88	8b4508	MOV EAX,dword ptr [EBP + 0x8]
+004bac8b	884e43	MOV byte ptr [ESI + 0x43],CL
+004bac8e	7503	JNZ 0x004bac93
+004bac90	097804	OR dword ptr [EAX + 0x4],EDI
+004bac93	ba00000080	MOV EDX,0x80000000
+004bac98	8bcb	MOV ECX,EBX
+004bac9a	d3ea	SHR EDX,CL
+004bac9c	f7d2	NOT EDX
+004bac9e	215008	AND dword ptr [EAX + 0x8],EDX
+004baca1	8bc3	MOV EAX,EBX
+004baca3	5f	POP EDI
+004baca4	5e	POP ESI
+004baca5	5b	POP EBX
+004baca6	c9	LEAVE
+004baca7	c3	RET

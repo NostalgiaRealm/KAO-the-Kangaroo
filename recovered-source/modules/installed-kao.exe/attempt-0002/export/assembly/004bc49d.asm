@@ -1,0 +1,74 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bc49d FUN_004bc49d
+004bc49d	55	PUSH EBP
+004bc49e	8bec	MOV EBP,ESP
+004bc4a0	51	PUSH ECX
+004bc4a1	51	PUSH ECX
+004bc4a2	dd4508	FLD double ptr [EBP + 0x8]
+004bc4a5	dc1d80724c00	FCOMP double ptr [0x004c7280]
+004bc4ab	56	PUSH ESI
+004bc4ac	dfe0	FNSTSW AX
+004bc4ae	9e	SAHF
+004bc4af	750c	JNZ 0x004bc4bd
+004bc4b1	d9ee	FLDZ
+004bc4b3	33f6	XOR ESI,ESI
+004bc4b5	dd5df8	FSTP double ptr [EBP + -0x8]
+004bc4b8	e996000000	JMP 0x004bc553
+004bc4bd	33c9	XOR ECX,ECX
+004bc4bf	66f7450ef07f	TEST word ptr [EBP + 0xe],0x7ff0
+004bc4c5	7565	JNZ 0x004bc52c
+004bc4c7	f7450cffff0f00	TEST dword ptr [EBP + 0xc],0xfffff
+004bc4ce	7505	JNZ 0x004bc4d5
+004bc4d0	394d08	CMP dword ptr [EBP + 0x8],ECX
+004bc4d3	7457	JZ 0x004bc52c
+004bc4d5	dd4508	FLD double ptr [EBP + 0x8]
+004bc4d8	dc1d80724c00	FCOMP double ptr [0x004c7280]
+004bc4de	be03fcffff	MOV ESI,0xfffffc03
+004bc4e3	dfe0	FNSTSW AX
+004bc4e5	9e	SAHF
+004bc4e6	7305	JNC 0x004bc4ed
+004bc4e8	6a01	PUSH 0x1
+004bc4ea	58	POP EAX
+004bc4eb	eb02	JMP 0x004bc4ef
+004bc4ed	33c0	XOR EAX,EAX
+004bc4ef	f6450e10	TEST byte ptr [EBP + 0xe],0x10
+004bc4f3	7513	JNZ 0x004bc508
+004bc4f5	d1650c	SHL dword ptr [EBP + 0xc],0x1
+004bc4f8	f6450b80	TEST byte ptr [EBP + 0xb],0x80
+004bc4fc	7404	JZ 0x004bc502
+004bc4fe	834d0c01	OR dword ptr [EBP + 0xc],0x1
+004bc502	d16508	SHL dword ptr [EBP + 0x8],0x1
+004bc505	4e	DEC ESI
+004bc506	ebe7	JMP 0x004bc4ef
+004bc508	6681650eefff	AND word ptr [EBP + 0xe],0xffef
+004bc50e	3bc1	CMP EAX,ECX
+004bc510	7404	JZ 0x004bc516
+004bc512	804d0f80	OR byte ptr [EBP + 0xf],0x80
+004bc516	dd4508	FLD double ptr [EBP + 0x8]
+004bc519	51	PUSH ECX
+004bc51a	51	PUSH ECX
+004bc51b	51	PUSH ECX
+004bc51c	dd1c24	FSTP double ptr [ESP]
+004bc51f	e892feffff	CALL 0x004bc3b6
+004bc524	dd5df8	FSTP double ptr [EBP + -0x8]
+004bc527	83c40c	ADD ESP,0xc
+004bc52a	eb27	JMP 0x004bc553
+004bc52c	dd4508	FLD double ptr [EBP + 0x8]
+004bc52f	51	PUSH ECX
+004bc530	51	PUSH ECX
+004bc531	51	PUSH ECX
+004bc532	dd1c24	FSTP double ptr [ESP]
+004bc535	e87cfeffff	CALL 0x004bc3b6
+004bc53a	8b450e	MOV EAX,dword ptr [EBP + 0xe]
+004bc53d	83c40c	ADD ESP,0xc
+004bc540	dd5df8	FSTP double ptr [EBP + -0x8]
+004bc543	c1e804	SHR EAX,0x4
+004bc546	6625ff07	AND AX,0x7ff
+004bc54a	0fbff0	MOVSX ESI,AX
+004bc54d	81eefe030000	SUB ESI,0x3fe
+004bc553	8b4510	MOV EAX,dword ptr [EBP + 0x10]
+004bc556	dd45f8	FLD double ptr [EBP + -0x8]
+004bc559	8930	MOV dword ptr [EAX],ESI
+004bc55b	5e	POP ESI
+004bc55c	c9	LEAVE
+004bc55d	c3	RET

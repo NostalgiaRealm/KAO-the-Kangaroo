@@ -1,0 +1,47 @@
+[WebServer] (node:245292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:245361) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/vehicles.spec.js:11:121 › level.03 controlled save fixture boards the original vehicle through keyboard movement (8.0s)
+  ✘  2 tests/browser/vehicles.spec.js:11:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement (24.9s)
+(node:245793) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/browser/vehicles.spec.js:11:121 › level.10 controlled save fixture boards the original vehicle through keyboard movement (5.9s)
+  ✓  4 tests/browser/vehicles.spec.js:11:121 › level.15 controlled save fixture boards the original vehicle through keyboard movement (6.1s)
+  ✓  5 tests/browser/vehicles.spec.js:11:121 › level.22 controlled save fixture boards the original vehicle through keyboard movement (5.3s)
+  ✓  6 tests/browser/vehicles.spec.js:11:121 › extra controlled save fixture boards the original vehicle through keyboard movement (6.6s)
+
+
+  1) tests/browser/vehicles.spec.js:11:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement 
+
+    TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.
+
+      43 |   await page.keyboard.up('Space');
+      44 |   const expectedClass={'level.03':48,'level.27':36,'level.10':35,'level.15':34,'level.22':33,extra:35}[scene];
+    > 45 |   await page.waitForFunction(classId=>window.__kao.particles?.slots.some(s=>s.classId===classId),expectedClass,{timeout:5000});
+         |              ^
+      46 |   const activeEffects=await page.evaluate(()=>({tick:window.__kao.tick,particles:window.__kao.particles,pending:window.__kao.pendingSystems,state:window.__kao.state,vehicle:window.__kao.vehicle}));
+      47 |   expect(activeEffects.state.health).toBeGreaterThan(0);expect(activeEffects.vehicle.active).toBeTruthy();
+      48 |   const start=await page.evaluate(()=>window.__kao.tick);await page.waitForFunction(start=>window.__kao.tick>=start+125,start);
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js:45:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/vehicles.spec.js:11:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement 
+  5 passed (59.5s)

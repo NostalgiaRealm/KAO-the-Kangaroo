@@ -1,0 +1,27 @@
+✔ health state and integer sprite/UV crop match440 original454010 calls including damage, healing and clock rewind (5.825783ms)
+✔ original easing is render-rate dependent, while fixed visual updates preserve one result at all render schedules (15.141982ms)
+✔ display state survives player replacement and checkpoint time rewind; draw calls do not mutate it (0.198179ms)
+✔ entry sampling shows a healed replacement on its first zero-step frame and canvas cropping follows depleted health (1.195534ms)
+✔ life icon uses the original hurt timestamp, unsigned age, one-shot sequence and reset across130 native draws (5.474765ms)
+✔ production player damage inherits ReleaseVersion and triggers the icon only for accepted hits, matching10 original cases (44.38834ms)
+✔ life pickups and coin awards never start the hurt icon or mutate its timestamp during drawing (1.533433ms)
+✔ damage-driven icon keeps the same tick history across seven rendering schedules (37.061723ms)
+✔ source timer uses7200tick origin and original signed C integer formatting (0.553607ms)
+✔ original boss prefix hides glove/checkpoint artwork while bonus and ordinary scenes draw them (0.669787ms)
+✔ native pickup box is inclusive, difficulty-filtered and sampled every fourth tick (1.766152ms)
+✔ native coin life rule uses exact multiples, and health items are consumed at full health (0.143009ms)
+✔ random pickup uses resolved effect and source duration counters (0.201209ms)
+✔ ordinary collection emits life and random-result displays at the source item without extra inventory, RNG or audio (0.743147ms)
+✔ native damage interval admits equal boundary, short hazard interval and lethal bypass (0.125889ms)
+✔ checkpoint placement uses carried item, grounded slope, zone, scene and cooldown checks (0.221109ms)
+✔ native reentry/respawn preserves coin pickup state while health and powers return (0.182209ms)
+✔ native RNG keeps unsigned full 32-bit state and floating range conversion (0.117439ms)
+✔ zone hide/show retains collected state unless native revive argument is set (0.223939ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.210029

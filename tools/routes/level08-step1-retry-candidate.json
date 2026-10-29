@@ -1,0 +1,93 @@
+{
+  "scope": "One bounded frozen0u continuation from actual retry1 first-island12424. This revised source-supported takeoff replaces the rejected old6530 launch. No live success is claimed. The critical first jump now directly records forward delay counter16, not inferred17.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-c56b0c32.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused12424 first-island snapshot,80health270coins2lives,CP2492,phase3/draw2,forward delay4.",
+    "Later takeoff6575/4330 is statically supported. First jump aims directly6860/4420, avoiding an extra turn/walk interval on the sinking step. No inserted waits on the step."
+  ],
+  "sections": {
+    "first-island-to-step1-top": [
+      {
+        "kind": "walk",
+        "target": [
+          6575,
+          4330
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6860,
+          4420
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7070,
+          4600
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-first-island-state.json",
+    "level08-course1-retry1-first-island-planning-state.json",
+    "level08-continuation-retry1-first-island-stepmargin-cadence5-0uLME36y.json",
+    "level08-step1-takeoff-survey.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 12963,
+    "position": {
+      "x": 7058.171875,
+      "y": -475.4729919433594,
+      "z": 4590.33203125
+    },
+    "health": 80,
+    "fallTicks": 0,
+    "coins": 270,
+    "lives": 2
+  },
+  "sourceCounterCheck": {
+    "takeoffTick": 12544,
+    "takeoffPosition": {
+      "x": 6571.203125,
+      "y": -677.7076416015625,
+      "z": 4328.13232421875
+    },
+    "forwardCounter": 16,
+    "stepArrivalTick": 12694,
+    "arrivalForwardCounter": 16
+  }
+}

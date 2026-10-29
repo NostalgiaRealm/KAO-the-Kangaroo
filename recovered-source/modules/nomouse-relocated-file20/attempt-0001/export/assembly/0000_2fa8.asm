@@ -1,0 +1,9 @@
+; module=nomouse-relocated-file20 sha256=ccaaa6a61f9cde57d2d7f8d76357041859d51966b655a6a4203f820dd2fed44f
+; 0000:2fa8 FUN_0000_2fa8
+0000:2fa7	c3	RET
+0000:2fa8	2e803e802f01	CMP byte ptr CS:[0x2f80],0x1
+0000:2fae	75f7	JNZ 0x0000:2fa7
+0000:2fb0	b88216	MOV AX,0x1682
+0000:2fb3	cd2f	INT 0x2f
+0000:2fb5	2ec606802f00	MOV byte ptr CS:[0x2f80],0x0
+0000:2fbb	c3	RET

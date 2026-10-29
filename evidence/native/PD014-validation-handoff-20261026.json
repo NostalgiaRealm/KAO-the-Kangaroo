@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "scope": "PD014 packed-key and SLERP arithmetic only; no pose/frame selection/shape or translation interpolation/matrix/camera changes.",
+  "productFiles": [
+    "src/animation.js"
+  ],
+  "sourceValidation": {
+    "focusedTests": 8,
+    "passed": 8,
+    "failed": 0,
+    "originalPackedKeyCases": 72,
+    "originalSlerpCases": 195,
+    "sineTableEntriesCompared": 10240,
+    "packedKeyAndSlerpExact": true,
+    "existingAnimationTests": 6
+  },
+  "beforeDifference": {
+    "packedKeys": {
+      "differingCases": 37,
+      "cases": 72,
+      "maxAbsoluteError": 5.960464477539063e-08
+    },
+    "slerp": {
+      "differingCases": 137,
+      "cases": 195,
+      "maxAbsoluteError": 1.1920928955078125e-07
+    }
+  },
+  "limitations": [
+    "Small numerical difference; no visible pixel or gameplay outcome effect established.",
+    "Independent original-instruction fixtures cover sampled combined-axis keys and bounded equal-input shortest-path/normalization cases, not all transcendental inputs.",
+    "Whole-model pose, camera and rendered images are outside this correction and evidence.",
+    "No browser, Wine, build or broad test suite was run for PD014."
+  ],
+  "files": [
+    {
+      "path": "src/animation.js",
+      "sha256": "000f3d8450e50d56408078d55a98373c8194c6aebc6b8f433ebc646147adcc77"
+    },
+    {
+      "path": "tests/animation-quaternion-precision.test.js",
+      "sha256": "8c7be79ed1dfeb65ac2b006237afd6594c9088bf64ed03c52892b018d484ac89"
+    },
+    {
+      "path": "tests/animation.test.js",
+      "sha256": "4b50246cb083311613073bb0550127484ca83ba63e98140e4fa17b06eab18844"
+    },
+    {
+      "path": "tools/native/review_animation_quaternions.py",
+      "sha256": "8edd998c044cd2371bffd732afde77f68f22ae0e25dad16d85a109fcd8e78183"
+    },
+    {
+      "path": "tools/compare_animation_quaternions.mjs",
+      "sha256": "ef03f5c180980f038ada32d1b012c6871621e6f3ee6dbe205604206a2a9e4ef9"
+    },
+    {
+      "path": "tools/analyze_animation_quaternion_precision.mjs",
+      "sha256": "db1908c2c42a9cb6d4ec42ba0f1f243620144b567aace64eae3e1d24a188dfd3"
+    },
+    {
+      "path": "evidence/native/PD014-before-20261026.json",
+      "sha256": "c7e5056291bdd91ba5106c0b0552a8528b0293e0eac66a7247246df7437b6ad7"
+    },
+    {
+      "path": "evidence/native/animation-quaternion-original-20261026.json",
+      "sha256": "b1cb6d00f229a3f5ae47443aa191e6b1572192a7a7d079ef59e2fdb4a8c529f0"
+    },
+    {
+      "path": "evidence/native/animation-quaternion-comparison-20261026.json",
+      "sha256": "10496f5cd7a041294cad6dfa76c1ebde42b6bae597b919e2588d0e5a75c90c4e"
+    },
+    {
+      "path": "evidence/native/animation-quaternion-precision-proposal-20261026.json",
+      "sha256": "c2754fce24f0ae643ca0bc8cdcce79a890ff0cf6916e07bce84914ef7502f0c3"
+    },
+    {
+      "path": "evidence/native/PD014-focused-tests-20261026.txt",
+      "sha256": "8a79a37a3ea86d3547ec649c467f4840080cc367943ecabb9cf05950e3df1e62"
+    }
+  ]
+}

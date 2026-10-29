@@ -1,0 +1,80 @@
+{
+  "scope": "Only supported CP9\u2192kra16 return prefix from actual7194. The exploratory following short jump to tiny kra04 overshot and is excluded. Preserve the genuinely collected checkpoint; no placement or save/runtime writes.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-f7f4d04b.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual7194 with100health323coins2lives,1carriedCP.",
+    "Grounded face and supported run-up; counter16 on CPU takeoff7474.",
+    "Later tiny-floe jump is excluded."
+  ],
+  "sections": {
+    "cp9-pickup-to-medium-return": [
+      {
+        "kind": "face",
+        "target": [
+          1644,
+          2502
+        ],
+        "tolerance": 650,
+        "maxTicks": 300
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1850,
+          2620
+        ],
+        "radius": 6,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1644,
+          2502
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry2-cp9-collected-state.json",
+    "level08-course1-retry2-cp9-collected-planning-state.json",
+    "level08-continuation-retry2-cp9-collected-checkpoint9return-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 7579,
+    "position": {
+      "x": 1657.546142578125,
+      "y": -667.0831298828125,
+      "z": 2510.8154296875
+    },
+    "yaw": 23434,
+    "health": 100,
+    "fallTicks": 0,
+    "coins": 323,
+    "lives": 2,
+    "checkpoints": 1
+  }
+}

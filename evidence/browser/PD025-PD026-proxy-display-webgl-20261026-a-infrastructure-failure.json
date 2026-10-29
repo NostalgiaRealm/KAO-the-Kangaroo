@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "passed": false,
+  "status": "Harness infrastructure failure before completed GPU result; not a game failure.",
+  "exitCode": 134,
+  "requestedTag": "PD025-PD026-proxy-display-webgl-20261026-a",
+  "failure": "Vite default dependency scanning/watch traversed large workspace reference/evidence archives. ENOSPC file watchers followed by Node V8 heap exhaustion at approximately 4 GiB.",
+  "retention": "Original runner preserved; relevant terminal diagnostics recorded here because process abort bypassed its finally report. No generated screenshot or JSON existed.",
+  "diagnostics": [
+    "file watcher error: ENOSPC: System limit for number of file watchers reached",
+    "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory"
+  ],
+  "runnerBefore": {
+    "path": "evidence/native/PD025-gpu-runner-before-watch-fix-20261026.mjs",
+    "sha256": "fc77a019c0b1db468854738cbb764df84e3c529279ea422679b01ae251a2d44c"
+  },
+  "runnerAfter": {
+    "path": "tools/validate_proxy_display_gpu.mjs",
+    "sha256": "8f062b6825e10117ccff883343a49298e2729147dc181bc32b9dc9c849669480"
+  },
+  "fix": "Disable live file watching and automatic dependency discovery in the isolated immutable fixture. Browser requests still load actual source modules.",
+  "cleanup": "After exit, process inspection found no matching runner or Playwright Chromium profile process. No user browser process stopped.",
+  "productChanges": []
+}

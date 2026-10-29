@@ -1,0 +1,164 @@
+--- /dev/null
++++ src/proxy-query-bounds.js
+@@ -0,0 +1,50 @@
++import {poseNativeProxyWorld} from './proxy-world-pose.js';
++import {selectNativeProxyPose} from './proxy-animation.js';
++
++const clone=structuredClone;
++const equal=(a,b)=>a===b||!!a&&!!b&&a.min.every((v,i)=>v===b.min[i])&&a.max.every((v,i)=>v===b.max[i]);
++
++/** Collision owner+04..18, separate from instantaneous vertices and audio.
++ * 4ad250 caches integer endpoint boxes;4aa890 selects them after scripts.
++ * 4a7e80 initializes/resets raw motion0/frame0 bounds before that refresh. */
++export class NativeProxyQueryBounds {
++  constructor(data,ownerMatrix,flags=0){
++    this.data=data;this.ownerMatrix=ownerMatrix;this.eligible=!(flags&0x2000)&&!!data.motions?.length;
++    this.frames=new WeakMap();this.vertices=new Float32Array(data.mesh.sourcePositions.length);
++    this.version=0;this.phase='initial';this.tick=null;
++    this.initial=this.eligible?clone(this.frameBounds(data.motions[0],0)?.raw??null):null;
++    this.current=clone(this.initial);
++  }
++  frameBounds(motion,frame){
++    if(!this.eligible||!this.data.motions.includes(motion)||!Number.isInteger(frame)||frame<0||frame>=motion.frameCount)return null;
++    let frames=this.frames.get(motion);if(!frames){frames=new Map();this.frames.set(motion,frames);}
++    if(frames.has(frame))return frames.get(frame);
++    // The original loader sets interpolation before building the cache. At
++    // quarter0 it still uses the canonical three-SLERP world pose path.
++    const selection=selectNativeProxyPose({frame,frameCount:motion.frameCount,flags:0x100000});
++    let posed;
++    try{posed=poseNativeProxyWorld(this.data,motion,motion,selection,this.ownerMatrix,this.vertices);}
++    catch(error){if(!(error instanceof RangeError))throw error;posed=null;}
++    if(!posed||!posed.length){frames.set(frame,null);return null;}
++    const raw={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
++    for(let i=0;i<posed.length;i++){
++      const axis=i%3,value=posed[i];raw.min[axis]=Math.min(raw.min[axis],value);raw.max[axis]=Math.max(raw.max[axis],value);
++    }
++    // Unsupported/malformed data retains the caller's previous fallback path.
++    if([...raw.min,...raw.max].some(v=>!Number.isFinite(v)||v< -32767||v>32767)){frames.set(frame,null);return null;}
++    const result={raw,rounded:{min:raw.min.map(Math.floor),max:raw.max.map(Math.ceil)}};frames.set(frame,result);return result;
++  }
++  set(bounds){if(equal(this.current,bounds))return false;this.current=clone(bounds);this.version++;return true;}
++  refresh({motion,frame=0,playing=false,reverse=false,tick=0,flags=0}={}){
++    this.phase='selected';this.tick=tick;
++    const selection=!(flags&0x2000)&&selectNativeProxyPose({frame,frameCount:motion?.frameCount,playing,reverse,tick,flags});
++    const a=selection&&this.frameBounds(motion,selection.sourceFrame)?.rounded;
++    if(!a)return this.set(null);
++    if(!selection.weight)return this.set(a);
++    const b=this.frameBounds(motion,selection.targetFrame)?.rounded;
++    return this.set(b?{min:a.min.map((v,i)=>Math.min(v,b.min[i])),max:a.max.map((v,i)=>Math.max(v,b.max[i]))}:null);
++  }
++  resetNative(){this.phase='initial';this.tick=null;return this.set(this.initial);}
++  capture(){return clone({bounds:this.current,phase:this.phase,tick:this.tick});}
++  restore(state){if(!state)return false;this.phase=state.phase;this.tick=state.tick;return this.set(state.bounds??null);}
++}
+--- evidence/native/PD020-before-20261026/src/proxy-collision.js
++++ src/proxy-collision.js
+@@ -1,6 +1,7 @@
+ import {nativeSupportPlacement,nativeSupportFromThree,nativeSupportKeyMatrix,nativeSupportMultiply,nativeSupportModelExchange} from './game/player-support.js';
+ import {selectNativeProxyPose} from './proxy-animation.js';
+ import {poseNativeProxyWorld} from './proxy-world-pose.js';
++import {NativeProxyQueryBounds} from './proxy-query-bounds.js';
+ 
+ /** Native 0x4554c0 creates model-proxy collision triangles from T83d faces.
+  * Face indices are A,C,B in native world; world-Z reflection yields A,B,C in
+@@ -9,9 +10,10 @@
+   constructor(data, placement) {
+     this.data = data;
+     this.placement=placement;this.ownerMatrix=nativeSupportPlacement(placement);this.pose=null;
++    this.queryBounds=new NativeProxyQueryBounds(data,this.ownerMatrix,placement.flags);this.usesCanonicalPose=false;
+     const vertexParts=data.objects?.flatMap((object,index)=>Array(object.vertexCount).fill(index));
+     this.part = { name: placement.name, kind: 'proxy', sourceOffset: placement.sourceOffset, flags: placement.flags, damage: placement.damage || 0,
+-      positions: new Float32Array(data.mesh.sourcePositions.length), indices: [], types: [], supportParts:[], bounds: null, supportMatrix:part=>this.supportMatrix(part) };
++      positions: new Float32Array(data.mesh.sourcePositions.length), indices: [], types: [], supportParts:[], bounds: null, queryBounds:null, supportMatrix:part=>this.supportMatrix(part) };
+     for (const face of data.facesRaw) {
+       this.part.indices.push(face[0], face[2], face[4]);
+       this.part.types.push((face[6] & 1 ? 0x80 : 0) | (face[6] & 4 ? 0x4000 : 0));
+@@ -19,6 +21,8 @@
+       this.part.supportParts.push(data.motions?.length&&bone!==undefined&&bone===vertexParts[face[2]]&&bone===vertexParts[face[4]]?bone:-1);
+     }
+   }
++  refreshQueryBounds(state){const changed=this.queryBounds.refresh(state);this.part.queryBounds=this.usesCanonicalPose?this.queryBounds.current:null;return changed;}
++  restoreQueryBounds(state,{reset=false}={}){const changed=reset?this.queryBounds.resetNative():this.queryBounds.restore(state);this.part.queryBounds=this.usesCanonicalPose?this.queryBounds.current:null;return changed;}
+   setSupportPose({motion,frame=0,playing=false,reverse=false,tick=0,flags=this.placement.flags}={},matrix){
+     const pose={motion,flags,...selectNativeProxyPose({frame,frameCount:motion?.frameCount,reverse,playing,flags,tick})},previous=this.pose;
+     const changed=!previous||['motion','flags','sourceFrame','targetFrame','weight'].some(key=>pose[key]!==previous[key]);
+@@ -37,6 +41,7 @@
+   update(sourcePositions, matrix) {
+     const e = matrix.elements || matrix, p = this.part.positions;
+     const pose=this.pose,canonical=pose&&!(pose.flags&0x2000)&&poseNativeProxyWorld(this.data,pose.motion,pose.flags&0x100000?pose.motion:this.data.motions?.[0],pose,this.ownerMatrix,p);
++    this.usesCanonicalPose=Boolean(canonical);this.part.queryBounds=canonical?this.queryBounds.current:null;
+     //Only this producer selects004ac6e0's ordinary plane arithmetic. The
+     //vehicle callback has a separate normalization/dot path.
+     this.part.nativeProxyPlane=!((pose?.flags??this.placement.flags)&0x2000);
+--- evidence/native/PD020-before-20261026/src/scene.js
++++ src/scene.js
+@@ -343,6 +343,14 @@
+     return { min: box.min.toArray(), max: box.max.toArray() };
+   }
+   /** Called after script/model poses, before simulation collision queries. */
++  refreshProxyQueryBounds(tick){
++    for(const {actor,collider} of this.proxyColliders.values())collider.refreshQueryBounds({motion:actor.animation.motion,frame:actor.frame,playing:actor.playing,reverse:actor.reverse,tick,flags:actor.flags});
++  }
++  captureProxyQueryBounds(){return [...this.proxyColliders].map(([id,{collider}])=>[id,collider.queryBounds.capture()]);}
++  restoreProxyQueryBounds(snapshot,{reset=false}={}){
++    if(reset)for(const {collider} of this.proxyColliders.values())collider.restoreQueryBounds(null,{reset:true});
++    else for(const [id,state] of snapshot||[])this.proxyColliders.get(id)?.collider.restoreQueryBounds(state);
++  }
+   updateCollisionWorld(world) {
+     this.collisionWorld = world;
+     const records = new Map(this.events?.transforms || []);
+@@ -361,7 +369,9 @@
+         collider.update(actor.animation.motion ? actor.animation.vertices : actor.data.mesh.sourcePositions, actor.mesh.matrixWorld);
+         entry.version = version; entry.matrix.copy(actor.mesh.matrixWorld);
+       }
+-      if (changed || !world.dynamicParts.has(collider.part.sourceOffset)) world.updateDynamicPart(collider.part);
++      if (changed || entry.queryBoundsVersion!==collider.queryBounds.version || !world.dynamicParts.has(collider.part.sourceOffset)) {
++        world.updateDynamicPart(collider.part);entry.queryBoundsVersion=collider.queryBounds.version;
++      }
+     }
+     return world;
+   }
+--- evidence/native/PD020-before-20261026/src/scene-events.js
++++ src/scene-events.js
+@@ -234,6 +234,7 @@
+       this.events.update(tick);
+     }
+     this.proxySoundBounds.refresh(tick); //4aab00 follows source scripts, including while suspended.
++    this.scene.refreshProxyQueryBounds?.(tick);
+     this.render(tick);
+   }
+   capture({mode='replay'}={}) {
+@@ -242,6 +243,7 @@
+       reflections:this.scene.reflections?.capture({mode}),
+       ...(mode==='native-world'?{mode}:{
+       proxySoundBounds:this.proxySoundBounds.capture(),
++      proxyQueryBounds:this.scene.captureProxyQueryBounds?.(),
+       poseTick:this.poseTick,
+       playerPhase:this.player?.capturePhase(),
+       playerSupport:this.player?.support?.capture(),
+@@ -284,11 +286,12 @@
+         this.environment.wind={x:0,y:0,z:0};
+         this.flames.torchIndex=0;
+       }
+-      if(reset){this.proxySoundBounds.resetNative();this.particleScheduler.clearNative(tick,{resetLights:true});this.stunParticles.resetForLevel();resetVehicleParticleStateForLevel(this.vehicleParticleState,this.scene.sounds,tick);this.scene.sounds?.reset(tick);this.particleAmbientAudio.start(tick);}
++      if(reset){this.proxySoundBounds.resetNative();this.scene.restoreProxyQueryBounds?.(null,{reset:true});this.particleScheduler.clearNative(tick,{resetLights:true});this.stunParticles.resetForLevel();resetVehicleParticleStateForLevel(this.vehicleParticleState,this.scene.sounds,tick);this.scene.sounds?.reset(tick);this.particleAmbientAudio.start(tick);}
+       else this.particles.restoreNative(snapshot.particles,{clearGroups:()=>this.particleScheduler.clearNative(tick)});
+       this.scene.vehicleEffectEmitters?.resetHandles();
+     }else{
+     this.proxySoundBounds.restore(snapshot.proxySoundBounds);
++    this.scene.restoreProxyQueryBounds?.(snapshot.proxyQueryBounds);
+     if(snapshot.playerPhase)this.player?.restorePhase(snapshot.playerPhase);
+     this.player?.support?.restore(snapshot.playerSupport);
+     if(snapshot.playerCameraPolicy&&this.player)for(const key of ['floorQueryFound','cameraKillLatched','cameraKill2Latched'])this.player[key]=!!snapshot.playerCameraPolicy[key];
+--- evidence/native/PD020-before-20261026/src/game/collision.js
++++ src/game/collision.js
+@@ -102,7 +102,8 @@
+       // Degenerate triangles can become valid after an animation key change.
+       item.enabled = item.normal.lengthSq() >= .9;
+     }
+-    if (part.bounds) bucket.box.set(new Vector3(...part.bounds.min), new Vector3(...part.bounds.max));
++    const ownerBounds=part.queryBounds??part.bounds;
++    if (ownerBounds) bucket.box.set(new Vector3(...ownerBounds.min), new Vector3(...ownerBounds.max));
+     return bucket;
+   }
+   setMotionTransforms(records, difficulty = 2) {

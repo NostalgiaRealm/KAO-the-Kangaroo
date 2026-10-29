@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "status": "No product correction supported by this bounded lighting-input comparison; source ownership proven, broader timing/appearance remains unknown.",
+  "sourceFindings": [
+    {
+      "claim": "World render448d60 invokes4a9ce0 visibility, then499720 lighting, then4aa3b0 world rendering. Lighting does not itself refresh ordinary proxy pose.",
+      "source": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00448d60.c"
+    },
+    {
+      "claim": "499720 restores baked source+118 to mutable RGB+11c before traversing admitted lights.499a60 always dispatches proxy array635754/count635750 to499be0.",
+      "source": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00499720.c"
+    },
+    {
+      "claim": "499be0 tests visible+5c, source flag80 and strict cached owner-box/light-box overlap, then reads16-byte world vertices through owner+38/count+44 and writes3BGR bytes in owner+11c.",
+      "source": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00499be0.c"
+    },
+    {
+      "claim": "4ac6e0 binds the same owner+38 as the model-output buffer and generates ordinary source world poses. The later render callback can update that buffer after lighting; exact original retained-buffer lifetime versus current selected pose is not closed by numeric equality.",
+      "source": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac6e0.c"
+    },
+    {
+      "claim": "NativeDynamicLights transforms local deindexed position through mesh.matrixWorld into float32 world coordinates. This input decomposition differs for retained supplied poses.",
+      "source": "src/dynamic-lights.js"
+    }
+  ],
+  "design": "evidence/native/proxy-light-position-probe-design-20261026.json",
+  "comparison": "evidence/native/proxy-light-position-comparison-20261026.json",
+  "counts": {
+    "poses": 15,
+    "sourceVertices": 452,
+    "ownerLightPhasePairs": 8960,
+    "vertexLightPairs": 334848,
+    "differentWorldComponents": 255,
+    "nativeContributingVertexPairs": 15567,
+    "productionContributingVertexPairs": 15567,
+    "differentRGBVertexPairs": 0,
+    "differentRGBComponents": 0
+  },
+  "originalAssemblyByteVerification": {
+    "binary": "recovered-source/inputs/installed-kao.exe/kao.exe",
+    "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "functions": [
+      {
+        "function": "00448d60",
+        "instructions": 507,
+        "bytes": 1869
+      },
+      {
+        "function": "004a9ce0",
+        "instructions": 125,
+        "bytes": 359
+      },
+      {
+        "function": "00499720",
+        "instructions": 213,
+        "bytes": 648
+      },
+      {
+        "function": "00499a60",
+        "instructions": 72,
+        "bytes": 298
+      },
+      {
+        "function": "00499be0",
+        "instructions": 126,
+        "bytes": 399
+      },
+      {
+        "function": "004ac6e0",
+        "instructions": 414,
+        "bytes": 1303
+      }
+    ],
+    "instructions": 1457,
+    "bytes": 4876
+  },
+  "outcome": {
+    "rgbDifferenceEstablished": false,
+    "proposal": null,
+    "productChanges": false,
+    "newOriginalExecution": false,
+    "newBrowserWineOrCampaign": false,
+    "fullSuitesRun": false,
+    "sourceOnlyDiagnostic": "One bounded component diagnostic completed in0.323seconds; no search extension after zero differences."
+  },
+  "limits": [
+    "15 retained supplied poses across Level3/Level8/Bonus16, not all animated owners or poses.",
+    "128 even ages0..254 per eligible same-scene torch with positive radius parameter and zero positional amplitude; phases are controlled updater inputs, not observed concurrent timeline/RNG or light-pool occupancy.",
+    "Inactive authored emitters are retained as conditional inputs, not relabeled active. Other light classes and arbitrary descriptors were not searched.",
+    "Reference per-vertex RGB uses the already original-validated production point kernel on retained native world vertices; this run did not execute new original light arithmetic.",
+    "The source-only reference bypasses owner/camera gates; production lighting uses its existing geometric gate. No RGB difference occurs even with this diagnostic reference, but no original full owner/camera admission equivalence is claimed.",
+    "Lighting uses retained world-buffer state before the original draw callback. This timing boundary remains open and is separate from PD025 display production.",
+    "Texture modulation, fog, projection, rasterization and final visible pixels remain outside this outcome."
+  ],
+  "files": [
+    {
+      "path": "evidence/native/dynamic-light-precision-probes-20261026.json",
+      "sha256": "b890b14503357556665626cc66aa77968b7e43a9107d15c10c6e4be29893c7b4"
+    },
+    {
+      "path": "evidence/native/dynamic-lights-emulated.json",
+      "sha256": "961d2ad504f2dbb7f9eda2268f97839faf69cb3793bac869b1b0775be858dc46"
+    },
+    {
+      "path": "evidence/native/flame-hazards-emulated.json",
+      "sha256": "a4d7e771cad90d4d3aefcd82f52732e86c91be0772d2e5c8295a3437c4ec60c8"
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-comparison-20261026.json",
+      "sha256": "b751c1f363f2380a1b6d223753f2ca0ddf2d665e14f68e9556d1726430501b24"
+    },
+    {
+      "path": "evidence/native/proxy-light-position-comparison-20261026.json",
+      "sha256": "dfbe75f3977bac870312076ee1ff603d2af35d60a1ee806f77d3b9a11d3b0f89"
+    },
+    {
+      "path": "evidence/native/proxy-light-position-probe-design-20261026.json",
+      "sha256": "43993d244ed63ed0838750ddb145b74ec5e5595e97208eb1f15c8d8e4bac1440"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-original-20261026.json",
+      "sha256": "d5f1058f1917431820c2fa9517a53dc3551c1eb2dee91ba1d1c1fa47ab621db3"
+    },
+    {
+      "path": "public/assets/models/objects/obr_klad.53/output.bin.json",
+      "sha256": "5683101b83c7bf6b418bbdc0a8269e56b2a380bd40ea99c776a8175854677d65"
+    },
+    {
+      "path": "public/assets/models/objects/obr_klad.snw/output.bin.json",
+      "sha256": "ceb316fcc1ebaf06c562faa623b28f611577d84bba51cdd39a3dc019ed5ddc2d"
+    },
+    {
+      "path": "public/assets/models/objects/tasciag/output.bin.json",
+      "sha256": "eca60140cc821f49b0c7040146f75946823f5c776c8ae4aa3198e21c75ee0f30"
+    },
+    {
+      "path": "public/assets/scenes/bonus.16.json",
+      "sha256": "b764397c2e14d66a294ef0b57c2a8d92febce1e882721ed9327bf0582dae433f"
+    },
+    {
+      "path": "public/assets/scenes/level.03.json",
+      "sha256": "3577cbb5e3990d87705d59d02b365e6f593e516847379a37b3d5a0eef161b0df"
+    },
+    {
+      "path": "public/assets/scenes/level.08.json",
+      "sha256": "2914a7efcef76df6563cae6b25efb801822dbc80315f7834a46ccb986a5c3d00"
+    },
+    {
+      "path": "recovered-source/inputs/installed-kao.exe/kao.exe",
+      "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00448d60.asm",
+      "sha256": "7a54c90c2646811f71627ff945dcbe63c4fde6c5186488f306654c2666653dcb"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00499720.asm",
+      "sha256": "b489e3d563c80529673d823155137da05dc2a7b3e85ba32cd1911b2b397f2cf8"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00499a60.asm",
+      "sha256": "9d2f6e64e45824abedd1f156a16c2b5f09fd0d5ac363f7cfa2685e7433515ef0"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00499be0.asm",
+      "sha256": "4935e27c893c4066f9819038c454fe550688f0cde6316ae674661910c188c9f1"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a9ce0.asm",
+      "sha256": "a6656e6c750c20cbc0a168e2ff63ae413d4dfec3a1a337481ef6a26f1ba72f42"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ac6e0.asm",
+      "sha256": "f54ac4c72d8c9ebf9b84cdd6f0e967593f7990bd7cb3c6d2c035af84ac4fb4ef"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00448d60.c",
+      "sha256": "f2c583aac05a7bf89abbd507916ae3d7100b297b1636f8aaac150a70b8e525c3"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00499720.c",
+      "sha256": "7790d5ddcbd2bd6139810ab2728b500f85022d112ff64fc57a5260379a6ac675"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00499a60.c",
+      "sha256": "25cb895dd9f3b417480ad4b08630241ccbae26ddbc0bdae9032061c80f288b95"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00499be0.c",
+      "sha256": "36c0d6ca079b866e0c8016a238492ebf0b194a4faef11682ec8eeb795a044c5d"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9ce0.c",
+      "sha256": "b695f41b2b1376cd100282ac01a31cc4175ccb85ad54453d9049b2259582525a"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac6e0.c",
+      "sha256": "00a4422925a31642f9a44c8a679363c8852cd2191ad96b5dcfa8374d191f35fe"
+    },
+    {
+      "path": "src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+    },
+    {
+      "path": "src/dynamic-lights.js",
+      "sha256": "a634da3b61eefcd05b70998d42b67f61feadb61b874f50b647e83dd04ce7ef50"
+    },
+    {
+      "path": "src/game/flame-hazards.js",
+      "sha256": "93ad51704043e33d1cbd447d0edad69559cb10e9ce849adf23d185762869d354"
+    },
+    {
+      "path": "src/game/particle-emitters.js",
+      "sha256": "7772baa76dc0c338f2e618dbc23382f56a306354e741f6cc23b5cc48e054e3e6"
+    },
+    {
+      "path": "src/proxy-transform.js",
+      "sha256": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843"
+    },
+    {
+      "path": "src/proxy-world-pose.js",
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829"
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f"
+    },
+    {
+      "path": "tools/native/emulate_dynamic_lights.py",
+      "sha256": "726c93ad81177ec0033f757942c71b6cedd0ac31c12f5fa22975895de19fdb74"
+    },
+    {
+      "path": "tools/review_proxy_light_positions.mjs",
+      "sha256": "44489470906d7f53105989cfd4cd7c8c11878344a0f9897f5b0984e53a765d3e"
+    }
+  ]
+}

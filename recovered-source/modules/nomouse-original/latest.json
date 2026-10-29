@@ -1,0 +1,296 @@
+{
+  "module_id": "nomouse-original",
+  "kind": "original-dos-raw",
+  "state": "export_verified",
+  "input_sha256": "ee3783fa06b70c97b5706f1b7d90216eb0d4c48f5a92a6ebff325d43aa0b233d",
+  "started_utc": "2026-10-26T13:07:34Z",
+  "attempt_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-original/attempt-0001",
+  "command": [
+    "/home/rick/.local/bin/ghidra-headless",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/projects/nomouse-original",
+    "analysis",
+    "-import",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/inputs/nomouse-original/NOMOUSE.COM",
+    "-loader",
+    "BinaryLoader",
+    "-processor",
+    "x86:LE:16:Real Mode",
+    "-cspec",
+    "default",
+    "-loader-baseAddr",
+    "0000:0100",
+    "-preScript",
+    "PrepareRawView.java",
+    "ee3783fa06b70c97b5706f1b7d90216eb0d4c48f5a92a6ebff325d43aa0b233d",
+    "0000:0100",
+    "nomouse_original_entry",
+    "-scriptPath",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-original/attempt-0001/scripts",
+    "-max-cpu",
+    "1",
+    "-analysisTimeoutPerFile",
+    "1800",
+    "-log",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-original/attempt-0001/ghidra.log",
+    "-scriptlog",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-original/attempt-0001/script.log",
+    "-postScript",
+    "ExportAuditedModule.java",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-original/attempt-0001/export",
+    "nomouse-original",
+    "ee3783fa06b70c97b5706f1b7d90216eb0d4c48f5a92a6ebff325d43aa0b233d",
+    "45",
+    "180"
+  ],
+  "scripts_sha256": {
+    "ExportAuditedModule.java": "30f6ac5dda8cf6b054b8f9a43b53aa505fb7c4f30963f78e6fcdea9eb5ddbb9f",
+    "workflow.py": "6cd2bf543e0a6a433d91774cc7edb5caa481d1ea0030718bb88c384009b3a46b",
+    "verify_exports.py": "cd41e3619fcb48bafe5a209d1459aba4c4c39275e6b505700fbe4bf678d7e76e",
+    "PrepareRawView.java": "3a07fc1f986cb73e2146af64fe43d5bad90d78081832a8b00e21481562702201"
+  },
+  "owned_project_before": [],
+  "exit_code": 0,
+  "verification": {
+    "module_id": "nomouse-original",
+    "export_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/nomouse-original/attempt-0001/export",
+    "errors": [],
+    "summary": {
+      "schema": 1,
+      "export_complete": true,
+      "module_id": "nomouse-original",
+      "input_sha256": "ee3783fa06b70c97b5706f1b7d90216eb0d4c48f5a92a6ebff325d43aa0b233d",
+      "program": "NOMOUSE.COM",
+      "program_source_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/inputs/nomouse-original/NOMOUSE.COM",
+      "language": "x86:LE:16:Real Mode",
+      "compiler": "default",
+      "image_base": "0000:0000",
+      "ghidra_version": "12.1.4",
+      "functions": 1,
+      "decompiled": 1,
+      "failed": 0,
+      "retried_functions": 0,
+      "strings": 10,
+      "references": 1,
+      "instructions": 7,
+      "computed_control_flow_sites": 1,
+      "executable_bytes": 20480,
+      "executable_instruction_bytes": 16,
+      "executable_defined_data_bytes": 208,
+      "executable_undefined_bytes": 20256,
+      "instruction_bytes_outside_functions": 0,
+      "pcode_origins_outside_executable": 0,
+      "scope": "All currently discovered nonexternal functions exported with explicit failures. Undefined ranges, indirect targets, protected code and decompiler diagnostics require adjudication. This is not proof of original-source recovery or port parity."
+    },
+    "instruction_bytes_compared": 16,
+    "pe_executable_mapping": {
+      "expected_file_backed_ranges": [
+        [
+          256,
+          20736
+        ]
+      ],
+      "ghidra_initialized_executable_ranges": [
+        [
+          256,
+          20736
+        ]
+      ],
+      "matches": true,
+      "scope": "Independent PE executable section raw extents or declared raw-view extent; file padding remains included."
+    },
+    "initialized_memory_audit": [
+      {
+        "name": "ram",
+        "start": "0000:0100",
+        "bytes": 20480,
+        "recorded_sha256": "ee3783fa06b70c97b5706f1b7d90216eb0d4c48f5a92a6ebff325d43aa0b233d",
+        "expected_sha256": "ee3783fa06b70c97b5706f1b7d90216eb0d4c48f5a92a6ebff325d43aa0b233d",
+        "classification": "input bytes or PE zero-fill"
+      }
+    ],
+    "initialized_memory_hashes_available": true,
+    "scope": "Output/index/byte integrity only. Decompiler failure, undefined code and indirect-target counts remain findings even when this verification passes."
+  },
+  "preservation_error": null,
+  "finished_utc": "2026-10-26T13:07:40Z",
+  "elapsed_seconds": 5.455,
+  "owned_project_after": [
+    {
+      "path": "analysis.gpr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "analysis.rep/idata/00/00000000.prp",
+      "bytes": 489,
+      "sha256": "df65779344cfad69459d4bb520d9cdca927a45db80920f9da2126f9ecf82da1e"
+    },
+    {
+      "path": "analysis.rep/idata/00/~00000000.db/db.1.gbf",
+      "bytes": 786432,
+      "sha256": "9eea31e076350bd4468b6e0861b5ab73a956352e7deaed53598d99e0b9de74b4"
+    },
+    {
+      "path": "analysis.rep/idata/~index.bak",
+      "bytes": 59,
+      "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
+    },
+    {
+      "path": "analysis.rep/idata/~index.dat",
+      "bytes": 109,
+      "sha256": "9e378d3af202bfcaeb50bfd90bf6709035291987fda953d4ca2061e632daa821"
+    },
+    {
+      "path": "analysis.rep/idata/~journal.bak",
+      "bytes": 73,
+      "sha256": "4c07cfba3ac52b9533cb6f895b8159efc27788fbdbdccb01985fa36a06f0b7cb"
+    },
+    {
+      "path": "analysis.rep/project.prp",
+      "bytes": 157,
+      "sha256": "86cdb8e6c69e180422bf3efe50de64ab37594c433c7eee425e755cce3e173bf2"
+    },
+    {
+      "path": "analysis.rep/user/~index.dat",
+      "bytes": 59,
+      "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
+    },
+    {
+      "path": "analysis.rep/versioned/~index.bak",
+      "bytes": 59,
+      "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
+    },
+    {
+      "path": "analysis.rep/versioned/~index.dat",
+      "bytes": 59,
+      "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
+    }
+  ],
+  "export_files": [
+    {
+      "path": "STARTED.json",
+      "bytes": 162,
+      "sha256": "f525f19cf3527ed065a5c8b0acc2ccba118acb075d3cd37964a82938fd097714"
+    },
+    {
+      "path": "assembly/0000_0100.asm",
+      "bytes": 323,
+      "sha256": "e8f967958c08c65dc5115fe8562df2b86af18e22dc2f283b4a3d75ec77b01119"
+    },
+    {
+      "path": "assembly.tsv",
+      "bytes": 295,
+      "sha256": "97ca3b90c449abf3658b8d8e41e906ce4da6e0fa0a06f0c2cbd79a468a996e6f"
+    },
+    {
+      "path": "bookmarks.tsv",
+      "bytes": 30,
+      "sha256": "a52324b7a1ea82c73b558512955cf9a4b3e501a69f506e60c0097112e05b05b7"
+    },
+    {
+      "path": "calls.tsv",
+      "bytes": 48,
+      "sha256": "03301a2d59485eb7fd92beaf216e44341bcfc40779c9f9e05c64d65cae7ea990"
+    },
+    {
+      "path": "decompile_attempts.jsonl",
+      "bytes": 153,
+      "sha256": "38a59ddc420e4e0bac09b040aede6ba2bfd54c7c5639920da72073c9f578bc5e"
+    },
+    {
+      "path": "defined_data.tsv",
+      "bytes": 331,
+      "sha256": "f26e41029b360c88428bff8c2036c883d0284e7d584d4be5a0599512d39aa200"
+    },
+    {
+      "path": "executable_defined_data_ranges.tsv",
+      "bytes": 570,
+      "sha256": "721211152431357221a4e66aab00403910b8750c8ce27e7bebe666c661276134"
+    },
+    {
+      "path": "executable_instruction_ranges.tsv",
+      "bytes": 109,
+      "sha256": "d38fbd17e569ff51ba960878e1c347fd70ee4afa5345e79533862e59a0f7257b"
+    },
+    {
+      "path": "executable_undefined_ranges.tsv",
+      "bytes": 1272,
+      "sha256": "9e059670a27eee8d2243bbee66ab378f5b6311cf7143f721764f37f574eba28d"
+    },
+    {
+      "path": "exports.tsv",
+      "bytes": 46,
+      "sha256": "100f49702e0f5f839df8e2fc8026ad4422d938fe870fc5110635bb7b0859bf62"
+    },
+    {
+      "path": "failures.tsv",
+      "bytes": 39,
+      "sha256": "4f44e7d7e17f1e4f6efeb4709377c5be375254dbc1d236eed4cc544ce26ba867"
+    },
+    {
+      "path": "full_decompilation.c",
+      "bytes": 750,
+      "sha256": "a7e3162c568b59c4850cef462dca73926c642ef84070f5fba0920e49bf2a9f03"
+    },
+    {
+      "path": "function_bodies.tsv",
+      "bytes": 69,
+      "sha256": "617a75d4852b68a9d152cf4d0dbedb280643afb0da22f9d9cecb1f19b66c2e88"
+    },
+    {
+      "path": "functions/0000_0100.c",
+      "bytes": 556,
+      "sha256": "920e527b5337417a8a4a17eba7520a97acae583b38faadd861006acd40948282"
+    },
+    {
+      "path": "functions.tsv",
+      "bytes": 287,
+      "sha256": "369dee7385812ef560eb3faefa89abd825a1ac4f3062bcc7ae4912cc08e3b980"
+    },
+    {
+      "path": "imports.tsv",
+      "bytes": 18,
+      "sha256": "43b40704dc7721909ab891b5e65e257d962b41c0439f2676793ebd8ce2f29f9e"
+    },
+    {
+      "path": "instructions_outside_functions.tsv",
+      "bytes": 32,
+      "sha256": "4cee8a5f72aa61ec704c7517013a0bc583f6545ac11a3eae50bea72e2aad408b"
+    },
+    {
+      "path": "memory.tsv",
+      "bytes": 185,
+      "sha256": "72606d182d39110cf35ad83cac1d85a57a71876573e0728ef93e6eb0fc27c7d6"
+    },
+    {
+      "path": "pcode_origins.tsv",
+      "bytes": 126,
+      "sha256": "da5c25f723f8c8a5d5038baa730f669adf1eacc1db0c22e8d2e5c879f49dc513"
+    },
+    {
+      "path": "references.tsv",
+      "bytes": 114,
+      "sha256": "8b87f10bf1e49b6c8d2532642910c57e279c84365d3003e239a4abaf68fc8800"
+    },
+    {
+      "path": "strings.tsv",
+      "bytes": 431,
+      "sha256": "48576d7ceff41d2a6bcc5847ebd2698d158a11d8fd1de2b7deae2a19efd3cd56"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1026,
+      "sha256": "a631db98594d03e540f2951e2a2518b102fb5d364589fc6dc1775eed0bac9943"
+    },
+    {
+      "path": "symbols.tsv",
+      "bytes": 157,
+      "sha256": "a415b9d19a1abb888d4c0b83940df53a8fd019622d78700d7a6c481b990fda48"
+    },
+    {
+      "path": "unresolved_control_flow.tsv",
+      "bytes": 217,
+      "sha256": "6d0ad04eb71552f2810e3f14c0b3e5f74292391feff1f8322bfaa36c3b198d18"
+    }
+  ]
+}

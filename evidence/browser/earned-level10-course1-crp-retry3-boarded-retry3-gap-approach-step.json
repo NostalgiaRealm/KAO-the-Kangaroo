@@ -1,0 +1,376 @@
+{
+  "scope": "One actual Level10 pause, one bounded prediction, then ordinary keys only on success.",
+  "label": "earned-level10-course1-crp",
+  "route": "tools/routes/level10-retry3-gap-approach.json",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level10-course1-crp",
+        "level.10"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry3-boarded-retry3-gap-approach-retry3-boarded-handle.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level10_context.mjs",
+        "earned-level10-course1-crp",
+        "retry3-boarded"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry3-boarded-retry3-gap-approach-retry3-boarded-context.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level10_route.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "retry3-boarded",
+        "tools/routes/level10-retry3-gap-approach.json"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry3-boarded-retry3-gap-approach-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_level10_route.mjs",
+        "earned-level10-course1-crp",
+        "evidence/browser/earned-level10-course1-crp-retry3-boarded-retry3-gap-approach-live-route.json",
+        "retry3-boarded-retry3-gap-approach"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry3-boarded-retry3-gap-approach-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level10-course1-crp",
+        "level.10"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry3-boarded-retry3-gap-approach-retry3-gap-approach-handle.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level10_context.mjs",
+        "earned-level10-course1-crp",
+        "retry3-gap-approach"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry3-boarded-retry3-gap-approach-retry3-gap-approach-context.log"
+    }
+  ],
+  "retry3-boarded": {
+    "tick": 271,
+    "state": {
+      "x": 5761.5078125,
+      "y": 2872.912109375,
+      "z": -4293.85009765625,
+      "yawUnits": 37680,
+      "animation": "decha.enter",
+      "frame": 3.5,
+      "health": 100,
+      "coins": 464,
+      "gloves": 0,
+      "lives": 0,
+      "checkpoints": 1,
+      "deathTicks": 0,
+      "fallTicks": 0
+    },
+    "context": "evidence/browser/level10-course1-crp-retry3-boarded-context.json"
+  },
+  "model": {
+    "path": "evidence/browser/level10-continuation-course1-crp-retry3-boarded-retry3-gap-approach-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "reason": null,
+      "minHealth": 100,
+      "maxFall": 0,
+      "end": {
+        "tag": "end",
+        "tick": 3471,
+        "position": {
+          "x": 7592.115234375,
+          "y": 2046.7041015625,
+          "z": -14238.646484375
+        },
+        "yaw": 34274,
+        "animation": "decha.normal.gnd",
+        "sourceAnimation": "decha.normal.gnd",
+        "sourceFrame": 4,
+        "targetFrame": 5,
+        "phase": {
+          "phase": 3,
+          "drawPhase": 2,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 380858,
+        "surfaceMaterial": 3,
+        "health": 100,
+        "coins": 464,
+        "lives": 0,
+        "fallTicks": 0,
+        "airFrames": 0,
+        "groundNormal": {
+          "x": 0.04003409296274185,
+          "y": 0.9971059560775757,
+          "z": -0.06463002413511276
+        },
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 0,
+          "backward": 16
+        },
+        "vehicle": {
+          "lastDetach": null,
+          "countDownTicks": 0,
+          "countStopped": true,
+          "countValue": 0,
+          "countBounces": 0,
+          "countResults": false,
+          "activeId": 380858,
+          "timer": 3214,
+          "heightOffset": 0,
+          "previousFloor": 2047.3345947265625,
+          "hadFloor": true,
+          "slopeRise": 0,
+          "initial": false,
+          "control": {
+            "forward": false,
+            "backward": true,
+            "left": false,
+            "right": false,
+            "strafeLeft": false,
+            "strafeRight": false,
+            "fire": false
+          },
+          "motion": {
+            "velocity": {
+              "x": 0.21987158060073853,
+              "y": 0,
+              "z": 1.4837980270385742
+            },
+            "strafe": 0.007997841574251652,
+            "bank": 0.007997841574251652,
+            "pitch": 64808,
+            "roll": 43,
+            "yaw": 34274,
+            "control": {
+              "forward": false,
+              "backward": true,
+              "left": false,
+              "right": false,
+              "strafeLeft": false,
+              "strafeRight": false,
+              "fire": false
+            }
+          },
+          "records": [
+            {
+              "sourceOffset": 380858,
+              "position": {
+                "x": 7592.115234375,
+                "y": 2046.7041015625,
+                "z": -14238.646484375
+              },
+              "yawUnits": 34274,
+              "flags": 73743,
+              "dead": false,
+              "attached": true,
+              "animation": {
+                "state": 3,
+                "sourceSlot": 3,
+                "targetSlot": 3,
+                "sourceFrame": 4,
+                "targetFrame": 5,
+                "blendFrames": 0,
+                "blendProgress": 0,
+                "locked": false,
+                "previousSpeedup": false,
+                "previousSlowdown": true
+              },
+              "heroAnimation": {
+                "state": 3,
+                "sourceSlot": 3,
+                "targetSlot": 3,
+                "sourceFrame": 4,
+                "targetFrame": 5,
+                "blendFrames": 0,
+                "blendProgress": 0,
+                "locked": false,
+                "previousSpeedup": false,
+                "previousSlowdown": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "live": {
+    "success": true,
+    "reason": "all required route points reached",
+    "after": {
+      "tick": 3508,
+      "mode": "paused",
+      "scene": "level.10",
+      "sampledScene": "level.10",
+      "state": {
+        "x": 7603.84912109375,
+        "y": 2041.454345703125,
+        "z": -14312.380859375,
+        "yawUnits": 33518,
+        "animation": "decha.normal.gnd",
+        "frame": 9.75,
+        "health": 100,
+        "coins": 464,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 1,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 0,
+        "suspended": false,
+        "checkpointTick": 0
+      },
+      "animation": "decha.normal.gnd",
+      "grounded": true,
+      "groundObject": 380858,
+      "groundKind": "proxy",
+      "directionDelay": {
+        "forward": 0,
+        "backward": 13
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      },
+      "vehicle": {
+        "lastDetach": null,
+        "countDownTicks": 0,
+        "countStopped": true,
+        "countValue": 0,
+        "countBounces": 0,
+        "countResults": false,
+        "activeId": 380858,
+        "timer": 3251,
+        "heightOffset": 0,
+        "previousFloor": 2042.3984375,
+        "hadFloor": true,
+        "slopeRise": 0,
+        "initial": false,
+        "control": {
+          "forward": false,
+          "backward": false,
+          "left": false,
+          "right": false,
+          "strafeLeft": false,
+          "strafeRight": false,
+          "fire": false
+        },
+        "motion": {
+          "velocity": {
+            "x": 0.12080764770507812,
+            "y": 0,
+            "z": 1.5523465871810913
+          },
+          "strafe": -0.016736701130867004,
+          "bank": -0.016736701130867004,
+          "pitch": 64833,
+          "roll": -91,
+          "yaw": 33518,
+          "control": {
+            "forward": false,
+            "backward": false,
+            "left": false,
+            "right": false,
+            "strafeLeft": false,
+            "strafeRight": false,
+            "fire": false
+          }
+        },
+        "records": [
+          {
+            "sourceOffset": 380858,
+            "position": {
+              "x": 7603.84912109375,
+              "y": 2041.454345703125,
+              "z": -14312.380859375
+            },
+            "yawUnits": 33518,
+            "flags": 73743,
+            "dead": false,
+            "attached": true,
+            "animation": {
+              "state": 3,
+              "sourceSlot": 3,
+              "targetSlot": 3,
+              "sourceFrame": 9,
+              "targetFrame": 10,
+              "blendFrames": 0,
+              "blendProgress": 0,
+              "locked": false,
+              "previousSpeedup": false,
+              "previousSlowdown": false
+            },
+            "heroAnimation": {
+              "state": 3,
+              "sourceSlot": 3,
+              "targetSlot": 3,
+              "sourceFrame": 9,
+              "targetFrame": 10,
+              "blendFrames": 0,
+              "blendProgress": 0,
+              "locked": false,
+              "previousSpeedup": false,
+              "previousSlowdown": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  "retry3-gap-approach": {
+    "tick": 3508,
+    "state": {
+      "x": 7603.84912109375,
+      "y": 2041.454345703125,
+      "z": -14312.380859375,
+      "yawUnits": 33518,
+      "animation": "decha.normal.gnd",
+      "frame": 9.75,
+      "health": 100,
+      "coins": 464,
+      "gloves": 0,
+      "lives": 0,
+      "checkpoints": 1,
+      "deathTicks": 0,
+      "fallTicks": 0
+    },
+    "context": "evidence/browser/level10-course1-crp-retry3-gap-approach-context.json"
+  },
+  "result": "Observed route passed"
+}

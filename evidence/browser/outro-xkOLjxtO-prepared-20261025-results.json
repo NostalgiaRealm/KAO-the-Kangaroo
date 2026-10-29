@@ -1,0 +1,189 @@
+{
+  "config": {
+    "argv": [
+      "/home/rick/.nvm/versions/node/v24.13.1/bin/node",
+      "/home/rick/Documents/Rebuilds/KAO the Kangaroo/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "tools/playwright.outro.config.mjs"
+    ],
+    "configFile": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/playwright.outro.config.mjs",
+    "rootDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/outro-xkOLjxtO-prepared-20261025",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "outro.spec.js"
+        ],
+        "timeout": 210000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/outro-xkOLjxtO-prepared-20261025",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "snapshotDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": "outro.spec.js",
+        "timeout": 210000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4185",
+          "viewport": {
+            "width": 640,
+            "height": 480
+          },
+          "launchOptions": {
+            "executablePath": "/usr/bin/chromium-browser",
+            "args": [
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/outro-xkOLjxtO-prepared-20261025-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "python3 -m http.server 4185 --bind 127.0.0.1 --directory dist",
+      "cwd": "/home/rick/Documents/Rebuilds/KAO the Kangaroo",
+      "url": "http://127.0.0.1:4185",
+      "reuseExistingServer": false,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "outro.spec.js",
+      "file": "outro.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "boss05 exit fixture plays all four original outro shots with source masks before committing the map",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 210000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: Refusing existing outro output: /home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/outro-xkOLjxtO-prepared-20261025",
+                    "stack": "Error: Refusing existing outro output: /home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/outro-xkOLjxtO-prepared-20261025\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/playwright.outro.config.mjs:7:188",
+                    "location": {
+                      "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/playwright.outro.config.mjs",
+                      "column": 188,
+                      "line": 7
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../../tools/playwright.outro.config.mjs:7\n\n   5 | const root=process.cwd(),tag=process.env.OUTRO_TEST_TAG;\n   6 | if(!tag||!/^[A-Za-z0-9_-]+$/.test(tag))throw Error('Set a unique safe OUTRO_TEST_TAG');\n>  7 | for(const file of [path.join(root,'evidence/browser',tag),path.join(root,'evidence/browser',`${tag}-results.json`),path.join(root,'.local/test-results',tag)])if(fs.existsSync(file))throw Error('Refusing existing outro output: '+file);\n     |                                                                                                                                                                                            ^\n   8 | if(!process.env.OUTRO_EXPECTED_BUNDLE)throw Error('Set the approved frozen OUTRO_EXPECTED_BUNDLE');\n   9 | export default defineConfig({\n  10 |  testDir:path.join(root,'tests/browser'),testMatch:'outro.spec.js',workers:1,retries:0,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/playwright.outro.config.mjs",
+                        "column": 188,
+                        "line": 7
+                      },
+                      "message": "Error: Refusing existing outro output: /home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/test-results/outro-xkOLjxtO-prepared-20261025\n\n   at ../../tools/playwright.outro.config.mjs:7\n\n   5 | const root=process.cwd(),tag=process.env.OUTRO_TEST_TAG;\n   6 | if(!tag||!/^[A-Za-z0-9_-]+$/.test(tag))throw Error('Set a unique safe OUTRO_TEST_TAG');\n>  7 | for(const file of [path.join(root,'evidence/browser',tag),path.join(root,'evidence/browser',`${tag}-results.json`),path.join(root,'.local/test-results',tag)])if(fs.existsSync(file))throw Error('Refusing existing outro output: '+file);\n     |                                                                                                                                                                                            ^\n   8 | if(!process.env.OUTRO_EXPECTED_BUNDLE)throw Error('Set the approved frozen OUTRO_EXPECTED_BUNDLE');\n   9 | export default defineConfig({\n  10 |  testDir:path.join(root,'tests/browser'),testMatch:'outro.spec.js',workers:1,retries:0,\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/playwright.outro.config.mjs:7:188"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T14:32:59.121Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/playwright.outro.config.mjs",
+                    "column": 188,
+                    "line": 7
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b41cc89af9942bb1575c-8733ad67d87c6e564dee",
+          "file": "outro.spec.js",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-25T14:32:58.684Z",
+    "duration": 448.052,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

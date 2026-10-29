@@ -1,0 +1,293 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-course2-cave-melee.json",
+  "section": "cave-pursuer-melee",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-start-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-cave-melee-start-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-start-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-cave-melee-start-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-start-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "cave-melee-start"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-start-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "cave-melee-start",
+        "tools/routes/level09-course2-cave-melee.json",
+        "cave-pursuer-melee"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-start-cave-pursuer-melee-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-course2-cave-melee.json",
+        "cave-pursuer-melee",
+        "cave-melee-start"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-start-cave-pursuer-melee-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-finished-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-cave-melee-finished-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-finished-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-cave-melee-finished-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-finished-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "cave-melee-finished"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-cave-melee-finished-capture3.log"
+    }
+  ],
+  "cave-melee-start": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 11879,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 11879,
+      "state": {
+        "x": -1290.547607421875,
+        "y": 395.6627197265625,
+        "z": 781.4218139648438,
+        "yawUnits": 22898,
+        "animation": "fallfrnt",
+        "frame": 6.5,
+        "health": 20,
+        "coins": 364,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-cave-melee-start-cave-pursuer-melee-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 20,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 113.53654425171422,
+      "end": {
+        "tag": "end",
+        "tick": 12119,
+        "position": {
+          "x": -1367.2906494140625,
+          "y": 393.3665771484375,
+          "z": 731.2531127929688
+        },
+        "yaw": 22898,
+        "animation": "fire1m",
+        "sourceAnimation": "fire1m",
+        "sourceFrame": 4,
+        "targetFrame": 5,
+        "phase": {
+          "phase": 3,
+          "drawPhase": 2,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 148618,
+        "health": 20,
+        "coins": 364,
+        "lives": 2,
+        "gloves": 1,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 0,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 554,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 0,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN3",
+          "state": 1,
+          "position": {
+            "x": -1412.8077392578125,
+            "y": 393.3522033691406,
+            "z": 924.5193481445312
+          },
+          "distance": 198.55387982814528
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-cave-pursuer-melee-cave-melee-start-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 12124,
+      "mode": "paused",
+      "scene": "level.09",
+      "state": {
+        "x": -1367.2906494140625,
+        "y": 393.3665771484375,
+        "z": 731.2531127929688,
+        "yawUnits": 22898,
+        "animation": "fire1m",
+        "frame": 5.75,
+        "health": 20,
+        "coins": 364,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 1204
+      }
+    }
+  },
+  "cave-melee-finished": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 12124,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 12124,
+      "state": {
+        "x": -1367.2906494140625,
+        "y": 393.3665771484375,
+        "z": 731.2531127929688,
+        "yawUnits": 22898,
+        "animation": "fire1m",
+        "frame": 5.75,
+        "health": 20,
+        "coins": 364,
+        "gloves": 1,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

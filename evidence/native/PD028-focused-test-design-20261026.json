@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "Focused-test plan recorded after parent registered/implemented the narrow adapter, before tests. No new native replay.",
+  "inputs": {
+    "tests/player-particle-retained-selectors.test.js": "bc506bd3ac7949590a89724a38b5cf803697b5c9fdc0ee7be51ee73feb75a557",
+    "tests/player-particles.test.js": "cdf2439d3a9b83b72e630e3b12b11c6d071a1fae5b83007dbf21d3c2c896cdd4",
+    "src/game/player-particles.js": "44b72db4d7c484f454952dd53f520009b5d923db673cfc27d16165a0f1913585",
+    "src/game/native-float.js": "abe5256464adb3ecba4a3d43346387e2f739e00bd1eb0f576f36429fc4ebc065",
+    "src/game/pickups.js": "9d0f900f95703df99fa5c19add50bf59f550cc5d91f5db717b6dfb0dfa0128a5",
+    "evidence/native/pd028-before/src/game/player-particles.js": "744d1230e0e4c65fcb56b39506ad2307f4e5a6d4a182682efe38cefc1b69b0ca",
+    "evidence/native/footprint-retained-consumer-original-before-20261026.json": "d2779be3e5ef372fd5983a09bb0b8b9a42ef3d73aeee38317a5da8a4448e3710",
+    "evidence/native/footprint-retained-consumer-comparison-before-20261026.json": "90b925c621f63eb266c1f9262271038b04d166c917eba86dc5d4c118055de1f8",
+    "evidence/native/footprint-retained-consumer-run-admission-20261026.json": "a94c0baf77f8a574b341143cfd5158eed6301d0266dcf8d2614abd8c174be016",
+    "evidence/native/footprint-retained-consumer-independent-prerun-review-20261026.json": "069c1d85eb6308f191ec3fb7ebeff9fab0a360ad5e07e3c0330437fbd07ab43e",
+    "evidence/native/pd028-retained-selectors-source-20261026.patch": "2b19141b35fac81037f8d2333109b6899f4cc3d67513c180b21d0c3a8eb8f0d4",
+    "public/assets/models/charact/denis.win/output.bin.json": "e82e68e34c582143cca33ddcc4e86393e4ba1e3e3da3f66714499b60929e84de",
+    "public/assets/text/charact/denis.win/anim3.def": "5449d3a06969183946308cf0181ac7911735486671266d12f1a4071d56fd5476",
+    "tools/compare_player_particles.mjs": "64831c5cef07a6021feb51933abb464b5391b5a30416981092cf26cda5aa09ec",
+    "evidence/native/player-particles-emulated.json": "88eb79d2b133674e5b032d169e6a1c4be5a67017f06c51788ccc443ba6df80c0"
+  },
+  "commands": [
+    [
+      "node",
+      "--test",
+      "tests/player-particle-retained-selectors.test.js"
+    ],
+    [
+      "node",
+      "--test",
+      "--test-name-pattern",
+      "^original41/44 controllers",
+      "tests/player-particles.test.js"
+    ]
+  ],
+  "beforeResult": {
+    "nativeRows": 192,
+    "nativeControllerCalls": 384,
+    "nativeChildCaptures": 24,
+    "portBeforeChildCaptures": 8,
+    "hitEmissionMismatchRows": 16,
+    "sameEmissionDescriptorMismatchRows": 0,
+    "selectorMismatchRows": 20,
+    "coldTick0TargetFrameMismatchRows": 4,
+    "failures": 0,
+    "retries": 0
+  },
+  "scope": [
+    "Repeat captured-child41/44 consumption of all192 frozen original pre-player states after the four-selector adapter correction; retain all latch and defined descriptor comparisons.",
+    "Explicit absent/null completedDraw fallback, retryDraw exclusion, live pose/yaw/coordinateZ and unchanged config/motion ownership.",
+    "Only existing922-sample original particle compatibility test; other existing scheduler/geometry/renderer tests excluded."
+  ],
+  "limitations": [
+    "Matched restored consumer inputs and cold fixture latch history only, not cold-load/current-null publication integration. Four tick0 retained targetFrame0/live targetFrame1 observations do not change emissions/latches.",
+    "Actual child constructors, child aging, expiration, reuse, foreign managers and scheduler are not executed by new fixture.",
+    "Class44 ages30..35 in native run; no class43 emission or RNG call here. Existing positive Ready receipt is reused by the922 compatibility check.",
+    "No browser, Wine, full player/native replay, campaign or visible-effect claim."
+  ]
+}

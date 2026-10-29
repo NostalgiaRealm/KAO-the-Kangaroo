@@ -1,0 +1,277 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-first-coins-jump.json",
+  "section": "first-coins-jump",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-corridor559-first-coins-jump-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "corridor559",
+        "tools/routes/level11-first-coins-jump.json",
+        "first-coins-jump"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-corridor559-first-coins-jump-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-first-coins-jump.json",
+        "first-coins-jump",
+        "corridor559"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-corridor559-first-coins-jump-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-coins-jump-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-after-coins-jump-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-coins-jump-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-after-coins-jump-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-coins-jump-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "after-coins-jump"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-coins-jump-capture3.log"
+    }
+  ],
+  "corridor559": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 559,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 559,
+      "state": {
+        "x": 199.4337158203125,
+        "y": -357.7548828125,
+        "z": -397.2649230957031,
+        "yawUnits": 37127,
+        "animation": "stop",
+        "frame": 10.5,
+        "health": 100,
+        "coins": 544,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 1,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-corridor559-first-coins-jump-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 202.20586020469693,
+      "end": {
+        "tag": "end",
+        "tick": 1789,
+        "position": {
+          "x": -199.96604919433594,
+          "y": -357.7544250488281,
+          "z": -1200.2177734375
+        },
+        "yaw": 23799,
+        "animation": "stop",
+        "sourceAnimation": "stop",
+        "sourceFrame": 5,
+        "targetFrame": 6,
+        "phase": {
+          "phase": 1,
+          "drawPhase": 0,
+          "quarterStep": true
+        },
+        "grounded": true,
+        "groundObject": 26610,
+        "health": 100,
+        "coins": 549,
+        "lives": 0,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 1,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 8,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 190,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 48,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "SNOWMAN4",
+          "state": 1,
+          "position": {
+            "x": -490.4591064453125,
+            "y": -357.75531005859375,
+            "z": -1527.5322265625
+          },
+          "distance": 437.6310861165337
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-first-coins-jump-corridor559-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 1858,
+      "mode": "paused",
+      "scene": "level.11",
+      "sampledScene": "level.11",
+      "state": {
+        "x": -202.45208740234375,
+        "y": -357.7544250488281,
+        "z": -1201.97412109375,
+        "yawUnits": 23799,
+        "animation": "stop",
+        "frame": 8.25,
+        "health": 100,
+        "coins": 549,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 1,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 2,
+        "drawPhase": 1,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 0
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 26610,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 6,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "after-coins-jump": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 1858,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 1858,
+      "state": {
+        "x": -202.45208740234375,
+        "y": -357.7544250488281,
+        "z": -1201.97412109375,
+        "yawUnits": 23799,
+        "animation": "stop",
+        "frame": 8.25,
+        "health": 100,
+        "coins": 549,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 1,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

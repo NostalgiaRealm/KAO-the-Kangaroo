@@ -1,0 +1,11 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0042cba0 reviewed_ilt_target_0042cba0
+0042cba0	56	PUSH ESI
+0042cba1	8b74240c	MOV ESI,dword ptr [ESP + 0xc]
+0042cba5	57	PUSH EDI
+0042cba6	8b7c240c	MOV EDI,dword ptr [ESP + 0xc]
+0042cbaa	b910000000	MOV ECX,0x10
+0042cbaf	f3a5	MOVSD.REP ES:EDI,ESI
+0042cbb1	5f	POP EDI
+0042cbb2	5e	POP ESI
+0042cbb3	c3	RET

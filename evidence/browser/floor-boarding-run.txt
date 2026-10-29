@@ -1,0 +1,47 @@
+[WebServer] (node:251822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:251894) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/vehicles.spec.js:15:121 › level.03 controlled save fixture boards the original vehicle through keyboard movement (8.0s)
+  ✘  2 tests/browser/vehicles.spec.js:15:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement (5.2s)
+(node:252213) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/browser/vehicles.spec.js:15:121 › level.10 controlled save fixture boards the original vehicle through keyboard movement (5.8s)
+  ✓  4 tests/browser/vehicles.spec.js:15:121 › level.15 controlled save fixture boards the original vehicle through keyboard movement (6.1s)
+  ✓  5 tests/browser/vehicles.spec.js:15:121 › level.22 controlled save fixture boards the original vehicle through keyboard movement (5.4s)
+  ✓  6 tests/browser/vehicles.spec.js:15:121 › extra controlled save fixture boards the original vehicle through keyboard movement (6.6s)
+
+
+  1) tests/browser/vehicles.spec.js:15:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement 
+
+    Error: Vehicle approach observation gap 44 exceeds32ticks
+
+      39 |     const steer=async wanted=>{for(const key of ['ArrowLeft','ArrowRight']){if(turnKeys.has(key)&&key!==wanted){await page.keyboard.up(key);turnKeys.delete(key);}else if(!turnKeys.has(key)&&key===wanted){await page.keyboard.down(key);turnKeys.add(key);}}};
+      40 |     for(;;){const {state,vehicle,tick}=await page.evaluate(()=>({state:window.__kao.state,vehicle:window.__kao.vehicle,tick:window.__kao.tick}));const previous=approach.at(-1);approach.push({state,vehicle,tick,wall:Date.now()});if(vehicle.active){boarded=true;break;}if(tick-start>2500||Date.now()>deadline||state.health<=0)break;
+    > 41 |       if(previous&&tick-previous.tick>32)throw Error(`Vehicle approach observation gap ${tick-previous.tick} exceeds32ticks`);
+         |                                                ^
+      42 |       const target=vehicle.records[0].position,desired=Math.round(Math.atan2(-(target.x-state.x),target.z-state.z)*32768/Math.PI)&65535,delta=((desired-state.yawUnits)<<16)>>16;
+      43 |       await steer(delta>600?'ArrowRight':delta< -600?'ArrowLeft':null);
+      44 |       await page.waitForTimeout(32);
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js:41:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/vehicles.spec.js:15:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement 
+  5 passed (39.2s)

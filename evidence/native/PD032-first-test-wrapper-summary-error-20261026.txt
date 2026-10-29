@@ -1,0 +1,6 @@
+Original capture-wrapper process exit1, after subprocess completed and full log was saved:
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+AttributeError: 'NoneType' object has no attribute 'group'
+
+Cause: parser expected TAP "# pass" lines; Node24.13.1 emitted Unicode spec "ℹ pass" lines. No test failure or retry is inferred. Node subprocess exit code was not saved before the reporting exception.

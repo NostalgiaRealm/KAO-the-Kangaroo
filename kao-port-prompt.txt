@@ -1,0 +1,190 @@
+Create a faithful WebGL/Three.js port of the original Windows game KAO the Kangaroo (2000), using the supplied installation and disc data as the reference.
+
+The target is complete original gameplay and content, with the modern platform features and documented defect corrections specified below. Prioritize verified behavior, visual accuracy, and working functionality.
+
+Work autonomously through investigation, implementation, testing, and corrections. Continue beyond the plan, prototype, and first playable level. Proceed between milestones without asking whether to continue.
+
+## 1. Project locations and reference environment
+
+Create the new project and its generated files in:
+
+`/home/rick/Documents/Rebuilds/KAO the Kangaroo/`
+
+The supplied installation location is:
+
+`/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/`
+
+Unpacked game ISO:
+
+`/home/rick/Games/UnpackedISO/KAO The Kangaroo/`
+
+Reported mounted disc location:
+
+`/run/media/rick/KAO/`
+
+Verify which source and mount the reference installation actually uses. The mount may not always be available.
+
+The working game uses d7vk-xp, a custom D7VK fork with resolution scaling, with 2560x1440 configured in `dxvk.conf`. In this supplied setup, WineD3D does not render the 3D game correctly. Use the validated d7vk-xp installation for all runtime reference comparisons, preserving its required DLLs and launch configuration.
+
+Record the game's logical resolution and original aspect ratio separately from the wrapper's render resolution and graphics overrides. D7VK XP resolution scaling does not itself change camera field of view or add widescreen support. Do not infer the original camera framing from the 2560x1440 output alone. Check the actual installed version and settings when interpreting comparisons.
+
+Inspect existing contents before making changes. Preserve the original installation, Wine configuration, saves, and ISO data. Perform development, extraction, and conversion in the new project directory. If testing requires writes, use a working copy that preserves the necessary reference environment and verify that it behaves like the supplied setup.
+
+## 2. Original startup and game flow
+
+The reported startup sequence is:
+
+1. Launch `kao.exe` through the validated Lutris/Wine/d7vk-xp setup.
+2. Play the pre-rendered videos `tate.avi` and `x-ray.avi`.
+3. Play the in-engine intro.
+4. Present the menu, including starting a new game and continuing an existing game.
+
+Locate the actual video files and verify their order, audio, skip behavior, transitions, and whether the sequence differs on subsequent launches. Inspect the executable, configuration, disc dependencies, and save-dependent menu behavior.
+
+Reproduce the original player-facing sequence, menus, level-selection/progression screens, loading screens, pause flow, and ending wherever present. Preserve the in-engine intro as an animated scene with the original camera and event timing.
+
+Convert pre-rendered media to browser-compatible formats when necessary, preserving content, proportions, timing, and audio synchronization. Accommodate browser playback requirements with the minimum initial user interaction needed to start sound/video, and document this adaptation.
+
+## 3. Establish original behavior and prepare assets
+
+Identify the engine, file formats, game-logic representation, and simulation timing from the supplied game. Determine whether behavior is driven by scripts, data tables, compiled code, or a combination. Do not assume that a separate scripting system exists.
+
+Use executable analysis, original data, any supplied manuals, and reproducible runtime observations. The supplied Windows edition is the authority. Treat documentation or tools for other releases and platforms as leads whose compatibility must be verified.
+
+For each significant system, record:
+
+- Original behavior, units, and relevant numerical values.
+- Evidence: file, data record, function/address, trace, or reproducible observation.
+- Whether each finding is confirmed, inferred, or unresolved.
+- The corresponding implementation location and any intentional adaptation.
+- The comparison procedure, results, and remaining differences.
+
+Investigate uncertainty rather than silently filling it with invented behavior. Keep provisional implementations clearly marked until verified. If evidence or runtime access is unavailable, document the specific limitation and continue independent work.
+
+Build reproducible asset extraction and conversion tools. Preserve source files, filenames, and a mapping from original assets to converted outputs. Check coordinate systems, scale, animation timing, texture orientation, transparency, and audio interpretation against the original.
+
+The finished browser build must load its prepared assets without relying on the local `/home/rick/` paths, a mounted CD, Wine, d7vk-xp, or a running original executable. Document how to prepare the assets from the supplied installation and disc data.
+
+## 4. Complete gameplay and content
+
+Create and maintain an inventory of every original level, world, bonus area, special gameplay section, character, enemy, boss, item, difficulty option, menu flow, progression rule, and persistence mechanism actually present.
+
+Verify the following against the supplied game, applying each requirement where the feature exists:
+
+- Movement: acceleration, deceleration, speed, turning, backward movement, strafing, diagonal input, and the relationship between controls, character facing, and camera direction.
+- Jumping: initiation, tap/hold behavior, any repeated or chained jumps, height, horizontal travel, gravity, airtime, air control, and landing recovery.
+- Collision and grounding: slopes, steps, ledges, ceilings, walls, narrow passages, moving platforms, and interactions between character and object collision.
+- Combat: every attack and projectile action, combinations, hit regions, active attack timing, damage, knockback, recovery, invulnerability periods, and enemy reactions.
+- Enemies and bosses: movement, detection, attack conditions, behavior phases, vulnerability, defeat, and progression consequences.
+- Health, lives, hazards, falling, death, checkpoints, respawn, game over, and continuing. Investigate collectible checkpoint items and any player-controlled checkpoint placement rather than assuming checkpoints are automatic.
+- Collectibles and power-ups: pickup conditions, effects, quantities, durations, and what persists after death, level re-entry, saving, and loading.
+- Moving objects, switches, triggers, environmental hazards, scripted events, and level-completion conditions.
+- Special traversal and vehicle sections, including their distinct controls, physics, cameras, failure conditions, and transitions, wherever present. Do not reduce every level to the ordinary platforming controller.
+- Level unlocking, optional content, difficulty-dependent behavior, final progression, ending, and credits.
+
+Preserve the original movement and control semantics. Do not silently add modern movement assists, alter jump forgiveness, replace the control scheme with generic camera-relative movement, or change difficulty. Record deliberate corrections to established defects under Section 8.
+
+Reproduce the presentation as well:
+
+- Camera positioning, smoothing, field of view, player-operated camera functions, obstruction/collision behavior, scripted views, and transitions.
+- Geometry, materials, textures, lighting, shadows, transparency, fog, sky/background behavior, effects, and object visibility.
+- Character, enemy, object, and environmental animations, including their synchronization with movement, attacks, sounds, and triggers.
+- Original menu artwork, text, fonts, navigation, and HUD.
+- Music selection, looping and transitions; character, enemy, environmental, interaction, and vehicle sounds; spatial behavior, triggers, and volume controls.
+
+Use original assets wherever available. Recreate the original menu and grey out only options that genuinely do not apply to the target platform, with an explanation. Unimplemented gameplay features remain outstanding work.
+
+## 5. Rendering and simulation timing
+
+Measure the original simulation and rendering timing before adapting it. Identify any frame-dependent calculations, frame limits, and interactions between input, animation, and game logic.
+
+Remove artificial rendering limits from the port and render at the rate available from the browser and display. Preserve the original simulation and media timing. Choose simulation update rules from evidence, decouple them from rendering, and interpolate presentation where appropriate. Do not arbitrarily choose a different simulation rate or blindly multiply every calculation by delta time.
+
+Physics, AI, gameplay timers, scripted sequences, cameras, animations, damage windows, pickups, effects, and audio triggers must remain consistent across rendering rates.
+
+Use matching starting states and repeatable, time-aligned inputs to compare behavior at the measured original rate and at 30, 60, 120, 144, and 240 FPS. Include irregular frame times and temporary stalls. Distinguish simulated rendering schedules from actual high-refresh display tests.
+
+Explicitly measure and compare:
+
+- Movement distance, turning, diagonal behavior, and response to input changes.
+- Jump height, time to apex, total airtime, horizontal range, and landing position.
+- Ground contact, edge and ceiling interactions, and landing on moving platforms.
+- Attack hit timing, damage, knockback, recovery, and invulnerability duration.
+- Enemy/boss timing, hazards, power-up durations, and scripted sequences.
+- Checkpoint activation, death/respawn transitions, and special-section behavior.
+
+Handle pause, focus loss, tab suspension, and resumption consistently without stuck inputs, unintended deaths, simulation jumps, or audio/video desynchronization. Loading must not allow gameplay to advance invisibly while control or rendering is unavailable.
+
+## 6. Platforms and controls
+
+Target desktop browsers on Linux, Windows, and macOS, plus mobile browsers on Android and iOS. Cover relevant Chrome/Chromium, Firefox, and Safari environments where available. This scope is the browser build; native installers are not required by this prompt.
+
+Support:
+
+- Keyboard controls and any original mouse functions, plus pointer interaction for menus.
+- Controllers through the Gamepad API, including menus and every gameplay action, suitable mappings/deadzones, and connection/disconnection handling. Preserve the original directional semantics when adapting analog input.
+- Touch controls allowing simultaneous movement, jumping, attacking, and other required actions. Include camera functions, checkpoint placement, and special-section controls wherever present.
+
+Inventory all original actions so none becomes inaccessible on a supported input method. Provide visible mappings and persistent configurable bindings where applicable. Verify held, pressed, and released input behavior; clear inputs appropriately after focus loss, touch cancellation, controller disconnection, and orientation changes.
+
+Make menus and HUD responsive on desktop, tablet, and phone screens. Support landscape and portrait orientations. Reflow original artwork, information, and touch controls vertically in portrait mode while preserving proportions, safe areas, readability, and essential gameplay visibility.
+
+## 7. Widescreen, resolution, settings, and saves
+
+Support widescreen and high-resolution rendering without stretching the scene or original interface artwork. Establish the original camera framing at its original aspect ratio, then document the projection changes for widescreen and portrait views. Preserve essential visibility for platforming, combat, and scripted scenes.
+
+Add persistent settings for resolution, render scale, audio, and controls:
+
+- Resolution selection includes Auto/native and suitable explicit presets.
+- The resolution selector chooses the base 3D rendering dimensions. Auto/native follows the viewport's physical pixel dimensions, accounting for device pixel ratio once.
+- Render scale ranges from 25% to 200%. At 100%, render at the selected base dimensions; scale both width and height by the chosen percentage.
+- Show the effective render dimensions. Keep UI readability independent of 3D render scale, preserve the correct aspect ratio, and handle unsupported render sizes with a clear fallback.
+
+Reproduce the original save/continue semantics using persistent browser storage. Establish which progression, unlock, collectible, checkpoint, health, and lives state the original saves or resets; do not assume all runtime state is saved.
+
+Verify new-game initialization, saving, continuing, game-over behavior, and settings after page reloads and browser restarts. Test at multiple progression points. Preserve the user's original saves during investigation and handle save failures visibly rather than claiming progress was stored.
+
+## 8. Workflow, documentation, and original defects
+
+Create and maintain:
+
+- `PLAN.md`: milestones, progress, blockers, and next actions.
+- `docs/reference-environment.md`: resolved paths, launch instructions, game identity/hashes, Wine/d7vk-xp configuration, and relevant graphics settings.
+- `docs/original-behavior.md`: findings, evidence, numerical values, and unresolved questions.
+- `docs/feature-parity.md`: the complete content/feature inventory and separate implementation and verification status.
+- `docs/validation.md`: procedures, measured results, visual/audio comparisons, devices tested, and discrepancies.
+- `docs/intentional-differences.md`: requested platform adaptations and corrections to original defects.
+- `README.md`: exact commands and working directories for preparing assets, installing dependencies, developing, building, testing, and running the port.
+
+Use meaningful automated tests for simulation, input, collisions, progression, and persistence alongside visual, audio, and gameplay comparisons. Define measurable criteria and justified tolerances before judging a system verified. Keep test inputs and evidence reproducible.
+
+When evidence establishes a reproducible defect in the original game, implement a narrowly scoped correction. Document the original behavior, evidence, cause where known, corrected behavior, and regression test. Distinguish original defects from Wine/d7vk-xp artifacts and mistakes in the port. An unfamiliar control scheme or difficult mechanic is not sufficient evidence of a defect.
+
+Treat these corrections as intentional differences, not claims of exact parity. Preserve intended level reachability and game rules outside the documented correction.
+
+Check repeated level loading and transitions for broken state, increasing memory use, and unreleased graphics/audio resources. Record measured performance on tested hardware; preserve gameplay correctness when optimizing.
+
+Update documentation during implementation. Continue between milestones without routine approval requests. If blocked, investigate alternatives and continue independent work. Ask only when a concrete missing fact, required access, or consequential scope decision prevents further progress.
+
+If interrupted or limited by the execution environment, leave an accurate checkpoint with completed work, outstanding issues, evidence locations, and specific next steps.
+
+## 9. Completion criteria
+
+Completion requires evidence that:
+
+- Startup videos, in-engine intro, menus, new game, continue, pause, loading, level transitions, ending, and return-to-menu flows work as applicable.
+- A fresh game can progress through all required unlock conditions to the ending. Every original level, boss, bonus area, and special gameplay section is implemented and tested; optional content is covered separately where necessary.
+- Debug unlocks or direct level loading have not been substituted for verification of normal progression.
+- Original gameplay and presentation have been compared against recorded evidence, with intentional differences documented.
+- Higher, lower, and variable rendering rates preserve movement, jumping, combat, collisions, event timing, and special-section behavior.
+- Keyboard, controller, and touch provide access to all required actions and menu flows.
+- Portrait, landscape, widescreen, resolution selection, and 25%/100%/200% render scale work correctly.
+- Saving, continuing, death/respawn, game-over behavior, and settings persistence work at multiple progression points.
+- The project can be prepared, built, and run using the documented commands, and the runtime is independent of the original Linux paths and reference installation.
+- The feature inventory contains no silently omitted requirements.
+
+Report actual browser, operating-system, device, and controller test coverage. Distinguish real-device testing, emulation, controlled timing tests, and unverified targets.
+
+Do not count a successful build, a single playable level, placeholders, or untested claims as completion. Report remaining discrepancies and blockers precisely, separating faithful behavior, requested adaptations, and documented defect corrections.
+
+Begin by confirming the d7vk-xp launch configuration, then inspect the engine and assets and create the feature inventory. Continue directly into implementation and validation.

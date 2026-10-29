@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "functions": [
+    "00410560",
+    "00453440",
+    "004175a0",
+    "00417ad0",
+    "0046cf70",
+    "00419260",
+    "00419890",
+    "00419fc0",
+    "0041a680"
+  ],
+  "heroTexture": "misc/shadow/denis8b.tga -> mode3 luminance alpha floor((299R+587G+114B)/1000), RGBwhite; vertexRGBblack",
+  "heroGeometry": "radius24*playerScale, worldXZsquare at vertical ground hit; orthogonally project eachcorner to unit plane offset+1; reject normalY<0.699999988079071",
+  "pickupTexture": "misc/shadow/bonus.tga native mode2 existing RGBA",
+  "pickupGeometry": "horizontal square32(type0,4) or64(other types), sampledfloor+2.5; sourcecachedfloorposition+2 anddraw+0.5",
+  "dedup": "skip later pickup shadow if an earlier active valid shadow has cachedcenter <=5 units in eachaxis",
+  "limits": [
+    "Collision integration controls floor acceptance and contacts.",
+    "Caller must share native RNG across subsystems for original global stream parity.",
+    "Character shadow types2/3/4 and render-state near clipping not implemented by these helpers."
+  ],
+  "sources": [
+    "00419840",
+    "004485b0",
+    "00448b80",
+    "004992c0",
+    "00444d60",
+    "00444e90"
+  ],
+  "pickupCache": {
+    "clock": "one update when tick&3==0",
+    "probe": "countdown<2, original pickup Y, mask1, maxYoffset0; highest floor owner visible",
+    "changed": "tick0 or any cached center component differs by >0.01:counter2 then decrement",
+    "unchangedOrMissing": "floor(8+unsignedLCG/2^32*24), then decrement; 8..31 exclusive upper32",
+    "activeHidden": "skip inactive or hidden without decrement",
+    "snapshot": "cache records and lastTick; RNG caller owned"
+  }
+}

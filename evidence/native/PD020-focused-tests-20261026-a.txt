@@ -1,0 +1,45 @@
+✔ PD020 integer cache matches two original endpoint boxes and leaves native raw initialization unrounded (2.857421ms)
+✔ PD020 actual collider-generated owner box restores all five original sphere contacts and preserves instantaneous bounds (3.109949ms)
+✔ PD020 quarter, pause, direction, clamp and wrap selection match ten original4aa890 controlled cases (0.482397ms)
+✖ PD020 actual scene refresh runs after scripts during suspension; rendering alone retains the selected box (3.720626ms)
+✔ PD020 bound-only stage refresh republishes owner admission without requiring another pose change (0.760715ms)
+✖ PD020 replay restores query state while native restore retains it and native reset restores raw initial bounds (0.814805ms)
+✔ PD020 static, missing, invalid and vehicle pose fallbacks retain instantaneous owner boxes (0.543847ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.642067
+
+✖ failing tests:
+
+test at tests/proxy-query-bounds.test.js:51:1
+✖ PD020 actual scene refresh runs after scripts during suspension; rendering alone retains the selected box (3.720626ms)
+  TypeError: this.scene.enemies?.resolve is not a function
+      at SceneEvents.resolve (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene-events.js:152:46)
+      at NativeEvents.resolve (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene-events.js:104:145)
+      at NativeEvents.handler (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/events.js:114:17)
+      at NativeEvents.invoke (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/events.js:117:26)
+      at NativeEvents.execute (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/events.js:141:21)
+      at NativeEvents.start (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/events.js:145:44)
+      at SceneEvents.start (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene-events.js:107:64)
+      at new SceneEvents (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene-events.js:105:67)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/proxy-query-bounds.test.js:52:59)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+
+test at tests/proxy-query-bounds.test.js:67:1
+✖ PD020 replay restores query state while native restore retains it and native reset restores raw initial bounds (0.814805ms)
+  TypeError: this.scene.enemies?.resolve is not a function
+      at SceneEvents.resolve (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene-events.js:152:46)
+      at NativeEvents.resolve (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene-events.js:104:145)
+      at NativeEvents.handler (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/events.js:114:17)
+      at NativeEvents.invoke (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/events.js:117:26)
+      at NativeEvents.execute (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/events.js:141:21)
+      at NativeEvents.start (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/events.js:145:44)
+      at SceneEvents.start (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene-events.js:107:64)
+      at new SceneEvents (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/scene-events.js:105:67)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/proxy-query-bounds.test.js:68:59)
+      at Test.runInAsyncScope (node:async_hooks:214:14)

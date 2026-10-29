@@ -1,0 +1,188 @@
+{
+  "scope": "Read-only diagnosis of launcher reviewed-entry recovery failure; no bytes/project definitions changed.",
+  "inputSha256": "63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba",
+  "failedAttempt": "recovered-source/modules/disc-autorun.exe/attempt-0002",
+  "blockingEntry": "0040d1a0",
+  "originalBytes": "ff250cf74800",
+  "nativeMeaning": "JMP dword ptr [0048f70c], original PE import ole32.dll!IsEqualGUID",
+  "directCalls": [
+    "00447a25",
+    "00447a34"
+  ],
+  "wrongDecode": [
+    {
+      "address": "0040d19c",
+      "bytes": "307800",
+      "instruction": "XOR byte ptr [EAX],BH",
+      "function": ""
+    },
+    {
+      "address": "0040d19f",
+      "bytes": "00ff",
+      "instruction": "ADD BH,BH",
+      "function": ""
+    },
+    {
+      "address": "0040d1a1",
+      "bytes": "250cf74800",
+      "instruction": "AND EAX,0x48f70c",
+      "function": ""
+    }
+  ],
+  "stringEvidence": "Original0040d120 passes0040d19c as string to00403b3c; bytes30780000 are ASCII0x followed byNUL/padding.",
+  "proposedAnalysisRepair": {
+    "clearStart": "0040d19c",
+    "clearEndInclusive": "0040d1a5",
+    "guard": "Exact input hash/bytes and no existing function body owner; only clear analysis units, never original bytes.",
+    "then": "Optionally define4-byte string at0040d19c; disassemble/create6-byte thunk0040d1a0."
+  },
+  "allManifestInstructionInteriors": [
+    {
+      "target": "0040d1a0",
+      "overlappingInstruction": {
+        "address": "0040d19f",
+        "bytes": "00ff",
+        "instruction": "ADD BH,BH",
+        "function": ""
+      },
+      "reviewedSources": [
+        {
+          "kind": "byte-confirmed-direct-call",
+          "from": "00447a25",
+          "caller": "00447a10",
+          "target": "0040d1a0",
+          "instructionHex": "e87657fcff"
+        },
+        {
+          "kind": "byte-confirmed-direct-call",
+          "from": "00447a34",
+          "caller": "00447a10",
+          "target": "0040d1a0",
+          "instructionHex": "e86757fcff"
+        }
+      ]
+    },
+    {
+      "target": "004199ac",
+      "overlappingInstruction": {
+        "address": "004199ab",
+        "bytes": "005356",
+        "instruction": "ADD byte ptr [EBX + 0x56],DL",
+        "function": ""
+      },
+      "reviewedSources": [
+        {
+          "kind": "vmt-method-pointer",
+          "class": "TFileFormatsList",
+          "vmt": "00419854",
+          "slot": "00419850",
+          "offset": -4,
+          "target": "004199ac"
+        }
+      ]
+    },
+    {
+      "target": "00425134",
+      "overlappingInstruction": {
+        "address": "00425133",
+        "bytes": "005356",
+        "instruction": "ADD byte ptr [EBX + 0x56],DL",
+        "function": ""
+      },
+      "reviewedSources": [
+        {
+          "kind": "vmt-method-pointer",
+          "class": "TMemoStrings",
+          "vmt": "00423ad0",
+          "slot": "00423b14",
+          "offset": 68,
+          "target": "00425134"
+        }
+      ]
+    },
+    {
+      "target": "0043c79c",
+      "overlappingInstruction": {
+        "address": "0043c798",
+        "bytes": "2d000000b0",
+        "instruction": "SUB EAX,0xb0000000",
+        "function": ""
+      },
+      "reviewedSources": [
+        {
+          "kind": "dynamic-method-pointer",
+          "class": "TMenuItem",
+          "vmt": "00439638",
+          "table": "00439696",
+          "count": 7,
+          "id": 65522,
+          "slot": "004396be",
+          "target": "0043c79c",
+          "nativeReader": "00402ff0"
+        }
+      ]
+    },
+    {
+      "target": "00457b6c",
+      "overlappingInstruction": {
+        "address": "00457b6b",
+        "bytes": "005356",
+        "instruction": "ADD byte ptr [EBX + 0x56],DL",
+        "function": ""
+      },
+      "reviewedSources": [
+        {
+          "kind": "vmt-method-pointer",
+          "class": "TRichEditStrings",
+          "vmt": "00457750",
+          "slot": "00457794",
+          "offset": 68,
+          "target": "00457b6c"
+        }
+      ]
+    },
+    {
+      "target": "004704e8",
+      "overlappingInstruction": {
+        "address": "004704e7",
+        "bytes": "005356",
+        "instruction": "ADD byte ptr [EBX + 0x56],DL",
+        "function": ""
+      },
+      "reviewedSources": [
+        {
+          "kind": "byte-confirmed-direct-call",
+          "from": "0046d3c4",
+          "caller": "0046d350",
+          "target": "004704e8",
+          "instructionHex": "e81f310000"
+        }
+      ]
+    },
+    {
+      "target": "00470a30",
+      "overlappingInstruction": {
+        "address": "00470a2f",
+        "bytes": "00558b",
+        "instruction": "ADD byte ptr [EBP + -0x75],DL",
+        "function": ""
+      },
+      "reviewedSources": [
+        {
+          "kind": "byte-confirmed-direct-call",
+          "from": "0046d390",
+          "caller": "0046d350",
+          "target": "00470a30",
+          "instructionHex": "e89b360000"
+        }
+      ]
+    }
+  ],
+  "artifactSha256": {
+    "recovered-source/modules/disc-autorun.exe/attempt-0002/export/assembly.tsv": "cadbb04a3f373152df2359b5eb89fe22533fa26a3a06753ad3f758ab05cdb63e",
+    "recovered-source/modules/disc-autorun.exe/attempt-0002/export/functions.tsv": "a5c014675a65107b0661c1205d9a3f8560aa0a7bf7c1d10832c8c751cd76a146",
+    "recovered-source/modules/disc-autorun.exe/attempt-0002/export/references.tsv": "143995ddfcb1f9a7a5d1dd3092436d9b9901bd3518998b9a9a0a290c4354c9bb",
+    "recovered-source/modules/disc-autorun.exe/attempt-0002/export/functions/0040d120.c": "a4a8a2fe8035b023116d65e22e6eef7a55b97691dc287c0dcfe7e39a19027040",
+    "recovered-source/modules/disc-autorun.exe/attempt-0002/export/functions/00447a10.c": "975f7a4c37f069c53e85efbef07b8cd23b1ba7aab951658db4a9a8474e42a447"
+  }
+}

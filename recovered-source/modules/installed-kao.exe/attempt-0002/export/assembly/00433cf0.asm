@@ -1,0 +1,34 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00433cf0 reviewed_ilt_target_00433cf0
+00433cf0	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+00433cf4	d905805c5200	FLD float ptr [0x00525c80]
+00433cfa	d84004	FADD float ptr [EAX + 0x4]
+00433cfd	d95804	FSTP float ptr [EAX + 0x4]
+00433d00	d905845c5200	FLD float ptr [0x00525c84]
+00433d06	d84008	FADD float ptr [EAX + 0x8]
+00433d09	d95808	FSTP float ptr [EAX + 0x8]
+00433d0c	d905885c5200	FLD float ptr [0x00525c88]
+00433d12	d8400c	FADD float ptr [EAX + 0xc]
+00433d15	d9580c	FSTP float ptr [EAX + 0xc]
+00433d18	668b0df05c5200	MOV CX,word ptr [0x00525cf0]
+00433d1f	66014810	ADD word ptr [EAX + 0x10],CX
+00433d23	668b15f25c5200	MOV DX,word ptr [0x00525cf2]
+00433d2a	66015012	ADD word ptr [EAX + 0x12],DX
+00433d2e	668b0df45c5200	MOV CX,word ptr [0x00525cf4]
+00433d35	66014814	ADD word ptr [EAX + 0x14],CX
+00433d39	d905745c5200	FLD float ptr [0x00525c74]
+00433d3f	d84044	FADD float ptr [EAX + 0x44]
+00433d42	d95844	FSTP float ptr [EAX + 0x44]
+00433d45	d905785c5200	FLD float ptr [0x00525c78]
+00433d4b	d84048	FADD float ptr [EAX + 0x48]
+00433d4e	d95848	FSTP float ptr [EAX + 0x48]
+00433d51	d9057c5c5200	FLD float ptr [0x00525c7c]
+00433d57	d8404c	FADD float ptr [EAX + 0x4c]
+00433d5a	d9584c	FSTP float ptr [EAX + 0x4c]
+00433d5d	668b15e85c5200	MOV DX,word ptr [0x00525ce8]
+00433d64	66015050	ADD word ptr [EAX + 0x50],DX
+00433d68	668b0dea5c5200	MOV CX,word ptr [0x00525cea]
+00433d6f	66014852	ADD word ptr [EAX + 0x52],CX
+00433d73	668b15ec5c5200	MOV DX,word ptr [0x00525cec]
+00433d7a	66015054	ADD word ptr [EAX + 0x54],DX
+00433d7e	c3	RET

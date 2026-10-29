@@ -1,0 +1,198 @@
+{
+  "config": {
+    "argv": [
+      "/home/rick/.nvm/versions/node/v24.13.1/bin/node",
+      "/home/rick/Documents/Rebuilds/KAO the Kangaroo/node_modules/.bin/playwright",
+      "test",
+      "tests/browser/player-action-audio.spec.js"
+    ],
+    "configFile": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/playwright.config.js",
+    "rootDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "snapshotDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "viewport": {
+            "width": 1280,
+            "height": 960
+          },
+          "launchOptions": {
+            "executablePath": "/usr/bin/chromium-browser",
+            "args": [
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "evidence/browser/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "player-action-audio.spec.js",
+      "file": "player-action-audio.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ordinary cube pushing and jumping produce the native action sounds",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7010,
+                  "error": {
+                    "message": "Error: pushing: simulation bound exceeded",
+                    "stack": "Error: pushing: simulation bound exceeded\n    at observeUntil (/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js:80:47)\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js:88:19",
+                    "location": {
+                      "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js",
+                      "column": 47,
+                      "line": 80
+                    },
+                    "snippet": "  78 |         if(row.state.health!==100||row.state.lives!==3)throw Error(`${label}: unexpected damage`);\n  79 |         if(done(row)){report[label]=row;return row;}\n> 80 |         if(row.tick>start.tick+maxTicks)throw Error(`${label}: simulation bound exceeded`);\n     |                                               ^\n  81 |         await page.waitForTimeout(16);\n  82 |       }\n  83 |       throw Error(`${label}: wall-clock timeout`);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js",
+                        "column": 47,
+                        "line": 80
+                      },
+                      "message": "Error: pushing: simulation bound exceeded\n\n  78 |         if(row.state.health!==100||row.state.lives!==3)throw Error(`${label}: unexpected damage`);\n  79 |         if(done(row)){report[label]=row;return row;}\n> 80 |         if(row.tick>start.tick+maxTicks)throw Error(`${label}: simulation bound exceeded`);\n     |                                               ^\n  81 |         await page.waitForTimeout(16);\n  82 |       }\n  83 |       throw Error(`${label}: wall-clock timeout`);\n    at observeUntil (/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js:80:47)\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js:88:19"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-24T00:07:35.669Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/player-action-audio-ordina-6bd4f-ce-the-native-action-sounds/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/player-action-audio-ordina-6bd4f-ce-the-native-action-sounds/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-action-audio.spec.js",
+                    "column": 47,
+                    "line": 80
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3e815116fb5b9aa4843a-d60c78654b8efe973c85",
+          "file": "player-action-audio.spec.js",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-24T00:07:34.995Z",
+    "duration": 7905.765,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

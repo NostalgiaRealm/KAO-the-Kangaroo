@@ -1,0 +1,37 @@
+✖ zero-cross and axis controls preserve native numeric results and existing disabled-face policy (2.557762ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.26406
+
+✖ failing tests:
+
+test at tests/proxy-collision-planes.test.js:61:1
+✖ zero-cross and axis controls preserve native numeric results and existing disabled-face policy (2.557762ms)
+  AssertionError [ERR_ASSERTION]: signed-zero
+  + actual - expected
+  
+    [
+      0,
+      3212836864,
+      2147483648,
+  +   2147483648
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/proxy-collision-planes.test.js:75:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 3212836864, 2147483648, 2147483648 ],
+    expected: [ 0, 3212836864, 2147483648, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

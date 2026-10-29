@@ -1,0 +1,8 @@
+address	name	evidence
+004bf1da	reviewed_crt_close_all_streams	Tail JMP004b9d1b from table-selected004b9d0d; self-contained register save/restore and RET004bf231.
+004b9070	reviewed_crt_flush_all_wrapper	Direct CALL004b9d0d from table-selected shutdown004b9d0d; calls existing004b9079(1).
+004a68e0	reviewed_global_audio_shim_initializer	Initializer slot004cc104 ->004a68e0; startup004b425a -> iterator004b4360 CALL EAX004b4371; MOV ECX00634cf8 then JMP004027a2 ->0045c3c0.
+004b9c68	reviewed_crt_stream_table_initializer	Initializer slot004cc410 ->004b9c68; startup004b425a passes[004cc30c,004cc620) to iterator004b4360.
+004b9d0d	reviewed_crt_stream_table_terminator	Terminator slot004cc828 ->004b9d0d; exit004b42c7 passes[004cc724,004cc92c) to iterator004b4360.
+004be1cb	reviewed_crt_install_exception_filter	Initializer slot004cc51c ->004be1cb; protected callsite004be1d0 resolves to SetUnhandledExceptionFilter; stores previous handler00647e04.
+004be1dc	reviewed_crt_restore_exception_filter	Terminator slot004ccb34 ->004be1dc; protected callsite004be1e2 resolves to SetUnhandledExceptionFilter; restores handler00647e04.

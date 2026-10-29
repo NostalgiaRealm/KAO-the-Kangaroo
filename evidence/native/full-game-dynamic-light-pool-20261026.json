@@ -1,0 +1,516 @@
+{
+  "binary_sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "fpcw": "007f",
+  "scope": "Original allocator/release/setters/render-loop/vertex lighting and actor light ownership execute unchanged. One controlled world vertex. Camera sphere admission return is supplied; no gameplay/browser/native-runtime claim.",
+  "pool_render_lifecycle": [
+    {
+      "label": "two allocated lights",
+      "high_water": 2,
+      "slots": [
+        {
+          "slot": 0,
+          "allocated": 1,
+          "enabled": 1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "radius": 100.0
+        },
+        {
+          "slot": 1,
+          "allocated": 1,
+          "enabled": 1,
+          "position": [
+            10000.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            100.0,
+            0.0
+          ],
+          "radius": 1.0
+        }
+      ],
+      "admitted": [
+        {
+          "slot": 0,
+          "allocated": 1,
+          "enabled": 1
+        },
+        {
+          "slot": 1,
+          "allocated": 1,
+          "enabled": 1
+        }
+      ],
+      "vertex_RGB": [
+        120,
+        40,
+        60
+      ]
+    },
+    {
+      "label": "release nonlast slot0",
+      "high_water": 2,
+      "slots": [
+        {
+          "slot": 0,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "radius": 100.0
+        },
+        {
+          "slot": 1,
+          "allocated": 1,
+          "enabled": 1,
+          "position": [
+            10000.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            100.0,
+            0.0
+          ],
+          "radius": 1.0
+        }
+      ],
+      "admitted": [
+        {
+          "slot": 0,
+          "allocated": 0,
+          "enabled": 1
+        },
+        {
+          "slot": 1,
+          "allocated": 1,
+          "enabled": 1
+        }
+      ],
+      "vertex_RGB": [
+        120,
+        40,
+        60
+      ]
+    },
+    {
+      "label": "release last slot1 leaves high_water1",
+      "high_water": 1,
+      "slots": [
+        {
+          "slot": 0,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "radius": 100.0
+        },
+        {
+          "slot": 1,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            10000.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            100.0,
+            0.0
+          ],
+          "radius": 1.0
+        }
+      ],
+      "admitted": [
+        {
+          "slot": 0,
+          "allocated": 0,
+          "enabled": 1
+        }
+      ],
+      "vertex_RGB": [
+        120,
+        40,
+        60
+      ]
+    },
+    {
+      "label": "same freed slot rejected by controlled camera",
+      "high_water": 1,
+      "slots": [
+        {
+          "slot": 0,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "radius": 100.0
+        },
+        {
+          "slot": 1,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            10000.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            100.0,
+            0.0
+          ],
+          "radius": 1.0
+        }
+      ],
+      "admitted": [],
+      "vertex_RGB": [
+        20,
+        40,
+        60
+      ]
+    },
+    {
+      "label": "explicitly disable freed slot0",
+      "high_water": 1,
+      "slots": [
+        {
+          "slot": 0,
+          "allocated": 0,
+          "enabled": 0,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "radius": 100.0
+        },
+        {
+          "slot": 1,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            10000.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            100.0,
+            0.0
+          ],
+          "radius": 1.0
+        }
+      ],
+      "admitted": [],
+      "vertex_RGB": [
+        20,
+        40,
+        60
+      ]
+    },
+    {
+      "label": "reuse slot0 resets RGB and enable but retains radius/position",
+      "high_water": 1,
+      "slots": [
+        {
+          "slot": 0,
+          "allocated": 1,
+          "enabled": 1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            255.0,
+            255.0,
+            255.0
+          ],
+          "radius": 100.0
+        },
+        {
+          "slot": 1,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            10000.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            100.0,
+            0.0
+          ],
+          "radius": 1.0
+        }
+      ],
+      "admitted": [
+        {
+          "slot": 0,
+          "allocated": 1,
+          "enabled": 1
+        }
+      ],
+      "vertex_RGB": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "label": "release current last slot0",
+      "high_water": 0,
+      "slots": [
+        {
+          "slot": 0,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            255.0,
+            255.0,
+            255.0
+          ],
+          "radius": 100.0
+        },
+        {
+          "slot": 1,
+          "allocated": 0,
+          "enabled": 1,
+          "position": [
+            10000.0,
+            0.0,
+            0.0
+          ],
+          "color_BGR": [
+            0.0,
+            100.0,
+            0.0
+          ],
+          "radius": 1.0
+        }
+      ],
+      "admitted": [],
+      "vertex_RGB": [
+        20,
+        40,
+        60
+      ]
+    }
+  ],
+  "capacity": {
+    "initial_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      4294967295
+    ],
+    "freed": 17,
+    "reused": 17,
+    "high_water": 128
+  },
+  "actor_ownership": {
+    "character_ids": [
+      0,
+      1,
+      2
+    ],
+    "light_requested": [
+      false,
+      true,
+      true
+    ],
+    "light_handles": [
+      4294967295,
+      0,
+      1
+    ],
+    "high_water_before_cleanup": 2,
+    "high_water_after_ascending_character_cleanup": 1,
+    "allocation_flags_after": [
+      0,
+      0
+    ],
+    "enable_flags_after": [
+      1,
+      1
+    ],
+    "controlled_boundaries": [
+      "heap allocation/free",
+      "character animation initialization/ranges/release"
+    ]
+  }
+}

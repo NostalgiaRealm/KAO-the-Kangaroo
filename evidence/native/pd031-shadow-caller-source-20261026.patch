@@ -1,0 +1,36 @@
+--- before/src/main.js
++++ src/main.js
+@@ -36,7 +36,7 @@
+ import { createNativeTransitionMaskOverlay } from './transition-mask-overlay.js';
+ import { WorldMapView } from './world-map.js';
+ import { NativeCombat, findWorldMeleeTargets } from './game/combat.js';
+-import { createNativeShadows } from './shadows.js';
++import { createNativeShadows, heroShadowState } from './shadows.js';
+ import { NativePlayerEffects } from './game/player-effects.js';
+ import { createNativeDisabledPlayerContext } from './game/disabled-player.js';
+ import { createEnemyHistory } from './game/enemies.js';
+@@ -1058,7 +1058,7 @@
+     scene.playerHurtVisuals?.update();
+     scene.playerIdleVisuals?.update(hero.mesh);
+     scene.renderEnemies();scene.vehicleVisuals?.update();
+-    heroShadow?.update({ position: hero.mesh.position.toArray(), plane: player.world.floorAt(player.position)?.plane, visible: hero.mesh.visible&&deathPresentation?.heroShadowVisible!==false });
++    heroShadow?.update(heroShadowState(player, { position: hero.mesh.position.toArray(), visible: hero.mesh.visible&&deathPresentation?.heroShadowVisible!==false }));
+     if (gloveGraphic) {
+       const projectile = combat.projectile;
+       gloveGraphic.mesh.visible = !!projectile?.renderPosition;
+--- before/src/shadows.js
++++ src/shadows.js
+@@ -1,6 +1,13 @@
+ import { BufferGeometry, Float32BufferAttribute, Mesh, MeshBasicMaterial, Group, DoubleSide } from 'three';
+ import { applyNativeColorModulation } from './model-lighting.js';
+ import {NATIVE_RENDER_LAYERS} from './render-passes.js';
++
++/** 0x46cf70 ordinary play uses the movement plane and departure scale,
++ * and suppresses the hero shadow while a vehicle is attached. */
++export function heroShadowState(player, {position, visible = true}) {
++  return {position, plane: player.floorPlane, scale: player.leave?.renderScale ?? 1,
++    visible: visible && !player.vehicles?.active};
++}
+ 
+ /** 0x4175a0 case1: square at vertical ground hit, then orthogonally project
+  * each corner onto the unit plane with one original unit of normal offset.

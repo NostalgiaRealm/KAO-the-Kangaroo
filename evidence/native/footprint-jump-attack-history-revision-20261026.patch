@@ -1,0 +1,146 @@
+--- tools/native/review_footprint_jump_attack.py
++++ tools/native/review_footprint_jump_attack_history.py
+@@ -5,6 +5,7 @@
+ emulation, physics, tests, browser, game process, or save writes.
+ """
+ import argparse
++import gzip
+ import hashlib
+ import itertools
+ import json
+@@ -23,7 +24,14 @@
+ design = json.loads(Path(design_path).read_text())
+ assert sha(design_path) == '56792cfa26ac6b93773ddafa49f1b0cb6504ef204e167f4eea29a5ff4bd28850'
+ assert sha(review_path) == 'e7874537e108ba9946f78b017ef676cec8f7f40857be04ba69fd54f51eacd969'
++quotient_path = 'evidence/native/footprint-jump-attack-history-quotient-design-20261026.json'
++quotient_review_path = 'evidence/native/footprint-jump-attack-history-quotient-independent-design-review-20261026.json'
++assert sha(quotient_path) == '991c22b179e20ffae07fc08dc5ef9df3561a7eae03875c5043d25d1b15bc935c'
++assert sha(quotient_review_path) == '72726b3cb5e9617daecabcfa83da9ad69d2f49810e293f5755e7ac8f0ae798f7'
++first_output_path = 'evidence/native/footprint-jump-attack-search-20261026.json'
++first_output = json.loads(Path(first_output_path).read_text())
+ inputs = dict(design['inputs'])
++inputs.update({path:sha(path) for path in [quotient_path, quotient_review_path, first_output_path]})
+ inputs.update({p: sha(p) for p in [design_path, review_path,
+                                  str(Path(__file__).resolve().relative_to(Path.cwd()))]})
+ for p, digest in inputs.items():
+@@ -267,6 +275,69 @@
+                           'edges': edge_count}), flush=True)
+ phase_a_closed = phase_a_reason is None and phase_a_cursor == len(animations)
+ 
++# Preserve the necessary re-derived Phase A for later reuse. The first attempt
++# serialized only a combined state digest and the complete A-only edge digest.
++phase_a_artifact = None
++phase_a_identity = None
++dual_trigger = None
++def animation_prefix(aid):
++    result = []
++    while aid is not None:
++        predecessor = animation_predecessors[aid]
++        result.append({'animationId':aid, 'state':animations[aid], 'precedingTransition':predecessor})
++        aid = None if predecessor is None else predecessor[0]
++    return list(reversed(result))
++if phase_a_closed:
++    expected = first_output['phaseA']['discoveredAnimationStates']
++    assert len(animations) == expected == phase_a_cursor
++    assert edge_count == first_output['statistics']['uniqueSuccessorEdges']
++    assert edge_digest.hexdigest() == first_output['statistics']['edgeStreamSha256']
++    # Reconstruct the first retained seed prefix without storing or expanding
++    # it, so its combined A+B digest also independently binds identical A state
++    # identities/order. This bookkeeping is included in the wall/RSS bounds.
++    prior_digest = hashlib.sha256()
++    for state in animations:
++        prior_digest.update(f'A{state};'.encode())
++    prior_seed_count = 0
++    expected_prefix = first_output['phaseB']['discoveredEmittingStates']
++    for aid, animation in enumerate(animations):
++        for old_jump, old_foot in itertools.product((False,True),(0,7,9,11,-1)):
++            if not footprint(animation,old_jump,old_foot)[0]:
++                continue
++            if prior_seed_count == expected_prefix:
++                break
++            state = (aid,old_jump,old_foot,0)
++            prior_digest.update(f'B{state};'.encode())
++            prior_seed_count += 1
++        if prior_seed_count == expected_prefix:
++            break
++    assert prior_digest.hexdigest() == first_output['statistics']['stateDiscoverySha256']
++    phase_a_identity = {'sameAnimationCount':len(animations), 'sameUniqueEdges':edge_count,
++                        'sameEdgeSha256':edge_digest.hexdigest(), 'samePriorCombinedStateSha256':prior_digest.hexdigest(),
++                        'priorSeedPrefixStatesReconstructedWithoutRetention':prior_seed_count,
++                        'reason':'First run did not serialize its actual animation graph; re-derivation was necessary and exact count/edge/state-prefix identity was checked.'}
++    for aid, animation in enumerate(animations):
++        hits = []
++        for motion,frames in trigger_pairs:
++            for observed_motion,frame in ((animation[0],animation[1]),(animation[2],animation[3])):
++                if observed_motion == motion and frame in frames:
++                    hits.append((motion,frame))
++        if len({frame for motion,frame in hits}) > 1:
++            dual_trigger = {'animationId':aid,'state':animation,'eligibleTriggers':hits,
++                            'prefix':animation_prefix(aid),
++                            'qualification':'Authored graph predecessor under the disclosed effective-input/ground-event overapproximation; no forced frame seed, actual player replay, hidden draw or pool execution.'}
++            break
++    phase_a_path = output.with_suffix('.phase-a.json.gz')
++    assert not phase_a_path.exists()
++    payload = json.dumps({'schema':1,'inputs':inputs,'animations':animations,
++                          'predecessors':animation_predecessors,'adjacency':adjacency,
++                          'inputClasses':input_classes,'identity':phase_a_identity},separators=(',',':')).encode()
++    with phase_a_path.open('xb') as handle:
++        handle.write(gzip.compress(payload,mtime=0))
++    phase_a_artifact = {'path':str(phase_a_path),'sha256':sha(phase_a_path),
++                        'compressedBytes':phase_a_path.stat().st_size,'uncompressedBytes':len(payload)}
++    del payload
++
+ # Phase B includes streak in its visited key, so repeated emitting cycles cannot
+ # disappear under an ordinary visited-state optimization. Non-emitting seeds
+ # are classified then cut; no descendants are omitted because every Phase A
+@@ -294,7 +365,7 @@
+             phase_b_reason = external_cap()
+             if phase_b_reason:
+                 break
+-        for previous_in_jump, previous_foot in itertools.product((False, True), (0, 7, 9, 11, -1)):
++        for previous_in_jump, previous_foot in itertools.product((False,), (0, 7, 9, 11, -1)):
+             seeds_checked += 1
+             emitting, _, _, _ = footprint(animation, previous_in_jump, previous_foot)
+             if not emitting:
+@@ -388,19 +459,29 @@
+     state_digest.update(f'A{state};'.encode())
+ for state in walks:
+     state_digest.update(f'B{state};'.encode())
++all_history_upper_bound = maximum + 1 if phase_b_closed else None
++negative_screen = phase_b_closed and all_history_upper_bound < GOAL
+ record = {
+-    'schema': 1, 'status': ('Complete negative-screen closure: no26-emission path in the selected enlarged graph.' if phase_b_closed else
++    'schema': 1, 'status': ('Complete negative-screen closure: all-history upper bound below26.' if negative_screen else
++                           'Core closed but conservative history bound reaches26; inconclusive without landing-prefix refinement.' if phase_b_closed else
+                            'Candidate only; actual-player/original-chain replay required.' if candidate is not None else
+                            'Truncated/unsupported bounded search; no unreachable claim.'),
+     'scope': __doc__, 'prospectiveDesign': {'path': design_path, 'sha256': sha(design_path)},
+     'prospectiveReview': {'path': review_path, 'sha256': sha(review_path), 'decision': 'No material blocker for bounded negative-screen execution.'},
++    'historyQuotientDesign':{'path':quotient_path,'sha256':sha(quotient_path)},
++    'historyQuotientReview':{'path':quotient_review_path,'sha256':sha(quotient_review_path)},
++    'phaseAReDerivation':phase_a_identity, 'phaseAArtifact':phase_a_artifact,
++    'dualTriggerReachability':dual_trigger,
+     'bounds': bounds,
+     'phaseA': {'closed': phase_a_closed, 'reason': phase_a_reason, 'discoveredAnimationStates': len(animations),
+                'fullyExpandedStates': phase_a_cursor},
+-    'phaseB': {'closed': phase_b_closed, 'reason': phase_b_reason, 'allSeedCategoriesAdmitted': all_seeds_admitted,
++    'phaseB': {'closed': phase_b_closed, 'reason': phase_b_reason, 'allCoreSeedCategoriesAdmitted': all_seeds_admitted,
+                'seedsClassified': seeds_checked, 'renewalSeedCuts': renewal_seeds,
+                'discoveredEmittingStates': len(walks), 'fullyExpandedStates': phase_b_cursor,
+-               'maxConsecutiveEmissionsObserved': maximum, 'candidateFound': candidate is not None},
++               'maxConsecutiveEmissionsObserved': maximum, 'candidateFound': candidate is not None,
++               'historySeedClassesExplicitlySearched':'previousAnimation outside5..7 x5foot-latch categories',
++               'allHistoryConservativeUpperBound':all_history_upper_bound,
++               'allHistoryBoundMeaning':'1+M by the prospectively reviewed initial-landing lemma; not a claim that the bound is attained.'},
+     'statistics': {'totalDiscoveredStates': len(animations) + len(walks), 'uniqueSuccessorEdges': edge_count,
+                    'elapsedSeconds': time.monotonic() - started, 'peakObservedCurrentRssMiB': max(peak_rss, rss()),
+                    'stateDiscoverySha256': state_digest.hexdigest(), 'edgeStreamSha256': edge_digest.hexdigest()},
+@@ -414,6 +495,8 @@
+                'Frozen draw/player-disabled, vehicle, hurt, ice, powers, glove, turnaround and reset-in-streak paths remain excluded.',
+                'No particle lifetime/pool, original instructions, NativePlayer implementation, browser or campaign ran.',
+                'A cap/unsupported stop leaves that phase incomplete. No product defect, stale slot or original-game bug follows from this audit alone.'],
++    'priorAttempt':{'path':first_output_path,'sha256':sha(first_output_path),
++                    'status':'PhaseA closed; PhaseB seed materialization reached100000state cap before any walks. Preserved unchanged.'},
+     'failures': [], 'inputs': inputs,
+ }
+ with output.open('x') as handle:

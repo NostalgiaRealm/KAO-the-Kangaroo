@@ -1,0 +1,41 @@
+[WebServer] (node:193437) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:193506) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/player-speedup.spec.js:5:1 › authored Level1 speed pickup powers movement, pauses, and expires through normal input (1.5m)
+
+
+  1) tests/browser/player-speedup.spec.js:5:1 › authored Level1 speed pickup powers movement, pauses, and expires through normal input 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 90000ms exceeded.
+
+      29 |     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+      30 |     await page.keyboard.press('Escape');await page.getByRole('button',{name:'NEW GAME',exact:true}).click();await page.getByRole('button',{name:'NORMAL',exact:true}).click();
+    > 31 |     await page.waitForFunction(()=>__kao.scene==='level.01'&&__kao.state?.animation==='stop'&&document.querySelector('#loading').hidden);
+         |                ^
+      32 |     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+      33 |     report.powered=await move('speedup');await page.waitForFunction(()=>__kao.state.animation==='stop');
+      34 |     await page.locator('#pause-button').click();report.paused=await sample();await page.waitForTimeout(250);
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/player-speedup.spec.js:31:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/player-speedup-authored-Le-7f8b9-xpires-through-normal-input/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/player-speedup-authored-Le-7f8b9-xpires-through-normal-input/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/player-speedup-authored-Le-7f8b9-xpires-through-normal-input/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/player-speedup-authored-Le-7f8b9-xpires-through-normal-input/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/player-speedup.spec.js:5:1 › authored Level1 speed pickup powers movement, pauses, and expires through normal input 

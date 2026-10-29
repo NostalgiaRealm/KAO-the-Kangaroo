@@ -1,0 +1,11 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004b39c8 seh_registered_handler_004b39c8
+004b39c8	8b4c2404	MOV ECX,dword ptr [ESP + 0x4]
+004b39cc	f7410406000000	TEST dword ptr [ECX + 0x4],0x6
+004b39d3	b801000000	MOV EAX,0x1
+004b39d8	740f	JZ 0x004b39e9
+004b39da	8b442408	MOV EAX,dword ptr [ESP + 0x8]
+004b39de	8b542410	MOV EDX,dword ptr [ESP + 0x10]
+004b39e2	8902	MOV dword ptr [EDX],EAX
+004b39e4	b803000000	MOV EAX,0x3
+004b39e9	c3	RET

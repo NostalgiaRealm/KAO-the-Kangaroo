@@ -1,0 +1,40 @@
+{
+  "scope": "Source/native music gain correction; no Wine/browser/device comparison.",
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "files": {
+    "src/audio.js": "42237dc025962a75553f464c43875e5356621d8d82bcc7a724c14fbe7c6bd963",
+    "src/platform/settings.js": "6697f8be8ef493c9283087bfdcb21ca65bd84d993dcd134c19d0c8c64e2676e1",
+    "tests/music-gain-native.test.js": "6d16a63ce2a01b3ebf7a0eb77ffd31660ba2cc4d9f5c19dbaf0cdfb90af0642b",
+    "tests/audio-cancellation.test.js": "866f54e4c929920108e352940d06eb10e613e0dee8ad6a2f2a20948e1c3f29ca",
+    "tools/native/emulate_music_gain.py": "87e6c92d073599cbd58c79077da0eb298de50648295935891d90dbe4c2b7127e",
+    "tools/native/verify_music_gain_x87.c": "e00fc6fa90f2530534bbb20f07fed2520f03582fde3644561b919be89ad24931",
+    "evidence/native/music-gain-emulated.json": "06527eb27d1f5f5f8372ada50b2cad63ecde3add5e0bea08efc167bf6d18aaf3",
+    "evidence/native/music-gain-host-x87.json": "8dbe9e59814a6a8d6879c3e1ddb62ccddaa68385b5fba0b361b149da39e131df",
+    "evidence/native/music-gain-disassembly.txt": "6fabaa7fbce66a57e476b5337db0b72a539195874650ccdd3b40df3a513093de",
+    "docs/native-music-gain.md": "ed3f1c6ebc912181ae15d10fc5fafb1f4d7b34f39e8e53f678a2b91f05746f38"
+  },
+  "checks": [
+    {
+      "command": "re-python tools/native/emulate_music_gain.py",
+      "result": "101 original function slider cases; two COM output calls each; unity emulator limitation retained"
+    },
+    {
+      "command": "cc -O2 tools/native/verify_music_gain_x87.c -o .local/reference/verify_music_gain_x87 && .local/reference/verify_music_gain_x87",
+      "result": "101 host copied-instruction cases; finite results match original emulator; unity low32bit result0"
+    },
+    {
+      "command": "node --test tests/music-gain-native.test.js tests/audio-cancellation.test.js",
+      "result": "9 passed,0 failed"
+    }
+  ],
+  "productChanges": [
+    "src/audio.js: nativeMusicGain helper and GameAudio.volumes nonlinear music curve"
+  ],
+  "unchangedPolicies": [
+    "master/music/effects defaults1",
+    "explicit zero mute",
+    "source/device sample rates",
+    "color depth"
+  ],
+  "runtimeComparison": "pending separate coordinated capture"
+}

@@ -1,0 +1,865 @@
+import {OriginalFont, OriginalMenu, OriginalLoading, splashOpacity} from './startup-ui.js';
+import {nativeParticleViewMatrix,nativeParticleViewFromPreparedMatrix,nativeParticlePlanes,adaptedParticlePlanes} from './particle-visibility.js';
+import {nativeProjection} from './projection.js';
+import * as THREE from 'three';
+import './style.css';
+import { OriginalScene } from './scene.js';
+import { loadJSON, loadText, assetURL } from './assets.js';
+import { ActionInput, ACTIONS, attachInput } from './platform/input.js';
+import { navigateMenuControls } from './platform/menu-input.js';
+import { BrowserStore } from './platform/storage.js';
+import { DEFAULT_SETTINGS, RESOLUTIONS, renderDimensions } from './platform/settings.js';
+import { SimulationClock } from './platform/clock.js';
+import { GameAudio } from './audio.js';
+import { NativePickups } from './game/pickups.js';
+import { nativeBonusModelFrame } from './game/pickup-popups.js';
+import { nativeSoundListener } from './game/sound-listener.js';
+import {NativePlayerWaterEffects} from './game/player-water-effects.js';
+import { NativeLifecycle } from './game/lifecycle.js';
+import { NativeFallRecovery } from './game/fall-recovery.js';
+import { NativePlayerFallVoice } from './game/player-fall-voice.js';
+import { NativePlayerActionAudio } from './game/player-action-audio.js';
+import { NativeCamera } from './game/camera.js';
+import { InventoryHUD, nativeBossHud } from './hud.js';
+import { PICKUP_SAMPLES } from './game/sound-events.js';
+import { NativeCampaign } from './game/campaign.js';
+import { queueNativeSceneTransition } from './game/scene-transition.js';
+import { NativeTransitionPresentation } from './game/transition-presentation.js';
+import { nativeFilmTransition, nativeFilmOpening } from './game/film-transition.js';
+import { createNativeTransitionMaskOverlay } from './transition-mask-overlay.js';
+import { WorldMapView } from './world-map.js';
+import { NativeCombat, findWorldMeleeTargets } from './game/combat.js';
+import { createNativeShadows } from './shadows.js';
+import { NativePlayerEffects } from './game/player-effects.js';
+import { createNativeDisabledPlayerContext } from './game/disabled-player.js';
+import { createEnemyHistory } from './game/enemies.js';
+import { NativeBosses } from './game/bosses.js';
+import { NativeCredits, CreditsView } from './credits.js';
+import { nativeSegmentIntersection, nativeSphereIntersectsPolygon } from './game/native-camera-collision.js';
+import { NativeProjectiles } from './game/projectiles.js';
+import { createBossVisuals } from './boss-visuals.js';
+import { createVehicleRuntime } from './vehicle-visuals.js';
+import { NativeVehicleEffectEmitters } from './game/vehicle-effect-emitters.js';
+import { nativeVehicleEmitterVertices } from './game/vehicle-emitter-vertices.js';
+import { NativePlayerContacts } from './game/player-contacts.js';
+import { NativePlayerLedge } from './game/ledge.js';
+import { NativePlayerSliding } from './game/sliding.js';
+import { NativePlayerEffectEmitters } from './game/player-effect-emitters.js';
+import { captureNativePlayerArchive,restoreNativePlayerArchive } from './game/player-archive.js';
+import { createPlayerIdleVisuals } from './player-idle-visuals.js';
+import { createPlayerAccessoryVisuals } from './player-accessories.js';
+import { createPlayerHurtVisuals } from './player-hurt-visuals.js';
+import { NativePlayerBonePresentation, applyPlayerBonePresentation } from './game/player-bone-presentation.js';
+import { createDeathAngelVisuals } from './death-angel-visuals.js';
+import { nativeEnemyGeometry } from './game/enemy-geometry.js';
+
+const $ = selector => document.querySelector(selector);
+let store, settings = { ...DEFAULT_SETTINGS }, scene, manifest, renderer, loading, mode = 'gate', priorMode = 'menu', sceneTime = 0, cutIndex = 0, player = null, hero = null, difficulty = 'normal';
+// Original BSS history survives level changes as well as checkpoint retries.
+const gloveSmokeState={glovePosition:[0,0,0],runSmokeCount:0};
+const enemyHistory=createEnemyHistory();
+const disabledPlayerContext=createNativeDisabledPlayerContext({coordinateZ:-1});
+let storageProblem = '', movieResolve, mediaPaused = false, captureAction = null, bootStarted = false, pickups = null, lifecycle = null, sceneTicks = 0, checkpointGraphic = null, followCamera = null;
+let campaign, mapView, pendingTransition = null, filmKind = 'intro', combat = null, heroShadow = null, gloveGraphic = null;
+let credits = null, creditsView, creditsMetadata;
+let transitionOverlay;
+let startupUI, originalFont, mainMenuView, difficultyView, loadingView;
+const transitionPresentation = new NativeTransitionPresentation();
+const clock = new SimulationClock(1 / 125), input = new ActionInput(), audio = new GameAudio(settings);
+const inventory = new InventoryHUD($('#inventory-hud'));
+try { store = new BrowserStore(localStorage); settings = store.settings(); } catch (e) { storageProblem = e.message; }
+const status = (text = '') => { $('#status').textContent = text; };
+function message(title, body) { input.clear(); $('#message-title').textContent = title; $('#message-body').textContent = body; $('#message').showModal(); }
+function showMode(next) {
+  mode = next; $('#game').dataset.mode=mode; $('#splash').hidden=mode!=='splash'; $('#gate').hidden = mode !== 'gate'; $('#menu').hidden = !['menu','credits'].includes(mode);
+  $('#credits').hidden = mode !== 'credits';
+  if (mode !== 'credits') { $('#menu .menu-items').hidden = false; $('#menu .menu-items').style.transform = ''; }
+  $('#pause').hidden = mode !== 'paused'; $('#hud').hidden = !['playing', 'inspect'].includes(mode);
+  $('#movie').hidden = mode !== 'video';
+  $('#world-map').hidden = mode !== 'worldmap' && !(mode === 'paused' && priorMode === 'worldmap');
+  const touch = (mode === 'playing') && (settings.touch === 'on' || (settings.touch === 'auto' && matchMedia('(pointer:coarse)').matches));
+  $('#touch').hidden = !touch; $('#game').classList.toggle('touch-active', touch);
+  input.clear(); resize();
+  $('#inventory-hud').hidden = mode !== 'playing';
+  $('#level-name').hidden = mode === 'playing';
+  $('#hud').classList.toggle('boss-hud',mode==='playing'&&Boolean(nativeBossHud(scene?.bosses)));
+  if (mode === 'playing') $('#view').focus({ preventScroll: true });
+}
+function resize() {
+  if (!renderer) return;
+  const rect = $('#stage').getBoundingClientRect();
+  const gl = renderer.getContext();
+  const maximum = Math.min(renderer.capabilities.maxTextureSize, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
+  const d = renderDimensions(settings, rect.width, rect.height, devicePixelRatio, maximum);
+  renderer.setPixelRatio(1); renderer.setSize(d.width, d.height, false);
+  const width = Math.min(rect.width, rect.height * d.aspect), height = width / d.aspect;
+  renderer.domElement.style.width = `${width}px`; renderer.domElement.style.height = `${height}px`;
+  const viewRect=renderer.domElement.getBoundingClientRect();
+  inventory.resize(viewRect);
+  $('#hud').style.setProperty('--inventory-row-bottom',`${viewRect.top+76*Math.min(viewRect.width/640,viewRect.height/480)}px`);
+  transitionOverlay?.resize(viewRect);
+  scene?.aspect(d.aspect);
+  const creditsWidth = Math.min(rect.width, rect.height * 4/3);
+  Object.assign($('#credits').style, { width: `${creditsWidth}px`, height: `${creditsWidth * .75}px` });
+  $('#render-dimensions').textContent = `${d.base.width} × ${d.base.height} base → ${d.width} × ${d.height} effective${d.fallback ? ' (reduced to the browser graphics limit)' : ''}`;
+  $('#scale-value').textContent = `${settings.renderScale}%`;
+  window.__kao.dimensions = d;
+}
+window.__kao = { get credits() { return credits?.view(); }, get vehicle() {const v=scene?.vehicles;return v?{active:v.active?.id||null,timer:v.timer,lastDetach:v.lastDetach,records:v.records.map(r=>({id:r.id,position:{...r.position},dead:r.dead,attached:r.attached}))}:null;}, get mode() { return mode; }, get scene() { return scene?.id; }, get tick() { return sceneTicks; }, get state() { return player ? { ...player.position, yawUnits:player.yawUnits, animation: player.animation, frame: player.frame, health: player.health, coins: player.coins, gloves: player.gloves, lives: player.lives, checkpoints: player.checkpoints, deathTicks: player.deathTicks, fallTicks:player.fallTicks } : null; }, get resources() { return renderer?.info.memory; }, get actors() { return scene?.enemies.actors.map(a=>({index:a.index,id:a.id,position:{...a.position},state:a.state,flags:a.flags,frame:a.frame})) || []; }, get combat() { return combat?.projectile ? { tick:combat.projectile.tick, duration:combat.projectile.duration, position:{...combat.projectile.renderPosition} } : null; }, get pendingSystems() { return [...(scene?.playerContacts?.pending || []), ...(scene?.vehicles?.pending || []), ...(scene?.vehicleEffectEmitters?.pending || []), ...(scene?.events.vehicleSnowboardParticles.pending || []), ...(scene?.enemies.pending || []), ...(scene?.bosses?.pending || []), ...(scene?.events.electricity.pending || []), ...(scene?.events.particleVisibility.pending || []), ...(scene?.objectStates.pending || [])]; }, get audio() { return {voices:audio.voices.size,buffers:audio.buffers.size,state:audio.context?.state,physical:audio.nativeRuntime?.physical.size??0,emitters:audio.nativeRuntime?.pool.ids.size??0,owners:audio.nativeRuntime?.owners.size??0,timeMilliseconds:audio.nativeRuntime?.timeMilliseconds??0}; }, get camera() { return followCamera ? {position:followCamera.position,angles:followCamera.angles,lookTicks:followCamera.lookTicks} : null; }, get map() { return campaign?.state ? campaign.mapState() : null; }, get missingModels() { return scene?.missingModels; }, get unsupportedEvents() { return [...(scene?.events.events.unsupported.keys() || [])]; } };
+Object.defineProperties(window.__kao, {
+  rendering:{get(){
+    if(!scene)return null;
+    const layers={},moons=[],particleOrder={visible:0,unassigned:[],opaque:[]},worldOrder={visible:0,unassigned:[],opaque:[]};
+    scene.scene.traverse(o=>{
+      if(o.isMesh||o.isLine)layers[o.layers.mask]=(layers[o.layers.mask]||0)+1;
+      if(/^native-moon\d*$/.test(o.name))moons.push({name:o.name,visible:o.visible,vertices:o.geometry.getAttribute('position').count});
+      if((o.isMesh||o.isLine)&&o.geometry.drawRange.count!==0){
+        let shown=o.visible;o.traverseAncestors(a=>{shown=shown&&a.visible;});
+        const materials=Array.isArray(o.material)?o.material:[o.material];
+        const order=shown&&(o.layers.mask===2?particleOrder:o.layers.mask===1&&!materials.some(m=>m.isShaderMaterial)?worldOrder:null);
+        if(order){order.visible++;if(!o.userData[order===particleOrder?'nativeParticleOrder':'nativeWorldOrder'])order.unassigned.push(o.name);if(materials.some(m=>!m.transparent))order.opaque.push(o.name);}
+      }
+    });
+    const sea=scene.seaVisuals;
+    const shadows=[...(scene.characterShadows?.entries||[])].map(([id,e])=>({id,type:e.type,visible:e.mesh.visible,layer:e.mesh.layers.mask,vertices:e.mesh.geometry.getAttribute('position').count,alpha:e.state?.effectiveAlpha??null,floor:Boolean(e.state?.hit),renderPass:e.state?.renderPass??null}));
+    const reflections=(scene.reflections?.visuals?.entries||[]).map(e=>({kind:e.kind??'pickup',index:e.index,visible:e.mesh.visible,lighting:e.lighting??'sprite',passes:e.draw?e.draw.views.filter(v=>v.mesh.visible).map(v=>v.mesh.userData.nativeWorldOrder?.pass):[0]}));
+    return{layers,moons,shadows,particleOrder,worldOrder,reflections,sea:{...scene.sea,visible:sea?.object.visible,vertices:sea?.mesh?.geometry.getAttribute('position').count??0,layer:sea?.mesh?.layers.mask??null,wave:sea?.object.position.y??0},characterFades:scene.characterDistanceFade?.capture(),calls:renderer.info.render.calls};
+  }},
+  lifecycle:{get(){return lifecycle?{lastLoadTick:lifecycle.suspension.lastLoadTick,suspended:lifecycle.suspension.active(sceneTicks),checkpointTick:pickups.checkpoint?.tick??null}:null;}},
+  particles:{get(){const pool=scene?.events.particleScheduler;return pool?{simulationTick:pool.lastSimulation,renderBatch:pool.lastRenderBatch,slots:pool.slots.filter(Boolean).map(s=>({classId:s.classId,manager:s.name,id:s.id}))}:null;}},
+  music:{get(){return {track:audio.track,time:audio.music.currentTime,paused:audio.music.paused};}},
+  outputSampleRate:{get(){return audio.context?.sampleRate??null;}},
+  audioListener:{get(){return audio.listener?structuredClone(audio.listener):null;}},
+  playerLeave:{get(){const archive=campaign?.active?.archive;return player?{...player.leave.capture(),renderScale:player.leave.renderScale,meshScale:hero?.mesh.scale.toArray()??null,transition:pendingTransition?{...pendingTransition}:null,parentArchive:archive?{sceneId:archive.sceneId,tick:archive.world.world.sceneTicks,position:{...archive.world.player.position}}:null}:null;}},
+  transitionPresentation:{get(){return transitionPresentation.capture();}},
+  playerPhase:{get(){return player?.capturePhase()??null;}},
+  playerControls:{get(){return player?{sourceAnimation:player.sourceAnimation,animation:player.animation,sourceFrame:player.sourceFrame,targetFrame:player.targetFrame,blendFrames:player.blendFrames,flags:[...player.sampledFlags],cachedControls:{...player.cachedControls},directionDelay:{...player.directionDelay},inputState:{...player.inputState},animationBreak:player.animationBreak}:null;}},
+  returnDispatch:{get(){return scene?.returnDispatch?structuredClone(scene.returnDispatch):null;}},
+  entryDispatch:{get(){return scene?.entryDispatch?structuredClone(scene.entryDispatch):null;}},
+  retryDispatch:{get(){return scene?.retryDispatch?structuredClone(scene.retryDispatch):null;}},
+  retryPresentation:{get(){return player?.retryPresentation?{retained:player.retryPresentation,meshPosition:hero?.mesh.position.toArray(),visual:player.visualState}:null;}},
+  checkpointDispatch:{get(){return scene?.checkpointDispatch?structuredClone(scene.checkpointDispatch):null;}},
+  playerPresentation:{get(){return {hurt:scene?.playerHurtVisuals?{visible:scene.playerHurtVisuals.mesh.visible,alpha:scene.playerHurtVisuals.mesh.material.opacity}:null,accessories:[...(scene?.playerAccessoryVisuals?.objects??[])].map(([name,object])=>({name,visible:object.mesh.visible,alpha:object.mesh.material.opacity,matrix:object.mesh.matrix.toArray(),heroTexture:object.mesh.material.map===hero?.mesh.material.map}))};}},
+  deathPresentation:{get(){const v=scene?.deathAngelVisuals;return v?{...v.controller.visualState,angelVisible:v.object.mesh.visible,heroVisible:hero?.mesh.visible,heroOpacity:hero?.mesh.material.opacity,shadowVisible:heroShadow?.mesh.visible}:null;}},
+});
+window.addEventListener('resize', resize);
+window.addEventListener('keydown', e => {
+  if (captureAction) { e.preventDefault(); e.stopImmediatePropagation(); if(e.repeat)return; input.suppressKey(e.code); settings.bindings[captureAction] = [e.code]; input.bindings[captureAction] = [e.code]; captureAction = null; bindings(); return; }
+  if (e.code === 'F2') { e.preventDefault(); $('#inspection').hidden = !$('#inspection').hidden; }
+  if (mode === 'credits' && ['Enter','Escape'].includes(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) { if (e.code === 'Enter') credits.next(sceneTicks); else credits.escape(sceneTicks); } return; }
+  if (mode === 'gate' && e.code === 'Enter') { e.preventDefault(); start(); }
+  if (mode === 'video' && e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); skipVideo(); }
+  if (mode === 'intro' && e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); finishFilm(); }
+}, true);
+attachInput(input, { onBlur: () => { cancelBindingCapture(); pause(); } });
+
+function pause() {
+  if (mode === 'video') { $('#movie').pause(); mediaPaused = true; status('Playback paused. Select the video to resume.'); return; }
+  if (!['playing', 'inspect', 'intro', 'worldmap', 'credits'].includes(mode)) return;
+  priorMode = mode; clock.pause(); audio.pause(); lastAudioFrameMilliseconds=null; showMode('paused');
+  $('#back-map').hidden = priorMode !== 'playing';
+  $('#save-slot').hidden = $('#load-slot').hidden = priorMode !== 'worldmap';
+}
+function resume() {
+  if($('#status').textContent==='Paused after a rendering interruption. Continue when ready.')status();
+  lastAudioFrameMilliseconds=null; showMode(priorMode); clock.resume(); audio.resume().catch(e => status(e.message));
+}
+$('#resume').onclick = resume; $('#pause-button').onclick = pause; $('#back-menu').onclick = () => mainMenu();
+$('#back-map').onclick = () => { if (campaign?.active) { campaign.backToMap(); openWorldMap(); } };
+$('#load-slot').onclick = () => openSlots('load'); $('#save-slot').onclick = () => openSlots('save');
+$('#close-slots').onclick = () => { $('#save-slots').close(); input.clear(); };
+$('#movie').onclick = () => { if (mediaPaused) { $('#movie').play().then(() => { mediaPaused = false; status(); }).catch(e => status(e.message)); } else skipVideo(); };
+function skipVideo() { const resolve = movieResolve; movieResolve = null; input.clear(); resolve?.(); $('#movie').pause(); }
+async function playVideo(video) {
+  mediaPaused=false; status(); showMode('video'); const element = $('#movie'); element.src = assetURL(video.url); element.volume = settings.masterVolume * settings.videoVolume;
+  try { await new Promise((resolve, reject) => {
+    movieResolve = resolve; element.onended = resolve;
+    element.onerror = () => reject(new Error(`Video playback failed: ${video.source}`));
+    element.play().catch(error => { if (movieResolve === resolve) reject(error); });
+  }); } finally {
+    movieResolve = null; mediaPaused=false; element.pause(); element.onended = null; element.onerror = null; element.removeAttribute('src'); element.load();
+  }
+}
+async function start() {
+  if (mode !== 'gate' || bootStarted) return;
+  bootStarted = true;
+  try {
+    status(); $('#begin').disabled = true; await audio.unlock(); manifest = await loadJSON('manifest.json'); await inventory.load(manifest);
+    transitionOverlay ||= await createNativeTransitionMaskOverlay({container:$('#game')});
+    campaign = new NativeCampaign(store, await loadJSON('progression.json'));
+    mapView ||= new WorldMapView($('#world-map'), campaign.metadata, { select: index => { campaign.selectLevel(index); mapView.show(campaign.mapState()); }, start: startSelectedLevel, menu: pause });
+    await mapView.load(manifest.fontGlyphs);
+    creditsMetadata = await loadJSON('credits.json');
+    creditsView ||= new CreditsView($('#credits'), { advance: () => credits?.next(sceneTicks) });
+    await creditsView.load(manifest.fontGlyphs);
+    startupUI ||= await loadJSON('startup-ui.json');
+    if(!originalFont){
+      originalFont=new OriginalFont(manifest.fontGlyphs);await originalFont.load();
+      mainMenuView=new OriginalMenu($('#menu .menu-items'),[...document.querySelectorAll('[data-menu]')],startupUI.main,originalFont,creditsMetadata);
+      difficultyView=new OriginalMenu($('#difficulty'),[...document.querySelectorAll('[data-difficulty]')],startupUI.difficulty,originalFont,creditsMetadata);
+      loadingView=new OriginalLoading($('#loading-art'),originalFont,startupUI);
+    }
+    refreshSaveButtons();
+    $('#scene-list').replaceChildren(...manifest.scenes.map(s => new Option(s.id, s.id)));
+    // Static 0x44c1e0 and isolated native capture establish X-Ray then Tate.
+    await playSplash();
+    for (const video of manifest.videos) await playVideo(video);
+    await playIntro();
+  } catch (e) { bootStarted = false; showMode('gate'); $('#begin').disabled = false; status(e.message); }
+}
+async function playSplash(){
+  const image=$('#splash img'),timing=startupUI.splash;
+  image.src=assetURL(timing.image);await image.decode();image.style.opacity='0';showMode('splash');
+  const total=timing.fadeInTicks+timing.holdTicks+timing.fadeOutTicks;
+  await new Promise(resolve=>{
+    let elapsed=0,previous=null;
+    function draw(now){
+      // Hidden documents retain the splash, instead of advancing invisibly.
+      if(previous!==null&&!document.hidden)elapsed+=Math.min(now-previous,100);
+      previous=now;const tick=Math.floor(elapsed*timing.ticksPerSecond/1000);
+      image.style.opacity=String(splashOpacity(tick,timing));
+      if(tick>=total){resolve();return;}requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  });
+}
+$('#begin').onclick = start;
+async function loadScene(id, nextMode, difficultyMask = 2, {filmContinuation=false}={}) {
+  loading?.abort(); loading = new AbortController(); const signal = loading.signal;
+  clock.pause(); audio.pause(); audio.sceneReset(); lastAudioFrameMilliseconds=null; input.clear(); $('#loading').hidden = false; $('#loading-text').textContent = startupUI.loading.text;
+  $('#inventory-hud').hidden = true; transitionPresentation.clear(); renderTransitionPresentation();
+  $('#menu').hidden = true; $('#pause').hidden = true; $('#movie').hidden = true; $('#world-map').hidden = true;
+  $('#loading').classList.toggle('film-cut',filmContinuation);
+  $('#loading').setAttribute('aria-hidden',String(filmContinuation));
+  const loadingArtwork=filmContinuation?Promise.resolve():loadingView.show(id,manifest);
+  const old = scene; scene = null; player = null; hero = null; pickups = null; lifecycle = null; checkpointGraphic = null; followCamera = null; pendingTransition = null; combat = heroShadow = gloveGraphic = null; old?.dispose();
+  const candidate = new OriginalScene(renderer, manifest,{gloveSmokeState,enemyHistory,attachSounds:sounds=>audio.attachSounds(sounds)});
+  candidate.deferInitialEvents=nextMode==='playing';
+  try {
+    await loadingArtwork;
+    if(signal.aborted)return;
+    await candidate.load(id, signal, { difficulty: difficultyMask });
+    await audio.prepare([...(await candidate.soundURLs()), ...manifest.audio.filter(a => /\/engine\/(?:wybuch|xpld)\.wav$/.test(a.source)).map(a=>a.url), ...(id === 'menu' ? manifest.audio.filter(a => a.source.endsWith('/engine/mnu_entr.wav')).map(a => a.url) : [])], signal);
+    if (signal.aborted) { candidate.dispose(); return; }
+    scene = candidate; sceneTime = 0; sceneTicks = 0; $('#level-name').textContent = id.toUpperCase();
+    $('#scene-details').textContent = `${candidate.data.meshes.length} mesh groups, ${candidate.data.proxies.length} objects, ${candidate.data.enemies.length} enemy records. ${candidate.missingModels.length} unresolved model loads.`;
+    const trackNumber = +candidate.props.sound_track;
+    const music = manifest.music?.find?.(m => m.track === trackNumber || m.id === trackNumber) || manifest.audio?.find?.(a => a.source.endsWith(`/${trackNumber}.adp`));
+    if(!filmContinuation)audio.playMusic(music?.url).catch(e => status(`Music: ${e.message}`));
+    if(nextMode!=='playing'&&!id.startsWith('movie')){transitionPresentation.open(sceneTicks);transitionPresentation.advance(sceneTicks);}
+    showMode(nextMode); resize(); renderTransitionPresentation(); clock.resume();
+    audio.resume().catch(e => status(`Audio: ${e.message}`));
+    $('#loading').hidden = true;
+    if (candidate.missingModels.length) status(`${candidate.missingModels.length} model references need conversion or mapping.`); else status();
+    return candidate;
+  } catch (e) {
+    candidate.dispose(); if (!signal.aborted) { bootStarted = false; $('#loading').hidden = true; showMode('gate'); $('#begin').disabled = false; status(e.message); }
+  }
+}
+function refreshSaveButtons() {
+  const slots = campaign?.slots() || [];
+  $('[data-menu="continue"]').disabled = !slots[0]?.valid;
+  $('[data-menu="load"]').disabled = !slots.slice(1).some(s => s.valid);
+}
+async function mainMenu() {
+  try { if (campaign?.active) campaign.backToMap(); if (campaign?.state) campaign.flushCurrent(); }
+  catch (e) { status(e.message); return; }
+  if (await loadScene('menu', 'menu')) { refreshSaveButtons(); $('[data-menu="continue"]').disabled ? $('[data-menu="new"]').focus() : $('[data-menu="continue"]').focus(); }
+}
+async function openWorldMap() {
+  loading?.abort(); clock.pause(); audio.pause(); audio.sceneReset(); lastAudioFrameMilliseconds=null; scene?.dispose(); scene = null; player = hero = pickups = lifecycle = followCamera = checkpointGraphic = null;
+  pendingTransition = null; combat = heroShadow = gloveGraphic = null; transitionPresentation.clear(); renderTransitionPresentation(); $('#loading').hidden = true; status();
+  mapView.show(campaign.mapState()); showMode('worldmap');
+  audio.playMusic(manifest.audio.find(a => a.source.toLowerCase().endsWith('/101.adp'))?.url).catch(e => status(e.message));
+  audio.resume().catch(e => status(e.message));
+  $('[data-map="start"]').focus();
+}
+async function startSelectedLevel() {
+  try { campaign.flushCurrent(); await loadEntry(campaign.enterLevel()); } catch (e) { status(e.message); }
+}
+function openSlots(action) {
+  $('#slot-title').textContent = action === 'save' ? 'SAVE GAME' : 'LOAD GAME';
+  $('#slot-list').replaceChildren(...campaign.slots().slice(1).map(slot => {
+    const b = document.createElement('button');
+    b.textContent = slot.exists ? `KAO${slot.slot}.SAV` : 'EMPTY SLOT';
+    b.setAttribute('aria-label', `Slot ${slot.slot}: ${b.textContent}`);
+    b.disabled = action === 'load' && !slot.exists;
+    b.onclick = async () => {
+      try {
+        if (action === 'save') {
+          campaign.saveSlot(slot.slot, { overwrite: true }); refreshSaveButtons(); $('#save-slots').close(); input.clear(); resume();
+        } else { campaign.loadSlot(slot.slot); $('#save-slots').close(); await openWorldMap(); }
+      } catch (e) { status(e.message); }
+    }; return b;
+  }));
+  $('#save-slots').showModal(); input.clear();
+}
+async function finishFilm() {
+  try { if (filmKind === 'outro') { campaign.finishOutro(); await openWorldMap(); } else await mainMenu(); }
+  catch (e) { status(e.message); }
+}
+async function playIntro(index = 0, kind = 'intro') {
+  filmKind = kind;
+  cutIndex = index;
+  if (!manifest[kind]?.[index]) return finishFilm();
+  const loaded = await loadScene(manifest[kind][index].scene, 'intro', 2, {filmContinuation:index>0});
+  if (loaded && scene === loaded) {
+    loaded.referenceFov = manifest[kind][index].valueRaw; resize();
+    const opening=nativeFilmOpening(kind,index);
+    if(opening){transitionPresentation.open(sceneTicks,opening);transitionPresentation.advance(sceneTicks);renderTransitionPresentation();}
+  }
+}
+async function newGame(skill) {
+  difficulty = skill; $('#difficulty').close();
+  const difficultyMask = { easy: 1, normal: 2, hard: 4 }[skill];
+  try { await loadEntry(campaign.newGame(difficultyMask)); refreshSaveButtons(); } catch (e) { status(e.message); }
+}
+async function loadEntry(entry,{returnInput}={}) {
+  const difficultyMask = entry.difficulty;
+  const loaded = await loadScene(entry.sceneId, 'playing', difficultyMask);
+  if (!loaded || scene !== loaded) return;
+  const signal = loading.signal;
+  let initialized = false;
+  clock.pause(); audio.pause(); $('#loading').hidden = false; $('#loading-text').textContent = 'Loading Kao…';
+  try {
+    const { NativePlayer } = await import('./game/player.js');
+    const { TriangleWorld } = await import('./game/collision.js');
+    const model = await loaded.model('charact/denis.win/output.bin', signal);
+    const definition = await loadText('text/charact/denis.win/anim3.def', signal);
+    if (signal.aborted || scene !== loaded) return;
+    hero = model; loaded.scene.add(model.mesh); loaded.lightModel(model);
+    loaded.worldOwner(model.mesh,{kind:'hero',sourceIndex:1});
+    const p = loaded.data.spawn.position;
+    player = new NativePlayer(model.data, definition, { position: { x: p[0], y: p[1], z: p[2] }, yawUnits: loaded.data.spawn.rotationRaw[1], gloves: 1, coordinateZ: -1, cameraFollow: loaded.props['cma.follow'] !== '0', random:loaded.events.random, isIdleBlocked:()=>!!followCamera?.lookTicks||!!player?.idleVerticalBlocked });
+    Object.assign(player, entry.inventory);
+    inventory.resetLevel();player.onDamage=tick=>inventory.damage(tick);
+    loaded.playerLeave=player.leave;
+    loaded.playerBonePresentation=player.bonePresentation=new NativePlayerBonePresentation(player,model.data);
+    loaded.playerIdleVisuals=await createPlayerIdleVisuals(loaded,player,{signal});
+    loaded.deathAngelVisuals=await createDeathAngelVisuals(loaded,player,{signal});
+    player.deathAngel=loaded.deathAngelVisuals.controller;
+    loaded.playerAccessoryVisuals=await createPlayerAccessoryVisuals(loaded,player,hero,{signal});
+    loaded.playerHurtVisuals=createPlayerHurtVisuals(loaded,player,hero);
+    loaded.playerEffects = new NativePlayerEffects(player, { difficulty: difficultyMask });
+    loaded.fallRecovery=new NativeFallRecovery(player,{objects:()=>[...loaded.objectStates.records.values()].flatMap(state=>{const bounds=loaded.objectBounds(state);return bounds?[{id:state.id,...bounds}]:[];}),
+      sea:loaded.sea});
+    loaded.playerFallVoice=new NativePlayerFallVoice(player,{sounds:loaded.sounds,sea:loaded.sea});
+    loaded.playerActionAudio=new NativePlayerActionAudio(player,{sounds:loaded.sounds});
+    player.world = loaded.collisionWorld || new TriangleWorld(loaded.data.collisions, 256, { objectStates: loaded.objectStates });
+    loaded.playerWaterEffects=new NativePlayerWaterEffects(player,{random:loaded.events.random,sea:loaded.fallRecovery.sea,
+      floorAt:(position,options)=>player.world.floorAt(position,options),spawn:record=>loaded.events.particleManager(record.classId).spawnEmitter(record),sounds:loaded.sounds});
+    loaded.updateCollisionWorld(player.world);
+    const world = player.world;
+    loaded.vehicleVisuals=await createVehicleRuntime(loaded,player,{signal});
+    loaded.vehicleEffectEmitters=new NativeVehicleEffectEmitters(loaded.vehicles,{
+      spawn:record=>loaded.events.particleManager(record.classId).spawnEmitter(record),
+      update:(id,record,classId)=>loaded.events.particleManager(classId).updateEmitter(id,record),
+      remove:(id,classId,immediate)=>loaded.events.particleManager(classId).remove(id,immediate),
+      getObjectState:record=>loaded.objectStates.get(record.sourceOffset),
+      sampleEmitter:(record,index,motion,frame)=>nativeVehicleEmitterVertices(record,index,motion,frame,{coordinateZ:-1,motion:loaded.vehicles.active===record?loaded.vehicles.motion:undefined}),
+    });
+    loaded.playerContacts=new NativePlayerContacts(player,{objects:loaded.objectStates,pushables:loaded.pushables,vehicles:loaded.vehicles,activate:(id,options)=>loaded.objectStates.activate(id,options),hurt:(amount,options)=>loaded.playerEffects.hurt(amount,options)});
+    loaded.playerLedge=new NativePlayerLedge(player,{world,objects:loaded.objectStates});
+    loaded.playerSliding=new NativePlayerSliding(player);
+    loaded.playerEffectEmitters=new NativePlayerEffectEmitters(player,{difficulty:difficultyMask,
+      spawn:record=>loaded.events.particleManager(record.classId).spawnEmitter(record),
+      remove:(id,classId,immediate)=>loaded.events.particleManager(classId).remove(id,immediate)});
+    loaded.enemies.floorAt = (position, actor) => world.floorAt(position, { above: actor.enemyType === 1 ? 0 : 16 })?.y;
+    Object.assign(loaded.enemies,nativeEnemyGeometry(world,player));
+    const sphereBlocked=(position,radius) => {const p=new THREE.Vector3(position.x,position.y,position.z);return world.nearby(p,radius,{objectMask:1}).some(item=>nativeSphereIntersectsPolygon(item,p,radius));};
+    loaded.projectiles=loaded.events.particleScheduler.register('projectiles',new NativeProjectiles({blocked:sphereBlocked,sounds:loaded.sounds,getTick:()=>Math.max(0,loaded.events.particleScheduler.lastSimulation),spawnEffect:effect=>loaded.events.spawnEffect(effect)}));
+    loaded.bossVisuals=await createBossVisuals(loaded,{signal});
+    loaded.bosses = new NativeBosses(loaded.enemies, player, { difficulty: difficultyMask,
+      spawnEffect:effect=>loaded.events.spawnEffect(effect),sparkParticles:loaded.events.sparkParticles,stunParticles:loaded.events.stunParticles,bossParticles:loaded.events.bossParticles,rainParticles:loaded.events.weather,shieldParticles:loaded.events.shieldParticles,particleRenderPool:loaded.events.particleScheduler.renderPool,
+      bossRainFloorAt:(position,options)=>world.floorAt(position,options),
+      cameraPosition: () => followCamera ? followCamera.fromNative(followCamera.smooth) : null,
+      floorAt: position => world.floorAt(position, { above: 0, objectMask: 0 })?.y,
+      fallFloorAt: position => world.floorAt(position, { above: 0, objectMask: 1 })?.y,
+      beamFloorAt: position => world.floorAt(position, { above: 0, objectMask: 0 })?.y,
+      onExit: target => loaded.events.requests.push({ kind: 'next', target }),
+      sharedRandom: loaded.events.random, electricityCollision: true, projectileCollision: true,
+      shootBlocked: sphereBlocked,
+      playAnimatedObject: (name,motion,frame) => { const actor=loaded.proxyActors.get(name); if(!actor)throw new Error(`Original animated object not found: ${name}`); actor.animation.set(actor.data.motions[motion].name);actor.frame=frame;actor.playing=true;actor.complete=false; },
+      particleLive: name=>loaded.events.particleLive(name),
+      particleActive: name => loaded.events.particles.active(name), enableParticle: name => loaded.events.particles.on(name),
+      playObject: (name, track, frame) => { const object = loaded.events.moving.get(name); if (!object) throw new Error(`Original moving object not found: ${name}`); object.motion.setTrack(track,frame); object.motion.playing=true; },
+      enableZone: name => { const zone=loaded.events.zones.get(name); if(!zone)throw new Error(`Original zone not found: ${name}`); zone.enabled=true; },
+    });
+    combat = new NativeCombat(player, loaded.enemies, { coordinateZ: -1, gloveParticles:loaded.events.gloveSmoke,
+      onBossAttack: actor => loaded.bosses.attack(actor),
+      projectileBlocked: (position, radius) => world.sphereBlocked(position, radius),
+      onWorldAttack: () => {
+        for (const object of findWorldMeleeTargets(player, [...loaded.objectStates.records.values()], { getBounds: o => loaded.objectBounds(o),extraRadius:player.attackExplodeRange })) { if(!(object.runtimeFlags&1)) loaded.objectStates.activate(object,{flags:0x200,tick:sceneTicks-1}); object.heroHit = true; }
+        const point = [player.position.x, player.position.y + 64, player.position.z];
+        for (const zone of loaded.events.zones.values()) if (zone.enabled && point.every((v,i) => v >= zone.min[i] && v <= zone.max[i])) zone.heroHit = true;
+      },
+    });
+    followCamera = new NativeCamera(player, loaded.props, { coordinateZ: -1, authoredState:loaded.data.authoredCamera, paths:loaded.data.scripts.cmapaths, zones: loaded.data.zones, intersectSegment: (from,to,options) => nativeSegmentIntersection(player.world,from,to,options), isSafe: (candidate, target, radius) => player.world.cameraSafe(candidate, target, radius, player.position) });
+    pickups = new NativePickups(player, loaded.data.bonuses, { difficulty: difficultyMask, cameraFollow: loaded.props['cma.follow'] !== '0', random: loaded.events.random, sounds:loaded.sounds, popups:loaded.events.pickupPopups, onCheckpointPlaced:position=>loaded.reflections.placeCheckpoint(position), spawnEffect:effect=>loaded.events.spawnEffect(effect) });
+    if (entry.itemCount && entry.itemCount !== pickups.items.length) throw new Error('Saved item count differs from this scene.');
+    loaded.followCamera=followCamera;loaded.pickups=pickups;loaded.playerAgain=entry.collectedWords.some(word=>word!==0);loaded.events.player=player;
+    checkpointGraphic = await loaded.model('bonus/3-active/output.bin', signal);
+    gloveGraphic = await loaded.model('charact/denis.win/glove/output.bin', signal);
+    loaded.worldOwner(gloveGraphic.mesh,{kind:'glove',sourceIndex:0});
+    loaded.worldOwner(checkpointGraphic.mesh,{kind:'pickup',sourceIndex:loaded.data.bonuses.length});
+    gloveGraphic.mesh.visible = false; loaded.scene.add(gloveGraphic.mesh); loaded.lightModel(gloveGraphic);
+    const samples = new Set([...PICKUP_SAMPLES, 'engine/flaga', 'engine/rekawica', 'engine/glove', 'engine/iskry', 'engine/cwirki', 'engine/babelki', 'engine/brodzeni', 'engine/appear', 'engine/punch', 'engine/enter', 'engine/korek', 'engine/xplode', 'engine/porazeni', 'engine/lotnia', 'engine/engine', 'engine/crock', 'engine/splash', 'engine/snowbl', 'engine/skuterk', 'engine/snowbord', 'engine/snowb1', 'engine/snowbj', 'engine/snowbs', 'engine/silnik', 'engine/otwsilnk', 'charact/100ton', 'charact/100tonz', 'charact/capatack', ...(model.data.soundEvents || []).map(s => s.sample), ...(loaded.deathAngelVisuals.object.data.soundEvents || []).map(s=>s.sample)]);
+    samples.add('engine/fall');
+    samples.add('engine/push');samples.add('engine/impact');
+    await audio.prepare([...samples].map(s => loaded.sounds.assets.get(s)?.url).filter(Boolean), signal);
+    checkpointGraphic.mesh.scale.setScalar(.5); checkpointGraphic.mesh.visible = false; loaded.scene.add(checkpointGraphic.mesh);loaded.lightModel(checkpointGraphic);
+    loaded.reflections.bindPlayer(player,hero,checkpointGraphic);
+    loaded.shadows = await createNativeShadows(path => loaded.texture(path), manifest.shadowTextures);
+    loaded.scene.add(loaded.shadows.object); heroShadow = loaded.shadows.hero();
+    loaded.bonusVisuals.attachShadows(loaded.shadows, player.world, { random: loaded.events.random });
+    lifecycle = new NativeLifecycle(player, pickups, { sceneId: loaded.id, menuEnabled:loaded.props['menu.enable']==='1', presentation:transitionPresentation,
+      captureWorld: () => ({ sceneTicks, events: loaded.events.capture({mode:'native-world'}), camera: followCamera.snapshot(), enemies: loaded.enemies.snapshot(), characterParticles:loaded.characterParticles.capture(), bosses: loaded.bosses.snapshot(), combat: combat.snapshot(), vehicles:loaded.vehicles.snapshot(), ledge:loaded.playerLedge.snapshot(), sliding:loaded.playerSliding.snapshot(), pushables: loaded.pushables.capture(), shadows: loaded.bonusVisuals.captureShadows() }),
+      startWorld:()=>{loaded.events.restart();loaded.updateCollisionWorld(player.world);},
+      restoreWorld: (snapshot,{reset=false}={}) => {
+        if(reset)inventory.resetLevel();
+        sceneTicks=snapshot.sceneTicks;sceneTime=sceneTicks/125;
+        const restoreObjects=()=>{
+          loaded.pushables.restore(snapshot.pushables);
+          if(snapshot.vehicles)loaded.vehicles.restore(snapshot.vehicles);
+          if(snapshot.ledge)loaded.playerLedge.restore(snapshot.ledge);
+          if(snapshot.sliding)loaded.playerSliding.restore(snapshot.sliding);
+          loaded.vehicleVisuals.update();loaded.updateCollisionWorld(player.world);
+        };
+        if(reset)restoreObjects();
+        loaded.events.restore(snapshot.events,sceneTicks,{reset});
+        if(!reset)restoreObjects();
+        followCamera.restore(snapshot.camera);loaded.enemies.restore(snapshot.enemies,{mode:'native-world',reset});loaded.bosses.restore(snapshot.bosses,{mode:'native-world',reset});
+        if(reset)loaded.characterParticles.resetNative();else if(snapshot.characterParticles)loaded.characterParticles.restore(snapshot.characterParticles,{nativeWorld:true});
+        combat.restore(snapshot.combat);loaded.bonusVisuals.restoreShadows(snapshot.shadows);
+      },
+    });
+    loaded.enemies.initialize(player);lifecycle.captureInitial();loaded.events.start();loaded.updateCollisionWorld(player.world);
+    if (entry.restore) restoreLevelArchive(entry.restore, entry);
+    else{
+      //Both state1 and state12 silently save the initialized world at0.
+      //This automatic retry archive neither spends nor displays a flag.
+      lifecycle.captureInitialArchive();
+      Object.assign(player,entry.inventory);
+      pickups.applyCollectedState(entry.collectedWords,{levelEntry:entry.levelEntry});
+      player.nextCheckpointTick=sceneTicks+125;
+      if(entry.kind==='bonus'){
+        if(!Number.isFinite(entry.entryHealth))throw new Error('Bonus entry health is missing');
+        player.health=entry.entryHealth;
+      }
+    }
+    const openingTick=sceneTicks;
+    if(entry.restore){
+      //44aad0 state13 explicitly dispatches the restored tick before clearing
+      //its request guard or refreshing input. It does not run another audio mix.
+      if(!Number.isFinite(entry.returnHealth))throw new Error('Bonus return health is missing');
+      const state=returnInput??{held:new Set(),pressed:new Set(),released:new Set()};
+      pendingTransition={kind:'return',start:openingTick,due:openingTick};
+      sceneTicks++;sceneTime=sceneTicks/125;
+      try{dispatchSceneTick(openingTick,state,{returning:true});}
+      finally{pendingTransition=null;}
+      loaded.returnDispatch={tick:openingTick,nextTick:sceneTicks,playerTick:player.tick,phase:player.capturePhase(),particleTick:loaded.events.particleScheduler.lastSimulation,healthDuringDispatch:player.health,returnedHealth:entry.returnHealth};
+      player.health=entry.returnHealth;
+    }
+    // The first visible frame can precede the next simulation tick.
+    inventory.enter(player,openingTick);
+    transitionPresentation.open(openingTick);transitionPresentation.advance(openingTick);
+    if(!entry.restore){
+      //44aad0 opens before the general tick0 bootstrap. Authored portal
+      //requests during this update may replace that opening with a close.
+      const healthDuringDispatch=player.health;
+      sceneTicks++;sceneTime=sceneTicks/125;
+      dispatchSceneTick(openingTick,{held:new Set(input.held),pressed:new Set(),released:new Set()},{initializing:true});
+      loaded.boundaryRenderTick=openingTick;
+      loaded.entryDispatch={kind:entry.kind,tick:openingTick,nextTick:sceneTicks,playerTick:player.tick,phase:player.capturePhase(),particleTick:loaded.events.particleScheduler.lastSimulation,nextCheckpointTick:player.nextCheckpointTick,healthDuringDispatch,healthAfterDispatch:player.health};
+    }
+    renderTransitionPresentation();
+    hero.mesh.position.set(player.position.x,player.position.y,player.position.z);hero.mesh.rotation.y=-player.rotationRadians;
+    followCamera.compose(player);loaded.camera.position.set(followCamera.position.x,followCamera.position.y,followCamera.position.z);
+    const initialRotation=followCamera.rotation;loaded.camera.rotation.set(initialRotation.x,initialRotation.y,initialRotation.z,initialRotation.order);
+    initialized = true;
+    $('#hud').classList.toggle('boss-hud',mode==='playing'&&Boolean(nativeBossHud(loaded.bosses)));
+    status();
+  } catch (e) { if (!signal.aborted) { player = null; priorMode='inspect'; showMode('paused'); status(`Gameplay initialization failed: ${e.message}`); } }
+  finally { if (!signal.aborted && scene === loaded) { $('#loading').hidden = true; if(initialized&&mode==='playing'){clock.resume();audio.resume().catch(e=>status(e.message));} } }
+}
+function captureLevelArchive() {
+  return structuredClone({player:captureNativePlayerArchive(player),
+    pickups:{items:pickups.items,freezeTicks:pickups.freezeTicks,checkpoint:pickups.checkpoint},
+    initial:lifecycle.initial,world:lifecycle.captureWorld(),sceneId:scene.id});
+}
+function restoreLevelArchive(archive,entry) {
+  lifecycle.initial=structuredClone(archive.initial);lifecycle.restoreWorld(archive.world);
+  restoreNativePlayerArchive(player,archive.player);player.tick=sceneTicks;
+  Object.assign(player,entry.inventory);
+  Object.assign(pickups,{items:structuredClone(archive.pickups.items),freezeTicks:archive.pickups.freezeTicks,checkpoint:structuredClone(archive.pickups.checkpoint)});
+  pickups.applyCollectedState(entry.collectedWords,{levelEntry:false});
+  lifecycle.suspension.loaded(sceneTicks);
+}
+async function completeTransition(transition,state) {
+  const returnInput={held:new Set(state?.held??[]),pressed:new Set(),released:new Set()};
+  clock.pause(); audio.pause(); input.clear();
+  try {
+    const snapshot={player,pickups,vehicleTicks:scene.vehicles?.timer};
+    const next=transition.kind==='bonus'?campaign.beginBonus(transition.target,snapshot,captureLevelArchive()):campaign.finishScene(snapshot);
+    if(next.kind==='map')await openWorldMap();
+    else if(next.kind==='outro')await playIntro(0,'outro');
+    else await loadEntry(next,{returnInput});
+  } catch(e) { pendingTransition=null;transitionPresentation.clear();renderTransitionPresentation();pause();status(e.message); }
+}
+for (const b of document.querySelectorAll('[data-difficulty]')) b.onclick = () => newGame(b.dataset.difficulty);
+$('#cancel-difficulty').onclick = () => $('#difficulty').close();
+for (const b of document.querySelectorAll('[data-menu]')) b.onclick = () => {
+  switch (b.dataset.menu) {
+    case 'new': input.clear(); $('#difficulty').showModal(); $('[data-difficulty="normal"]').focus(); break;
+    case 'options': openOptions(); break;
+    case 'continue': try { campaign.loadSlot(0); openWorldMap(); } catch (e) { status(e.message); } break;
+    case 'load': openSlots('load'); break;
+    case 'credits': credits = new NativeCredits(creditsMetadata, sceneTicks); showMode('credits'); $('#view').focus({ preventScroll: true }); break;
+  }
+};
+$('#close-message').onclick = () => $('#message').close();
+function openOptions() {
+  cancelBindingCapture();
+  input.clear(); const form = $('#settings-form');
+  for (const key of Object.keys(DEFAULT_SETTINGS)) if (form.elements[key]) form.elements[key].value = settings[key];
+  bindings(); $('#storage-error').textContent = storageProblem; $('#options').showModal(); resize();
+}
+for (const [value, name] of Object.entries(RESOLUTIONS)) $('#resolution').add(new Option(name, value));
+function cancelBindingCapture() { if(captureAction) { captureAction=null; bindings(); } }
+$('#pause-settings').onclick = openOptions; $('#close-options').onclick = () => { cancelBindingCapture(); $('#options').close(); input.clear(); };
+for(const dialog of document.querySelectorAll('dialog')) {
+  for(const event of ['cancel','close']) dialog.addEventListener(event,()=>{ if(dialog.id==='options')cancelBindingCapture(); input.clear(); });
+}
+$('#settings-form').oninput = e => {
+  const { name, value, type } = e.target; if (!name) return;
+  settings[name] = type === 'range' ? Number(value) : value;
+  audio.volumes(settings); $('#movie').volume = settings.masterVolume * settings.videoVolume; resize();
+};
+$('#settings-form').onsubmit = e => {
+  e.preventDefault();
+  try { if (!store) throw new Error(storageProblem); settings = store.saveSettings(settings); storageProblem = ''; $('#storage-error').textContent = ''; cancelBindingCapture(); $('#options').close(); input.clear(); showMode(mode); }
+  catch (error) { storageProblem = error.message; $('#storage-error').textContent = error.message; }
+};
+function bindings() {
+  const root = $('#bindings'); root.replaceChildren();
+  for (const [action, info] of Object.entries(ACTIONS)) {
+    const row = document.createElement('div'); row.className = 'binding';
+    const label = document.createElement('span'); label.textContent = info.label;
+    const button = document.createElement('button'); button.type = 'button'; button.textContent = captureAction===action ? 'Press a key…' : (settings.bindings[action] || info.keys).join(' / ');
+    button.onclick = () => { captureAction = action; bindings(); };
+    const pad = document.createElement('small'); pad.textContent = `Controller: ${info.pad}`;
+    row.append(label, button, pad); root.append(row);
+    if(captureAction===action)button.focus();
+  }
+}
+$('#restore-bindings').onclick = () => { cancelBindingCapture(); settings.bindings = {}; for (const [a, d] of Object.entries(ACTIONS)) input.bindings[a] = [...d.keys]; bindings(); };
+$('#inspection-button').onclick = () => { $('#inspection').hidden = !$('#inspection').hidden; };
+$('#load-scene').onclick = () => { if (manifest) loadScene($('#scene-list').value, 'inspect'); };
+$('#replay-intro').onclick = () => { if (manifest) playIntro(); };
+$('#fullscreen').onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : $('#game').requestFullscreen()).catch(e => status(e.message)); };
+let drag = null;
+$('#view').addEventListener('pointerdown', e => { if (mode === 'inspect') { $('#view').setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY }; } });
+$('#view').addEventListener('pointerup', () => { drag = null; });
+$('#view').addEventListener('pointercancel', () => { drag = null; });
+$('#view').addEventListener('pointermove', e => {
+  if (!drag || !scene || mode !== 'inspect') return;
+  const offset = scene.camera.position.clone().sub(scene.focus), sphere = new THREE.Spherical().setFromVector3(offset);
+  sphere.theta -= (e.clientX - drag.x) * .006; sphere.phi = Math.max(.03, Math.min(Math.PI - .03, sphere.phi + (e.clientY - drag.y) * .006));
+  scene.camera.position.copy(scene.focus).add(new THREE.Vector3().setFromSpherical(sphere)); scene.camera.lookAt(scene.focus);
+  drag = { x: e.clientX, y: e.clientY };
+});
+$('#view').addEventListener('wheel', e => { if (mode !== 'inspect' || !scene) return; e.preventDefault(); scene.camera.position.sub(scene.focus).multiplyScalar(Math.exp(e.deltaY * .001)).add(scene.focus); }, { passive: false });
+
+function menuInput(actions) {
+  const dialog = document.querySelector('dialog[open]');
+  // A modal owns Pause/Back too; it must not resume gameplay behind the dialog.
+  if(dialog && actions.pressed.has('pause')) { cancelBindingCapture(); dialog.close(); input.clear(); return true; }
+  if (!dialog && mode === 'credits') {
+    if (actions.pressed.has('checkpoint') || actions.pressed.has('jump')) credits.next(sceneTicks);
+    if (actions.pressed.has('pause')) credits.escape(sceneTicks);
+    return;
+  }
+  if (!dialog && mode === 'worldmap') {
+    for (const [action,direction] of [['forward','up'],['backward','down'],['turnLeft','left'],['turnRight','right']]) if(actions.pressed.has(action))campaign.select(direction);
+    mapView.show(campaign.mapState());
+    if(actions.pressed.has('checkpoint')||actions.pressed.has('jump'))startSelectedLevel();
+    return;
+  }
+  const container = dialog || (mode === 'menu' ? $('#menu') : mode === 'paused' ? $('#pause') : mode === 'gate' ? $('#gate') : null);
+  if (!container) return;
+  const pressed = actions.pressed;
+  const gamepadConfirm = [...input.sources].some(([k,held]) => k.startsWith('pad:') && held.has('jump')) && pressed.has('jump');
+  const result=navigateMenuControls(container,actions,{activeElement:document.activeElement,confirm:pressed.has('checkpoint')||gamepadConfirm});
+  if(result.activated)input.clear();
+  return Boolean(dialog);
+}
+function currentSoundListener(){
+  return nativeSoundListener(player,{playerEnabled:scene?.props['denis.enable']??true,cameraPosition:scene?.camera.position.toArray()??[0,0,0],cameraYawUnits:followCamera?.angles[1]??Math.round((scene?.camera.rotation.y??0)*32768/Math.PI)});
+}
+function acceptSceneRequests(tick){
+  for(const request of scene.events.requests.splice(0)){
+    const transition=queueNativeSceneTransition(request,tick,{pending:pendingTransition,bonusArchive:campaign?.active?.archive});
+    if(transition){
+      if(pendingTransition?.kind==='checkpoint')pickups.cancelCheckpoint();
+      if(pendingTransition?.kind==='retry')lifecycle.cancelRetry();
+      pendingTransition=transition;player.leave.begin(31,scene.events.particles.records);transitionPresentation.close(tick);
+    }
+  }
+}
+function renderTransitionPresentation(){
+  const frame=transitionPresentation.frame;
+  $('#fade').hidden=frame.fade.alpha===0;
+  $('#fade').style.background=`#${(frame.fade.color&0xffffff).toString(16).padStart(6,'0')}`;
+  $('#fade').style.opacity=frame.fade.alpha/255;
+  transitionOverlay?.update(frame,{projection:nativeProjection(scene?.referenceFov??0)});
+}
+function dispatchSceneTick(tick,state,{returning=false,initializing=false}={}){
+  scene.boundaryRenderTick=null;
+  const gameplay=mode==='playing'||returning||initializing;
+  const suspended=lifecycle?.suspension.active(tick,{movieActive:mode==='intro'})??false;
+  scene.events.particleScheduler.updateSimulation(tick,player,scene.enemies,{suspended,visible:item=>scene.events.particleVisibility.visible(item)});
+  scene.events.stunParticles.afterSimulationBatch(tick,player,{gameplay});
+  scene.events.gloveSmoke.afterSimulationBatch(tick,player);
+  if(!suspended)scene.vehicles?.stepCountdown(tick);
+  scene.events.update(tick, player,{suspended});
+  //4485b0 runs scripted vNext/vBonus before the current46a7b0 player tick.
+  if(gameplay&&player)acceptSceneRequests(tick);
+  scene.sounds.update(tick);
+  for (const [name, actor] of scene.proxyActors) scene.sounds.animation(`a_${name}`, actor.data, { source: actor.animation.name, sourceFrame: actor.frame, position: actor.mesh.position, disabled: !actor.mesh.visible }, tick);
+  if (mode === 'intro') for (const [index, actor] of scene.cutActors.entries()) scene.sounds.animation(`film:${index}`, actor.data, { source: actor.animation.name, sourceFrame: Math.min(actor.animation.motion.frameCount - 1, tick / 8), position: actor.mesh.position }, tick);
+  if (gameplay && player) {
+    if(!suspended){scene.vehicles?.stepInactive?.(tick);scene.vehicleEffectEmitters?.update(tick);}scene.vehicleVisuals?.update();
+    scene.updateCollisionWorld(player.world);
+    combat.beginTick();
+    pickups.beginTick({tick,held:state.held,sceneId:scene.id,zones:[...scene.events.zones.values()]});
+    player.update(state, { move: (from, to, p, context) => {
+      const result = player.world.move(from, to, p, {...context,beforeFloorTail:(position,surface)=>{
+        //45f4b0 surface damage precedes4689f0 water effects and423820 spheres.
+        scene.playerEffects.applySurface({...surface,position});
+        //45f4b0 boards a supporting ride before the same tick's vehicle
+        //displacement. The player callback owns that dispatcher boundary.
+        surface.floorVehicleCandidate=scene.vehicleVisuals.floorCandidate(surface);
+        context.beforeFloorTail?.(position,surface);
+      },afterFloor:(position,surface)=>{
+        context.afterFloor?.(position,surface);
+        //466de0 follows floor/water/sliding displacement and precedes body
+        //contacts. Same-tick boarding already ran it before the ride obstacle.
+        if(!p.actionAudio?.pushProcessed)scene.playerContacts.beforeMove(position);
+      }});
+      scene.fallRecovery.update({position:result.floorProbePosition,floorFound:Number.isFinite(result.floorHeight),noGravity:context.noGravity});
+      const contact=scene.playerContacts.process(result.contacts,{position:to,grounded:result.grounded,tick:p.tick});
+      //The last body callback wins; attach after committing this collision
+      //position and before the same local wrap's vehicle controls/animation.
+      result.vehicleCandidate=contact.vehicleCandidate;
+      scene.playerContacts.afterMove(result.position);return result;
+    },beforeInput:()=>{
+      combat.consumeAttacks(player.events);
+      pickups.collectQuarter({inVehicle:!!scene.vehicles?.active});
+    },afterInput:()=>{
+      if(pickups.admitCheckpoint({transitioning:!!pendingTransition,inVehicle:!!scene.vehicles?.active,groundNormalY:player.groundNormalY}))pendingTransition={kind:'checkpoint',start:tick};
+    } });
+    scene.reflections.snapshotPlayer();
+    if (player.grounded) scene.objectStates.markHeroStand(player.groundObject);
+    scene.playerEffects.applyRecentObjects([...scene.objectStates.records.values()].filter(o=>o.activatedTick>=0&&o.damage).map(o=>({...o,bounds:scene.objectBounds(o)})).filter(o=>o.bounds),{tick});
+    combat.finishTick();
+    const combatEffects=[...combat.events,...scene.enemies.events.splice(0)]; scene.events.electricity.consume(combatEffects,player); scene.bossVisuals.consume(combatEffects);
+    for (const event of combatEffects) if (event.sound) scene.sounds.play(event.sound.replace('_','/'), tick, { position: Object.hasOwn(event,'soundPosition')?event.soundPosition:event.actor?.position });
+    scene.sounds.pickupEvents(pickups.finishTick());
+    scene.sounds.animation('hero', hero.data, { source: player.sourceAnimation, sourceFrame: player.sourceFrame, target: player.animation, targetFrame: player.targetFrame, blendFrames: player.blendFrames, position: player.position, disabled:player.deathAngel?.visualState.heroAlpha===0 }, tick);
+    player.deathAngel?.scheduleSound(tick);
+    followCamera.update(state, player);
+    //4485b0 arms state7 after camera work; AI and attachments still finish
+    //this dying tick before44aad0 consumes the request outside the dispatcher.
+    for(const event of lifecycle.update({transitionBlocked:!!pendingTransition||suspended,tick,deferRetry:true})){
+      if(event.type==='retry-pending')pendingTransition={kind:'retry',start:tick};
+    }
+    if(!suspended){scene.enemies.update(player, { tick: player.tick - 1, freezeTicks: pickups.stepEnemyFreeze(), culling: Number(scene.props['fog.enable'] || 0) !== 0, farClip: Number(scene.props['fog.max'] ?? 2048) });scene.characterParticles.update(tick);}
+    const enemyEffects=scene.enemies.events.splice(0); scene.events.electricity.consume(enemyEffects,player); scene.bossVisuals.consume(enemyEffects);
+    scene.projectiles.events.length=0;scene.projectiles.consume(enemyEffects);
+    for (const event of enemyEffects) if (event.sound) scene.sounds.play(event.sound.replace('_','/'), tick, { position: Object.hasOwn(event,'soundPosition')?event.soundPosition:event.actor?.position });
+    scene.bonusVisuals.stepShadows(tick, pickups.items);
+    scene.playerEffects.events.length = 0;
+    if(!suspended)for (const actor of scene.enemies.actors) {
+      const v = actor.visualState;
+      if (v) scene.sounds.animation(`enemy:${actor.index}`, actor.model, { source: v.source, sourceFrame: v.sourceFrame, target: v.target, targetFrame: v.targetFrame, blendFrames: actor.blendFrames, position: actor.position, disabled: !(actor.flags & 1) || !!(actor.flags & 32) }, tick);
+    }
+    hero.mesh.position.set(player.position.x, player.position.y, player.position.z); const ride=scene.vehicles.visualState;hero.mesh.rotation.set(ride?-(ride.pitchUnits&~7)*Math.PI/32768:0,-player.rotationRadians,((ride?ride.rollUnits:scene.playerSliding.rollUnits)&~7)*Math.PI/32768,'ZYX');
+    hero.mesh.visible = followCamera.lookTicks < 29;
+    if (hero.animation.name !== player.animation) hero.animation.set(player.animation);
+    scene.focus.copy(hero.mesh.position).add(new THREE.Vector3(0, 70, 0));
+    const pose = followCamera.position, rotation = followCamera.rotation;
+    scene.camera.position.set(pose.x, pose.y, pose.z); scene.camera.rotation.set(rotation.x, rotation.y, rotation.z, rotation.order);
+    acceptSceneRequests(tick);
+    if(pendingTransition?.kind==='retry'){
+      pendingTransition=null; //The outer controller clears7 before world reset.
+      for(const event of lifecycle.commitRetry()){
+        if(event.type==='respawn'){
+          //State7 renders restored T without a player/world update unless T=0.
+          //Discard old catch-up time and keep held device actions for the fresh
+          //input refresh. The draw latch lives until the next real player call.
+          clock.reset();pendingTransition=null;
+          sceneTicks=event.nextTick;sceneTime=sceneTicks/125;
+          if(event.bootstrap)dispatchSceneTick(event.renderTick,{held:new Set(state?.held??[]),pressed:new Set(),released:new Set()});
+          else player.tick=event.nextTick;
+          scene.boundaryRenderTick=event.renderTick;
+          scene.retryDispatch={tick:event.renderTick,nextTick:sceneTicks,playerTick:player.tick,bootstrap:event.bootstrap,phase:player.capturePhase(),retainedDraw:!!player.retryPresentation,particleTick:scene.events.particleScheduler.lastSimulation};
+          inventory.enter(player,event.renderTick);
+          followCamera.compose(player);scene.camera.position.set(followCamera.position.x,followCamera.position.y,followCamera.position.z);
+          const rotation=followCamera.rotation;scene.camera.rotation.set(rotation.x,rotation.y,rotation.z,rotation.order);
+          return; //The old simulation tail is complete; render the restored world.
+        }
+        if(event.type==='game-over'){
+          clock.pause();try {campaign.gameOver();mainMenu().then(()=>message('GAME OVER','There are no lives remaining.'));}catch(e){status(e.message);}return;
+        }
+      }
+      return;
+    }
+    if(pendingTransition&&pendingTransition.kind!=='checkpoint'&&!returning){
+      if(tick>=pendingTransition.due){completeTransition(pendingTransition,state);return;}
+    }
+  }
+  if(!suspended&&(mode==='menu'||mode==='credits')){
+    scene.enemies.update(disabledPlayerContext,{tick,playerEnabled:false,culling:Number(scene.props['fog.enable']||0)!==0,farClip:Number(scene.props['fog.max']??2048)});
+    scene.characterParticles.update(tick);
+    for(const actor of scene.enemies.actors){const v=actor.visualState;if(v)scene.sounds.animation(`enemy:${actor.index}`,actor.model,{source:v.source,sourceFrame:v.sourceFrame,target:v.target,targetFrame:v.targetFrame,blendFrames:actor.blendFrames,position:actor.position,disabled:!(actor.flags&1)||!!(actor.flags&32)},tick);}
+  }
+  scene?.events.particleScheduler.updateRender(tick,player,scene?.enemies,{suspended,visible:item=>scene.events.particleVisibility.visible(item)});
+  if(scene&&(!suspended||(tick&3)===3)){
+    let view;
+    if(gameplay&&followCamera)view=nativeParticleViewMatrix(followCamera.position,followCamera.angles,-1);
+    else{
+      scene.applyCamera(mode==='intro'?(tick+1)/8:0);scene.camera.updateMatrixWorld(true);
+      view=nativeParticleViewFromPreparedMatrix(scene.camera.matrixWorldInverse);
+    }
+    if(!suspended)scene.stepCharacterFade(view);
+    if((tick&3)===3){
+      const planes=adaptedParticlePlanes(nativeParticlePlanes(nativeProjection(scene.referenceFov).angle),scene.camera.aspect);
+      scene.events.refreshParticleVisibility(view,{planes,farClip:scene.camera.far});
+    }
+  }
+  scene?.bossVisuals?.updateNativeTicks(tick);scene?.shieldParticleVisuals?.updateNativeTicks(tick);
+  if(gameplay&&player)inventory.update(player,tick);
+  //Lifecycle normally sampled this tick already. The idempotent boundary
+  //also presents any transition accepted from a later producer this tick.
+  transitionPresentation.advance(tick);
+}
+let lastAudioFrameMilliseconds=null;
+function frame(milliseconds) {
+  requestAnimationFrame(frame);
+  let audioElapsed=lastAudioFrameMilliseconds===null?0:Math.max(0,milliseconds-lastAudioFrameMilliseconds);lastAudioFrameMilliseconds=milliseconds;
+  mainMenuView?.draw(); difficultyView?.draw();
+  input.gamepads(navigator.getGamepads?.(), settings.deadzone);
+  if (mode !== 'playing' || document.querySelector('dialog[open]')) {
+    const state = input.consume(), modalHandled=menuInput(state);
+    if (!modalHandled && state.pressed.has('pause') && mode !== 'credits') { if (mode === 'paused') resume(); else pause(); }
+  }
+  //Keyboard menu input can resume or change scenes inside this callback.
+  //Those transitions discard both the saved origin and this local interval.
+  if(lastAudioFrameMilliseconds===null)audioElapsed=0;
+  if(mode==='worldmap'||(mode==='paused'&&priorMode==='worldmap'))mapView?.draw(milliseconds);
+  if (!scene || ['gate', 'video', 'paused'].includes(mode) || $('#loading').hidden === false || (document.querySelector('dialog[open]')&&mode!=='menu')) {
+    clock.reset();
+    if(!scene&&mode==='worldmap'&&audio.context?.state==='running'){
+      if(audioElapsed>clock.maxGapSeconds*1000){pause();status('Paused after a rendering interruption. Continue when ready.');}
+      else audio.tickIdle(audioElapsed);
+    }
+    audio.presentNative().catch(e=>status(`Sound: ${e.message}`));return;
+  }
+  const result = clock.frame(milliseconds / 1000, dt => {
+      const state = mode === 'playing' ? input.consume() : null;
+    if (state?.pressed.has('pause')) { pause(); return; }
+    //44b345 checks the film tail before4485b0. At remaining0 it requests
+    //the next shot and skips the old shot's ordinary update entirely.
+    const tick=sceneTicks;
+    if(mode==='intro'){
+      const film=nativeFilmTransition(tick,{frameCount:scene.data.camera?.tracks?.[0]?.frameCount,index:cutIndex,count:manifest[filmKind].length,cameraEnabled:Number(scene.props['cma.file'])!==0});
+      if(film.nextScene){playIntro(cutIndex+1,filmKind);return;}
+      if(film.closeMask)transitionPresentation.close(tick,film.closeMask);
+    }
+    //44bdd0 mixes before its physics batch. Normalize to one measured8ms
+    //step per logical tick so catch-up/display rate cannot alter admission.
+    audio.tickNative(currentSoundListener(),8);
+    //44b381 consumes state4 at the next global-quarter boundary, before this
+    //tick's physics. Clear the request before archiving the current whole world.
+    if(pendingTransition?.kind==='checkpoint'&&pickups.checkpointDue(tick)){
+      const admissionTick=pendingTransition.start,countBefore=player.checkpoints;
+      pendingTransition=null;
+      scene.sounds.pickupEvents(pickups.commitCheckpoint({tick,captureCheckpoint:()=>lifecycle.captureCheckpoint()}));
+      scene.checkpointDispatch={admissionTick,tick,playerTick:player.tick,archiveTick:pickups.checkpoint.world.tick,archiveSceneTick:pickups.checkpoint.world.world.sceneTicks,position:{...pickups.checkpoint.world.position},countBefore,countAfter:player.checkpoints,cooldown:player.nextCheckpointTick};
+    }
+    sceneTicks++;
+    sceneTime = sceneTicks / 125;
+    dispatchSceneTick(tick,state);
+  });
+  if (!scene) return;
+  if (result.interrupted) { pause(); status('Paused after a rendering interruption. Continue when ready.'); return; }
+  const renderTick=scene.boundaryRenderTick??sceneTicks;
+  if (mode === 'intro') {
+    // 0045d030 and0042a370 use eight8ms ticks for film actors and camera.
+    const f = sceneTicks / 8; scene.applyCamera(f);
+    for (const anim of scene.cutAnimations) anim.interpolated(Math.min(anim.motion.frameCount - 1, f));
+  } else if (mode === 'menu' || mode === 'credits') {
+    // All501 camera keys in the shipped menu are identical.
+    scene.applyCamera(0);
+    scene.renderEnemies();
+    if (mode === 'credits') {
+      const view = credits.update(sceneTicks); creditsView.draw(view);
+      for (const event of credits.takeEvents()) if (event.type === 'transition') scene.sounds.play('engine/mnu_entr', event.tick);
+      const items = $('#menu .menu-items'); items.hidden = !!view.page;
+      items.style.transformOrigin = '50% 68.75%'; items.style.transform = `scaleY(${view.phase})`;
+      if (view.done) { credits = null; showMode('menu'); $('[data-menu="credits"]').focus(); }
+    }
+  } else if (mode === 'playing' && player && hero) {
+    const visual = player.visualState;
+    hero.animation.blend(visual.source, visual.sourceFrame, visual.target, visual.targetFrame, visual.blend);
+    applyPlayerBonePresentation(hero,player,scene.playerBonePresentation);
+    hero.mesh.scale.setScalar(player.leave.renderScale);
+    const retained=player.retryPresentation;
+    if(retained){
+      hero.mesh.position.set(retained.position.x,retained.position.y,retained.position.z);
+      hero.mesh.rotation.set(-(retained.pitchUnits&~7)*Math.PI/32768,-retained.yawUnits*Math.PI/32768,(retained.rollUnits&~7)*Math.PI/32768,'ZYX');
+    }else hero.mesh.position.set(
+      THREE.MathUtils.lerp(player.previousPosition.x, player.position.x, result.alpha),
+      THREE.MathUtils.lerp(player.previousPosition.y, player.position.y, result.alpha),
+      THREE.MathUtils.lerp(player.previousPosition.z, player.position.z, result.alpha));
+    const deathPresentation=scene.deathAngelVisuals?.update(hero.mesh,{heroVisible:followCamera.lookTicks<29});
+    scene.playerAccessoryVisuals?.update();
+    scene.playerHurtVisuals?.update();
+    scene.playerIdleVisuals?.update(hero.mesh);
+    scene.renderEnemies();scene.vehicleVisuals?.update();
+    heroShadow?.update({ position: hero.mesh.position.toArray(), plane: player.world.floorAt(player.position)?.plane, visible: hero.mesh.visible&&deathPresentation?.heroShadowVisible!==false });
+    if (gloveGraphic) {
+      const projectile = combat.projectile;
+      gloveGraphic.mesh.visible = !!projectile?.renderPosition;
+      if (projectile?.renderPosition) {
+        const p = projectile.renderPosition, r = projectile.rotation;
+        gloveGraphic.mesh.position.set(p.x, p.y, p.z);
+        if (r) gloveGraphic.mesh.rotation.set(r.x, r.y, r.z, r.order);
+        gloveGraphic.mesh.scale.setScalar(projectile.scale);
+        gloveGraphic.animation.interpolated(projectile.animationFrame);
+      }
+    }
+  }
+  scene.textureAnimations?.updateNativeTicks(renderTick);
+  scene.proceduralTextures?.updateNativeTicks(renderTick);
+  scene.sky?.updateNativeTicks(renderTick);
+  scene.seaVisuals?.updateNativeTicks(renderTick);
+  scene.bonusVisuals?.updateNativeTicks(renderTick, pickups?.items);
+  if (checkpointGraphic) {
+    checkpointGraphic.mesh.visible = !!pickups?.checkpointGraphic;
+    if(pickups?.checkpointGraphic)checkpointGraphic.mesh.position.fromArray(pickups.checkpointGraphic.position);
+    checkpointGraphic.animation.apply(nativeBonusModelFrame(renderTick,checkpointGraphic.data.motions[0].frameCount).sourceFrame);
+  }
+  inventory.draw(mode === 'playing' ? player : null, renderTick, scene.id, scene.vehicles, scene.bosses);
+  //Presentation consumes fixed-tick mixer decisions without another mix pass.
+  audio.presentNative().catch(e => status(`Sound: ${e.message}`));
+  scene.render();
+  renderTransitionPresentation();
+}
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: true, alpha: false, stencil:true });
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setClearColor(0x000000); resize();
+  renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); pause(); status('Graphics context lost. Reload the page to restore rendering.'); });
+  for (const [a, codes] of Object.entries(settings.bindings)) if (ACTIONS[a]) input.bindings[a] = codes;
+  audio.volumes(settings); requestAnimationFrame(frame);
+} catch (e) { $('#begin').disabled = true; status(`WebGL could not start: ${e.message}`); }

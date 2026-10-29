@@ -1,0 +1,5 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 1000b680 FUN_1000b680
+1000b680	57	PUSH EDI
+1000b681	8b7c2408	MOV EDI,dword ptr [ESP + 0x8]
+1000b685	eb6a	JMP 0x1000b6f1

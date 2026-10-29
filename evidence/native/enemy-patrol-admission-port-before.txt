@@ -1,0 +1,135 @@
+✖ 44 original patrol cases preserve query phase, cooldown, reversal, pose and float query arguments (1.886658ms)
+✖ 12 consecutive original patrol calls preserve the two-call reset grace and blocked early return (0.400077ms)
+✖ all eight original reset boundaries begin with direction1 and blocked timer2 (0.905954ms)
+✖ normal and flying actor kernels pass all four original caller phases to patrol (1.173472ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.449386
+
+✖ failing tests:
+
+test at tests/enemy-patrol-admission.test.js:24:1
+✖ 44 original patrol cases preserve query phase, cooldown, reversal, pose and float query arguments (1.886658ms)
+  AssertionError [ERR_ASSERTION]: blocked0-sub0-query0-collision1-state1 query
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        extent: [
+          8,
+          8,
+  ...
+        position: [
+  +       -72.75747874751687,
+  -       -72.75747680664062,
+          -224,
+  +       426.86134471185505
+  -       426.8613586425781
+        ],
+        return: 0
+      }
+    ]
+  
+      at checkStep (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/enemy-patrol-admission.test.js:22:48)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/enemy-patrol-admission.test.js:26:32)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { position: [Array], extent: [Array], gravity: 1, return: 0 } ],
+    expected: [ { position: [Array], extent: [Array], gravity: 1, return: 0 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/enemy-patrol-admission.test.js:28:1
+✖ 12 consecutive original patrol calls preserve the two-call reset grace and blocked early return (0.400077ms)
+  AssertionError [ERR_ASSERTION]: 0:tick1
+  + actual - expected
+  
+    {
+  +   pathBlockedTicks: 300,
+  +   pathDirection: -1,
+  -   pathBlockedTicks: 0,
+  -   pathDirection: 1,
+      pathFraction: 0.017499998211860657,
+      pathIndex: 0,
+      position: [
+  +     -72.72393798828125,
+  -     -72.72622680664062,
+        -269,
+  +     426.8761901855469
+  -     426.8749694824219
+      ],
+      yawDegrees: -118,
+  +   yawIndex: 5552
+  -   yawIndex: 5506
+    }
+  
+      at checkStep (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/enemy-patrol-admission.test.js:22:10)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/enemy-patrol-admission.test.js:32:38)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { position: [ -72.72393798828125, -269, 426.8761901855469 ], yawDegrees: -118, yawIndex: 5552, pathIndex: 0, pathFraction: 0.017499998211860657, pathDirection: -1, pathBlockedTicks: 300 },
+    expected: { position: [ -72.72622680664062, -269, 426.8749694824219 ], yawDegrees: -118, yawIndex: 5506, pathIndex: 0, pathFraction: 0.017499998211860657, pathDirection: 1, pathBlockedTicks: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/enemy-patrol-admission.test.js:41:1
+✖ all eight original reset boundaries begin with direction1 and blocked timer2 (0.905954ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at enemies.stepActor (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/enemy-patrol-admission.test.js:48:114)
+      at NativeEnemies.initialize (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/src/game/enemies.js:214:37)
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/enemy-patrol-admission.test.js:50:13)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/enemy-patrol-admission.test.js:54:1
+✖ normal and flying actor kernels pass all four original caller phases to patrol (1.173472ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/enemy-patrol-admission.test.js:59:72)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

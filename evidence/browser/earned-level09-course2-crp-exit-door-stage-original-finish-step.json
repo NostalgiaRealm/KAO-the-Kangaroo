@@ -1,0 +1,147 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-course2-original-finish.json",
+  "section": "original-finish",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-exit-door-stage-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "exit-door-stage",
+        "tools/routes/level09-course2-original-finish.json",
+        "original-finish"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-exit-door-stage-original-finish-model.log"
+    }
+  ],
+  "exit-door-stage": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 25994,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 25994,
+      "state": {
+        "x": 5570.00390625,
+        "y": 2872.9169921875,
+        "z": -3828.662841796875,
+        "yawUnits": 40424,
+        "animation": "stop",
+        "frame": 9.75,
+        "health": 20,
+        "coins": 444,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-exit-door-stage-original-finish-CRP2wjzP.json",
+    "result": {
+      "ok": false,
+      "stopReason": "scene transition request",
+      "minimumHealth": 20,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 3798.6419278071317,
+      "end": {
+        "tag": "end",
+        "tick": 26129,
+        "position": {
+          "x": 5578.7607421875,
+          "y": 2872.910400390625,
+          "z": -3968.555419921875
+        },
+        "yaw": 33368,
+        "animation": "run",
+        "sourceAnimation": "run",
+        "sourceFrame": 8,
+        "targetFrame": 9,
+        "phase": {
+          "phase": 3,
+          "drawPhase": 2,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 43604,
+        "health": 20,
+        "coins": 444,
+        "lives": 3,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 17,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 201,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 803,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "SNOWMAN0",
+          "state": 1,
+          "position": {
+            "x": 3188.888916015625,
+            "y": 2102.13134765625,
+            "z": -869.151611328125
+          },
+          "distance": 3913.7950015624906
+        }
+      }
+    }
+  },
+  "result": "Prediction rejected; actual pause unchanged"
+}

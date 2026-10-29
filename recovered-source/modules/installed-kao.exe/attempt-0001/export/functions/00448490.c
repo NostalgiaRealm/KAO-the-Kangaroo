@@ -1,0 +1,14 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 00448490 FUN_00448490
+ * Signature and identifiers may be inferred. Body: 00448490-0044849f
+ * Decompiler message: 
+ */
+
+void FUN_00448490(void)
+
+{
+  thunk_FUN_004a4e00();
+  DAT_00557d3c = 0;
+  return;
+}
+

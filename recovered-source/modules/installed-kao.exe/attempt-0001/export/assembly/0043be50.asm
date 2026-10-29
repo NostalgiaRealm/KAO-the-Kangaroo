@@ -1,0 +1,20 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0043be50 FUN_0043be50
+0043be50	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+0043be54	8b4c240c	MOV ECX,dword ptr [ESP + 0xc]
+0043be58	8b542414	MOV EDX,dword ptr [ESP + 0x14]
+0043be5c	8d0480	LEA EAX,[EAX + EAX*0x4]
+0043be5f	8d0480	LEA EAX,[EAX + EAX*0x4]
+0043be62	c1e004	SHL EAX,0x4
+0043be65	05f8b25200	ADD EAX,0x52b2f8
+0043be6a	894858	MOV dword ptr [EAX + 0x58],ECX
+0043be6d	8b4c2408	MOV ECX,dword ptr [ESP + 0x8]
+0043be71	89505c	MOV dword ptr [EAX + 0x5c],EDX
+0043be74	8b542410	MOV EDX,dword ptr [ESP + 0x10]
+0043be78	894860	MOV dword ptr [EAX + 0x60],ECX
+0043be7b	8b4c2418	MOV ECX,dword ptr [ESP + 0x18]
+0043be7f	895064	MOV dword ptr [EAX + 0x64],EDX
+0043be82	8b54241c	MOV EDX,dword ptr [ESP + 0x1c]
+0043be86	894868	MOV dword ptr [EAX + 0x68],ECX
+0043be89	89506c	MOV dword ptr [EAX + 0x6c],EDX
+0043be8c	c3	RET

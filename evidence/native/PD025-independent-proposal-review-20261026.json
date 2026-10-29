@@ -1,0 +1,662 @@
+{
+  "schema": 1,
+  "createdUtc": "2026-10-26T17:56:51.301726+00:00",
+  "status": "Prospective source-conformance review closed with no material blocker; not implementation or pixel validation.",
+  "reviewer": "audio_completion, independent of proposal author campaign_route and consumer inventory author campaign_reference",
+  "proposal": {
+    "path": "evidence/native/PD025-proxy-display-proposal-20261026.json",
+    "sha256": "d3b746bc970f9052e885cf563510abb89a527ae3ee99f9ae1209c24119eb32dc",
+    "inputEntriesVerified": 83
+  },
+  "decision": {
+    "narrowProducerChangeJustified": true,
+    "basis": "Original ordinary proxy display consumes a canonical Float32 world buffer before the separate view/projection function. Current production local geometry and fused model-view path have different staging. The existing independently source-bound world kernel can supply that original input boundary without replacing unrelated local consumers or GPU projection.",
+    "implementationNotYetReviewed": true,
+    "parentRegistrationAndAuthorizationStillRequired": true
+  },
+  "execution": {
+    "readOnlySourceAndEvidence": true,
+    "hashVerification": true,
+    "storedArrayComparison": true,
+    "originalInstructionByteComparison": true,
+    "productEdits": false,
+    "probeReruns": false,
+    "tests": false,
+    "builds": false,
+    "browser": false,
+    "Wine": false,
+    "campaign": false
+  },
+  "integrity": {
+    "nestedReceipts": [
+      {
+        "path": "evidence/native/proxy-display-producer-comparison-20261026.json",
+        "inputEntriesVerified": 22
+      },
+      {
+        "path": "evidence/native/proxy-display-consumer-source-review-20261026.json",
+        "inputEntriesVerified": 53
+      },
+      {
+        "path": "evidence/native/proxy-display-consumer-constraints-20261026.json",
+        "inputEntriesVerified": 43
+      },
+      {
+        "path": "evidence/native/proxy-pose-arithmetic-original-20261026.json",
+        "inputEntriesVerified": 22
+      }
+    ],
+    "originalFunctions": [
+      {
+        "function": "004a8310",
+        "instructions": 144,
+        "bytes": 526
+      },
+      {
+        "function": "004a9f30",
+        "instructions": 287,
+        "bytes": 899
+      },
+      {
+        "function": "004aa480",
+        "instructions": 279,
+        "bytes": 823
+      },
+      {
+        "function": "004ac6e0",
+        "instructions": 414,
+        "bytes": 1303
+      },
+      {
+        "function": "004ad5c0",
+        "instructions": 72,
+        "bytes": 229
+      },
+      {
+        "function": "00415ad0",
+        "instructions": 4,
+        "bytes": 12
+      },
+      {
+        "function": "00411d70",
+        "instructions": 652,
+        "bytes": 2029
+      },
+      {
+        "function": "00494f00",
+        "instructions": 140,
+        "bytes": 432
+      }
+    ],
+    "totalInstructions": 1992,
+    "totalBytes": 6253,
+    "beforeSourceCopiesEqualCurrent": 12,
+    "cases": [
+      {
+        "scene": "level.03",
+        "name": "tasciag1",
+        "sourceOffset": 575816,
+        "frame": 0,
+        "quarter": 0,
+        "sourceVertices": 96,
+        "storedDiagnosticRecalculated": {
+          "differentComponents": 45,
+          "maxAbsolute": 0.00048828125
+        },
+        "canonicalDifferenceReportedByRetainedRun": 0,
+        "sourceFlags": "0x11000f"
+      },
+      {
+        "scene": "level.03",
+        "name": "tasciag1",
+        "sourceOffset": 575816,
+        "frame": 0,
+        "quarter": 1,
+        "sourceVertices": 96,
+        "storedDiagnosticRecalculated": {
+          "differentComponents": 35,
+          "maxAbsolute": 0.00048828125
+        },
+        "canonicalDifferenceReportedByRetainedRun": 0,
+        "sourceFlags": "0x11000f"
+      },
+      {
+        "scene": "level.08",
+        "name": "kladka_1",
+        "sourceOffset": 283006,
+        "frame": 0,
+        "quarter": 0,
+        "sourceVertices": 20,
+        "storedDiagnosticRecalculated": {
+          "differentComponents": 28,
+          "maxAbsolute": 0.0001220703125
+        },
+        "canonicalDifferenceReportedByRetainedRun": 0,
+        "sourceFlags": "0x11000f"
+      },
+      {
+        "scene": "level.08",
+        "name": "kladka_1",
+        "sourceOffset": 283006,
+        "frame": 0,
+        "quarter": 1,
+        "sourceVertices": 20,
+        "storedDiagnosticRecalculated": {
+          "differentComponents": 15,
+          "maxAbsolute": 0.0001220703125
+        },
+        "canonicalDifferenceReportedByRetainedRun": 0,
+        "sourceFlags": "0x11000f"
+      }
+    ]
+  },
+  "sourceFindings": [
+    "In004aa480 ESI is loaded from the owner argument;004aa4f5..004aa4f8 pushes1 thenESI and calls[ESI+0x20]. The batch004a9f30 equivalent is004a9fcd..004a9fd0. Both then branch on signed owner+0x6c explosion activation before testing flags.",
+    "004aa02d and004aa555 bytesf6463410 test bit0x10 at owner+0x34. This is not owner+0x58, which is a face count in004ac6e0. The saved source-review receipt never specified the wrong offset, and the sealed proposal correctly states+0x34; no evidence correction is necessary.",
+    "For negative explosion tick and clear bit0x10,004aa085/004aa5ad pass output+0x3c, world+0x38, view0057d728 and count+0x44 through verifiedILT00402932 to00494f00. Model+0x18 is then used for drawing; the other pass reuses the projected records.",
+    "004ad5c0 installs004ac6e0. For nonvehicle owners its world binding via415ad0 and4136d0/413360 occurs before the param2-dependent plane refresh. Thus retained argument0 world results apply to this portion of argument1 ordinary rendering; the original projected routine itself was not executed in these retained captures.",
+    "Both selected authored assets have flags0x11000f and initialization scripts selecting motion0. These establish eligible supplied content, not original live camera visibility or the observed time of a draw.",
+    "The four retained232-vertex samples cover Level3tasciag1 andLevel8kladka_1 frame0 quarters0/1 only. Stored CPU materialization differences recalculate exactly and prepared native arrays match the retained original world results. Canonical helper equality is cited from the preserved diagnostic, not rerun here."
+  ],
+  "consumerConstraintsAccepted": [
+    "Keep position attributes, ModelAnimation vertices, immutable source mesh placement and all CPU consumers unchanged. Use a separate display-owned canonical buffer and cache independent of collision/audio refresh.",
+    "Actual submitted draw identity and current owner eligibility must be positive. Vehicle/deform/active explosion states, unsupported features, missing data, clones, reflections and generic borrowed material/attribute draws must fall back; cloned attributes and material flags alone cannot establish eligibility.",
+    "Bind after primary/repeated draw material preparation. Preserve prior hooks and cache identity through material copies. Ensure project_vertex and all injected fog/additive/clipping depth consumers see the selected mvPosition before their calculation; a late gl_Position override is insufficient.",
+    "Use current selected integer source/target keys and actual display quarter without advancing simulation. Preserve pause, restore, geometry replacement, eligibility loss/reentry and disposal semantics; no stale canonical data may remain active.",
+    "Limit to the supported ordinary Basic path. Generic envMap/worldpos/normal/skinning/morph/instancing/shadow/transmission features are not certified and need explicit fallback.",
+    "A focused post-implementation WebGL check must demonstrate per-draw eligibility, nonidentity owner transform applied once, camera projection and hook composition; this proposal seal does not substitute for that check."
+  ],
+  "counterevidenceAndLimits": [
+    "The measured local-plus-owner Float32 materialization is not the actual Three fused model-view GPU output. CPU residuals do not establish differing screen coordinates or pixels; they may have no visible effect.",
+    "No original camera state,494f00 execution, near-plane clipping, viewport rounding, rasterization or live original draw was measured. A camera/projection rewrite is unsupported by this evidence and is excluded.",
+    "Local lighting/bounds/explosion inputs retain separate arithmetic and are explicitly unchanged. This producer proposal does not certify their correspondence.",
+    "Unmarked/generic or unsupported draws should retain the existing path. No whole-game audiovisual or all-pose parity conclusion follows."
+  ],
+  "files": [
+    {
+      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tools/native/review_proxy_pose_arithmetic.py",
+      "sha256": "c7f4b5b645b391c0558250b92145da2fffdf06e45cd4f4362eccc905e0b9201d",
+      "bytes": 6582
+    },
+    {
+      "path": "docs/intentional-differences.md",
+      "sha256": "9779dc1ae43b3ea5c1a4822e368917725ccab60c0d7c9ca3ad61e6b4cd9fe1d1",
+      "bytes": 18952
+    },
+    {
+      "path": "docs/native-proxy-world-pose-precision.md",
+      "sha256": "17a864e50a74952df808667248415daca9c7543bc628b75c836c167a00ad5625",
+      "bytes": 6751
+    },
+    {
+      "path": "evidence/native/PD016-independent-final-review-20261026.json",
+      "sha256": "5184991c91d4ab2feaf1686ee73a6a6c66c1471203dbeb832fa01589d47af6d2",
+      "bytes": 11445
+    },
+    {
+      "path": "evidence/native/PD016-validation-handoff-20261026.json",
+      "sha256": "99d2e60e47d3f9c91e1096c50c06523c165b0c0f32070ca83c13f7ec7f541932",
+      "bytes": 7214
+    },
+    {
+      "path": "evidence/native/PD025-proxy-display-proposal-20261026.json",
+      "sha256": "d3b746bc970f9052e885cf563510abb89a527ae3ee99f9ae1209c24119eb32dc",
+      "bytes": 13805
+    },
+    {
+      "path": "evidence/native/proxy-display-consumer-constraints-20261026.json",
+      "sha256": "795ba0da9eddfc56ee122e28721dabdfd5a2c96cdb9499c5ea0eeedb17768f12",
+      "bytes": 29223
+    },
+    {
+      "path": "evidence/native/proxy-display-consumer-source-review-20261026.json",
+      "sha256": "4abeb09514a2371c24f58077655d3e6904d7fa901cf2e21079e506dd226dcdef",
+      "bytes": 12647
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674",
+      "bytes": 8025
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc",
+      "bytes": 5990
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/model-draw.js",
+      "sha256": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+      "bytes": 8970
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/model-lighting.js",
+      "sha256": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+      "bytes": 6717
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/native-keyed-texture.js",
+      "sha256": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0",
+      "bytes": 3008
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/native-texture.js",
+      "sha256": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c",
+      "bytes": 1182
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/projection.js",
+      "sha256": "c1bda56597b99fdee367956fa476eb2ffa80bb25271d9806c719b2f658e3afb8",
+      "bytes": 1722
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/proxy-animation.js",
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d",
+      "bytes": 737
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/proxy-transform.js",
+      "sha256": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843",
+      "bytes": 632
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/proxy-world-pose.js",
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493",
+      "bytes": 3081
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/scene-events.js",
+      "sha256": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829",
+      "bytes": 35528
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-before-20261026/src/scene.js",
+      "sha256": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f",
+      "bytes": 36702
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-comparison-20261026.json",
+      "sha256": "b751c1f363f2380a1b6d223753f2ca0ddf2d665e14f68e9556d1726430501b24",
+      "bytes": 75815
+    },
+    {
+      "path": "evidence/native/proxy-display-producer-proposal-20261026.md",
+      "sha256": "d3790faa7604e97da77732205c9a6eb9f7bd5d707a3618f86eacd5170c8fc43c",
+      "bytes": 9601
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-original-20261026.json",
+      "sha256": "d5f1058f1917431820c2fa9517a53dc3551c1eb2dee91ba1d1c1fa47ab621db3",
+      "bytes": 313215
+    },
+    {
+      "path": "evidence/reference/native-sine-table.bin",
+      "sha256": "9b7e3d537cafbc7e5e13d1484e337bcd9395f797c9069363d311e854f1ba3703",
+      "bytes": 40960
+    },
+    {
+      "path": "kao-port-prompt.txt",
+      "sha256": "7293cbb3f55735821a5b458059a5879ca3d5b66f96a1f816e7f2c6348ef3c01f",
+      "bytes": 17350
+    },
+    {
+      "path": "node_modules/three/package.json",
+      "sha256": "f9c474a27c920b9435353a6235968f4453436bee0444fac7e5fd289c8fa463de",
+      "bytes": 3672
+    },
+    {
+      "path": "node_modules/three/src/renderers/WebGLRenderer.js",
+      "sha256": "9e8740aad691246b31b3704014e8f3bbd38a8e7bf4b1b4d23868541b023cc63a",
+      "bytes": 111481
+    },
+    {
+      "path": "node_modules/three/src/renderers/shaders/ShaderChunk/project_vertex.glsl.js",
+      "sha256": "74632caa5cc4a9812b1bb423aac7574748e648613c18898c6bf57d26b85600d3",
+      "bytes": 312
+    },
+    {
+      "path": "node_modules/three/src/renderers/shaders/ShaderChunk/worldpos_vertex.glsl.js",
+      "sha256": "d291ca05988f57312c060b33fa271472b3756b6a6b737934f5a04f882bf4f17f",
+      "bytes": 439
+    },
+    {
+      "path": "node_modules/three/src/renderers/shaders/ShaderLib/meshbasic.glsl.js",
+      "sha256": "da0944dc1e73d0d77a5cde9b93f7d1bdc5c1e825e28e8c582ab1f06692992495",
+      "bytes": 2720
+    },
+    {
+      "path": "node_modules/three/src/renderers/webgl/WebGLUniforms.js",
+      "sha256": "a1910ebdedfb7903b8d6155515ffb414add03108c222de95868eee790bef2317",
+      "bytes": 21518
+    },
+    {
+      "path": "public/assets/models/objects/obr_klad.53/output.bin.json",
+      "sha256": "5683101b83c7bf6b418bbdc0a8269e56b2a380bd40ea99c776a8175854677d65",
+      "bytes": 65244
+    },
+    {
+      "path": "public/assets/models/objects/obr_klad.snw/output.bin.json",
+      "sha256": "ceb316fcc1ebaf06c562faa623b28f611577d84bba51cdd39a3dc019ed5ddc2d",
+      "bytes": 65263
+    },
+    {
+      "path": "public/assets/models/objects/tasciag/output.bin.json",
+      "sha256": "eca60140cc821f49b0c7040146f75946823f5c776c8ae4aa3198e21c75ee0f30",
+      "bytes": 84416
+    },
+    {
+      "path": "public/assets/scenes/bonus.16.json",
+      "sha256": "b764397c2e14d66a294ef0b57c2a8d92febce1e882721ed9327bf0582dae433f",
+      "bytes": 400827
+    },
+    {
+      "path": "public/assets/scenes/level.03.json",
+      "sha256": "3577cbb5e3990d87705d59d02b365e6f593e516847379a37b3d5a0eef161b0df",
+      "bytes": 4835980
+    },
+    {
+      "path": "public/assets/scenes/level.08.json",
+      "sha256": "2914a7efcef76df6563cae6b25efb801822dbc80315f7834a46ccb986a5c3d00",
+      "bytes": 2598822
+    },
+    {
+      "path": "recovered-source/inputs/installed-kao.exe/kao.exe",
+      "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+      "bytes": 1019970
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00411d70.asm",
+      "sha256": "28587d3ebb2f8df9c90bfb2d56c6b3d2867fbfe4d517c0bea1aebfb7ffe51fd3",
+      "bytes": 25301
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00415ad0.asm",
+      "sha256": "c188e8b1d1cc3afd8c99e61ce278a356d2cfdc44e63d9f89768eaab90b4b7d30",
+      "bytes": 282
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00494f00.asm",
+      "sha256": "8f1f54b3b53e95d704d2d6990fc29f3bf329f621c369b8b3fa35c82284296789",
+      "bytes": 5057
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a8310.asm",
+      "sha256": "322bec577f2def0408e199a1fd34d3cb001cf871cd0aef416a41960e4ad5bdb9",
+      "bytes": 5681
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a9f30.asm",
+      "sha256": "e71b9af57fe4f0cf1fe01425652d4e530bdcb7fe51bcc50c3f57d0e059a53f4e",
+      "bytes": 9915
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004aa480.asm",
+      "sha256": "a9522e0bb37dd2c8a322bf754635a72cbc88d6e37885e4174a5ab58c1b443034",
+      "bytes": 9341
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ac6e0.asm",
+      "sha256": "f54ac4c72d8c9ebf9b84cdd6f0e967593f7990bd7cb3c6d2c035af84ac4fb4ef",
+      "bytes": 14716
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ad5c0.asm",
+      "sha256": "f0025bcade1bb09f06014751eaeb9bd1a39376de7a1bdcf69371d5193a4a4f8f",
+      "bytes": 2537
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00411d70.c",
+      "sha256": "535236ff24c4c129b4183f706d4e23a55e9bf85b99bad074540d52b78476d7ce",
+      "bytes": 11321
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00413360.c",
+      "sha256": "b4ff5287daaf0fa9736332fd4ce20ff436c65df20f3a729603a2adaeef7b3378",
+      "bytes": 3477
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004136d0.c",
+      "sha256": "c1988900497dd86f67646359138d5ae2a00560988f7d71f4e3bd380b37b7a785",
+      "bytes": 3610
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00415ad0.c",
+      "sha256": "cfa0b4da2046f0a77080a1779b0af3e46b081d691f3d5eccc05ef2b18864a537",
+      "bytes": 348
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0042cbd0.c",
+      "sha256": "ae3ac03cbd90e368707a3148cc572b19e4ab990d0ec75493f7224127744eb67f",
+      "bytes": 1370
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0042cef0.c",
+      "sha256": "587a5781e8cc9129f91c7c8236d0d5f74a3c8c72f98362c14c5b68e5c29cf631",
+      "bytes": 513
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0042dc50.c",
+      "sha256": "363befc037534ecca40ba204bf31738d63a1be841999e6b8a4412819a7f1f504",
+      "bytes": 3108
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494e60.c",
+      "sha256": "dcd1be008b62694ebdd4d759e71652bc2fd37ccfa1b56675c11fe350f04e6067",
+      "bytes": 803
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494f00.c",
+      "sha256": "68e056bc7050a1afd462e4e3f784462cdfbc9c23c672001bdf452044057f7990",
+      "bytes": 2174
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004980a0.c",
+      "sha256": "0785e96487411d46bcf25f425c32f570f2c5496db301a1220fb22e53c5e50b54",
+      "bytes": 1268
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a8310.c",
+      "sha256": "f6b69523612b4865df8e094fca9593746c893a0b4a0fbe52558dee180c54432d",
+      "bytes": 2786
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9f30.c",
+      "sha256": "63c799f37a0fe042f71cfd12da0516731b249107a31580eb894b1e868b323c10",
+      "bytes": 5985
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004aa480.c",
+      "sha256": "bb63571657e9991880ca9ac8598dbb1d5d2bf6ea905f1a2623c8f9c785d279ab",
+      "bytes": 5049
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac660.c",
+      "sha256": "675a06add39edd547119dd817f2906b01cbcdca0f06116c6d48e82cf7d150a95",
+      "bytes": 760
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac6e0.c",
+      "sha256": "00a4422925a31642f9a44c8a679363c8852cd2191ad96b5dcfa8374d191f35fe",
+      "bytes": 7414
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ad5c0.c",
+      "sha256": "e54b39adc361deb5669eacab94762221c45ae3937bbc5b0901d049437695d3f3",
+      "bytes": 1437
+    },
+    {
+      "path": "src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674",
+      "bytes": 8025
+    },
+    {
+      "path": "src/character-shadow-visuals.js",
+      "sha256": "8d2bd1bbec748a342b04d8445bc4df94d8327ac96cbecc8c6384b0721064c023",
+      "bytes": 7016
+    },
+    {
+      "path": "src/dynamic-lights.js",
+      "sha256": "a634da3b61eefcd05b70998d42b67f61feadb61b874f50b647e83dd04ce7ef50",
+      "bytes": 6107
+    },
+    {
+      "path": "src/environment-uv.js",
+      "sha256": "cf37083af739fe42b59c2d2eb4f59df0f470f9ee1c24b98894773152fe33bf98",
+      "bytes": 4874
+    },
+    {
+      "path": "src/explosion-particle-visuals.js",
+      "sha256": "68f2f2455c01fef4163ba9b3086131fd134b59d0417aba2a85f7518eb0dc995f",
+      "bytes": 5085
+    },
+    {
+      "path": "src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc",
+      "bytes": 5990
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "f60e9f0f541d7fb66df15c51a40aedfcee386487d53aebff749a7383f8848fa3",
+      "bytes": 86338
+    },
+    {
+      "path": "src/model-draw.js",
+      "sha256": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+      "bytes": 8970
+    },
+    {
+      "path": "src/model-lighting.js",
+      "sha256": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377",
+      "bytes": 6717
+    },
+    {
+      "path": "src/native-additive.js",
+      "sha256": "5d4d3e8b8a2a9eca10b092c9536a3082af5226248a85dd425d796615c7f5833a",
+      "bytes": 6067
+    },
+    {
+      "path": "src/native-fog.js",
+      "sha256": "bb85bf610605194d557d21620421113e3375381cfb4511db8b2cd0dc0997973f",
+      "bytes": 3393
+    },
+    {
+      "path": "src/native-keyed-texture.js",
+      "sha256": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0",
+      "bytes": 3008
+    },
+    {
+      "path": "src/native-texture.js",
+      "sha256": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c",
+      "bytes": 1182
+    },
+    {
+      "path": "src/object-explosion.js",
+      "sha256": "b2219197a7d3aa0b00a5df9eee22615f605fce9374771cb4581830d91aaaccb9",
+      "bytes": 6404
+    },
+    {
+      "path": "src/object-state.js",
+      "sha256": "d204c4f626fe2c5cdbf856cd5e0d0dd8f40bb770baae7ed28d7749e4c901303b",
+      "bytes": 7997
+    },
+    {
+      "path": "src/platform/settings.js",
+      "sha256": "6697f8be8ef493c9283087bfdcb21ca65bd84d993dcd134c19d0c8c64e2676e1",
+      "bytes": 2961
+    },
+    {
+      "path": "src/procedural-activation.js",
+      "sha256": "8240af63bb03b8f63c7451d4cab36761009341d4a4a7c1b14f99521f9f1b63c6",
+      "bytes": 1909
+    },
+    {
+      "path": "src/projection.js",
+      "sha256": "c1bda56597b99fdee367956fa476eb2ffa80bb25271d9806c719b2f658e3afb8",
+      "bytes": 1722
+    },
+    {
+      "path": "src/proxy-animation.js",
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d",
+      "bytes": 737
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "8a3a5515afa44dbe116e0519ad363eed9a2f505291ed92379e6ca46a10755009",
+      "bytes": 4216
+    },
+    {
+      "path": "src/proxy-query-bounds.js",
+      "sha256": "4dd9d4f9b2fd62c24ccd205f8c216acca0b0365d379795f971aa177d1bfa9a78",
+      "bytes": 3349
+    },
+    {
+      "path": "src/proxy-sound.js",
+      "sha256": "48aa8c17d447882e7a05e5e2c4e2387af1ef9e53b53c53b01588d853e82a040c",
+      "bytes": 4634
+    },
+    {
+      "path": "src/proxy-transform.js",
+      "sha256": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843",
+      "bytes": 632
+    },
+    {
+      "path": "src/proxy-world-pose.js",
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493",
+      "bytes": 3081
+    },
+    {
+      "path": "src/reflection-visuals.js",
+      "sha256": "3cad4780512f94701f6998e0c3b0aa019c3fa20cade71397e198911c5ebf09f2",
+      "bytes": 9679
+    },
+    {
+      "path": "src/render-passes.js",
+      "sha256": "fb063cf8deea45cd5c436a5f96401ba0e8dff8f50b65b62607e52fccbc55f514",
+      "bytes": 1444
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829",
+      "bytes": 35528
+    },
+    {
+      "path": "src/scene-reflections.js",
+      "sha256": "a85f3e3b02f3d112fabae1b6903ec73877669714feebe88d024b4a1b0f91874e",
+      "bytes": 5255
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f",
+      "bytes": 36702
+    },
+    {
+      "path": "src/vehicle-visuals.js",
+      "sha256": "01a6294e758805b4041e762de91eb28f7a944b72f5f82a48d1a6b8d7a7b1650e",
+      "bytes": 3398
+    },
+    {
+      "path": "src/world-render-order.js",
+      "sha256": "50b813cfc32a6743db063a8f6118253617d078ea721cbb0e14a8b4a8b910d9ff",
+      "bytes": 6772
+    },
+    {
+      "path": "src/world-rendering.js",
+      "sha256": "1f4417c34f620de622acbdb0ff098268894885e50aa1251783dd634fd633fcf0",
+      "bytes": 3509
+    },
+    {
+      "path": "tools/native/emulate_particle_scheduler.py",
+      "sha256": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a",
+      "bytes": 4814
+    },
+    {
+      "path": "tools/native/review_proxy_display_consumer.py",
+      "sha256": "a9bafc65eaa0bc0b77f0cdd6da4c708a54e7f0246f8f52a21cbf31a6baacace9",
+      "bytes": 5145
+    },
+    {
+      "path": "tools/review_proxy_display_producer.mjs",
+      "sha256": "7664d6e60e1aa288dbbedf71f0d2c2e98fac83179c2ec3ef0a4f1b919934b5bc",
+      "bytes": 7988
+    }
+  ]
+}

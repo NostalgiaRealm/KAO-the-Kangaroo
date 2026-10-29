@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: first intro waits for loading and requires a fresh hold after the Tate boundary
+ok 1 - first intro waits for loading and requires a fresh hold after the Tate boundary
+  ---
+  duration_ms: 3.395649
+  type: 'test'
+  ...
+# Subtest: one touch hold survives a synchronous internal shot cut and skips the collection once
+ok 2 - one touch hold survives a synchronous internal shot cut and skips the collection once
+  ---
+  duration_ms: 0.956234
+  type: 'test'
+  ...
+# Subtest: blur pauses and hides intro control; resume requires a new hold
+ok 3 - blur pauses and hides intro control; resume requires a new hold
+  ---
+  duration_ms: 1.57327
+  type: 'test'
+  ...
+# Subtest: visibilitychange pauses and hides intro control; resume requires a new hold
+ok 4 - visibilitychange pauses and hides intro control; resume requires a new hold
+  ---
+  duration_ms: 0.776945
+  type: 'test'
+  ...
+# Subtest: replaying intro resets the target; entering ordinary scene loading cancels its hold immediately
+ok 5 - replaying intro resets the target; entering ordinary scene loading cancels its hold immediately
+  ---
+  duration_ms: 1.010533
+  type: 'test'
+  ...
+# Subtest: finishFilm hides the control and pauses before awaiting menu, rejecting duplicate finishes
+ok 6 - finishFilm hides the control and pauses before awaiting menu, rejecting duplicate finishes
+  ---
+  duration_ms: 0.706726
+  type: 'test'
+  ...
+# Subtest: completed startup does not block a later outro, which never exposes hold control
+ok 7 - completed startup does not block a later outro, which never exposes hold control
+  ---
+  duration_ms: 0.910104
+  type: 'test'
+  ...
+# Subtest: natural final-shot completion and a due hold or Escape finish dispatch only once
+ok 8 - natural final-shot completion and a due hold or Escape finish dispatch only once
+  ---
+  duration_ms: 1.370491
+  type: 'test'
+  ...
+# Subtest: preparation and shot activation failures leave no active skip target
+ok 9 - preparation and shot activation failures leave no active skip target
+  ---
+  duration_ms: 1.475731
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49.023477

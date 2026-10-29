@@ -1,0 +1,116 @@
+{
+  "proposal": "PD008",
+  "product": [
+    {
+      "path": "src/game/ring-particles.js",
+      "sha256": "85a44beb7cad5a9dff71b003d040b2ad335b3cf9f2ff5e875bf87d948e5b85ae",
+      "bytes": 3155
+    },
+    {
+      "path": "src/game/light-pool.js",
+      "sha256": "3b047aebb59023cb30e138cc373be094697bc36308ee2330c804703eb8aa279d",
+      "bytes": 2306
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "8b5836abd5d193bd2ea6073c0815eee5932e296d865868cebe0f3f2302650190",
+      "bytes": 34766
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "6cf93ef8fda6d059615060650a1bed75996a9511c2c9c2c1d94d34173785daef",
+      "bytes": 34303
+    },
+    {
+      "path": "src/teleport-visuals.js",
+      "sha256": "0eb26c06bd863a7167fbff968154c8e2fd4da10dae5ae35f0eb4948e9eb5a39f",
+      "bytes": 2614
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/ring-particles.test.js",
+      "sha256": "56f702cb19e544fb455464e8600796ad61d7f7dde02e121cab100e1aa47909c9",
+      "bytes": 6561
+    }
+  ],
+  "tools": [
+    {
+      "path": "tools/native/emulate_ring_particles.py",
+      "sha256": "f78d7c4f0e86eda01fea7f413dee3e876226f9ac5aa78022d5034cb4345f987e",
+      "bytes": 4516
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/native/PD008-class11-source-review-20261026.json",
+      "sha256": "c008466da0aac8fddd2dd7e083342a8450f943791fa4b4b99bb0c9c5edd4b7fc",
+      "bytes": 287959
+    },
+    {
+      "path": "evidence/native/ring-particles-emulated-20261026.json",
+      "sha256": "994b54e7f57dcf78d0ea5566b1278d2932f750bb188df2f5f343029d826f9840",
+      "bytes": 278695
+    },
+    {
+      "path": "evidence/native/ring-particles-emulated-20261026-failed-serialization.partial",
+      "sha256": "1e50af1acfe203e0d7d2ae453d15dc35238854d17beac5da648b420494e4cb7e",
+      "bytes": 238889
+    },
+    {
+      "path": "evidence/native/PD008-ring-kernel-first-20261026.log",
+      "sha256": "3d6bbce82aa05080d56233c17fd3cea8cf2b777415bc2ecfe6342fbbc050dd99",
+      "bytes": 834
+    },
+    {
+      "path": "evidence/native/PD008-ring-integrated-20261026.log",
+      "sha256": "ad4b2eff808cd285d4e2129f0f35b35531f7cb3f52778dbff4ff14200b31332d",
+      "bytes": 2212
+    },
+    {
+      "path": "evidence/native/PD008-ring-final-20261026.log",
+      "sha256": "b3f2b1b612ccbcc90bcbb9c32d0fd0902d307a15c847c6bd46dffb60c6f8de0f",
+      "bytes": 1069
+    }
+  ],
+  "documentation": [
+    {
+      "path": "docs/native-ring-particles.md",
+      "sha256": "05b0d89f1b33b0c1e26da0ef420677358b85b1ef221596e699118ac8ce9793bc",
+      "bytes": 4569
+    },
+    {
+      "path": "docs/native-dynamic-particle-audit.md",
+      "sha256": "ca7df5f252426c6d3f638e7614182095af3170b251abae28bdb317924d98c71c",
+      "bytes": 3998
+    },
+    {
+      "path": "docs/native-light-pool.md",
+      "sha256": "f508ca59dbd23a5396264119c72190c061ad2a5ad3e2a5034529800bfc3b460f",
+      "bytes": 4263
+    }
+  ],
+  "validation": {
+    "original_cases": 10,
+    "original_snapshots": 221,
+    "original_routes": [
+      "direct47ea50",
+      "primary4764e0",
+      "internal477a10"
+    ],
+    "all_compared_kernel_fields_match": true,
+    "new_checks": 13,
+    "existing_regression_checks": 13,
+    "all_pass": true,
+    "scene_import": true
+  },
+  "intentional_correction": "Equal-height original NaN scale retained in kernel but drawn=false suppresses nonfinite renderer transform; pre-recorded in PD008 before edit.",
+  "limitations": [
+    "Controlled heap/renderer/light/removal boundaries in original instruction fixture",
+    "No shipped normal class11 activation proven",
+    "Zero authored named/actor/vehicle use does not prove indirect/DW2 unreachability",
+    "No new browser/GPU/Wine/campaign validation",
+    "Historical dispatch inventory retained unchanged; companion document corrects premature11 label"
+  ],
+  "note": "PD006 validation is an earlier source boundary. Its immutable manifest and frozen RTBkHnns snapshot remain valid for that boundary; shared files now have explicit PD008 additions."
+}

@@ -1,0 +1,12 @@
+import fs from 'node:fs';import {fileURLToPath}from'node:url';import {NativeVehicleHovercraftParticles,hovercraftTriangles}from'../src/game/vehicle-hovercraft-particles.js';import{NativeRandom}from'../src/game/pickups.js';
+export function compareVehicleHovercraft(evidence){const errors=[],maxErrors={},counts={samples:0,vertices:0};
+ const compare=(a,b,path)=>{if(typeof b==='number'){const err=Math.abs(a-b);if(err||!Number.isFinite(err)){const field=path.replace(/\d+/g,'N');maxErrors[field]=Math.max(maxErrors[field]||0,err);if(errors.length<25)errors.push({path,expected:b,actual:a});}return;}
+ if(b===null||typeof b!=='object'){if(a!==b)errors.push({path,expected:b,actual:a});return;}for(const[k,v]of Object.entries(b))compare(a?.[k],v,`${path}.${k}`);if(Array.isArray(b)&&a?.length!==b.length)errors.push({path,expectedLength:b.length,actualLength:a?.length});};
+ for(const c of evidence.cases){const random=new NativeRandom(c.seed);let input=c.inputs[0];const player={position:{x:0,y:0,z:0},yawUnits:0},setInput=step=>{input=c.inputs[Math.min(step,c.inputs.length-1)];player.position={x:input.player[0],y:input.player[1],z:input.player[2]};};setInput(0);
+ const manager=new NativeVehicleHovercraftParticles({random,coordinateZ:1,getPlayer:()=>player,getSpeed:()=>Math.fround(input.speed)}),id=manager.spawnEmitter(c.record);compare(hovercraftTriangles(),c.native.triangles,`${c.name}/triangles`);let step=0;
+ for(const sample of c.native.samples){while(step<sample.step){manager.audio.length=0;setInput(step);manager.updateEmitter(id,{...c.record,position:input.emitter});manager.stepGroup(id,step,player);step++;}const g=manager.groups.get(id);counts.samples++;counts.vertices+=24;
+ compare({...g,step,randomState:random.state,hasSecondLoop:manager.shared.secondLoopSound!==null,sounds:manager.audio},sample,`${c.name}/${step}`);
+ }
+ }
+ return{binarySha256:evidence.binarySha256,fpuControlWord:evidence.fpuControlWord,cases:evidence.cases.length,...counts,errors,maxErrors,scope:evidence.scope};}
+if(process.argv[1]===fileURLToPath(import.meta.url)){const report=compareVehicleHovercraft(JSON.parse(fs.readFileSync(new URL('../evidence/native/vehicle-hovercraft-emulated.json',import.meta.url))));fs.writeFileSync(new URL('../evidence/native/vehicle-hovercraft-comparison.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));if(report.errors.length)process.exitCode=1;}

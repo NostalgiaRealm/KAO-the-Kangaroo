@@ -1,0 +1,59 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0040fa70 FUN_0040fa70
+0040fa70	55	PUSH EBP
+0040fa71	8bec	MOV EBP,ESP
+0040fa73	83e4f8	AND ESP,0xfffffff8
+0040fa76	51	PUSH ECX
+0040fa77	8b4510	MOV EAX,dword ptr [EBP + 0x10]
+0040fa7a	53	PUSH EBX
+0040fa7b	56	PUSH ESI
+0040fa7c	57	PUSH EDI
+0040fa7d	50	PUSH EAX
+0040fa7e	6880df4c00	PUSH 0x4cdf80
+0040fa83	e8921effff	CALL 0x0040191a
+0040fa88	8b5d08	MOV EBX,dword ptr [EBP + 0x8]
+0040fa8b	8b450c	MOV EAX,dword ptr [EBP + 0xc]
+0040fa8e	83c408	ADD ESP,0x8
+0040fa91	c744240c04000000	MOV dword ptr [ESP + 0xc],0x4
+0040fa99	8d7b04	LEA EDI,[EBX + 0x4]
+0040fa9c	8d7008	LEA ESI,[EAX + 0x8]
+0040fa9f	2bd8	SUB EBX,EAX
+0040faa1	d94604	FLD float ptr [ESI + 0x4]
+0040faa4	83ec08	SUB ESP,0x8
+0040faa7	dd1c24	FSTP double ptr [ESP]
+0040faaa	d906	FLD float ptr [ESI]
+0040faac	83ec08	SUB ESP,0x8
+0040faaf	dd1c24	FSTP double ptr [ESP]
+0040fab2	d946fc	FLD float ptr [ESI + -0x4]
+0040fab5	83ec08	SUB ESP,0x8
+0040fab8	dd1c24	FSTP double ptr [ESP]
+0040fabb	d946f8	FLD float ptr [ESI + -0x8]
+0040fabe	83ec08	SUB ESP,0x8
+0040fac1	dd1c24	FSTP double ptr [ESP]
+0040fac4	d94708	FLD float ptr [EDI + 0x8]
+0040fac7	83ec08	SUB ESP,0x8
+0040faca	dd1c24	FSTP double ptr [ESP]
+0040facd	d90433	FLD float ptr [EBX + ESI*0x1]
+0040fad0	83ec08	SUB ESP,0x8
+0040fad3	dd1c24	FSTP double ptr [ESP]
+0040fad6	d907	FLD float ptr [EDI]
+0040fad8	83ec08	SUB ESP,0x8
+0040fadb	dd1c24	FSTP double ptr [ESP]
+0040fade	d947fc	FLD float ptr [EDI + -0x4]
+0040fae1	83ec08	SUB ESP,0x8
+0040fae4	dd1c24	FSTP double ptr [ESP]
+0040fae7	6828df4c00	PUSH 0x4cdf28
+0040faec	e8291effff	CALL 0x0040191a
+0040faf1	8b442450	MOV EAX,dword ptr [ESP + 0x50]
+0040faf5	83c444	ADD ESP,0x44
+0040faf8	83c610	ADD ESI,0x10
+0040fafb	83c710	ADD EDI,0x10
+0040fafe	48	DEC EAX
+0040faff	8944240c	MOV dword ptr [ESP + 0xc],EAX
+0040fb03	759c	JNZ 0x0040faa1
+0040fb05	5f	POP EDI
+0040fb06	5e	POP ESI
+0040fb07	5b	POP EBX
+0040fb08	8be5	MOV ESP,EBP
+0040fb0a	5d	POP EBP
+0040fb0b	c3	RET

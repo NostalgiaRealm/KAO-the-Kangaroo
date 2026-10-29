@@ -1,0 +1,171 @@
+# Bonus09 detached collection preparation
+
+This is a hypothetical ordinary-input collection plan against the immutable
+`index-BJtlFwMf.js` source and prepared assets used by the current campaign.
+It is not an earned Bonus09 visit, native playback, or a successful full route.
+The original spawn, scene, scripts, motion tracks, bonuses and collision data
+are unchanged. No browser, Wine, save or profile is accessed.
+
+The existing source survey and support-topology report remain the basis of
+this work. Their scene SHA is checked against the frozen BJ asset; the later
+C4 initialized geometry is a separate matching-asset cross-check, not a new
+survey or a substituted gameplay source.
+
+## Candidate and model
+
+`tools/plan_bonus09_collection.mjs` runs only under `run_frozen_planner.py`
+with `--bundle index-BJtlFwMf.js` and the immutable BJ asset directory. It
+checks each loaded asset against the archived runtime index and refuses to
+overwrite a result. The runner records every copied product/tool source SHA.
+The report records the route, survey/topology and input hashes, controls,
+collections, floor-owner changes, trap latches/frames/activation, queued
+commands, camera, local player phase and persistent cached controls.
+
+The model constructs the real scene event system, all47 animated tree proxies,
+nine original moving traps, dynamic collision, object-state manager, original
+player/input/animation graph, camera, sliding/ledge/fall recovery, contacts,
+pickups and shared explosion/particle managers. Bone presentation shares the
+scene RNG. No enemy or ride is omitted: this scene has none. Physical audio,
+rendering and camera-dependent particle visibility, process-global histories,
+full archive/retry, departure animation and the actual parent return are outside
+scope. A source `vNext` request is an endpoint, not a simulated campaign return.
+
+Inventory is synthetic: zero coins, three lives, no gloves or carried checkpoint.
+The shared particle/player RNG starts at1. This is not an actual incoming
+campaign snapshot. The real fresh-entry graph receives its initial tick and
+then neutral input until grounded `stop`; the planner does not set animation,
+phase, floor, health or trap state. Input observations are every five logical
+ticks, with ordinary arrow/jump commands and continuous keys across waypoints.
+Damage, fall, an uncollected required target, unsupported script/contact state,
+nonfinite state or an early transition ends the run. The bound is16,000 ticks.
+
+The initial route JSON groups the outer coins in reverse order so trap4's0/26
+are adjacent. It follows the middle row once, then the inner and central rows.
+Trap8's33 and49 have static support within the original30-unit XZ pickup box;
+the candidate first approaches their rims, then later makes one short corner
+entry for50 and leaves south. It avoids the already-used trap9 on its way to
+the finish. Trap7's two rim coins are approached from the surrounding static
+terrain. These are source-geometric hypotheses: nearest-static distance does
+not prove player body clearance, reliable collection or safe departure.
+
+The route file's `coinIndices` lists are observation requirements, not state
+writes. An initial floor probe along each connector is only a precondition;
+actual grounded owner, elapsed script time and collection are recorded during
+the controller run. There is no search over timings, phases or movement speeds.
+
+## Retained preparation failures
+
+The first invocation stopped before any player tick because the reporting code
+used `camera.capture` instead of this source's `camera.snapshot`. Its log and
+frozen tool copy are retained. Correcting that API does not change a route.
+
+The first executed candidate collected indices13,12,11,10 with100 health and
+fall counter0. It stopped at tick1117 when the detached adapter could not resolve
+`o_trap2.vPlaySound`, scheduled at1116. Trap2 armed at1076. This is an adapter
+omission, not evidence that the original script or route failed. The original
+report and log are retained under `bonus09-collection-candidate1-BJtlFwMf`.
+
+The adapter now constructs the original `NativeSoundEvents` using the archived
+manifest's sample metadata and `setScene`/`resolveScript`. Its point provider
+uses the actual current object bounds. Metadata updates retain source ordering;
+queued descriptors are recorded and drained. It does not instantiate the
+physical sound pool or WebAudio, so it proves neither voice admission nor
+physical/audible lifetime. Player action/fall voice helpers are not constructed.
+The unchanged route was rerun once in the next coordinated paused CPU slot.
+No physical audio claim is made from the resulting metadata descriptors.
+
+## Executed results and stopping boundary
+
+The unchanged sound-resolved candidate collected9 in addition to13–10, then
+failed the proposed ordinary walk to8. Trap2 armed1076, began moving1116 and
+activated its explosion1196. Coin9 was collected at1132 with player Y−27.5322.
+By the end at next-tick1261, the player was at
+`[-4275.2104,-900.0479,1130.2167]`, fall counter4, health100. No script was
+unsupported. This is a rejected route; initial continuous floor support did
+not survive the stand-triggered timing.
+
+Exactly one route revision was then executed. It changes only Trap2's approach
+and departure: static staging at[-4020,1445],[-4225,1445],[-4225,1355], a short
+approach to coin9 at[-4218,1272], then ordinary forward/turn+jump toward
+[-4314,1065] with72-tick jump hold and a grounded arrival requirement. It does
+not alter the player or trap state and is not a timing sweep.
+
+In this synthetic run, Trap2 armed1556; coin9 was collected1580 atY1.00004,
+before movement1596. Coin8 was collected1676 in the airborne crossing at
+Y30.8242, at the same dispatch as the original explosion. The model reached the
+static-side target grounded at next-tick1796 with100 health and fall0. It then
+collected7,6 and5 using the unchanged later plan.
+
+The later unmodified Trap3 walk failed: armed2128, movement2168,
+explosion2248. Coin5 was collected2156 but coin4 was not. The required-pickup
+guard stopped at next-tick2286, position
+`[-4453.6816,-624.6479,305.2549]`, airborne,100 health, fall counter still0.
+The zero fall counter is only the source counter at this early stop; it does
+not make that endpoint safe. The run collected nine coins in total, indices5–13,
+and did not reach Trap8 or the finish. No further route revision was run in
+that initial preparation batch.
+
+The latest route JSON is therefore **not a completed or safe60-coin route**.
+Only its prefix through the Trap2 landing has a bounded detached success;
+Trap3 and all later transitions remain rejected or unexecuted. An earned visit
+must use its actual inventory/RNG/phase/camera/proxy state and inspect stand
+latches and collected bits. It must not replay these synthetic absolute ticks
+as deadlines or continue the rejected full route blindly.
+
+Evidence is retained separately:
+
+- `bonus09-collection-candidate1-BJtlFwMf.log`: reporting API failure before simulation.
+- `bonus09-collection-candidate1-BJtlFwMf.json` and `-retry.log`: adapter-limited initial run.
+- `bonus09-collection-candidate1-sound-BJtlFwMf.json`/`.log`: unchanged route, concrete Trap2 fall.
+- `bonus09-collection-candidate2-trap2-BJtlFwMf.json`/`.log`: one revision, Trap2 crossing then Trap3 rejection.
+- `bonus09-collection-preparation-manifest.json`: initial handoff tool/routes/docs, reports/logs and completed frozen-run manifests, with SHA256. The report's in-run manifest hash precedes the runner's final exit-code/time fields; the sidecar retains the completed manifest hash.
+
+The syntax check and route-item inventory cover only this tool/JSON; both full
+route definitions name all60 indices exactly once. No test suite, production
+build, runtime input, browser or native session was run. The three simulations
+lasted approximately0.66s,0.76s and1.28s in coordinated UI-paused CPU windows.
+
+## Follow-up: one Trap3 crossing revision
+
+After the separate boss-HUD audit, one additional geometry-driven candidate
+was authorized and executed. `bonus09-collection-candidate3-trap3.json`
+preserves the entire successful Trap2 segment and all later targets. It changes
+only the approach to5 and departure through4: northern static staging
+`[-4438,580]`, coin5's northern pickup edge at`[-4438,518]`, then a single
+ordinary jump toward the southern static face3 rim at`[-4450,265]`.
+The jump holds72 ticks, matching the already-used Trap2 command; no hold,
+phase, speed or route sweep was performed.
+
+The retained topology puts coin5 about74.37 units from static support and
+coin4 about24.89 units from it. Coin4's original30-unit XZ pickup box reaches
+the southern rim. These facts justify trying a shorter initial stand followed
+by a jump; they do not prove traversal. The new full run checked its initial
+floor chords and then executed from the unchanged authored spawn on frozen BJ.
+
+The single run took1.47s. Trap3 armed2132, began moving2172 and exploded2252.
+Coin5 was collected2160 atY1.00004, and coin4 was collected2252 while airborne
+atY30.8242. The first subsequent grounded sample was tick2369 on static
+face3, at`[-4443.0918,5.73145,260.3412]`, with100 health and no fall counter.
+The requested waypoint was about8.3 XZ units away but required radius5.
+Consequently the controller kept turning and re-approaching that precise rim
+point until next-tick2506, rather than accepting the first grounded landing.
+
+The unchanged next leg toward3 then failed. At2506 the controller released
+forward and held turn-right, but the running/turning animation's remaining
+root displacement crossed the collapsed opening's edge. Ground ownership
+cleared at2512 near`[-4455.1118,0.9023,269.3365]`. The fall guard ended the
+run at next-tick2609, position`[-4476.9829,-930.2977,289.8826]`,100 health,
+fall counter4. Ten coins4–13 were collected; no unsupported script/contact
+was reported. This remains a rejected full route, not an earned success.
+
+The saved trace supports accepting the already-grounded first landing with
+a spatial tolerance such as the radius10 used for Trap2, rather than requiring
+another near-edge approach. That follow-up was **not executed in this batch**.
+No engine change is indicated by this external controller waypoint failure.
+The remaining traps, Trap8's three-coin treatment and the finish are still
+unexecuted.
+
+New evidence is `bonus09-collection-candidate3-trap3-BJtlFwMf.json` and its
+`.log`, plus `bonus09-collection-candidate3-trap3-manifest.json`. The original
+manifest and all earlier failures remain unchanged. The new sidecar hashes
+the completed frozen-run manifest and current documentation separately.

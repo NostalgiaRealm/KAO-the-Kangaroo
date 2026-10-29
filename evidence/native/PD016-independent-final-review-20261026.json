@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "createdUtc": "2026-10-26T15:44:51.684599+00:00",
+  "reviewer": "campaign_reference",
+  "record": "PD016 independent final implementation review",
+  "status": "closed_no_material_blocker",
+  "scope": "Read-only review of final ordinary animated proxy world/collision implementation, source boundaries, original retained captures, focused test source and existing result logs. Only this independent review record was written.",
+  "findings": [],
+  "reviewedConclusions": [
+    "The new kernel preserves the original integer source and target key selection, including explicit target motion0/frame0 for the interpolation-flag-clear 413360 path.",
+    "World pose keeps three normalized SLERPs at zero weight, original4980a0 product/addition ordering, source-key reversal, PC24 translation/shape arithmetic and part-times-exchange/type6-owner composition before494e60.",
+    "494e60 output X accumulates X/Y/Z, Y and Z accumulate Z/Y/X; output reflection is applied once at the prepared world-coordinate boundary.",
+    "Collider dispatch admits only an available nonvehicle ordinary pose. Static, absent, invalid-key and vehicle paths retain the prior sourcePositions/matrix fallback. Canonical bounds come from the produced world vertices, with no second owner transform.",
+    "setSupportPose retains flags and detects effective motion/frame/weight changes. Scene updates support pose before deciding collision dirtiness and also retains its previous matrix/version checks and world publication order.",
+    "PD013 supportMatrix and raw-key weight0 semantics are unchanged. Shared local/display animation, mesh placement, sound bounds, vehicle transforms and checkpoint/archive consumers are unchanged.",
+    "Retained focused test source compares all606 original vertices numerically at zero tolerance through the helper and actual collider, checks exact bounds and unchanged inputs, and exercises pose-only scene refresh independently of display changes.",
+    "The original capture tools execute original instruction bytes and record call/return operands/results without replacing arithmetic. Controlled flag/motion/group/reversal inputs are explicitly distinguished from observed gameplay."
+  ],
+  "retainedValidation": {
+    "executedByThisReviewer": false,
+    "worldPoseTestsPassed": 4,
+    "affectedSupportTestsPassed": 4,
+    "existingStaticFallbackTestsPassed": 1,
+    "nativeCases": 21,
+    "nativeNonemptyParts": 41,
+    "nativeWorldVertices": 606,
+    "numericTolerance": 0
+  },
+  "integrityReview": {
+    "frozenBuild": "DcwY-OKG",
+    "frozenSourceFiles": 194,
+    "currentSourceFiles": 195,
+    "exactSourceChanges": [
+      {
+        "path": "src/proxy-collision.js",
+        "before": "cd7cecaeedb79228c81bb30c6ea31a234efb2c26471c9d9fcb2db7f5ba80047b",
+        "after": "a525eb9fd29006a554c9e1dd05dd79c38a93b9dc3c4e0e0e7f018e0274d1e9e7"
+      },
+      {
+        "path": "src/proxy-world-pose.js",
+        "before": null,
+        "after": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+      },
+      {
+        "path": "src/scene.js",
+        "before": "d287d8eb0464b98ab89ca294b5c71cf73afd932811114ae4bba40a331bf1a359",
+        "after": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93"
+      }
+    ],
+    "allOtherFrozenSourceFilesUnchanged": true,
+    "originalCaptureInputChecks": [
+      {
+        "path": "evidence/native/proxy-pose-arithmetic-original-20261026.json",
+        "referencedInputCount": 22,
+        "hashMismatches": []
+      },
+      {
+        "path": "evidence/native/proxy-pose-arithmetic-boundaries-original-20261026.json",
+        "referencedInputCount": 22,
+        "hashMismatches": []
+      }
+    ],
+    "preservedProposalCopySha256": "17a864e50a74952df808667248415daca9c7543bc628b75c836c167a00ad5625"
+  },
+  "limitations": [
+    "No test, analyzer, emulator, native launch, campaign, browser or build was run by this reviewer; pass counts describe retained implementation-agent logs.",
+    "Projected494f00 and plane refresh were disabled in original captures. This does not establish camera/GPU pixels, full collision-plane arithmetic, floor decisions or earned traversal.",
+    "The observed numerical discrepancy was small and no visible/gameplay consequence was demonstrated. Ordinary integer-key world buffer precision is the closed scope.",
+    "Shared fractional film/hero display poses, sound bounds, projected rendering, vehicles and complete game parity are outside this correction.",
+    "Combined production build/browser integration is root-owned and remains separate from this source review."
+  ],
+  "files": [
+    {
+      "path": "src/proxy-world-pose.js",
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "a525eb9fd29006a554c9e1dd05dd79c38a93b9dc3c4e0e0e7f018e0274d1e9e7"
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93"
+    },
+    {
+      "path": "src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+    },
+    {
+      "path": "src/proxy-animation.js",
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d"
+    },
+    {
+      "path": "src/proxy-transform.js",
+      "sha256": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843"
+    },
+    {
+      "path": "src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc"
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "d2502ba213cdf70aec13193bb2f30db03c3609cae7139f295e2b3f581524c7ac"
+    },
+    {
+      "path": "src/game/collision.js",
+      "sha256": "902d5cf0c2dc9622e7cc64ff4ffccab270dc18dba2b99b41f3ca31c8c02e146a"
+    },
+    {
+      "path": "tests/proxy-world-pose.test.js",
+      "sha256": "8627e35e034c1b74e2e682e8fb7ac2c17ec61897f0292de34c63ec38f4438885"
+    },
+    {
+      "path": "tests/player-support-native.test.js",
+      "sha256": "ec349e543880df731d4ae9284a3bff73b9dd3376dad37a7cb4f6a4b4e9b376d9"
+    },
+    {
+      "path": "tests/proxy-transform.test.js",
+      "sha256": "5bf098024c8a1360714b0cdd5ffd3a8aabed3bb5b6f7462a17149eb5b9418df0"
+    },
+    {
+      "path": "evidence/native/PD016-proxy-world-pose-proposal-before-20261026.md",
+      "sha256": "17a864e50a74952df808667248415daca9c7543bc628b75c836c167a00ad5625"
+    },
+    {
+      "path": "evidence/native/PD016-proxy-world-pose-proposal-20261026.json",
+      "sha256": "4a4a246d98f1c0ed0a85a21a2c8a2581abff380e258abe03e3bd0ecd2084ce10"
+    },
+    {
+      "path": "evidence/native/PD016-world-pose-focused-20261026.txt",
+      "sha256": "79af37a81adaedf601687e1698e0a21d649be54a15579c60d254c8b5a4d5a876"
+    },
+    {
+      "path": "evidence/native/PD016-support-integration-20261026.txt",
+      "sha256": "2f3c37adfc1b14ef488cff2f9ee128ac2e9254f337e8fce341ddd07a64c4b884"
+    },
+    {
+      "path": "evidence/native/PD016-static-fallback-20261026.txt",
+      "sha256": "d40d0bbbf610c9969984e9708acb49dc134171fa74c1e7226500eaeb250e43c7"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-original-20261026.json",
+      "sha256": "d5f1058f1917431820c2fa9517a53dc3551c1eb2dee91ba1d1c1fa47ab621db3"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-comparison-20261026.json",
+      "sha256": "19a483cfa6c7701108dea0240c4b1bd8e75cc7c83118329407cb892efc86c393"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-boundaries-original-20261026.json",
+      "sha256": "5b87e22c38655cd9d775c22b60d7ade6cdd93162b9b20987f8c24118bf714db2"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-boundaries-comparison-20261026.json",
+      "sha256": "e23e00646c8e3b1c1cfd350413b3e22e36f0a4ee3117494c72c7b169b39705cd"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-boundaries-inputs-20261026.json",
+      "sha256": "0de961a17cdafd48324d29fdad938340081c5eeddc752fe684dfd5132f7ac752"
+    },
+    {
+      "path": "tools/native/review_proxy_pose_arithmetic.py",
+      "sha256": "c7f4b5b645b391c0558250b92145da2fffdf06e45cd4f4362eccc905e0b9201d"
+    },
+    {
+      "path": "tools/native/review_proxy_pose_arithmetic_boundaries.py",
+      "sha256": "da483122b922c6c333ac588685074a59d45a8d172ff65b9987be0534a73c1327"
+    },
+    {
+      "path": "tools/analyze_proxy_pose_arithmetic.mjs",
+      "sha256": "58df66cc8b36ab99403aa5bb36849f5703eb915a82c96c8f0e06719f9eb700f9"
+    },
+    {
+      "path": "tools/analyze_proxy_pose_arithmetic_boundaries.mjs",
+      "sha256": "63f0f00e43f59ecb325032d3fe3600b30c2730f4b5ec6f362d98a8a191caf760"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00411d70.c",
+      "sha256": "535236ff24c4c129b4183f706d4e23a55e9bf85b99bad074540d52b78476d7ce"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00411d70.asm",
+      "sha256": "28587d3ebb2f8df9c90bfb2d56c6b3d2867fbfe4d517c0bea1aebfb7ffe51fd3"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004136d0.c",
+      "sha256": "c1988900497dd86f67646359138d5ae2a00560988f7d71f4e3bd380b37b7a785"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004136d0.asm",
+      "sha256": "7a364d9d2d8613762e65358f87ae80751b786c84959fb6b8270a113ddd78399e"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00413360.c",
+      "sha256": "b4ff5287daaf0fa9736332fd4ce20ff436c65df20f3a729603a2adaeef7b3378"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00413360.asm",
+      "sha256": "46224537a3d96d56065a53e0065188ebe387ff1e8f1de7b04b2ca28e76d11cdd"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494e60.c",
+      "sha256": "dcd1be008b62694ebdd4d759e71652bc2fd37ccfa1b56675c11fe350f04e6067"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00494e60.asm",
+      "sha256": "0a90d3c716cea95e1439296072b60896ba9a962c7feb3ce73dc3802ff4fab8e1"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004980a0.c",
+      "sha256": "0785e96487411d46bcf25f425c32f570f2c5496db301a1220fb22e53c5e50b54"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004980a0.asm",
+      "sha256": "d6ca4b9dcd48568484e712ff988a95fa3cb9686d20aa0d382588cec2004b144d"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0042cbd0.c",
+      "sha256": "ae3ac03cbd90e368707a3148cc572b19e4ab990d0ec75493f7224127744eb67f"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0042cbd0.asm",
+      "sha256": "95b9ac5b432bb25c44e22fe90b5dfdf46dd7263fd2fc604bf572ec921a36d01c"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac6e0.c",
+      "sha256": "00a4422925a31642f9a44c8a679363c8852cd2191ad96b5dcfa8374d191f35fe"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ac6e0.asm",
+      "sha256": "f54ac4c72d8c9ebf9b84cdd6f0e967593f7990bd7cb3c6d2c035af84ac4fb4ef"
+    }
+  ]
+}

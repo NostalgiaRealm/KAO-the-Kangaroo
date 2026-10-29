@@ -1,0 +1,101 @@
+/* Module: disc-data-rdx6f.dll; SHA256: 26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+ * Function: 10006940 FUN_10006940
+ * Signature and identifiers may be inferred. Body: 10006940-10006af5
+ * Decompiler message: 
+ */
+
+void __cdecl FUN_10006940(uint *param_1,uint *param_2,int param_3,int param_4,int param_5)
+
+{
+  int *piVar1;
+  byte *pbVar2;
+  undefined1 *puVar3;
+  int iVar4;
+  int iVar5;
+  uint *puVar6;
+  uint uVar7;
+  undefined2 uVar8;
+  undefined2 uVar9;
+  int extraout_EDX;
+  int iVar10;
+  uint *puVar11;
+  int iVar12;
+  uint *local_10;
+  uint local_c;
+  uint local_8;
+  
+  puVar6 = param_2;
+  iVar12 = 0;
+  iVar4 = *(int *)(param_4 + 0x10);
+  iVar5 = *(int *)(param_4 + 0x20);
+  local_8 = 0;
+  if (*(int *)(param_4 + 0x1c) != 0) {
+    do {
+      local_c = 0;
+      if (*(int *)(param_4 + 0x18) != 0) {
+        piVar1 = &DAT_10025d40 + iVar4 * 8;
+        puVar11 = param_1;
+        param_2 = param_1;
+        local_10 = param_1;
+        do {
+          iVar10 = *piVar1;
+          if ((iVar10 == 8) && (param_3 != 0)) {
+            iVar10 = 0;
+            *(undefined1 *)param_2 = *(undefined1 *)(iVar12 + (int)puVar6);
+            param_2 = (uint *)((int)param_2 + 1);
+            iVar12 = iVar12 + 1;
+          }
+          if (*piVar1 == 0x10) {
+            uVar8 = (undefined2)((uint)iVar4 >> 0x10);
+            if ((param_3 != 0) && (iVar10 = iVar5, iVar5 == 0)) {
+              uVar7 = (uint)*(byte *)(iVar12 + (int)puVar6);
+              uVar7 = thunk_FUN_10007000((uint)*(byte *)(param_3 + uVar7 * 4 + 2),
+                                         CONCAT22(uVar8,(ushort)*(byte *)(param_3 + 1 + uVar7 * 4)),
+                                         (uint)*(byte *)(param_3 + uVar7 * 4),0,iVar4);
+              *(short *)puVar11 = (short)uVar7;
+              puVar11 = (uint *)((int)puVar11 + 2);
+              iVar12 = iVar12 + 1;
+              iVar10 = extraout_EDX;
+            }
+            if (*piVar1 == 0x10) {
+              if ((param_3 != 0) && (iVar10 = iVar5, iVar5 != 0)) {
+                pbVar2 = (byte *)(iVar12 + (int)puVar6);
+                iVar12 = iVar12 + 1;
+                iVar10 = 0;
+                *(undefined2 *)puVar11 = *(undefined2 *)(param_4 + 0x28 + (uint)*pbVar2 * 2);
+                puVar11 = (uint *)((int)puVar11 + 2);
+              }
+              if ((*piVar1 == 0x10) && (param_3 == 0)) {
+                uVar9 = (undefined2)((uint)piVar1 >> 0x10);
+                uVar7 = thunk_FUN_10007000(CONCAT22(uVar9,(ushort)*(byte *)(iVar12 + 2 + (int)puVar6
+                                                                           )),
+                                           CONCAT22(uVar8,(ushort)*(byte *)(iVar12 + 1 + (int)puVar6
+                                                                           )),
+                                           CONCAT22((short)((uint)iVar10 >> 0x10),
+                                                    (ushort)*(byte *)(iVar12 + (int)puVar6)),
+                                           CONCAT22(uVar9,(ushort)*(byte *)(iVar12 + 3 + (int)puVar6
+                                                                           )),iVar4);
+                *(short *)puVar11 = (short)uVar7;
+                puVar11 = (uint *)((int)puVar11 + 2);
+                iVar12 = iVar12 + 4;
+              }
+            }
+          }
+          if ((*piVar1 == 0x20) && (param_3 != 0)) {
+            pbVar2 = (byte *)(iVar12 + (int)puVar6);
+            puVar3 = (undefined1 *)(param_3 + (uint)*pbVar2 * 4);
+            iVar12 = iVar12 + 1;
+            *local_10 = (uint)CONCAT21(CONCAT11(*(undefined1 *)(param_3 + 2 + (uint)*pbVar2 * 4),
+                                                puVar3[1]),*puVar3);
+            local_10 = local_10 + 1;
+          }
+          local_c = local_c + 1;
+        } while (local_c < *(uint *)(param_4 + 0x18));
+      }
+      local_8 = local_8 + 1;
+      param_1 = (uint *)((int)param_1 + param_5);
+    } while (local_8 < *(uint *)(param_4 + 0x1c));
+  }
+  return;
+}
+

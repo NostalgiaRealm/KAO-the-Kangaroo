@@ -1,0 +1,11 @@
+--- a/tools/validate_firefox.mjs
++++ b/tools/validate_firefox.mjs
+@@ -74,7 +74,7 @@
+  report.saved=await evaluate('({map:__kao.map,statusText:document.querySelector("#status").textContent,localStorage:Object.fromEntries(Object.entries(localStorage).map(([k,v])=>[k,v.length]))})');
+  assert.equal(report.saved.statusText,'','Expected music cancellation must not show an error status');await menu(true);await click(selector('[data-menu=continue]'),'CONTINUE after reload');await until('!document.querySelector("#world-map").hidden','persisted world map');
+  await click(selector('[data-map=menu]'),'Map menu after reload');await settled('#pause','mapPause');await click(selector('#back-menu'),'Main menu after reload');await until('__kao.mode==="menu"&&__kao.transitionPresentation.mask.mode===0','main menu after reload');await click(selector('[data-menu=load]'),'LOAD GAME after reload');await settled('#save-slots','load');report.manualSlotLabel=await evaluate(`${selector('#save-slots [data-menu-row="1"]')}.getAttribute('aria-label')`);assert.ok(!report.manualSlotLabel.includes('EMPTY'));await click(selector('#save-slots [data-menu-row="1"]'),'Load persisted slot1');await until('__kao.mode==="worldmap"','map after manual load');
+- await click(selector('[data-map=start]'),'Start LEVEL.01');await ready();report.reloaded=await evaluate('({scene:__kao.scene,state:__kao.state})');assert.equal(report.reloaded.state.checkpoints,1);assert.equal(report.reloaded.state.health,100);
++ await click(selector('.map-regions button[aria-label="LEVEL.01"]'),'LEVEL.01');await ready();report.reloaded=await evaluate('({scene:__kao.scene,state:__kao.state})');assert.equal(report.reloaded.state.checkpoints,1);assert.equal(report.reloaded.state.health,100);
+  await screenshot('reloaded');assert.equal(report.errors.length,0,JSON.stringify(report.errors));assert.equal(report.networkFailures.length,0,JSON.stringify(report.networkFailures));report.passed=true;
+ }catch(error){report.passed=false;report.failure=error.stack;console.error(error.stack);if(ws&&context){try{report.failureState=await evaluate('({mode:window.__kao?.mode,scene:window.__kao?.scene,text:document.body.innerText})');await screenshot('failure');}catch{}}process.exitCode=1;}
+ finally{

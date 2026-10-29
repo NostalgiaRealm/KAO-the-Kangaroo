@@ -1,0 +1,97 @@
+{
+  "scope": "Retained recording comparison windows. Native/browser fixture scenes are not earned campaign progress. Isolated menu gain can be judged; mixed scene music/effects remain diagnostics.",
+  "observations": [
+    {
+      "id": "native-boss.03-baseline",
+      "capture": "../reference/audio-sample32-boss03-20261025-a/submenu-audio.wav",
+      "source": "../../public/assets/audio/waves.win/stracks/19.adp.wav",
+      "kind": "mixed-music",
+      "loop": true,
+      "startSeconds": 3.5851080894470213,
+      "endSeconds": 12.292983055114746,
+      "sourceIdentityEvidence": {
+        "report": "../reference/audio-sample32-boss03-20261025-a/report.json",
+        "phase": "stationary-baseline",
+        "scene": "boss.03",
+        "basis": "prepared scene sound_track=19"
+      },
+      "settings": {
+        "musicVolume": 1.0,
+        "effectsVolume": 1.0
+      }
+    },
+    {
+      "id": "native-boss.03-ambient",
+      "capture": "../reference/audio-sample32-boss03-20261025-a/submenu-audio.wav",
+      "source": "../../public/assets/audio/waves.win/a_grecja.wav",
+      "kind": "mixed-effect",
+      "loop": true,
+      "startSeconds": 19.820311784744263,
+      "endSeconds": 28.334571361541748,
+      "sourceIdentityEvidence": {
+        "report": "../reference/audio-sample32-boss03-20261025-a/report.json",
+        "phase": "stationary-effects-only",
+        "scene": "boss.03",
+        "basis": "caller-selected source; must also be present in retained mixer sample identities",
+        "observedSampleIdentity": "a_grecja"
+      },
+      "settings": {
+        "musicVolume": 0.0,
+        "effectsVolume": 1.0
+      }
+    },
+    {
+      "id": "browser-boss.03-baseline",
+      "capture": "../browser/audio-parity-browser-boss03-cue-a/audio.wav",
+      "source": "../../public/assets/audio/waves.win/stracks/19.adp.wav",
+      "kind": "mixed-music",
+      "loop": true,
+      "startSeconds": 1.4170001029968262,
+      "endSeconds": 10.166000127792358,
+      "sourceIdentityEvidence": {
+        "report": "../browser/audio-parity-browser-boss03-cue-a/report.json",
+        "phase": "baseline-music1-effects1",
+        "scene": "boss.03",
+        "basis": "prepared scene sound_track=19"
+      },
+      "settings": {
+        "masterVolume": 1,
+        "musicVolume": 1,
+        "effectsVolume": 1
+      }
+    },
+    {
+      "id": "browser-boss.03-ambient",
+      "capture": "../browser/audio-parity-browser-boss03-cue-a/audio.wav",
+      "source": "../../public/assets/audio/waves.win/a_grecja.wav",
+      "kind": "mixed-effect",
+      "loop": true,
+      "startSeconds": 13.312000036239624,
+      "endSeconds": 21.854000091552734,
+      "sourceIdentityEvidence": {
+        "report": "../browser/audio-parity-browser-boss03-cue-a/report.json",
+        "phase": "effects-only-stationary",
+        "scene": "boss.03",
+        "basis": "caller-selected source; must also be present in retained mixer sample identities",
+        "observedSampleIdentity": "a_grecja"
+      },
+      "settings": {
+        "masterVolume": 1,
+        "musicVolume": 0,
+        "effectsVolume": 1
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "baseline",
+      "native": "native-boss.03-baseline",
+      "browser": "browser-boss.03-baseline"
+    },
+    {
+      "id": "ambient",
+      "native": "native-boss.03-ambient",
+      "browser": "browser-boss.03-ambient"
+    }
+  ]
+}

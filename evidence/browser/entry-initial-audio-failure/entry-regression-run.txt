@@ -1,0 +1,54 @@
+[WebServer] (node:149248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:149317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/campaign.spec.js:16:1 › checkpoint, map rollback, named save and Continue persist with original entry resets (8.7s)
+  ✘   2 tests/browser/campaign.spec.js:47:1 › repeated ordinary gameplay entry releases hero props and graphics resources (10.6s)
+(node:149738) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/browser/checkpoint-retry.spec.js:20:42 › production retry bootstraps the automatic tick0 archive once without a placed flag (12.7s)
+  ✓   4 tests/browser/checkpoint-retry.spec.js:20:42 › production retry retains the nonzero Enter checkpoint draw until the next real update (12.1s)
+  ✓   5 tests/browser/platform.spec.js:14:1 › original startup order, intro assets, fresh menu, settings persistence and scale (2.0s)
+  ✓   6 tests/browser/platform.spec.js:37:1 › new-game asset loading, movement, held jump and pause clear held inputs (5.2s)
+  ✓   7 tests/browser/platform.spec.js:56:1 › phone portrait reflows controls and keeps UI independent of render scale (2.9s)
+  ✓   8 tests/browser/platform.spec.js:83:1 › focus loss during asynchronous hero loading keeps the completed scene and audio paused (3.4s)
+  ✓   9 tests/browser/platform.spec.js:114:1 › world-map audio pauses across a long RAF gap and resumes without catching up paused time (4.0s)
+  ✓  10 tests/browser/scenes.spec.js:5:1 › every prepared scene loads with bounded graphics resources on repeated returns (37.6s)
+
+
+  1) tests/browser/campaign.spec.js:47:1 › repeated ordinary gameplay entry releases hero props and graphics resources 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      58 |   // GPU uploads are lazy: animated pickup frames can differ at the entry
+      59 |   // sample. The empty map baseline after full scene disposal is decisive.
+    > 60 |   for(const row of rows){expect(row.afterDisposal.resources).toEqual({geometries:0,textures:0});expect(row.afterDisposal.audio.voices).toBe(0);expect(row.afterDisposal.audio.owners).toBe(0);expect(row.afterDisposal.audio.emitters).toBe(0);expect(row.audio.owners).toBe(1);expect(row.audio.physical).toBeLessThanOrEqual(32);}
+         |                                                                                                                                        ^
+      61 |   for(const row of rows.slice(1))expect(row.audio.buffers).toBe(rows[0].audio.buffers);
+      62 |   expect(errors).toEqual([]);
+      63 | });
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/campaign.spec.js:60:136
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/campaign-repeated-ordinary-fe45b-rops-and-graphics-resources/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/campaign-repeated-ordinary-fe45b-rops-and-graphics-resources/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/campaign-repeated-ordinary-fe45b-rops-and-graphics-resources/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/campaign-repeated-ordinary-fe45b-rops-and-graphics-resources/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/campaign.spec.js:47:1 › repeated ordinary gameplay entry releases hero props and graphics resources 
+  9 passed (1.7m)

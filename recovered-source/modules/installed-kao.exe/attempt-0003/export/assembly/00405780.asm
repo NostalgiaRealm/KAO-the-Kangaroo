@@ -1,0 +1,6 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00405780 reviewed_ilt_target_00405780
+00405780	d9056cd75700	FLD float ptr [0x0057d76c]
+00405786	d80540cd4c00	FADD float ptr [0x004ccd40]
+0040578c	d91d6cd75700	FSTP float ptr [0x0057d76c]
+00405792	c3	RET

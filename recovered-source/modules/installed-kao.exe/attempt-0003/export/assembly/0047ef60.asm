@@ -1,0 +1,52 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0047ef60 FUN_0047ef60
+0047ef60	56	PUSH ESI
+0047ef61	8b742408	MOV ESI,dword ptr [ESP + 0x8]
+0047ef65	57	PUSH EDI
+0047ef66	8b7c2410	MOV EDI,dword ptr [ESP + 0x10]
+0047ef6a	8b470c	MOV EAX,dword ptr [EDI + 0xc]
+0047ef6d	8906	MOV dword ptr [ESI],EAX
+0047ef6f	8b4f10	MOV ECX,dword ptr [EDI + 0x10]
+0047ef72	894e04	MOV dword ptr [ESI + 0x4],ECX
+0047ef75	8b5714	MOV EDX,dword ptr [EDI + 0x14]
+0047ef78	895608	MOV dword ptr [ESI + 0x8],EDX
+0047ef7b	e84628f8ff	CALL 0x004017c6
+0047ef80	dc2d50734c00	FSUBR double ptr [0x004c7350]
+0047ef86	d95e3c	FSTP float ptr [ESI + 0x3c]
+0047ef89	e83828f8ff	CALL 0x004017c6
+0047ef8e	dc0d00754c00	FMUL double ptr [0x004c7500]
+0047ef94	e8a7400300	CALL 0x004b3040
+0047ef99	894648	MOV dword ptr [ESI + 0x48],EAX
+0047ef9c	33c0	XOR EAX,EAX
+0047ef9e	c7461000008040	MOV dword ptr [ESI + 0x10],0x40800000
+0047efa5	89460c	MOV dword ptr [ESI + 0xc],EAX
+0047efa8	894614	MOV dword ptr [ESI + 0x14],EAX
+0047efab	8b4f1c	MOV ECX,dword ptr [EDI + 0x1c]
+0047efae	894e34	MOV dword ptr [ESI + 0x34],ECX
+0047efb1	c7461c17b7d139	MOV dword ptr [ESI + 0x1c],0x39d1b717
+0047efb8	894620	MOV dword ptr [ESI + 0x20],EAX
+0047efbb	894618	MOV dword ptr [ESI + 0x18],EAX
+0047efbe	e8443cf8ff	CALL 0x00402c07
+0047efc3	894644	MOV dword ptr [ESI + 0x44],EAX
+0047efc6	8b4654	MOV EAX,dword ptr [ESI + 0x54]
+0047efc9	83f8ff	CMP EAX,-0x1
+0047efcc	7534	JNZ 0x0047f002
+0047efce	c7465802000000	MOV dword ptr [ESI + 0x58],0x2
+0047efd5	8b15d0af5a00	MOV EDX,dword ptr [0x005aafd0]
+0047efdb	8b474c	MOV EAX,dword ptr [EDI + 0x4c]
+0047efde	52	PUSH EDX
+0047efdf	50	PUSH EAX
+0047efe0	e8ed2af8ff	CALL 0x00401ad2
+0047efe5	894654	MOV dword ptr [ESI + 0x54],EAX
+0047efe8	8a506d	MOV DL,byte ptr [EAX + 0x6d]
+0047efeb	80ca04	OR DL,0x4
+0047efee	83c408	ADD ESP,0x8
+0047eff1	88506d	MOV byte ptr [EAX + 0x6d],DL
+0047eff4	8b4e54	MOV ECX,dword ptr [ESI + 0x54]
+0047eff7	b001	MOV AL,0x1
+0047eff9	88416c	MOV byte ptr [ECX + 0x6c],AL
+0047effc	8b7654	MOV ESI,dword ptr [ESI + 0x54]
+0047efff	08466d	OR byte ptr [ESI + 0x6d],AL
+0047f002	5f	POP EDI
+0047f003	5e	POP ESI
+0047f004	c3	RET

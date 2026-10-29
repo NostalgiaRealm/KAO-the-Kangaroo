@@ -1,0 +1,47 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "sources": {
+    "mapCollision": "00455a60",
+    "proxyCollision": "004554c0",
+    "proxyDamage": "004564b0",
+    "pushTranslation": "004acfd0",
+    "pushAcquisition": "00469ed0",
+    "pushRollback": "00466de0",
+    "nativeObjectOverlap": "00424840",
+    "heroStandWrite": "0045f4b0",
+    "heroStandQueries": [
+      "0043d7d0",
+      "0043dea0",
+      "0043faa0"
+    ],
+    "animationStep": "004aac30",
+    "animationQueries": [
+      "0043d620",
+      "0043d680",
+      "0043d6b0",
+      "0043d820",
+      "0043d890",
+      "0043f8f0",
+      "0043f950",
+      "0043f980",
+      "0043faf0",
+      "0043fb60"
+    ]
+  },
+  "implemented": [
+    "world-space animated proxy source triangles",
+    "separate object bounds broadphase buckets",
+    "moving and translated pushable collision transforms",
+    "object state collision filtering",
+    "native damage and material fields",
+    "push projection and rollback",
+    "animation predicate latches",
+    "hero stand consumed latch"
+  ],
+  "limitations": [
+    "native automatic push face acquisition is not integrated",
+    "whole-pushable overlap uses conservative browser AABB/triangle probe",
+    "player penetration and floor solver remain browser approximations",
+    "native object activation effects and clocks are separate work"
+  ]
+}

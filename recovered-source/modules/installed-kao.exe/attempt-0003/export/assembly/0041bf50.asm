@@ -1,0 +1,58 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0041bf50 FUN_0041bf50
+0041bf50	83ec60	SUB ESP,0x60
+0041bf53	53	PUSH EBX
+0041bf54	55	PUSH EBP
+0041bf55	8b6c246c	MOV EBP,dword ptr [ESP + 0x6c]
+0041bf59	56	PUSH ESI
+0041bf5a	57	PUSH EDI
+0041bf5b	33db	XOR EBX,EBX
+0041bf5d	8d742418	LEA ESI,[ESP + 0x18]
+0041bf61	f6c301	TEST BL,0x1
+0041bf64	740c	JZ 0x0041bf72
+0041bf66	8b44247c	MOV EAX,dword ptr [ESP + 0x7c]
+0041bf6a	8b4c2478	MOV ECX,dword ptr [ESP + 0x78]
+0041bf6e	d900	FLD float ptr [EAX]
+0041bf70	eb0a	JMP 0x0041bf7c
+0041bf72	8b4c2478	MOV ECX,dword ptr [ESP + 0x78]
+0041bf76	8b44247c	MOV EAX,dword ptr [ESP + 0x7c]
+0041bf7a	d901	FLD float ptr [ECX]
+0041bf7c	d95ef8	FSTP float ptr [ESI + -0x8]
+0041bf7f	8d7ef8	LEA EDI,[ESI + -0x8]
+0041bf82	f6c302	TEST BL,0x2
+0041bf85	7405	JZ 0x0041bf8c
+0041bf87	d94004	FLD float ptr [EAX + 0x4]
+0041bf8a	eb03	JMP 0x0041bf8f
+0041bf8c	d94104	FLD float ptr [ECX + 0x4]
+0041bf8f	d95efc	FSTP float ptr [ESI + -0x4]
+0041bf92	f6c304	TEST BL,0x4
+0041bf95	7405	JZ 0x0041bf9c
+0041bf97	d94008	FLD float ptr [EAX + 0x8]
+0041bf9a	eb03	JMP 0x0041bf9f
+0041bf9c	d94108	FLD float ptr [ECX + 0x8]
+0041bf9f	8b842480000000	MOV EAX,dword ptr [ESP + 0x80]
+0041bfa6	d91e	FSTP float ptr [ESI]
+0041bfa8	50	PUSH EAX
+0041bfa9	57	PUSH EDI
+0041bfaa	57	PUSH EDI
+0041bfab	e83872feff	CALL 0x004031e8
+0041bfb0	d907	FLD float ptr [EDI]
+0041bfb2	d84500	FADD float ptr [EBP]
+0041bfb5	83c40c	ADD ESP,0xc
+0041bfb8	43	INC EBX
+0041bfb9	83c60c	ADD ESI,0xc
+0041bfbc	83fb08	CMP EBX,0x8
+0041bfbf	d91f	FSTP float ptr [EDI]
+0041bfc1	d946f0	FLD float ptr [ESI + -0x10]
+0041bfc4	d84504	FADD float ptr [EBP + 0x4]
+0041bfc7	d95ef0	FSTP float ptr [ESI + -0x10]
+0041bfca	d94508	FLD float ptr [EBP + 0x8]
+0041bfcd	d846f4	FADD float ptr [ESI + -0xc]
+0041bfd0	d95ef4	FSTP float ptr [ESI + -0xc]
+0041bfd3	7c8c	JL 0x0041bf61
+0041bfd5	5f	POP EDI
+0041bfd6	5e	POP ESI
+0041bfd7	5d	POP EBP
+0041bfd8	5b	POP EBX
+0041bfd9	83c460	ADD ESP,0x60
+0041bfdc	c3	RET

@@ -1,0 +1,131 @@
+{
+  "method": "Untraced original process using verified D7VK XP; read-only native globals; injected XTest events at observed game ticks. Each trace retains last sample per observed tick. No process memory writes or pauses. Event delivery may lag by one or more ticks; compare actual animation transitions.",
+  "native_addresses": {
+    "position": "0x578d24 (3 float32 x,y,z)",
+    "yaw": "0x578d1e (uint16)",
+    "tick": "0x557d3c (uint32)",
+    "source_animation": "0x5660a4",
+    "target_animation": "0x5660ac",
+    "source_frame": "0x578d08",
+    "target_frame": "0x578d0c",
+    "subtick": "0x566b40",
+    "health": "0x4daad0",
+    "lives": "0x56600c"
+  },
+  "cases": [
+    {
+      "trace": "jump-tap-4.json",
+      "keydown_tick": 9764,
+      "keyup_tick": 9768,
+      "baseline_position": [
+        -3024.36669921875,
+        77.51331329345703,
+        -6370.23095703125
+      ],
+      "final_position": [
+        -3024.36669921875,
+        77.51331329345703,
+        -6370.23095703125
+      ],
+      "final_yaw": 33051,
+      "tick_rate_over_sample": 125.36941181637131,
+      "rise": 38.342811584472656,
+      "apex_tick": 9780,
+      "apex_relative_to_keydown": 16,
+      "tick_rate_linear_fit": 124.9978463734299
+    },
+    {
+      "trace": "jump-held-50.json",
+      "keydown_tick": 12003,
+      "keyup_tick": 12053,
+      "baseline_position": [
+        -3024.36669921875,
+        77.51331329345703,
+        -6370.23095703125
+      ],
+      "final_position": [
+        -3024.36669921875,
+        77.51331329345703,
+        -6370.23095703125
+      ],
+      "final_yaw": 33051,
+      "tick_rate_over_sample": 125.14370501934408,
+      "rise": 156.9749526977539,
+      "apex_tick": 12052,
+      "apex_relative_to_keydown": 49,
+      "tick_rate_linear_fit": 124.99385219258386
+    },
+    {
+      "trace": "forward-100.json",
+      "keydown_tick": 17409,
+      "keyup_tick": 17509,
+      "baseline_position": [
+        -3024.36669921875,
+        77.51331329345703,
+        -6370.23095703125
+      ],
+      "final_position": [
+        -3020.4482421875,
+        77.51331329345703,
+        -6224.20654296875
+      ],
+      "final_yaw": 33051,
+      "tick_rate_over_sample": 125.3649580153189,
+      "steady_interval_ticks": [
+        40,
+        80
+      ],
+      "steady_distance_xz": 66.62553479980194,
+      "steady_units_per_second": 208.20479624938105,
+      "tick_rate_linear_fit": 125.00909270675554
+    },
+    {
+      "trace": "turn-right-50.json",
+      "keydown_tick": 25410,
+      "keyup_tick": 25460,
+      "baseline_position": [
+        -3020.4482421875,
+        77.51331329345703,
+        -6224.20654296875
+      ],
+      "final_position": [
+        -3020.4482421875,
+        77.51331329345703,
+        -6224.20654296875
+      ],
+      "final_yaw": 43243,
+      "tick_rate_over_sample": 125.26023571795879,
+      "tick_rate_linear_fit": 125.01249081513998
+    },
+    {
+      "trace": "backward-60.json",
+      "keydown_tick": 2237,
+      "keyup_tick": 2297,
+      "baseline_position": [
+        -3024.36669921875,
+        77.51331329345703,
+        -6370.23095703125
+      ],
+      "final_position": [
+        -3025.521240234375,
+        77.55525207519531,
+        -6413.11962890625
+      ],
+      "final_yaw": 33051,
+      "tick_rate_over_sample": 125.41282427818084,
+      "steady_interval_ticks": [
+        40,
+        56
+      ],
+      "steady_distance_xz": 11.441662307223503,
+      "steady_units_per_second": 89.3879867751836,
+      "tick_rate_linear_fit": 125.01067824970316
+    }
+  ],
+  "limits": [
+    "The original game process was untraced for every case listed here. The shared Wine server still had filesystem tracing in this initial series; this can affect event delivery and elapsed time. Later camera/pickup/look measurements use fully untraced game and server.",
+    "Samples read individual fields non-atomically. Align comparison from animation transitions, not requested keydown alone.",
+    "Observed tick increments establish native state order; wall-clock fit is supportive rather than a substitute for counter evidence."
+  ],
+  "continued_evidence_document": "docs/native-runtime-observations.md"
+}

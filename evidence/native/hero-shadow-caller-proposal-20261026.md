@@ -1,0 +1,17 @@
+# Prospective PD031: ordinary hero-shadow caller
+
+Three source-backed differences are confined to the production hero-shadow call in `src/main.js`. The shadow helper already accepts the required plane and scale.
+
+- Original `0046cf70` returns immediately while `00578de0` contains an attached vehicle. The port does not test the active ride. Retained Level10/EXTRA miss traces at tick156 establish supplied DECHA/DECHA_EX attachment with body alpha255; these are controlled state selections, not shadow render captures.
+- Original ordinary play passes the last physics plane at `00566088`. The port instead asks the world for a fresh floor at the live player position, with default above100/mask1. Ordinary movement queried before later collision/leave displacement using above50/mask9. Use the existing valid `player.floorPlane`; do not change its producers or shared reflection/vehicle consumers.
+- Original passes `float32(00566010 * 24)`, where `0046c3b0` sets scale to `(duration-elapsed)/duration` during portal departure. The port scales the hero but omits the shadow scale, leaving radius24. At the retained original elapsed62/duration124 sample, the source radius is12. Pass the existing `player.leave.renderScale` to the shadow update.
+
+Preserve `hero.mesh.position` as the existing smooth display/retry-position adaptation. Preserve current body-alpha, angel and Look visibility gates, geometry, materials, color handling and render order. An explicit active-vehicle gate is additional. There is no original-bug correction or physics change in this proposal.
+
+The source caller’s parameter1 is recorded-demo playback (`005581a8`), not retry: it queries at the retained body position with mask1/above10. Ordinary play uses parameter0. Do not add this fresh-query branch to gameplay.
+
+`00460600` clears seven floor-cache DWORDs while retaining the body-draw region. The port’s reset-null plane should therefore remain ineligible until a real movement update supplies a plane; the retry draw’s retained position does not justify querying the new live spawn. Existing retry evidence establishes draw retention/reset ordering, but does not measure the shadow or record the plane. No retry-shadow pixel difference is claimed.
+
+Boundaries remain explicit. `0045f4b0` clears the plane for NoGravity; on a missing floor it creates a horizontal plane at −65536 (or liveY under the separate debug flag). The port’s existing null/undefined cache does not reconstruct that fallback, and this proposal does not alter shared physics data. Original `00578d80` also includes source-frame bounds admission from `00411970`/`00411d70` and is cleared by the ordinary angel draw; the current visibility gates do not establish native bounds-cull parity. Demo playback, model culling, disabled-player gating and full GPU/pixel equivalence remain separate.
+
+Focused checks should inspect the actual production caller (or a minimal pure caller adapter): no fresh floor query; exact cached-plane identity; attached and detached supplied controls; scale propagation at1,0.5,0 through the existing geometry helper; null/zero plane after reset or NoGravity; retry retained display position; and unchanged body/angel/Look gates. Only affected shadow checks are needed. Existing leave and type1 shadow receipts can be reused without native replay. No implementation, product execution, build, browser, Wine or campaign run occurred during this audit.

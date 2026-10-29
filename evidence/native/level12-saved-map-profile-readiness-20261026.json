@@ -1,0 +1,75 @@
+{
+  "scope": "Offline preparation only. No native/browser launch, actual Level11 completion, new earned save, or Level12 runtime claim.",
+  "finding": "The shared helper derives expected map context from the loaded profile payload, so the corrected source-backed guard applies to Level12 without changing its profile contract.",
+  "readout": {
+    "coins": "0x644dd8 low16",
+    "gloves": "0x647344 byte",
+    "lives": "0x644f74 byte",
+    "selected": "0x6473c4 uint32",
+    "loadedSlot": "0x644f70 signed32",
+    "unlockRecords": "31 values at0x645264 stride0x110"
+  },
+  "verified": {
+    "command": "python3 -m unittest tools.native.test_earned_entry_profile.ProfileGuards.test_level12_profile_reaches_exact_saved_map_guard",
+    "ran": 1,
+    "passed": 1,
+    "reportedSeconds": 0.001,
+    "syntheticData": "TemporaryDirectory only, automatically removed; never installed or represented as an earned save.",
+    "accepted": "Profile-bound selected11/587coins/2lives, normal, no cheat, slot0, exact unlocks while player globals remain0.",
+    "rejected": [
+      "stale Level11 selected10",
+      "stale544coins",
+      "stale0lives",
+      "selected unlock removed",
+      "loaded slot1"
+    ]
+  },
+  "requiredNext": "Actual ordinary Level11 completion and saved-slot receipt, then prepare_native_level12_profile.mjs. A separately granted exclusive native lease is still required for --run.",
+  "files": [
+    {
+      "path": "tools/native/capture_level11_earned32.py",
+      "bytes": 25851,
+      "sha256": "84a565ff2bf9091f51628badbbcd3de38183d392db86d46360234e2e90e4d58e"
+    },
+    {
+      "path": "tools/native/earned_entry_profile.py",
+      "bytes": 3354,
+      "sha256": "67acbeabacaa8e38e859523f4a50e9cbb07e456a57b1a08f01f8a04350abe4a8"
+    },
+    {
+      "path": "tools/native/saved_map_observer.py",
+      "bytes": 2588,
+      "sha256": "33b4c9dd81fdd8fd9dfa125b7a598e7c3f3e238b5229df40d99510fd7bb41f7f"
+    },
+    {
+      "path": "tools/native/test_earned_entry_profile.py",
+      "bytes": 4206,
+      "sha256": "1144a93d52d8ca992b2528a68ee658648f464ebf3825e029a7c26297d20aa836"
+    },
+    {
+      "path": "tools/prepare_native_level12_profile.mjs",
+      "bytes": 1806,
+      "sha256": "e716df38eed29633f9d7516eff6bcec8410095cf2ea1a71c1bd6a28592054e93"
+    },
+    {
+      "path": "tools/earned_boundary.mjs",
+      "bytes": 2067,
+      "sha256": "00a0471731a2edacfb1080c805297a78b95ff700515d5da966b05d9b919c3fdf"
+    },
+    {
+      "path": "docs/level12-native-reference-plan.md",
+      "bytes": 11716,
+      "sha256": "2a1e8b5173b41ef040f1d7719babbf5cf2a22229439aa91dc02ccf3b63e71f7a"
+    },
+    {
+      "path": "evidence/native/level11-checkpoint-map-guard-correction-20261026.json",
+      "bytes": 7603,
+      "sha256": "20acb0aa2394e161ffedf86e45f8651dff3d314fde21a7f3c2ec238cd5faede4"
+    },
+    {
+      "path": "evidence/reference/level11-earned32-checkpoint-20261026-b/report.json",
+      "bytes": 4372806,
+      "sha256": "f3d4ca67bd26c86491139c3efb5d5fd97c1d83ffad15480c7af24ce21e963085"
+    }
+  ]
+}

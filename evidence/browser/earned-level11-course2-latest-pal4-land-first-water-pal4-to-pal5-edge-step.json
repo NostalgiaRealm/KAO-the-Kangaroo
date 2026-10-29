@@ -1,0 +1,286 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-first-water-detached-candidates.json",
+  "section": "first-water-pal4-to-pal5-edge",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal4-land-first-water-pal4-to-pal5-edge-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "pal4-land",
+        "tools/routes/level11-first-water-detached-candidates.json",
+        "first-water-pal4-to-pal5-edge"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal4-land-first-water-pal4-to-pal5-edge-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-first-water-detached-candidates.json",
+        "first-water-pal4-to-pal5-edge",
+        "pal4-land"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal4-land-first-water-pal4-to-pal5-edge-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal4-east-edge-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-pal4-east-edge-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal4-east-edge-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-pal4-east-edge-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal4-east-edge-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "pal4-east-edge"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal4-east-edge-capture3.log"
+    }
+  ],
+  "pal4-land": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 21933,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 21933,
+      "state": {
+        "x": 9038.888671875,
+        "y": -401.9430847167969,
+        "z": -2307.957275390625,
+        "yawUnits": 16285,
+        "animation": "stop",
+        "frame": 10.5,
+        "health": 50,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 9366,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-pal4-land-first-water-pal4-to-pal5-edge-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 50,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 1210.7483147030337,
+      "end": {
+        "tag": "end",
+        "tick": 22203,
+        "position": {
+          "x": 9159.81640625,
+          "y": -536.9938354492188,
+          "z": -2331.013671875
+        },
+        "yaw": 46077,
+        "animation": "stop",
+        "sourceAnimation": "trnl",
+        "sourceFrame": 11,
+        "targetFrame": 4,
+        "phase": {
+          "phase": 1,
+          "drawPhase": 0,
+          "quarterStep": true
+        },
+        "grounded": false,
+        "health": 50,
+        "coins": 587,
+        "lives": 2,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 3,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 0,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 4,
+          "groundFrames": 0,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 500,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": false,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN4",
+          "state": 1,
+          "position": {
+            "x": 8028.17529296875,
+            "y": -357.7542724609375,
+            "z": -1493.581298828125
+          },
+          "distance": 1407.8013314013263
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-first-water-pal4-to-pal5-edge-pal4-land-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 22205,
+      "mode": "paused",
+      "scene": "level.11",
+      "sampledScene": "level.11",
+      "state": {
+        "x": 9159.4951171875,
+        "y": -519.1788940429688,
+        "z": -2331.0283203125,
+        "yawUnits": 46077,
+        "animation": "stop",
+        "frame": 9.5,
+        "health": 50,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 3,
+        "drawPhase": 2,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 9366,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "animation": "stop",
+      "grounded": false,
+      "groundObject": null,
+      "groundKind": null,
+      "directionDelay": {
+        "forward": 5,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "pal4-east-edge": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 22205,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 22205,
+      "state": {
+        "x": 9159.4951171875,
+        "y": -519.1788940429688,
+        "z": -2331.0283203125,
+        "yawUnits": 46077,
+        "animation": "stop",
+        "frame": 9.5,
+        "health": 50,
+        "coins": 587,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 9366,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

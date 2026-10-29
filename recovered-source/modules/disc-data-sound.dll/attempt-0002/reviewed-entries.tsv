@@ -1,0 +1,15 @@
+# Original sound.dll SHA256 b22b824af6d2f91898700721c20215380f233e795596535b01f4299832b74f5b
+# First audited export: recovered-source/modules/disc-data-sound.dll/attempt-0001/export
+# Analyst labels describe evidence locations, not recovered original names.
+address	name	evidence
+100013a0	interface_table_entry_100013a0	Exported QueryInterface100013f0 returns table10007030; slot1000703c points here. Decoded call-return routine lies outside any function.
+100013b0	interface_table_entry_100013b0	Exported QueryInterface100013f0 returns table10007030; slot10007040 points here. Decoded indexed accessor ends in RET outside any function.
+100013c0	interface_table_entry_100013c0	Exported QueryInterface100013f0 returns table10007030; slot10007044 points here. Decoded global accessor ends in RET outside any function.
+100013d0	interface_table_entry_100013d0	Exported QueryInterface100013f0 returns table10007030; slot10007048 points here. Decoded indexed accessor ends in RET outside any function.
+100013e0	interface_table_entry_100013e0	Exported QueryInterface100013f0 returns table10007030; slot1000704c points here. Decoded indexed accessor ends in RET outside any function.
+1000379e	initialization_table_entry_1000379e	Data pointer at1000700c selects this decoded initialization routine outside any function; internal branches and ending RET are present in assembly.tsv.
+10004de8	seh_filter_entry_10004de8	Exception table pointer10006494 selects PUSH1 POP EAX RET. Adjacent handler at10004dec is separately identified; do not merge or infer ordinary arguments.
+10004e9c	seh_filter_entry_10004e9c	Exception table pointer100064a0 selects PUSH1 POP EAX RET. Adjacent handler at10004ea0 remains separately identified.
+10005020	seh_filter_entry_10005020	Exception table pointer100064ac selects PUSH1 POP EAX RET. Adjacent handler at10005024 remains separately identified.
+100052ec	seh_callback_entry_100052ec	Original instruction10005318 pushes100052ec into the structured-exception registration routine1000530e. The decoded handler ends in RET and lies outside any function.
+100053c4	seh_callback_entry_100053c4	Original instructions10004ce2 and10004f31 push100053c4 into structured-exception registration. Decoded handler has established internal control flow and lies outside any function.

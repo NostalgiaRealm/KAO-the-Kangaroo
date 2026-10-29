@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {nativeEmitterFaces,nativeActorAnchors} from '../src/game/actor-anchors.js';
+const face=(a,flags)=>[a,0,a+1,0,a+2,0,flags,0];
+const key=(x=0)=>[0,0,0,0,0,x,0,0];
+function fixture(){const model={facesRaw:[face(0,2)],objects:[{vertexCount:3,groups:[[[0,0,0],[3,0,0],[0,3,0]]]}],motions:[{frameCount:2,keys:[[key()],[key(8)]]}]};return {model,motion:0,sourceMotion:0,frame:0,sourceFrame:0,blendFrames:0,blendProgress:0,scale:1,yawIndex:4096,position:{x:10,y:20,z:30}};}
+test('emitter faces retain native swap-to-tail partition order',()=>{const model={facesRaw:[face(0,2),face(3,0),face(6,2),face(9,0),face(12,2)]};assert.deepEqual(nativeEmitterFaces(model),[[6,7,8],[12,13,14],[0,1,2]]);});
+test('attachment centroid and100unit normal use native Y/Z exchange and reflected world adapter',()=>{const a=fixture(),[center,end]=nativeActorAnchors(a);assert.deepEqual(center,{x:11,y:20,z:31});assert.deepEqual(end,{x:11,y:-80,z:31});a.position.z=-30;const reflected=nativeActorAnchors(a,0,{coordinateZ:-1});assert.deepEqual(reflected,[{x:11,y:20,z:-31},{x:11,y:-80,z:-31}]);});
+test('held attachment samples posed vertices between integer animation frames',()=>{const a=fixture();assert.equal(nativeActorAnchors(a,0,{interpolated:true,tick:1})[0].x,13);assert.equal(nativeActorAnchors(a,0,{tick:1})[0].x,11);a.frame=1;assert.equal(nativeActorAnchors(a,0,{interpolated:true,tick:3})[0].x,13);});
+test('shipped boss models expose original emitter triangles in native order',()=>{for(const [id,expected]of [['boss3',[[233,234,235]]],['boss4',[[237,238,239],[466,467,468]]],['boss5',[[471,473,472]]]]){const model=JSON.parse(fs.readFileSync(new URL(`../public/assets/models/charact/${id}/output.bin.json`,import.meta.url)));assert.deepEqual(nativeEmitterFaces(model),expected);}});

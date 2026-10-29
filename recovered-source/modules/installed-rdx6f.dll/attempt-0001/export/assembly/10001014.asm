@@ -1,0 +1,3 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 10001014 _QueryInterface@4
+10001014	e9f7390000	JMP 0x10004a10

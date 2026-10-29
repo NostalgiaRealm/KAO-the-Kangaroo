@@ -1,0 +1,262 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-second-stone-edge.json",
+  "section": "second-stone-edge",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-checkpoint-collected-second-stone-edge-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "checkpoint-collected",
+        "tools/routes/level11-second-stone-edge.json",
+        "second-stone-edge"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-checkpoint-collected-second-stone-edge-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-second-stone-edge.json",
+        "second-stone-edge",
+        "checkpoint-collected"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-checkpoint-collected-second-stone-edge-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-second-stone-takeoff-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-second-stone-takeoff-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-second-stone-takeoff-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-second-stone-takeoff-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-second-stone-takeoff-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "second-stone-takeoff"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-second-stone-takeoff-capture3.log"
+    }
+  ],
+  "checkpoint-collected": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 8828,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 8828,
+      "state": {
+        "x": 2328.2548828125,
+        "y": -311.54046630859375,
+        "z": -1962.4495849609375,
+        "yawUnits": 30855,
+        "animation": "stop",
+        "frame": 29.5,
+        "health": 100,
+        "coins": 562,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-checkpoint-collected-second-stone-edge-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 544.3459849110112,
+      "end": {
+        "tag": "end",
+        "tick": 8913,
+        "position": {
+          "x": 2297.360107421875,
+          "y": -335.02349853515625,
+          "z": -2002.81005859375
+        },
+        "yaw": 25367,
+        "animation": "stop",
+        "sourceAnimation": "run",
+        "sourceFrame": 14,
+        "targetFrame": 4,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 325046,
+        "health": 100,
+        "coins": 562,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 11,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 97,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 390,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 0.1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "FOKA5",
+          "state": 1,
+          "position": {
+            "x": 1974.1319580078125,
+            "y": -357.755126953125,
+            "z": -1495.7369384765625
+          },
+          "distance": 601.331510665306
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-second-stone-edge-checkpoint-collected-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 8934,
+      "mode": "paused",
+      "scene": "level.11",
+      "state": {
+        "x": 2288.841552734375,
+        "y": -346.2819519042969,
+        "z": -2013.00634765625,
+        "yawUnits": 25367,
+        "animation": "stop",
+        "frame": 7,
+        "health": 100,
+        "coins": 562,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 1,
+        "drawPhase": 0,
+        "quarterStep": true
+      },
+      "lifecycle": {
+        "lastLoadTick": 2472,
+        "suspended": false,
+        "checkpointTick": 2472
+      }
+    }
+  },
+  "second-stone-takeoff": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 8934,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 8934,
+      "state": {
+        "x": 2288.841552734375,
+        "y": -346.2819519042969,
+        "z": -2013.00634765625,
+        "yawUnits": 25367,
+        "animation": "stop",
+        "frame": 7,
+        "health": 100,
+        "coins": 562,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

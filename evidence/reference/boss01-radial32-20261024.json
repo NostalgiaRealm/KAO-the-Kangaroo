@@ -1,0 +1,6545 @@
+{
+  "status": "completed",
+  "startedUnix": 1792801422.539185,
+  "nativeMemoryWrites": false,
+  "gameFileWrites": false,
+  "keyboard": "Owned XTest arrows/left Control only",
+  "strategy": "radial",
+  "requested": {
+    "seconds": 20,
+    "idleWaitSeconds": 10,
+    "maxTicks": 1500,
+    "strategy": "radial"
+  },
+  "coordinateConvention": "Raw native XYZ; controller target/distance use prepared [X,Y,-Z], native yaw unchanged.",
+  "scope": "One first accepted hit or bounded abort; not a complete native fight, controller parity or AV capture.",
+  "limits": "Separate reads are not atomic, including within one tick. Cross-tick rows are retained but never used for input. XTest requests can precede effective sampled input. No interpolation. Runtime is left alive without an injected pause.",
+  "fields": {
+    "worldTick": {
+      "address": "0x557d3c",
+      "littleEndianStruct": "I"
+    },
+    "livePhase": {
+      "address": "0x566b40",
+      "littleEndianStruct": "I"
+    },
+    "drawPhase": {
+      "address": "0x566028",
+      "littleEndianStruct": "I"
+    },
+    "sampledMask": {
+      "address": "0x566b44",
+      "littleEndianStruct": "I"
+    },
+    "forward": {
+      "address": "0x566bb4",
+      "littleEndianStruct": "I"
+    },
+    "backward": {
+      "address": "0x565c70",
+      "littleEndianStruct": "I"
+    },
+    "right": {
+      "address": "0x566b4c",
+      "littleEndianStruct": "I"
+    },
+    "left": {
+      "address": "0x566b54",
+      "littleEndianStruct": "I"
+    },
+    "strafeLeft": {
+      "address": "0x566a3c",
+      "littleEndianStruct": "I"
+    },
+    "strafeRight": {
+      "address": "0x566a74",
+      "littleEndianStruct": "I"
+    },
+    "jump": {
+      "address": "0x565a80",
+      "littleEndianStruct": "I"
+    },
+    "forwardDelay": {
+      "address": "0x578d9c",
+      "littleEndianStruct": "I"
+    },
+    "backwardDelay": {
+      "address": "0x578d98",
+      "littleEndianStruct": "I"
+    },
+    "position": {
+      "address": "0x578d24",
+      "littleEndianStruct": "3f"
+    },
+    "yaw": {
+      "address": "0x578d1e",
+      "littleEndianStruct": "H"
+    },
+    "priorQuarterPosition": {
+      "address": "0x56688c",
+      "littleEndianStruct": "3f"
+    },
+    "sourceAnimation": {
+      "address": "0x5660a4",
+      "littleEndianStruct": "i"
+    },
+    "targetAnimation": {
+      "address": "0x5660ac",
+      "littleEndianStruct": "i"
+    },
+    "sourceFrame": {
+      "address": "0x578d08",
+      "littleEndianStruct": "i"
+    },
+    "targetFrame": {
+      "address": "0x578d0c",
+      "littleEndianStruct": "i"
+    },
+    "grounded": {
+      "address": "0x566198",
+      "littleEndianStruct": "I"
+    },
+    "floorNormal": {
+      "address": "0x566088",
+      "littleEndianStruct": "3f"
+    },
+    "floorFacePointer": {
+      "address": "0x566098",
+      "littleEndianStruct": "I"
+    },
+    "material": {
+      "address": "0x565914",
+      "littleEndianStruct": "I"
+    },
+    "groundLow": {
+      "address": "0x565d50",
+      "littleEndianStruct": "I"
+    },
+    "groundHigh": {
+      "address": "0x565c6c",
+      "littleEndianStruct": "I"
+    },
+    "noGround": {
+      "address": "0x565a88",
+      "littleEndianStruct": "I"
+    },
+    "gravityTicks": {
+      "address": "0x566c5c",
+      "littleEndianStruct": "I"
+    },
+    "velocityY": {
+      "address": "0x565ac4",
+      "littleEndianStruct": "f"
+    },
+    "stationary": {
+      "address": "0x5658e0",
+      "littleEndianStruct": "I"
+    },
+    "stationaryCount": {
+      "address": "0x565ff0",
+      "littleEndianStruct": "I"
+    },
+    "stationaryCooldown": {
+      "address": "0x566c34",
+      "littleEndianStruct": "I"
+    },
+    "stationaryReady": {
+      "address": "0x565954",
+      "littleEndianStruct": "I"
+    },
+    "walkableGrace": {
+      "address": "0x578e00",
+      "littleEndianStruct": "I"
+    },
+    "stationaryJump": {
+      "address": "0x578e04",
+      "littleEndianStruct": "I"
+    },
+    "previousGrounded": {
+      "address": "0x578e08",
+      "littleEndianStruct": "I"
+    },
+    "jumpPrevious": {
+      "address": "0x566c30",
+      "littleEndianStruct": "I"
+    },
+    "jumpStart": {
+      "address": "0x566004",
+      "littleEndianStruct": "i"
+    },
+    "airFrames": {
+      "address": "0x566c74",
+      "littleEndianStruct": "I"
+    },
+    "groundFrames": {
+      "address": "0x566b6c",
+      "littleEndianStruct": "I"
+    },
+    "forcedGround": {
+      "address": "0x578da0",
+      "littleEndianStruct": "I"
+    },
+    "animationBreak": {
+      "address": "0x565fc8",
+      "littleEndianStruct": "I"
+    },
+    "health": {
+      "address": "0x4daad0",
+      "littleEndianStruct": "i"
+    },
+    "lives": {
+      "address": "0x56600c",
+      "littleEndianStruct": "i"
+    },
+    "cameraPosition": {
+      "address": "0x57d768",
+      "littleEndianStruct": "3f"
+    },
+    "cameraAngles": {
+      "address": "0x57d774",
+      "littleEndianStruct": "3H"
+    },
+    "width": {
+      "address": "0x4d344c",
+      "littleEndianStruct": "I"
+    },
+    "height": {
+      "address": "0x4d3450",
+      "littleEndianStruct": "I"
+    },
+    "bpp": {
+      "address": "0x4d3454",
+      "littleEndianStruct": "I"
+    },
+    "forwardSpeed": {
+      "address": "0x565fdc",
+      "littleEndianStruct": "f"
+    },
+    "backwardSpeed": {
+      "address": "0x566b48",
+      "littleEndianStruct": "f"
+    },
+    "forwardDisplacement": {
+      "address": "0x5661a4",
+      "littleEndianStruct": "f"
+    },
+    "strafeDisplacement": {
+      "address": "0x5661b4",
+      "littleEndianStruct": "f"
+    },
+    "yawStep": {
+      "address": "0x5669f0",
+      "littleEndianStruct": "i"
+    },
+    "gameplay": {
+      "address": "0x55b07c",
+      "littleEndianStruct": "I"
+    },
+    "pendingSceneState": {
+      "address": "0x557d38",
+      "littleEndianStruct": "i"
+    },
+    "fallTicks": {
+      "address": "0x578d84",
+      "littleEndianStruct": "I"
+    },
+    "deathTicks": {
+      "address": "0x565c64",
+      "littleEndianStruct": "I"
+    },
+    "hits": {
+      "address": "0x523860",
+      "littleEndianStruct": "i"
+    },
+    "requiredHits": {
+      "address": "0x4cf1a0",
+      "littleEndianStruct": "i"
+    },
+    "bossIndex": {
+      "address": "0x523868",
+      "littleEndianStruct": "i"
+    },
+    "anvilOrigin": {
+      "address": "0x523870",
+      "littleEndianStruct": "3f"
+    },
+    "anvilHitLock": {
+      "address": "0x5238b8",
+      "littleEndianStruct": "i"
+    },
+    "winLock": {
+      "address": "0x5238ac",
+      "littleEndianStruct": "i"
+    },
+    "celebration": {
+      "address": "0x52389c",
+      "littleEndianStruct": "i"
+    },
+    "cameraSmoothPosition": {
+      "address": "0x524920",
+      "littleEndianStruct": "3f"
+    },
+    "rngState": {
+      "address": "0x4cd5b8",
+      "littleEndianStruct": "I"
+    },
+    "contactCounter": {
+      "address": "0x566998",
+      "littleEndianStruct": "i"
+    },
+    "cullingEnabled": {
+      "address": "0x55acf8",
+      "littleEndianStruct": "I"
+    },
+    "farClip": {
+      "address": "0x55b1c8",
+      "littleEndianStruct": "i"
+    }
+  },
+  "actorLayout": {
+    "base": "0x513c40",
+    "countAddress": "0x513c30",
+    "stride": 736,
+    "fields": {
+      "position": {
+        "offset": "0x8",
+        "littleEndianStruct": "3f"
+      },
+      "yawIndex": {
+        "offset": "0x18",
+        "littleEndianStruct": "I"
+      },
+      "yawDegrees": {
+        "offset": "0x24",
+        "littleEndianStruct": "f"
+      },
+      "motion": {
+        "offset": "0x30",
+        "littleEndianStruct": "I"
+      },
+      "frame": {
+        "offset": "0x34",
+        "littleEndianStruct": "I"
+      },
+      "sourceMotion": {
+        "offset": "0x3c",
+        "littleEndianStruct": "I"
+      },
+      "sourceFrame": {
+        "offset": "0x40",
+        "littleEndianStruct": "I"
+      },
+      "pendingSlot": {
+        "offset": "0x44",
+        "littleEndianStruct": "I"
+      },
+      "pendingFrame": {
+        "offset": "0x48",
+        "littleEndianStruct": "I"
+      },
+      "blendFrames": {
+        "offset": "0x4c",
+        "littleEndianStruct": "I"
+      },
+      "blendProgress": {
+        "offset": "0x50",
+        "littleEndianStruct": "I"
+      },
+      "cooldown": {
+        "offset": "0x58",
+        "littleEndianStruct": "i"
+      },
+      "contactCooldown": {
+        "offset": "0x5c",
+        "littleEndianStruct": "i"
+      },
+      "state": {
+        "offset": "0x60",
+        "littleEndianStruct": "B"
+      },
+      "speed": {
+        "offset": "0x74",
+        "littleEndianStruct": "f"
+      },
+      "speedDelta": {
+        "offset": "0x78",
+        "littleEndianStruct": "f"
+      },
+      "pathIndex": {
+        "offset": "0x7c",
+        "littleEndianStruct": "i"
+      },
+      "pathFraction": {
+        "offset": "0x80",
+        "littleEndianStruct": "f"
+      },
+      "attackPower": {
+        "offset": "0x118",
+        "littleEndianStruct": "i"
+      },
+      "clock": {
+        "offset": "0x128",
+        "littleEndianStruct": "I"
+      },
+      "flags": {
+        "offset": "0x140",
+        "littleEndianStruct": "I"
+      },
+      "alpha": {
+        "offset": "0x144",
+        "littleEndianStruct": "I"
+      },
+      "specialType": {
+        "offset": "0x210",
+        "littleEndianStruct": "i"
+      },
+      "slot": {
+        "offset": "0x228",
+        "littleEndianStruct": "I"
+      },
+      "sourceSlot": {
+        "offset": "0x22c",
+        "littleEndianStruct": "I"
+      },
+      "fade": {
+        "offset": "0x24c",
+        "littleEndianStruct": "i"
+      },
+      "fadeStart": {
+        "offset": "0x250",
+        "littleEndianStruct": "i"
+      },
+      "chaseTicks": {
+        "offset": "0x254",
+        "littleEndianStruct": "i"
+      },
+      "wait": {
+        "offset": "0x258",
+        "littleEndianStruct": "i"
+      },
+      "floor": {
+        "offset": "0x260",
+        "littleEndianStruct": "f"
+      },
+      "velocity": {
+        "offset": "0x264",
+        "littleEndianStruct": "f"
+      },
+      "push": {
+        "offset": "0x268",
+        "littleEndianStruct": "f"
+      },
+      "direction": {
+        "offset": "0x270",
+        "littleEndianStruct": "3f"
+      },
+      "pendingFlag": {
+        "offset": "0x2c0",
+        "littleEndianStruct": "I"
+      }
+    }
+  },
+  "sampleCount": 1511,
+  "crossTickRows": 7,
+  "events": [
+    {
+      "sequence": 0,
+      "tick": 145,
+      "wallUnix": 1792801422.7364006,
+      "monotonicSeconds": 24035.693075081,
+      "desired": [
+        "turnRight"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24035.693333379
+    },
+    {
+      "sequence": 43,
+      "tick": 170,
+      "wallUnix": 1792801422.9371452,
+      "monotonicSeconds": 24035.893819702,
+      "desired": [
+        "forward",
+        "turnRight"
+      ],
+      "changes": [
+        {
+          "key": "forward",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24035.894080641
+    },
+    {
+      "sequence": 72,
+      "tick": 187,
+      "wallUnix": 1792801423.0724719,
+      "monotonicSeconds": 24036.029146058,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24036.029415146
+    },
+    {
+      "sequence": 122,
+      "tick": 216,
+      "wallUnix": 1792801423.30472,
+      "monotonicSeconds": 24036.261394325,
+      "desired": [
+        "forward",
+        "turnRight"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24036.261612254
+    },
+    {
+      "sequence": 136,
+      "tick": 224,
+      "wallUnix": 1792801423.369977,
+      "monotonicSeconds": 24036.326651323,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24036.326940411
+    },
+    {
+      "sequence": 237,
+      "tick": 282,
+      "wallUnix": 1792801423.8397038,
+      "monotonicSeconds": 24036.796378175,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24036.796596804
+    },
+    {
+      "sequence": 244,
+      "tick": 287,
+      "wallUnix": 1792801423.8724716,
+      "monotonicSeconds": 24036.829145983,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24036.829385292
+    },
+    {
+      "sequence": 273,
+      "tick": 303,
+      "wallUnix": 1792801424.0069134,
+      "monotonicSeconds": 24036.963587834,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24036.963853812
+    },
+    {
+      "sequence": 280,
+      "tick": 307,
+      "wallUnix": 1792801424.0397842,
+      "monotonicSeconds": 24036.996458591,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24036.99670898
+    },
+    {
+      "sequence": 301,
+      "tick": 320,
+      "wallUnix": 1792801424.1371741,
+      "monotonicSeconds": 24037.093848491,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.094110729
+    },
+    {
+      "sequence": 323,
+      "tick": 332,
+      "wallUnix": 1792801424.2397308,
+      "monotonicSeconds": 24037.196405318,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.196625287
+    },
+    {
+      "sequence": 359,
+      "tick": 353,
+      "wallUnix": 1792801424.4068196,
+      "monotonicSeconds": 24037.363493808,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.363751236
+    },
+    {
+      "sequence": 373,
+      "tick": 362,
+      "wallUnix": 1792801424.4724798,
+      "monotonicSeconds": 24037.429154112,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.429399441
+    },
+    {
+      "sequence": 387,
+      "tick": 370,
+      "wallUnix": 1792801424.5377104,
+      "monotonicSeconds": 24037.49438459,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.494615179
+    },
+    {
+      "sequence": 401,
+      "tick": 378,
+      "wallUnix": 1792801424.6026273,
+      "monotonicSeconds": 24037.55930173,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.559513518
+    },
+    {
+      "sequence": 416,
+      "tick": 387,
+      "wallUnix": 1792801424.6723547,
+      "monotonicSeconds": 24037.62902907,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.629288658
+    },
+    {
+      "sequence": 423,
+      "tick": 391,
+      "wallUnix": 1792801424.7053976,
+      "monotonicSeconds": 24037.662071816,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.662371904
+    },
+    {
+      "sequence": 430,
+      "tick": 395,
+      "wallUnix": 1792801424.737934,
+      "monotonicSeconds": 24037.694608425,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.694890503
+    },
+    {
+      "sequence": 437,
+      "tick": 399,
+      "wallUnix": 1792801424.7708888,
+      "monotonicSeconds": 24037.727563132,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.72784633
+    },
+    {
+      "sequence": 444,
+      "tick": 403,
+      "wallUnix": 1792801424.8036618,
+      "monotonicSeconds": 24037.76033616,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.760547768
+    },
+    {
+      "sequence": 451,
+      "tick": 407,
+      "wallUnix": 1792801424.836262,
+      "monotonicSeconds": 24037.792936349,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.793252577
+    },
+    {
+      "sequence": 458,
+      "tick": 412,
+      "wallUnix": 1792801424.8690739,
+      "monotonicSeconds": 24037.825748156,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.825974695
+    },
+    {
+      "sequence": 480,
+      "tick": 424,
+      "wallUnix": 1792801424.971767,
+      "monotonicSeconds": 24037.928441403,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24037.928656822
+    },
+    {
+      "sequence": 501,
+      "tick": 437,
+      "wallUnix": 1792801425.070637,
+      "monotonicSeconds": 24038.027311313,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24038.027536222
+    },
+    {
+      "sequence": 530,
+      "tick": 453,
+      "wallUnix": 1792801425.2059336,
+      "monotonicSeconds": 24038.162608019,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24038.162860897
+    },
+    {
+      "sequence": 551,
+      "tick": 466,
+      "wallUnix": 1792801425.3032136,
+      "monotonicSeconds": 24038.259887949,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24038.260148927
+    },
+    {
+      "sequence": 573,
+      "tick": 478,
+      "wallUnix": 1792801425.405239,
+      "monotonicSeconds": 24038.361913359,
+      "desired": [
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "forward",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24038.362190398
+    },
+    {
+      "sequence": 695,
+      "tick": 549,
+      "wallUnix": 1792801425.9728894,
+      "monotonicSeconds": 24038.929563678,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "forward",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24038.929849616
+    },
+    {
+      "sequence": 723,
+      "tick": 566,
+      "wallUnix": 1792801426.1036992,
+      "monotonicSeconds": 24039.060373461,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24039.06059851
+    },
+    {
+      "sequence": 809,
+      "tick": 616,
+      "wallUnix": 1792801426.5029263,
+      "monotonicSeconds": 24039.459600719,
+      "desired": [
+        "forward",
+        "turnRight"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24039.459936807
+    },
+    {
+      "sequence": 824,
+      "tick": 624,
+      "wallUnix": 1792801426.572862,
+      "monotonicSeconds": 24039.529536427,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24039.529767146
+    },
+    {
+      "sequence": 831,
+      "tick": 628,
+      "wallUnix": 1792801426.6057558,
+      "monotonicSeconds": 24039.562430274,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24039.562655663
+    },
+    {
+      "sequence": 838,
+      "tick": 633,
+      "wallUnix": 1792801426.6384838,
+      "monotonicSeconds": 24039.595157983,
+      "desired": [
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "forward",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24039.595428951
+    },
+    {
+      "sequence": 888,
+      "tick": 662,
+      "wallUnix": 1792801426.8711557,
+      "monotonicSeconds": 24039.827830188,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "forward",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24039.828127186
+    },
+    {
+      "sequence": 917,
+      "tick": 678,
+      "wallUnix": 1792801427.006969,
+      "monotonicSeconds": 24039.96364335,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24039.963941358
+    },
+    {
+      "sequence": 1002,
+      "tick": 728,
+      "wallUnix": 1792801427.402819,
+      "monotonicSeconds": 24040.359493258,
+      "desired": [
+        "forward",
+        "turnRight"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24040.359715647
+    },
+    {
+      "sequence": 1017,
+      "tick": 737,
+      "wallUnix": 1792801427.4724424,
+      "monotonicSeconds": 24040.429116779,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24040.429416107
+    },
+    {
+      "sequence": 1024,
+      "tick": 741,
+      "wallUnix": 1792801427.5052328,
+      "monotonicSeconds": 24040.461907277,
+      "desired": [
+        "forward",
+        "turnLeft"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24040.462201565
+    },
+    {
+      "sequence": 1038,
+      "tick": 749,
+      "wallUnix": 1792801427.5706446,
+      "monotonicSeconds": 24040.527318953,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnLeft",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24040.527576562
+    },
+    {
+      "sequence": 1045,
+      "tick": 753,
+      "wallUnix": 1792801427.603822,
+      "monotonicSeconds": 24040.560496498,
+      "desired": [],
+      "changes": [
+        {
+          "key": "forward",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24040.560776817
+    },
+    {
+      "sequence": 1145,
+      "tick": 812,
+      "wallUnix": 1792801428.0691364,
+      "monotonicSeconds": 24041.025810699,
+      "desired": [
+        "turnRight"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24041.026093877
+    },
+    {
+      "sequence": 1396,
+      "tick": 957,
+      "wallUnix": 1792801429.236693,
+      "monotonicSeconds": 24042.193367317,
+      "desired": [
+        "forward",
+        "turnRight"
+      ],
+      "changes": [
+        {
+          "key": "forward",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24042.193590346
+    },
+    {
+      "sequence": 1425,
+      "tick": 974,
+      "wallUnix": 1792801429.3723752,
+      "monotonicSeconds": 24042.32904954,
+      "desired": [
+        "forward"
+      ],
+      "changes": [
+        {
+          "key": "turnRight",
+          "action": "up"
+        }
+      ],
+      "completedMonotonicSeconds": 24042.329322948
+    },
+    {
+      "sequence": 1489,
+      "tick": 1012,
+      "wallUnix": 1792801429.67096,
+      "monotonicSeconds": 24042.627634278,
+      "desired": [
+        "forward",
+        "punch"
+      ],
+      "changes": [
+        {
+          "key": "punch",
+          "action": "down"
+        }
+      ],
+      "completedMonotonicSeconds": 24042.627926987
+    }
+  ],
+  "decisions": [
+    {
+      "sequence": 0,
+      "tick": 145,
+      "wallUnix": 1792801422.736399,
+      "monotonicSeconds": 24035.693073261,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "lure",
+      "target": [
+        123.66065080042998,
+        -56.45467437740733
+      ],
+      "distance": 160.45561086229506,
+      "attacking": false,
+      "delta": 7798
+    },
+    {
+      "sequence": 7,
+      "tick": 149,
+      "wallUnix": 1792801422.7693582,
+      "monotonicSeconds": 24035.726032497,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "lure",
+      "target": [
+        123.66065080042998,
+        -56.45467437740733
+      ],
+      "distance": 160.45561086229506,
+      "attacking": false,
+      "delta": 7602
+    },
+    {
+      "sequence": 14,
+      "tick": 153,
+      "wallUnix": 1792801422.8019192,
+      "monotonicSeconds": 24035.758593646,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "lure",
+      "target": [
+        123.66065080042998,
+        -56.45467437740733
+      ],
+      "distance": 160.45561086229506,
+      "attacking": false,
+      "delta": 6818
+    },
+    {
+      "sequence": 22,
+      "tick": 157,
+      "wallUnix": 1792801422.8391268,
+      "monotonicSeconds": 24035.795801257,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "lure",
+      "target": [
+        123.66065080042998,
+        -56.45467437740733
+      ],
+      "distance": 160.45561086229506,
+      "attacking": false,
+      "delta": 6034
+    },
+    {
+      "sequence": 29,
+      "tick": 162,
+      "wallUnix": 1792801422.8720012,
+      "monotonicSeconds": 24035.828675714,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "lure",
+      "target": [
+        123.66065080042998,
+        -56.45467437740733
+      ],
+      "distance": 160.45561086229506,
+      "attacking": false,
+      "delta": 5054
+    },
+    {
+      "sequence": 36,
+      "tick": 166,
+      "wallUnix": 1792801422.9046743,
+      "monotonicSeconds": 24035.861348683,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "lure",
+      "target": [
+        123.66065080042998,
+        -56.45467437740733
+      ],
+      "distance": 160.45561086229506,
+      "attacking": false,
+      "delta": 4270
+    },
+    {
+      "sequence": 43,
+      "tick": 170,
+      "wallUnix": 1792801422.937143,
+      "monotonicSeconds": 24035.893817532,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        123.66065080042998,
+        -56.45467437740733
+      ],
+      "distance": 160.45561086229506,
+      "attacking": false,
+      "delta": 3486
+    },
+    {
+      "sequence": 50,
+      "tick": 174,
+      "wallUnix": 1792801422.9701264,
+      "monotonicSeconds": 24035.926800839,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        123.66385910808748,
+        -56.4871603808159
+      ],
+      "distance": 160.31202301389678,
+      "attacking": false,
+      "delta": 2706
+    },
+    {
+      "sequence": 57,
+      "tick": 178,
+      "wallUnix": 1792801423.0025926,
+      "monotonicSeconds": 24035.959266909,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        123.6817456356701,
+        -56.66938852825392
+      ],
+      "distance": 159.65725478922388,
+      "attacking": false,
+      "delta": 1939
+    },
+    {
+      "sequence": 64,
+      "tick": 182,
+      "wallUnix": 1792801423.03531,
+      "monotonicSeconds": 24035.991984497,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        123.7265204241859,
+        -57.13418610582837
+      ],
+      "distance": 158.300015966834,
+      "attacking": false,
+      "delta": 1185
+    },
+    {
+      "sequence": 72,
+      "tick": 187,
+      "wallUnix": 1792801423.0724695,
+      "monotonicSeconds": 24036.029143918,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        123.83032331799839,
+        -58.264412261115766
+      ],
+      "distance": 155.6802461681389,
+      "attacking": false,
+      "delta": 254
+    },
+    {
+      "sequence": 79,
+      "tick": 191,
+      "wallUnix": 1792801423.1051793,
+      "monotonicSeconds": 24036.061853866,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        123.94584880612871,
+        -59.62610665098329
+      ],
+      "distance": 152.9680130127234,
+      "attacking": false,
+      "delta": 102
+    },
+    {
+      "sequence": 86,
+      "tick": 195,
+      "wallUnix": 1792801423.137638,
+      "monotonicSeconds": 24036.094312466,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.07813111683296,
+        -61.36328157237134
+      ],
+      "distance": 149.64856673001736,
+      "attacking": false,
+      "delta": 160
+    },
+    {
+      "sequence": 93,
+      "tick": 199,
+      "wallUnix": 1792801423.1701086,
+      "monotonicSeconds": 24036.126783075,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.21812757293836,
+        -63.50767211110961
+      ],
+      "distance": 145.7579023520811,
+      "attacking": false,
+      "delta": 234
+    },
+    {
+      "sequence": 100,
+      "tick": 203,
+      "wallUnix": 1792801423.2023373,
+      "monotonicSeconds": 24036.159011567,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.34677274034641,
+        -65.96046871826712
+      ],
+      "distance": 141.57187503731652,
+      "attacking": false,
+      "delta": 320
+    },
+    {
+      "sequence": 107,
+      "tick": 207,
+      "wallUnix": 1792801423.2351727,
+      "monotonicSeconds": 24036.191847344,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.447997291077,
+        -68.6077451956918
+      ],
+      "distance": 137.34995921103675,
+      "attacking": false,
+      "delta": 415
+    },
+    {
+      "sequence": 115,
+      "tick": 212,
+      "wallUnix": 1792801423.2722797,
+      "monotonicSeconds": 24036.228954135,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.52157639479594,
+        -72.07257840023274
+      ],
+      "distance": 132.25431299154857,
+      "attacking": false,
+      "delta": 543
+    },
+    {
+      "sequence": 122,
+      "tick": 216,
+      "wallUnix": 1792801423.3047185,
+      "monotonicSeconds": 24036.261393005,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.53186068508452,
+        -74.97511084964387
+      ],
+      "distance": 128.33253590573327,
+      "attacking": false,
+      "delta": 653
+    },
+    {
+      "sequence": 129,
+      "tick": 220,
+      "wallUnix": 1792801423.3376632,
+      "monotonicSeconds": 24036.294337732,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.49278401338907,
+        -77.99927119488139
+      ],
+      "distance": 124.55682055868934,
+      "attacking": false,
+      "delta": 768
+    },
+    {
+      "sequence": 136,
+      "tick": 224,
+      "wallUnix": 1792801423.369975,
+      "monotonicSeconds": 24036.326649373,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.39126374365364,
+        -81.32095692715039
+      ],
+      "distance": 121.082093654193,
+      "attacking": false,
+      "delta": 83
+    },
+    {
+      "sequence": 143,
+      "tick": 228,
+      "wallUnix": 1792801423.4027495,
+      "monotonicSeconds": 24036.359423891,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        124.20503197300124,
+        -85.03413795088429
+      ],
+      "distance": 118.01419827170524,
+      "attacking": false,
+      "delta": -637
+    },
+    {
+      "sequence": 150,
+      "tick": 232,
+      "wallUnix": 1792801423.4352627,
+      "monotonicSeconds": 24036.39193722,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        123.92323634441391,
+        -88.9735496011669
+      ],
+      "distance": 115.20179439607749,
+      "attacking": false,
+      "delta": -589
+    },
+    {
+      "sequence": 158,
+      "tick": 237,
+      "wallUnix": 1792801423.472376,
+      "monotonicSeconds": 24036.429050581,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        123.42759846070919,
+        -94.08577318208302
+      ],
+      "distance": 111.91192537608399,
+      "attacking": false,
+      "delta": -533
+    },
+    {
+      "sequence": 165,
+      "tick": 241,
+      "wallUnix": 1792801423.5046985,
+      "monotonicSeconds": 24036.461373012,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        122.9043176049936,
+        -98.32608518931552
+      ],
+      "distance": 109.46351041558013,
+      "attacking": false,
+      "delta": -493
+    },
+    {
+      "sequence": 172,
+      "tick": 245,
+      "wallUnix": 1792801423.5373678,
+      "monotonicSeconds": 24036.4940422,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        122.25708427420537,
+        -102.69926348053404
+      ],
+      "distance": 107.17982120949064,
+      "attacking": false,
+      "delta": -459
+    },
+    {
+      "sequence": 179,
+      "tick": 249,
+      "wallUnix": 1792801423.5698748,
+      "monotonicSeconds": 24036.52654896,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        121.47506713961937,
+        -107.20327270147652
+      ],
+      "distance": 105.06132054151922,
+      "attacking": false,
+      "delta": -433
+    },
+    {
+      "sequence": 186,
+      "tick": 253,
+      "wallUnix": 1792801423.6026363,
+      "monotonicSeconds": 24036.559310588,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        120.54712910493654,
+        -111.8348305495324
+      ],
+      "distance": 103.10740096455535,
+      "attacking": false,
+      "delta": -416
+    },
+    {
+      "sequence": 193,
+      "tick": 257,
+      "wallUnix": 1792801423.6352086,
+      "monotonicSeconds": 24036.591883177,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        119.46195216895279,
+        -116.58925729405763
+      ],
+      "distance": 101.31633028836491,
+      "attacking": false,
+      "delta": -411
+    },
+    {
+      "sequence": 201,
+      "tick": 262,
+      "wallUnix": 1792801423.6721506,
+      "monotonicSeconds": 24036.628824969,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        117.86708755490108,
+        -122.69546704406379
+      ],
+      "distance": 99.30199837128326,
+      "attacking": false,
+      "delta": -423
+    },
+    {
+      "sequence": 208,
+      "tick": 266,
+      "wallUnix": 1792801423.7046936,
+      "monotonicSeconds": 24036.661367858,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        116.38688949237718,
+        -127.7011250043902
+      ],
+      "distance": 97.86507632588582,
+      "attacking": false,
+      "delta": -450
+    },
+    {
+      "sequence": 215,
+      "tick": 270,
+      "wallUnix": 1792801423.7371182,
+      "monotonicSeconds": 24036.693792658,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        114.71347343980011,
+        -132.8032590257607
+      ],
+      "distance": 96.57757922463801,
+      "attacking": false,
+      "delta": -495
+    },
+    {
+      "sequence": 222,
+      "tick": 274,
+      "wallUnix": 1792801423.769733,
+      "monotonicSeconds": 24036.726407217,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        112.83682482636829,
+        -137.98994495739612
+      ],
+      "distance": 95.43320824245191,
+      "attacking": false,
+      "delta": -559
+    },
+    {
+      "sequence": 229,
+      "tick": 278,
+      "wallUnix": 1792801423.8022134,
+      "monotonicSeconds": 24036.758887777,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        110.74788549650688,
+        -143.2473725672516
+      ],
+      "distance": 94.42486938405668,
+      "attacking": false,
+      "delta": -645
+    },
+    {
+      "sequence": 237,
+      "tick": 282,
+      "wallUnix": 1792801423.8397024,
+      "monotonicSeconds": 24036.796376585,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        108.43884097708784,
+        -148.55988074727108
+      ],
+      "distance": 93.54486128267939,
+      "attacking": false,
+      "delta": -754
+    },
+    {
+      "sequence": 244,
+      "tick": 287,
+      "wallUnix": 1792801423.8724694,
+      "monotonicSeconds": 24036.829143923,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        105.25766265017742,
+        -155.203609039666
+      ],
+      "distance": 92.54767320499288,
+      "attacking": false,
+      "delta": -316
+    },
+    {
+      "sequence": 251,
+      "tick": 291,
+      "wallUnix": 1792801423.9047513,
+      "monotonicSeconds": 24036.861425754,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        102.4970043878694,
+        -160.46104294421912
+      ],
+      "distance": 91.76463110691174,
+      "attacking": false,
+      "delta": -227
+    },
+    {
+      "sequence": 258,
+      "tick": 295,
+      "wallUnix": 1792801423.9369936,
+      "monotonicSeconds": 24036.893667845,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        99.49575691125548,
+        -165.74085687779962
+      ],
+      "distance": 91.0968983125678,
+      "attacking": false,
+      "delta": -361
+    },
+    {
+      "sequence": 265,
+      "tick": 299,
+      "wallUnix": 1792801423.9695418,
+      "monotonicSeconds": 24036.926216224,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        96.25063545844009,
+        -171.02217430586336
+      ],
+      "distance": 90.53499527926887,
+      "attacking": false,
+      "delta": -524
+    },
+    {
+      "sequence": 273,
+      "tick": 303,
+      "wallUnix": 1792801424.0069115,
+      "monotonicSeconds": 24036.963585854,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        92.76081189471375,
+        -176.28271753680343
+      ],
+      "distance": 90.06966174265229,
+      "attacking": false,
+      "delta": -715
+    },
+    {
+      "sequence": 280,
+      "tick": 307,
+      "wallUnix": 1792801424.039782,
+      "monotonicSeconds": 24036.996456611,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        89.0511948882976,
+        -181.4681375798208
+      ],
+      "distance": 89.6419122238501,
+      "attacking": false,
+      "delta": -325
+    },
+    {
+      "sequence": 287,
+      "tick": 312,
+      "wallUnix": 1792801424.0723672,
+      "monotonicSeconds": 24037.0290416,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        84.11799495444365,
+        -187.81116632112554
+      ],
+      "distance": 89.12771163763048,
+      "attacking": false,
+      "delta": -372
+    },
+    {
+      "sequence": 294,
+      "tick": 316,
+      "wallUnix": 1792801424.1048808,
+      "monotonicSeconds": 24037.06155524,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        79.89321871790298,
+        -192.8115052067448
+      ],
+      "distance": 88.80772329876679,
+      "attacking": false,
+      "delta": -602
+    },
+    {
+      "sequence": 301,
+      "tick": 320,
+      "wallUnix": 1792801424.1371725,
+      "monotonicSeconds": 24037.093846741,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        75.42895287888643,
+        -197.7190039784025
+      ],
+      "distance": 88.55975942618463,
+      "attacking": false,
+      "delta": -863
+    },
+    {
+      "sequence": 308,
+      "tick": 324,
+      "wallUnix": 1792801424.1698287,
+      "monotonicSeconds": 24037.126502859,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        70.73586582983025,
+        -202.50883462479177
+      ],
+      "distance": 88.37660180253394,
+      "attacking": false,
+      "delta": -1156
+    },
+    {
+      "sequence": 315,
+      "tick": 328,
+      "wallUnix": 1792801424.2023184,
+      "monotonicSeconds": 24037.158992649,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        65.85086767050706,
+        -207.13582350663867
+      ],
+      "distance": 88.187524202339,
+      "attacking": false,
+      "delta": -658
+    },
+    {
+      "sequence": 323,
+      "tick": 332,
+      "wallUnix": 1792801424.2397292,
+      "monotonicSeconds": 24037.196403508,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        60.79667279189691,
+        -211.57673905020906
+      ],
+      "distance": 87.9587139178137,
+      "attacking": false,
+      "delta": -131
+    },
+    {
+      "sequence": 330,
+      "tick": 337,
+      "wallUnix": 1792801424.2723026,
+      "monotonicSeconds": 24037.228976997,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        54.24626562699112,
+        -216.86111723747956
+      ],
+      "distance": 87.63721766742438,
+      "attacking": false,
+      "delta": 369
+    },
+    {
+      "sequence": 337,
+      "tick": 341,
+      "wallUnix": 1792801424.3046212,
+      "monotonicSeconds": 24037.261295798,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        48.76081873901103,
+        -220.91549940870345
+      ],
+      "distance": 87.4250700082704,
+      "attacking": false,
+      "delta": 123
+    },
+    {
+      "sequence": 344,
+      "tick": 345,
+      "wallUnix": 1792801424.3369758,
+      "monotonicSeconds": 24037.293650218,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        43.04928868036389,
+        -224.80912920741608
+      ],
+      "distance": 87.26776977791084,
+      "attacking": false,
+      "delta": -158
+    },
+    {
+      "sequence": 351,
+      "tick": 349,
+      "wallUnix": 1792801424.369545,
+      "monotonicSeconds": 24037.326219297,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        37.13038632703349,
+        -228.51785335144874
+      ],
+      "distance": 87.15746619381926,
+      "attacking": false,
+      "delta": -472
+    },
+    {
+      "sequence": 359,
+      "tick": 353,
+      "wallUnix": 1792801424.406817,
+      "monotonicSeconds": 24037.363491518,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        31.026237873268727,
+        -232.01925790385937
+      ],
+      "distance": 87.08809668538072,
+      "attacking": false,
+      "delta": -820
+    },
+    {
+      "sequence": 365,
+      "tick": 357,
+      "wallUnix": 1792801424.4353454,
+      "monotonicSeconds": 24037.392019962,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        24.76283535881541,
+        -235.29286669445426
+      ],
+      "distance": 87.05136536688975,
+      "attacking": false,
+      "delta": -1001
+    },
+    {
+      "sequence": 373,
+      "tick": 362,
+      "wallUnix": 1792801424.4724774,
+      "monotonicSeconds": 24037.429151812,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        16.754654286537715,
+        -239.03771419162572
+      ],
+      "distance": 86.97902766977613,
+      "attacking": false,
+      "delta": -466
+    },
+    {
+      "sequence": 380,
+      "tick": 366,
+      "wallUnix": 1792801424.5052402,
+      "monotonicSeconds": 24037.46191472,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        10.210629695463169,
+        -241.7519940494374
+      ],
+      "distance": 86.90306811497199,
+      "attacking": false,
+      "delta": -410
+    },
+    {
+      "sequence": 387,
+      "tick": 370,
+      "wallUnix": 1792801424.5377085,
+      "monotonicSeconds": 24037.49438292,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        3.526372652197985,
+        -244.22001305049784
+      ],
+      "distance": 86.85752618288794,
+      "attacking": false,
+      "delta": -776
+    },
+    {
+      "sequence": 394,
+      "tick": 374,
+      "wallUnix": 1792801424.5705512,
+      "monotonicSeconds": 24037.527225518,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -3.270133706274102,
+        -246.42755573509803
+      ],
+      "distance": 86.83238186748446,
+      "attacking": false,
+      "delta": -771
+    },
+    {
+      "sequence": 401,
+      "tick": 378,
+      "wallUnix": 1792801424.6026256,
+      "monotonicSeconds": 24037.55929991,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -10.15123038582707,
+        -248.36419399122911
+      ],
+      "distance": 86.78580208363034,
+      "attacking": false,
+      "delta": -350
+    },
+    {
+      "sequence": 408,
+      "tick": 382,
+      "wallUnix": 1792801424.6353343,
+      "monotonicSeconds": 24037.592008648,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -17.114854816498287,
+        -250.02849838399115
+      ],
+      "distance": 86.72716287201695,
+      "attacking": false,
+      "delta": -305
+    },
+    {
+      "sequence": 416,
+      "tick": 387,
+      "wallUnix": 1792801424.6723526,
+      "monotonicSeconds": 24037.62902698,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -25.952663130032505,
+        -251.7255167864099
+      ],
+      "distance": 86.6903199493052,
+      "attacking": false,
+      "delta": -781
+    },
+    {
+      "sequence": 423,
+      "tick": 391,
+      "wallUnix": 1792801424.705395,
+      "monotonicSeconds": 24037.662069336,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -33.09192563288257,
+        -252.76559404139977
+      ],
+      "distance": 86.67228280394885,
+      "attacking": false,
+      "delta": -588
+    },
+    {
+      "sequence": 430,
+      "tick": 395,
+      "wallUnix": 1792801424.7379322,
+      "monotonicSeconds": 24037.694606565,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -40.276457181876246,
+        -253.51953264356075
+      ],
+      "distance": 86.65063364365555,
+      "attacking": false,
+      "delta": -783
+    },
+    {
+      "sequence": 437,
+      "tick": 399,
+      "wallUnix": 1792801424.7708864,
+      "monotonicSeconds": 24037.727560762,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -47.49494841380208,
+        -253.98500474240961
+      ],
+      "distance": 86.63653788233648,
+      "attacking": false,
+      "delta": -595
+    },
+    {
+      "sequence": 444,
+      "tick": 403,
+      "wallUnix": 1792801424.8036604,
+      "monotonicSeconds": 24037.76033457,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -54.734493244488974,
+        -254.16011058125562
+      ],
+      "distance": 86.61893889509656,
+      "attacking": false,
+      "delta": -795
+    },
+    {
+      "sequence": 451,
+      "tick": 407,
+      "wallUnix": 1792801424.8362598,
+      "monotonicSeconds": 24037.792934289,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -61.98278544026846,
+        -254.0436023918529
+      ],
+      "distance": 86.60847975742327,
+      "attacking": false,
+      "delta": -612
+    },
+    {
+      "sequence": 458,
+      "tick": 412,
+      "wallUnix": 1792801424.8690717,
+      "monotonicSeconds": 24037.825746036,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -71.03685893931456,
+        -253.4868828821798
+      ],
+      "distance": 86.59464058060718,
+      "attacking": false,
+      "delta": -922
+    },
+    {
+      "sequence": 466,
+      "tick": 416,
+      "wallUnix": 1792801424.9065952,
+      "monotonicSeconds": 24037.863269825,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -78.25142738430492,
+        -252.7136578801244
+      ],
+      "distance": 86.60891520183146,
+      "attacking": false,
+      "delta": -1363
+    },
+    {
+      "sequence": 473,
+      "tick": 420,
+      "wallUnix": 1792801424.9392586,
+      "monotonicSeconds": 24037.895932943,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -85.42213143695692,
+        -251.65145205839022
+      ],
+      "distance": 86.61955742199068,
+      "attacking": false,
+      "delta": -1014
+    },
+    {
+      "sequence": 480,
+      "tick": 424,
+      "wallUnix": 1792801424.9717655,
+      "monotonicSeconds": 24037.928439873,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -92.54420139880571,
+        -250.3013986465031
+      ],
+      "distance": 86.61030018099328,
+      "attacking": false,
+      "delta": -637
+    },
+    {
+      "sequence": 487,
+      "tick": 428,
+      "wallUnix": 1792801425.0042272,
+      "monotonicSeconds": 24037.960901433,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -99.60742048735352,
+        -248.66535623746785
+      ],
+      "distance": 86.58202273248548,
+      "attacking": false,
+      "delta": -232
+    },
+    {
+      "sequence": 494,
+      "tick": 432,
+      "wallUnix": 1792801425.0371082,
+      "monotonicSeconds": 24037.99378269,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -106.61704314166718,
+        -246.74085992235027
+      ],
+      "distance": 86.56145156575715,
+      "attacking": false,
+      "delta": -622
+    },
+    {
+      "sequence": 501,
+      "tick": 437,
+      "wallUnix": 1792801425.070635,
+      "monotonicSeconds": 24038.027309453,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -115.27228451094086,
+        -243.93569614758334
+      ],
+      "distance": 86.56583471497399,
+      "attacking": false,
+      "delta": -1156
+    },
+    {
+      "sequence": 508,
+      "tick": 441,
+      "wallUnix": 1792801425.1034563,
+      "monotonicSeconds": 24038.060130581,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -122.07198019546695,
+        -241.38505198571738
+      ],
+      "distance": 86.59126816132509,
+      "attacking": false,
+      "delta": -1419
+    },
+    {
+      "sequence": 515,
+      "tick": 445,
+      "wallUnix": 1792801425.135884,
+      "monotonicSeconds": 24038.092558501,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -128.7572231491914,
+        -238.56488505013144
+      ],
+      "distance": 86.60601082528986,
+      "attacking": false,
+      "delta": -1077
+    },
+    {
+      "sequence": 522,
+      "tick": 449,
+      "wallUnix": 1792801425.1688504,
+      "monotonicSeconds": 24038.125524847,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -135.3230543885773,
+        -235.4777441195543
+      ],
+      "distance": 86.60133946574543,
+      "attacking": false,
+      "delta": -707
+    },
+    {
+      "sequence": 530,
+      "tick": 453,
+      "wallUnix": 1792801425.2059317,
+      "monotonicSeconds": 24038.162606189,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -141.76004088774152,
+        -232.12802011235965
+      ],
+      "distance": 86.5777047231735,
+      "attacking": false,
+      "delta": -309
+    },
+    {
+      "sequence": 537,
+      "tick": 457,
+      "wallUnix": 1792801425.2385907,
+      "monotonicSeconds": 24038.195265047,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -148.06114887136872,
+        -228.51895676380647
+      ],
+      "distance": 86.53981695201784,
+      "attacking": false,
+      "delta": -83
+    },
+    {
+      "sequence": 544,
+      "tick": 462,
+      "wallUnix": 1792801425.2708018,
+      "monotonicSeconds": 24038.227476058,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -155.75852469119923,
+        -223.632230304065
+      ],
+      "distance": 86.51447640373556,
+      "attacking": false,
+      "delta": -569
+    },
+    {
+      "sequence": 551,
+      "tick": 466,
+      "wallUnix": 1792801425.3032117,
+      "monotonicSeconds": 24038.259886189,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -161.74270851492003,
+        -219.43831760047257
+      ],
+      "distance": 86.51632634048714,
+      "attacking": false,
+      "delta": -996
+    },
+    {
+      "sequence": 558,
+      "tick": 470,
+      "wallUnix": 1792801425.3362212,
+      "monotonicSeconds": 24038.292895605,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -167.54450129004852,
+        -215.01072675009743
+      ],
+      "distance": 86.53093341385109,
+      "attacking": false,
+      "delta": -1051
+    },
+    {
+      "sequence": 565,
+      "tick": 474,
+      "wallUnix": 1792801425.3683984,
+      "monotonicSeconds": 24038.325072667,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "lure",
+      "target": [
+        -173.16060880022317,
+        -210.35282370499428
+      ],
+      "distance": 86.5310661192469,
+      "attacking": false,
+      "delta": -690
+    },
+    {
+      "sequence": 573,
+      "tick": 478,
+      "wallUnix": 1792801425.4052367,
+      "monotonicSeconds": 24038.361911099,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 164.10176282559834,
+      "attacking": false,
+      "delta": -15945
+    },
+    {
+      "sequence": 580,
+      "tick": 482,
+      "wallUnix": 1792801425.437823,
+      "monotonicSeconds": 24038.394497398,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 163.6604196568361,
+      "attacking": false,
+      "delta": -15568
+    },
+    {
+      "sequence": 587,
+      "tick": 487,
+      "wallUnix": 1792801425.4699872,
+      "monotonicSeconds": 24038.42666139,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 162.92870953095377,
+      "attacking": false,
+      "delta": -15006
+    },
+    {
+      "sequence": 594,
+      "tick": 491,
+      "wallUnix": 1792801425.5023067,
+      "monotonicSeconds": 24038.458981081,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 162.30648896578282,
+      "attacking": false,
+      "delta": -14464
+    },
+    {
+      "sequence": 601,
+      "tick": 495,
+      "wallUnix": 1792801425.5350497,
+      "monotonicSeconds": 24038.491724169,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.7692324816174,
+      "attacking": false,
+      "delta": -13837
+    },
+    {
+      "sequence": 609,
+      "tick": 499,
+      "wallUnix": 1792801425.57225,
+      "monotonicSeconds": 24038.528924219,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.45489385350564,
+      "attacking": false,
+      "delta": -13126
+    },
+    {
+      "sequence": 616,
+      "tick": 503,
+      "wallUnix": 1792801425.6046824,
+      "monotonicSeconds": 24038.561356769,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -12362
+    },
+    {
+      "sequence": 623,
+      "tick": 507,
+      "wallUnix": 1792801425.6372867,
+      "monotonicSeconds": 24038.593961118,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -11578
+    },
+    {
+      "sequence": 630,
+      "tick": 512,
+      "wallUnix": 1792801425.6698515,
+      "monotonicSeconds": 24038.626525897,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -10598
+    },
+    {
+      "sequence": 637,
+      "tick": 516,
+      "wallUnix": 1792801425.7026534,
+      "monotonicSeconds": 24038.659327885,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -9814
+    },
+    {
+      "sequence": 644,
+      "tick": 520,
+      "wallUnix": 1792801425.7353044,
+      "monotonicSeconds": 24038.691978893,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -9030
+    },
+    {
+      "sequence": 652,
+      "tick": 524,
+      "wallUnix": 1792801425.7723,
+      "monotonicSeconds": 24038.728974435,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -8246
+    },
+    {
+      "sequence": 659,
+      "tick": 528,
+      "wallUnix": 1792801425.804736,
+      "monotonicSeconds": 24038.761410325,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -7462
+    },
+    {
+      "sequence": 666,
+      "tick": 532,
+      "wallUnix": 1792801425.8378475,
+      "monotonicSeconds": 24038.794521941,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -6678
+    },
+    {
+      "sequence": 673,
+      "tick": 537,
+      "wallUnix": 1792801425.8704598,
+      "monotonicSeconds": 24038.8271342,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -5698
+    },
+    {
+      "sequence": 680,
+      "tick": 541,
+      "wallUnix": 1792801425.9028375,
+      "monotonicSeconds": 24038.85951195,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -4914
+    },
+    {
+      "sequence": 687,
+      "tick": 545,
+      "wallUnix": 1792801425.935379,
+      "monotonicSeconds": 24038.892053419,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -4130
+    },
+    {
+      "sequence": 695,
+      "tick": 549,
+      "wallUnix": 1792801425.972887,
+      "monotonicSeconds": 24038.929561418,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.34688439822207,
+      "attacking": false,
+      "delta": -3346
+    },
+    {
+      "sequence": 702,
+      "tick": 553,
+      "wallUnix": 1792801426.0059698,
+      "monotonicSeconds": 24038.962643934,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 161.28917176452035,
+      "attacking": false,
+      "delta": -2563
+    },
+    {
+      "sequence": 709,
+      "tick": 557,
+      "wallUnix": 1792801426.0383577,
+      "monotonicSeconds": 24038.995032234,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 160.70550790544922,
+      "attacking": false,
+      "delta": -1786
+    },
+    {
+      "sequence": 716,
+      "tick": 562,
+      "wallUnix": 1792801426.070721,
+      "monotonicSeconds": 24039.027395375,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 158.57777313941776,
+      "attacking": false,
+      "delta": -822
+    },
+    {
+      "sequence": 723,
+      "tick": 566,
+      "wallUnix": 1792801426.1036973,
+      "monotonicSeconds": 24039.060371711,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 155.8431236628049,
+      "attacking": false,
+      "delta": -43
+    },
+    {
+      "sequence": 730,
+      "tick": 570,
+      "wallUnix": 1792801426.1363335,
+      "monotonicSeconds": 24039.09300783,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 152.1565983937041,
+      "attacking": false,
+      "delta": 356
+    },
+    {
+      "sequence": 737,
+      "tick": 574,
+      "wallUnix": 1792801426.1690195,
+      "monotonicSeconds": 24039.125693898,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 147.51935785069517,
+      "attacking": false,
+      "delta": 368
+    },
+    {
+      "sequence": 745,
+      "tick": 578,
+      "wallUnix": 1792801426.2062137,
+      "monotonicSeconds": 24039.162888119,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 141.93112478174797,
+      "attacking": false,
+      "delta": 382
+    },
+    {
+      "sequence": 752,
+      "tick": 582,
+      "wallUnix": 1792801426.2388203,
+      "monotonicSeconds": 24039.195494788,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 135.57041770252172,
+      "attacking": false,
+      "delta": 400
+    },
+    {
+      "sequence": 759,
+      "tick": 587,
+      "wallUnix": 1792801426.2711837,
+      "monotonicSeconds": 24039.227858068,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 127.24868450265677,
+      "attacking": false,
+      "delta": 426
+    },
+    {
+      "sequence": 766,
+      "tick": 591,
+      "wallUnix": 1792801426.3037,
+      "monotonicSeconds": 24039.260374278,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 120.59194632124188,
+      "attacking": false,
+      "delta": 450
+    },
+    {
+      "sequence": 773,
+      "tick": 595,
+      "wallUnix": 1792801426.3360744,
+      "monotonicSeconds": 24039.292748698,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 113.93589391292846,
+      "attacking": false,
+      "delta": 476
+    },
+    {
+      "sequence": 781,
+      "tick": 599,
+      "wallUnix": 1792801426.3728783,
+      "monotonicSeconds": 24039.329552701,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 107.28065492079688,
+      "attacking": false,
+      "delta": 505
+    },
+    {
+      "sequence": 788,
+      "tick": 603,
+      "wallUnix": 1792801426.4051745,
+      "monotonicSeconds": 24039.361848952,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 100.62639073839581,
+      "attacking": false,
+      "delta": 539
+    },
+    {
+      "sequence": 795,
+      "tick": 607,
+      "wallUnix": 1792801426.4377449,
+      "monotonicSeconds": 24039.394419351,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 93.97330844522676,
+      "attacking": false,
+      "delta": 577
+    },
+    {
+      "sequence": 802,
+      "tick": 612,
+      "wallUnix": 1792801426.4703188,
+      "monotonicSeconds": 24039.4269933,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 85.65903714590648,
+      "attacking": false,
+      "delta": 633
+    },
+    {
+      "sequence": 809,
+      "tick": 616,
+      "wallUnix": 1792801426.5029244,
+      "monotonicSeconds": 24039.459598829,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 79.00974097574085,
+      "attacking": false,
+      "delta": 687
+    },
+    {
+      "sequence": 816,
+      "tick": 620,
+      "wallUnix": 1792801426.5356386,
+      "monotonicSeconds": 24039.492312757,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 72.36289302983776,
+      "attacking": false,
+      "delta": 750
+    },
+    {
+      "sequence": 824,
+      "tick": 624,
+      "wallUnix": 1792801426.5728605,
+      "monotonicSeconds": 24039.529534827,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 65.70405474280318,
+      "attacking": false,
+      "delta": -8
+    },
+    {
+      "sequence": 831,
+      "tick": 628,
+      "wallUnix": 1792801426.6057544,
+      "monotonicSeconds": 24039.562428834,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "trap",
+      "target": [
+        -55.46630096435547,
+        -74.1615982055664
+      ],
+      "distance": 59.05128623875086,
+      "attacking": false,
+      "delta": -848
+    },
+    {
+      "sequence": 838,
+      "tick": 633,
+      "wallUnix": 1792801426.6384816,
+      "monotonicSeconds": 24039.595156013,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 154.91723275269152,
+      "attacking": false,
+      "delta": -7931
+    },
+    {
+      "sequence": 845,
+      "tick": 637,
+      "wallUnix": 1792801426.6711628,
+      "monotonicSeconds": 24039.627837301,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 150.0060889282431,
+      "attacking": false,
+      "delta": -7447
+    },
+    {
+      "sequence": 852,
+      "tick": 641,
+      "wallUnix": 1792801426.7036486,
+      "monotonicSeconds": 24039.660322961,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 145.47364390697575,
+      "attacking": false,
+      "delta": -6922
+    },
+    {
+      "sequence": 859,
+      "tick": 645,
+      "wallUnix": 1792801426.735976,
+      "monotonicSeconds": 24039.692650281,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 141.83152482737907,
+      "attacking": false,
+      "delta": -6329
+    },
+    {
+      "sequence": 866,
+      "tick": 649,
+      "wallUnix": 1792801426.7687192,
+      "monotonicSeconds": 24039.725393409,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 139.16281625977456,
+      "attacking": false,
+      "delta": -5671
+    },
+    {
+      "sequence": 874,
+      "tick": 653,
+      "wallUnix": 1792801426.8060093,
+      "monotonicSeconds": 24039.762683699,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 137.55726102493804,
+      "attacking": false,
+      "delta": -4954
+    },
+    {
+      "sequence": 881,
+      "tick": 657,
+      "wallUnix": 1792801426.8383512,
+      "monotonicSeconds": 24039.79502603,
+      "done": false,
+      "held": [
+        "turnLeft"
+      ],
+      "keys": [
+        "turnLeft"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 137.02811265305527,
+      "attacking": false,
+      "delta": -4188
+    },
+    {
+      "sequence": 888,
+      "tick": 662,
+      "wallUnix": 1792801426.8711536,
+      "monotonicSeconds": 24039.827828128,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 137.02811265305527,
+      "attacking": false,
+      "delta": -3208
+    },
+    {
+      "sequence": 895,
+      "tick": 666,
+      "wallUnix": 1792801426.9039135,
+      "monotonicSeconds": 24039.860587945,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 136.85471632726026,
+      "attacking": false,
+      "delta": -2427
+    },
+    {
+      "sequence": 902,
+      "tick": 670,
+      "wallUnix": 1792801426.9369655,
+      "monotonicSeconds": 24039.893639872,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 136.03503782041312,
+      "attacking": false,
+      "delta": -1655
+    },
+    {
+      "sequence": 909,
+      "tick": 674,
+      "wallUnix": 1792801426.9695094,
+      "monotonicSeconds": 24039.926183821,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 134.26117747703347,
+      "attacking": false,
+      "delta": -885
+    },
+    {
+      "sequence": 917,
+      "tick": 678,
+      "wallUnix": 1792801427.0069666,
+      "monotonicSeconds": 24039.96364103,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 131.52707336553473,
+      "attacking": false,
+      "delta": -109
+    },
+    {
+      "sequence": 924,
+      "tick": 682,
+      "wallUnix": 1792801427.0396414,
+      "monotonicSeconds": 24039.996315588,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 127.83993601397215,
+      "attacking": false,
+      "delta": 290
+    },
+    {
+      "sequence": 931,
+      "tick": 687,
+      "wallUnix": 1792801427.072093,
+      "monotonicSeconds": 24040.028767368,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 121.83411645559255,
+      "attacking": false,
+      "delta": 304
+    },
+    {
+      "sequence": 938,
+      "tick": 691,
+      "wallUnix": 1792801427.104663,
+      "monotonicSeconds": 24040.061337227,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 116.00692803366302,
+      "attacking": false,
+      "delta": 319
+    },
+    {
+      "sequence": 945,
+      "tick": 695,
+      "wallUnix": 1792801427.1375494,
+      "monotonicSeconds": 24040.094223754,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 109.58544567082856,
+      "attacking": false,
+      "delta": 338
+    },
+    {
+      "sequence": 952,
+      "tick": 699,
+      "wallUnix": 1792801427.1697984,
+      "monotonicSeconds": 24040.126472815,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 102.92655289961696,
+      "attacking": false,
+      "delta": 360
+    },
+    {
+      "sequence": 959,
+      "tick": 703,
+      "wallUnix": 1792801427.202538,
+      "monotonicSeconds": 24040.159212494,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 96.26817560697413,
+      "attacking": false,
+      "delta": 385
+    },
+    {
+      "sequence": 967,
+      "tick": 707,
+      "wallUnix": 1792801427.239918,
+      "monotonicSeconds": 24040.196592403,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 89.61043042188159,
+      "attacking": false,
+      "delta": 413
+    },
+    {
+      "sequence": 974,
+      "tick": 712,
+      "wallUnix": 1792801427.2726378,
+      "monotonicSeconds": 24040.229312431,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 81.28936750388851,
+      "attacking": false,
+      "delta": 456
+    },
+    {
+      "sequence": 981,
+      "tick": 716,
+      "wallUnix": 1792801427.3051739,
+      "monotonicSeconds": 24040.26184807,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 74.63367551126173,
+      "attacking": false,
+      "delta": 496
+    },
+    {
+      "sequence": 988,
+      "tick": 720,
+      "wallUnix": 1792801427.3375964,
+      "monotonicSeconds": 24040.294270661,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 67.97934679042085,
+      "attacking": false,
+      "delta": 545
+    },
+    {
+      "sequence": 995,
+      "tick": 724,
+      "wallUnix": 1792801427.370257,
+      "monotonicSeconds": 24040.326931339,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 61.32681293488526,
+      "attacking": false,
+      "delta": 604
+    },
+    {
+      "sequence": 1002,
+      "tick": 728,
+      "wallUnix": 1792801427.402817,
+      "monotonicSeconds": 24040.359491468,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 54.67673391440954,
+      "attacking": false,
+      "delta": 678
+    },
+    {
+      "sequence": 1009,
+      "tick": 732,
+      "wallUnix": 1792801427.4353144,
+      "monotonicSeconds": 24040.391988678,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 48.03012876920097,
+      "attacking": false,
+      "delta": 772
+    },
+    {
+      "sequence": 1017,
+      "tick": 737,
+      "wallUnix": 1792801427.4724402,
+      "monotonicSeconds": 24040.429114809,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 39.70640485181483,
+      "attacking": false,
+      "delta": -169
+    },
+    {
+      "sequence": 1024,
+      "tick": 741,
+      "wallUnix": 1792801427.505231,
+      "monotonicSeconds": 24040.461905357,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 33.05824533413231,
+      "attacking": false,
+      "delta": -880
+    },
+    {
+      "sequence": 1031,
+      "tick": 745,
+      "wallUnix": 1792801427.5380094,
+      "monotonicSeconds": 24040.494683784,
+      "done": false,
+      "held": [
+        "turnLeft",
+        "forward"
+      ],
+      "keys": [
+        "turnLeft",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 26.42223975649119,
+      "attacking": false,
+      "delta": -893
+    },
+    {
+      "sequence": 1038,
+      "tick": 749,
+      "wallUnix": 1792801427.5706432,
+      "monotonicSeconds": 24040.527317443,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 19.767687246480484,
+      "attacking": false,
+      "delta": -244
+    },
+    {
+      "sequence": 1045,
+      "tick": 753,
+      "wallUnix": 1792801427.60382,
+      "monotonicSeconds": 24040.560494378,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 13.107692432426768,
+      "attacking": false,
+      "delta": 445
+    },
+    {
+      "sequence": 1052,
+      "tick": 757,
+      "wallUnix": 1792801427.636447,
+      "monotonicSeconds": 24040.593121467,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 7.96021687355663,
+      "attacking": false,
+      "delta": 733
+    },
+    {
+      "sequence": 1059,
+      "tick": 762,
+      "wallUnix": 1792801427.6691275,
+      "monotonicSeconds": 24040.625801876,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 7.262532969202444,
+      "attacking": false,
+      "delta": 804
+    },
+    {
+      "sequence": 1066,
+      "tick": 766,
+      "wallUnix": 1792801427.70164,
+      "monotonicSeconds": 24040.658314415,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.8474320651689045,
+      "attacking": false,
+      "delta": 852
+    },
+    {
+      "sequence": 1074,
+      "tick": 770,
+      "wallUnix": 1792801427.7388492,
+      "monotonicSeconds": 24040.695523586,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.565253504229722,
+      "attacking": false,
+      "delta": 889
+    },
+    {
+      "sequence": 1081,
+      "tick": 774,
+      "wallUnix": 1792801427.7711985,
+      "monotonicSeconds": 24040.727872886,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.415901813959801,
+      "attacking": false,
+      "delta": 910
+    },
+    {
+      "sequence": 1088,
+      "tick": 778,
+      "wallUnix": 1792801427.803489,
+      "monotonicSeconds": 24040.760163507,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.374419440543966,
+      "attacking": false,
+      "delta": 916
+    },
+    {
+      "sequence": 1095,
+      "tick": 782,
+      "wallUnix": 1792801427.8360882,
+      "monotonicSeconds": 24040.792762526,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.374419440543966,
+      "attacking": false,
+      "delta": 916
+    },
+    {
+      "sequence": 1102,
+      "tick": 787,
+      "wallUnix": 1792801427.8687575,
+      "monotonicSeconds": 24040.825431954,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.374419440543966,
+      "attacking": false,
+      "delta": 916
+    },
+    {
+      "sequence": 1110,
+      "tick": 791,
+      "wallUnix": 1792801427.9062023,
+      "monotonicSeconds": 24040.862876813,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.374419440543966,
+      "attacking": false,
+      "delta": 916
+    },
+    {
+      "sequence": 1117,
+      "tick": 795,
+      "wallUnix": 1792801427.9392338,
+      "monotonicSeconds": 24040.89590819,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.374419440543966,
+      "attacking": false,
+      "delta": 916
+    },
+    {
+      "sequence": 1124,
+      "tick": 799,
+      "wallUnix": 1792801427.9716103,
+      "monotonicSeconds": 24040.92828463,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.374419440543966,
+      "attacking": false,
+      "delta": 916
+    },
+    {
+      "sequence": 1131,
+      "tick": 803,
+      "wallUnix": 1792801428.0041037,
+      "monotonicSeconds": 24040.9607781,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.374419440543966,
+      "attacking": false,
+      "delta": 916
+    },
+    {
+      "sequence": 1138,
+      "tick": 807,
+      "wallUnix": 1792801428.0366828,
+      "monotonicSeconds": 24040.993357039,
+      "done": false,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ],
+      "distance": 6.374419440543966,
+      "attacking": false,
+      "delta": 916
+    },
+    {
+      "sequence": 1145,
+      "tick": 812,
+      "wallUnix": 1792801428.0691342,
+      "monotonicSeconds": 24041.025808789,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 31115
+    },
+    {
+      "sequence": 1153,
+      "tick": 816,
+      "wallUnix": 1792801428.1062748,
+      "monotonicSeconds": 24041.062949189,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 31115
+    },
+    {
+      "sequence": 1160,
+      "tick": 820,
+      "wallUnix": 1792801428.1389527,
+      "monotonicSeconds": 24041.095626988,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 30331
+    },
+    {
+      "sequence": 1167,
+      "tick": 824,
+      "wallUnix": 1792801428.171319,
+      "monotonicSeconds": 24041.127993318,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 29547
+    },
+    {
+      "sequence": 1174,
+      "tick": 828,
+      "wallUnix": 1792801428.203911,
+      "monotonicSeconds": 24041.160585657,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 28763
+    },
+    {
+      "sequence": 1181,
+      "tick": 832,
+      "wallUnix": 1792801428.2365036,
+      "monotonicSeconds": 24041.193178046,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 27979
+    },
+    {
+      "sequence": 1188,
+      "tick": 837,
+      "wallUnix": 1792801428.269238,
+      "monotonicSeconds": 24041.225912454,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 26999
+    },
+    {
+      "sequence": 1196,
+      "tick": 841,
+      "wallUnix": 1792801428.3065696,
+      "monotonicSeconds": 24041.263243754,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 26215
+    },
+    {
+      "sequence": 1203,
+      "tick": 845,
+      "wallUnix": 1792801428.3393588,
+      "monotonicSeconds": 24041.296033022,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 25431
+    },
+    {
+      "sequence": 1210,
+      "tick": 849,
+      "wallUnix": 1792801428.3718262,
+      "monotonicSeconds": 24041.328500421,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 24647
+    },
+    {
+      "sequence": 1217,
+      "tick": 853,
+      "wallUnix": 1792801428.4048085,
+      "monotonicSeconds": 24041.361482928,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 23863
+    },
+    {
+      "sequence": 1224,
+      "tick": 857,
+      "wallUnix": 1792801428.4374807,
+      "monotonicSeconds": 24041.394155207,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 23079
+    },
+    {
+      "sequence": 1231,
+      "tick": 862,
+      "wallUnix": 1792801428.4699771,
+      "monotonicSeconds": 24041.426651386,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 22099
+    },
+    {
+      "sequence": 1238,
+      "tick": 866,
+      "wallUnix": 1792801428.5023916,
+      "monotonicSeconds": 24041.459066036,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 21315
+    },
+    {
+      "sequence": 1246,
+      "tick": 870,
+      "wallUnix": 1792801428.5396757,
+      "monotonicSeconds": 24041.496350086,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 20531
+    },
+    {
+      "sequence": 1253,
+      "tick": 874,
+      "wallUnix": 1792801428.5719314,
+      "monotonicSeconds": 24041.528605707,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 19747
+    },
+    {
+      "sequence": 1260,
+      "tick": 878,
+      "wallUnix": 1792801428.6042545,
+      "monotonicSeconds": 24041.560928848,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 18963
+    },
+    {
+      "sequence": 1267,
+      "tick": 882,
+      "wallUnix": 1792801428.6365278,
+      "monotonicSeconds": 24041.593202219,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 18179
+    },
+    {
+      "sequence": 1274,
+      "tick": 887,
+      "wallUnix": 1792801428.6688406,
+      "monotonicSeconds": 24041.62551499,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 17199
+    },
+    {
+      "sequence": 1282,
+      "tick": 891,
+      "wallUnix": 1792801428.7062073,
+      "monotonicSeconds": 24041.662881569,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 16415
+    },
+    {
+      "sequence": 1289,
+      "tick": 895,
+      "wallUnix": 1792801428.7391932,
+      "monotonicSeconds": 24041.695867556,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 15631
+    },
+    {
+      "sequence": 1296,
+      "tick": 899,
+      "wallUnix": 1792801428.771469,
+      "monotonicSeconds": 24041.728143536,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 14847
+    },
+    {
+      "sequence": 1303,
+      "tick": 903,
+      "wallUnix": 1792801428.803869,
+      "monotonicSeconds": 24041.760543407,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 14063
+    },
+    {
+      "sequence": 1310,
+      "tick": 907,
+      "wallUnix": 1792801428.83643,
+      "monotonicSeconds": 24041.793104446,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 13279
+    },
+    {
+      "sequence": 1317,
+      "tick": 912,
+      "wallUnix": 1792801428.8688552,
+      "monotonicSeconds": 24041.825529556,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 12299
+    },
+    {
+      "sequence": 1325,
+      "tick": 916,
+      "wallUnix": 1792801428.9057748,
+      "monotonicSeconds": 24041.862449198,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 11515
+    },
+    {
+      "sequence": 1332,
+      "tick": 920,
+      "wallUnix": 1792801428.9384704,
+      "monotonicSeconds": 24041.895144756,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 10731
+    },
+    {
+      "sequence": 1339,
+      "tick": 924,
+      "wallUnix": 1792801428.971076,
+      "monotonicSeconds": 24041.927750425,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 9947
+    },
+    {
+      "sequence": 1346,
+      "tick": 928,
+      "wallUnix": 1792801429.0039268,
+      "monotonicSeconds": 24041.960601183,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 9163
+    },
+    {
+      "sequence": 1353,
+      "tick": 932,
+      "wallUnix": 1792801429.0369415,
+      "monotonicSeconds": 24041.993615889,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 8379
+    },
+    {
+      "sequence": 1360,
+      "tick": 937,
+      "wallUnix": 1792801429.0694163,
+      "monotonicSeconds": 24042.026090689,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 7399
+    },
+    {
+      "sequence": 1368,
+      "tick": 941,
+      "wallUnix": 1792801429.1064355,
+      "monotonicSeconds": 24042.06311006,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 6615
+    },
+    {
+      "sequence": 1375,
+      "tick": 945,
+      "wallUnix": 1792801429.139074,
+      "monotonicSeconds": 24042.095748529,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 5831
+    },
+    {
+      "sequence": 1382,
+      "tick": 949,
+      "wallUnix": 1792801429.1714406,
+      "monotonicSeconds": 24042.128115129,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 5047
+    },
+    {
+      "sequence": 1389,
+      "tick": 953,
+      "wallUnix": 1792801429.2043202,
+      "monotonicSeconds": 24042.160994507,
+      "done": false,
+      "held": [
+        "turnRight"
+      ],
+      "keys": [
+        "turnRight"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 4263
+    },
+    {
+      "sequence": 1396,
+      "tick": 957,
+      "wallUnix": 1792801429.2366917,
+      "monotonicSeconds": 24042.193365967,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.64331082602428,
+      "attacking": true,
+      "delta": 3479
+    },
+    {
+      "sequence": 1403,
+      "tick": 962,
+      "wallUnix": 1792801429.2692976,
+      "monotonicSeconds": 24042.225971936,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 155.47023462042117,
+      "attacking": true,
+      "delta": 2502
+    },
+    {
+      "sequence": 1411,
+      "tick": 966,
+      "wallUnix": 1792801429.306412,
+      "monotonicSeconds": 24042.263086337,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 154.65168839916063,
+      "attacking": true,
+      "delta": 1729
+    },
+    {
+      "sequence": 1418,
+      "tick": 970,
+      "wallUnix": 1792801429.339628,
+      "monotonicSeconds": 24042.296302272,
+      "done": false,
+      "held": [
+        "turnRight",
+        "forward"
+      ],
+      "keys": [
+        "turnRight",
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 152.87931252817503,
+      "attacking": true,
+      "delta": 958
+    },
+    {
+      "sequence": 1425,
+      "tick": 974,
+      "wallUnix": 1792801429.372373,
+      "monotonicSeconds": 24042.32904742,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 150.14600775730642,
+      "attacking": true,
+      "delta": 182
+    },
+    {
+      "sequence": 1432,
+      "tick": 978,
+      "wallUnix": 1792801429.4050922,
+      "monotonicSeconds": 24042.361766688,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 146.45834866709853,
+      "attacking": true,
+      "delta": -214
+    },
+    {
+      "sequence": 1439,
+      "tick": 982,
+      "wallUnix": 1792801429.4377854,
+      "monotonicSeconds": 24042.394459687,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 141.81931653799134,
+      "attacking": true,
+      "delta": -221
+    },
+    {
+      "sequence": 1446,
+      "tick": 987,
+      "wallUnix": 1792801429.4704735,
+      "monotonicSeconds": 24042.427147795,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 134.62300445560004,
+      "attacking": true,
+      "delta": -232
+    },
+    {
+      "sequence": 1453,
+      "tick": 991,
+      "wallUnix": 1792801429.5027857,
+      "monotonicSeconds": 24042.459460166,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 128.2000088078115,
+      "attacking": true,
+      "delta": -244
+    },
+    {
+      "sequence": 1460,
+      "tick": 995,
+      "wallUnix": 1792801429.5352526,
+      "monotonicSeconds": 24042.491926905,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 121.53931661073953,
+      "attacking": true,
+      "delta": -257
+    },
+    {
+      "sequence": 1468,
+      "tick": 999,
+      "wallUnix": 1792801429.5725856,
+      "monotonicSeconds": 24042.529259945,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 114.87885027769094,
+      "attacking": true,
+      "delta": -272
+    },
+    {
+      "sequence": 1475,
+      "tick": 1003,
+      "wallUnix": 1792801429.6052144,
+      "monotonicSeconds": 24042.561888844,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 108.21864822398796,
+      "attacking": true,
+      "delta": -289
+    },
+    {
+      "sequence": 1482,
+      "tick": 1007,
+      "wallUnix": 1792801429.6377609,
+      "monotonicSeconds": 24042.594435103,
+      "done": false,
+      "held": [
+        "forward"
+      ],
+      "keys": [
+        "forward"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 101.5587605906205,
+      "attacking": true,
+      "delta": -308
+    },
+    {
+      "sequence": 1489,
+      "tick": 1012,
+      "wallUnix": 1792801429.6709576,
+      "monotonicSeconds": 24042.627632008,
+      "done": false,
+      "held": [
+        "forward",
+        "punch"
+      ],
+      "keys": [
+        "forward",
+        "punch"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 93.23445021673362,
+      "attacking": true,
+      "delta": -336
+    },
+    {
+      "sequence": 1496,
+      "tick": 1016,
+      "wallUnix": 1792801429.7038598,
+      "monotonicSeconds": 24042.660534046,
+      "done": false,
+      "held": [
+        "forward",
+        "punch"
+      ],
+      "keys": [
+        "forward",
+        "punch"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 86.57555595458734,
+      "attacking": true,
+      "delta": -361
+    },
+    {
+      "sequence": 1503,
+      "tick": 1020,
+      "wallUnix": 1792801429.7364688,
+      "monotonicSeconds": 24042.693143054,
+      "done": false,
+      "held": [
+        "forward",
+        "punch"
+      ],
+      "keys": [
+        "forward",
+        "punch"
+      ],
+      "phase": "dodge",
+      "target": [
+        -95.97079467773438,
+        -84.62039947509766
+      ],
+      "distance": 82.89785867597315,
+      "attacking": true,
+      "delta": -377
+    },
+    {
+      "sequence": 1510,
+      "tick": 1024,
+      "wallUnix": 1792801429.76865,
+      "monotonicSeconds": 24042.725324226,
+      "done": true,
+      "reason": "accepted hit observed",
+      "success": true,
+      "held": [],
+      "keys": [],
+      "phase": "dodge",
+      "target": [
+        60.64568143665231,
+        -43.86295891420447
+      ]
+    }
+  ],
+  "cleanup": {
+    "releasedKeys": [
+      "forward",
+      "punch"
+    ],
+    "allOwnedKeysReleased": true,
+    "runtimeLeftRunning": true,
+    "cloneFilesUnchanged": true
+  },
+  "process": {
+    "pid": 294718,
+    "command": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix/drive_c/Program Files (x86)/KAO the Kangaroo/kao.exe",
+    "startTicks": 2385323
+  },
+  "sourceBefore": {
+    "allUnchanged": true,
+    "files": [
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/Uninst.isu",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.ini",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.pak",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.set",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/rdx6f.dll",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/tate.avi",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/x-ray.avi",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/Kaodll32.dll",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/NOMOUSE.SP",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/NOMOUSE.PIF",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/NOMOUSE.COM",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/LLload.bmp",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.exe",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/current.sav",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/ddraw.dll",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/dxvk.conf",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/user.reg",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/userdef.reg",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/system.reg",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/.local/share/lutris/games/kao-original-disc-1792517108.yml",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/.local/share/lutris/runners/wine.yml",
+        "unchanged": true
+      }
+    ]
+  },
+  "cloneBefore": [
+    {
+      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix/drive_c/Program Files (x86)/KAO the Kangaroo/kao.ini",
+      "exists": true,
+      "bytes": 437,
+      "sha256": "410a318031ee76c117b75d87e1739bd8680e33b1734779f52ccc430b3b5e3199"
+    },
+    {
+      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix/drive_c/Program Files (x86)/KAO the Kangaroo/kao.set",
+      "exists": true,
+      "bytes": 502,
+      "sha256": "2a78f4bf32fb31dc4e1cb7f475c42f15592838a1588f076019d73586962c521a"
+    },
+    {
+      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix/drive_c/Program Files (x86)/KAO the Kangaroo/current.sav",
+      "exists": true,
+      "bytes": 1244,
+      "sha256": "322bd96c2e869062b1d8f46ead134e384f61bdacb61261dbcf71621cd120e47b"
+    }
+  ],
+  "colorProof": {
+    "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/logs/boss01-radial32-20261024.log",
+    "sha256": "b88212c9abd7b89c7154f8ece38aa1ef7033d7680cf4c0f197459e90ce75e507",
+    "mtime": 1792801241.7483752,
+    "processStartUnixApprox": 1792801240.23,
+    "requested": "D3D9Format::X8R8G8B8",
+    "actual": "VK_FORMAT_B8G8R8A8_UNORM",
+    "lines": [
+      "info:      - Format:             D3D9Format::X8R8G8B8",
+      "info:  D7VK: Render resolution 640x480 logical -> 2560x1440 physical",
+      "info:  D7VK: Raster viewport 640x480 logical -> 2560x1440 physical",
+      "info:      - Format:             D3D9Format::X8R8G8B8",
+      "info:  D7VK: Render resolution 640x480 logical -> 2560x1440 physical",
+      "info:  D7VK: Raster viewport 640x480 logical -> 2560x1440 physical",
+      "info:    Format:          VK_FORMAT_B8G8R8A8_UNORM",
+      "info:    Buffer size:     640x480"
+    ],
+    "retained": {
+      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/reference/boss01-radial32-20261024.d7vk.log",
+      "exists": true,
+      "bytes": 16946,
+      "sha256": "b88212c9abd7b89c7154f8ece38aa1ef7033d7680cf4c0f197459e90ce75e507"
+    }
+  },
+  "windowBefore": {
+    "id": "0x1800007",
+    "name": "KAOReference - Wine Bureaublad",
+    "size": [
+      640,
+      480
+    ],
+    "ownerPid": 294691,
+    "active": true,
+    "prefix": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix"
+  },
+  "lastObservation": {
+    "worldTick": 1024,
+    "livePhase": 1,
+    "drawPhase": 0,
+    "sampledMask": 537022466,
+    "forward": 1,
+    "backward": 0,
+    "right": 0,
+    "left": 0,
+    "strafeLeft": 0,
+    "strafeRight": 0,
+    "jump": 0,
+    "forwardDelay": 16,
+    "backwardDelay": 0,
+    "position": [
+      -18.84701156616211,
+      -350.0894775390625,
+      66.51541137695312
+    ],
+    "yaw": 19184,
+    "priorQuarterPosition": [
+      -18.84701156616211,
+      -350.0894775390625,
+      66.51541137695312
+    ],
+    "sourceAnimation": 14,
+    "targetAnimation": 14,
+    "sourceFrame": 2,
+    "targetFrame": 3,
+    "grounded": 1,
+    "floorNormal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "floorFacePointer": 239834904,
+    "material": 0,
+    "groundLow": 0,
+    "groundHigh": 0,
+    "noGround": 0,
+    "gravityTicks": 0,
+    "velocityY": 0.0,
+    "stationary": 0,
+    "stationaryCount": 0,
+    "stationaryCooldown": 0,
+    "stationaryReady": 0,
+    "walkableGrace": 1,
+    "stationaryJump": 0,
+    "previousGrounded": 1,
+    "jumpPrevious": 0,
+    "jumpStart": 0,
+    "airFrames": 0,
+    "groundFrames": 256,
+    "forcedGround": 0,
+    "animationBreak": 0,
+    "health": 100,
+    "lives": 2,
+    "cameraPosition": [
+      322.676025390625,
+      -150.08966064453125,
+      -9.504154205322266
+    ],
+    "cameraAngles": [
+      63477,
+      13891,
+      0
+    ],
+    "width": 640,
+    "height": 480,
+    "bpp": 32,
+    "forwardSpeed": 0.9200000166893005,
+    "backwardSpeed": 2.299999952316284,
+    "forwardDisplacement": 0.9200000166893005,
+    "strafeDisplacement": 0.0,
+    "yawStep": 0,
+    "gameplay": 1,
+    "pendingSceneState": 0,
+    "fallTicks": 0,
+    "deathTicks": 0,
+    "hits": 1,
+    "requiredHits": 3,
+    "bossIndex": 1,
+    "anvilOrigin": [
+      -55.46630096435547,
+      -43.0,
+      74.1615982055664
+    ],
+    "anvilHitLock": 1,
+    "winLock": 0,
+    "celebration": 0,
+    "cameraSmoothPosition": [
+      322.676025390625,
+      -150.08966064453125,
+      -9.504154205322266
+    ],
+    "rngState": 903392861,
+    "contactCounter": 0,
+    "cullingEnabled": 1,
+    "farClip": 3500,
+    "scene": "boss.01",
+    "actors": [
+      {
+        "index": 0,
+        "position": [
+          89.72177124023438,
+          -350.0794677734375,
+          10.957005500793457
+        ],
+        "yawIndex": 5916,
+        "yawDegrees": 260.0,
+        "motion": 0,
+        "frame": 56,
+        "sourceMotion": 0,
+        "sourceFrame": 56,
+        "pendingSlot": 0,
+        "pendingFrame": 0,
+        "blendFrames": 0,
+        "blendProgress": 0,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "state": 64,
+        "speed": 0.0,
+        "speedDelta": 0.0,
+        "pathIndex": 0,
+        "pathFraction": 0.0,
+        "attackPower": 0,
+        "clock": 698,
+        "flags": 3,
+        "alpha": 0,
+        "specialType": 5,
+        "slot": 0,
+        "sourceSlot": 0,
+        "fade": 585,
+        "fadeStart": 750,
+        "chaseTicks": -1,
+        "wait": -244,
+        "floor": -350.0894775390625,
+        "velocity": 51.25,
+        "push": 0.0,
+        "direction": [
+          1.5712999105453491,
+          -1.031075358390808,
+          -0.6840325593948364
+        ],
+        "pendingFlag": 0
+      },
+      {
+        "index": 1,
+        "position": [
+          -95.97079467773438,
+          -350.0894775390625,
+          84.62039947509766
+        ],
+        "yawIndex": 2367,
+        "yawDegrees": 104.03680419921875,
+        "motion": 3,
+        "frame": 1,
+        "sourceMotion": 0,
+        "sourceFrame": 54,
+        "pendingSlot": 1,
+        "pendingFrame": 0,
+        "blendFrames": 10,
+        "blendProgress": 1,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "state": 65,
+        "speed": 0.0,
+        "speedDelta": 0.0,
+        "pathIndex": 1,
+        "pathFraction": 0.5849995613098145,
+        "attackPower": 0,
+        "clock": 904,
+        "flags": 3,
+        "alpha": 255,
+        "specialType": 6,
+        "slot": 4,
+        "sourceSlot": 3,
+        "fade": -1,
+        "fadeStart": -1,
+        "chaseTicks": 0,
+        "wait": -1,
+        "floor": 0.0,
+        "velocity": 0.0,
+        "push": 0.0,
+        "direction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pendingFlag": 0
+      }
+    ],
+    "actorBytesHex": "00000000000000008c71b3422c0aafc3e54f2f41000000001c170000000000000000803f000082430000c8c20000000000000000380000006500000000000000380000000000000000000000000000000000000064000000000000000000000040000000c96567c200002cc26715934200000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff080000000800000008000000080000000800000008000000080000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff000040425d0000000000000077010000000000000000a0420000000000000000ba0200000000803f4b4f5741444c4f000000000000000000030000000000000002000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000050000000f000000cdcc4c3d01000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000049020000ee020000ffffffff0cffffffffffffff740bafc300004d4200000000000000005b20c93f47fa83bfc21c2fbf00000000000000000000000000000000000000000000000000000000000000000000000004000000000000001800000000000000ffffffffffffffffffffffffffffffff0000000001000000000000000000000000000000000000000000a0420000804101000000010000000cf1bfc2740bafc3a53da942000000003f090000000000000000803fd812d0420000e0c200000000030000000100000069000000000000003600000001000000000000000a0000000100000064000000000000000000000041000000b22e81c2008086c376ef9f420000000000000000000000000100000088c2153f01000000020000000600000000000000030000000500000004000000070000000a0000000a000000140000000a0000000a000000140000000a000000080000006666e63f0000204000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004042e803000000140000f4010000000000000000a0420100000000000000880300000000803f5357494e49413000000000000000000003000000ff00000003000000000000000000000000009643000000000000000000000000ffffffff000000000000000000000000ffffffff63e834c2584118c3a05c774263e834c2584118c3a05c774263e834c2584118c3a05c774274ebccc2ae5d8ec2f84f94420000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000060000000f0000009a99993e010000000000000000000000040000000300000001000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000ffffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000010000001800000000000000ffffffffffffffffffffffffffffffff0000000001000000000000000000000000000000010000000000a04200008041",
+    "tickBefore": 1024,
+    "tickAfter": 1024,
+    "wallUnix": 1792801429.7685165,
+    "monotonicSeconds": 24042.725191037,
+    "elapsedSeconds": 7.032666102997609,
+    "tickStable": true
+  },
+  "initialObserved": {
+    "worldTick": 145,
+    "livePhase": 2,
+    "drawPhase": 1,
+    "sampledMask": 537022465,
+    "forward": 0,
+    "backward": 0,
+    "right": 0,
+    "left": 0,
+    "strafeLeft": 0,
+    "strafeRight": 0,
+    "jump": 0,
+    "forwardDelay": 0,
+    "backwardDelay": 0,
+    "position": [
+      186.79664611816406,
+      -350.0894775390625,
+      -91.05752563476562
+    ],
+    "yaw": 20752,
+    "priorQuarterPosition": [
+      186.79664611816406,
+      -350.0894775390625,
+      -91.05752563476562
+    ],
+    "sourceAnimation": 2,
+    "targetAnimation": 2,
+    "sourceFrame": 6,
+    "targetFrame": 7,
+    "grounded": 1,
+    "floorNormal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "floorFacePointer": 239834904,
+    "material": 0,
+    "groundLow": 1,
+    "groundHigh": 0,
+    "noGround": 0,
+    "gravityTicks": 146,
+    "velocityY": 0.0,
+    "stationary": 1,
+    "stationaryCount": 0,
+    "stationaryCooldown": 0,
+    "stationaryReady": 0,
+    "walkableGrace": 1,
+    "stationaryJump": 0,
+    "previousGrounded": 1,
+    "jumpPrevious": 0,
+    "jumpStart": 0,
+    "airFrames": 0,
+    "groundFrames": 36,
+    "forcedGround": 0,
+    "animationBreak": 0,
+    "health": 100,
+    "lives": 2,
+    "cameraPosition": [
+      486.4544982910156,
+      -150.08966064453125,
+      -224.4314727783203
+    ],
+    "cameraAngles": [
+      63343,
+      12017,
+      0
+    ],
+    "width": 640,
+    "height": 480,
+    "bpp": 32,
+    "forwardSpeed": 0.0,
+    "backwardSpeed": 0.0,
+    "forwardDisplacement": 0.0,
+    "strafeDisplacement": 0.0,
+    "yawStep": 0,
+    "gameplay": 1,
+    "pendingSceneState": 0,
+    "fallTicks": 0,
+    "deathTicks": 0,
+    "hits": 0,
+    "requiredHits": 3,
+    "bossIndex": 1,
+    "anvilOrigin": [
+      -55.46630096435547,
+      -43.0,
+      74.1615982055664
+    ],
+    "anvilHitLock": 0,
+    "winLock": 0,
+    "celebration": 0,
+    "cameraSmoothPosition": [
+      486.4544982910156,
+      -150.08966064453125,
+      -224.4314727783203
+    ],
+    "rngState": 903392861,
+    "contactCounter": 0,
+    "cullingEnabled": 1,
+    "farClip": 3500,
+    "scene": "boss.01",
+    "actors": [
+      {
+        "index": 0,
+        "position": [
+          -55.46630096435547,
+          -43.0,
+          74.1615982055664
+        ],
+        "yawIndex": 5916,
+        "yawDegrees": 260.0,
+        "motion": 0,
+        "frame": 38,
+        "sourceMotion": 0,
+        "sourceFrame": 38,
+        "pendingSlot": 0,
+        "pendingFrame": 0,
+        "blendFrames": 0,
+        "blendProgress": 0,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "state": 1,
+        "speed": 0.0,
+        "speedDelta": 0.0,
+        "pathIndex": 0,
+        "pathFraction": 0.0,
+        "attackPower": 0,
+        "clock": 843,
+        "flags": 3,
+        "alpha": 255,
+        "specialType": 5,
+        "slot": 0,
+        "sourceSlot": 0,
+        "fade": -1,
+        "fadeStart": -1,
+        "chaseTicks": -1,
+        "wait": -1,
+        "floor": 0.0,
+        "velocity": 0.0,
+        "push": 0.0,
+        "direction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pendingFlag": 0
+      },
+      {
+        "index": 1,
+        "position": [
+          -191.66664123535156,
+          -350.0894775390625,
+          404.0177917480469
+        ],
+        "yawIndex": 5677,
+        "yawDegrees": 249.51620483398438,
+        "motion": 1,
+        "frame": 9,
+        "sourceMotion": 1,
+        "sourceFrame": 9,
+        "pendingSlot": 0,
+        "pendingFrame": 0,
+        "blendFrames": 0,
+        "blendProgress": 0,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "state": 1,
+        "speed": 1.7999999523162842,
+        "speedDelta": 0.0,
+        "pathIndex": 0,
+        "pathFraction": 0.47249963879585266,
+        "attackPower": 20,
+        "clock": 25,
+        "flags": 3,
+        "alpha": 255,
+        "specialType": 6,
+        "slot": 0,
+        "sourceSlot": 0,
+        "fade": -1,
+        "fadeStart": -1,
+        "chaseTicks": 0,
+        "wait": -1,
+        "floor": 0.0,
+        "velocity": 0.0,
+        "push": 0.0,
+        "direction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pendingFlag": 0
+      }
+    ],
+    "actorBytesHex": "00000000000000007edd5dc200002cc2bd529442000000001c170000000000000000803f000082430000c8c20000000000000000260000006500000000000000260000000000000000000000000000000000000064000000000000000000000001000000c96567c200002cc26715934200000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff080000000800000008000000080000000800000008000000080000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff000040425d0000000000000077010000000000000000a04200000000000000004b0300000000803f4b4f5741444c4f00000000000000000003000000ff00000002000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000050000000f000000cdcc4c3d010000000000000001000000000000000000000001000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000001800000000000000ffffffffffffffffffffffffffffffff0000000001000000000000000000000000000000000000000000a042000080410100000001000000a9aa3fc3740bafc34702ca43000000002d160000000000000000803f268479430000e0c20000000001000000090000001d00000001000000090000000000000000000000000000000000000064000000000000000000000001000000b22e81c2008086c376ef9f42000000006666e63f000000000000000079ebf13e01000000020000000600000000000000030000000500000004000000070000000a0000000a000000140000000a0000000a000000140000000a000000080000006666e63f0000204000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004042e803000000140000f4010000140000000000a0420100000000000000190000000000803f5357494e49413000000000000000000003000000ff00000003000000000000000000000000009643000000000000000000000000ffffffff000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000060000000f0000009a99993e010000000000000001000000000000000000000001000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000ffffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000010000001800000000000000ffffffffffffffffffffffffffffffff0000000001000000000000000000000000000000010000000000a04200008041",
+    "tickBefore": 145,
+    "tickAfter": 145,
+    "wallUnix": 1792801422.7362223,
+    "monotonicSeconds": 24035.692896822,
+    "elapsedSeconds": 0.0003718579973792657,
+    "tickStable": true
+  },
+  "baseline": {
+    "worldTick": 145,
+    "livePhase": 2,
+    "drawPhase": 1,
+    "sampledMask": 537022465,
+    "forward": 0,
+    "backward": 0,
+    "right": 0,
+    "left": 0,
+    "strafeLeft": 0,
+    "strafeRight": 0,
+    "jump": 0,
+    "forwardDelay": 0,
+    "backwardDelay": 0,
+    "position": [
+      186.79664611816406,
+      -350.0894775390625,
+      -91.05752563476562
+    ],
+    "yaw": 20752,
+    "priorQuarterPosition": [
+      186.79664611816406,
+      -350.0894775390625,
+      -91.05752563476562
+    ],
+    "sourceAnimation": 2,
+    "targetAnimation": 2,
+    "sourceFrame": 6,
+    "targetFrame": 7,
+    "grounded": 1,
+    "floorNormal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "floorFacePointer": 239834904,
+    "material": 0,
+    "groundLow": 1,
+    "groundHigh": 0,
+    "noGround": 0,
+    "gravityTicks": 146,
+    "velocityY": 0.0,
+    "stationary": 1,
+    "stationaryCount": 0,
+    "stationaryCooldown": 0,
+    "stationaryReady": 0,
+    "walkableGrace": 1,
+    "stationaryJump": 0,
+    "previousGrounded": 1,
+    "jumpPrevious": 0,
+    "jumpStart": 0,
+    "airFrames": 0,
+    "groundFrames": 36,
+    "forcedGround": 0,
+    "animationBreak": 0,
+    "health": 100,
+    "lives": 2,
+    "cameraPosition": [
+      486.4544982910156,
+      -150.08966064453125,
+      -224.4314727783203
+    ],
+    "cameraAngles": [
+      63343,
+      12017,
+      0
+    ],
+    "width": 640,
+    "height": 480,
+    "bpp": 32,
+    "forwardSpeed": 0.0,
+    "backwardSpeed": 0.0,
+    "forwardDisplacement": 0.0,
+    "strafeDisplacement": 0.0,
+    "yawStep": 0,
+    "gameplay": 1,
+    "pendingSceneState": 0,
+    "fallTicks": 0,
+    "deathTicks": 0,
+    "hits": 0,
+    "requiredHits": 3,
+    "bossIndex": 1,
+    "anvilOrigin": [
+      -55.46630096435547,
+      -43.0,
+      74.1615982055664
+    ],
+    "anvilHitLock": 0,
+    "winLock": 0,
+    "celebration": 0,
+    "cameraSmoothPosition": [
+      486.4544982910156,
+      -150.08966064453125,
+      -224.4314727783203
+    ],
+    "rngState": 903392861,
+    "contactCounter": 0,
+    "cullingEnabled": 1,
+    "farClip": 3500,
+    "scene": "boss.01",
+    "actors": [
+      {
+        "index": 0,
+        "position": [
+          -55.46630096435547,
+          -43.0,
+          74.1615982055664
+        ],
+        "yawIndex": 5916,
+        "yawDegrees": 260.0,
+        "motion": 0,
+        "frame": 38,
+        "sourceMotion": 0,
+        "sourceFrame": 38,
+        "pendingSlot": 0,
+        "pendingFrame": 0,
+        "blendFrames": 0,
+        "blendProgress": 0,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "state": 1,
+        "speed": 0.0,
+        "speedDelta": 0.0,
+        "pathIndex": 0,
+        "pathFraction": 0.0,
+        "attackPower": 0,
+        "clock": 843,
+        "flags": 3,
+        "alpha": 255,
+        "specialType": 5,
+        "slot": 0,
+        "sourceSlot": 0,
+        "fade": -1,
+        "fadeStart": -1,
+        "chaseTicks": -1,
+        "wait": -1,
+        "floor": 0.0,
+        "velocity": 0.0,
+        "push": 0.0,
+        "direction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pendingFlag": 0
+      },
+      {
+        "index": 1,
+        "position": [
+          -191.66664123535156,
+          -350.0894775390625,
+          404.0177917480469
+        ],
+        "yawIndex": 5677,
+        "yawDegrees": 249.51620483398438,
+        "motion": 1,
+        "frame": 9,
+        "sourceMotion": 1,
+        "sourceFrame": 9,
+        "pendingSlot": 0,
+        "pendingFrame": 0,
+        "blendFrames": 0,
+        "blendProgress": 0,
+        "cooldown": 0,
+        "contactCooldown": 0,
+        "state": 1,
+        "speed": 1.7999999523162842,
+        "speedDelta": 0.0,
+        "pathIndex": 0,
+        "pathFraction": 0.47249963879585266,
+        "attackPower": 20,
+        "clock": 25,
+        "flags": 3,
+        "alpha": 255,
+        "specialType": 6,
+        "slot": 0,
+        "sourceSlot": 0,
+        "fade": -1,
+        "fadeStart": -1,
+        "chaseTicks": 0,
+        "wait": -1,
+        "floor": 0.0,
+        "velocity": 0.0,
+        "push": 0.0,
+        "direction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pendingFlag": 0
+      }
+    ],
+    "actorBytesHex": "00000000000000007edd5dc200002cc2bd529442000000001c170000000000000000803f000082430000c8c20000000000000000260000006500000000000000260000000000000000000000000000000000000064000000000000000000000001000000c96567c200002cc26715934200000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff080000000800000008000000080000000800000008000000080000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff000040425d0000000000000077010000000000000000a04200000000000000004b0300000000803f4b4f5741444c4f00000000000000000003000000ff00000002000000000000000000000000000000000000000000000000000000ffffffff000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000050000000f000000cdcc4c3d010000000000000001000000000000000000000001000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000001800000000000000ffffffffffffffffffffffffffffffff0000000001000000000000000000000000000000000000000000a042000080410100000001000000a9aa3fc3740bafc34702ca43000000002d160000000000000000803f268479430000e0c20000000001000000090000001d00000001000000090000000000000000000000000000000000000064000000000000000000000001000000b22e81c2008086c376ef9f42000000006666e63f000000000000000079ebf13e01000000020000000600000000000000030000000500000004000000070000000a0000000a000000140000000a0000000a000000140000000a000000080000006666e63f0000204000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004042e803000000140000f4010000140000000000a0420100000000000000190000000000803f5357494e49413000000000000000000003000000ff00000003000000000000000000000000009643000000000000000000000000ffffffff000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000060000000f0000009a99993e010000000000000001000000000000000000000001000000000000000000000000000000000000000000000000000000ffffffffffffffff00000000ffffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000010000001800000000000000ffffffffffffffffffffffffffffffff0000000001000000000000000000000000000000010000000000a04200008041",
+    "tickBefore": 145,
+    "tickAfter": 145,
+    "wallUnix": 1792801422.7362223,
+    "monotonicSeconds": 24035.692896822,
+    "elapsedSeconds": 0.0003718579973792657,
+    "tickStable": true
+  },
+  "settledWaitSeconds": 0.0005091669991088565,
+  "reason": "accepted hit observed",
+  "rawObservations": {
+    "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/reference/boss01-radial32-20261024.samples.jsonl",
+    "exists": true,
+    "bytes": 9232554,
+    "sha256": "2193524780c9f181f3e354a60ae64222f0c1287000ad317640ecfd4130a53d9f"
+  },
+  "endedUnix": 1792801429.776444,
+  "cloneAfter": [
+    {
+      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix/drive_c/Program Files (x86)/KAO the Kangaroo/kao.ini",
+      "exists": true,
+      "bytes": 437,
+      "sha256": "410a318031ee76c117b75d87e1739bd8680e33b1734779f52ccc430b3b5e3199"
+    },
+    {
+      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix/drive_c/Program Files (x86)/KAO the Kangaroo/kao.set",
+      "exists": true,
+      "bytes": 502,
+      "sha256": "2a78f4bf32fb31dc4e1cb7f475c42f15592838a1588f076019d73586962c521a"
+    },
+    {
+      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/prefix/drive_c/Program Files (x86)/KAO the Kangaroo/current.sav",
+      "exists": true,
+      "bytes": 1244,
+      "sha256": "322bd96c2e869062b1d8f46ead134e384f61bdacb61261dbcf71621cd120e47b"
+    }
+  ],
+  "sourceAfter": {
+    "allUnchanged": true,
+    "files": [
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/Uninst.isu",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.ini",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.pak",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.set",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/rdx6f.dll",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/tate.avi",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/x-ray.avi",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/Kaodll32.dll",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/NOMOUSE.SP",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/NOMOUSE.PIF",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/NOMOUSE.COM",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/LLload.bmp",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/kao.exe",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/current.sav",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/ddraw.dll",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo/dxvk.conf",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/user.reg",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/userdef.reg",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/Games/kao-original-disc/system.reg",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/.local/share/lutris/games/kao-original-disc-1792517108.yml",
+        "unchanged": true
+      },
+      {
+        "path": "/home/rick/.local/share/lutris/runners/wine.yml",
+        "unchanged": true
+      }
+    ]
+  },
+  "toolSources": {
+    "tools/native/capture_boss01_first_cycle.py": "62240cb3f8b53cd5edf8090243a09cdaffd6f8156d6b4aecf0b8c1ad84821613",
+    "tools/native/capture_player_controls.py": "9a226d2cb29990abb7a8a479b9921b5f6e2fe42c0ec2d0de163d2b5dd826778b",
+    "tools/observed_boss01_controller.mjs": "7f89786e2eaac78f6fc005c5c124a5bf366ebcd7a663c6d9213325891c7048d9",
+    "tools/native/boss01_radial_controller.py": "12217e5270a23076238b956fa22be07cdfb499e3ec4007c8bf13fb2a9787abdd",
+    "tools/observed_boss01_repeat_controller.mjs": "fe4608da222d162418d09e8ba8b24d825684af8b87a3b00264397e1a700dc9a9"
+  }
+}

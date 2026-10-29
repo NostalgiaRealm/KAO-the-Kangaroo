@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "Prospective user-requested direct map entry; no product edits yet. Root owns main.js/index.html wiring.",
+  "request": "Clicking an unlocked map level launches it immediately; remove the separate Start level button.",
+  "inputs": {
+    "evidence/ui/world-map-direct-entry-before-20261026/src/world-map.js": "773d81d201618490da94956ad0563a08cdd3c1cb20ccb2f06abd2d09b0cec575",
+    "evidence/ui/world-map-direct-entry-before-20261026/src/main.js": "b3958d0e3576f37103ff62ec928069685d7ef0bca0fc38eb5f59de80d244ee91",
+    "evidence/ui/world-map-direct-entry-before-20261026/index.html": "01672beddf77dcf724d5d249dd12f5fa43fe8978ee86c034ad6b642764ace272",
+    "evidence/ui/world-map-direct-entry-before-20261026/src/game/campaign.js": "68fa6b691547f9066f3e36aab92e60221c94f840af87371f981c6cd690cc07c8",
+    "evidence/ui/world-map-direct-entry-before-20261026/src/platform/input.js": "23df7dacd66e4d50d63e453261f895614a67938eeee88c5e006027a6c3f5affe",
+    "evidence/ui/world-map-direct-entry-before-20261026/src/platform/storage.js": "9048cad3e19c3c6c988f20f8060a9f07fac6770a66434a9d3ca74de859a6d726",
+    "evidence/ui/world-map-direct-entry-before-20261026/src/style.css": "b8447011c5ad6ccce623e7217246afbb68f055c0ad43db27cdd908c21fcc137e",
+    "evidence/ui/world-map-direct-entry-before-20261026/public/assets/progression.json": "04e2d934d1e8eee0378d3cb056d6ce4ae865374ed89d91f80309f9aef3cdea7e"
+  },
+  "viewAPI": [
+    "WorldMapView.activate(index=this.state?.selected): rejects absent/locked or already activating, calls select(index); an explicitfalse rejects. Await start() under a finally-released latch.",
+    "WorldMapView.focusSelected(): focus current enabled selected level, no campaign mutation or activation.",
+    "show(state) updates accessibility/counters only, without Start-button lookup or focus transfer."
+  ],
+  "rootWiring": [
+    "Remove data-map=start markup.",
+    "select callback rejects unless live worldmap mode with no modal/transition and returns actualcampaign.selectLevel acceptance after updatingstate.",
+    "openWorldMap calls focusSelected instead of Startbutton.focus.",
+    "Directional control presses retain campaign.select\u2192show and thenfocusSelected; general perframe show remains passive.",
+    "Enter/gamepad confirmation via menuInput calls mapView.activate(), sharing the same admission/pending gate as region clicks. Native button Enter/Space click remains unmodified."
+  ],
+  "focusChecks": [
+    "actualNativeCampaign selected and differentunlocked directclick starts immediately; currentdifficulty/committedinventory retained",
+    "locked/admission-rejected levels do not select/start or change campaign",
+    "pending asyncstart blocksduplicate pointer/controlleractivation; rejection releaseslatchforretry",
+    "passive show neversteals savepreview focus; selected focus/nav doesnotstart; Enter-shaped DOM click activatesfocusedregion"
+  ],
+  "limits": [
+    "Intentional user-requested browser/touch adaptation; originalWindows map hadarrow/Return and no pointerhittest.",
+    "In-memory campaign fixture only; preserve all real saves and runtime.",
+    "Focused Node source checks; browser verification/build belongs root; no campaign/traversal/fullsuite."
+  ]
+}

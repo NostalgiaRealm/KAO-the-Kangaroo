@@ -1,0 +1,311 @@
+--- before/tests/browser/bonus-return-pickups.spec.js
++++ tests/browser/bonus-return-pickups.spec.js
+@@ -5,7 +5,7 @@
+ const hash=text=>createHash('sha256').update(text).digest('hex');
+ 
+ async function startNormal(page){
+- await page.goto('/');await page.locator('#begin').click();
++ await page.goto('/');await page.keyboard.press('Shift');
+  // Native AVI startup ignores skip keys. Wait for natural movie completion.
+  await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/,{timeout:15000});
+  await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/,{timeout:15000});
+--- before/tests/browser/bosses.spec.js
++++ tests/browser/bosses.spec.js
+@@ -7,7 +7,7 @@
+   const state=createNativeCampaign();state.currentLevel=index;state.levels[index].unlocked=1;
+   const record={format:'kao-save-v4',bytes:[...writeNativeSave(state)]};
+   await page.addInitScript(record=>localStorage.setItem('kao-port-v1:campaign:0',JSON.stringify({version:1,data:record})),record);
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+   await page.waitForFunction(()=>['intro','paused'].includes(window.__kao.mode));
+--- before/tests/browser/camera-hole-zones.spec.js
++++ tests/browser/camera-hole-zones.spec.js
+@@ -34,7 +34,7 @@
+   await page.addInitScript(record=>localStorage.setItem('kao-port-v1:campaign:0',JSON.stringify({version:1,data:record})),record);
+   let observation=null;
+   try {
+-    await page.goto('/');await page.locator('#begin').click();
++    await page.goto('/');await page.keyboard.press('Shift');
+     await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+     await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));
+--- before/tests/browser/campaign.spec.js
++++ tests/browser/campaign.spec.js
+@@ -2,7 +2,7 @@
+ import fs from 'node:fs/promises';
+ 
+ async function menu(page) {
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+   await page.waitForFunction(()=>['intro','paused'].includes(window.__kao.mode));
+--- before/tests/browser/checkpoint-retry.spec.js
++++ tests/browser/checkpoint-retry.spec.js
+@@ -4,7 +4,7 @@
+ import {checkpointRetryFixture,CHECKPOINT_RETRY_COMMAND,CHECKPOINT_RETRY_DAMAGE_TICK,CHECKPOINT_RETRY_SCOPE} from '../fixtures/checkpoint-retry.js';
+ 
+ async function startNormal(page){
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+   await page.waitForFunction(()=>['intro','paused'].includes(window.__kao.mode));
+--- before/tests/browser/checkpoint-texture.spec.js
++++ tests/browser/checkpoint-texture.spec.js
+@@ -19,7 +19,7 @@
+ }
+ test('ordinary placed checkpoint uses original colored texture and advances its native flag motion',async({page})=>{
+  const errors=[],missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push(r.url());});
+- await page.setViewportSize({width:640,height:480});await page.goto('/');await page.locator('#begin').click();
++ await page.setViewportSize({width:640,height:480});await page.goto('/');await page.keyboard.press('Shift');
+  await page.waitForFunction(()=>window.__kao.mode==='intro',null,{timeout:45000});await page.keyboard.press('Escape');
+  await page.locator('[data-menu=new]').click();await page.locator('[data-difficulty=normal]').click();
+  await page.waitForFunction(()=>window.__kao.mode==='playing'&&window.__kao.tick>=300&&document.querySelector('#loading').hidden);
+--- before/tests/browser/credits.spec.js
++++ tests/browser/credits.spec.js
+@@ -1,7 +1,7 @@
+ import { test, expect } from '@playwright/test';
+ 
+ async function reachMenu(page) {
+-  await page.goto('/'); await page.locator('#begin').click();
++  await page.goto('/'); await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src', /x-ray\.mp4/); await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src', /tate\.mp4/); await page.keyboard.press('Escape');
+   await page.waitForFunction(() => ['intro', 'paused'].includes(window.__kao.mode));
+--- before/tests/browser/frontend-menus.spec.js
++++ tests/browser/frontend-menus.spec.js
+@@ -3,7 +3,7 @@
+ 
+ test('original submenu controls, brightness, save previews and modern settings remain usable',async({page})=>{
+   const errors=[],missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push(r.url());});
+-  await page.setViewportSize({width:640,height:480});await page.goto('/');await page.locator('#begin').click();
++  await page.setViewportSize({width:640,height:480});await page.goto('/');await page.keyboard.press('Shift');
+   await page.waitForFunction(()=>window.__kao.mode==='intro',null,{timeout:45000});await page.keyboard.press('Escape');
+   await expect(page.locator('[data-menu=new]')).toBeFocused();
+   await page.locator('[data-menu=options]').click();
+--- before/tests/browser/gameplay-scenes.spec.js
++++ tests/browser/gameplay-scenes.spec.js
+@@ -11,7 +11,7 @@
+  const state=createNativeCampaign();state.currentLevel=index;state.levels[index].unlocked=1;
+  const record={format:'kao-save-v4',bytes:[...writeNativeSave(state)]};
+  await page.addInitScript(record=>localStorage.setItem('kao-port-v1:campaign:0',JSON.stringify({version:1,data:record})),record);
+- await page.goto('/');await page.locator('#begin').click();
++ await page.goto('/');await page.keyboard.press('Shift');
+  await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+  await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>['intro','paused'].includes(window.__kao.mode));
+--- before/tests/browser/input-devices.spec.js
++++ tests/browser/input-devices.spec.js
+@@ -2,7 +2,7 @@
+ import fs from 'node:fs/promises';
+ 
+ async function menu(page){
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   for(const film of ['x-ray','tate']){
+     await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));
+     await page.keyboard.press('Escape');
+--- before/tests/browser/intro.spec.js
++++ tests/browser/intro.spec.js
+@@ -9,7 +9,7 @@
+     const data=JSON.parse(await fs.readFile(`public/assets/scenes/${item.scene}.json`,'utf8'));
+     return {scene:item.scene,ticks:(data.camera.tracks[0].frameCount-1)*8};
+   }));
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+   await page.waitForFunction(()=>window.__kao.mode==='intro');
+--- before/tests/browser/level05-descent.spec.js
++++ tests/browser/level05-descent.spec.js
+@@ -23,7 +23,7 @@
+     function sample(){const k=window.__kao;if(k?.scene==='level.05'&&k.state&&k.tick!==previous){previous=k.tick;window.__descentRows.push({tick:k.tick,state:k.state,phase:k.playerPhase});}requestAnimationFrame(sample);}requestAnimationFrame(sample);
+   },record);
+   try{
+-    await page.goto('/');await page.locator('#begin').click();
++    await page.goto('/');await page.keyboard.press('Shift');
+     for(const film of ['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));await page.keyboard.press('Escape');}
+     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));
+     if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+--- before/tests/browser/menu-characters.spec.js
++++ tests/browser/menu-characters.spec.js
+@@ -3,7 +3,7 @@
+ 
+ test('menu birds and sharks animate with no hero, and their configured trails stay active',async({page})=>{
+   const errors=[],missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push({url:r.url(),status:r.status()});});
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   for(const film of ['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(`${film}\\.mp4`));await page.keyboard.press('Escape');}
+   await page.waitForFunction(()=>['intro','paused'].includes(window.__kao.mode));
+   if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+--- before/tests/browser/movie-skip.spec.js
++++ tests/browser/movie-skip.spec.js
+@@ -6,7 +6,7 @@
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto('/');
+  await page.evaluate(()=>{window.__skipMovieEnds=[];document.querySelector('#movie').addEventListener('ended',()=>window.__skipMovieEnds.push(document.querySelector('#movie').currentSrc));});
+- await page.locator('#begin').click();await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);return errors;
++ await page.keyboard.press('Shift');await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);return errors;
+ }
+ test('E hold cancels on release and blur, skips each video and the complete engine intro',async({page})=>{
+  const errors=await startup(page),movie=page.locator('#movie'),progress=page.locator('#movie-skip-progress');
+--- before/tests/browser/outro.spec.js
++++ tests/browser/outro.spec.js
+@@ -65,7 +65,7 @@
+     };requestAnimationFrame(sample);
+   },seedEnvelope);
+   try{
+-    await page.goto('/');expect(await page.locator('script[type=module]').getAttribute('src')).toBe('./assets/'+expectedBundle);await page.locator('#begin').click();
++    await page.goto('/');expect(await page.locator('script[type=module]').getAttribute('src')).toBe('./assets/'+expectedBundle);await page.keyboard.press('Shift');
+     await page.waitForFunction(()=>window.__kao.mode==='intro'&&document.querySelector('#loading').hidden,null,{timeout:60000});
+     await page.keyboard.press('Escape');await expect(page.locator('#menu')).toBeVisible();
+     await page.waitForFunction(()=>window.__kao.mode==='menu'&&window.__kao.transitionPresentation.mask.mode===0);
+--- before/tests/browser/platform.spec.js
++++ tests/browser/platform.spec.js
+@@ -3,7 +3,7 @@
+ import { createNativeCampaign, writeNativeSave } from '../../src/game/native-save.js';
+ 
+ async function menu(page) {
+-  await page.goto('/'); await page.locator('#begin').click();
++  await page.goto('/'); await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toBeVisible();
+   await expect(page.locator('#movie')).toHaveAttribute('src', /x-ray\.mp4/); await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src', /tate\.mp4/); await page.keyboard.press('Escape');
+--- before/tests/browser/player-action-audio.spec.js
++++ tests/browser/player-action-audio.spec.js
+@@ -24,7 +24,7 @@
+   let cdp;
+   try {
+     await page.goto('/');report.bundle=await page.locator('script[type="module"][src]').getAttribute('src');
+-    await page.locator('#begin').click();
++    await page.keyboard.press('Shift');
+     await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+     await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));
+--- before/tests/browser/player-fall-voice.spec.js
++++ tests/browser/player-fall-voice.spec.js
+@@ -24,7 +24,7 @@
+   let cdp;
+   try {
+     await page.goto('/');report.bundle=await page.locator('script[type="module"][src]').getAttribute('src');
+-    await page.locator('#begin').click();
++    await page.keyboard.press('Shift');
+     await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+     await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));
+--- before/tests/browser/player-ice.spec.js
++++ tests/browser/player-ice.spec.js
+@@ -23,7 +23,7 @@
+  },record);
+  const capture=()=>page.evaluate(()=>({tick:__kao.tick,state:__kao.state,phase:__kao.playerPhase,mode:__kao.mode}));
+  try{
+-  await page.goto('/');await page.locator('#begin').click();for(const film of['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));await page.keyboard.press('Escape');}
++  await page.goto('/');await page.keyboard.press('Shift');for(const film of['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));await page.keyboard.press('Escape');}
+   await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();await page.keyboard.press('Escape');await page.getByRole('button',{name:'CONTINUE',exact:true}).click();await page.getByRole('button',{name:'LEVEL.11',exact:true}).click();
+   await page.waitForFunction(()=>__kao.scene==='level.11'&&__kao.state?.animation==='stop'&&document.querySelector('#loading').hidden);if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+   const modelResponse=await page.request.get('/assets/models/charact/denis.win/output.bin.json'),modelText=await modelResponse.text(),model=JSON.parse(modelText);report.modelSourceSha256=createHash('sha256').update(modelText).digest('hex');report.start=await capture();
+--- before/tests/browser/player-jump.spec.js
++++ tests/browser/player-jump.spec.js
+@@ -8,7 +8,7 @@
+  await page.addInitScript(()=>{window.__jumpRows=[];let last=-1;function observe(){const k=window.__kao;if(k?.scene==='level.01'&&k.state&&k.tick!==last){last=k.tick;window.__jumpRows.push({tick:k.tick,state:k.state,controls:k.playerControls,phase:k.playerPhase});}requestAnimationFrame(observe);}requestAnimationFrame(observe);});
+  const sample=()=>page.evaluate(()=>({tick:__kao.tick,state:__kao.state,controls:__kao.playerControls,phase:__kao.playerPhase,mode:__kao.mode}));
+  try{
+-  page.setDefaultTimeout(25000);await page.goto('/');await page.locator('#begin').click();
++  page.setDefaultTimeout(25000);await page.goto('/');await page.keyboard.press('Shift');
+   for(const film of ['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));await page.keyboard.press('Escape');}
+   await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+   await page.keyboard.press('Escape');await page.getByRole('button',{name:'NEW GAME',exact:true}).click();await page.getByRole('button',{name:'NORMAL',exact:true}).click();
+--- before/tests/browser/player-speedup.spec.js
++++ tests/browser/player-speedup.spec.js
+@@ -29,7 +29,7 @@
+     }finally{await page.keyboard.up('ArrowUp');}
+   }
+   try{
+-    page.setDefaultTimeout(25000);await page.goto('/');await page.locator('#begin').click();
++    page.setDefaultTimeout(25000);await page.goto('/');await page.keyboard.press('Shift');
+     for(const film of ['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));await page.keyboard.press('Escape');}
+     await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+     await page.keyboard.press('Escape');await page.getByRole('button',{name:'CONTINUE',exact:true}).click();await page.getByRole('button',{name:'LEVEL.18',exact:true}).click();
+--- before/tests/browser/player-turnaround.spec.js
++++ tests/browser/player-turnaround.spec.js
+@@ -9,7 +9,7 @@
+  await page.addInitScript(()=>{window.__turnRows=[];let last=-1;const observe=()=>{const k=window.__kao;if(k?.scene==='level.01'&&k.state&&k.tick!==last){last=k.tick;window.__turnRows.push({tick:k.tick,state:k.state,controls:k.playerControls});}requestAnimationFrame(observe);};requestAnimationFrame(observe);});
+  const sample=()=>page.evaluate(()=>({tick:__kao.tick,mode:__kao.mode,state:__kao.state,controls:__kao.playerControls}));
+  try{
+-  page.setDefaultTimeout(20000);await page.goto('/');await page.locator('#begin').click();
++  page.setDefaultTimeout(20000);await page.goto('/');await page.keyboard.press('Shift');
+   for(const film of ['x-ray','tate']){await expect(page.locator('#movie')).toHaveAttribute('src',new RegExp(film+'\\.mp4'));await page.keyboard.press('Escape');}
+   await page.waitForFunction(()=>['intro','paused'].includes(__kao.mode));if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
+   await page.keyboard.press('Escape');await page.getByRole('button',{name:'NEW GAME',exact:true}).click();await page.getByRole('button',{name:'NORMAL',exact:true}).click();
+--- before/tests/browser/portal-transition.spec.js
++++ tests/browser/portal-transition.spec.js
+@@ -4,7 +4,7 @@
+ import {portalEntryFixture,portalCarriedHealthFixture,bonusHurtFixture,PORTAL_FIXTURE_SPAWN,PORTAL_FIXTURE_SETUP,PORTAL_CARRIED_HEALTH_SETUP,BONUS_HURT_FIXTURE_SETUP,BONUS_RETURN_TARGET,summarizePortalDeparture} from '../fixtures/portal-transition.js';
+ 
+ async function menu(page) {
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+   await page.waitForFunction(()=>['intro','paused'].includes(window.__kao.mode));
+--- before/tests/browser/scenes.spec.js
++++ tests/browser/scenes.spec.js
+@@ -6,13 +6,13 @@
+   test.setTimeout(240000);
+   const errors = [], rows = []; page.on('pageerror', error => errors.push(error.message));
+   page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+-  await page.goto('/'); await page.locator('#begin').click();
++  await page.goto('/'); await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src', /x-ray\.mp4/); await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src', /tate\.mp4/); await page.keyboard.press('Escape');
+   await page.waitForFunction(() => ['intro','paused'].includes(window.__kao.mode));
+   if (await page.locator('#pause').isVisible()) await page.locator('#resume').click();
+   await page.keyboard.press('Escape'); await expect(page.locator('#menu')).toBeVisible();
+-  await page.locator('#inspection-button').click();
++  await page.keyboard.press('F2');
+   const scenes = await page.locator('#scene-list option').evaluateAll(options => options.map(o => o.value));
+   for (const id of [...scenes, 'menu', 'level.01', 'menu', 'level.01', 'menu']) {
+     await page.locator('#scene-list').selectOption(id); const started = performance.now(); await page.locator('#load-scene').click();
+--- before/tests/browser/startup-ui.spec.js
++++ tests/browser/startup-ui.spec.js
+@@ -11,7 +11,7 @@
+       window.__movieEvidence.push({type,src:video.currentSrc,time:video.currentTime,duration:Number.isFinite(video.duration)?video.duration:null,width:video.videoWidth,height:video.videoHeight,wall:performance.now()});
+     });
+   });
+-  await page.locator('#begin').click();
++  await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);
+   await page.waitForFunction(()=>document.querySelector('#movie').currentTime>.5);
+   await page.keyboard.press('Escape');await page.locator('#movie').click();
+@@ -38,7 +38,7 @@
+   const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));
+   page.on('response',r=>{if(r.status()>=400)requests.push({url:r.url(),status:r.status()});});
+   await page.setViewportSize({width:640,height:480});
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   await expect(page.locator('#splash')).toBeVisible();
+   await page.waitForFunction(()=>Number(document.querySelector('#splash img').style.opacity)===1);
+   await page.screenshot({path:'evidence/browser/startup-ui-splash.png'});
+@@ -95,7 +95,7 @@
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   let release,requested;const gate=new Promise(r=>release=r),request=new Promise(r=>requested=r);
+   await page.route('**/assets/scenes/movies/intro/intro-8a.json',async route=>{requested();await gate;await route.continue();});
+-  await page.goto('/');await page.locator('#begin').click();await request;
++  await page.goto('/');await page.keyboard.press('Shift');await request;
+   await page.evaluate(()=>window.dispatchEvent(new Event('blur')));release();
+   await page.waitForFunction(()=>window.__kao.mode==='paused'&&document.querySelector('#loading').hidden);
+   expect(await page.evaluate(()=>window.__kao.tick)).toBe(0);
+--- before/tests/browser/vehicles.spec.js
++++ tests/browser/vehicles.spec.js
+@@ -19,7 +19,7 @@
+   const record={format:'kao-save-v4',bytes:[...writeNativeSave(state)]};
+   await page.addInitScript(record=>localStorage.setItem('kao-port-v1:campaign:0',JSON.stringify({version:1,data:record})),record);
+   try {
+-  await page.goto('/');await page.locator('#begin').click();
++  await page.goto('/');await page.keyboard.press('Shift');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/x-ray\.mp4/);await page.keyboard.press('Escape');
+   await expect(page.locator('#movie')).toHaveAttribute('src',/tate\.mp4/);await page.keyboard.press('Escape');
+   await page.waitForFunction(()=>['intro','paused'].includes(window.__kao.mode));

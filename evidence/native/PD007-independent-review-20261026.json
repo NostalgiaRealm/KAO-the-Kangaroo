@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "date": "2026-10-26",
+  "reviewer": "campaign_reference",
+  "scope": "Independent read-only review of PD007 session clock lifetime, dispatcher placement and consumer wiring against audited original C/assembly and retained execution results. No tests, browser, Wine, decompilation or campaign were rerun; product files unchanged by this review.",
+  "originalModuleSha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "assessment": "PD007 session clock correction agrees with reviewed source paths. A separate pre-existing per-resource activation/sample-retention gap remains and should receive its own scoped proposal before edits.",
+  "confirmed": [
+    {
+      "topic": "clock lifetime",
+      "native": "494c00 increments cadence32 and phase16 each dispatcher call. 493ef0 and493f10 clear cadence/resource count but never phase.",
+      "port": "NativeProceduralClock.advance/resetResources preserve these widths and reset semantics."
+    },
+    {
+      "topic": "dispatch order and suspension",
+      "native": "4485b0 calls494c00 at448683 before particle477610/478f30, without the particle suspension gate.448b80 replay also calls494c00 before particles.",
+      "port": "dispatchSceneTick advances before particleScheduler.updateSimulation, before suspended branch; initializing/returning/bootstrap calls share this entry."
+    },
+    {
+      "topic": "resource and film lifetime",
+      "native": "451a30 initializes resources after451940 cleanup.45c740 initializes first shot once while preloading film;45c630 changes shot without resource-clock reset.",
+      "port": "loadScene/openWorldMap/playIntro(index0) reset resource cadence; cuts and checkpoint restoration do not reset clock."
+    },
+    {
+      "topic": "pause/loading",
+      "port": "frame returns before dispatcher when paused/loading/video/gate/no scene. Retained combined-build browser evidence shows exact phase/cadence stability during synthetic blur pause and continuation on Resume."
+    },
+    {
+      "topic": "consumer phases",
+      "port": "World procedural textures and shield use updateNativePhase(samplePhase). Sea receives same explicit phase while sea height keeps renderTick. Legacy standalone tick API remains separated."
+    },
+    {
+      "topic": "precision",
+      "native": "4946d0 reads exact16-bit phase; it is not rounded to an absolute multiple of8 after resource reset.",
+      "port": "exactPhase generator path preserves current sampled phase; retained original pixel fixtures cover13,21,65535."
+    }
+  ],
+  "newFinding": {
+    "id": "procedural-resource-activation-retention",
+    "classification": "Source-backed implementation gap; no claimed ordinary campaign observation or new runtime validation.",
+    "native": [
+      "494c2b..494c33 skips resource generation when resource+0x8158 is zero, even at the8-call cadence.",
+      "448d60 calls494cc0 at448e22 before world/actor/sea/particle visualization.",
+      "494cc0 uploads only dirty(+0x8154==0) resources;494cfd clears +0x8158 and494d07 marks upload clean.",
+      "494c90 marks +0x8158=1 when referenced by draw paths. Exact ILT call sites:418e17(world418a20),46de3f(model46dda0),470b1b(world470a50),497824(particle497730),4a053c(sea4a0470).",
+      "494b90 explicit generation wrapper can bypass active flag with parameter2; complete indexed references expose only its ILT entry, no direct ILT callers. This does not rule out arbitrary indirect invocation."
+    ],
+    "port": "prepareProceduralTextures.updateNativePhase loops all tracks unconditionally; main calls world/shield consumers each presentation. Sea only generates when object.visible, but immediately uses the global sampled phase on return.",
+    "consequence": "After a hidden resource has uploaded its last dirty state and its activation is clear, original retains that texture until a later draw reactivates it and a subsequent cadence generates/uploads again. Current port can show the current global sample on the very first return. Same boundary may affect preloaded film resources first shown on a later shot.",
+    "boundary": "Continuous visible resources and core global phase lifetime are unaffected by this finding. A concrete difference needs descriptor pixels that actually change over the retained/current phase interval. Existing pixel/browser evidence does not validate hidden-to-visible sample retention.",
+    "recommendedNextScope": "Model per-resource activation/dirty/upload ordering at logical render boundaries, preserving global clock and exact generator; add bounded original active-resource fixture and a focused hide/return integration check. Do not reset the global clock as a workaround."
+  },
+  "retainedEvidence": {
+    "sourceChecks": {
+      "reportedPassed": 51,
+      "path": "evidence/native/post-decompilation-PD007-tests-20261026.txt",
+      "rerunByReviewer": false
+    },
+    "kernelPixels": {
+      "cases": 9,
+      "pixels": 73728,
+      "path": "evidence/native/procedural-water-exact-phase-20261026.json",
+      "rerunByReviewer": false
+    },
+    "browser": {
+      "bundle": "index-RTBkHnns.js",
+      "bundleSha256": "9ce7c12ec99708e456ef7e538901723412d6d501781792bc407458a5665ef28c",
+      "passed": true,
+      "errors": [],
+      "httpFailures": [],
+      "cleanup": {
+        "browserClosed": true,
+        "serverClosed": true
+      },
+      "start": {
+        "mode": "intro",
+        "scene": "movies/intro/intro-1a",
+        "tick": 22,
+        "clock": {
+          "phase": 22,
+          "cadence": 22,
+          "samplePhase": 16
+        },
+        "status": ""
+      },
+      "paused": {
+        "mode": "paused",
+        "scene": "movies/intro/intro-2a",
+        "tick": 39,
+        "clock": {
+          "phase": 2839,
+          "cadence": 2839,
+          "samplePhase": 2832
+        },
+        "status": ""
+      },
+      "pausedEnd": {
+        "mode": "paused",
+        "scene": "movies/intro/intro-2a",
+        "tick": 39,
+        "clock": {
+          "phase": 2839,
+          "cadence": 2839,
+          "samplePhase": 2832
+        },
+        "status": ""
+      },
+      "resumed": {
+        "mode": "intro",
+        "scene": "movies/intro/intro-2a",
+        "tick": 53,
+        "clock": {
+          "phase": 2853,
+          "cadence": 2853,
+          "samplePhase": 2848
+        },
+        "status": ""
+      },
+      "beforeMenu": {
+        "mode": "intro",
+        "scene": "movies/intro/intro-2a",
+        "tick": 53,
+        "clock": {
+          "phase": 2853,
+          "cadence": 2853,
+          "samplePhase": 2848
+        },
+        "status": ""
+      },
+      "menu": {
+        "mode": "menu",
+        "scene": "menu",
+        "tick": 4,
+        "clock": {
+          "phase": 2857,
+          "cadence": 4,
+          "samplePhase": 2853
+        },
+        "status": ""
+      },
+      "menuEnd": {
+        "mode": "menu",
+        "scene": "menu",
+        "tick": 4,
+        "clock": {
+          "phase": 2857,
+          "cadence": 4,
+          "samplePhase": 2853
+        },
+        "status": ""
+      }
+    }
+  },
+  "limitations": [
+    "Clock lifetime execution probe used empty resource cleanup, not active teardown or full checkpoint dispatcher.",
+    "Existing browser report covers natural first film cut and synthetic blur pause; screenshot was during menu transition, not settled-menu parity.",
+    "No proof that every executable reference or arbitrary indirect caller is understood.",
+    "Source snapshots below are exact review inputs; later unrelated edits require rehashing rather than assigning this review to a newer build."
+  ],
+  "inputs": [
+    {
+      "path": "src/main.js",
+      "bytes": 85746,
+      "sha256": "8ee618c729d37c9924ae51a530f5d986d755feab18a8f165cb399988751a47e4"
+    },
+    {
+      "path": "src/game/procedural-clock.js",
+      "bytes": 590,
+      "sha256": "5dea3d11fb4b5b595fc9aae3225fcd2338ab95be81acf14673d1c7eeb4baaa1e"
+    },
+    {
+      "path": "src/procedural-texture.js",
+      "bytes": 4026,
+      "sha256": "bddb0f06a843737321fa782ea324f9362b5cd1367c647f2d171c16e125174af4"
+    },
+    {
+      "path": "src/sea-visuals.js",
+      "bytes": 4180,
+      "sha256": "ca5823404f3fc0a55e49dafe9cdbd18de09f27f01f15993357d8a7e5026308be"
+    },
+    {
+      "path": "src/shield-particle-visuals.js",
+      "bytes": 2545,
+      "sha256": "01bf1a70fa3cf91fefeaba3b2be255223645bf4e98203bca644fc464cb487c38"
+    },
+    {
+      "path": "src/film-collection.js",
+      "bytes": 2619,
+      "sha256": "84cf9df8d3f7faa879921afacf2acc34ffdac0d374e891b80a44bae163ae7bcf"
+    },
+    {
+      "path": "tests/procedural-clock.test.js",
+      "bytes": 5162,
+      "sha256": "4ca7a2438a3eef94b4b307baf6158a0fd40d4f56f2736adb3f2c80ca2c1c4949"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00493ef0.c",
+      "bytes": 317,
+      "sha256": "babc3a025ae129d98dda0d36e67e58a85ff360db3ea2fc6f100ff9ea1b5ed8b6"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00493ef0.asm",
+      "bytes": 247,
+      "sha256": "f7d9ed3881a90e343e478255cb3a08298bb19b2b920adc39c3ba51afa3f59a73"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00493f10.c",
+      "bytes": 1151,
+      "sha256": "2324b0cdb184c69687a35d590a38f138013b13166095d74e612cf198056084d3"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00493f10.asm",
+      "bytes": 1682,
+      "sha256": "7af45c50bd208dbd02e71b22aa8107f28dc7393381ed07f5160cfe647cc6b4ba"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494050.c",
+      "bytes": 5144,
+      "sha256": "3d6113bd130e6133845e423518aac61393abe0958eda38ddaed7647d6167e4e9"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00494050.asm",
+      "bytes": 9389,
+      "sha256": "54e52ac6446aeda68fd1d85e053e15ac6a50faa090e994a7c9450583ffae1397"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004946d0.c",
+      "bytes": 2326,
+      "sha256": "39ac414afdf421c5be3ac148365c4ac06365e0dd6874ee5dc11e985aff58ec42"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004946d0.asm",
+      "bytes": 5739,
+      "sha256": "6a271312300d326cd57bb2ebd8447a1e5677491c10becda81be1ad518bccb1b1"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494b90.c",
+      "bytes": 605,
+      "sha256": "fb3d00c3b8f9596573974d01a8a810e891f2a6b543c8f5fc5e1aaa989103edfb"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00494b90.asm",
+      "bytes": 881,
+      "sha256": "2404a39a060245bb7424f87cc2dc02c504534144c5e8318493fddd97418333b2"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494c00.c",
+      "bytes": 869,
+      "sha256": "41081b067698fbcfabd7a3a5608ad05b80a624c7ecf525673e517be26d466e8c"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00494c00.asm",
+      "bytes": 1245,
+      "sha256": "6357fa4ccc0eeb178080a28b40d9808aedccf4eb41f16c562b9bd77d8ae94e1a"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494c90.c",
+      "bytes": 342,
+      "sha256": "d6bf66e2b8b4d7fbc7b09042813bc0dcbe85e22170e3533398561fccce4fe14c"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00494c90.asm",
+      "bytes": 313,
+      "sha256": "c67f22936a0e00df3f291a49161eddac083740cc3db22e7973f9a539820f7ded"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494cc0.c",
+      "bytes": 783,
+      "sha256": "cdacf09fe737f5edbca2446c0be40086a109e813a1b41c226053153efd235ac5"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00494cc0.asm",
+      "bytes": 1136,
+      "sha256": "1492f6950299d0851ad89c4c605740edec6b98bce00d23c77d79104b12475672"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004485b0.c",
+      "bytes": 5761,
+      "sha256": "e2217876017e5be8e9e2af0c630eb3895bb43c5fe189c4e63d0a97baa98fb024"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004485b0.asm",
+      "bytes": 11203,
+      "sha256": "bb37d4bd41bac34fb2443c9a427e626eb187ba55465f6925c4159f8363149382"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00448b80.c",
+      "bytes": 1045,
+      "sha256": "c738e1450b60efc49f54f91d98ca958bf2d8e01d5830481372fe44f4ad3ea1af"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00448b80.asm",
+      "bytes": 1715,
+      "sha256": "933ff53f5e6f7bad1af1f06503f0798bc266772460dc7d818d99dc6ade853043"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00448d60.c",
+      "bytes": 6708,
+      "sha256": "f2c583aac05a7bf89abbd507916ae3d7100b297b1636f8aaac150a70b8e525c3"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00448d60.asm",
+      "bytes": 16988,
+      "sha256": "7a54c90c2646811f71627ff945dcbe63c4fde6c5186488f306654c2666653dcb"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00451940.c",
+      "bytes": 1093,
+      "sha256": "43ef2edb713648dc5125a52c7cd60dcb44392e545cbe2b07ec4521ce0b8db747"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00451940.asm",
+      "bytes": 1541,
+      "sha256": "eb6df68b840ed8913bd1c1152fef86a94574c8a34bfcaa2edb4ea2db17796148"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00451a30.c",
+      "bytes": 2901,
+      "sha256": "29ad47228728a8f82c27620ee897a7dfc45ee49b106c66d879ee2880156a7890"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00451a30.asm",
+      "bytes": 4927,
+      "sha256": "7b58c794d6625ac8c1fb2d5b79938bfc843bbbf806a9b2db0db112a30339f846"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0045c740.c",
+      "bytes": 7702,
+      "sha256": "d60b1112e3e138acbbb6fcf783be7bc0eb7436eadfe3c015eacd20a1f7e38243"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0045c740.asm",
+      "bytes": 14358,
+      "sha256": "1b6c0a9a235f1b7319bebe1dd741365c03886129ef087a01b341a95c1d27e9e9"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0045c630.c",
+      "bytes": 1425,
+      "sha256": "3e6e608e5b53f9567df44aa7480573084032269716e5daefccc1f28b81436654"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0045c630.asm",
+      "bytes": 2073,
+      "sha256": "9f984c6170bd1305aec9f846a3c4c1fbe642ff43653e7c4302b8ad2ba5157221"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00418a20.c",
+      "bytes": 7201,
+      "sha256": "3ae8b264609df870f9445f30eaa48f5f676340096a795dc329489d7c4207ca54"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00418a20.asm",
+      "bytes": 12205,
+      "sha256": "096c4e7cae44f44f65f05cd3f5c4f9c9a343dffcfedbba04ac76ab4f2add292a"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0046dda0.c",
+      "bytes": 1464,
+      "sha256": "2cc1960bc66235feece64abad2f0177395fbeaf1f1d597c5a3c31243c72de5c0"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0046dda0.asm",
+      "bytes": 3325,
+      "sha256": "a4e73e3a2dcc6aa109fc927b3c9c631b855d97cf22a87262c10cdc2c915849f2"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00470a50.c",
+      "bytes": 5085,
+      "sha256": "ea20254ed262bf9f9bfeded448ad85c5663c416cb600a332ef5c3057a251ec64"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00470a50.asm",
+      "bytes": 9706,
+      "sha256": "171490bbf6dbfd96cc4c22b309659ad11619558e1aab940bb00cbea6f9b96145"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00497730.c",
+      "bytes": 2335,
+      "sha256": "790bbfecc78450b201e27f0c0816ec020c3b8f8dc1da3e24ba1878b452284a8f"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00497730.asm",
+      "bytes": 4201,
+      "sha256": "cce715de13cb0ccdea6617fd652296561b2dba207017dc3288bad1d88fb3c985"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a0470.c",
+      "bytes": 6191,
+      "sha256": "dc7e2841bfb40f9d505046c5d55c417c41faa4cb1b5d5deceeadb8073321dc05"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a0470.asm",
+      "bytes": 11522,
+      "sha256": "139759da586f2c2abe93d9adcf7376b1c235139c55cb4325bb36492cc376bcd4"
+    },
+    {
+      "path": "evidence/native/procedural-clock-lifetime-20261026.json",
+      "bytes": 3010,
+      "sha256": "42f67564e3db762c2f6d8f6e90e4102a6d0fc2bd176e8b32ba089d979313c063"
+    },
+    {
+      "path": "evidence/native/procedural-water-exact-phase-20261026.json",
+      "bytes": 203844,
+      "sha256": "fc2b346a1b225c8f3b19154eccbf948e537c69a7a0f0c41ed8963e6dc9ac6dd0"
+    },
+    {
+      "path": "evidence/native/post-decompilation-PD007-tests-20261026.txt",
+      "bytes": 3659,
+      "sha256": "d6758daaf364dde1c6f28cab812a650b18290615a5646a59d04797b947b4972c"
+    },
+    {
+      "path": "evidence/browser/pd007-rtbkhnns-browser-20261026.json",
+      "bytes": 223492,
+      "sha256": "32e2222503acea9754770ae74b84b4d214b60e2e189dc8c1b5f3fe1b5850dc99"
+    }
+  ]
+}

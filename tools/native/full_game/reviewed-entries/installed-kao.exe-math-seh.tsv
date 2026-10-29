@@ -1,0 +1,24 @@
+# Original kao.exe SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+# Baseline attempt0002:3938 functions. Analyst labels are not original names.
+# Explicit SEH/code-pointer proofs only; math dispatch/switch targets excluded.
+address	name	evidence
+004b35e2	seh_scope_filter_004b35e2	Prologue004b35ab pushes scope table004c97a8; entry0 at004c97a8 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b35ec.
+004b3604	direct_filter_callee_004b3604	Source-verified CALL at004b35e5 in a registered scope filter targets this exception-check helper; its return/tail-jump paths decode from original bytes.
+004b39c8	seh_registered_handler_004b39c8	__local_unwind2 pushes this handler at004b39f4 and installs FS:[0] at004b3a00; decoded entry ends in RET.
+004b57ba	crt_assigned_callback_004b57ba	Initialization004b2ff8 writes this entry to callback slot004e0744 at004b2ffd. Independent string-processing routine ends in RET004b5807.
+004b5808	crt_assigned_callback_004b5808	Initialization004b2ff8 writes this independent floating comparison entry to callback slot004e0750 at004b3020; it has separate conditional returns.
+004b6fec	seh_registered_dispatcher_004b6fec	Thirteen prologues push this dispatcher and install FS:[0]. It CALLs scope filters at004b7033 and handlers at004b706f; returns at004b70a8.
+004b7101	seh_scope_filter_004b7101	Prologue004b70c9 pushes scope table004c98a0; entry1 at004c98ac stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b7105.
+004b7167	seh_scope_filter_004b7167	Prologue004b712f pushes scope table004c98b8; entry1 at004c98c4 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b716b.
+004b8988	seh_scope_filter_004b8988	Prologue004b8926 pushes scope table004c9948; entry0 at004c9948 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b8992.
+004b89bf	direct_filter_callee_004b89bf	Source-verified CALL at004b898b in a registered scope filter targets this exception-check helper; its return/tail-jump paths decode from original bytes.
+004b8aec	seh_scope_filter_004b8aec	Prologue004b8a55 pushes scope table004c9958; entry1 at004c9964 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b8af6.
+004b8b5c	direct_filter_callee_004b8b5c	Source-verified CALL at004b8aef in a registered scope filter targets this exception-check helper; its return/tail-jump paths decode from original bytes.
+004b8d3e	seh_scope_filter_004b8d3e	Prologue004b8b8b pushes scope table004c9970; entry0 at004c9970 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b8d42.
+004b8da0	seh_scope_filter_004b8da0	Prologue004b8d4f pushes scope table004c9980; entry0 at004c9980 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b8da9.
+004b9ec2	seh_scope_filter_004b9ec2	Prologue004b9db7 pushes scope table004c9cc8; entry0 at004c9cc8 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b9ec6.
+004b9f76	seh_scope_filter_004b9f76	Prologue004b9db7 pushes scope table004c9cc8; entry1 at004c9cd4 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004b9f7a.
+004bde0a	seh_scope_filter_004bde0a	Prologue004bdd16 pushes scope table004ca0b8; entry0 at004ca0b8 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004bde0e.
+004bea02	seh_scope_filter_004bea02	Prologue004be850 pushes scope table004ca0c8; entry0 at004ca0c8 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004bea06.
+004bea71	seh_scope_filter_004bea71	Prologue004be850 pushes scope table004ca0c8; entry1 at004ca0d4 stores this filter in+4. Dispatcher004b7033 explicitly CALLs+4. Filter RET precedes separate continuation004bea75.
+004c02c5	explicit_registered_callback_004c02c5	Function004c01b9 pushes this entry at004c0244 before its registration call. Callback reads the event argument, dispatches a stored handler and returns RET4; unresolved API identity is not assumed.

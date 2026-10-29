@@ -1,0 +1,5 @@
+; module=disc-data-sound.dll sha256=b22b824af6d2f91898700721c20215380f233e795596535b01f4299832b74f5b
+; 10004e9c seh_filter_entry_10004e9c
+10004e9c	6a01	PUSH 0x1
+10004e9e	58	POP EAX
+10004e9f	c3	RET

@@ -1,0 +1,3 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00401310 ADVAPI32.DLL::RegOpenKeyExA
+00401310	ff25e0f14800	JMP dword ptr [0x0048f1e0]

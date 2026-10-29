@@ -1,0 +1,29 @@
+--- before/src/game/collision.js
++++ after/src/game/collision.js
+@@ -60,6 +60,7 @@
+         if (plane) { item.sourcePlane = new Plane(new Vector3(...plane.slice(0,3)), plane[3]); normal.copy(item.sourcePlane.normal); item.planeDistance = plane[3]; }
+         item.nativeStaticMapFloor=hasNativeStaticMapFloor(part,i/3);
+         if (motionId !== undefined) { item.local = v.map(p => p.clone()); item.localPolygon = item.polygon.map(p => p.clone()); item.localOwnerBox = ownerBox.clone(); this.dynamic.push(item); continue; }
++        if(item.nativeStaticMapFloor)item.nativeStaticFloorOrder=this.triangles.length;
+         const index = this.triangles.push(item) - 1;
+         const loX = Math.floor(box.min.x / cellSize), hiX = Math.floor(box.max.x / cellSize);
+         const loZ = Math.floor(box.min.z / cellSize), hiZ = Math.floor(box.max.z / cellSize);
+@@ -159,12 +160,16 @@
+     });
+   }
+   floorAt(position, { above = 100, below = Infinity, minimumNormal = 1e-5, objectMask = 1, ignoreOwner } = {}) {
+-    let result = null;
++    let result = null, selectedItem = null;
+     //00444d82/85 adds float arguments and stores the caller limit as float32.
+     const maximumY=Math.fround(Math.fround(position.y)+Math.fround(above));
+     for (const item of this.nearby(position, 0, { objectMask, ignoreOwner })) {
+       const hit = nativeFloorHit(item, position, maximumY, minimumNormal);
+-      if (!hit || hit.y < position.y - below || (result && hit.y <= result.y)) continue;
++      //The large-triangle list precedes grid entries. Native static floor
++      //ties retain source order without changing shared broadphase ordering.
++      const earlierStaticTie=hit&&result&&hit.y===result.y&&item.nativeStaticMapFloor&&selectedItem.nativeStaticMapFloor&&item.nativeStaticFloorOrder<selectedItem.nativeStaticFloorOrder;
++      if (!hit || hit.y < position.y - below || (result && hit.y <= result.y&&!earlierStaticTie)) continue;
++      selectedItem=item;
+       const support=(item.motionId!==undefined||item.kind==='proxy')?{owner:item.sourceOffset,part:item.supportPart??-1,face:item.faceIndex}:null;
+       result = { ...hit, object: item.sourceOffset, category:['moving','proxy'].includes(item.kind)?1:0, motion: item.motionId, support, surfaceFlags: item.type || 0, objectDamage: item.damage, ownerFlags: this.objectStates?.get(item.sourceOffset)?.flags || 0, normal: { x: hit.plane[0], y: hit.plane[1], z: hit.plane[2] } };
+     }

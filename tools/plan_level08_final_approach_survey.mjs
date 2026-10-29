@@ -1,0 +1,6 @@
+/** Final authored support inventory. Ungated static geometry plus initial moving bounds only. */
+import fs from 'node:fs';import {TriangleWorld} from '../src/game/collision.js';
+const d=JSON.parse(fs.readFileSync('public/assets/scenes/level.08.json')),world=new TriangleWorld(d.collisions.filter(p=>p.kind==='static'));
+const points=[];for(let z=7050;z<=9300;z+=50)for(let x=11150;x<=13000;x+=50){const h=world.floorAt({x,y:250,z},{above:0,objectMask:1});if(h&&h.y>-150&&h.normal.y>.5)points.push({x,z,y:h.y,owner:h.object});}
+const platforms=d.motionObjects.filter(p=>p.name.startsWith('skarpa')).map(p=>({name:p.name,id:p.id,position:p.position,bounds:d.objectStates.find(q=>q.id===p.id)?.bounds,tracks:p.tracks}));
+const report={scope:'Ungated static source floors after actual final-approach26712, plus original initial moving-platform bounds/tracks. Not a timed body/controller/earned-route result.',sourceBundle:process.env.KAO_PLANNING_SOURCE_BUNDLE,planningManifest:process.env.KAO_PLANNING_MANIFEST,points,platforms};fs.writeFileSync('evidence/browser/level08-final-approach-floor-survey.json',JSON.stringify(report,null,2)+'\n');for(let z=7050;z<=9300;z+=50)console.log(z,points.filter(p=>p.z===z).map(p=>`${p.x}:${Math.round(p.y)}`).join(' '));

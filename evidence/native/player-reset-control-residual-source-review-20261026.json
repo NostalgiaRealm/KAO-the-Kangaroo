@@ -1,0 +1,2805 @@
+{
+  "schema": 1,
+  "status": "source-backed-reset-control-initialization-difference",
+  "newNativeExecution": false,
+  "newProductExecution": false,
+  "productEdits": false,
+  "binaryProof": {
+    "listings": 8,
+    "instructions": 3990,
+    "bytes": 14613,
+    "constant": {
+      "address": "004c7660",
+      "bytes": "6f12833a",
+      "float32": 0.0010000000474974513
+    }
+  },
+  "shippedConfiguration": {
+    "ForwardSpeed": "2.3",
+    "BackwardSpeed": "2.3",
+    "StrafeSpeed": "0.8",
+    "TurnSpeed": "1.08",
+    "AnimsWithDelay": "jmp1, jmp2, jmp3, jmp4"
+  },
+  "initialForwardScalar": {
+    "configuredFloat32": 2.299999952316284,
+    "sourceProductFloat32": 0.002300000051036477
+  },
+  "scalarComparison": [
+    {
+      "native": "565fdc",
+      "role": "forward scalar",
+      "reset": "f32(ForwardSpeed*f32(.001))",
+      "port": "multiplier0 => forward scalar0",
+      "finding": "Native saved position difference demonstrated under held FORW."
+    },
+    {
+      "native": "566b48",
+      "role": "backward scalar",
+      "reset": 0,
+      "port": "multiplier0",
+      "finding": "Agrees."
+    },
+    {
+      "native": "565c78",
+      "role": "strafe scalar",
+      "reset": 0,
+      "port": "multiplier0",
+      "finding": "Agrees."
+    },
+    {
+      "native": "565d48",
+      "role": "turn scalar",
+      "reset": 0,
+      "port": "multiplier1 => configured turn base",
+      "finding": "Source initializer differs; held-turn outcome not executed in the retained trace."
+    },
+    {
+      "native": "565950",
+      "role": "root scale",
+      "reset": 1,
+      "port": 1,
+      "finding": "Agrees."
+    },
+    {
+      "native": "5661a4/5661b4/5669f0",
+      "role": "cached forward/strafe/turn",
+      "reset": "All zero, explicit460600 stores",
+      "port": "All zero in constructor/reset",
+      "finding": "Agrees; do not seed cache from the nonzero forward scalar at reset."
+    }
+  ],
+  "lifetime": {
+    "coldLoad": "Original461220 loads config/model then calls460600. Production main creates NativePlayer whose constructor carries the same incorrect initial multiplier defaults.",
+    "retry": "Original443340 calls460600 after world setup. NativeLifecycle resets before prog_ini and again after checkpoint world restoration; current reset uses the same multipliers as constructor.",
+    "archive": "Original46d2f0 invokes460600 on load. restoreNativePlayerArchive delegates to player.reset; control cache is not archived.",
+    "quarterOrder": "Cached controls are initially zero. First held input sample/cache is at tick4; its forward scalar first moves the player on tick5. The enter-end/stop/run rule tail overwrites movement scalars at tick120, so there are exactly116 small forward steps. Released controls would not select the forward scalar; no released native run was made."
+  },
+  "geometryAndRootExclusion": "All31 enter root rows are zero. First divergence is original0046aab5 cached displacement before4644c0/floor/body queries. Original root/floor/final stores retain exactly that Z. Subtracting the116 float32 reset-forward steps accounts for every pre-admission position row, including constant later offset. No root arithmetic or controlled-floor correction is proposed from this residual.",
+  "prospectiveMinimum": {
+    "sourceChange": "After separate registration/review, initialize constructor and reset multipliers to[.001,0,0,0], keeping cachedControls zero and rootScale1. Existing refreshControlCache already frounds the multiplier and speed; ordinary graph transitions continue to overwrite them.",
+    "focusedValidation": [
+      "Use the retained original156-row pre-admission streams at both initial coordinates as new component expectations; no original rerun is needed for the demonstrated held-forward path.",
+      "Check constructor/reset/archive delegation leaves cached controls zero until the quarter tail; held/released forward and other direction scalar controls must stay explicit.",
+      "Keep held-turn initializer conformance separate from an original executed turn result; do not label it as observed gameplay without the appropriate bounded source fixture."
+    ]
+  },
+  "limits": [
+    "This is a controlled ordinary-input source/result difference, not an earned-world traversal or visible symptom.",
+    "No full movement arithmetic, arbitrary script override, joystick/camera-look, disabled/unloaded player or world-collision equivalence claim.",
+    "Whether the original tiny starting drift is a game defect is not established; no intentional adaptation is inferred and no product correction is applied here.",
+    "PD027 current body-publication changes are outside this review; frozen pre-PD027 player bytes are bound to the saved source receipt."
+  ],
+  "cases": [
+    {
+      "scene": "level.10",
+      "branch": "miss",
+      "firstDivergence": {
+        "tick": 5,
+        "nativePosition": [
+          5729.0,
+          2872.911865234375,
+          4229.99755859375
+        ],
+        "portPosition": [
+          5729,
+          2872.911865234375,
+          4230
+        ],
+        "originalFirstPositionWrite": {
+          "tick": 5,
+          "initialization": false,
+          "pc": "0046aab5",
+          "address": "00578d2c",
+          "size": 4,
+          "value": 1166290939
+        },
+        "priorSelectors": {
+          "sourceAnimation": "enter",
+          "sourceFrame": 1,
+          "animation": "enter",
+          "targetFrame": 2,
+          "blendFrames": 0,
+          "blendProgress": 0
+        },
+        "portPriorCache": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        }
+      },
+      "all156PreAdmissionPositionsAccounted": true,
+      "smallForwardSteps": 116,
+      "finalNativeZOffset": -0.283203125,
+      "post120OffsetConstantThrough155": true,
+      "allXYEqual": true,
+      "deltaRows": [
+        {
+          "tick": 0,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 1,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 2,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 3,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 4,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 5,
+          "deltaNativeZ": -0.00244140625
+        },
+        {
+          "tick": 6,
+          "deltaNativeZ": -0.0048828125
+        },
+        {
+          "tick": 7,
+          "deltaNativeZ": -0.00732421875
+        },
+        {
+          "tick": 8,
+          "deltaNativeZ": -0.009765625
+        },
+        {
+          "tick": 9,
+          "deltaNativeZ": -0.01220703125
+        },
+        {
+          "tick": 10,
+          "deltaNativeZ": -0.0146484375
+        },
+        {
+          "tick": 11,
+          "deltaNativeZ": -0.01708984375
+        },
+        {
+          "tick": 12,
+          "deltaNativeZ": -0.01953125
+        },
+        {
+          "tick": 13,
+          "deltaNativeZ": -0.02197265625
+        },
+        {
+          "tick": 14,
+          "deltaNativeZ": -0.0244140625
+        },
+        {
+          "tick": 15,
+          "deltaNativeZ": -0.02685546875
+        },
+        {
+          "tick": 16,
+          "deltaNativeZ": -0.029296875
+        },
+        {
+          "tick": 17,
+          "deltaNativeZ": -0.03173828125
+        },
+        {
+          "tick": 18,
+          "deltaNativeZ": -0.0341796875
+        },
+        {
+          "tick": 19,
+          "deltaNativeZ": -0.03662109375
+        },
+        {
+          "tick": 20,
+          "deltaNativeZ": -0.0390625
+        },
+        {
+          "tick": 21,
+          "deltaNativeZ": -0.04150390625
+        },
+        {
+          "tick": 22,
+          "deltaNativeZ": -0.0439453125
+        },
+        {
+          "tick": 23,
+          "deltaNativeZ": -0.04638671875
+        },
+        {
+          "tick": 24,
+          "deltaNativeZ": -0.048828125
+        },
+        {
+          "tick": 25,
+          "deltaNativeZ": -0.05126953125
+        },
+        {
+          "tick": 26,
+          "deltaNativeZ": -0.0537109375
+        },
+        {
+          "tick": 27,
+          "deltaNativeZ": -0.05615234375
+        },
+        {
+          "tick": 28,
+          "deltaNativeZ": -0.05859375
+        },
+        {
+          "tick": 29,
+          "deltaNativeZ": -0.06103515625
+        },
+        {
+          "tick": 30,
+          "deltaNativeZ": -0.0634765625
+        },
+        {
+          "tick": 31,
+          "deltaNativeZ": -0.06591796875
+        },
+        {
+          "tick": 32,
+          "deltaNativeZ": -0.068359375
+        },
+        {
+          "tick": 33,
+          "deltaNativeZ": -0.07080078125
+        },
+        {
+          "tick": 34,
+          "deltaNativeZ": -0.0732421875
+        },
+        {
+          "tick": 35,
+          "deltaNativeZ": -0.07568359375
+        },
+        {
+          "tick": 36,
+          "deltaNativeZ": -0.078125
+        },
+        {
+          "tick": 37,
+          "deltaNativeZ": -0.08056640625
+        },
+        {
+          "tick": 38,
+          "deltaNativeZ": -0.0830078125
+        },
+        {
+          "tick": 39,
+          "deltaNativeZ": -0.08544921875
+        },
+        {
+          "tick": 40,
+          "deltaNativeZ": -0.087890625
+        },
+        {
+          "tick": 41,
+          "deltaNativeZ": -0.09033203125
+        },
+        {
+          "tick": 42,
+          "deltaNativeZ": -0.0927734375
+        },
+        {
+          "tick": 43,
+          "deltaNativeZ": -0.09521484375
+        },
+        {
+          "tick": 44,
+          "deltaNativeZ": -0.09765625
+        },
+        {
+          "tick": 45,
+          "deltaNativeZ": -0.10009765625
+        },
+        {
+          "tick": 46,
+          "deltaNativeZ": -0.1025390625
+        },
+        {
+          "tick": 47,
+          "deltaNativeZ": -0.10498046875
+        },
+        {
+          "tick": 48,
+          "deltaNativeZ": -0.107421875
+        },
+        {
+          "tick": 49,
+          "deltaNativeZ": -0.10986328125
+        },
+        {
+          "tick": 50,
+          "deltaNativeZ": -0.1123046875
+        },
+        {
+          "tick": 51,
+          "deltaNativeZ": -0.11474609375
+        },
+        {
+          "tick": 52,
+          "deltaNativeZ": -0.1171875
+        },
+        {
+          "tick": 53,
+          "deltaNativeZ": -0.11962890625
+        },
+        {
+          "tick": 54,
+          "deltaNativeZ": -0.1220703125
+        },
+        {
+          "tick": 55,
+          "deltaNativeZ": -0.12451171875
+        },
+        {
+          "tick": 56,
+          "deltaNativeZ": -0.126953125
+        },
+        {
+          "tick": 57,
+          "deltaNativeZ": -0.12939453125
+        },
+        {
+          "tick": 58,
+          "deltaNativeZ": -0.1318359375
+        },
+        {
+          "tick": 59,
+          "deltaNativeZ": -0.13427734375
+        },
+        {
+          "tick": 60,
+          "deltaNativeZ": -0.13671875
+        },
+        {
+          "tick": 61,
+          "deltaNativeZ": -0.13916015625
+        },
+        {
+          "tick": 62,
+          "deltaNativeZ": -0.1416015625
+        },
+        {
+          "tick": 63,
+          "deltaNativeZ": -0.14404296875
+        },
+        {
+          "tick": 64,
+          "deltaNativeZ": -0.146484375
+        },
+        {
+          "tick": 65,
+          "deltaNativeZ": -0.14892578125
+        },
+        {
+          "tick": 66,
+          "deltaNativeZ": -0.1513671875
+        },
+        {
+          "tick": 67,
+          "deltaNativeZ": -0.15380859375
+        },
+        {
+          "tick": 68,
+          "deltaNativeZ": -0.15625
+        },
+        {
+          "tick": 69,
+          "deltaNativeZ": -0.15869140625
+        },
+        {
+          "tick": 70,
+          "deltaNativeZ": -0.1611328125
+        },
+        {
+          "tick": 71,
+          "deltaNativeZ": -0.16357421875
+        },
+        {
+          "tick": 72,
+          "deltaNativeZ": -0.166015625
+        },
+        {
+          "tick": 73,
+          "deltaNativeZ": -0.16845703125
+        },
+        {
+          "tick": 74,
+          "deltaNativeZ": -0.1708984375
+        },
+        {
+          "tick": 75,
+          "deltaNativeZ": -0.17333984375
+        },
+        {
+          "tick": 76,
+          "deltaNativeZ": -0.17578125
+        },
+        {
+          "tick": 77,
+          "deltaNativeZ": -0.17822265625
+        },
+        {
+          "tick": 78,
+          "deltaNativeZ": -0.1806640625
+        },
+        {
+          "tick": 79,
+          "deltaNativeZ": -0.18310546875
+        },
+        {
+          "tick": 80,
+          "deltaNativeZ": -0.185546875
+        },
+        {
+          "tick": 81,
+          "deltaNativeZ": -0.18798828125
+        },
+        {
+          "tick": 82,
+          "deltaNativeZ": -0.1904296875
+        },
+        {
+          "tick": 83,
+          "deltaNativeZ": -0.19287109375
+        },
+        {
+          "tick": 84,
+          "deltaNativeZ": -0.1953125
+        },
+        {
+          "tick": 85,
+          "deltaNativeZ": -0.19775390625
+        },
+        {
+          "tick": 86,
+          "deltaNativeZ": -0.2001953125
+        },
+        {
+          "tick": 87,
+          "deltaNativeZ": -0.20263671875
+        },
+        {
+          "tick": 88,
+          "deltaNativeZ": -0.205078125
+        },
+        {
+          "tick": 89,
+          "deltaNativeZ": -0.20751953125
+        },
+        {
+          "tick": 90,
+          "deltaNativeZ": -0.2099609375
+        },
+        {
+          "tick": 91,
+          "deltaNativeZ": -0.21240234375
+        },
+        {
+          "tick": 92,
+          "deltaNativeZ": -0.21484375
+        },
+        {
+          "tick": 93,
+          "deltaNativeZ": -0.21728515625
+        },
+        {
+          "tick": 94,
+          "deltaNativeZ": -0.2197265625
+        },
+        {
+          "tick": 95,
+          "deltaNativeZ": -0.22216796875
+        },
+        {
+          "tick": 96,
+          "deltaNativeZ": -0.224609375
+        },
+        {
+          "tick": 97,
+          "deltaNativeZ": -0.22705078125
+        },
+        {
+          "tick": 98,
+          "deltaNativeZ": -0.2294921875
+        },
+        {
+          "tick": 99,
+          "deltaNativeZ": -0.23193359375
+        },
+        {
+          "tick": 100,
+          "deltaNativeZ": -0.234375
+        },
+        {
+          "tick": 101,
+          "deltaNativeZ": -0.23681640625
+        },
+        {
+          "tick": 102,
+          "deltaNativeZ": -0.2392578125
+        },
+        {
+          "tick": 103,
+          "deltaNativeZ": -0.24169921875
+        },
+        {
+          "tick": 104,
+          "deltaNativeZ": -0.244140625
+        },
+        {
+          "tick": 105,
+          "deltaNativeZ": -0.24658203125
+        },
+        {
+          "tick": 106,
+          "deltaNativeZ": -0.2490234375
+        },
+        {
+          "tick": 107,
+          "deltaNativeZ": -0.25146484375
+        },
+        {
+          "tick": 108,
+          "deltaNativeZ": -0.25390625
+        },
+        {
+          "tick": 109,
+          "deltaNativeZ": -0.25634765625
+        },
+        {
+          "tick": 110,
+          "deltaNativeZ": -0.2587890625
+        },
+        {
+          "tick": 111,
+          "deltaNativeZ": -0.26123046875
+        },
+        {
+          "tick": 112,
+          "deltaNativeZ": -0.263671875
+        },
+        {
+          "tick": 113,
+          "deltaNativeZ": -0.26611328125
+        },
+        {
+          "tick": 114,
+          "deltaNativeZ": -0.2685546875
+        },
+        {
+          "tick": 115,
+          "deltaNativeZ": -0.27099609375
+        },
+        {
+          "tick": 116,
+          "deltaNativeZ": -0.2734375
+        },
+        {
+          "tick": 117,
+          "deltaNativeZ": -0.27587890625
+        },
+        {
+          "tick": 118,
+          "deltaNativeZ": -0.2783203125
+        },
+        {
+          "tick": 119,
+          "deltaNativeZ": -0.28076171875
+        },
+        {
+          "tick": 120,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 121,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 122,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 123,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 124,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 125,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 126,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 127,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 128,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 129,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 130,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 131,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 132,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 133,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 134,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 135,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 136,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 137,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 138,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 139,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 140,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 141,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 142,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 143,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 144,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 145,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 146,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 147,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 148,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 149,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 150,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 151,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 152,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 153,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 154,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 155,
+          "deltaNativeZ": -0.283203125
+        }
+      ]
+    },
+    {
+      "scene": "level.10",
+      "branch": "hit",
+      "firstDivergence": {
+        "tick": 5,
+        "nativePosition": [
+          5729.0,
+          2872.911865234375,
+          4229.99755859375
+        ],
+        "portPosition": [
+          5729,
+          2872.911865234375,
+          4230
+        ],
+        "originalFirstPositionWrite": {
+          "tick": 5,
+          "initialization": false,
+          "pc": "0046aab5",
+          "address": "00578d2c",
+          "size": 4,
+          "value": 1166290939
+        },
+        "priorSelectors": {
+          "sourceAnimation": "enter",
+          "sourceFrame": 1,
+          "animation": "enter",
+          "targetFrame": 2,
+          "blendFrames": 0,
+          "blendProgress": 0
+        },
+        "portPriorCache": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        }
+      },
+      "all156PreAdmissionPositionsAccounted": true,
+      "smallForwardSteps": 116,
+      "finalNativeZOffset": -0.283203125,
+      "post120OffsetConstantThrough155": true,
+      "allXYEqual": true,
+      "deltaRows": [
+        {
+          "tick": 0,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 1,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 2,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 3,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 4,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 5,
+          "deltaNativeZ": -0.00244140625
+        },
+        {
+          "tick": 6,
+          "deltaNativeZ": -0.0048828125
+        },
+        {
+          "tick": 7,
+          "deltaNativeZ": -0.00732421875
+        },
+        {
+          "tick": 8,
+          "deltaNativeZ": -0.009765625
+        },
+        {
+          "tick": 9,
+          "deltaNativeZ": -0.01220703125
+        },
+        {
+          "tick": 10,
+          "deltaNativeZ": -0.0146484375
+        },
+        {
+          "tick": 11,
+          "deltaNativeZ": -0.01708984375
+        },
+        {
+          "tick": 12,
+          "deltaNativeZ": -0.01953125
+        },
+        {
+          "tick": 13,
+          "deltaNativeZ": -0.02197265625
+        },
+        {
+          "tick": 14,
+          "deltaNativeZ": -0.0244140625
+        },
+        {
+          "tick": 15,
+          "deltaNativeZ": -0.02685546875
+        },
+        {
+          "tick": 16,
+          "deltaNativeZ": -0.029296875
+        },
+        {
+          "tick": 17,
+          "deltaNativeZ": -0.03173828125
+        },
+        {
+          "tick": 18,
+          "deltaNativeZ": -0.0341796875
+        },
+        {
+          "tick": 19,
+          "deltaNativeZ": -0.03662109375
+        },
+        {
+          "tick": 20,
+          "deltaNativeZ": -0.0390625
+        },
+        {
+          "tick": 21,
+          "deltaNativeZ": -0.04150390625
+        },
+        {
+          "tick": 22,
+          "deltaNativeZ": -0.0439453125
+        },
+        {
+          "tick": 23,
+          "deltaNativeZ": -0.04638671875
+        },
+        {
+          "tick": 24,
+          "deltaNativeZ": -0.048828125
+        },
+        {
+          "tick": 25,
+          "deltaNativeZ": -0.05126953125
+        },
+        {
+          "tick": 26,
+          "deltaNativeZ": -0.0537109375
+        },
+        {
+          "tick": 27,
+          "deltaNativeZ": -0.05615234375
+        },
+        {
+          "tick": 28,
+          "deltaNativeZ": -0.05859375
+        },
+        {
+          "tick": 29,
+          "deltaNativeZ": -0.06103515625
+        },
+        {
+          "tick": 30,
+          "deltaNativeZ": -0.0634765625
+        },
+        {
+          "tick": 31,
+          "deltaNativeZ": -0.06591796875
+        },
+        {
+          "tick": 32,
+          "deltaNativeZ": -0.068359375
+        },
+        {
+          "tick": 33,
+          "deltaNativeZ": -0.07080078125
+        },
+        {
+          "tick": 34,
+          "deltaNativeZ": -0.0732421875
+        },
+        {
+          "tick": 35,
+          "deltaNativeZ": -0.07568359375
+        },
+        {
+          "tick": 36,
+          "deltaNativeZ": -0.078125
+        },
+        {
+          "tick": 37,
+          "deltaNativeZ": -0.08056640625
+        },
+        {
+          "tick": 38,
+          "deltaNativeZ": -0.0830078125
+        },
+        {
+          "tick": 39,
+          "deltaNativeZ": -0.08544921875
+        },
+        {
+          "tick": 40,
+          "deltaNativeZ": -0.087890625
+        },
+        {
+          "tick": 41,
+          "deltaNativeZ": -0.09033203125
+        },
+        {
+          "tick": 42,
+          "deltaNativeZ": -0.0927734375
+        },
+        {
+          "tick": 43,
+          "deltaNativeZ": -0.09521484375
+        },
+        {
+          "tick": 44,
+          "deltaNativeZ": -0.09765625
+        },
+        {
+          "tick": 45,
+          "deltaNativeZ": -0.10009765625
+        },
+        {
+          "tick": 46,
+          "deltaNativeZ": -0.1025390625
+        },
+        {
+          "tick": 47,
+          "deltaNativeZ": -0.10498046875
+        },
+        {
+          "tick": 48,
+          "deltaNativeZ": -0.107421875
+        },
+        {
+          "tick": 49,
+          "deltaNativeZ": -0.10986328125
+        },
+        {
+          "tick": 50,
+          "deltaNativeZ": -0.1123046875
+        },
+        {
+          "tick": 51,
+          "deltaNativeZ": -0.11474609375
+        },
+        {
+          "tick": 52,
+          "deltaNativeZ": -0.1171875
+        },
+        {
+          "tick": 53,
+          "deltaNativeZ": -0.11962890625
+        },
+        {
+          "tick": 54,
+          "deltaNativeZ": -0.1220703125
+        },
+        {
+          "tick": 55,
+          "deltaNativeZ": -0.12451171875
+        },
+        {
+          "tick": 56,
+          "deltaNativeZ": -0.126953125
+        },
+        {
+          "tick": 57,
+          "deltaNativeZ": -0.12939453125
+        },
+        {
+          "tick": 58,
+          "deltaNativeZ": -0.1318359375
+        },
+        {
+          "tick": 59,
+          "deltaNativeZ": -0.13427734375
+        },
+        {
+          "tick": 60,
+          "deltaNativeZ": -0.13671875
+        },
+        {
+          "tick": 61,
+          "deltaNativeZ": -0.13916015625
+        },
+        {
+          "tick": 62,
+          "deltaNativeZ": -0.1416015625
+        },
+        {
+          "tick": 63,
+          "deltaNativeZ": -0.14404296875
+        },
+        {
+          "tick": 64,
+          "deltaNativeZ": -0.146484375
+        },
+        {
+          "tick": 65,
+          "deltaNativeZ": -0.14892578125
+        },
+        {
+          "tick": 66,
+          "deltaNativeZ": -0.1513671875
+        },
+        {
+          "tick": 67,
+          "deltaNativeZ": -0.15380859375
+        },
+        {
+          "tick": 68,
+          "deltaNativeZ": -0.15625
+        },
+        {
+          "tick": 69,
+          "deltaNativeZ": -0.15869140625
+        },
+        {
+          "tick": 70,
+          "deltaNativeZ": -0.1611328125
+        },
+        {
+          "tick": 71,
+          "deltaNativeZ": -0.16357421875
+        },
+        {
+          "tick": 72,
+          "deltaNativeZ": -0.166015625
+        },
+        {
+          "tick": 73,
+          "deltaNativeZ": -0.16845703125
+        },
+        {
+          "tick": 74,
+          "deltaNativeZ": -0.1708984375
+        },
+        {
+          "tick": 75,
+          "deltaNativeZ": -0.17333984375
+        },
+        {
+          "tick": 76,
+          "deltaNativeZ": -0.17578125
+        },
+        {
+          "tick": 77,
+          "deltaNativeZ": -0.17822265625
+        },
+        {
+          "tick": 78,
+          "deltaNativeZ": -0.1806640625
+        },
+        {
+          "tick": 79,
+          "deltaNativeZ": -0.18310546875
+        },
+        {
+          "tick": 80,
+          "deltaNativeZ": -0.185546875
+        },
+        {
+          "tick": 81,
+          "deltaNativeZ": -0.18798828125
+        },
+        {
+          "tick": 82,
+          "deltaNativeZ": -0.1904296875
+        },
+        {
+          "tick": 83,
+          "deltaNativeZ": -0.19287109375
+        },
+        {
+          "tick": 84,
+          "deltaNativeZ": -0.1953125
+        },
+        {
+          "tick": 85,
+          "deltaNativeZ": -0.19775390625
+        },
+        {
+          "tick": 86,
+          "deltaNativeZ": -0.2001953125
+        },
+        {
+          "tick": 87,
+          "deltaNativeZ": -0.20263671875
+        },
+        {
+          "tick": 88,
+          "deltaNativeZ": -0.205078125
+        },
+        {
+          "tick": 89,
+          "deltaNativeZ": -0.20751953125
+        },
+        {
+          "tick": 90,
+          "deltaNativeZ": -0.2099609375
+        },
+        {
+          "tick": 91,
+          "deltaNativeZ": -0.21240234375
+        },
+        {
+          "tick": 92,
+          "deltaNativeZ": -0.21484375
+        },
+        {
+          "tick": 93,
+          "deltaNativeZ": -0.21728515625
+        },
+        {
+          "tick": 94,
+          "deltaNativeZ": -0.2197265625
+        },
+        {
+          "tick": 95,
+          "deltaNativeZ": -0.22216796875
+        },
+        {
+          "tick": 96,
+          "deltaNativeZ": -0.224609375
+        },
+        {
+          "tick": 97,
+          "deltaNativeZ": -0.22705078125
+        },
+        {
+          "tick": 98,
+          "deltaNativeZ": -0.2294921875
+        },
+        {
+          "tick": 99,
+          "deltaNativeZ": -0.23193359375
+        },
+        {
+          "tick": 100,
+          "deltaNativeZ": -0.234375
+        },
+        {
+          "tick": 101,
+          "deltaNativeZ": -0.23681640625
+        },
+        {
+          "tick": 102,
+          "deltaNativeZ": -0.2392578125
+        },
+        {
+          "tick": 103,
+          "deltaNativeZ": -0.24169921875
+        },
+        {
+          "tick": 104,
+          "deltaNativeZ": -0.244140625
+        },
+        {
+          "tick": 105,
+          "deltaNativeZ": -0.24658203125
+        },
+        {
+          "tick": 106,
+          "deltaNativeZ": -0.2490234375
+        },
+        {
+          "tick": 107,
+          "deltaNativeZ": -0.25146484375
+        },
+        {
+          "tick": 108,
+          "deltaNativeZ": -0.25390625
+        },
+        {
+          "tick": 109,
+          "deltaNativeZ": -0.25634765625
+        },
+        {
+          "tick": 110,
+          "deltaNativeZ": -0.2587890625
+        },
+        {
+          "tick": 111,
+          "deltaNativeZ": -0.26123046875
+        },
+        {
+          "tick": 112,
+          "deltaNativeZ": -0.263671875
+        },
+        {
+          "tick": 113,
+          "deltaNativeZ": -0.26611328125
+        },
+        {
+          "tick": 114,
+          "deltaNativeZ": -0.2685546875
+        },
+        {
+          "tick": 115,
+          "deltaNativeZ": -0.27099609375
+        },
+        {
+          "tick": 116,
+          "deltaNativeZ": -0.2734375
+        },
+        {
+          "tick": 117,
+          "deltaNativeZ": -0.27587890625
+        },
+        {
+          "tick": 118,
+          "deltaNativeZ": -0.2783203125
+        },
+        {
+          "tick": 119,
+          "deltaNativeZ": -0.28076171875
+        },
+        {
+          "tick": 120,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 121,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 122,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 123,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 124,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 125,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 126,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 127,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 128,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 129,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 130,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 131,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 132,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 133,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 134,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 135,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 136,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 137,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 138,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 139,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 140,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 141,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 142,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 143,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 144,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 145,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 146,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 147,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 148,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 149,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 150,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 151,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 152,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 153,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 154,
+          "deltaNativeZ": -0.283203125
+        },
+        {
+          "tick": 155,
+          "deltaNativeZ": -0.283203125
+        }
+      ]
+    },
+    {
+      "scene": "extra",
+      "branch": "miss",
+      "firstDivergence": {
+        "tick": 5,
+        "nativePosition": [
+          -19884.0,
+          2734.905029296875,
+          -28652.001953125
+        ],
+        "portPosition": [
+          -19884,
+          2734.905029296875,
+          -28652
+        ],
+        "originalFirstPositionWrite": {
+          "tick": 5,
+          "initialization": false,
+          "pc": "0046aab5",
+          "address": "00578d2c",
+          "size": 4,
+          "value": 3336558593
+        },
+        "priorSelectors": {
+          "sourceAnimation": "enter",
+          "sourceFrame": 1,
+          "animation": "enter",
+          "targetFrame": 2,
+          "blendFrames": 0,
+          "blendProgress": 0
+        },
+        "portPriorCache": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        }
+      },
+      "all156PreAdmissionPositionsAccounted": true,
+      "smallForwardSteps": 116,
+      "finalNativeZOffset": -0.2265625,
+      "post120OffsetConstantThrough155": true,
+      "allXYEqual": true,
+      "deltaRows": [
+        {
+          "tick": 0,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 1,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 2,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 3,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 4,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 5,
+          "deltaNativeZ": -0.001953125
+        },
+        {
+          "tick": 6,
+          "deltaNativeZ": -0.00390625
+        },
+        {
+          "tick": 7,
+          "deltaNativeZ": -0.005859375
+        },
+        {
+          "tick": 8,
+          "deltaNativeZ": -0.0078125
+        },
+        {
+          "tick": 9,
+          "deltaNativeZ": -0.009765625
+        },
+        {
+          "tick": 10,
+          "deltaNativeZ": -0.01171875
+        },
+        {
+          "tick": 11,
+          "deltaNativeZ": -0.013671875
+        },
+        {
+          "tick": 12,
+          "deltaNativeZ": -0.015625
+        },
+        {
+          "tick": 13,
+          "deltaNativeZ": -0.017578125
+        },
+        {
+          "tick": 14,
+          "deltaNativeZ": -0.01953125
+        },
+        {
+          "tick": 15,
+          "deltaNativeZ": -0.021484375
+        },
+        {
+          "tick": 16,
+          "deltaNativeZ": -0.0234375
+        },
+        {
+          "tick": 17,
+          "deltaNativeZ": -0.025390625
+        },
+        {
+          "tick": 18,
+          "deltaNativeZ": -0.02734375
+        },
+        {
+          "tick": 19,
+          "deltaNativeZ": -0.029296875
+        },
+        {
+          "tick": 20,
+          "deltaNativeZ": -0.03125
+        },
+        {
+          "tick": 21,
+          "deltaNativeZ": -0.033203125
+        },
+        {
+          "tick": 22,
+          "deltaNativeZ": -0.03515625
+        },
+        {
+          "tick": 23,
+          "deltaNativeZ": -0.037109375
+        },
+        {
+          "tick": 24,
+          "deltaNativeZ": -0.0390625
+        },
+        {
+          "tick": 25,
+          "deltaNativeZ": -0.041015625
+        },
+        {
+          "tick": 26,
+          "deltaNativeZ": -0.04296875
+        },
+        {
+          "tick": 27,
+          "deltaNativeZ": -0.044921875
+        },
+        {
+          "tick": 28,
+          "deltaNativeZ": -0.046875
+        },
+        {
+          "tick": 29,
+          "deltaNativeZ": -0.048828125
+        },
+        {
+          "tick": 30,
+          "deltaNativeZ": -0.05078125
+        },
+        {
+          "tick": 31,
+          "deltaNativeZ": -0.052734375
+        },
+        {
+          "tick": 32,
+          "deltaNativeZ": -0.0546875
+        },
+        {
+          "tick": 33,
+          "deltaNativeZ": -0.056640625
+        },
+        {
+          "tick": 34,
+          "deltaNativeZ": -0.05859375
+        },
+        {
+          "tick": 35,
+          "deltaNativeZ": -0.060546875
+        },
+        {
+          "tick": 36,
+          "deltaNativeZ": -0.0625
+        },
+        {
+          "tick": 37,
+          "deltaNativeZ": -0.064453125
+        },
+        {
+          "tick": 38,
+          "deltaNativeZ": -0.06640625
+        },
+        {
+          "tick": 39,
+          "deltaNativeZ": -0.068359375
+        },
+        {
+          "tick": 40,
+          "deltaNativeZ": -0.0703125
+        },
+        {
+          "tick": 41,
+          "deltaNativeZ": -0.072265625
+        },
+        {
+          "tick": 42,
+          "deltaNativeZ": -0.07421875
+        },
+        {
+          "tick": 43,
+          "deltaNativeZ": -0.076171875
+        },
+        {
+          "tick": 44,
+          "deltaNativeZ": -0.078125
+        },
+        {
+          "tick": 45,
+          "deltaNativeZ": -0.080078125
+        },
+        {
+          "tick": 46,
+          "deltaNativeZ": -0.08203125
+        },
+        {
+          "tick": 47,
+          "deltaNativeZ": -0.083984375
+        },
+        {
+          "tick": 48,
+          "deltaNativeZ": -0.0859375
+        },
+        {
+          "tick": 49,
+          "deltaNativeZ": -0.087890625
+        },
+        {
+          "tick": 50,
+          "deltaNativeZ": -0.08984375
+        },
+        {
+          "tick": 51,
+          "deltaNativeZ": -0.091796875
+        },
+        {
+          "tick": 52,
+          "deltaNativeZ": -0.09375
+        },
+        {
+          "tick": 53,
+          "deltaNativeZ": -0.095703125
+        },
+        {
+          "tick": 54,
+          "deltaNativeZ": -0.09765625
+        },
+        {
+          "tick": 55,
+          "deltaNativeZ": -0.099609375
+        },
+        {
+          "tick": 56,
+          "deltaNativeZ": -0.1015625
+        },
+        {
+          "tick": 57,
+          "deltaNativeZ": -0.103515625
+        },
+        {
+          "tick": 58,
+          "deltaNativeZ": -0.10546875
+        },
+        {
+          "tick": 59,
+          "deltaNativeZ": -0.107421875
+        },
+        {
+          "tick": 60,
+          "deltaNativeZ": -0.109375
+        },
+        {
+          "tick": 61,
+          "deltaNativeZ": -0.111328125
+        },
+        {
+          "tick": 62,
+          "deltaNativeZ": -0.11328125
+        },
+        {
+          "tick": 63,
+          "deltaNativeZ": -0.115234375
+        },
+        {
+          "tick": 64,
+          "deltaNativeZ": -0.1171875
+        },
+        {
+          "tick": 65,
+          "deltaNativeZ": -0.119140625
+        },
+        {
+          "tick": 66,
+          "deltaNativeZ": -0.12109375
+        },
+        {
+          "tick": 67,
+          "deltaNativeZ": -0.123046875
+        },
+        {
+          "tick": 68,
+          "deltaNativeZ": -0.125
+        },
+        {
+          "tick": 69,
+          "deltaNativeZ": -0.126953125
+        },
+        {
+          "tick": 70,
+          "deltaNativeZ": -0.12890625
+        },
+        {
+          "tick": 71,
+          "deltaNativeZ": -0.130859375
+        },
+        {
+          "tick": 72,
+          "deltaNativeZ": -0.1328125
+        },
+        {
+          "tick": 73,
+          "deltaNativeZ": -0.134765625
+        },
+        {
+          "tick": 74,
+          "deltaNativeZ": -0.13671875
+        },
+        {
+          "tick": 75,
+          "deltaNativeZ": -0.138671875
+        },
+        {
+          "tick": 76,
+          "deltaNativeZ": -0.140625
+        },
+        {
+          "tick": 77,
+          "deltaNativeZ": -0.142578125
+        },
+        {
+          "tick": 78,
+          "deltaNativeZ": -0.14453125
+        },
+        {
+          "tick": 79,
+          "deltaNativeZ": -0.146484375
+        },
+        {
+          "tick": 80,
+          "deltaNativeZ": -0.1484375
+        },
+        {
+          "tick": 81,
+          "deltaNativeZ": -0.150390625
+        },
+        {
+          "tick": 82,
+          "deltaNativeZ": -0.15234375
+        },
+        {
+          "tick": 83,
+          "deltaNativeZ": -0.154296875
+        },
+        {
+          "tick": 84,
+          "deltaNativeZ": -0.15625
+        },
+        {
+          "tick": 85,
+          "deltaNativeZ": -0.158203125
+        },
+        {
+          "tick": 86,
+          "deltaNativeZ": -0.16015625
+        },
+        {
+          "tick": 87,
+          "deltaNativeZ": -0.162109375
+        },
+        {
+          "tick": 88,
+          "deltaNativeZ": -0.1640625
+        },
+        {
+          "tick": 89,
+          "deltaNativeZ": -0.166015625
+        },
+        {
+          "tick": 90,
+          "deltaNativeZ": -0.16796875
+        },
+        {
+          "tick": 91,
+          "deltaNativeZ": -0.169921875
+        },
+        {
+          "tick": 92,
+          "deltaNativeZ": -0.171875
+        },
+        {
+          "tick": 93,
+          "deltaNativeZ": -0.173828125
+        },
+        {
+          "tick": 94,
+          "deltaNativeZ": -0.17578125
+        },
+        {
+          "tick": 95,
+          "deltaNativeZ": -0.177734375
+        },
+        {
+          "tick": 96,
+          "deltaNativeZ": -0.1796875
+        },
+        {
+          "tick": 97,
+          "deltaNativeZ": -0.181640625
+        },
+        {
+          "tick": 98,
+          "deltaNativeZ": -0.18359375
+        },
+        {
+          "tick": 99,
+          "deltaNativeZ": -0.185546875
+        },
+        {
+          "tick": 100,
+          "deltaNativeZ": -0.1875
+        },
+        {
+          "tick": 101,
+          "deltaNativeZ": -0.189453125
+        },
+        {
+          "tick": 102,
+          "deltaNativeZ": -0.19140625
+        },
+        {
+          "tick": 103,
+          "deltaNativeZ": -0.193359375
+        },
+        {
+          "tick": 104,
+          "deltaNativeZ": -0.1953125
+        },
+        {
+          "tick": 105,
+          "deltaNativeZ": -0.197265625
+        },
+        {
+          "tick": 106,
+          "deltaNativeZ": -0.19921875
+        },
+        {
+          "tick": 107,
+          "deltaNativeZ": -0.201171875
+        },
+        {
+          "tick": 108,
+          "deltaNativeZ": -0.203125
+        },
+        {
+          "tick": 109,
+          "deltaNativeZ": -0.205078125
+        },
+        {
+          "tick": 110,
+          "deltaNativeZ": -0.20703125
+        },
+        {
+          "tick": 111,
+          "deltaNativeZ": -0.208984375
+        },
+        {
+          "tick": 112,
+          "deltaNativeZ": -0.2109375
+        },
+        {
+          "tick": 113,
+          "deltaNativeZ": -0.212890625
+        },
+        {
+          "tick": 114,
+          "deltaNativeZ": -0.21484375
+        },
+        {
+          "tick": 115,
+          "deltaNativeZ": -0.216796875
+        },
+        {
+          "tick": 116,
+          "deltaNativeZ": -0.21875
+        },
+        {
+          "tick": 117,
+          "deltaNativeZ": -0.220703125
+        },
+        {
+          "tick": 118,
+          "deltaNativeZ": -0.22265625
+        },
+        {
+          "tick": 119,
+          "deltaNativeZ": -0.224609375
+        },
+        {
+          "tick": 120,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 121,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 122,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 123,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 124,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 125,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 126,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 127,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 128,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 129,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 130,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 131,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 132,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 133,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 134,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 135,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 136,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 137,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 138,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 139,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 140,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 141,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 142,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 143,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 144,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 145,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 146,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 147,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 148,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 149,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 150,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 151,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 152,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 153,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 154,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 155,
+          "deltaNativeZ": -0.2265625
+        }
+      ]
+    },
+    {
+      "scene": "extra",
+      "branch": "hit",
+      "firstDivergence": {
+        "tick": 5,
+        "nativePosition": [
+          -19884.0,
+          2734.905029296875,
+          -28652.001953125
+        ],
+        "portPosition": [
+          -19884,
+          2734.905029296875,
+          -28652
+        ],
+        "originalFirstPositionWrite": {
+          "tick": 5,
+          "initialization": false,
+          "pc": "0046aab5",
+          "address": "00578d2c",
+          "size": 4,
+          "value": 3336558593
+        },
+        "priorSelectors": {
+          "sourceAnimation": "enter",
+          "sourceFrame": 1,
+          "animation": "enter",
+          "targetFrame": 2,
+          "blendFrames": 0,
+          "blendProgress": 0
+        },
+        "portPriorCache": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        }
+      },
+      "all156PreAdmissionPositionsAccounted": true,
+      "smallForwardSteps": 116,
+      "finalNativeZOffset": -0.2265625,
+      "post120OffsetConstantThrough155": true,
+      "allXYEqual": true,
+      "deltaRows": [
+        {
+          "tick": 0,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 1,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 2,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 3,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 4,
+          "deltaNativeZ": 0.0
+        },
+        {
+          "tick": 5,
+          "deltaNativeZ": -0.001953125
+        },
+        {
+          "tick": 6,
+          "deltaNativeZ": -0.00390625
+        },
+        {
+          "tick": 7,
+          "deltaNativeZ": -0.005859375
+        },
+        {
+          "tick": 8,
+          "deltaNativeZ": -0.0078125
+        },
+        {
+          "tick": 9,
+          "deltaNativeZ": -0.009765625
+        },
+        {
+          "tick": 10,
+          "deltaNativeZ": -0.01171875
+        },
+        {
+          "tick": 11,
+          "deltaNativeZ": -0.013671875
+        },
+        {
+          "tick": 12,
+          "deltaNativeZ": -0.015625
+        },
+        {
+          "tick": 13,
+          "deltaNativeZ": -0.017578125
+        },
+        {
+          "tick": 14,
+          "deltaNativeZ": -0.01953125
+        },
+        {
+          "tick": 15,
+          "deltaNativeZ": -0.021484375
+        },
+        {
+          "tick": 16,
+          "deltaNativeZ": -0.0234375
+        },
+        {
+          "tick": 17,
+          "deltaNativeZ": -0.025390625
+        },
+        {
+          "tick": 18,
+          "deltaNativeZ": -0.02734375
+        },
+        {
+          "tick": 19,
+          "deltaNativeZ": -0.029296875
+        },
+        {
+          "tick": 20,
+          "deltaNativeZ": -0.03125
+        },
+        {
+          "tick": 21,
+          "deltaNativeZ": -0.033203125
+        },
+        {
+          "tick": 22,
+          "deltaNativeZ": -0.03515625
+        },
+        {
+          "tick": 23,
+          "deltaNativeZ": -0.037109375
+        },
+        {
+          "tick": 24,
+          "deltaNativeZ": -0.0390625
+        },
+        {
+          "tick": 25,
+          "deltaNativeZ": -0.041015625
+        },
+        {
+          "tick": 26,
+          "deltaNativeZ": -0.04296875
+        },
+        {
+          "tick": 27,
+          "deltaNativeZ": -0.044921875
+        },
+        {
+          "tick": 28,
+          "deltaNativeZ": -0.046875
+        },
+        {
+          "tick": 29,
+          "deltaNativeZ": -0.048828125
+        },
+        {
+          "tick": 30,
+          "deltaNativeZ": -0.05078125
+        },
+        {
+          "tick": 31,
+          "deltaNativeZ": -0.052734375
+        },
+        {
+          "tick": 32,
+          "deltaNativeZ": -0.0546875
+        },
+        {
+          "tick": 33,
+          "deltaNativeZ": -0.056640625
+        },
+        {
+          "tick": 34,
+          "deltaNativeZ": -0.05859375
+        },
+        {
+          "tick": 35,
+          "deltaNativeZ": -0.060546875
+        },
+        {
+          "tick": 36,
+          "deltaNativeZ": -0.0625
+        },
+        {
+          "tick": 37,
+          "deltaNativeZ": -0.064453125
+        },
+        {
+          "tick": 38,
+          "deltaNativeZ": -0.06640625
+        },
+        {
+          "tick": 39,
+          "deltaNativeZ": -0.068359375
+        },
+        {
+          "tick": 40,
+          "deltaNativeZ": -0.0703125
+        },
+        {
+          "tick": 41,
+          "deltaNativeZ": -0.072265625
+        },
+        {
+          "tick": 42,
+          "deltaNativeZ": -0.07421875
+        },
+        {
+          "tick": 43,
+          "deltaNativeZ": -0.076171875
+        },
+        {
+          "tick": 44,
+          "deltaNativeZ": -0.078125
+        },
+        {
+          "tick": 45,
+          "deltaNativeZ": -0.080078125
+        },
+        {
+          "tick": 46,
+          "deltaNativeZ": -0.08203125
+        },
+        {
+          "tick": 47,
+          "deltaNativeZ": -0.083984375
+        },
+        {
+          "tick": 48,
+          "deltaNativeZ": -0.0859375
+        },
+        {
+          "tick": 49,
+          "deltaNativeZ": -0.087890625
+        },
+        {
+          "tick": 50,
+          "deltaNativeZ": -0.08984375
+        },
+        {
+          "tick": 51,
+          "deltaNativeZ": -0.091796875
+        },
+        {
+          "tick": 52,
+          "deltaNativeZ": -0.09375
+        },
+        {
+          "tick": 53,
+          "deltaNativeZ": -0.095703125
+        },
+        {
+          "tick": 54,
+          "deltaNativeZ": -0.09765625
+        },
+        {
+          "tick": 55,
+          "deltaNativeZ": -0.099609375
+        },
+        {
+          "tick": 56,
+          "deltaNativeZ": -0.1015625
+        },
+        {
+          "tick": 57,
+          "deltaNativeZ": -0.103515625
+        },
+        {
+          "tick": 58,
+          "deltaNativeZ": -0.10546875
+        },
+        {
+          "tick": 59,
+          "deltaNativeZ": -0.107421875
+        },
+        {
+          "tick": 60,
+          "deltaNativeZ": -0.109375
+        },
+        {
+          "tick": 61,
+          "deltaNativeZ": -0.111328125
+        },
+        {
+          "tick": 62,
+          "deltaNativeZ": -0.11328125
+        },
+        {
+          "tick": 63,
+          "deltaNativeZ": -0.115234375
+        },
+        {
+          "tick": 64,
+          "deltaNativeZ": -0.1171875
+        },
+        {
+          "tick": 65,
+          "deltaNativeZ": -0.119140625
+        },
+        {
+          "tick": 66,
+          "deltaNativeZ": -0.12109375
+        },
+        {
+          "tick": 67,
+          "deltaNativeZ": -0.123046875
+        },
+        {
+          "tick": 68,
+          "deltaNativeZ": -0.125
+        },
+        {
+          "tick": 69,
+          "deltaNativeZ": -0.126953125
+        },
+        {
+          "tick": 70,
+          "deltaNativeZ": -0.12890625
+        },
+        {
+          "tick": 71,
+          "deltaNativeZ": -0.130859375
+        },
+        {
+          "tick": 72,
+          "deltaNativeZ": -0.1328125
+        },
+        {
+          "tick": 73,
+          "deltaNativeZ": -0.134765625
+        },
+        {
+          "tick": 74,
+          "deltaNativeZ": -0.13671875
+        },
+        {
+          "tick": 75,
+          "deltaNativeZ": -0.138671875
+        },
+        {
+          "tick": 76,
+          "deltaNativeZ": -0.140625
+        },
+        {
+          "tick": 77,
+          "deltaNativeZ": -0.142578125
+        },
+        {
+          "tick": 78,
+          "deltaNativeZ": -0.14453125
+        },
+        {
+          "tick": 79,
+          "deltaNativeZ": -0.146484375
+        },
+        {
+          "tick": 80,
+          "deltaNativeZ": -0.1484375
+        },
+        {
+          "tick": 81,
+          "deltaNativeZ": -0.150390625
+        },
+        {
+          "tick": 82,
+          "deltaNativeZ": -0.15234375
+        },
+        {
+          "tick": 83,
+          "deltaNativeZ": -0.154296875
+        },
+        {
+          "tick": 84,
+          "deltaNativeZ": -0.15625
+        },
+        {
+          "tick": 85,
+          "deltaNativeZ": -0.158203125
+        },
+        {
+          "tick": 86,
+          "deltaNativeZ": -0.16015625
+        },
+        {
+          "tick": 87,
+          "deltaNativeZ": -0.162109375
+        },
+        {
+          "tick": 88,
+          "deltaNativeZ": -0.1640625
+        },
+        {
+          "tick": 89,
+          "deltaNativeZ": -0.166015625
+        },
+        {
+          "tick": 90,
+          "deltaNativeZ": -0.16796875
+        },
+        {
+          "tick": 91,
+          "deltaNativeZ": -0.169921875
+        },
+        {
+          "tick": 92,
+          "deltaNativeZ": -0.171875
+        },
+        {
+          "tick": 93,
+          "deltaNativeZ": -0.173828125
+        },
+        {
+          "tick": 94,
+          "deltaNativeZ": -0.17578125
+        },
+        {
+          "tick": 95,
+          "deltaNativeZ": -0.177734375
+        },
+        {
+          "tick": 96,
+          "deltaNativeZ": -0.1796875
+        },
+        {
+          "tick": 97,
+          "deltaNativeZ": -0.181640625
+        },
+        {
+          "tick": 98,
+          "deltaNativeZ": -0.18359375
+        },
+        {
+          "tick": 99,
+          "deltaNativeZ": -0.185546875
+        },
+        {
+          "tick": 100,
+          "deltaNativeZ": -0.1875
+        },
+        {
+          "tick": 101,
+          "deltaNativeZ": -0.189453125
+        },
+        {
+          "tick": 102,
+          "deltaNativeZ": -0.19140625
+        },
+        {
+          "tick": 103,
+          "deltaNativeZ": -0.193359375
+        },
+        {
+          "tick": 104,
+          "deltaNativeZ": -0.1953125
+        },
+        {
+          "tick": 105,
+          "deltaNativeZ": -0.197265625
+        },
+        {
+          "tick": 106,
+          "deltaNativeZ": -0.19921875
+        },
+        {
+          "tick": 107,
+          "deltaNativeZ": -0.201171875
+        },
+        {
+          "tick": 108,
+          "deltaNativeZ": -0.203125
+        },
+        {
+          "tick": 109,
+          "deltaNativeZ": -0.205078125
+        },
+        {
+          "tick": 110,
+          "deltaNativeZ": -0.20703125
+        },
+        {
+          "tick": 111,
+          "deltaNativeZ": -0.208984375
+        },
+        {
+          "tick": 112,
+          "deltaNativeZ": -0.2109375
+        },
+        {
+          "tick": 113,
+          "deltaNativeZ": -0.212890625
+        },
+        {
+          "tick": 114,
+          "deltaNativeZ": -0.21484375
+        },
+        {
+          "tick": 115,
+          "deltaNativeZ": -0.216796875
+        },
+        {
+          "tick": 116,
+          "deltaNativeZ": -0.21875
+        },
+        {
+          "tick": 117,
+          "deltaNativeZ": -0.220703125
+        },
+        {
+          "tick": 118,
+          "deltaNativeZ": -0.22265625
+        },
+        {
+          "tick": 119,
+          "deltaNativeZ": -0.224609375
+        },
+        {
+          "tick": 120,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 121,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 122,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 123,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 124,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 125,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 126,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 127,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 128,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 129,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 130,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 131,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 132,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 133,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 134,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 135,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 136,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 137,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 138,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 139,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 140,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 141,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 142,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 143,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 144,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 145,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 146,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 147,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 148,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 149,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 150,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 151,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 152,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 153,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 154,
+          "deltaNativeZ": -0.2265625
+        },
+        {
+          "tick": 155,
+          "deltaNativeZ": -0.2265625
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "tools/native/review_player_reset_control_residual.py": "bbb8d5b79bc5781bd842de55b12b75d3cb694504610fa66d4f981c23226c5603",
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "evidence/native/footprint-vehicle-hidden-entry-native-20261026-b.json": "b0ff6bb0b8ca85328abc78f24a7a4d68b505311a104b034664455798c346e477",
+    "evidence/native/footprint-hidden-entry-controls-20261026.json": "c5c06f8154946d8ed452fe4787d483e26fe0a32304865a8a1ef6888105380188",
+    "evidence/native/footprint-hidden-entry-player-20261026.json": "051dd053ca5440fefba5cfe6ce0dcaab83cf219ab74eb4d49655c938cc76bbb2",
+    "evidence/native/footprint-vehicle-hidden-entry-comparison-20261026.json": "2a6f76dd1670cf50955e0c1177ad14f35af277ad69363f19f33b6dce6b95f944",
+    "evidence/native/pd027-before/src/game/player.js": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca",
+    "src/game/player.js": "e47b4ce0f424d7655452f20a2d211f47c91bd60c5a48e45850db9c26fe5a4803",
+    "src/game/player-control-cache.js": "0421c039f447dbcf94bf5a37241a81445178307a668f147f48e50ab28c1162f9",
+    "src/game/player-direction-delay.js": "2ee12d23bf2b423f8d86ab8e6b08274012cac72c4bb079fa6b9a35dcf0403a87",
+    "src/game/player-archive.js": "01eb4d3e70998c7e10ec992b4fa1f85183c54e907964e02d89de9b9ec1c4047f",
+    "src/game/lifecycle.js": "67e22b5d7e40669e584850adadcc74b572abc15aa578c3018f8916061baf2f72",
+    "src/main.js": "f60e9f0f541d7fb66df15c51a40aedfcee386487d53aebff749a7383f8848fa3",
+    "public/assets/models/charact/denis.win/output.bin.json": "e82e68e34c582143cca33ddcc4e86393e4ba1e3e3da3f66714499b60929e84de",
+    "public/assets/text/charact/denis.win/anim3.def": "5449d3a06969183946308cf0181ac7911735486671266d12f1a4071d56fd5476",
+    "docs/native-vehicle-control-cache.md": "c79d191a94c0f2b91cdec8c4f5446226d738df0efe5b38ca0b54cb217f01dd2c",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00460600.c": "5b80bad60b3c79d85a10ddb85b427f8bf2ce761c131b76f172a7d7b27dae8dd0",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00460600.asm": "bfaf25736680ac09b204a9594ba63d1ec25920326ea36e4090c4ac064e8bec1b",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00465740.c": "f81e2bb753b98f1e868499c48a602cc8ed78eec4d81ddeaec19938f659d65c1d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00465740.asm": "366c226c3e532181ddae346552df610358444c8b5d79684ee80f47f109be6eb1",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0046a7b0.c": "10181925f75a8be7163f5624752ae2d07013b2850f1f6489039e4a3d5ed55bc3",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0046a7b0.asm": "4883cf734d9ff5072d7c5e4d57d7799426f162f6d4ff065ba2f5c0328bf01da6",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004644c0.c": "d49786ab7b9a27321cf8e2e592e1ffb577712a8612245204df2bcf122a10000f",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004644c0.asm": "7349f0e5f3ae972fe9891b0e501cdebdc29ff72f9575dbbba071d3d097cdb754",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00414910.c": "637c20fdc84551d00e30deab43475c1b3800828040a7cb603f34574274c34d89",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00414910.asm": "64c7cec417fe49abcf498b443517c0141c0cd86e975103ae832b330276652b4d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00461220.c": "1f4e2a232ebe703d9949d509366dbeb613e93f7b2412365c348d6af37e4dc48d",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00461220.asm": "263b1fe4efad3109ed5085a43ddde1753f17fedad9bf5f9ea75a571fab2f4961",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00443340.c": "5008506f57fdcd69b55372d333fc20bab918b34c5eca6c6effac7c28522573b8",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00443340.asm": "7cfda380f6f7672ff36964534ca6a704ee25c27234e7cedb894f2b08946161ca",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0046d2f0.c": "faefe8b9ad89150ffb1351547b3d57d13b41768dd060316700a10e8a55e74920",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0046d2f0.asm": "9c064db951d1e4ff73785e7caea529585dbe006d8c5756e0286b73a5c5c5d2a8"
+  }
+}

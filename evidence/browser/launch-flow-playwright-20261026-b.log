@@ -1,0 +1,46 @@
+[WebServer] (node:371178) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:371247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/launch-flow.spec.js:19:1 › fresh startup plays both videos and the engine intro without input, then unlocks sound on interaction (6.7s)
+(node:371507) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests/browser/launch-flow.spec.js:53:1 › map pointer and keyboard confirmation launch the chosen unlocked level without an extra action (19.0s)
+
+
+  1) tests/browser/launch-flow.spec.js:19:1 › fresh startup plays both videos and the engine intro without input, then unlocks sound on interaction 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      37 |   expect(automatic.title).toBe('KAO the Kangaroo');expect(automatic.removedControls).toBe(0);expect(automatic.errorVisible).toBe(false);
+      38 |   expect(automatic.body).not.toMatch(/development build|reconstruction in progress|parity incomplete/i);
+    > 39 |   expect(automatic.activation).toBe(false);expect(automatic.paused).toBe(false);expect(automatic.muted).toBe(true);
+         |                                ^
+      40 |   await wait("window.__kao.mode==='intro'&&window.__kao.tick>20&&document.querySelector('#loading').hidden");
+      41 |   const intro=await read('({activation:navigator.userActivation.hasBeenActive,tick:window.__kao.tick,audio:window.__kao.audio.state,movies:window.__launchMovies})');
+      42 |   expect(intro.activation).toBe(false);expect(intro.audio).toBe('suspended');
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/launch-flow.spec.js:39:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/launch-flow-fresh-startup--3e681-nlocks-sound-on-interaction/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/launch-flow-fresh-startup--3e681-nlocks-sound-on-interaction/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/launch-flow-fresh-startup--3e681-nlocks-sound-on-interaction/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/launch-flow-fresh-startup--3e681-nlocks-sound-on-interaction/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/launch-flow.spec.js:19:1 › fresh startup plays both videos and the engine intro without input, then unlocks sound on interaction 
+  1 passed (27.1s)

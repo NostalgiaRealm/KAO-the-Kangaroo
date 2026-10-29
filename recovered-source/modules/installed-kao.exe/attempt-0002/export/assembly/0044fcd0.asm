@@ -1,0 +1,49 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0044fcd0 FUN_0044fcd0
+0044fcd0	83ec10	SUB ESP,0x10
+0044fcd3	d9442420	FLD float ptr [ESP + 0x20]
+0044fcd7	d84c2420	FMUL float ptr [ESP + 0x20]
+0044fcdb	8b4c2418	MOV ECX,dword ptr [ESP + 0x18]
+0044fcdf	8b542414	MOV EDX,dword ptr [ESP + 0x14]
+0044fce3	56	PUSH ESI
+0044fce4	8b742420	MOV ESI,dword ptr [ESP + 0x20]
+0044fce8	d9c0	FLD ST0
+0044fcea	dc0d48724c00	FMUL double ptr [0x004c7248]
+0044fcf0	d9442424	FLD float ptr [ESP + 0x24]
+0044fcf4	dc0d48724c00	FMUL double ptr [0x004c7248]
+0044fcfa	d9c1	FLD ST1
+0044fcfc	8d4604	LEA EAX,[ESI + 0x4]
+0044fcff	2bce	SUB ECX,ESI
+0044fd01	d8e1	FSUB ST0,ST1
+0044fd03	be03000000	MOV ESI,0x3
+0044fd08	d95c2404	FSTP float ptr [ESP + 0x4]
+0044fd0c	d8e1	FSUB ST0,ST1
+0044fd0e	d95c2408	FSTP float ptr [ESP + 0x8]
+0044fd12	ddd8	FSTP ST0
+0044fd14	dc0d40774c00	FMUL double ptr [0x004c7740]
+0044fd1a	d9442424	FLD float ptr [ESP + 0x24]
+0044fd1e	dc0dc0764c00	FMUL double ptr [0x004c76c0]
+0044fd24	d8e9	FSUBR ST0,ST1
+0044fd26	dc0570704c00	FADD double ptr [0x004c7070]
+0044fd2c	d95c240c	FSTP float ptr [ESP + 0xc]
+0044fd30	d8642424	FSUB float ptr [ESP + 0x24]
+0044fd34	d944240c	FLD float ptr [ESP + 0xc]
+0044fd38	d84c0118	FMUL float ptr [ECX + EAX*0x1 + 0x18]
+0044fd3c	d9c1	FLD ST1
+0044fd3e	d8480c	FMUL float ptr [EAX + 0xc]
+0044fd41	83c004	ADD EAX,0x4
+0044fd44	83c204	ADD EDX,0x4
+0044fd47	4e	DEC ESI
+0044fd48	dec1	FADDP
+0044fd4a	d9442408	FLD float ptr [ESP + 0x8]
+0044fd4e	d848fc	FMUL float ptr [EAX + -0x4]
+0044fd51	dec1	FADDP
+0044fd53	d9442404	FLD float ptr [ESP + 0x4]
+0044fd57	d84c01fc	FMUL float ptr [ECX + EAX*0x1 + -0x4]
+0044fd5b	dec1	FADDP
+0044fd5d	d95afc	FSTP float ptr [EDX + -0x4]
+0044fd60	75d2	JNZ 0x0044fd34
+0044fd62	ddd8	FSTP ST0
+0044fd64	5e	POP ESI
+0044fd65	83c410	ADD ESP,0x10
+0044fd68	c3	RET

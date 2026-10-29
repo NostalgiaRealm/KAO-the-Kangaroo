@@ -1,0 +1,665 @@
+{
+  "schema": 1,
+  "createdUtc": "2026-10-26T17:52:23.356350+00:00",
+  "status": "Read-only source consumer inventory; no product correction proposed or authorized by this artifact.",
+  "scope": "Ordinary proxy display consumers and constraints for prospective canonical-world display work. Parent owns proposal registration.",
+  "execution": {
+    "productEdits": false,
+    "testsRun": false,
+    "nativeRuns": false,
+    "builds": false,
+    "browserOrWine": false,
+    "campaign": false
+  },
+  "originalBoundary": {
+    "sourceBinarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "observations": [
+      "Original004a9fd0 calls owner+20(owner,1), then004a9fd3 reads explosion tick+6c. For negative tick,004aa02d bytesf6463410 test bit0x10 at owner+0x34. Clear bit takes004aa074 and CALL004aa085, passing owner+38 world vertices to494f00 with view0057d728;004aa480 has equivalent per-owner source path.",
+      "Bit0x10 and nonnegative explosion tick have separate draw/substitution branches. Positive eligibility must preserve these boundaries and mutable state, not merely classify source model names.",
+      "The companion route byte review establishes original caller identity. Its four-pose232-vertex local-plus-owner comparison is a CPU diagnostic only; this artifact does not turn those residuals into measured GPU output or pixel defects."
+    ],
+    "sources": [
+      "evidence/native/proxy-display-consumer-source-review-20261026.json",
+      "evidence/native/proxy-display-producer-comparison-20261026.json"
+    ]
+  },
+  "consumers": [
+    {
+      "consumer": "Animation, authored placement and semantic owner",
+      "currentEligibility": "Ordinary proxy actors; generic model factory also serves characters, hero, cutscenes and effects",
+      "positionContract": "ModelAnimation.vertices is unsplit local data. updateGeometry duplicates through sourceIndices into local Float32 position. Root mesh retains source position/scale/quantized rotation. SceneEvents selects quarter/reverse/pause pose; vehicle owners use another driver.",
+      "constraintForAnyProspectiveChange": "Keep the local animation API, texture-split mapping and semantic owner transform. A canonical world attribute cannot be sent through the owner transform again. A generic factory or animation rewrite would exceed ordinary proxy scope.",
+      "source": [
+        {
+          "path": "src/scene.js",
+          "line": 166,
+          "match": "object.mesh.position.fromArray(p.position)"
+        },
+        {
+          "path": "src/animation.js",
+          "line": 113,
+          "match": "updateGeometry()"
+        },
+        {
+          "path": "src/scene-events.js",
+          "line": 223,
+          "match": "for (const actor of this.actors.values())"
+        }
+      ]
+    },
+    {
+      "consumer": "Command draw views and repeated world calls",
+      "currentEligibility": "Root control mesh suppressed; child command meshes and repeated calls actually draw",
+      "positionContract": "Children share all parent geometry attributes/index and inherit root transform. Draw update computes matrix determinant for command culling. Repeated materials are cloned, then copy(entry.material) on each preparation.",
+      "constraintForAnyProspectiveChange": "Every primary/repeated eligible draw needs the same branch. Preserve ranges, UV/color indices, pass alpha/depth/blend, and both-sided/mirrored culling. Material.clone/copy does not carry onBeforeCompile; callback and cache keys need explicit owned installation, not copied userData. Attribute presence alone is not eligibility.",
+      "source": [
+        {
+          "path": "src/model-draw.js",
+          "line": 45,
+          "match": "function bindGeometry()"
+        },
+        {
+          "path": "src/model-draw.js",
+          "line": 26,
+          "match": "const ignored="
+        },
+        {
+          "path": "src/world-rendering.js",
+          "line": 29,
+          "match": "target.material.copy(entry.material)"
+        }
+      ]
+    },
+    {
+      "consumer": "Shader camera position, fog, additive and clipping",
+      "currentEligibility": "Ordinary MeshBasicMaterial path; generic hooks also serve other owners",
+      "positionContract": "Three project_vertex computes mvPosition=modelViewMatrix*local and gl_Position=projectionMatrix*mvPosition. Native fog and additive hooks read -mvPosition.z. Clipping/log-depth chunks execute after project_vertex.",
+      "constraintForAnyProspectiveChange": "If a prospective branch uses canonical world, its mvPosition must be viewMatrix*world exactly once, retaining projectionMatrix and hook order. Replacing the project include can suppress the later additive insertion unless composition preserves its contract. This is a constraint, not a measured GPU result.",
+      "source": [
+        {
+          "path": "node_modules/three/src/renderers/shaders/ShaderChunk/project_vertex.glsl.js",
+          "line": 16,
+          "match": "mvPosition = modelViewMatrix * mvPosition"
+        },
+        {
+          "path": "src/native-fog.js",
+          "line": 49,
+          "match": "vKaoFogAmount=kaoFogAmount(-mvPosition.z"
+        },
+        {
+          "path": "src/native-additive.js",
+          "line": 64,
+          "match": ".replace('#include <project_vertex>'"
+        }
+      ]
+    },
+    {
+      "consumer": "Conditional world positions and normals",
+      "currentEligibility": "Generic Three features; no envMap, shadow-map or transmission assignment is established for ordinary proxy MeshBasic construction",
+      "positionContract": "worldpos_vertex independently uses modelMatrix*transformed under USE_ENVMAP/DISTANCE/USE_SHADOWMAP/USE_TRANSMISSION or spot-light conditions. Basic normal path is conditional on environment mapping/skinning.",
+      "constraintForAnyProspectiveChange": "A project-only override is not a generic world-varying/normal solution. Keep ordinary eligibility narrow; future enabling of those shader features needs separate space audit. Do not add them to this correction.",
+      "source": [
+        {
+          "path": "node_modules/three/src/renderers/shaders/ShaderChunk/worldpos_vertex.glsl.js",
+          "line": 18,
+          "match": "worldPosition = modelMatrix * worldPosition"
+        },
+        {
+          "path": "node_modules/three/src/renderers/shaders/ShaderLib/meshbasic.glsl.js",
+          "line": 21,
+          "match": "#if defined ( USE_ENVMAP )"
+        },
+        {
+          "path": "src/scene.js",
+          "line": 319,
+          "match": "new THREE.MeshBasicMaterial({ map: texture"
+        }
+      ]
+    },
+    {
+      "consumer": "CPU dynamic lights",
+      "currentEligibility": "Ordinary proxies are registered unless source flags contain0x80; baked RGB preserved",
+      "positionContract": "Reads display position then mesh.matrixWorld, rounds world coordinates, caches position.version+matrix, builds bounds and writes per-vertex colors.",
+      "constraintForAnyProspectiveChange": "Preserve local position and owner matrix/cache semantics. A separate draw-only attribute leaves this existing CPU behavior unchanged; it does not establish that lighting positions share the new canonical arithmetic.",
+      "source": [
+        {
+          "path": "src/scene.js",
+          "line": 179,
+          "match": "this.dynamicLights.register(object.mesh"
+        },
+        {
+          "path": "src/dynamic-lights.js",
+          "line": 78,
+          "match": "const positions=mesh.geometry.getAttribute"
+        },
+        {
+          "path": "src/dynamic-lights.js",
+          "line": 87,
+          "match": "record.version=positions.version"
+        }
+      ]
+    },
+    {
+      "consumer": "Object bounds and gameplay/activation consumers",
+      "currentEligibility": "Proxy objectBounds; zone, activation, melee, fall recovery, recent-object damage and explosion callers",
+      "positionContract": "Box3.setFromObject(mesh,true) consumes current local geometry plus hierarchy matrix. Procedural admission also calls the generic objectBounds API for its registered owners; this review does not infer additional ordinary proxy procedural registrations.",
+      "constraintForAnyProspectiveChange": "Do not change geometry.position or semantic owner transform merely to change drawing. That would change non-render consumers. Preserve visibility/zone/difficulty gates and object activation/restoration.",
+      "source": [
+        {
+          "path": "src/scene.js",
+          "line": 336,
+          "match": "const box = new THREE.Box3().setFromObject(mesh, true)"
+        },
+        {
+          "path": "src/object-state.js",
+          "line": 55,
+          "match": "const bounds = this.getBounds?.(s)"
+        },
+        {
+          "path": "src/main.js",
+          "line": 560,
+          "match": "loaded.fallRecovery="
+        },
+        {
+          "path": "src/main.js",
+          "line": 38,
+          "match": "findWorldMeleeTargets"
+        },
+        {
+          "path": "src/main.js",
+          "line": 894,
+          "match": "scene.playerEffects.applyRecentObjects"
+        },
+        {
+          "path": "src/procedural-activation.js",
+          "line": 9,
+          "match": "const bounds=scene.objectBounds(state)"
+        }
+      ]
+    },
+    {
+      "consumer": "Exploded/deformed owner fallback",
+      "currentEligibility": "Active exploded proxy/world objects substitute temporary identity-root clones; native bit0x10 path is separately branched",
+      "positionContract": "Explosion clone uses geometry.toNonIndexed (copies every attribute) and source material; its position buffer is overwritten with transformed/exploded world triangles. Normal root hidden during render and restored afterward. Original+6c and bit0x10 state changes select alternate draw paths.",
+      "constraintForAnyProspectiveChange": "Require active-state gating and explicit cloned-draw exclusion. A copied canonical attribute/material marker must not bypass altered explosion or deformation geometry. Preserve reset/restore and visibility handling; no static model-name classification.",
+      "source": [
+        {
+          "path": "src/object-explosion.js",
+          "line": 65,
+          "match": "part.clone=new Mesh(mesh.geometry.toNonIndexed()"
+        },
+        {
+          "path": "src/object-explosion.js",
+          "line": 77,
+          "match": "this.point.fromBufferAttribute(source"
+        },
+        {
+          "path": "src/object-explosion.js",
+          "line": 84,
+          "match": "this.hidden.push(mesh)"
+        },
+        {
+          "path": "src/object-state.js",
+          "line": 28,
+          "match": "activatedTick: -1"
+        },
+        {
+          "path": "src/object-state.js",
+          "line": 111,
+          "match": "restore(snapshot)"
+        }
+      ]
+    },
+    {
+      "consumer": "Environment UV and CPU normal shading",
+      "currentEligibility": "Environment UV registrations are map parts only; normal shading is explicit hero/enemy/cutscene/accessory registrations, not ordinary proxy loop",
+      "positionContract": "Environment UV rebuilds source map topology via part.matrixWorld; normal shading reads local source/display positions with view*owner and native faces.",
+      "constraintForAnyProspectiveChange": "Keep these generic/map/character paths unchanged. Do not infer an ordinary proxy env-UV or normal-lighting consumer from shared material code.",
+      "source": [
+        {
+          "path": "src/scene.js",
+          "line": 148,
+          "match": "this.environmentUVs.register(mesh,part"
+        },
+        {
+          "path": "src/environment-uv.js",
+          "line": 47,
+          "match": "const m=part.mesh.matrixWorld.elements"
+        },
+        {
+          "path": "src/scene.js",
+          "line": 189,
+          "match": "lightModel(object)"
+        },
+        {
+          "path": "src/model-lighting.js",
+          "line": 99,
+          "match": "matrix.multiplyMatrices(camera.matrixWorldInverse, mesh.matrixWorld)"
+        }
+      ]
+    },
+    {
+      "consumer": "Shadows and reflection owner selection",
+      "currentEligibility": "Character shadow registration covers scene enemy actors, plus explicitly registered nonproxy owners elsewhere. Proxy reflection registration is vehicle records only.",
+      "positionContract": "Character shadows may read animation.vertices and source.matrixWorld. Reflection views copy all source attributes, apply mirror*source.matrixWorld and can repeat cloned material draws.",
+      "constraintForAnyProspectiveChange": "Do not enable new ordinary-prop shadows/reflections. Keep vehicles and reflected/deformed clones on existing geometry path. A copied new attribute must not bypass mirror transformation or leak eligibility.",
+      "source": [
+        {
+          "path": "src/character-shadow-visuals.js",
+          "line": 89,
+          "match": "for(const actor of scene.enemies?.actors"
+        },
+        {
+          "path": "src/character-shadow-visuals.js",
+          "line": 73,
+          "match": "const posed=entry.object.animation?.vertices"
+        },
+        {
+          "path": "src/scene-reflections.js",
+          "line": 29,
+          "match": "for(const record of scene.vehicles.records)"
+        },
+        {
+          "path": "src/reflection-visuals.js",
+          "line": 49,
+          "match": "attributesFrom(geometry,source.geometry"
+        },
+        {
+          "path": "src/reflection-visuals.js",
+          "line": 68,
+          "match": "mesh.matrix.multiplyMatrices(inverse,mirror).multiply(source.matrixWorld)"
+        }
+      ]
+    },
+    {
+      "consumer": "Culling and transparent ordering",
+      "currentEligibility": "Root/model/repeated meshes set frustumCulled=false; GPU clipping/culling remains. Native world tuple selects transparent-list order.",
+      "positionContract": "Source visibility/difficulty is handled before render. Command sides use authored flags and matrix determinant. World sort compares pass/family/source/subdraw/command rather than depth.",
+      "constraintForAnyProspectiveChange": "Preserve owner visibility and all winding/cull decisions, including determinant sign. Do not infer native owner-frustum parity from Three culling disabled. World-position display must not reintroduce depth sorting or change source order.",
+      "source": [
+        {
+          "path": "src/scene.js",
+          "line": 320,
+          "match": "mesh.frustumCulled = false"
+        },
+        {
+          "path": "src/model-draw.js",
+          "line": 58,
+          "match": "const matrixMirrored="
+        },
+        {
+          "path": "src/world-render-order.js",
+          "line": 33,
+          "match": "export function compareNativeWorldRenderItems"
+        }
+      ]
+    },
+    {
+      "consumer": "Collision, support and query bounds",
+      "currentEligibility": "Separate NativeProxyCollision producer, exact canonical ordinary world helper; vehicle/missing/static fallback remains",
+      "positionContract": "Collider owns unsplit part.positions and source topology. Support has independent key-matrix path. Query bounds refresh/archive/reset is independent of display. Collision dirty currently reads local position.version, pose change and owner matrix.",
+      "constraintForAnyProspectiveChange": "Do not mutate canonical collision output, local animation.vertices, support matrices, query cache or clock; drawing must not cause simulation refresh. Preserve source-placement/fallback and target-motion0 selector semantics.",
+      "source": [
+        {
+          "path": "src/proxy-collision.js",
+          "line": 16,
+          "match": "positions: new Float32Array"
+        },
+        {
+          "path": "src/proxy-collision.js",
+          "line": 16,
+          "match": "supportMatrix(part)"
+        },
+        {
+          "path": "src/proxy-collision.js",
+          "line": 43,
+          "match": "const pose=this.pose,canonical="
+        },
+        {
+          "path": "src/scene.js",
+          "line": 367,
+          "match": "const changed = poseChanged"
+        },
+        {
+          "path": "src/scene.js",
+          "line": 350,
+          "match": "restoreProxyQueryBounds"
+        }
+      ]
+    },
+    {
+      "consumer": "Audio and vehicles",
+      "currentEligibility": "NativeProxySoundBounds independently owns ordinary integer endpoint bounds; mutable vehicles have separate visual driver and fallbacks",
+      "positionContract": "Sound uses canonical source placement for eligible ordinary endpoints and mesh matrix for cache identity/fallback. Vehicle driver changes root pose and blends animation.",
+      "constraintForAnyProspectiveChange": "Do not repurpose audio bounds/display geometry or change prior/current endpoint timing. Exclude current vehicle owners and keep no-motion/invalid/generic fallback behavior; absence of a vehicle runtime is an explicit existing generic-view fallback.",
+      "source": [
+        {
+          "path": "src/proxy-sound.js",
+          "line": 26,
+          "match": "const matrix=actor.mesh.matrixWorld.elements"
+        },
+        {
+          "path": "src/vehicle-visuals.js",
+          "line": 40,
+          "match": "actor.mesh.position.set("
+        },
+        {
+          "path": "src/scene-events.js",
+          "line": 386,
+          "match": "if(!(actor.flags&0x2000)||!this.scene.vehicles)"
+        }
+      ]
+    },
+    {
+      "consumer": "Full-color, texture and aspect adaptations",
+      "currentEligibility": "Existing renderer and material policy",
+      "positionContract": "Raw encoded texture filtering, keyed coverage/fade, byte diffuse modulation and full-color sRGB output remain. Camera projection retains native4:3 focal scales and expands framing for wide/portrait views.",
+      "constraintForAnyProspectiveChange": "Keep projectionMatrix, viewport/UI aspect, color hooks and texture alpha policy. Do not introduce original16-bit framebuffer quantization, fixed640x480 projection or a new projected494f00/GPU parity claim.",
+      "source": [
+        {
+          "path": "src/native-texture.js",
+          "line": 7,
+          "match": "texture.colorSpace=NoColorSpace"
+        },
+        {
+          "path": "src/native-keyed-texture.js",
+          "line": 44,
+          "match": "export function applyNativeKeyedTexture"
+        },
+        {
+          "path": "src/model-lighting.js",
+          "line": 33,
+          "match": "export function applyNativeColorModulation"
+        },
+        {
+          "path": "src/projection.js",
+          "line": 14,
+          "match": "export function adaptedProjection"
+        },
+        {
+          "path": "src/main.js",
+          "line": 1091,
+          "match": "renderer.outputColorSpace = THREE.SRGBColorSpace"
+        },
+        {
+          "path": "docs/intentional-differences.md",
+          "line": 13,
+          "match": "browser renderer must not reproduce"
+        }
+      ]
+    }
+  ],
+  "lifecycleConstraints": [
+    "Update any prospective draw-only cache after logical proxy pose selection and before primary/repeated draw binding; retain quarter/reverse/paused selection and captured state semantics. Do not advance simulation, query or audio clocks from rendering.",
+    "Treat runtime activation/deformation/visibility/vehicle changes and reset/restore as eligibility changes. Ineligible or invalid input must fall back rather than retain stale enabled data.",
+    "A new attribute can be shared across command views while local position remains unchanged; its copied presence in toNonIndexed/reflection clones is not proof of eligible ownership.",
+    "Retain source owner matrix for simulation and determinant/cull policy. Any world-space draw branch must avoid owner multiplication exactly once while keeping all secondary consumers explicitly on their existing path.",
+    "Material hook composition must survive clone/copy, primary/repeated views, fog/additive preparation and shader-program caching; preserve mvPosition and inherited alpha/texture/color semantics.",
+    "Eligibility must be per actual submitted draw, for example a positive draw registry plus per-draw uniform or an equivalent isolated material/geometry mechanism. A material-wide define or flag alone cannot distinguish the normal proxy from an explosion clone sharing the source material. Do not prescribe an implementation without the parent proposal; this is an ownership requirement."
+  ],
+  "unverified": [
+    "No camera/projection494f00 execution or GPU transform-feedback measurement was performed here.",
+    "No live rendering, gameplay consequence, whole-image parity or all-pose coverage is claimed.",
+    "No proposed canonical-world display adapter was implemented or validated; this inventory lists constraints only."
+  ],
+  "files": [
+    {
+      "role": "scene",
+      "path": "src/scene.js",
+      "bytes": 36702,
+      "sha256": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f"
+    },
+    {
+      "role": "events",
+      "path": "src/scene-events.js",
+      "bytes": 35528,
+      "sha256": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829"
+    },
+    {
+      "role": "animation",
+      "path": "src/animation.js",
+      "bytes": 8025,
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+    },
+    {
+      "role": "selector",
+      "path": "src/proxy-animation.js",
+      "bytes": 737,
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d"
+    },
+    {
+      "role": "placement",
+      "path": "src/proxy-transform.js",
+      "bytes": 632,
+      "sha256": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843"
+    },
+    {
+      "role": "draw",
+      "path": "src/model-draw.js",
+      "bytes": 8970,
+      "sha256": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f"
+    },
+    {
+      "role": "passes",
+      "path": "src/world-rendering.js",
+      "bytes": 3509,
+      "sha256": "1f4417c34f620de622acbdb0ff098268894885e50aa1251783dd634fd633fcf0"
+    },
+    {
+      "role": "order",
+      "path": "src/world-render-order.js",
+      "bytes": 6772,
+      "sha256": "50b813cfc32a6743db063a8f6118253617d078ea721cbb0e14a8b4a8b910d9ff"
+    },
+    {
+      "role": "renderPasses",
+      "path": "src/render-passes.js",
+      "bytes": 1444,
+      "sha256": "fb063cf8deea45cd5c436a5f96401ba0e8dff8f50b65b62607e52fccbc55f514"
+    },
+    {
+      "role": "color",
+      "path": "src/model-lighting.js",
+      "bytes": 6717,
+      "sha256": "29f2a29bf2ea79b4f73ee5a152df0b0aba2e2d5129b808e932fc7812ceaf1377"
+    },
+    {
+      "role": "texture",
+      "path": "src/native-texture.js",
+      "bytes": 1182,
+      "sha256": "20abc22f193ca42965100301668ab686433f3cd63b483f1153a7471b7c40ba0c"
+    },
+    {
+      "role": "keyed",
+      "path": "src/native-keyed-texture.js",
+      "bytes": 3008,
+      "sha256": "68617c3709e4d76c45fd6633d57af7c8391c3476aba1bd96f9269760756331e0"
+    },
+    {
+      "role": "fog",
+      "path": "src/native-fog.js",
+      "bytes": 3393,
+      "sha256": "bb85bf610605194d557d21620421113e3375381cfb4511db8b2cd0dc0997973f"
+    },
+    {
+      "role": "additive",
+      "path": "src/native-additive.js",
+      "bytes": 6067,
+      "sha256": "5d4d3e8b8a2a9eca10b092c9536a3082af5226248a85dd425d796615c7f5833a"
+    },
+    {
+      "role": "lights",
+      "path": "src/dynamic-lights.js",
+      "bytes": 6107,
+      "sha256": "a634da3b61eefcd05b70998d42b67f61feadb61b874f50b647e83dd04ce7ef50"
+    },
+    {
+      "role": "environmentUV",
+      "path": "src/environment-uv.js",
+      "bytes": 4874,
+      "sha256": "cf37083af739fe42b59c2d2eb4f59df0f470f9ee1c24b98894773152fe33bf98"
+    },
+    {
+      "role": "shadow",
+      "path": "src/character-shadow-visuals.js",
+      "bytes": 7016,
+      "sha256": "8d2bd1bbec748a342b04d8445bc4df94d8327ac96cbecc8c6384b0721064c023"
+    },
+    {
+      "role": "reflectionOwners",
+      "path": "src/scene-reflections.js",
+      "bytes": 5255,
+      "sha256": "a85f3e3b02f3d112fabae1b6903ec73877669714feebe88d024b4a1b0f91874e"
+    },
+    {
+      "role": "reflectionViews",
+      "path": "src/reflection-visuals.js",
+      "bytes": 9679,
+      "sha256": "3cad4780512f94701f6998e0c3b0aa019c3fa20cade71397e198911c5ebf09f2"
+    },
+    {
+      "role": "explosion",
+      "path": "src/object-explosion.js",
+      "bytes": 6404,
+      "sha256": "b2219197a7d3aa0b00a5df9eee22615f605fce9374771cb4581830d91aaaccb9"
+    },
+    {
+      "role": "objectState",
+      "path": "src/object-state.js",
+      "bytes": 7997,
+      "sha256": "d204c4f626fe2c5cdbf856cd5e0d0dd8f40bb770baae7ed28d7749e4c901303b"
+    },
+    {
+      "role": "proceduralAdmission",
+      "path": "src/procedural-activation.js",
+      "bytes": 1909,
+      "sha256": "8240af63bb03b8f63c7451d4cab36761009341d4a4a7c1b14f99521f9f1b63c6"
+    },
+    {
+      "role": "explosionParticles",
+      "path": "src/explosion-particle-visuals.js",
+      "bytes": 5085,
+      "sha256": "68f2f2455c01fef4163ba9b3086131fd134b59d0417aba2a85f7518eb0dc995f"
+    },
+    {
+      "role": "collision",
+      "path": "src/proxy-collision.js",
+      "bytes": 4216,
+      "sha256": "8a3a5515afa44dbe116e0519ad363eed9a2f505291ed92379e6ca46a10755009"
+    },
+    {
+      "role": "worldPose",
+      "path": "src/proxy-world-pose.js",
+      "bytes": 3081,
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+    },
+    {
+      "role": "support",
+      "path": "src/game/player-support.js",
+      "bytes": 5990,
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc"
+    },
+    {
+      "role": "queryBounds",
+      "path": "src/proxy-query-bounds.js",
+      "bytes": 3349,
+      "sha256": "4dd9d4f9b2fd62c24ccd205f8c216acca0b0365d379795f971aa177d1bfa9a78"
+    },
+    {
+      "role": "sound",
+      "path": "src/proxy-sound.js",
+      "bytes": 4634,
+      "sha256": "48aa8c17d447882e7a05e5e2c4e2387af1ef9e53b53c53b01588d853e82a040c"
+    },
+    {
+      "role": "vehicle",
+      "path": "src/vehicle-visuals.js",
+      "bytes": 3398,
+      "sha256": "01a6294e758805b4041e762de91eb28f7a944b72f5f82a48d1a6b8d7a7b1650e"
+    },
+    {
+      "role": "projection",
+      "path": "src/projection.js",
+      "bytes": 1722,
+      "sha256": "c1bda56597b99fdee367956fa476eb2ffa80bb25271d9806c719b2f658e3afb8"
+    },
+    {
+      "role": "main",
+      "path": "src/main.js",
+      "bytes": 86338,
+      "sha256": "f60e9f0f541d7fb66df15c51a40aedfcee386487d53aebff749a7383f8848fa3"
+    },
+    {
+      "role": "settings",
+      "path": "src/platform/settings.js",
+      "bytes": 2961,
+      "sha256": "6697f8be8ef493c9283087bfdcb21ca65bd84d993dcd134c19d0c8c64e2676e1"
+    },
+    {
+      "role": "adaptations",
+      "path": "docs/intentional-differences.md",
+      "bytes": 18952,
+      "sha256": "9779dc1ae43b3ea5c1a4822e368917725ccab60c0d7c9ca3ad61e6b4cd9fe1d1"
+    },
+    {
+      "role": "prompt",
+      "path": "kao-port-prompt.txt",
+      "bytes": 17350,
+      "sha256": "7293cbb3f55735821a5b458059a5879ca3d5b66f96a1f816e7f2c6348ef3c01f"
+    },
+    {
+      "role": "threeBasic",
+      "path": "node_modules/three/src/renderers/shaders/ShaderLib/meshbasic.glsl.js",
+      "bytes": 2720,
+      "sha256": "da0944dc1e73d0d77a5cde9b93f7d1bdc5c1e825e28e8c582ab1f06692992495"
+    },
+    {
+      "role": "threeProject",
+      "path": "node_modules/three/src/renderers/shaders/ShaderChunk/project_vertex.glsl.js",
+      "bytes": 312,
+      "sha256": "74632caa5cc4a9812b1bb423aac7574748e648613c18898c6bf57d26b85600d3"
+    },
+    {
+      "role": "threeWorld",
+      "path": "node_modules/three/src/renderers/shaders/ShaderChunk/worldpos_vertex.glsl.js",
+      "bytes": 439,
+      "sha256": "d291ca05988f57312c060b33fa271472b3756b6a6b737934f5a04f882bf4f17f"
+    },
+    {
+      "role": "nativeOwnerC",
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9f30.c",
+      "bytes": 5985,
+      "sha256": "63c799f37a0fe042f71cfd12da0516731b249107a31580eb894b1e868b323c10"
+    },
+    {
+      "role": "nativeOneOwnerC",
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004aa480.c",
+      "bytes": 5049,
+      "sha256": "bb63571657e9991880ca9ac8598dbb1d5d2bf6ea905f1a2623c8f9c785d279ab"
+    },
+    {
+      "role": "nativeOwnerAssembly",
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a9f30.asm",
+      "bytes": 9915,
+      "sha256": "e71b9af57fe4f0cf1fe01425652d4e530bdcb7fe51bcc50c3f57d0e059a53f4e"
+    },
+    {
+      "role": "nativeOneOwnerAssembly",
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004aa480.asm",
+      "bytes": 9341,
+      "sha256": "a9522e0bb37dd2c8a322bf754635a72cbc88d6e37885e4174a5ab58c1b443034"
+    },
+    {
+      "role": "routeCallerReview",
+      "path": "evidence/native/proxy-display-consumer-source-review-20261026.json",
+      "bytes": 12647,
+      "sha256": "4abeb09514a2371c24f58077655d3e6904d7fa901cf2e21079e506dd226dcdef"
+    },
+    {
+      "role": "routeDiagnostic",
+      "path": "evidence/native/proxy-display-producer-comparison-20261026.json",
+      "bytes": 75815,
+      "sha256": "b751c1f363f2380a1b6d223753f2ca0ddf2d665e14f68e9556d1726430501b24"
+    }
+  ]
+}

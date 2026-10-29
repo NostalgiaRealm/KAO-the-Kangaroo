@@ -1,0 +1,5 @@
+; module=installed-kaodll32.dll sha256=cc8d12584de4fbb28bb07cb264c0bfa91012a56df7362343275c04e6bcceba0e
+; 1000b080 FUN_1000b080
+1000b080	57	PUSH EDI
+1000b081	8b7c2408	MOV EDI,dword ptr [ESP + 0x8]
+1000b085	eb62	JMP 0x1000b0e9

@@ -1,0 +1,40 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "source": [
+    "00477a10 case18",
+    "004813d0 initialization",
+    "00481850 update",
+    "00466840 yaw rotation",
+    "00492d00 textures",
+    "rdx6f10005760 state5"
+  ],
+  "simulation": "Ten-particle capacity, initially two, counter>3 emission; shared native RNG. Mutable emitter position and Param4 retain original movement-distance color selection and stationary reset. PC24 motion, age/lifetime reset, size, RGBA and yaw vectors are retained.",
+  "textures": {
+    "0": "particle/smoke1.bmp mode0 additive",
+    "1": "particle/snowbord.tga mode2 additive",
+    "2": "particle/smoke.bmp mode3 white RGB/luminance alpha, SRCALPHA+INVSRCALPHA, native fog enabled"
+  },
+  "runtimeSceneRecords": [
+    {
+      "scene": "level.05",
+      "name": "smoke_denis",
+      "active": false,
+      "param1": 15658734,
+      "status": "Preserved inactive. Undefined source texture mode raises explicit error if activated; no fabricated replacement."
+    }
+  ],
+  "dynamicProducerAudit": {
+    "dispatcher": "004764e0 (thunk00401d6b), distinct from generic00477a10",
+    "material9": "0045f4b0 uses005660b0 separate handle. If health before damage >=difficulty threshold15/20/25, applies damage then creates18 if handle missing; descriptor00578e90 hasParam1=2,Param2=20,ColorFFFFFFFF. Below threshold damages then removes. A valid floor with other material removes.",
+    "movement": "0046a7b0 uses004daae4 shared handle. MovementMode0\u21923 creates18 using00578e28 withParam1=0,Param2=20,ColorFFFFFFFF;0\u21921 creates42. Leaving1/3\u21920 or health<1 removes.",
+    "manual": "0046d4b0 shares004daae4. Disable removes; enable with no handle uses42 for smoke0,otherwise18. Only established caller004353d0 requests enable/disable withsmoke0, henceclass42.",
+    "descriptorCoordinates": "Both source descriptors beginzeroedBSS. Class18 initializes directly from currentplayer and stores mutable previousposition; do not initialize tohero to hide first distance.",
+    "auditCorrection": "Initial477a10-only scan missed alternate4764e0. The previous no-producer inference is superseded by these direct original source call sites."
+  },
+  "scheduling": "Simulation phase, no fast/always/render/whileSuspended flags; current player required at spawn and each update, not constructor. Shared scheduler and RNG snapshots supplied by SceneEvents.",
+  "validation": "Seven isolated original x86 runs with measured runtime FPCW007f and original sine initialization027f. Nine focused tests include source cases, RNG/discrete fields, moving/stationary/reset behavior, scheduler/checkpoint replay, texture modes, reflected billboard geometry and cleanup. Prepared texture added with original raw image and source hashes preserved.",
+  "limits": [
+    "Float comparisons allow2e-5 absolute or2e-7 relative error; discrete fields and RNG are exact.",
+    "No full-scene pixel parity claim. Dynamic producer audit is bounded to resolved direct calls and exported static code."
+  ]
+}

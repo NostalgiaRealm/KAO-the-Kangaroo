@@ -1,0 +1,52 @@
+--- evidence/native/pd027-before/src/game/death-angel.js
++++ src/game/death-angel.js
+@@ -8,12 +8,17 @@
+ export function nativeDeathRootSample(source,sourceFrame,target,targetFrame,weight){
+  const a=sample(source,sourceFrame),b=sample(target,targetFrame),raw=a.map((v,k)=>f(f(f(b[k]-v)*f(weight))+v));return [-raw[0],raw[2],-raw[1]];
+ }
++/**4695f0 tests this raw integer fade before applying hurt opacity. */
++export function nativePlayerBodyFade({deathTicks=0,deathFrames=41}={}){
++ const limit=(deathFrames*12-12)>>>0;
++ return !deathTicks?255:deathTicks<limit?Math.trunc(((limit*255-deathTicks*255)>>>0)/limit):0;
++}
+ /**4695f0: hurt opacity has a70% middle plateau. Both ends ramp over one
+  * NoHurtTime interval; the complete immunity interval is four times as long. */
+ export function nativePlayerOpacity({tick=0,lastDamageTick=-248,noHurtTime=62,deathTicks=0,deathFrames=41,deathMode=0,active=false}){
+  const elapsed=(tick-lastDamageTick)>>>0,duration=(noHurtTime*4)>>>0,quarter=duration>>>2;let hurt=1;
+  if(elapsed<=duration){let ratio=1;if(quarter&&elapsed<quarter)ratio=f(elapsed/quarter);else if(quarter&&duration-quarter<elapsed)ratio=f((duration-elapsed)/quarter);hurt=f(1-f(ratio*.3));}
+- const limit=(deathFrames*12-12)>>>0,body=!deathTicks?255:deathTicks<limit?Math.trunc(((limit*255-deathTicks*255)>>>0)/limit):0;
++ const body=nativePlayerBodyFade({deathTicks,deathFrames});
+  return {heroAlpha:deathMode?0:Math.trunc(f((body&255)*hurt))&255,angelAlpha:!active?0:deathMode===2?128:Math.trunc(f(Math.min(deathTicks,128)*hurt))&255,hurt};
+ }
+ function move(position,root,yaw,scale,coordinateZ){const q=(yaw&65535)>>>3,s=sine(q),c=sine(q+2048),[x,y,z]=root,raw=point(position);raw[2]=f(raw[2]*coordinateZ);
+--- evidence/native/pd027-before/src/game/player.js
++++ src/game/player.js
+@@ -8,7 +8,7 @@
+ import {NativePlayerSupport} from './player-support.js';
+ import {applyPlayerCollisionState} from './player-collision-state.js';
+ import {applyIceBodyRoot,clearIceInertia} from './player-ice.js';
+-import {nativeDeathRootSample} from './death-angel.js';
++import {nativeDeathRootSample,nativePlayerBodyFade} from './death-angel.js';
+ import {createPlayerInputState,resetPlayerInputState,playerStationary,advancePlayerFloorInput,samplePlayerInputState} from './player-input-state.js';
+ import {advanceDirectionDelay} from './player-direction-delay.js';
+ import {nativePlayerControlCache} from './player-control-cache.js';
+@@ -157,12 +157,16 @@
+     return {source:state.sourceAnimation,sourceFrame:state.sourceFrame+offset,target:state.animation,targetFrame:state.targetFrame+offset,
+       blend:state.blendFrames?Math.min(1,(state.blendProgress+quarter)/state.blendFrames):quarter};
+   }
+-  /**4695f0 copies visible body keys/pose, while phase and opacity update even
+-   * for an invisible body. Keep only this small presentation record: it never
++  /**4695f0 copies body keys/pose while its raw death fade is positive, before
++   * hurt opacity is applied. Phase and opacity update even for a hidden body.
++   * Keep only this small presentation record: it never
+    * feeds physics, animation selection or native world archives. */
+   snapshotDraw() {
+     const deathAngel=this.deathAngel?.visualState;
+-    const body=!this.completedDraw||(deathAngel?.heroAlpha??255)>0?{
++    const publishBody=!this.completedDraw||(!this.deathMode&&(!this.deathTicks||nativePlayerBodyFade({
++      deathTicks:this.deathTicks,deathFrames:this.deathAngel?.deathFrames??this.motions.get(String(this.config.DeathAni).toLowerCase()).frameCount,
++    })>0));
++    const body=publishBody?{
+       position:copy(this.position),yawUnits:this.yawUnits,pitchUnits:this.pitchUnits||0,rollUnits:this.rollUnits||0,
+       sourceAnimation:this.sourceAnimation,animation:this.animation,sourceFrame:this.sourceFrame,targetFrame:this.targetFrame,
+       blendFrames:this.blendFrames,blendProgress:this.blendProgress,

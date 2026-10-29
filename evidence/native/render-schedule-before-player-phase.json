@@ -1,0 +1,6512 @@
+{
+  "scope": "Controlled scheduling of implemented player, camera, pickups, powers, damage immunity, events, checkpoint/death restore, original death angel/body root motion/opacity/camera and hero/angel sound scheduling; synthetic AI/combat/anvil/boss/shadow-cache fixture; and beam contact/jitter/mode1 drain plus cork flight/player/wall/expiry fixture. Fixed ground/wall adapters, explicit attack windows, injected boss vulnerability and health reset; not additional native parity, complete-game, rendered-effect or real-display validation.",
+  "simulatedSeconds": 16,
+  "nativeTicksPerSecond": 125,
+  "expectedSamples": 2000,
+  "tolerance": "Bit-identical state and event hashes across schedules",
+  "results": [
+    {
+      "renderSchedule": 125,
+      "ticks": 2000,
+      "samples": 2000,
+      "trajectorySHA256": "c84ac92f59b0c7dcf7dc41cd6225981af73a3c057f76757e3cd20c51db6b2723",
+      "eventsSHA256": "0ff3ca9425530ab8151324d294559b1a94d9511e60971a9224be65fac0d1cb45",
+      "events": [
+        {
+          "type": "pickup",
+          "item": 0,
+          "sourceType": 0,
+          "effectType": 0,
+          "name": "coin",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 1,
+          "sourceType": 5,
+          "effectType": 5,
+          "name": "glove",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 2,
+          "sourceType": 7,
+          "effectType": 7,
+          "name": "freeze",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 3,
+          "sourceType": 9,
+          "effectType": 9,
+          "name": "speed7",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "stop",
+          "tick": 12,
+          "elapsed": 12
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 92,
+          "elapsed": 92
+        },
+        {
+          "type": "animation",
+          "name": "jmp1",
+          "previous": "stop",
+          "tick": 112,
+          "elapsed": 112
+        },
+        {
+          "type": "animation",
+          "name": "jmp2",
+          "previous": "jmp1",
+          "tick": 116,
+          "elapsed": 116
+        },
+        {
+          "type": "animation",
+          "name": "jmp3",
+          "previous": "jmp2",
+          "tick": 152,
+          "elapsed": 152
+        },
+        {
+          "type": "animation",
+          "name": "jmp4",
+          "previous": "jmp3",
+          "tick": 164,
+          "elapsed": 164
+        },
+        {
+          "type": "land",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "jmp4",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 240,
+          "elapsed": 240
+        },
+        {
+          "type": "checkpoint-placed",
+          "tick": 280,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 120,
+            "z": -176.88221740722656
+          },
+          "elapsed": 280
+        },
+        {
+          "type": "checkpoint-request",
+          "tick": 280,
+          "elapsed": 280
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "fire1m",
+          "previous": "stop",
+          "tick": 320,
+          "elapsed": 320
+        },
+        {
+          "type": "attack-window",
+          "attack": "punch",
+          "tick": 328,
+          "frame": 1,
+          "elapsed": 328
+        },
+        {
+          "type": "land",
+          "tick": 349,
+          "elapsed": 349
+        },
+        {
+          "type": "animation",
+          "name": "fire1e",
+          "previous": "fire1m",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fire1e",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "damage",
+          "elapsed": 400,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "fallback",
+          "previous": "stop",
+          "tick": 400,
+          "elapsed": 400
+        },
+        {
+          "type": "damage",
+          "elapsed": 420,
+          "accepted": false
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fallback",
+          "tick": 564,
+          "elapsed": 564
+        },
+        {
+          "type": "camera-home",
+          "tick": 600,
+          "elapsed": 600
+        },
+        {
+          "type": "damage",
+          "elapsed": 650,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "falldie",
+          "previous": "stop",
+          "tick": 652,
+          "elapsed": 652
+        },
+        {
+          "type": "death-fade",
+          "color": 4294967295,
+          "milliseconds": 500,
+          "elapsed": 1000
+        },
+        {
+          "type": "respawn",
+          "sceneId": "level.01",
+          "tick": 281,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 0,
+            "z": -176.88221740722656
+          },
+          "checkpoint": true,
+          "elapsed": 1150
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "enter",
+          "tick": 400,
+          "elapsed": 1270
+        }
+      ],
+      "audioSHA256": "538e5836ffe114f07a22a187b5e07ed7238fa55b972cb25da2eae52ae903396c",
+      "angelStates": [
+        "alive",
+        "body",
+        "active"
+      ],
+      "angelSounds": [
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            -0.7844878435134888,
+            -126.95783233642578
+          ],
+          "tick": 836,
+          "elapsed": 836
+        },
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            1.068390130996704,
+            -126.95783233642578
+          ],
+          "tick": 876,
+          "elapsed": 876
+        }
+      ],
+      "maximumY": 156.97496032714844,
+      "final": [
+        1999,
+        1130,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        7840,
+        "stop",
+        26,
+        27,
+        100,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        {
+          "active": false,
+          "frame": 83,
+          "position": {
+            "x": 20.911479949951172,
+            "y": 80.88452911376953,
+            "z": -126.95783233642578
+          },
+          "angles": [
+            0,
+            7840,
+            0
+          ],
+          "quarter": 1,
+          "lastTick": 1129,
+          "presentation": {
+            "heroAlpha": 255,
+            "angelAlpha": 0,
+            "hurt": 1
+          },
+          "mode": 0
+        },
+        116.2796401977539,
+        250.00018310546875,
+        -24.92514419555664,
+        60079,
+        24928,
+        0
+      ],
+      "systems": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "06ff4e089bb421d0dab654cca14fae9bccea703cbd03201a2c614b351924b6b9",
+        "eventsSHA256": "95509859e535ce7e0e61c8863d073b6e09076870a5c8d504ff408105a9190d67",
+        "events": [
+          {
+            "tick": 0,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 183,
+            "type": "anvil-impact",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "world-melee"
+          },
+          {
+            "tick": 200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "enemy-hit",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 350,
+            "type": "glove-launch",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "enemy-hit",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "glove-end",
+            "actor": null,
+            "reason": "hit",
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 1,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "enemy-contact",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": true
+          },
+          {
+            "tick": 970,
+            "type": "boss-vulnerable",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 2,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 3,
+            "applied": null
+          },
+          {
+            "tick": 1396,
+            "type": "boss-celebrate",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1592,
+            "type": "exit-callback"
+          },
+          {
+            "tick": 1592,
+            "type": "boss-exit",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1625,
+            "type": "enemy-respawn",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1783,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1952,
+            "type": "anvil-player-hit",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          }
+        ],
+        "patrolStates": [
+          1,
+          2,
+          4
+        ],
+        "shadowProbes": 43,
+        "bossHits": 3,
+        "bossExited": true,
+        "pending": []
+      },
+      "hazards": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "2919c38c0f7cb4e512d9d78e0026c11ccf1e5200568cb9cc3d690b2dd15eca9a",
+        "eventsSHA256": "2ec8a55c2bafd014af4930284787fcc715d366091390b894f5dd37310ffdb54b",
+        "events": [
+          {
+            "tick": 3,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 263,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 423,
+            "type": "electricity-drain",
+            "health": 59,
+            "applied": null
+          },
+          {
+            "tick": 427,
+            "type": "electricity-drain",
+            "health": 58,
+            "applied": null
+          },
+          {
+            "tick": 431,
+            "type": "electricity-drain",
+            "health": 57,
+            "applied": null
+          },
+          {
+            "tick": 435,
+            "type": "electricity-drain",
+            "health": 56,
+            "applied": null
+          },
+          {
+            "tick": 439,
+            "type": "electricity-drain",
+            "health": 55,
+            "applied": null
+          },
+          {
+            "tick": 443,
+            "type": "electricity-drain",
+            "health": 54,
+            "applied": null
+          },
+          {
+            "tick": 447,
+            "type": "electricity-drain",
+            "health": 53,
+            "applied": null
+          },
+          {
+            "tick": 451,
+            "type": "electricity-drain",
+            "health": 52,
+            "applied": null
+          },
+          {
+            "tick": 455,
+            "type": "electricity-drain",
+            "health": 51,
+            "applied": null
+          },
+          {
+            "tick": 459,
+            "type": "electricity-drain",
+            "health": 50,
+            "applied": null
+          },
+          {
+            "tick": 463,
+            "type": "electricity-drain",
+            "health": 49,
+            "applied": null
+          },
+          {
+            "tick": 467,
+            "type": "electricity-drain",
+            "health": 48,
+            "applied": null
+          },
+          {
+            "tick": 471,
+            "type": "electricity-drain",
+            "health": 47,
+            "applied": null
+          },
+          {
+            "tick": 475,
+            "type": "electricity-drain",
+            "health": 46,
+            "applied": null
+          },
+          {
+            "tick": 479,
+            "type": "electricity-drain",
+            "health": 45,
+            "applied": null
+          },
+          {
+            "tick": 483,
+            "type": "electricity-drain",
+            "health": 44,
+            "applied": null
+          },
+          {
+            "tick": 487,
+            "type": "electricity-drain",
+            "health": 43,
+            "applied": null
+          },
+          {
+            "tick": 491,
+            "type": "electricity-drain",
+            "health": 42,
+            "applied": null
+          },
+          {
+            "tick": 495,
+            "type": "electricity-drain",
+            "health": 41,
+            "applied": null
+          },
+          {
+            "tick": 499,
+            "type": "electricity-drain",
+            "health": 40,
+            "applied": null
+          },
+          {
+            "tick": 503,
+            "type": "electricity-drain",
+            "health": 39,
+            "applied": null
+          },
+          {
+            "tick": 507,
+            "type": "electricity-drain",
+            "health": 38,
+            "applied": null
+          },
+          {
+            "tick": 511,
+            "type": "electricity-drain",
+            "health": 37,
+            "applied": null
+          },
+          {
+            "tick": 515,
+            "type": "electricity-drain",
+            "health": 36,
+            "applied": null
+          },
+          {
+            "tick": 519,
+            "type": "electricity-drain",
+            "health": 35,
+            "applied": null
+          },
+          {
+            "tick": 523,
+            "type": "electricity-drain",
+            "health": 34,
+            "applied": null
+          },
+          {
+            "tick": 527,
+            "type": "electricity-drain",
+            "health": 33,
+            "applied": null
+          },
+          {
+            "tick": 531,
+            "type": "electricity-drain",
+            "health": 32,
+            "applied": null
+          },
+          {
+            "tick": 535,
+            "type": "electricity-drain",
+            "health": 31,
+            "applied": null
+          },
+          {
+            "tick": 539,
+            "type": "electricity-drain",
+            "health": 30,
+            "applied": null
+          },
+          {
+            "tick": 543,
+            "type": "electricity-drain",
+            "health": 29,
+            "applied": null
+          },
+          {
+            "tick": 547,
+            "type": "electricity-drain",
+            "health": 28,
+            "applied": null
+          },
+          {
+            "tick": 551,
+            "type": "electricity-drain",
+            "health": 27,
+            "applied": null
+          },
+          {
+            "tick": 555,
+            "type": "electricity-drain",
+            "health": 26,
+            "applied": null
+          },
+          {
+            "tick": 559,
+            "type": "electricity-drain",
+            "health": 25,
+            "applied": null
+          },
+          {
+            "tick": 563,
+            "type": "electricity-drain",
+            "health": 24,
+            "applied": null
+          },
+          {
+            "tick": 567,
+            "type": "electricity-drain",
+            "health": 23,
+            "applied": null
+          },
+          {
+            "tick": 571,
+            "type": "electricity-drain",
+            "health": 22,
+            "applied": null
+          },
+          {
+            "tick": 575,
+            "type": "electricity-drain",
+            "health": 21,
+            "applied": null
+          },
+          {
+            "tick": 579,
+            "type": "electricity-drain",
+            "health": 20,
+            "applied": null
+          },
+          {
+            "tick": 583,
+            "type": "electricity-drain",
+            "health": 19,
+            "applied": null
+          },
+          {
+            "tick": 587,
+            "type": "electricity-drain",
+            "health": 18,
+            "applied": null
+          },
+          {
+            "tick": 591,
+            "type": "electricity-drain",
+            "health": 17,
+            "applied": null
+          },
+          {
+            "tick": 595,
+            "type": "electricity-drain",
+            "health": 16,
+            "applied": null
+          },
+          {
+            "tick": 599,
+            "type": "electricity-drain",
+            "health": 15,
+            "applied": null
+          },
+          {
+            "tick": 603,
+            "type": "electricity-drain",
+            "health": 14,
+            "applied": null
+          },
+          {
+            "tick": 607,
+            "type": "electricity-drain",
+            "health": 13,
+            "applied": null
+          },
+          {
+            "tick": 611,
+            "type": "electricity-drain",
+            "health": 12,
+            "applied": null
+          },
+          {
+            "tick": 615,
+            "type": "electricity-drain",
+            "health": 11,
+            "applied": null
+          },
+          {
+            "tick": 619,
+            "type": "electricity-drain",
+            "health": 10,
+            "applied": null
+          },
+          {
+            "tick": 623,
+            "type": "electricity-drain",
+            "health": 9,
+            "applied": null
+          },
+          {
+            "tick": 627,
+            "type": "electricity-drain",
+            "health": 8,
+            "applied": null
+          },
+          {
+            "tick": 631,
+            "type": "electricity-drain",
+            "health": 7,
+            "applied": null
+          },
+          {
+            "tick": 635,
+            "type": "electricity-drain",
+            "health": 6,
+            "applied": null
+          },
+          {
+            "tick": 639,
+            "type": "electricity-drain",
+            "health": 5,
+            "applied": null
+          },
+          {
+            "tick": 643,
+            "type": "electricity-drain",
+            "health": 4,
+            "applied": null
+          },
+          {
+            "tick": 647,
+            "type": "electricity-drain",
+            "health": 3,
+            "applied": null
+          },
+          {
+            "tick": 651,
+            "type": "electricity-drain",
+            "health": 2,
+            "applied": null
+          },
+          {
+            "tick": 655,
+            "type": "electricity-drain",
+            "health": 1,
+            "applied": null
+          },
+          {
+            "tick": 659,
+            "type": "electricity-drain",
+            "health": 0,
+            "applied": null
+          },
+          {
+            "tick": 720,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 740,
+            "type": "cork-player-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 820,
+            "type": "cork-wall-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 900,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          }
+        ],
+        "finalHealth": 80,
+        "remainingProjectiles": 0,
+        "remainingBeams": 1,
+        "pending": []
+      }
+    },
+    {
+      "renderSchedule": 30,
+      "ticks": 2000,
+      "samples": 2000,
+      "trajectorySHA256": "c84ac92f59b0c7dcf7dc41cd6225981af73a3c057f76757e3cd20c51db6b2723",
+      "eventsSHA256": "0ff3ca9425530ab8151324d294559b1a94d9511e60971a9224be65fac0d1cb45",
+      "events": [
+        {
+          "type": "pickup",
+          "item": 0,
+          "sourceType": 0,
+          "effectType": 0,
+          "name": "coin",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 1,
+          "sourceType": 5,
+          "effectType": 5,
+          "name": "glove",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 2,
+          "sourceType": 7,
+          "effectType": 7,
+          "name": "freeze",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 3,
+          "sourceType": 9,
+          "effectType": 9,
+          "name": "speed7",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "stop",
+          "tick": 12,
+          "elapsed": 12
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 92,
+          "elapsed": 92
+        },
+        {
+          "type": "animation",
+          "name": "jmp1",
+          "previous": "stop",
+          "tick": 112,
+          "elapsed": 112
+        },
+        {
+          "type": "animation",
+          "name": "jmp2",
+          "previous": "jmp1",
+          "tick": 116,
+          "elapsed": 116
+        },
+        {
+          "type": "animation",
+          "name": "jmp3",
+          "previous": "jmp2",
+          "tick": 152,
+          "elapsed": 152
+        },
+        {
+          "type": "animation",
+          "name": "jmp4",
+          "previous": "jmp3",
+          "tick": 164,
+          "elapsed": 164
+        },
+        {
+          "type": "land",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "jmp4",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 240,
+          "elapsed": 240
+        },
+        {
+          "type": "checkpoint-placed",
+          "tick": 280,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 120,
+            "z": -176.88221740722656
+          },
+          "elapsed": 280
+        },
+        {
+          "type": "checkpoint-request",
+          "tick": 280,
+          "elapsed": 280
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "fire1m",
+          "previous": "stop",
+          "tick": 320,
+          "elapsed": 320
+        },
+        {
+          "type": "attack-window",
+          "attack": "punch",
+          "tick": 328,
+          "frame": 1,
+          "elapsed": 328
+        },
+        {
+          "type": "land",
+          "tick": 349,
+          "elapsed": 349
+        },
+        {
+          "type": "animation",
+          "name": "fire1e",
+          "previous": "fire1m",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fire1e",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "damage",
+          "elapsed": 400,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "fallback",
+          "previous": "stop",
+          "tick": 400,
+          "elapsed": 400
+        },
+        {
+          "type": "damage",
+          "elapsed": 420,
+          "accepted": false
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fallback",
+          "tick": 564,
+          "elapsed": 564
+        },
+        {
+          "type": "camera-home",
+          "tick": 600,
+          "elapsed": 600
+        },
+        {
+          "type": "damage",
+          "elapsed": 650,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "falldie",
+          "previous": "stop",
+          "tick": 652,
+          "elapsed": 652
+        },
+        {
+          "type": "death-fade",
+          "color": 4294967295,
+          "milliseconds": 500,
+          "elapsed": 1000
+        },
+        {
+          "type": "respawn",
+          "sceneId": "level.01",
+          "tick": 281,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 0,
+            "z": -176.88221740722656
+          },
+          "checkpoint": true,
+          "elapsed": 1150
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "enter",
+          "tick": 400,
+          "elapsed": 1270
+        }
+      ],
+      "audioSHA256": "538e5836ffe114f07a22a187b5e07ed7238fa55b972cb25da2eae52ae903396c",
+      "angelStates": [
+        "alive",
+        "body",
+        "active"
+      ],
+      "angelSounds": [
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            -0.7844878435134888,
+            -126.95783233642578
+          ],
+          "tick": 836,
+          "elapsed": 836
+        },
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            1.068390130996704,
+            -126.95783233642578
+          ],
+          "tick": 876,
+          "elapsed": 876
+        }
+      ],
+      "maximumY": 156.97496032714844,
+      "final": [
+        1999,
+        1130,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        7840,
+        "stop",
+        26,
+        27,
+        100,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        {
+          "active": false,
+          "frame": 83,
+          "position": {
+            "x": 20.911479949951172,
+            "y": 80.88452911376953,
+            "z": -126.95783233642578
+          },
+          "angles": [
+            0,
+            7840,
+            0
+          ],
+          "quarter": 1,
+          "lastTick": 1129,
+          "presentation": {
+            "heroAlpha": 255,
+            "angelAlpha": 0,
+            "hurt": 1
+          },
+          "mode": 0
+        },
+        116.2796401977539,
+        250.00018310546875,
+        -24.92514419555664,
+        60079,
+        24928,
+        0
+      ],
+      "systems": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "06ff4e089bb421d0dab654cca14fae9bccea703cbd03201a2c614b351924b6b9",
+        "eventsSHA256": "95509859e535ce7e0e61c8863d073b6e09076870a5c8d504ff408105a9190d67",
+        "events": [
+          {
+            "tick": 0,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 183,
+            "type": "anvil-impact",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "world-melee"
+          },
+          {
+            "tick": 200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "enemy-hit",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 350,
+            "type": "glove-launch",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "enemy-hit",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "glove-end",
+            "actor": null,
+            "reason": "hit",
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 1,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "enemy-contact",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": true
+          },
+          {
+            "tick": 970,
+            "type": "boss-vulnerable",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 2,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 3,
+            "applied": null
+          },
+          {
+            "tick": 1396,
+            "type": "boss-celebrate",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1592,
+            "type": "exit-callback"
+          },
+          {
+            "tick": 1592,
+            "type": "boss-exit",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1625,
+            "type": "enemy-respawn",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1783,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1952,
+            "type": "anvil-player-hit",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          }
+        ],
+        "patrolStates": [
+          1,
+          2,
+          4
+        ],
+        "shadowProbes": 43,
+        "bossHits": 3,
+        "bossExited": true,
+        "pending": []
+      },
+      "hazards": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "2919c38c0f7cb4e512d9d78e0026c11ccf1e5200568cb9cc3d690b2dd15eca9a",
+        "eventsSHA256": "2ec8a55c2bafd014af4930284787fcc715d366091390b894f5dd37310ffdb54b",
+        "events": [
+          {
+            "tick": 3,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 263,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 423,
+            "type": "electricity-drain",
+            "health": 59,
+            "applied": null
+          },
+          {
+            "tick": 427,
+            "type": "electricity-drain",
+            "health": 58,
+            "applied": null
+          },
+          {
+            "tick": 431,
+            "type": "electricity-drain",
+            "health": 57,
+            "applied": null
+          },
+          {
+            "tick": 435,
+            "type": "electricity-drain",
+            "health": 56,
+            "applied": null
+          },
+          {
+            "tick": 439,
+            "type": "electricity-drain",
+            "health": 55,
+            "applied": null
+          },
+          {
+            "tick": 443,
+            "type": "electricity-drain",
+            "health": 54,
+            "applied": null
+          },
+          {
+            "tick": 447,
+            "type": "electricity-drain",
+            "health": 53,
+            "applied": null
+          },
+          {
+            "tick": 451,
+            "type": "electricity-drain",
+            "health": 52,
+            "applied": null
+          },
+          {
+            "tick": 455,
+            "type": "electricity-drain",
+            "health": 51,
+            "applied": null
+          },
+          {
+            "tick": 459,
+            "type": "electricity-drain",
+            "health": 50,
+            "applied": null
+          },
+          {
+            "tick": 463,
+            "type": "electricity-drain",
+            "health": 49,
+            "applied": null
+          },
+          {
+            "tick": 467,
+            "type": "electricity-drain",
+            "health": 48,
+            "applied": null
+          },
+          {
+            "tick": 471,
+            "type": "electricity-drain",
+            "health": 47,
+            "applied": null
+          },
+          {
+            "tick": 475,
+            "type": "electricity-drain",
+            "health": 46,
+            "applied": null
+          },
+          {
+            "tick": 479,
+            "type": "electricity-drain",
+            "health": 45,
+            "applied": null
+          },
+          {
+            "tick": 483,
+            "type": "electricity-drain",
+            "health": 44,
+            "applied": null
+          },
+          {
+            "tick": 487,
+            "type": "electricity-drain",
+            "health": 43,
+            "applied": null
+          },
+          {
+            "tick": 491,
+            "type": "electricity-drain",
+            "health": 42,
+            "applied": null
+          },
+          {
+            "tick": 495,
+            "type": "electricity-drain",
+            "health": 41,
+            "applied": null
+          },
+          {
+            "tick": 499,
+            "type": "electricity-drain",
+            "health": 40,
+            "applied": null
+          },
+          {
+            "tick": 503,
+            "type": "electricity-drain",
+            "health": 39,
+            "applied": null
+          },
+          {
+            "tick": 507,
+            "type": "electricity-drain",
+            "health": 38,
+            "applied": null
+          },
+          {
+            "tick": 511,
+            "type": "electricity-drain",
+            "health": 37,
+            "applied": null
+          },
+          {
+            "tick": 515,
+            "type": "electricity-drain",
+            "health": 36,
+            "applied": null
+          },
+          {
+            "tick": 519,
+            "type": "electricity-drain",
+            "health": 35,
+            "applied": null
+          },
+          {
+            "tick": 523,
+            "type": "electricity-drain",
+            "health": 34,
+            "applied": null
+          },
+          {
+            "tick": 527,
+            "type": "electricity-drain",
+            "health": 33,
+            "applied": null
+          },
+          {
+            "tick": 531,
+            "type": "electricity-drain",
+            "health": 32,
+            "applied": null
+          },
+          {
+            "tick": 535,
+            "type": "electricity-drain",
+            "health": 31,
+            "applied": null
+          },
+          {
+            "tick": 539,
+            "type": "electricity-drain",
+            "health": 30,
+            "applied": null
+          },
+          {
+            "tick": 543,
+            "type": "electricity-drain",
+            "health": 29,
+            "applied": null
+          },
+          {
+            "tick": 547,
+            "type": "electricity-drain",
+            "health": 28,
+            "applied": null
+          },
+          {
+            "tick": 551,
+            "type": "electricity-drain",
+            "health": 27,
+            "applied": null
+          },
+          {
+            "tick": 555,
+            "type": "electricity-drain",
+            "health": 26,
+            "applied": null
+          },
+          {
+            "tick": 559,
+            "type": "electricity-drain",
+            "health": 25,
+            "applied": null
+          },
+          {
+            "tick": 563,
+            "type": "electricity-drain",
+            "health": 24,
+            "applied": null
+          },
+          {
+            "tick": 567,
+            "type": "electricity-drain",
+            "health": 23,
+            "applied": null
+          },
+          {
+            "tick": 571,
+            "type": "electricity-drain",
+            "health": 22,
+            "applied": null
+          },
+          {
+            "tick": 575,
+            "type": "electricity-drain",
+            "health": 21,
+            "applied": null
+          },
+          {
+            "tick": 579,
+            "type": "electricity-drain",
+            "health": 20,
+            "applied": null
+          },
+          {
+            "tick": 583,
+            "type": "electricity-drain",
+            "health": 19,
+            "applied": null
+          },
+          {
+            "tick": 587,
+            "type": "electricity-drain",
+            "health": 18,
+            "applied": null
+          },
+          {
+            "tick": 591,
+            "type": "electricity-drain",
+            "health": 17,
+            "applied": null
+          },
+          {
+            "tick": 595,
+            "type": "electricity-drain",
+            "health": 16,
+            "applied": null
+          },
+          {
+            "tick": 599,
+            "type": "electricity-drain",
+            "health": 15,
+            "applied": null
+          },
+          {
+            "tick": 603,
+            "type": "electricity-drain",
+            "health": 14,
+            "applied": null
+          },
+          {
+            "tick": 607,
+            "type": "electricity-drain",
+            "health": 13,
+            "applied": null
+          },
+          {
+            "tick": 611,
+            "type": "electricity-drain",
+            "health": 12,
+            "applied": null
+          },
+          {
+            "tick": 615,
+            "type": "electricity-drain",
+            "health": 11,
+            "applied": null
+          },
+          {
+            "tick": 619,
+            "type": "electricity-drain",
+            "health": 10,
+            "applied": null
+          },
+          {
+            "tick": 623,
+            "type": "electricity-drain",
+            "health": 9,
+            "applied": null
+          },
+          {
+            "tick": 627,
+            "type": "electricity-drain",
+            "health": 8,
+            "applied": null
+          },
+          {
+            "tick": 631,
+            "type": "electricity-drain",
+            "health": 7,
+            "applied": null
+          },
+          {
+            "tick": 635,
+            "type": "electricity-drain",
+            "health": 6,
+            "applied": null
+          },
+          {
+            "tick": 639,
+            "type": "electricity-drain",
+            "health": 5,
+            "applied": null
+          },
+          {
+            "tick": 643,
+            "type": "electricity-drain",
+            "health": 4,
+            "applied": null
+          },
+          {
+            "tick": 647,
+            "type": "electricity-drain",
+            "health": 3,
+            "applied": null
+          },
+          {
+            "tick": 651,
+            "type": "electricity-drain",
+            "health": 2,
+            "applied": null
+          },
+          {
+            "tick": 655,
+            "type": "electricity-drain",
+            "health": 1,
+            "applied": null
+          },
+          {
+            "tick": 659,
+            "type": "electricity-drain",
+            "health": 0,
+            "applied": null
+          },
+          {
+            "tick": 720,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 740,
+            "type": "cork-player-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 820,
+            "type": "cork-wall-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 900,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          }
+        ],
+        "finalHealth": 80,
+        "remainingProjectiles": 0,
+        "remainingBeams": 1,
+        "pending": []
+      }
+    },
+    {
+      "renderSchedule": 60,
+      "ticks": 2000,
+      "samples": 2000,
+      "trajectorySHA256": "c84ac92f59b0c7dcf7dc41cd6225981af73a3c057f76757e3cd20c51db6b2723",
+      "eventsSHA256": "0ff3ca9425530ab8151324d294559b1a94d9511e60971a9224be65fac0d1cb45",
+      "events": [
+        {
+          "type": "pickup",
+          "item": 0,
+          "sourceType": 0,
+          "effectType": 0,
+          "name": "coin",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 1,
+          "sourceType": 5,
+          "effectType": 5,
+          "name": "glove",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 2,
+          "sourceType": 7,
+          "effectType": 7,
+          "name": "freeze",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 3,
+          "sourceType": 9,
+          "effectType": 9,
+          "name": "speed7",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "stop",
+          "tick": 12,
+          "elapsed": 12
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 92,
+          "elapsed": 92
+        },
+        {
+          "type": "animation",
+          "name": "jmp1",
+          "previous": "stop",
+          "tick": 112,
+          "elapsed": 112
+        },
+        {
+          "type": "animation",
+          "name": "jmp2",
+          "previous": "jmp1",
+          "tick": 116,
+          "elapsed": 116
+        },
+        {
+          "type": "animation",
+          "name": "jmp3",
+          "previous": "jmp2",
+          "tick": 152,
+          "elapsed": 152
+        },
+        {
+          "type": "animation",
+          "name": "jmp4",
+          "previous": "jmp3",
+          "tick": 164,
+          "elapsed": 164
+        },
+        {
+          "type": "land",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "jmp4",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 240,
+          "elapsed": 240
+        },
+        {
+          "type": "checkpoint-placed",
+          "tick": 280,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 120,
+            "z": -176.88221740722656
+          },
+          "elapsed": 280
+        },
+        {
+          "type": "checkpoint-request",
+          "tick": 280,
+          "elapsed": 280
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "fire1m",
+          "previous": "stop",
+          "tick": 320,
+          "elapsed": 320
+        },
+        {
+          "type": "attack-window",
+          "attack": "punch",
+          "tick": 328,
+          "frame": 1,
+          "elapsed": 328
+        },
+        {
+          "type": "land",
+          "tick": 349,
+          "elapsed": 349
+        },
+        {
+          "type": "animation",
+          "name": "fire1e",
+          "previous": "fire1m",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fire1e",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "damage",
+          "elapsed": 400,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "fallback",
+          "previous": "stop",
+          "tick": 400,
+          "elapsed": 400
+        },
+        {
+          "type": "damage",
+          "elapsed": 420,
+          "accepted": false
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fallback",
+          "tick": 564,
+          "elapsed": 564
+        },
+        {
+          "type": "camera-home",
+          "tick": 600,
+          "elapsed": 600
+        },
+        {
+          "type": "damage",
+          "elapsed": 650,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "falldie",
+          "previous": "stop",
+          "tick": 652,
+          "elapsed": 652
+        },
+        {
+          "type": "death-fade",
+          "color": 4294967295,
+          "milliseconds": 500,
+          "elapsed": 1000
+        },
+        {
+          "type": "respawn",
+          "sceneId": "level.01",
+          "tick": 281,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 0,
+            "z": -176.88221740722656
+          },
+          "checkpoint": true,
+          "elapsed": 1150
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "enter",
+          "tick": 400,
+          "elapsed": 1270
+        }
+      ],
+      "audioSHA256": "538e5836ffe114f07a22a187b5e07ed7238fa55b972cb25da2eae52ae903396c",
+      "angelStates": [
+        "alive",
+        "body",
+        "active"
+      ],
+      "angelSounds": [
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            -0.7844878435134888,
+            -126.95783233642578
+          ],
+          "tick": 836,
+          "elapsed": 836
+        },
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            1.068390130996704,
+            -126.95783233642578
+          ],
+          "tick": 876,
+          "elapsed": 876
+        }
+      ],
+      "maximumY": 156.97496032714844,
+      "final": [
+        1999,
+        1130,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        7840,
+        "stop",
+        26,
+        27,
+        100,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        {
+          "active": false,
+          "frame": 83,
+          "position": {
+            "x": 20.911479949951172,
+            "y": 80.88452911376953,
+            "z": -126.95783233642578
+          },
+          "angles": [
+            0,
+            7840,
+            0
+          ],
+          "quarter": 1,
+          "lastTick": 1129,
+          "presentation": {
+            "heroAlpha": 255,
+            "angelAlpha": 0,
+            "hurt": 1
+          },
+          "mode": 0
+        },
+        116.2796401977539,
+        250.00018310546875,
+        -24.92514419555664,
+        60079,
+        24928,
+        0
+      ],
+      "systems": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "06ff4e089bb421d0dab654cca14fae9bccea703cbd03201a2c614b351924b6b9",
+        "eventsSHA256": "95509859e535ce7e0e61c8863d073b6e09076870a5c8d504ff408105a9190d67",
+        "events": [
+          {
+            "tick": 0,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 183,
+            "type": "anvil-impact",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "world-melee"
+          },
+          {
+            "tick": 200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "enemy-hit",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 350,
+            "type": "glove-launch",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "enemy-hit",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "glove-end",
+            "actor": null,
+            "reason": "hit",
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 1,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "enemy-contact",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": true
+          },
+          {
+            "tick": 970,
+            "type": "boss-vulnerable",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 2,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 3,
+            "applied": null
+          },
+          {
+            "tick": 1396,
+            "type": "boss-celebrate",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1592,
+            "type": "exit-callback"
+          },
+          {
+            "tick": 1592,
+            "type": "boss-exit",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1625,
+            "type": "enemy-respawn",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1783,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1952,
+            "type": "anvil-player-hit",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          }
+        ],
+        "patrolStates": [
+          1,
+          2,
+          4
+        ],
+        "shadowProbes": 43,
+        "bossHits": 3,
+        "bossExited": true,
+        "pending": []
+      },
+      "hazards": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "2919c38c0f7cb4e512d9d78e0026c11ccf1e5200568cb9cc3d690b2dd15eca9a",
+        "eventsSHA256": "2ec8a55c2bafd014af4930284787fcc715d366091390b894f5dd37310ffdb54b",
+        "events": [
+          {
+            "tick": 3,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 263,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 423,
+            "type": "electricity-drain",
+            "health": 59,
+            "applied": null
+          },
+          {
+            "tick": 427,
+            "type": "electricity-drain",
+            "health": 58,
+            "applied": null
+          },
+          {
+            "tick": 431,
+            "type": "electricity-drain",
+            "health": 57,
+            "applied": null
+          },
+          {
+            "tick": 435,
+            "type": "electricity-drain",
+            "health": 56,
+            "applied": null
+          },
+          {
+            "tick": 439,
+            "type": "electricity-drain",
+            "health": 55,
+            "applied": null
+          },
+          {
+            "tick": 443,
+            "type": "electricity-drain",
+            "health": 54,
+            "applied": null
+          },
+          {
+            "tick": 447,
+            "type": "electricity-drain",
+            "health": 53,
+            "applied": null
+          },
+          {
+            "tick": 451,
+            "type": "electricity-drain",
+            "health": 52,
+            "applied": null
+          },
+          {
+            "tick": 455,
+            "type": "electricity-drain",
+            "health": 51,
+            "applied": null
+          },
+          {
+            "tick": 459,
+            "type": "electricity-drain",
+            "health": 50,
+            "applied": null
+          },
+          {
+            "tick": 463,
+            "type": "electricity-drain",
+            "health": 49,
+            "applied": null
+          },
+          {
+            "tick": 467,
+            "type": "electricity-drain",
+            "health": 48,
+            "applied": null
+          },
+          {
+            "tick": 471,
+            "type": "electricity-drain",
+            "health": 47,
+            "applied": null
+          },
+          {
+            "tick": 475,
+            "type": "electricity-drain",
+            "health": 46,
+            "applied": null
+          },
+          {
+            "tick": 479,
+            "type": "electricity-drain",
+            "health": 45,
+            "applied": null
+          },
+          {
+            "tick": 483,
+            "type": "electricity-drain",
+            "health": 44,
+            "applied": null
+          },
+          {
+            "tick": 487,
+            "type": "electricity-drain",
+            "health": 43,
+            "applied": null
+          },
+          {
+            "tick": 491,
+            "type": "electricity-drain",
+            "health": 42,
+            "applied": null
+          },
+          {
+            "tick": 495,
+            "type": "electricity-drain",
+            "health": 41,
+            "applied": null
+          },
+          {
+            "tick": 499,
+            "type": "electricity-drain",
+            "health": 40,
+            "applied": null
+          },
+          {
+            "tick": 503,
+            "type": "electricity-drain",
+            "health": 39,
+            "applied": null
+          },
+          {
+            "tick": 507,
+            "type": "electricity-drain",
+            "health": 38,
+            "applied": null
+          },
+          {
+            "tick": 511,
+            "type": "electricity-drain",
+            "health": 37,
+            "applied": null
+          },
+          {
+            "tick": 515,
+            "type": "electricity-drain",
+            "health": 36,
+            "applied": null
+          },
+          {
+            "tick": 519,
+            "type": "electricity-drain",
+            "health": 35,
+            "applied": null
+          },
+          {
+            "tick": 523,
+            "type": "electricity-drain",
+            "health": 34,
+            "applied": null
+          },
+          {
+            "tick": 527,
+            "type": "electricity-drain",
+            "health": 33,
+            "applied": null
+          },
+          {
+            "tick": 531,
+            "type": "electricity-drain",
+            "health": 32,
+            "applied": null
+          },
+          {
+            "tick": 535,
+            "type": "electricity-drain",
+            "health": 31,
+            "applied": null
+          },
+          {
+            "tick": 539,
+            "type": "electricity-drain",
+            "health": 30,
+            "applied": null
+          },
+          {
+            "tick": 543,
+            "type": "electricity-drain",
+            "health": 29,
+            "applied": null
+          },
+          {
+            "tick": 547,
+            "type": "electricity-drain",
+            "health": 28,
+            "applied": null
+          },
+          {
+            "tick": 551,
+            "type": "electricity-drain",
+            "health": 27,
+            "applied": null
+          },
+          {
+            "tick": 555,
+            "type": "electricity-drain",
+            "health": 26,
+            "applied": null
+          },
+          {
+            "tick": 559,
+            "type": "electricity-drain",
+            "health": 25,
+            "applied": null
+          },
+          {
+            "tick": 563,
+            "type": "electricity-drain",
+            "health": 24,
+            "applied": null
+          },
+          {
+            "tick": 567,
+            "type": "electricity-drain",
+            "health": 23,
+            "applied": null
+          },
+          {
+            "tick": 571,
+            "type": "electricity-drain",
+            "health": 22,
+            "applied": null
+          },
+          {
+            "tick": 575,
+            "type": "electricity-drain",
+            "health": 21,
+            "applied": null
+          },
+          {
+            "tick": 579,
+            "type": "electricity-drain",
+            "health": 20,
+            "applied": null
+          },
+          {
+            "tick": 583,
+            "type": "electricity-drain",
+            "health": 19,
+            "applied": null
+          },
+          {
+            "tick": 587,
+            "type": "electricity-drain",
+            "health": 18,
+            "applied": null
+          },
+          {
+            "tick": 591,
+            "type": "electricity-drain",
+            "health": 17,
+            "applied": null
+          },
+          {
+            "tick": 595,
+            "type": "electricity-drain",
+            "health": 16,
+            "applied": null
+          },
+          {
+            "tick": 599,
+            "type": "electricity-drain",
+            "health": 15,
+            "applied": null
+          },
+          {
+            "tick": 603,
+            "type": "electricity-drain",
+            "health": 14,
+            "applied": null
+          },
+          {
+            "tick": 607,
+            "type": "electricity-drain",
+            "health": 13,
+            "applied": null
+          },
+          {
+            "tick": 611,
+            "type": "electricity-drain",
+            "health": 12,
+            "applied": null
+          },
+          {
+            "tick": 615,
+            "type": "electricity-drain",
+            "health": 11,
+            "applied": null
+          },
+          {
+            "tick": 619,
+            "type": "electricity-drain",
+            "health": 10,
+            "applied": null
+          },
+          {
+            "tick": 623,
+            "type": "electricity-drain",
+            "health": 9,
+            "applied": null
+          },
+          {
+            "tick": 627,
+            "type": "electricity-drain",
+            "health": 8,
+            "applied": null
+          },
+          {
+            "tick": 631,
+            "type": "electricity-drain",
+            "health": 7,
+            "applied": null
+          },
+          {
+            "tick": 635,
+            "type": "electricity-drain",
+            "health": 6,
+            "applied": null
+          },
+          {
+            "tick": 639,
+            "type": "electricity-drain",
+            "health": 5,
+            "applied": null
+          },
+          {
+            "tick": 643,
+            "type": "electricity-drain",
+            "health": 4,
+            "applied": null
+          },
+          {
+            "tick": 647,
+            "type": "electricity-drain",
+            "health": 3,
+            "applied": null
+          },
+          {
+            "tick": 651,
+            "type": "electricity-drain",
+            "health": 2,
+            "applied": null
+          },
+          {
+            "tick": 655,
+            "type": "electricity-drain",
+            "health": 1,
+            "applied": null
+          },
+          {
+            "tick": 659,
+            "type": "electricity-drain",
+            "health": 0,
+            "applied": null
+          },
+          {
+            "tick": 720,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 740,
+            "type": "cork-player-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 820,
+            "type": "cork-wall-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 900,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          }
+        ],
+        "finalHealth": 80,
+        "remainingProjectiles": 0,
+        "remainingBeams": 1,
+        "pending": []
+      }
+    },
+    {
+      "renderSchedule": 120,
+      "ticks": 2000,
+      "samples": 2000,
+      "trajectorySHA256": "c84ac92f59b0c7dcf7dc41cd6225981af73a3c057f76757e3cd20c51db6b2723",
+      "eventsSHA256": "0ff3ca9425530ab8151324d294559b1a94d9511e60971a9224be65fac0d1cb45",
+      "events": [
+        {
+          "type": "pickup",
+          "item": 0,
+          "sourceType": 0,
+          "effectType": 0,
+          "name": "coin",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 1,
+          "sourceType": 5,
+          "effectType": 5,
+          "name": "glove",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 2,
+          "sourceType": 7,
+          "effectType": 7,
+          "name": "freeze",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 3,
+          "sourceType": 9,
+          "effectType": 9,
+          "name": "speed7",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "stop",
+          "tick": 12,
+          "elapsed": 12
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 92,
+          "elapsed": 92
+        },
+        {
+          "type": "animation",
+          "name": "jmp1",
+          "previous": "stop",
+          "tick": 112,
+          "elapsed": 112
+        },
+        {
+          "type": "animation",
+          "name": "jmp2",
+          "previous": "jmp1",
+          "tick": 116,
+          "elapsed": 116
+        },
+        {
+          "type": "animation",
+          "name": "jmp3",
+          "previous": "jmp2",
+          "tick": 152,
+          "elapsed": 152
+        },
+        {
+          "type": "animation",
+          "name": "jmp4",
+          "previous": "jmp3",
+          "tick": 164,
+          "elapsed": 164
+        },
+        {
+          "type": "land",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "jmp4",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 240,
+          "elapsed": 240
+        },
+        {
+          "type": "checkpoint-placed",
+          "tick": 280,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 120,
+            "z": -176.88221740722656
+          },
+          "elapsed": 280
+        },
+        {
+          "type": "checkpoint-request",
+          "tick": 280,
+          "elapsed": 280
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "fire1m",
+          "previous": "stop",
+          "tick": 320,
+          "elapsed": 320
+        },
+        {
+          "type": "attack-window",
+          "attack": "punch",
+          "tick": 328,
+          "frame": 1,
+          "elapsed": 328
+        },
+        {
+          "type": "land",
+          "tick": 349,
+          "elapsed": 349
+        },
+        {
+          "type": "animation",
+          "name": "fire1e",
+          "previous": "fire1m",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fire1e",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "damage",
+          "elapsed": 400,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "fallback",
+          "previous": "stop",
+          "tick": 400,
+          "elapsed": 400
+        },
+        {
+          "type": "damage",
+          "elapsed": 420,
+          "accepted": false
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fallback",
+          "tick": 564,
+          "elapsed": 564
+        },
+        {
+          "type": "camera-home",
+          "tick": 600,
+          "elapsed": 600
+        },
+        {
+          "type": "damage",
+          "elapsed": 650,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "falldie",
+          "previous": "stop",
+          "tick": 652,
+          "elapsed": 652
+        },
+        {
+          "type": "death-fade",
+          "color": 4294967295,
+          "milliseconds": 500,
+          "elapsed": 1000
+        },
+        {
+          "type": "respawn",
+          "sceneId": "level.01",
+          "tick": 281,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 0,
+            "z": -176.88221740722656
+          },
+          "checkpoint": true,
+          "elapsed": 1150
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "enter",
+          "tick": 400,
+          "elapsed": 1270
+        }
+      ],
+      "audioSHA256": "538e5836ffe114f07a22a187b5e07ed7238fa55b972cb25da2eae52ae903396c",
+      "angelStates": [
+        "alive",
+        "body",
+        "active"
+      ],
+      "angelSounds": [
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            -0.7844878435134888,
+            -126.95783233642578
+          ],
+          "tick": 836,
+          "elapsed": 836
+        },
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            1.068390130996704,
+            -126.95783233642578
+          ],
+          "tick": 876,
+          "elapsed": 876
+        }
+      ],
+      "maximumY": 156.97496032714844,
+      "final": [
+        1999,
+        1130,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        7840,
+        "stop",
+        26,
+        27,
+        100,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        {
+          "active": false,
+          "frame": 83,
+          "position": {
+            "x": 20.911479949951172,
+            "y": 80.88452911376953,
+            "z": -126.95783233642578
+          },
+          "angles": [
+            0,
+            7840,
+            0
+          ],
+          "quarter": 1,
+          "lastTick": 1129,
+          "presentation": {
+            "heroAlpha": 255,
+            "angelAlpha": 0,
+            "hurt": 1
+          },
+          "mode": 0
+        },
+        116.2796401977539,
+        250.00018310546875,
+        -24.92514419555664,
+        60079,
+        24928,
+        0
+      ],
+      "systems": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "06ff4e089bb421d0dab654cca14fae9bccea703cbd03201a2c614b351924b6b9",
+        "eventsSHA256": "95509859e535ce7e0e61c8863d073b6e09076870a5c8d504ff408105a9190d67",
+        "events": [
+          {
+            "tick": 0,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 183,
+            "type": "anvil-impact",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "world-melee"
+          },
+          {
+            "tick": 200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "enemy-hit",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 350,
+            "type": "glove-launch",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "enemy-hit",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "glove-end",
+            "actor": null,
+            "reason": "hit",
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 1,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "enemy-contact",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": true
+          },
+          {
+            "tick": 970,
+            "type": "boss-vulnerable",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 2,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 3,
+            "applied": null
+          },
+          {
+            "tick": 1396,
+            "type": "boss-celebrate",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1592,
+            "type": "exit-callback"
+          },
+          {
+            "tick": 1592,
+            "type": "boss-exit",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1625,
+            "type": "enemy-respawn",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1783,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1952,
+            "type": "anvil-player-hit",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          }
+        ],
+        "patrolStates": [
+          1,
+          2,
+          4
+        ],
+        "shadowProbes": 43,
+        "bossHits": 3,
+        "bossExited": true,
+        "pending": []
+      },
+      "hazards": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "2919c38c0f7cb4e512d9d78e0026c11ccf1e5200568cb9cc3d690b2dd15eca9a",
+        "eventsSHA256": "2ec8a55c2bafd014af4930284787fcc715d366091390b894f5dd37310ffdb54b",
+        "events": [
+          {
+            "tick": 3,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 263,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 423,
+            "type": "electricity-drain",
+            "health": 59,
+            "applied": null
+          },
+          {
+            "tick": 427,
+            "type": "electricity-drain",
+            "health": 58,
+            "applied": null
+          },
+          {
+            "tick": 431,
+            "type": "electricity-drain",
+            "health": 57,
+            "applied": null
+          },
+          {
+            "tick": 435,
+            "type": "electricity-drain",
+            "health": 56,
+            "applied": null
+          },
+          {
+            "tick": 439,
+            "type": "electricity-drain",
+            "health": 55,
+            "applied": null
+          },
+          {
+            "tick": 443,
+            "type": "electricity-drain",
+            "health": 54,
+            "applied": null
+          },
+          {
+            "tick": 447,
+            "type": "electricity-drain",
+            "health": 53,
+            "applied": null
+          },
+          {
+            "tick": 451,
+            "type": "electricity-drain",
+            "health": 52,
+            "applied": null
+          },
+          {
+            "tick": 455,
+            "type": "electricity-drain",
+            "health": 51,
+            "applied": null
+          },
+          {
+            "tick": 459,
+            "type": "electricity-drain",
+            "health": 50,
+            "applied": null
+          },
+          {
+            "tick": 463,
+            "type": "electricity-drain",
+            "health": 49,
+            "applied": null
+          },
+          {
+            "tick": 467,
+            "type": "electricity-drain",
+            "health": 48,
+            "applied": null
+          },
+          {
+            "tick": 471,
+            "type": "electricity-drain",
+            "health": 47,
+            "applied": null
+          },
+          {
+            "tick": 475,
+            "type": "electricity-drain",
+            "health": 46,
+            "applied": null
+          },
+          {
+            "tick": 479,
+            "type": "electricity-drain",
+            "health": 45,
+            "applied": null
+          },
+          {
+            "tick": 483,
+            "type": "electricity-drain",
+            "health": 44,
+            "applied": null
+          },
+          {
+            "tick": 487,
+            "type": "electricity-drain",
+            "health": 43,
+            "applied": null
+          },
+          {
+            "tick": 491,
+            "type": "electricity-drain",
+            "health": 42,
+            "applied": null
+          },
+          {
+            "tick": 495,
+            "type": "electricity-drain",
+            "health": 41,
+            "applied": null
+          },
+          {
+            "tick": 499,
+            "type": "electricity-drain",
+            "health": 40,
+            "applied": null
+          },
+          {
+            "tick": 503,
+            "type": "electricity-drain",
+            "health": 39,
+            "applied": null
+          },
+          {
+            "tick": 507,
+            "type": "electricity-drain",
+            "health": 38,
+            "applied": null
+          },
+          {
+            "tick": 511,
+            "type": "electricity-drain",
+            "health": 37,
+            "applied": null
+          },
+          {
+            "tick": 515,
+            "type": "electricity-drain",
+            "health": 36,
+            "applied": null
+          },
+          {
+            "tick": 519,
+            "type": "electricity-drain",
+            "health": 35,
+            "applied": null
+          },
+          {
+            "tick": 523,
+            "type": "electricity-drain",
+            "health": 34,
+            "applied": null
+          },
+          {
+            "tick": 527,
+            "type": "electricity-drain",
+            "health": 33,
+            "applied": null
+          },
+          {
+            "tick": 531,
+            "type": "electricity-drain",
+            "health": 32,
+            "applied": null
+          },
+          {
+            "tick": 535,
+            "type": "electricity-drain",
+            "health": 31,
+            "applied": null
+          },
+          {
+            "tick": 539,
+            "type": "electricity-drain",
+            "health": 30,
+            "applied": null
+          },
+          {
+            "tick": 543,
+            "type": "electricity-drain",
+            "health": 29,
+            "applied": null
+          },
+          {
+            "tick": 547,
+            "type": "electricity-drain",
+            "health": 28,
+            "applied": null
+          },
+          {
+            "tick": 551,
+            "type": "electricity-drain",
+            "health": 27,
+            "applied": null
+          },
+          {
+            "tick": 555,
+            "type": "electricity-drain",
+            "health": 26,
+            "applied": null
+          },
+          {
+            "tick": 559,
+            "type": "electricity-drain",
+            "health": 25,
+            "applied": null
+          },
+          {
+            "tick": 563,
+            "type": "electricity-drain",
+            "health": 24,
+            "applied": null
+          },
+          {
+            "tick": 567,
+            "type": "electricity-drain",
+            "health": 23,
+            "applied": null
+          },
+          {
+            "tick": 571,
+            "type": "electricity-drain",
+            "health": 22,
+            "applied": null
+          },
+          {
+            "tick": 575,
+            "type": "electricity-drain",
+            "health": 21,
+            "applied": null
+          },
+          {
+            "tick": 579,
+            "type": "electricity-drain",
+            "health": 20,
+            "applied": null
+          },
+          {
+            "tick": 583,
+            "type": "electricity-drain",
+            "health": 19,
+            "applied": null
+          },
+          {
+            "tick": 587,
+            "type": "electricity-drain",
+            "health": 18,
+            "applied": null
+          },
+          {
+            "tick": 591,
+            "type": "electricity-drain",
+            "health": 17,
+            "applied": null
+          },
+          {
+            "tick": 595,
+            "type": "electricity-drain",
+            "health": 16,
+            "applied": null
+          },
+          {
+            "tick": 599,
+            "type": "electricity-drain",
+            "health": 15,
+            "applied": null
+          },
+          {
+            "tick": 603,
+            "type": "electricity-drain",
+            "health": 14,
+            "applied": null
+          },
+          {
+            "tick": 607,
+            "type": "electricity-drain",
+            "health": 13,
+            "applied": null
+          },
+          {
+            "tick": 611,
+            "type": "electricity-drain",
+            "health": 12,
+            "applied": null
+          },
+          {
+            "tick": 615,
+            "type": "electricity-drain",
+            "health": 11,
+            "applied": null
+          },
+          {
+            "tick": 619,
+            "type": "electricity-drain",
+            "health": 10,
+            "applied": null
+          },
+          {
+            "tick": 623,
+            "type": "electricity-drain",
+            "health": 9,
+            "applied": null
+          },
+          {
+            "tick": 627,
+            "type": "electricity-drain",
+            "health": 8,
+            "applied": null
+          },
+          {
+            "tick": 631,
+            "type": "electricity-drain",
+            "health": 7,
+            "applied": null
+          },
+          {
+            "tick": 635,
+            "type": "electricity-drain",
+            "health": 6,
+            "applied": null
+          },
+          {
+            "tick": 639,
+            "type": "electricity-drain",
+            "health": 5,
+            "applied": null
+          },
+          {
+            "tick": 643,
+            "type": "electricity-drain",
+            "health": 4,
+            "applied": null
+          },
+          {
+            "tick": 647,
+            "type": "electricity-drain",
+            "health": 3,
+            "applied": null
+          },
+          {
+            "tick": 651,
+            "type": "electricity-drain",
+            "health": 2,
+            "applied": null
+          },
+          {
+            "tick": 655,
+            "type": "electricity-drain",
+            "health": 1,
+            "applied": null
+          },
+          {
+            "tick": 659,
+            "type": "electricity-drain",
+            "health": 0,
+            "applied": null
+          },
+          {
+            "tick": 720,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 740,
+            "type": "cork-player-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 820,
+            "type": "cork-wall-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 900,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          }
+        ],
+        "finalHealth": 80,
+        "remainingProjectiles": 0,
+        "remainingBeams": 1,
+        "pending": []
+      }
+    },
+    {
+      "renderSchedule": 144,
+      "ticks": 2000,
+      "samples": 2000,
+      "trajectorySHA256": "c84ac92f59b0c7dcf7dc41cd6225981af73a3c057f76757e3cd20c51db6b2723",
+      "eventsSHA256": "0ff3ca9425530ab8151324d294559b1a94d9511e60971a9224be65fac0d1cb45",
+      "events": [
+        {
+          "type": "pickup",
+          "item": 0,
+          "sourceType": 0,
+          "effectType": 0,
+          "name": "coin",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 1,
+          "sourceType": 5,
+          "effectType": 5,
+          "name": "glove",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 2,
+          "sourceType": 7,
+          "effectType": 7,
+          "name": "freeze",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 3,
+          "sourceType": 9,
+          "effectType": 9,
+          "name": "speed7",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "stop",
+          "tick": 12,
+          "elapsed": 12
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 92,
+          "elapsed": 92
+        },
+        {
+          "type": "animation",
+          "name": "jmp1",
+          "previous": "stop",
+          "tick": 112,
+          "elapsed": 112
+        },
+        {
+          "type": "animation",
+          "name": "jmp2",
+          "previous": "jmp1",
+          "tick": 116,
+          "elapsed": 116
+        },
+        {
+          "type": "animation",
+          "name": "jmp3",
+          "previous": "jmp2",
+          "tick": 152,
+          "elapsed": 152
+        },
+        {
+          "type": "animation",
+          "name": "jmp4",
+          "previous": "jmp3",
+          "tick": 164,
+          "elapsed": 164
+        },
+        {
+          "type": "land",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "jmp4",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 240,
+          "elapsed": 240
+        },
+        {
+          "type": "checkpoint-placed",
+          "tick": 280,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 120,
+            "z": -176.88221740722656
+          },
+          "elapsed": 280
+        },
+        {
+          "type": "checkpoint-request",
+          "tick": 280,
+          "elapsed": 280
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "fire1m",
+          "previous": "stop",
+          "tick": 320,
+          "elapsed": 320
+        },
+        {
+          "type": "attack-window",
+          "attack": "punch",
+          "tick": 328,
+          "frame": 1,
+          "elapsed": 328
+        },
+        {
+          "type": "land",
+          "tick": 349,
+          "elapsed": 349
+        },
+        {
+          "type": "animation",
+          "name": "fire1e",
+          "previous": "fire1m",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fire1e",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "damage",
+          "elapsed": 400,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "fallback",
+          "previous": "stop",
+          "tick": 400,
+          "elapsed": 400
+        },
+        {
+          "type": "damage",
+          "elapsed": 420,
+          "accepted": false
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fallback",
+          "tick": 564,
+          "elapsed": 564
+        },
+        {
+          "type": "camera-home",
+          "tick": 600,
+          "elapsed": 600
+        },
+        {
+          "type": "damage",
+          "elapsed": 650,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "falldie",
+          "previous": "stop",
+          "tick": 652,
+          "elapsed": 652
+        },
+        {
+          "type": "death-fade",
+          "color": 4294967295,
+          "milliseconds": 500,
+          "elapsed": 1000
+        },
+        {
+          "type": "respawn",
+          "sceneId": "level.01",
+          "tick": 281,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 0,
+            "z": -176.88221740722656
+          },
+          "checkpoint": true,
+          "elapsed": 1150
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "enter",
+          "tick": 400,
+          "elapsed": 1270
+        }
+      ],
+      "audioSHA256": "538e5836ffe114f07a22a187b5e07ed7238fa55b972cb25da2eae52ae903396c",
+      "angelStates": [
+        "alive",
+        "body",
+        "active"
+      ],
+      "angelSounds": [
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            -0.7844878435134888,
+            -126.95783233642578
+          ],
+          "tick": 836,
+          "elapsed": 836
+        },
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            1.068390130996704,
+            -126.95783233642578
+          ],
+          "tick": 876,
+          "elapsed": 876
+        }
+      ],
+      "maximumY": 156.97496032714844,
+      "final": [
+        1999,
+        1130,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        7840,
+        "stop",
+        26,
+        27,
+        100,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        {
+          "active": false,
+          "frame": 83,
+          "position": {
+            "x": 20.911479949951172,
+            "y": 80.88452911376953,
+            "z": -126.95783233642578
+          },
+          "angles": [
+            0,
+            7840,
+            0
+          ],
+          "quarter": 1,
+          "lastTick": 1129,
+          "presentation": {
+            "heroAlpha": 255,
+            "angelAlpha": 0,
+            "hurt": 1
+          },
+          "mode": 0
+        },
+        116.2796401977539,
+        250.00018310546875,
+        -24.92514419555664,
+        60079,
+        24928,
+        0
+      ],
+      "systems": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "06ff4e089bb421d0dab654cca14fae9bccea703cbd03201a2c614b351924b6b9",
+        "eventsSHA256": "95509859e535ce7e0e61c8863d073b6e09076870a5c8d504ff408105a9190d67",
+        "events": [
+          {
+            "tick": 0,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 183,
+            "type": "anvil-impact",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "world-melee"
+          },
+          {
+            "tick": 200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "enemy-hit",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 350,
+            "type": "glove-launch",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "enemy-hit",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "glove-end",
+            "actor": null,
+            "reason": "hit",
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 1,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "enemy-contact",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": true
+          },
+          {
+            "tick": 970,
+            "type": "boss-vulnerable",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 2,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 3,
+            "applied": null
+          },
+          {
+            "tick": 1396,
+            "type": "boss-celebrate",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1592,
+            "type": "exit-callback"
+          },
+          {
+            "tick": 1592,
+            "type": "boss-exit",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1625,
+            "type": "enemy-respawn",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1783,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1952,
+            "type": "anvil-player-hit",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          }
+        ],
+        "patrolStates": [
+          1,
+          2,
+          4
+        ],
+        "shadowProbes": 43,
+        "bossHits": 3,
+        "bossExited": true,
+        "pending": []
+      },
+      "hazards": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "2919c38c0f7cb4e512d9d78e0026c11ccf1e5200568cb9cc3d690b2dd15eca9a",
+        "eventsSHA256": "2ec8a55c2bafd014af4930284787fcc715d366091390b894f5dd37310ffdb54b",
+        "events": [
+          {
+            "tick": 3,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 263,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 423,
+            "type": "electricity-drain",
+            "health": 59,
+            "applied": null
+          },
+          {
+            "tick": 427,
+            "type": "electricity-drain",
+            "health": 58,
+            "applied": null
+          },
+          {
+            "tick": 431,
+            "type": "electricity-drain",
+            "health": 57,
+            "applied": null
+          },
+          {
+            "tick": 435,
+            "type": "electricity-drain",
+            "health": 56,
+            "applied": null
+          },
+          {
+            "tick": 439,
+            "type": "electricity-drain",
+            "health": 55,
+            "applied": null
+          },
+          {
+            "tick": 443,
+            "type": "electricity-drain",
+            "health": 54,
+            "applied": null
+          },
+          {
+            "tick": 447,
+            "type": "electricity-drain",
+            "health": 53,
+            "applied": null
+          },
+          {
+            "tick": 451,
+            "type": "electricity-drain",
+            "health": 52,
+            "applied": null
+          },
+          {
+            "tick": 455,
+            "type": "electricity-drain",
+            "health": 51,
+            "applied": null
+          },
+          {
+            "tick": 459,
+            "type": "electricity-drain",
+            "health": 50,
+            "applied": null
+          },
+          {
+            "tick": 463,
+            "type": "electricity-drain",
+            "health": 49,
+            "applied": null
+          },
+          {
+            "tick": 467,
+            "type": "electricity-drain",
+            "health": 48,
+            "applied": null
+          },
+          {
+            "tick": 471,
+            "type": "electricity-drain",
+            "health": 47,
+            "applied": null
+          },
+          {
+            "tick": 475,
+            "type": "electricity-drain",
+            "health": 46,
+            "applied": null
+          },
+          {
+            "tick": 479,
+            "type": "electricity-drain",
+            "health": 45,
+            "applied": null
+          },
+          {
+            "tick": 483,
+            "type": "electricity-drain",
+            "health": 44,
+            "applied": null
+          },
+          {
+            "tick": 487,
+            "type": "electricity-drain",
+            "health": 43,
+            "applied": null
+          },
+          {
+            "tick": 491,
+            "type": "electricity-drain",
+            "health": 42,
+            "applied": null
+          },
+          {
+            "tick": 495,
+            "type": "electricity-drain",
+            "health": 41,
+            "applied": null
+          },
+          {
+            "tick": 499,
+            "type": "electricity-drain",
+            "health": 40,
+            "applied": null
+          },
+          {
+            "tick": 503,
+            "type": "electricity-drain",
+            "health": 39,
+            "applied": null
+          },
+          {
+            "tick": 507,
+            "type": "electricity-drain",
+            "health": 38,
+            "applied": null
+          },
+          {
+            "tick": 511,
+            "type": "electricity-drain",
+            "health": 37,
+            "applied": null
+          },
+          {
+            "tick": 515,
+            "type": "electricity-drain",
+            "health": 36,
+            "applied": null
+          },
+          {
+            "tick": 519,
+            "type": "electricity-drain",
+            "health": 35,
+            "applied": null
+          },
+          {
+            "tick": 523,
+            "type": "electricity-drain",
+            "health": 34,
+            "applied": null
+          },
+          {
+            "tick": 527,
+            "type": "electricity-drain",
+            "health": 33,
+            "applied": null
+          },
+          {
+            "tick": 531,
+            "type": "electricity-drain",
+            "health": 32,
+            "applied": null
+          },
+          {
+            "tick": 535,
+            "type": "electricity-drain",
+            "health": 31,
+            "applied": null
+          },
+          {
+            "tick": 539,
+            "type": "electricity-drain",
+            "health": 30,
+            "applied": null
+          },
+          {
+            "tick": 543,
+            "type": "electricity-drain",
+            "health": 29,
+            "applied": null
+          },
+          {
+            "tick": 547,
+            "type": "electricity-drain",
+            "health": 28,
+            "applied": null
+          },
+          {
+            "tick": 551,
+            "type": "electricity-drain",
+            "health": 27,
+            "applied": null
+          },
+          {
+            "tick": 555,
+            "type": "electricity-drain",
+            "health": 26,
+            "applied": null
+          },
+          {
+            "tick": 559,
+            "type": "electricity-drain",
+            "health": 25,
+            "applied": null
+          },
+          {
+            "tick": 563,
+            "type": "electricity-drain",
+            "health": 24,
+            "applied": null
+          },
+          {
+            "tick": 567,
+            "type": "electricity-drain",
+            "health": 23,
+            "applied": null
+          },
+          {
+            "tick": 571,
+            "type": "electricity-drain",
+            "health": 22,
+            "applied": null
+          },
+          {
+            "tick": 575,
+            "type": "electricity-drain",
+            "health": 21,
+            "applied": null
+          },
+          {
+            "tick": 579,
+            "type": "electricity-drain",
+            "health": 20,
+            "applied": null
+          },
+          {
+            "tick": 583,
+            "type": "electricity-drain",
+            "health": 19,
+            "applied": null
+          },
+          {
+            "tick": 587,
+            "type": "electricity-drain",
+            "health": 18,
+            "applied": null
+          },
+          {
+            "tick": 591,
+            "type": "electricity-drain",
+            "health": 17,
+            "applied": null
+          },
+          {
+            "tick": 595,
+            "type": "electricity-drain",
+            "health": 16,
+            "applied": null
+          },
+          {
+            "tick": 599,
+            "type": "electricity-drain",
+            "health": 15,
+            "applied": null
+          },
+          {
+            "tick": 603,
+            "type": "electricity-drain",
+            "health": 14,
+            "applied": null
+          },
+          {
+            "tick": 607,
+            "type": "electricity-drain",
+            "health": 13,
+            "applied": null
+          },
+          {
+            "tick": 611,
+            "type": "electricity-drain",
+            "health": 12,
+            "applied": null
+          },
+          {
+            "tick": 615,
+            "type": "electricity-drain",
+            "health": 11,
+            "applied": null
+          },
+          {
+            "tick": 619,
+            "type": "electricity-drain",
+            "health": 10,
+            "applied": null
+          },
+          {
+            "tick": 623,
+            "type": "electricity-drain",
+            "health": 9,
+            "applied": null
+          },
+          {
+            "tick": 627,
+            "type": "electricity-drain",
+            "health": 8,
+            "applied": null
+          },
+          {
+            "tick": 631,
+            "type": "electricity-drain",
+            "health": 7,
+            "applied": null
+          },
+          {
+            "tick": 635,
+            "type": "electricity-drain",
+            "health": 6,
+            "applied": null
+          },
+          {
+            "tick": 639,
+            "type": "electricity-drain",
+            "health": 5,
+            "applied": null
+          },
+          {
+            "tick": 643,
+            "type": "electricity-drain",
+            "health": 4,
+            "applied": null
+          },
+          {
+            "tick": 647,
+            "type": "electricity-drain",
+            "health": 3,
+            "applied": null
+          },
+          {
+            "tick": 651,
+            "type": "electricity-drain",
+            "health": 2,
+            "applied": null
+          },
+          {
+            "tick": 655,
+            "type": "electricity-drain",
+            "health": 1,
+            "applied": null
+          },
+          {
+            "tick": 659,
+            "type": "electricity-drain",
+            "health": 0,
+            "applied": null
+          },
+          {
+            "tick": 720,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 740,
+            "type": "cork-player-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 820,
+            "type": "cork-wall-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 900,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          }
+        ],
+        "finalHealth": 80,
+        "remainingProjectiles": 0,
+        "remainingBeams": 1,
+        "pending": []
+      }
+    },
+    {
+      "renderSchedule": 240,
+      "ticks": 2000,
+      "samples": 2000,
+      "trajectorySHA256": "c84ac92f59b0c7dcf7dc41cd6225981af73a3c057f76757e3cd20c51db6b2723",
+      "eventsSHA256": "0ff3ca9425530ab8151324d294559b1a94d9511e60971a9224be65fac0d1cb45",
+      "events": [
+        {
+          "type": "pickup",
+          "item": 0,
+          "sourceType": 0,
+          "effectType": 0,
+          "name": "coin",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 1,
+          "sourceType": 5,
+          "effectType": 5,
+          "name": "glove",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 2,
+          "sourceType": 7,
+          "effectType": 7,
+          "name": "freeze",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 3,
+          "sourceType": 9,
+          "effectType": 9,
+          "name": "speed7",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "stop",
+          "tick": 12,
+          "elapsed": 12
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 92,
+          "elapsed": 92
+        },
+        {
+          "type": "animation",
+          "name": "jmp1",
+          "previous": "stop",
+          "tick": 112,
+          "elapsed": 112
+        },
+        {
+          "type": "animation",
+          "name": "jmp2",
+          "previous": "jmp1",
+          "tick": 116,
+          "elapsed": 116
+        },
+        {
+          "type": "animation",
+          "name": "jmp3",
+          "previous": "jmp2",
+          "tick": 152,
+          "elapsed": 152
+        },
+        {
+          "type": "animation",
+          "name": "jmp4",
+          "previous": "jmp3",
+          "tick": 164,
+          "elapsed": 164
+        },
+        {
+          "type": "land",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "jmp4",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 240,
+          "elapsed": 240
+        },
+        {
+          "type": "checkpoint-placed",
+          "tick": 280,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 120,
+            "z": -176.88221740722656
+          },
+          "elapsed": 280
+        },
+        {
+          "type": "checkpoint-request",
+          "tick": 280,
+          "elapsed": 280
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "fire1m",
+          "previous": "stop",
+          "tick": 320,
+          "elapsed": 320
+        },
+        {
+          "type": "attack-window",
+          "attack": "punch",
+          "tick": 328,
+          "frame": 1,
+          "elapsed": 328
+        },
+        {
+          "type": "land",
+          "tick": 349,
+          "elapsed": 349
+        },
+        {
+          "type": "animation",
+          "name": "fire1e",
+          "previous": "fire1m",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fire1e",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "damage",
+          "elapsed": 400,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "fallback",
+          "previous": "stop",
+          "tick": 400,
+          "elapsed": 400
+        },
+        {
+          "type": "damage",
+          "elapsed": 420,
+          "accepted": false
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fallback",
+          "tick": 564,
+          "elapsed": 564
+        },
+        {
+          "type": "camera-home",
+          "tick": 600,
+          "elapsed": 600
+        },
+        {
+          "type": "damage",
+          "elapsed": 650,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "falldie",
+          "previous": "stop",
+          "tick": 652,
+          "elapsed": 652
+        },
+        {
+          "type": "death-fade",
+          "color": 4294967295,
+          "milliseconds": 500,
+          "elapsed": 1000
+        },
+        {
+          "type": "respawn",
+          "sceneId": "level.01",
+          "tick": 281,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 0,
+            "z": -176.88221740722656
+          },
+          "checkpoint": true,
+          "elapsed": 1150
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "enter",
+          "tick": 400,
+          "elapsed": 1270
+        }
+      ],
+      "audioSHA256": "538e5836ffe114f07a22a187b5e07ed7238fa55b972cb25da2eae52ae903396c",
+      "angelStates": [
+        "alive",
+        "body",
+        "active"
+      ],
+      "angelSounds": [
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            -0.7844878435134888,
+            -126.95783233642578
+          ],
+          "tick": 836,
+          "elapsed": 836
+        },
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            1.068390130996704,
+            -126.95783233642578
+          ],
+          "tick": 876,
+          "elapsed": 876
+        }
+      ],
+      "maximumY": 156.97496032714844,
+      "final": [
+        1999,
+        1130,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        7840,
+        "stop",
+        26,
+        27,
+        100,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        {
+          "active": false,
+          "frame": 83,
+          "position": {
+            "x": 20.911479949951172,
+            "y": 80.88452911376953,
+            "z": -126.95783233642578
+          },
+          "angles": [
+            0,
+            7840,
+            0
+          ],
+          "quarter": 1,
+          "lastTick": 1129,
+          "presentation": {
+            "heroAlpha": 255,
+            "angelAlpha": 0,
+            "hurt": 1
+          },
+          "mode": 0
+        },
+        116.2796401977539,
+        250.00018310546875,
+        -24.92514419555664,
+        60079,
+        24928,
+        0
+      ],
+      "systems": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "06ff4e089bb421d0dab654cca14fae9bccea703cbd03201a2c614b351924b6b9",
+        "eventsSHA256": "95509859e535ce7e0e61c8863d073b6e09076870a5c8d504ff408105a9190d67",
+        "events": [
+          {
+            "tick": 0,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 183,
+            "type": "anvil-impact",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "world-melee"
+          },
+          {
+            "tick": 200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "enemy-hit",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 350,
+            "type": "glove-launch",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "enemy-hit",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "glove-end",
+            "actor": null,
+            "reason": "hit",
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 1,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "enemy-contact",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": true
+          },
+          {
+            "tick": 970,
+            "type": "boss-vulnerable",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 2,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 3,
+            "applied": null
+          },
+          {
+            "tick": 1396,
+            "type": "boss-celebrate",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1592,
+            "type": "exit-callback"
+          },
+          {
+            "tick": 1592,
+            "type": "boss-exit",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1625,
+            "type": "enemy-respawn",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1783,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1952,
+            "type": "anvil-player-hit",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          }
+        ],
+        "patrolStates": [
+          1,
+          2,
+          4
+        ],
+        "shadowProbes": 43,
+        "bossHits": 3,
+        "bossExited": true,
+        "pending": []
+      },
+      "hazards": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "2919c38c0f7cb4e512d9d78e0026c11ccf1e5200568cb9cc3d690b2dd15eca9a",
+        "eventsSHA256": "2ec8a55c2bafd014af4930284787fcc715d366091390b894f5dd37310ffdb54b",
+        "events": [
+          {
+            "tick": 3,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 263,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 423,
+            "type": "electricity-drain",
+            "health": 59,
+            "applied": null
+          },
+          {
+            "tick": 427,
+            "type": "electricity-drain",
+            "health": 58,
+            "applied": null
+          },
+          {
+            "tick": 431,
+            "type": "electricity-drain",
+            "health": 57,
+            "applied": null
+          },
+          {
+            "tick": 435,
+            "type": "electricity-drain",
+            "health": 56,
+            "applied": null
+          },
+          {
+            "tick": 439,
+            "type": "electricity-drain",
+            "health": 55,
+            "applied": null
+          },
+          {
+            "tick": 443,
+            "type": "electricity-drain",
+            "health": 54,
+            "applied": null
+          },
+          {
+            "tick": 447,
+            "type": "electricity-drain",
+            "health": 53,
+            "applied": null
+          },
+          {
+            "tick": 451,
+            "type": "electricity-drain",
+            "health": 52,
+            "applied": null
+          },
+          {
+            "tick": 455,
+            "type": "electricity-drain",
+            "health": 51,
+            "applied": null
+          },
+          {
+            "tick": 459,
+            "type": "electricity-drain",
+            "health": 50,
+            "applied": null
+          },
+          {
+            "tick": 463,
+            "type": "electricity-drain",
+            "health": 49,
+            "applied": null
+          },
+          {
+            "tick": 467,
+            "type": "electricity-drain",
+            "health": 48,
+            "applied": null
+          },
+          {
+            "tick": 471,
+            "type": "electricity-drain",
+            "health": 47,
+            "applied": null
+          },
+          {
+            "tick": 475,
+            "type": "electricity-drain",
+            "health": 46,
+            "applied": null
+          },
+          {
+            "tick": 479,
+            "type": "electricity-drain",
+            "health": 45,
+            "applied": null
+          },
+          {
+            "tick": 483,
+            "type": "electricity-drain",
+            "health": 44,
+            "applied": null
+          },
+          {
+            "tick": 487,
+            "type": "electricity-drain",
+            "health": 43,
+            "applied": null
+          },
+          {
+            "tick": 491,
+            "type": "electricity-drain",
+            "health": 42,
+            "applied": null
+          },
+          {
+            "tick": 495,
+            "type": "electricity-drain",
+            "health": 41,
+            "applied": null
+          },
+          {
+            "tick": 499,
+            "type": "electricity-drain",
+            "health": 40,
+            "applied": null
+          },
+          {
+            "tick": 503,
+            "type": "electricity-drain",
+            "health": 39,
+            "applied": null
+          },
+          {
+            "tick": 507,
+            "type": "electricity-drain",
+            "health": 38,
+            "applied": null
+          },
+          {
+            "tick": 511,
+            "type": "electricity-drain",
+            "health": 37,
+            "applied": null
+          },
+          {
+            "tick": 515,
+            "type": "electricity-drain",
+            "health": 36,
+            "applied": null
+          },
+          {
+            "tick": 519,
+            "type": "electricity-drain",
+            "health": 35,
+            "applied": null
+          },
+          {
+            "tick": 523,
+            "type": "electricity-drain",
+            "health": 34,
+            "applied": null
+          },
+          {
+            "tick": 527,
+            "type": "electricity-drain",
+            "health": 33,
+            "applied": null
+          },
+          {
+            "tick": 531,
+            "type": "electricity-drain",
+            "health": 32,
+            "applied": null
+          },
+          {
+            "tick": 535,
+            "type": "electricity-drain",
+            "health": 31,
+            "applied": null
+          },
+          {
+            "tick": 539,
+            "type": "electricity-drain",
+            "health": 30,
+            "applied": null
+          },
+          {
+            "tick": 543,
+            "type": "electricity-drain",
+            "health": 29,
+            "applied": null
+          },
+          {
+            "tick": 547,
+            "type": "electricity-drain",
+            "health": 28,
+            "applied": null
+          },
+          {
+            "tick": 551,
+            "type": "electricity-drain",
+            "health": 27,
+            "applied": null
+          },
+          {
+            "tick": 555,
+            "type": "electricity-drain",
+            "health": 26,
+            "applied": null
+          },
+          {
+            "tick": 559,
+            "type": "electricity-drain",
+            "health": 25,
+            "applied": null
+          },
+          {
+            "tick": 563,
+            "type": "electricity-drain",
+            "health": 24,
+            "applied": null
+          },
+          {
+            "tick": 567,
+            "type": "electricity-drain",
+            "health": 23,
+            "applied": null
+          },
+          {
+            "tick": 571,
+            "type": "electricity-drain",
+            "health": 22,
+            "applied": null
+          },
+          {
+            "tick": 575,
+            "type": "electricity-drain",
+            "health": 21,
+            "applied": null
+          },
+          {
+            "tick": 579,
+            "type": "electricity-drain",
+            "health": 20,
+            "applied": null
+          },
+          {
+            "tick": 583,
+            "type": "electricity-drain",
+            "health": 19,
+            "applied": null
+          },
+          {
+            "tick": 587,
+            "type": "electricity-drain",
+            "health": 18,
+            "applied": null
+          },
+          {
+            "tick": 591,
+            "type": "electricity-drain",
+            "health": 17,
+            "applied": null
+          },
+          {
+            "tick": 595,
+            "type": "electricity-drain",
+            "health": 16,
+            "applied": null
+          },
+          {
+            "tick": 599,
+            "type": "electricity-drain",
+            "health": 15,
+            "applied": null
+          },
+          {
+            "tick": 603,
+            "type": "electricity-drain",
+            "health": 14,
+            "applied": null
+          },
+          {
+            "tick": 607,
+            "type": "electricity-drain",
+            "health": 13,
+            "applied": null
+          },
+          {
+            "tick": 611,
+            "type": "electricity-drain",
+            "health": 12,
+            "applied": null
+          },
+          {
+            "tick": 615,
+            "type": "electricity-drain",
+            "health": 11,
+            "applied": null
+          },
+          {
+            "tick": 619,
+            "type": "electricity-drain",
+            "health": 10,
+            "applied": null
+          },
+          {
+            "tick": 623,
+            "type": "electricity-drain",
+            "health": 9,
+            "applied": null
+          },
+          {
+            "tick": 627,
+            "type": "electricity-drain",
+            "health": 8,
+            "applied": null
+          },
+          {
+            "tick": 631,
+            "type": "electricity-drain",
+            "health": 7,
+            "applied": null
+          },
+          {
+            "tick": 635,
+            "type": "electricity-drain",
+            "health": 6,
+            "applied": null
+          },
+          {
+            "tick": 639,
+            "type": "electricity-drain",
+            "health": 5,
+            "applied": null
+          },
+          {
+            "tick": 643,
+            "type": "electricity-drain",
+            "health": 4,
+            "applied": null
+          },
+          {
+            "tick": 647,
+            "type": "electricity-drain",
+            "health": 3,
+            "applied": null
+          },
+          {
+            "tick": 651,
+            "type": "electricity-drain",
+            "health": 2,
+            "applied": null
+          },
+          {
+            "tick": 655,
+            "type": "electricity-drain",
+            "health": 1,
+            "applied": null
+          },
+          {
+            "tick": 659,
+            "type": "electricity-drain",
+            "health": 0,
+            "applied": null
+          },
+          {
+            "tick": 720,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 740,
+            "type": "cork-player-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 820,
+            "type": "cork-wall-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 900,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          }
+        ],
+        "finalHealth": 80,
+        "remainingProjectiles": 0,
+        "remainingBeams": 1,
+        "pending": []
+      }
+    },
+    {
+      "renderSchedule": "irregular",
+      "ticks": 2000,
+      "samples": 2000,
+      "trajectorySHA256": "c84ac92f59b0c7dcf7dc41cd6225981af73a3c057f76757e3cd20c51db6b2723",
+      "eventsSHA256": "0ff3ca9425530ab8151324d294559b1a94d9511e60971a9224be65fac0d1cb45",
+      "events": [
+        {
+          "type": "pickup",
+          "item": 0,
+          "sourceType": 0,
+          "effectType": 0,
+          "name": "coin",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 1,
+          "sourceType": 5,
+          "effectType": 5,
+          "name": "glove",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 2,
+          "sourceType": 7,
+          "effectType": 7,
+          "name": "freeze",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "pickup",
+          "item": 3,
+          "sourceType": 9,
+          "effectType": 9,
+          "name": "speed7",
+          "tick": 0,
+          "elapsed": 0
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "stop",
+          "tick": 12,
+          "elapsed": 12
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 92,
+          "elapsed": 92
+        },
+        {
+          "type": "animation",
+          "name": "jmp1",
+          "previous": "stop",
+          "tick": 112,
+          "elapsed": 112
+        },
+        {
+          "type": "animation",
+          "name": "jmp2",
+          "previous": "jmp1",
+          "tick": 116,
+          "elapsed": 116
+        },
+        {
+          "type": "animation",
+          "name": "jmp3",
+          "previous": "jmp2",
+          "tick": 152,
+          "elapsed": 152
+        },
+        {
+          "type": "animation",
+          "name": "jmp4",
+          "previous": "jmp3",
+          "tick": 164,
+          "elapsed": 164
+        },
+        {
+          "type": "land",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "run",
+          "previous": "jmp4",
+          "tick": 204,
+          "elapsed": 204
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "run",
+          "tick": 240,
+          "elapsed": 240
+        },
+        {
+          "type": "checkpoint-placed",
+          "tick": 280,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 120,
+            "z": -176.88221740722656
+          },
+          "elapsed": 280
+        },
+        {
+          "type": "checkpoint-request",
+          "tick": 280,
+          "elapsed": 280
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "fire1m",
+          "previous": "stop",
+          "tick": 320,
+          "elapsed": 320
+        },
+        {
+          "type": "attack-window",
+          "attack": "punch",
+          "tick": 328,
+          "frame": 1,
+          "elapsed": 328
+        },
+        {
+          "type": "land",
+          "tick": 349,
+          "elapsed": 349
+        },
+        {
+          "type": "animation",
+          "name": "fire1e",
+          "previous": "fire1m",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fire1e",
+          "tick": 376,
+          "elapsed": 376
+        },
+        {
+          "type": "damage",
+          "elapsed": 400,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "fallback",
+          "previous": "stop",
+          "tick": 400,
+          "elapsed": 400
+        },
+        {
+          "type": "damage",
+          "elapsed": 420,
+          "accepted": false
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "fallback",
+          "tick": 564,
+          "elapsed": 564
+        },
+        {
+          "type": "camera-home",
+          "tick": 600,
+          "elapsed": 600
+        },
+        {
+          "type": "damage",
+          "elapsed": 650,
+          "accepted": true
+        },
+        {
+          "type": "animation",
+          "name": "falldie",
+          "previous": "stop",
+          "tick": 652,
+          "elapsed": 652
+        },
+        {
+          "type": "death-fade",
+          "color": 4294967295,
+          "milliseconds": 500,
+          "elapsed": 1000
+        },
+        {
+          "type": "respawn",
+          "sceneId": "level.01",
+          "tick": 281,
+          "position": {
+            "x": -25.75214195251465,
+            "y": 0,
+            "z": -176.88221740722656
+          },
+          "checkpoint": true,
+          "elapsed": 1150
+        },
+        {
+          "type": "script",
+          "tick": 300
+        },
+        {
+          "type": "animation",
+          "name": "stop",
+          "previous": "enter",
+          "tick": 400,
+          "elapsed": 1270
+        }
+      ],
+      "audioSHA256": "538e5836ffe114f07a22a187b5e07ed7238fa55b972cb25da2eae52ae903396c",
+      "angelStates": [
+        "alive",
+        "body",
+        "active"
+      ],
+      "angelSounds": [
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            -0.7844878435134888,
+            -126.95783233642578
+          ],
+          "tick": 836,
+          "elapsed": 836
+        },
+        {
+          "type": "play",
+          "id": "animation:angel:oneShot",
+          "sample": "charact/aniolek",
+          "url": "/assets/audio/waves.win/charact/aniolek.wav",
+          "loop": false,
+          "near": 0,
+          "far": 100000,
+          "actor": "angel",
+          "position": [
+            20.911479949951172,
+            1.068390130996704,
+            -126.95783233642578
+          ],
+          "tick": 876,
+          "elapsed": 876
+        }
+      ],
+      "maximumY": 156.97496032714844,
+      "final": [
+        1999,
+        1130,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        7840,
+        "stop",
+        26,
+        27,
+        100,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -25.75214195251465,
+        0,
+        -176.88221740722656,
+        {
+          "active": false,
+          "frame": 83,
+          "position": {
+            "x": 20.911479949951172,
+            "y": 80.88452911376953,
+            "z": -126.95783233642578
+          },
+          "angles": [
+            0,
+            7840,
+            0
+          ],
+          "quarter": 1,
+          "lastTick": 1129,
+          "presentation": {
+            "heroAlpha": 255,
+            "angelAlpha": 0,
+            "hurt": 1
+          },
+          "mode": 0
+        },
+        116.2796401977539,
+        250.00018310546875,
+        -24.92514419555664,
+        60079,
+        24928,
+        0
+      ],
+      "systems": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "06ff4e089bb421d0dab654cca14fae9bccea703cbd03201a2c614b351924b6b9",
+        "eventsSHA256": "95509859e535ce7e0e61c8863d073b6e09076870a5c8d504ff408105a9190d67",
+        "events": [
+          {
+            "tick": 0,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 183,
+            "type": "anvil-impact",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "world-melee"
+          },
+          {
+            "tick": 200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 200,
+            "type": "enemy-hit",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 350,
+            "type": "glove-launch",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "enemy-hit",
+            "actor": "glove",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 411,
+            "type": "glove-end",
+            "actor": null,
+            "reason": "hit",
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 1,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "enemy-contact",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": true
+          },
+          {
+            "tick": 970,
+            "type": "boss-vulnerable",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1000,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 2,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "hero-hit",
+            "actor": null,
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1200,
+            "type": "boss-hit",
+            "actor": "boss",
+            "reason": null,
+            "hits": 3,
+            "applied": null
+          },
+          {
+            "tick": 1396,
+            "type": "boss-celebrate",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1592,
+            "type": "exit-callback"
+          },
+          {
+            "tick": 1592,
+            "type": "boss-exit",
+            "actor": "boss",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1625,
+            "type": "enemy-respawn",
+            "actor": "melee",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1783,
+            "type": "anvil-trigger",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          },
+          {
+            "tick": 1952,
+            "type": "anvil-player-hit",
+            "actor": "anvil",
+            "reason": null,
+            "hits": null,
+            "applied": null
+          }
+        ],
+        "patrolStates": [
+          1,
+          2,
+          4
+        ],
+        "shadowProbes": 43,
+        "bossHits": 3,
+        "bossExited": true,
+        "pending": []
+      },
+      "hazards": {
+        "ticks": 2000,
+        "samples": 2000,
+        "stateSHA256": "2919c38c0f7cb4e512d9d78e0026c11ccf1e5200568cb9cc3d690b2dd15eca9a",
+        "eventsSHA256": "2ec8a55c2bafd014af4930284787fcc715d366091390b894f5dd37310ffdb54b",
+        "events": [
+          {
+            "tick": 3,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 263,
+            "type": "electricity-contact",
+            "health": null,
+            "applied": true
+          },
+          {
+            "tick": 423,
+            "type": "electricity-drain",
+            "health": 59,
+            "applied": null
+          },
+          {
+            "tick": 427,
+            "type": "electricity-drain",
+            "health": 58,
+            "applied": null
+          },
+          {
+            "tick": 431,
+            "type": "electricity-drain",
+            "health": 57,
+            "applied": null
+          },
+          {
+            "tick": 435,
+            "type": "electricity-drain",
+            "health": 56,
+            "applied": null
+          },
+          {
+            "tick": 439,
+            "type": "electricity-drain",
+            "health": 55,
+            "applied": null
+          },
+          {
+            "tick": 443,
+            "type": "electricity-drain",
+            "health": 54,
+            "applied": null
+          },
+          {
+            "tick": 447,
+            "type": "electricity-drain",
+            "health": 53,
+            "applied": null
+          },
+          {
+            "tick": 451,
+            "type": "electricity-drain",
+            "health": 52,
+            "applied": null
+          },
+          {
+            "tick": 455,
+            "type": "electricity-drain",
+            "health": 51,
+            "applied": null
+          },
+          {
+            "tick": 459,
+            "type": "electricity-drain",
+            "health": 50,
+            "applied": null
+          },
+          {
+            "tick": 463,
+            "type": "electricity-drain",
+            "health": 49,
+            "applied": null
+          },
+          {
+            "tick": 467,
+            "type": "electricity-drain",
+            "health": 48,
+            "applied": null
+          },
+          {
+            "tick": 471,
+            "type": "electricity-drain",
+            "health": 47,
+            "applied": null
+          },
+          {
+            "tick": 475,
+            "type": "electricity-drain",
+            "health": 46,
+            "applied": null
+          },
+          {
+            "tick": 479,
+            "type": "electricity-drain",
+            "health": 45,
+            "applied": null
+          },
+          {
+            "tick": 483,
+            "type": "electricity-drain",
+            "health": 44,
+            "applied": null
+          },
+          {
+            "tick": 487,
+            "type": "electricity-drain",
+            "health": 43,
+            "applied": null
+          },
+          {
+            "tick": 491,
+            "type": "electricity-drain",
+            "health": 42,
+            "applied": null
+          },
+          {
+            "tick": 495,
+            "type": "electricity-drain",
+            "health": 41,
+            "applied": null
+          },
+          {
+            "tick": 499,
+            "type": "electricity-drain",
+            "health": 40,
+            "applied": null
+          },
+          {
+            "tick": 503,
+            "type": "electricity-drain",
+            "health": 39,
+            "applied": null
+          },
+          {
+            "tick": 507,
+            "type": "electricity-drain",
+            "health": 38,
+            "applied": null
+          },
+          {
+            "tick": 511,
+            "type": "electricity-drain",
+            "health": 37,
+            "applied": null
+          },
+          {
+            "tick": 515,
+            "type": "electricity-drain",
+            "health": 36,
+            "applied": null
+          },
+          {
+            "tick": 519,
+            "type": "electricity-drain",
+            "health": 35,
+            "applied": null
+          },
+          {
+            "tick": 523,
+            "type": "electricity-drain",
+            "health": 34,
+            "applied": null
+          },
+          {
+            "tick": 527,
+            "type": "electricity-drain",
+            "health": 33,
+            "applied": null
+          },
+          {
+            "tick": 531,
+            "type": "electricity-drain",
+            "health": 32,
+            "applied": null
+          },
+          {
+            "tick": 535,
+            "type": "electricity-drain",
+            "health": 31,
+            "applied": null
+          },
+          {
+            "tick": 539,
+            "type": "electricity-drain",
+            "health": 30,
+            "applied": null
+          },
+          {
+            "tick": 543,
+            "type": "electricity-drain",
+            "health": 29,
+            "applied": null
+          },
+          {
+            "tick": 547,
+            "type": "electricity-drain",
+            "health": 28,
+            "applied": null
+          },
+          {
+            "tick": 551,
+            "type": "electricity-drain",
+            "health": 27,
+            "applied": null
+          },
+          {
+            "tick": 555,
+            "type": "electricity-drain",
+            "health": 26,
+            "applied": null
+          },
+          {
+            "tick": 559,
+            "type": "electricity-drain",
+            "health": 25,
+            "applied": null
+          },
+          {
+            "tick": 563,
+            "type": "electricity-drain",
+            "health": 24,
+            "applied": null
+          },
+          {
+            "tick": 567,
+            "type": "electricity-drain",
+            "health": 23,
+            "applied": null
+          },
+          {
+            "tick": 571,
+            "type": "electricity-drain",
+            "health": 22,
+            "applied": null
+          },
+          {
+            "tick": 575,
+            "type": "electricity-drain",
+            "health": 21,
+            "applied": null
+          },
+          {
+            "tick": 579,
+            "type": "electricity-drain",
+            "health": 20,
+            "applied": null
+          },
+          {
+            "tick": 583,
+            "type": "electricity-drain",
+            "health": 19,
+            "applied": null
+          },
+          {
+            "tick": 587,
+            "type": "electricity-drain",
+            "health": 18,
+            "applied": null
+          },
+          {
+            "tick": 591,
+            "type": "electricity-drain",
+            "health": 17,
+            "applied": null
+          },
+          {
+            "tick": 595,
+            "type": "electricity-drain",
+            "health": 16,
+            "applied": null
+          },
+          {
+            "tick": 599,
+            "type": "electricity-drain",
+            "health": 15,
+            "applied": null
+          },
+          {
+            "tick": 603,
+            "type": "electricity-drain",
+            "health": 14,
+            "applied": null
+          },
+          {
+            "tick": 607,
+            "type": "electricity-drain",
+            "health": 13,
+            "applied": null
+          },
+          {
+            "tick": 611,
+            "type": "electricity-drain",
+            "health": 12,
+            "applied": null
+          },
+          {
+            "tick": 615,
+            "type": "electricity-drain",
+            "health": 11,
+            "applied": null
+          },
+          {
+            "tick": 619,
+            "type": "electricity-drain",
+            "health": 10,
+            "applied": null
+          },
+          {
+            "tick": 623,
+            "type": "electricity-drain",
+            "health": 9,
+            "applied": null
+          },
+          {
+            "tick": 627,
+            "type": "electricity-drain",
+            "health": 8,
+            "applied": null
+          },
+          {
+            "tick": 631,
+            "type": "electricity-drain",
+            "health": 7,
+            "applied": null
+          },
+          {
+            "tick": 635,
+            "type": "electricity-drain",
+            "health": 6,
+            "applied": null
+          },
+          {
+            "tick": 639,
+            "type": "electricity-drain",
+            "health": 5,
+            "applied": null
+          },
+          {
+            "tick": 643,
+            "type": "electricity-drain",
+            "health": 4,
+            "applied": null
+          },
+          {
+            "tick": 647,
+            "type": "electricity-drain",
+            "health": 3,
+            "applied": null
+          },
+          {
+            "tick": 651,
+            "type": "electricity-drain",
+            "health": 2,
+            "applied": null
+          },
+          {
+            "tick": 655,
+            "type": "electricity-drain",
+            "health": 1,
+            "applied": null
+          },
+          {
+            "tick": 659,
+            "type": "electricity-drain",
+            "health": 0,
+            "applied": null
+          },
+          {
+            "tick": 720,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 740,
+            "type": "cork-player-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 800,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 820,
+            "type": "cork-wall-impact",
+            "health": null,
+            "applied": null
+          },
+          {
+            "tick": 900,
+            "type": "cork-fired",
+            "health": null,
+            "applied": null
+          }
+        ],
+        "finalHealth": 80,
+        "remainingProjectiles": 0,
+        "remainingBeams": 1,
+        "pending": []
+      }
+    }
+  ]
+}

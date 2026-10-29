@@ -1,0 +1,68 @@
+{
+  "scope": "Read-only analysis of the retained actual failed external route; no rerun or product-defect claim.",
+  "input": "evidence/browser/earned-level10-course1-crp-first-ten-vehicle-route.json",
+  "firstPickup": {
+    "tick": 955,
+    "state": {
+      "x": 7438.974609375,
+      "y": 2773.4814453125,
+      "z": -6734.06298828125,
+      "yawUnits": 38424,
+      "animation": "decha.normal.gnd",
+      "frame": 2.5,
+      "health": 100,
+      "coins": 454,
+      "gloves": 0,
+      "lives": 3,
+      "checkpoints": 1,
+      "deathTicks": 0,
+      "fallTicks": 0
+    }
+  },
+  "closestArrival": {
+    "tick": 966,
+    "distance": 27.32557550733419,
+    "state": {
+      "x": 7466.18798828125,
+      "y": 2791.988037109375,
+      "z": -6775.404296875,
+      "yawUnits": 41075,
+      "animation": "decha.normal.gnd",
+      "frame": 5.25,
+      "health": 100,
+      "coins": 454,
+      "gloves": 0,
+      "lives": 3,
+      "checkpoints": 1,
+      "deathTicks": 0,
+      "fallTicks": 0
+    }
+  },
+  "oldArrivalRadius": 20,
+  "proposedArrivalRadius": 40,
+  "proposedRecedingGuard": {
+    "nearestBelow": 180,
+    "distanceIncrease": 60,
+    "ticksSinceNearestAbove": 24
+  },
+  "actualFatalContact": {
+    "tick": 1269,
+    "fatal": true,
+    "reason": "obstacle",
+    "center": {
+      "x": 7467.6171875,
+      "y": 2639.365478515625,
+      "z": -6732.13427734375
+    },
+    "radius": 10,
+    "contacts": [
+      {
+        "sourceOffset": 307292,
+        "name": "detach13110",
+        "faceIndex": 0,
+        "type": 64
+      }
+    ]
+  },
+  "interpretation": "The item was collected at955, but the observed route never entered20-unit arrival radius; continuing to aim behind caused an orbit and fatal original obstacle contact1269. Use40-unit arrival with actual pickup requirement and stop when an approached waypoint recedes. No collision/pickup/physics change."
+}

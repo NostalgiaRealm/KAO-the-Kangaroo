@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "scope": "Original procedural activation at world/mesh/sea admission boundaries.\n\nOriginal4a9ce0/4a5be0 and4a9820/470a50 run with one authored-style\nworld owner and an entirely clipped triangle. Original496e50/497730 runs with\none model descriptor. Native renderer callbacks and model projection are inert;\nsea stops after494c90 has written activation, before its later raster loop.\n",
+  "inputSha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "toolSha256": "c8c41beb874dd9560b726fc429e41b3233b9cad7018267fb1deec33fa29b1b24",
+  "machineSha256": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a",
+  "native": {
+    "cases": [
+      {
+        "kind": "world",
+        "name": "admitted-clipped-triangle",
+        "bounds": {
+          "min": [
+            -20,
+            -20,
+            50
+          ],
+          "max": [
+            20,
+            20,
+            100
+          ]
+        },
+        "flags": 2,
+        "visible": true,
+        "zoneHidden": false,
+        "admitted": true,
+        "active": true,
+        "commonTriangleClipBits": 1
+      },
+      {
+        "kind": "world",
+        "name": "wrong-difficulty",
+        "bounds": {
+          "min": [
+            -20,
+            -20,
+            50
+          ],
+          "max": [
+            20,
+            20,
+            100
+          ]
+        },
+        "flags": 1,
+        "visible": true,
+        "zoneHidden": false,
+        "admitted": false,
+        "active": false,
+        "commonTriangleClipBits": 1
+      },
+      {
+        "kind": "world",
+        "name": "hidden",
+        "bounds": {
+          "min": [
+            -20,
+            -20,
+            50
+          ],
+          "max": [
+            20,
+            20,
+            100
+          ]
+        },
+        "flags": 2,
+        "visible": false,
+        "zoneHidden": false,
+        "admitted": false,
+        "active": false,
+        "commonTriangleClipBits": 1
+      },
+      {
+        "kind": "world",
+        "name": "zone-hidden",
+        "bounds": {
+          "min": [
+            -20,
+            -20,
+            50
+          ],
+          "max": [
+            20,
+            20,
+            100
+          ]
+        },
+        "flags": 2,
+        "visible": true,
+        "zoneHidden": true,
+        "admitted": false,
+        "active": false,
+        "commonTriangleClipBits": 1
+      },
+      {
+        "kind": "world",
+        "name": "behind",
+        "bounds": {
+          "min": [
+            -20,
+            -20,
+            -100
+          ],
+          "max": [
+            20,
+            20,
+            -50
+          ]
+        },
+        "flags": 2,
+        "visible": true,
+        "zoneHidden": false,
+        "admitted": false,
+        "active": false,
+        "commonTriangleClipBits": 1
+      },
+      {
+        "kind": "world",
+        "name": "outside-side",
+        "bounds": {
+          "min": [
+            200,
+            -20,
+            50
+          ],
+          "max": [
+            250,
+            20,
+            100
+          ]
+        },
+        "flags": 2,
+        "visible": true,
+        "zoneHidden": false,
+        "admitted": false,
+        "active": false,
+        "commonTriangleClipBits": 1
+      },
+      {
+        "kind": "world",
+        "name": "near-equality",
+        "bounds": {
+          "min": [
+            -1,
+            -1,
+            16
+          ],
+          "max": [
+            1,
+            1,
+            16
+          ]
+        },
+        "flags": 2,
+        "visible": true,
+        "zoneHidden": false,
+        "admitted": false,
+        "active": false,
+        "commonTriangleClipBits": 1
+      },
+      {
+        "kind": "shield",
+        "name": "drawn",
+        "bounds": {
+          "min": [
+            -65553,
+            -65553,
+            -65553
+          ],
+          "max": [
+            65553,
+            65553,
+            65553
+          ]
+        },
+        "drawn": true,
+        "active": true
+      },
+      {
+        "kind": "shield",
+        "name": "not-drawn",
+        "bounds": {
+          "min": [
+            -65553,
+            -65553,
+            -65553
+          ],
+          "max": [
+            65553,
+            65553,
+            65553
+          ]
+        },
+        "drawn": false,
+        "active": false
+      },
+      {
+        "kind": "shield",
+        "name": "outside-group",
+        "bounds": {
+          "min": [
+            -20,
+            -20,
+            -100
+          ],
+          "max": [
+            20,
+            20,
+            -50
+          ]
+        },
+        "drawn": true,
+        "active": false
+      },
+      {
+        "kind": "sea",
+        "enabled": false,
+        "seaActive": false,
+        "active": false
+      },
+      {
+        "kind": "sea",
+        "enabled": false,
+        "seaActive": true,
+        "active": false
+      },
+      {
+        "kind": "sea",
+        "enabled": true,
+        "seaActive": false,
+        "active": false
+      },
+      {
+        "kind": "sea",
+        "enabled": true,
+        "seaActive": true,
+        "active": true
+      }
+    ],
+    "nativeView": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "nativePlanes": [
+      [
+        0.0,
+        0.7808687686920166,
+        -0.6246950030326843,
+        0.0
+      ],
+      [
+        0.0,
+        -0.7808687686920166,
+        -0.6246950030326843,
+        0.0
+      ],
+      [
+        0.7071067690849304,
+        0.0,
+        -0.7071067690849304,
+        0.0
+      ],
+      [
+        -0.7071067690849304,
+        0.0,
+        -0.7071067690849304,
+        0.0
+      ]
+    ],
+    "farClip": 1000
+  }
+}

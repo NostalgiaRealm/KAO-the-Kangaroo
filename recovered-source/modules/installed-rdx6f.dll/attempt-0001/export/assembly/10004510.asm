@@ -1,0 +1,3 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 10004510 thunk_FUN_10001b10
+10004510	e990cbffff	JMP 0x100010a5

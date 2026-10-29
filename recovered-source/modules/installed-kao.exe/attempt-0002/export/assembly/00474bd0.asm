@@ -1,0 +1,8 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00474bd0 reviewed_ilt_target_00474bd0
+00474bd0	8b442408	MOV EAX,dword ptr [ESP + 0x8]
+00474bd4	85c0	TEST EAX,EAX
+00474bd6	750b	JNZ 0x00474be3
+00474bd8	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+00474bdc	c7401800000000	MOV dword ptr [EAX + 0x18],0x0
+00474be3	c3	RET

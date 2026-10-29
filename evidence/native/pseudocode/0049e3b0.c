@@ -1,0 +1,19 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 0049e3b0
+
+void FUN_0049e3b0(void)
+
+{
+  int *piVar1;
+  
+  piVar1 = &DAT_005cd464;
+  do {
+    if (piVar1[-0x11] != 0) {
+      *piVar1 = *piVar1 + 1;
+    }
+    piVar1 = piVar1 + 0x16;
+  } while (piVar1 < &DAT_005e3464);
+  return;
+}
+
+

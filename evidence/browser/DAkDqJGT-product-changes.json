@@ -1,0 +1,60 @@
+{
+  "scope": "Product source comparison for latest built runtime against archived D7; source and runtime hashes, not a new gameplay test. Live D7 campaign remains paused.",
+  "previousBundle": "index-D7-wt8RR.js",
+  "bundle": "index-DAkDqJGT.js",
+  "bundleSha256": "69303cab0dd2c26770f4580d5f4cafa3aa0cdaf0bfd4bb14e050ac9baf4859e3",
+  "changes": [
+    {
+      "file": "src/game/campaign.js",
+      "beforeSha256": "ac279263589b6ee45c653de9a4180829377a27cdd35525bd10c2a2421d0bb5af",
+      "afterSha256": "68fa6b691547f9066f3e36aab92e60221c94f840af87371f981c6cd690cc07c8"
+    },
+    {
+      "file": "src/game/lifecycle.js",
+      "beforeSha256": "6f42c8db8b2087a91969d0e0d24afdf1b7da3afc1b91b22896554d99db8220e5",
+      "afterSha256": "67e22b5d7e40669e584850adadcc74b572abc15aa578c3018f8916061baf2f72"
+    },
+    {
+      "file": "src/game/pickups.js",
+      "beforeSha256": "f8d39e75f439ae9cccde33a6538cd10da01a545b550036c4f39b4d8e36fa3b1d",
+      "afterSha256": "9d0f900f95703df99fa5c19add50bf59f550cc5d91f5db717b6dfb0dfa0128a5"
+    },
+    {
+      "file": "src/main.js",
+      "beforeSha256": "b766f8981c9128a1da102148170592f55b7619c8598027c96ce76720239c96d2",
+      "afterSha256": "c0e19ecbe14b587a0a7eaad4cf4c5a689e5314ad371c75c4d9e2bc6a70458c5f"
+    },
+    {
+      "file": "src/object-motion.js",
+      "beforeSha256": "cf0c05d0363fa699f8227cd3dd6459de55c1f1f727dbd5e2696e1420df64184b",
+      "afterSha256": "9772b071a273335b18967571705170077511dc650ce9ff95eb5fd734db982747"
+    }
+  ],
+  "corrections": [
+    {
+      "behavior": "Conditional parent pickup restoration after bonus retry",
+      "files": [
+        "src/game/campaign.js",
+        "src/game/lifecycle.js",
+        "src/game/pickups.js",
+        "src/main.js"
+      ],
+      "evidence": [
+        "evidence/native/bonus-return-pickups-comparison.json",
+        "evidence/native/bonus-return-pickups-focused-tests.txt",
+        "evidence/native/bonus-return-pickups-regression-tests.txt"
+      ]
+    },
+    {
+      "behavior": "Native intermediate precision and Hermite order in moving-object translation",
+      "files": [
+        "src/object-motion.js"
+      ],
+      "evidence": [
+        "evidence/native/level12-motion-applied-provenance.json",
+        "evidence/native/level11-motion-comparison.json",
+        "evidence/native/level12-motion-applied-comparison.json"
+      ]
+    }
+  ]
+}

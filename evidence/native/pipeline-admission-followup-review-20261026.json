@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only code review and bounded status/tool snapshot hash checks; no export, full verifier, project modification or runtime was run.",
+  "status": {
+    "path": "recovered-source/verification/pipeline-status-20261026.json",
+    "sha256": "7fa0228cc00b15c8075bc5196626ca279adb940788c950b3b1f1c44d97a1e95a",
+    "createdUtc": "2026-10-26T13:27:12.996562+00:00"
+  },
+  "reviewedCode": [
+    {
+      "path": "tools/native/full_game/workflow.py",
+      "sha256": "ad4aa69d6354c761d4ba8db8a12dfc6fc40e8700d3bcd87a2c4acf88c7b2b63a"
+    },
+    {
+      "path": "tools/native/full_game/verify_exports.py",
+      "sha256": "1c478efa55aa8f5403a4540a1e89485655821a7b7cad1c291dce1902d4993c88"
+    }
+  ],
+  "checks": [
+    {
+      "module": "installed-kao.exe",
+      "statusAttempt": "attempt-0003",
+      "currentAttempt": "attempt-0003",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 6,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "disc-autorun.exe",
+      "statusAttempt": "attempt-0003",
+      "currentAttempt": "attempt-0003",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 5,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "disc-data-input.dll",
+      "statusAttempt": "attempt-0002",
+      "currentAttempt": "attempt-0002",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 5,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "disc-data-rdx6f.dll",
+      "statusAttempt": "attempt-0002",
+      "currentAttempt": "attempt-0002",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 4,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "disc-data-sound.dll",
+      "statusAttempt": "attempt-0003",
+      "currentAttempt": "attempt-0003",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 3,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "installed-kaodll32.dll",
+      "statusAttempt": "attempt-0002",
+      "currentAttempt": "attempt-0003",
+      "latestPointerHashMatchesStatus": false,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 4,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "installed-rdx6f.dll",
+      "statusAttempt": "attempt-0002",
+      "currentAttempt": "attempt-0002",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 4,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "derived-kaodll32-live",
+      "statusAttempt": "attempt-0002",
+      "currentAttempt": "attempt-0004",
+      "latestPointerHashMatchesStatus": false,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 4,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "nomouse-original",
+      "statusAttempt": "attempt-0001",
+      "currentAttempt": "attempt-0001",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 4,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "nomouse-relocated-file20",
+      "statusAttempt": "attempt-0001",
+      "currentAttempt": "attempt-0001",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 4,
+      "toolSourceHashMismatches": []
+    },
+    {
+      "module": "nomouse-relocated-cs1000",
+      "statusAttempt": "attempt-0001",
+      "currentAttempt": "attempt-0001",
+      "latestPointerHashMatchesStatus": true,
+      "currentState": "export_verified",
+      "frozenToolSourceCount": 4,
+      "toolSourceHashMismatches": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "status-refresh",
+      "detail": "Two latest pointers advanced after this historical status: installed Kaodll32 attempt0003 and derived live view attempt0004. Refresh consolidated status after the protection continuation review before calling it final."
+    },
+    {
+      "severity": "future-hardening",
+      "detail": "verify_module reports initialized_memory_hashes_available=false rather than an error when a memory.tsv hash is absent, and verify_corpus does not rehash frozen tool sources. Current selected exports report all initialized hashes available and all47 frozen source copies plus47 attempt copies rehashed correctly in this independent review. Not a current integrity blocker."
+    }
+  ],
+  "reviewConclusion": "No material current-export admission blocker found. Requested-edit audits require complete manifest identity/count/status, requested entries in exports, defined requested data and switch/continuation targets in owner bodies; input bytes, full initialized memory where mapped, coverage partitions and per-function export indexes are reconciled. Decompiler semantics and unreached protected code remain explicit separate limits."
+}

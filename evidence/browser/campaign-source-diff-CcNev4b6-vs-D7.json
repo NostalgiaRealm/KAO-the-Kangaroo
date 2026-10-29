@@ -1,0 +1,75 @@
+{
+  "scope": "Offline source inventory comparison and adapter-scope review, not runtime parity. Original archived D7 and Cc source files remain untouched.",
+  "fromBundle": "index-D7-wt8RR.js",
+  "toBundle": "index-CcNev4b6.js",
+  "fromSourceCount": 183,
+  "toSourceCount": 184,
+  "changes": [
+    {
+      "path": "src/audio.js",
+      "beforeSha256": "f81d6ec9ed3983f6351d3ae77a598d5d8d95c5c5dc25a9c88720bd1bb25f3495",
+      "afterSha256": "42237dc025962a75553f464c43875e5356621d8d82bcc7a724c14fbe7c6bd963",
+      "review": "Music volume curve and buffer pause; physical audio is outside the route model."
+    },
+    {
+      "path": "src/game/campaign.js",
+      "beforeSha256": "ac279263589b6ee45c653de9a4180829377a27cdd35525bd10c2a2421d0bb5af",
+      "afterSha256": "68fa6b691547f9066f3e36aab92e60221c94f840af87371f981c6cd690cc07c8",
+      "review": "Conditional parent pickup restoration after bonus retry; models stop before transitions."
+    },
+    {
+      "path": "src/game/collision.js",
+      "beforeSha256": "9500f4d1d0d2d360f4fd0c7e3dea70c2380e307867ce1bfab0810f175bb18f67",
+      "afterSha256": "658b1cd9575d0076a47f4e9cbcb1424696032824b717c0e8fef00ace60b5118b",
+      "review": "MovingObjMaxDelta default100 carry rejection; exact archived collision component used."
+    },
+    {
+      "path": "src/game/lifecycle.js",
+      "beforeSha256": "6f42c8db8b2087a91969d0e0d24afdf1b7da3afc1b91b22896554d99db8220e5",
+      "afterSha256": "67e22b5d7e40669e584850adadcc74b572abc15aa578c3018f8916061baf2f72",
+      "review": "Conditional parent pickup restoration after bonus retry; models refuse active reload window and stop before retry."
+    },
+    {
+      "path": "src/game/pickups.js",
+      "beforeSha256": "f8d39e75f439ae9cccde33a6538cd10da01a545b550036c4f39b4d8e36fa3b1d",
+      "afterSha256": "9d0f900f95703df99fa5c19add50bf59f550cc5d91f5db717b6dfb0dfa0128a5",
+      "review": "Conditional parent pickup archive merge; current snapshot items restored; no model bonus return."
+    },
+    {
+      "path": "src/game/sound-events.js",
+      "beforeSha256": "1ce92a2b9caedda74699c0e39adba71f0b8aab9d5f719772b04d8e783f159c7e",
+      "afterSha256": "6629f3f31b7f433eb42c31853d2a4220f9cdc77cd852df3924d326ef8bcc9832",
+      "review": "Native ranges, source origins, auto zones and one-shot voice ownership; logical descriptors run without a physical backend."
+    },
+    {
+      "path": "src/game/sound-runtime.js",
+      "beforeSha256": "fa55f67bb3f64d36520700ae22a7b15e8f276569a32c3b756d7541698460a3bc",
+      "afterSha256": "7f9575d41194fcb3fa804ec0c283801d8558e74c12a021561015e17db18cdacb",
+      "review": "Physical mixer pause ownership; excluded from detached routing."
+    },
+    {
+      "path": "src/main.js",
+      "beforeSha256": "b766f8981c9128a1da102148170592f55b7619c8598027c96ce76720239c96d2",
+      "afterSha256": "c62f8521b5b5c2c0c8dd9ef7f3396cafe81ccf828737b29de76d8ee7b0d2d1df",
+      "review": "Bonus-return integration and audio dispatch; ordinary movement dispatcher preserved."
+    },
+    {
+      "path": "src/object-motion.js",
+      "beforeSha256": "cf0c05d0363fa699f8227cd3dd6459de55c1f1f727dbd5e2696e1420df64184b",
+      "afterSha256": "9772b071a273335b18967571705170077511dc650ce9ff95eb5fd734db982747",
+      "review": "Native PC24 translation rounding; exact archived sampler used in both models and phase forecasts."
+    },
+    {
+      "path": "src/proxy-sound.js",
+      "beforeSha256": null,
+      "afterSha256": "494d03625d10598af5bbbd70ff1e138fd79aff52cced73fc22d070d2729b615d",
+      "review": "New native cached proxy model sound bounds; reconstructed by source and restored from actual context."
+    },
+    {
+      "path": "src/scene-events.js",
+      "beforeSha256": "9ef79b9124d9b4115ab64c7f65ff5d66790ec059ada651cc61dadb2fcb05ce69",
+      "afterSha256": "e04d22eed106c2a17b077b5fd0a5ac533f05885878fb7d2ed0e61b2e29debe90",
+      "review": "Cached proxy sound positions, source frame dispatch and cache snapshot; adapter now preserves mesh names and requires exact fresh cache."
+    }
+  ]
+}

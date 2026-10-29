@@ -1,0 +1,11 @@
+--- before/src/model-draw.js
++++ after/src/model-draw.js
+@@ -23,7 +23,7 @@
+   ...(policy==='split'?{transparent:pass===2,depthWrite:pass===1,blending:pass===2?THREE.NormalBlending:THREE.NoBlending}:{}),pass};
+ }
+ export const nativeModelKeyedTexture=data=>data.nativeTextureMode===1;
+-const ignored=new Set(['id','uuid','version','userData','_listeners','name','type','onBeforeCompile','customProgramCacheKey','opacity','side','transparent','depthWrite','visible']);
++const ignored=new Set(['id','uuid','version','userData','_listeners','name','type','onBeforeCompile','onBeforeRender','customProgramCacheKey','opacity','side','transparent','depthWrite','visible']);
+ const shaderFields=new Set(['map','alphaMap','alphaTest','vertexColors','fog','side','transparent','flatShading','premultipliedAlpha','alphaHash','alphaToCoverage']);
+ 
+ /**Isolated draw views. Existing animation/lighting/collision keep using the

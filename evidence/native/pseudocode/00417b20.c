@@ -1,0 +1,12 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 00417b20
+
+float10 FUN_00417b20(float *param_1,float *param_2)
+
+{
+  return (float10)*param_1 * (float10)*param_2 +
+         (float10)param_1[1] * (float10)param_2[1] + (float10)param_1[2] * (float10)param_2[2] +
+         (float10)param_2[3];
+}
+
+

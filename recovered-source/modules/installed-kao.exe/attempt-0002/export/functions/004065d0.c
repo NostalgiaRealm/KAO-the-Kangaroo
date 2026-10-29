@@ -1,0 +1,75 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 004065d0 FUN_004065d0
+ * Signature and identifiers may be inferred. Body: 004065d0-004066ad
+ * Decompiler message: 
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_004065d0(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  code **ppcVar4;
+  code *apcStack_64 [3];
+  code **ppcStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  code *pcStack_4c;
+  undefined4 uStack_48;
+  undefined4 *puStack_44;
+  undefined *puStack_40;
+  undefined4 *puStack_3c;
+  undefined4 local_2c [6];
+  undefined4 local_14;
+  undefined2 local_a;
+  undefined4 local_4;
+  
+  if (DAT_005ccf78 != 0) {
+    local_14 = 0xac44;
+    local_a = 0x10;
+    local_4 = 80000;
+    puVar3 = local_2c;
+    ppcVar4 = apcStack_64;
+    for (iVar2 = 0xb; iVar2 != 0; iVar2 = iVar2 + -1) {
+      *ppcVar4 = (code *)*puVar3;
+      puVar3 = puVar3 + 1;
+      ppcVar4 = ppcVar4 + 1;
+    }
+    thunk_FUN_0049ca50(&DAT_0050bdc8);
+    puVar3 = local_2c;
+    ppcVar4 = apcStack_64;
+    for (iVar2 = 0xb; iVar2 != 0; iVar2 = iVar2 + -1) {
+      *ppcVar4 = (code *)*puVar3;
+      puVar3 = puVar3 + 1;
+      ppcVar4 = ppcVar4 + 1;
+    }
+    thunk_FUN_0049ca50(&DAT_004e4c94);
+    puStack_3c = &DAT_004e4890;
+    puStack_40 = &DAT_004c9178;
+    puStack_44 = DAT_0050bdc8;
+    uStack_48 = 0x406644;
+    (**(code **)*DAT_0050bdc8)();
+    uStack_48 = 0;
+    pcStack_4c = (code *)0x0;
+    uStack_50 = 0;
+    uStack_54 = 0;
+    ppcStack_58 = (code **)0x406652;
+    _DAT_004e487c = CallDLL();
+    ppcStack_58 = apcStack_64 + 6;
+    apcStack_64[2] = (code *)0x0;
+    apcStack_64[1] = (code *)0x0;
+    apcStack_64[0] = reviewed_ilt_target_00406d70;
+    _DAT_004e4878 = 20000;
+    _DAT_004e4880 = 60000;
+    _DAT_004e4884 = _DAT_004e487c;
+    DAT_004e4888 = _DAT_004e487c;
+    uVar1 = CallDLL(0,0);
+    CallDLL(uVar1,1);
+    (**(code **)(*DAT_004e4890 + 0xc))(DAT_004e4890,2,&DAT_004e4878);
+  }
+  return;
+}
+

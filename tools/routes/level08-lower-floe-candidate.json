@@ -1,0 +1,110 @@
+{
+  "scope": "Bounded frozen0u CPU continuation from actual paused8085 on kra26. No live continuation claim. NativeFallRecovery is included; source owner bounds and enemy-zone enable callbacks run. Stops on any positive native fall counter. The absolute-920 guard is an additional safety bound, not a native death threshold. This phase-specific trial stayed above-755 and had no fall counter or health loss.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-cad47219.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920,
+    "failStops": [
+      "positive fallTicks (existing driver guard)",
+      "health decreased",
+      "Y below-920 additional safety bound",
+      "clock rewind or observation gap above32",
+      "leg maxTicks exceeded"
+    ]
+  },
+  "preconditions": [
+    "Actual kra26 tick8085:80health252coins3lives,CP2492; PINGWIN2 state255.",
+    "Continuous ordinary input only. Final jump has land:false then punch while approaching the snowman; do not insert an airborne wait."
+  ],
+  "sections": {
+    "kra26-to-shore": [
+      {
+        "kind": "walk",
+        "target": [
+          4430,
+          2020
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          4500,
+          2090
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          4620,
+          2160
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": false
+      },
+      {
+        "kind": "walk",
+        "target": [
+          4780,
+          2225
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          4800,
+          2340
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-kra26-state.json",
+    "level08-course1-kra26-planning-state.json",
+    "level08-continuation-kra26-shore-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "endTick": 8700,
+    "position": {
+      "x": 4793.11767578125,
+      "y": -744.2741088867188,
+      "z": 2319.2705078125
+    },
+    "health": 80,
+    "maxFallTicks": 0,
+    "minY": -754.9987182617188,
+    "snowmanState": 255
+  }
+}

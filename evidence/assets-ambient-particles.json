@@ -1,0 +1,21 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "runtimeSceneEmitterRecords": {"smoke3": 17, "bubbles5": 6, "surfaceRipple6": 0},
+  "source": {
+    "smoke": ["0047ae20 constructor", "0047aac0 initializer", "0047aba0 update"],
+    "bubbles": ["0047bb70 constructor", "0047b6b0 initializer", "0047b830 update"],
+    "surfaceRipple": ["00477a10 case6", "0047bd20 initializer", "0047bdf0 update"],
+    "rendering": ["004973e0 billboards", "00492d00 texture loading"]
+  },
+  "textures": ["particle/smoke.bmp", "particle/banka.bmp", "particle/okr2.bmp"],
+  "smoke": "Capacity is trunc(abs(maxY-minY)/64+Param1), initially half populated; emission threshold is trunc3500/Param2. Original velocity, lifetime resets, fade ramp, encoded color and alternating rotation use PC24 arithmetic and the shared random stream.",
+  "bubbles": "Param1 capacity; Param2 zero starts full, otherwise starts one and controls staggered emission. Flags1 chooses a diagonal line through the XZ bounds; other flags choose independent X/Z. The original randomized age, growth, rise velocity, acceleration, alternating cosine drift, fixed diffuse0xc8787878 and surface resets are retained. Param4=1 removes each bubble at the ceiling and releases the group on the next update after all are gone.",
+  "ripples": "Flags0 bubbles create class6 at the source ceiling before reset/removal. Ripple starts4 units above that position, retains original initial size, target size, growth rate, derived lifetime, alpha and0x3fff pitch quantized by the renderer. New groups allocate in the shared pool and may update later in the same simulation traversal.",
+  "scheduling": "All groups are ordinary simulation-phase groups, no fast/render/always flags. Capture/restore preserves particles, counters and group IDs; shared RNG and pool snapshots remain owned by SceneEvents.",
+  "validation": "Seven original x86 constructor/update/RNG fixture cases under measured gameplay FPCW007f; nine tests including shared scheduler, checkpoint/RNG replay, single-shot removal, original texture and blend state, reflected geometry and cleanup.",
+  "limits": [
+    "Float comparisons allow2e-5 absolute or2e-7 relative error; discrete fields and RNG compare exactly.",
+    "Native bubble-to-ripple dispatch is captured; class6 dispatch and lifetime run in a separate original fixture. Full-scene pixel parity and original software rasterization are outside these isolated tests.",
+    "The fixture harness shares the isolated PE execution boundary with emulate_ballistic_hazards.py. Neither tool launches the original game or writes its installation."
+  ]
+}

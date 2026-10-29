@@ -1,0 +1,150 @@
+{
+  "scope": "Source-derived logical timeline; loading/decoder/display latency and audiovisual synchronization are not runtime calibrated.",
+  "nativeTicksPerSecond": 125,
+  "cameraTicksPerFrame": 8,
+  "actorTicksPerFrame": 8,
+  "framesPerSecond": 15.625,
+  "evidence": {
+    "filmLoader": "0x44a7f0 detects movie prefix;0x45c740 sets film active0x563d18=1 and stopped0x563d28=0",
+    "activeFilm": "0x45c520",
+    "camera": "0x429330\u21920x42a370 parameter5=0: frame=tick>>3, interpolation=(tick&7)/8",
+    "actors": "0x45d030: frame=tick>>3, interpolation=(tick&7)/8",
+    "end": "0x429e40 returns(frameCount\u22121)*8\u2212tick;0x44aad0 requests state15 at zero",
+    "sceneSwitch": "0x45c630 selects next scene.0x43340\u21920x448490 resets tick;0x44aad0 adjusts timer by accumulated scene lengths.",
+    "durationHelper": "0x45d1e0 returns(frameCount\u22121)*8",
+    "fov": "0x45c740 parses order.def column2 as float, clamps10..175;0x45c630 multiplies it by0x4c7690 then calls renderer projection functions."
+  },
+  "fovDegreesToAngleUnits": 182.04444444444445,
+  "intro": {
+    "scenes": [
+      {
+        "scene": "movies/intro/intro-1a",
+        "cameraFrames": 351,
+        "fovDegrees": 60,
+        "startTick": 0,
+        "durationTicks": 2800,
+        "startSeconds": 0.0,
+        "durationSeconds": 22.4,
+        "endTick": 2800
+      },
+      {
+        "scene": "movies/intro/intro-2a",
+        "cameraFrames": 31,
+        "fovDegrees": 60,
+        "startTick": 2800,
+        "durationTicks": 240,
+        "startSeconds": 22.4,
+        "durationSeconds": 1.92,
+        "endTick": 3040
+      },
+      {
+        "scene": "movies/intro/intro-3a",
+        "cameraFrames": 16,
+        "fovDegrees": 60,
+        "startTick": 3040,
+        "durationTicks": 120,
+        "startSeconds": 24.32,
+        "durationSeconds": 0.96,
+        "endTick": 3160
+      },
+      {
+        "scene": "movies/intro/intro-4a",
+        "cameraFrames": 35,
+        "fovDegrees": 73,
+        "startTick": 3160,
+        "durationTicks": 272,
+        "startSeconds": 25.28,
+        "durationSeconds": 2.176,
+        "endTick": 3432
+      },
+      {
+        "scene": "movies/intro/intro-5a",
+        "cameraFrames": 61,
+        "fovDegrees": 73,
+        "startTick": 3432,
+        "durationTicks": 480,
+        "startSeconds": 27.456,
+        "durationSeconds": 3.84,
+        "endTick": 3912
+      },
+      {
+        "scene": "movies/intro/intro-6a",
+        "cameraFrames": 216,
+        "fovDegrees": 45,
+        "startTick": 3912,
+        "durationTicks": 1720,
+        "startSeconds": 31.296,
+        "durationSeconds": 13.76,
+        "endTick": 5632
+      },
+      {
+        "scene": "movies/intro/intro-7a",
+        "cameraFrames": 101,
+        "fovDegrees": 45,
+        "startTick": 5632,
+        "durationTicks": 800,
+        "startSeconds": 45.056,
+        "durationSeconds": 6.4,
+        "endTick": 6432
+      },
+      {
+        "scene": "movies/intro/intro-8a",
+        "cameraFrames": 86,
+        "fovDegrees": 60,
+        "startTick": 6432,
+        "durationTicks": 680,
+        "startSeconds": 51.456,
+        "durationSeconds": 5.44,
+        "endTick": 7112
+      }
+    ],
+    "durationTicks": 7112,
+    "durationSeconds": 56.896
+  },
+  "outro": {
+    "scenes": [
+      {
+        "scene": "movies/outro/outro-1a",
+        "cameraFrames": 301,
+        "fovDegrees": 75,
+        "startTick": 0,
+        "durationTicks": 2400,
+        "startSeconds": 0.0,
+        "durationSeconds": 19.2,
+        "endTick": 2400
+      },
+      {
+        "scene": "movies/outro/outro-2a",
+        "cameraFrames": 401,
+        "fovDegrees": 45,
+        "startTick": 2400,
+        "durationTicks": 3200,
+        "startSeconds": 19.2,
+        "durationSeconds": 25.6,
+        "endTick": 5600
+      },
+      {
+        "scene": "movies/outro/outro-3a",
+        "cameraFrames": 101,
+        "fovDegrees": 45,
+        "startTick": 5600,
+        "durationTicks": 800,
+        "startSeconds": 44.8,
+        "durationSeconds": 6.4,
+        "endTick": 6400
+      },
+      {
+        "scene": "movies/outro/outro-4a",
+        "cameraFrames": 481,
+        "fovDegrees": 45,
+        "startTick": 6400,
+        "durationTicks": 3840,
+        "startSeconds": 51.2,
+        "durationSeconds": 30.72,
+        "endTick": 10240
+      }
+    ],
+    "durationTicks": 10240,
+    "durationSeconds": 81.92
+  }
+}

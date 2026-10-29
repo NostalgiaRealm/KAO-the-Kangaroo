@@ -1,0 +1,29 @@
+--- src/game/collision.js (sealed post-PD020)
++++ src/game/collision.js (PD021)
+@@ -5,6 +5,7 @@
+ import {nativeSupportFromThree} from './player-support.js';
+ import {nativeProxyPlane} from '../proxy-collision-plane.js';
+ import {nativeProxyFloorHeight} from '../proxy-floor-query.js';
++import {hasNativeStaticMapFloor,nativeMapFloorHeight} from '../map-floor-query.js';
+ 
+ /** Native0x444990 XZ containment; the source plane supplies height so
+  * triangulating a source quad does not change its height through rounding. */
+@@ -15,6 +16,10 @@
+   if(item.nativeProxyPlane){
+     distance=item.planeDistance??-n.dot(t.a);
+     y=nativeProxyFloorHeight(t,n,distance,position,maximumY);
++    if(y===null)return null;
++  }else if(item.nativeStaticMapFloor){
++    distance=item.planeDistance;
++    y=nativeMapFloorHeight(item.polygon,n,distance,position,maximumY);
+     if(y===null)return null;
+   }else{
+     const edge = (a, b) => (b.x-a.x)*(position.z-a.z)-(b.z-a.z)*(position.x-a.x);
+@@ -53,6 +58,7 @@
+         item.ownerBox = ownerBox.clone();
+         const plane = part.planes?.[i / 3];
+         if (plane) { item.sourcePlane = new Plane(new Vector3(...plane.slice(0,3)), plane[3]); normal.copy(item.sourcePlane.normal); item.planeDistance = plane[3]; }
++        item.nativeStaticMapFloor=hasNativeStaticMapFloor(part,i/3);
+         if (motionId !== undefined) { item.local = v.map(p => p.clone()); item.localPolygon = item.polygon.map(p => p.clone()); item.localOwnerBox = ownerBox.clone(); this.dynamic.push(item); continue; }
+         const index = this.triangles.push(item) - 1;
+         const loX = Math.floor(box.min.x / cellSize), hiX = Math.floor(box.max.x / cellSize);

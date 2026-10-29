@@ -1,0 +1,59 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bda4a FUN_004bda4a
+004bda4a	55	PUSH EBP
+004bda4b	8bec	MOV EBP,ESP
+004bda4d	8b5510	MOV EDX,dword ptr [EBP + 0x10]
+004bda50	53	PUSH EBX
+004bda51	8b5d0c	MOV EBX,dword ptr [EBP + 0xc]
+004bda54	56	PUSH ESI
+004bda55	8b7508	MOV ESI,dword ptr [EBP + 0x8]
+004bda58	8b4a0c	MOV ECX,dword ptr [EDX + 0xc]
+004bda5b	57	PUSH EDI
+004bda5c	8d7e01	LEA EDI,[ESI + 0x1]
+004bda5f	c60630	MOV byte ptr [ESI],0x30
+004bda62	85db	TEST EBX,EBX
+004bda64	8bc7	MOV EAX,EDI
+004bda66	7e1f	JLE 0x004bda87
+004bda68	895d08	MOV dword ptr [EBP + 0x8],EBX
+004bda6b	33db	XOR EBX,EBX
+004bda6d	8a11	MOV DL,byte ptr [ECX]
+004bda6f	84d2	TEST DL,DL
+004bda71	7406	JZ 0x004bda79
+004bda73	0fbed2	MOVSX EDX,DL
+004bda76	41	INC ECX
+004bda77	eb03	JMP 0x004bda7c
+004bda79	6a30	PUSH 0x30
+004bda7b	5a	POP EDX
+004bda7c	8810	MOV byte ptr [EAX],DL
+004bda7e	40	INC EAX
+004bda7f	ff4d08	DEC dword ptr [EBP + 0x8]
+004bda82	75e9	JNZ 0x004bda6d
+004bda84	8b5510	MOV EDX,dword ptr [EBP + 0x10]
+004bda87	802000	AND byte ptr [EAX],0x0
+004bda8a	85db	TEST EBX,EBX
+004bda8c	7c12	JL 0x004bdaa0
+004bda8e	803935	CMP byte ptr [ECX],0x35
+004bda91	7c0d	JL 0x004bdaa0
+004bda93	48	DEC EAX
+004bda94	803839	CMP byte ptr [EAX],0x39
+004bda97	7505	JNZ 0x004bda9e
+004bda99	c60030	MOV byte ptr [EAX],0x30
+004bda9c	ebf5	JMP 0x004bda93
+004bda9e	fe00	INC byte ptr [EAX]
+004bdaa0	803e31	CMP byte ptr [ESI],0x31
+004bdaa3	7505	JNZ 0x004bdaaa
+004bdaa5	ff4204	INC dword ptr [EDX + 0x4]
+004bdaa8	eb12	JMP 0x004bdabc
+004bdaaa	57	PUSH EDI
+004bdaab	e890a1ffff	CALL 0x004b7c40
+004bdab0	40	INC EAX
+004bdab1	50	PUSH EAX
+004bdab2	57	PUSH EDI
+004bdab3	56	PUSH ESI
+004bdab4	e80773ffff	CALL 0x004b4dc0
+004bdab9	83c410	ADD ESP,0x10
+004bdabc	5f	POP EDI
+004bdabd	5e	POP ESI
+004bdabe	5b	POP EBX
+004bdabf	5d	POP EBP
+004bdac0	c3	RET

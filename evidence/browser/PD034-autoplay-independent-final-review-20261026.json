@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "createdUtc": "2026-10-26T20:51:19.835289+00:00",
+  "status": "Independent read-only implementation review closed with no material blocker in the stable helper/audio scope. No tests, product execution, browser or build performed by reviewer.",
+  "inputs": {
+    "evidence/browser/PD034-autoplay-implementation-handoff-20261026.json": "0ef11bf9f17ff6d79022492f38f9eeea693d39504a343d0d9e979071a11510c5",
+    "src/audio.js": "14f25fadede07363bd97e0de7ca33536942bb14f3cfd163a5d0ca4881d94305e",
+    "src/platform/startup-playback.js": "db7cf3bf23fa5cf374a6d667f15e1c16aae0791b6220769c0e611d42f87c786d",
+    "tests/audio-autoplay.test.js": "bf21e32b0a6cfb3a21f3c138d5253005805711451dc59ba5e7d9ded4492d4293",
+    "tests/startup-playback.test.js": "da7e415ac662322972d41f023c9e95a422addcf0d07d875cbcd96f8366cf6e63",
+    "evidence/browser/PD034-autoplay-source-after-20261026/src/audio.js": "14f25fadede07363bd97e0de7ca33536942bb14f3cfd163a5d0ca4881d94305e",
+    "evidence/browser/PD034-autoplay-source-after-20261026/src/platform/startup-playback.js": "db7cf3bf23fa5cf374a6d667f15e1c16aae0791b6220769c0e611d42f87c786d",
+    "evidence/browser/PD034-autoplay-source-after-20261026/tests/audio-autoplay.test.js": "bf21e32b0a6cfb3a21f3c138d5253005805711451dc59ba5e7d9ded4492d4293",
+    "evidence/browser/PD034-autoplay-source-after-20261026/tests/startup-playback.test.js": "da7e415ac662322972d41f023c9e95a422addcf0d07d875cbcd96f8366cf6e63",
+    "evidence/browser/launch-flow-before-20261026/src/audio.js": "42237dc025962a75553f464c43875e5356621d8d82bcc7a724c14fbe7c6bd963",
+    "evidence/browser/PD034-autoplay-source-20261026.patch": "ea9a85c54b2e3256505c2c88dc5c6c067332bb18b6b515c87c983e5c3d2b96c1",
+    "tests/audio-cancellation.test.js": "866f54e4c929920108e352940d06eb10e613e0dee8ad6a2f2a20948e1c3f29ca",
+    "tests/sound-runtime.test.js": "5d36dd21e465a34424859d468c0c78b21a436f3eb1992733d5d2d4bb0810c620",
+    "src/game/sound-runtime.js": "7f9575d41194fcb3fa804ec0c283801d8558e74c12a021561015e17db18cdacb",
+    "evidence/browser/PD034-autoplay-focused-first-20261026.json": "e472cdccea4e1cbb0baae2b88a9bf544ff33090be27dff8a9e23d251c56cdbc9",
+    "evidence/browser/PD034-autoplay-focused-first-20261026.txt": "f3779f0b0cd25f604537513c2c6cf803fda82026a69296fa91166e182c489980",
+    "evidence/browser/PD034-audio-initial-history-final-20261026.json": "858774a0cb94aed68d1d249e9cc8e2a4d8bd9e95fa140f9f9a25dc3205d2d1f2",
+    "evidence/browser/PD034-audio-initial-history-final-20261026.txt": "6cb32cec155135f399622d7dbe569a9717b793406be0238fb055bbd969185ef8",
+    "evidence/browser/PD034-native-history-compatibility-20261026.json": "6886f980b0102f98c8235d0b64cf0055d67495e79769bb68171d2a9309e13324",
+    "evidence/browser/PD034-native-history-compatibility-20261026.txt": "daa415b81f9036d56528a64baceb39438f383dacc6d94c924edfdd9759d74699"
+  },
+  "findings": [],
+  "reviewedBoundaries": [
+    "StartupVideoPlayback captures one generation per attempt; stale failures return before fallback writes, disposed/replaced ownership invalidates retries, focus permission is rechecked after play resolves, and ended media does not restart. pause/dispose invalidate outstanding generations without pausing a successor.",
+    "Trusted capture ignores synthetic/repeated/hidden events. Audio and video attempts start synchronously before promise awaiting and errors are handled independently; no input cancellation or hold-to-skip ownership is added.",
+    "ensureContext leaves sampleRate unspecified and permits decoding under initial suspension. resume deliberately avoids an initial permission-pending context.resume while unlock starts context and eligible music operations inside the same trusted event.",
+    "Only NotAllowedError is treated as music permission denial. Stale deliberate AbortError handling remains generation-scoped; other media/decode/network errors propagate.",
+    "Focus pause marks outputPaused, advances music generation and suspends output. Trusted unlock does not restart focus-paused music and re-suspends the context if focus was lost during permission grant. Ordinary gameplay pause/music-preview branches remain separate.",
+    "The native scheduler continues to advance while initially locked; presentation drains and compacts only before first successful unlock. Expired/paused voices are dropped from presentation history, live phase/mix retained; ensureContext records initial suspension before the first display, and markAudioUnlocked drains/compacts the final unseen interval. Subsequent catch-up and cue scheduling remain under prior semantics.",
+    "All19 handoff inputs and corresponding source/test snapshots match their bound hashes; retained first25 passes, subsequent9 relevant audio cases and7 native-history compatibility cases account for41 executions/33 distinct checks without failures."
+  ],
+  "retainedResults": [
+    {
+      "path": "evidence/browser/PD034-autoplay-focused-first-20261026.json",
+      "record": {
+        "command": [
+          "node",
+          "--test",
+          "tests/startup-playback.test.js",
+          "tests/audio-autoplay.test.js",
+          "tests/audio-cancellation.test.js"
+        ],
+        "exitCode": 0,
+        "output": "evidence/browser/PD034-autoplay-focused-first-20261026.txt",
+        "outputSha256": "f3779f0b0cd25f604537513c2c6cf803fda82026a69296fa91166e182c489980"
+      }
+    },
+    {
+      "path": "evidence/browser/PD034-audio-initial-history-final-20261026.json",
+      "record": {
+        "command": [
+          "node",
+          "--test",
+          "tests/audio-autoplay.test.js"
+        ],
+        "exitCode": 0,
+        "output": "evidence/browser/PD034-audio-initial-history-final-20261026.txt",
+        "outputSha256": "6cb32cec155135f399622d7dbe569a9717b793406be0238fb055bbd969185ef8"
+      }
+    },
+    {
+      "path": "evidence/browser/PD034-native-history-compatibility-20261026.json",
+      "record": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "pause cancels pending|repeated gameplay pause|shipped31.84ms|one failed dynamic sample|scene reset cancels|component replay initializes restored|disposing an aborted owner",
+          "tests/sound-runtime.test.js"
+        ],
+        "exitCode": 0,
+        "output": "evidence/browser/PD034-native-history-compatibility-20261026.txt",
+        "outputSha256": "daa415b81f9036d56528a64baceb39438f383dacc6d94c924edfdd9759d74699"
+      }
+    }
+  ],
+  "limitations": [
+    "Permission/media are mocked in focused component checks; real browser policy, startup sequencing, main/index ownership and map interaction need root integration/browser validation.",
+    "No claim of native-game equivalence for requested automatic startup; no output sample-rate, mixing, allocator or post-unlock cue policy change is inferred.",
+    "This review covers the frozen two product files and tests. Current root-owned main.js was read for caller context only and is not frozen or admitted by this receipt."
+  ]
+}

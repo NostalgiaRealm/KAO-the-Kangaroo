@@ -1,0 +1,24 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00467500 FUN_00467500
+00467500	8b4c240c	MOV ECX,dword ptr [ESP + 0xc]
+00467504	8b442408	MOV EAX,dword ptr [ESP + 0x8]
+00467508	8b542404	MOV EDX,dword ptr [ESP + 0x4]
+0046750c	d94108	FLD float ptr [ECX + 0x8]
+0046750f	d84804	FMUL float ptr [EAX + 0x4]
+00467512	d94008	FLD float ptr [EAX + 0x8]
+00467515	d84904	FMUL float ptr [ECX + 0x4]
+00467518	dee9	FSUBP
+0046751a	d91a	FSTP float ptr [EDX]
+0046751c	d94008	FLD float ptr [EAX + 0x8]
+0046751f	d809	FMUL float ptr [ECX]
+00467521	d94108	FLD float ptr [ECX + 0x8]
+00467524	d808	FMUL float ptr [EAX]
+00467526	dee9	FSUBP
+00467528	d95a04	FSTP float ptr [EDX + 0x4]
+0046752b	d900	FLD float ptr [EAX]
+0046752d	d84904	FMUL float ptr [ECX + 0x4]
+00467530	d901	FLD float ptr [ECX]
+00467532	d84804	FMUL float ptr [EAX + 0x4]
+00467535	dee9	FSUBP
+00467537	d95a08	FSTP float ptr [EDX + 0x8]
+0046753a	c3	RET

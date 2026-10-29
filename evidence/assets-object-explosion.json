@@ -1,0 +1,34 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "functions": {
+    "breakup": "004a8e20",
+    "proxyDisplayOrder": "00455f30",
+    "emitParticles": "004ab350",
+    "smokeInit": "00481c20",
+    "smokeUpdate": "00481da0",
+    "flashInit": "00485960",
+    "flashUpdate": "00485ac0",
+    "billboardRender": "004973e0"
+  },
+  "originalExecutionFixtures": [
+    "evidence/native/object-explosion-emulated.json",
+    "evidence/native/explosion-particles-emulated.json"
+  ],
+  "implementation": [
+    "src/object-explosion.js",
+    "src/game/object-explosion-particles.js",
+    "src/explosion-particle-visuals.js"
+  ],
+  "integration": "OriginalScene activation/render/disposal; SceneEvents snapshot and native tick update wired by parent",
+  "tests": {
+    "focused": 16,
+    "fullSuite": 291,
+    "result": "passed"
+  },
+  "limitations": [
+    "Not a whole-game visual comparison",
+    "Original global particle pool allocation and cross-class update ordering not reproduced",
+    "Arbitrary cinematic roll billboard orientation not independently compared",
+    "JS floating-point positions use bounded tolerance, not bit-identical x87"
+  ]
+}

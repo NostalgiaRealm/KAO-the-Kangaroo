@@ -1,0 +1,116 @@
+{
+  "scope": "REJECTED for further live use: its third leg jumped during a large turn and failed in the earned run. Original CPU-only supported result is retained below as historical evidence, not successful live handoff.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-3d0af04f.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused26712,60health322coins3lives,CP2492.",
+    "Pause near12100/7590 on static ground before first collapsing ledge. No attempt to punch slowly across the timed ledge."
+  ],
+  "sections": {
+    "final-approach-to-collapse1": [
+      {
+        "kind": "walk",
+        "target": [
+          11380,
+          7125
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11435,
+          7110
+        ],
+        "radius": 6,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11670,
+          7230
+        ],
+        "radius": 14,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          11850,
+          7370
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          12000,
+          7520
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          12100,
+          7590
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-final-approach-state.json",
+    "level08-course1-retry1-final-approach-planning-state.json",
+    "level08-continuation-retry1-final-approach-finalledge1-cadence5-0uLME36y.json",
+    "level08-final-approach-floor-survey.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 27722,
+    "position": {
+      "x": 12096.5986328125,
+      "y": -53.41208267211914,
+      "z": 7587.08349609375
+    },
+    "health": 60,
+    "fallTicks": 0,
+    "coins": 323,
+    "lives": 3
+  },
+  "status": "rejected-after-earned-gap-failure",
+  "rejectedEvidence": [
+    "earned-level08-course1-final-approach-to-collapse1-retry1-continuous.json",
+    "level08-final-gap-input-comparison.json"
+  ]
+}

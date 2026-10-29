@@ -1,0 +1,5 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00458a2c FUN_00458a2c
+00458a2c	8b8030020000	MOV EAX,dword ptr [EAX + 0x230]
+00458a32	8a4010	MOV AL,byte ptr [EAX + 0x10]
+00458a35	c3	RET

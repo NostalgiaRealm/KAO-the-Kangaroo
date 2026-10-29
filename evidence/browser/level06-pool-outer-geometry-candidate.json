@@ -1,0 +1,2841 @@
+{
+  "scope": "Isolated synthetic start at the final pool, not actual earned progression. Uses source player/floor/body collision with original lower-hole collision disabled. Tests static clearance and held-jump reach only; no shark AI, zone scripts, particles, model-proxy collision, camera, RNG or campaign commit. The direct candidate crosses shark paths; the outer candidate follows a conservative contact grid but still needs actual timing/AI validation. Neither is an approved complete live route. Native exit predicate uses heroY+64.",
+  "variant": "outer",
+  "sources": {
+    "public/assets/scenes/level.06.json": "044fa8352a21f58a18b522922f82df5cfc8a8dfdfff27f41a45627f0760cf64f",
+    "src/game/player.js": "e6de95a7fc8eb26e3da0fe7b41098c5fd884e03532a1b65fc686662c232ce5d9",
+    "src/game/player-effects.js": "a33f9d5fe03b79a4434045cb3a22331b5bda53eefd853f96a9a8bd1a4f5a0d1a",
+    "src/game/collision.js": "224e92fab9b80fa2beb5b18083abf99563ffcc9081ea187b9da01928ed871172",
+    "tools/plan_level06_pool.mjs": "a854caeb4f7e410d0cf46cf962e1f22253f4d9521179c50990498e73bc553550",
+    "evidence/browser/level06-shark-clearance.json": "e345ed9ec87651b4859a55289759e4c3a59d0206c7021dfe40ff0cbeca0bc175"
+  },
+  "targets": [
+    [
+      -300,
+      -6675
+    ],
+    [
+      -800,
+      -6675
+    ],
+    [
+      -800,
+      -6700
+    ],
+    [
+      -825,
+      -6700
+    ],
+    [
+      -825,
+      -6725
+    ],
+    [
+      -875,
+      -6725
+    ],
+    [
+      -875,
+      -6825
+    ],
+    [
+      -900,
+      -6825
+    ],
+    [
+      -900,
+      -7050
+    ],
+    [
+      -850,
+      -7050
+    ],
+    [
+      -850,
+      -7400
+    ],
+    [
+      -825,
+      -7400
+    ],
+    [
+      -825,
+      -7450
+    ],
+    [
+      -800,
+      -7450
+    ],
+    [
+      -800,
+      -7500
+    ],
+    [
+      -775,
+      -7500
+    ],
+    [
+      -775,
+      -7550
+    ],
+    [
+      -700,
+      -7550
+    ],
+    [
+      -700,
+      -7575
+    ],
+    [
+      -625,
+      -7575
+    ],
+    [
+      -625,
+      -7600
+    ],
+    [
+      -600,
+      -7600
+    ],
+    [
+      -600,
+      -7625
+    ],
+    [
+      -575,
+      -7625
+    ],
+    [
+      -575,
+      -7650
+    ],
+    [
+      150,
+      -7650
+    ],
+    [
+      150,
+      -7250
+    ],
+    [
+      500,
+      -7420
+    ]
+  ],
+  "milestones": [
+    {
+      "target": [
+        -300,
+        -6675
+      ],
+      "jump": false,
+      "reached": true,
+      "reason": null,
+      "elapsed": 411,
+      "tick": 431,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6660.63232421875
+      },
+      "animation": "run"
+    },
+    {
+      "target": [
+        -800,
+        -6675
+      ],
+      "jump": false,
+      "reached": true,
+      "reason": null,
+      "elapsed": 375,
+      "tick": 806,
+      "position": {
+        "x": -786.1694946289062,
+        "y": 1714.9835205078125,
+        "z": -6676.22802734375
+      },
+      "animation": "run"
+    },
+    {
+      "target": [
+        -800,
+        -6700
+      ],
+      "jump": false,
+      "reached": true,
+      "reason": null,
+      "elapsed": 110,
+      "tick": 916,
+      "position": {
+        "x": -805.990478515625,
+        "y": 1714.9305419921875,
+        "z": -6686.8076171875
+      },
+      "animation": "run"
+    },
+    {
+      "target": [
+        -825,
+        -6700
+      ],
+      "jump": false,
+      "reached": true,
+      "reason": null,
+      "elapsed": 139,
+      "tick": 1055,
+      "position": {
+        "x": -813.0030517578125,
+        "y": 1715.2247314453125,
+        "z": -6708.9609375
+      },
+      "animation": "run"
+    },
+    {
+      "target": [
+        -825,
+        -6725
+      ],
+      "jump": false,
+      "reached": true,
+      "reason": null,
+      "elapsed": 145,
+      "tick": 1200,
+      "position": {
+        "x": -830.9020385742188,
+        "y": 1715.061767578125,
+        "z": -6711.75
+      },
+      "animation": "run"
+    },
+    {
+      "target": [
+        -875,
+        -6725
+      ],
+      "jump": false,
+      "reached": false,
+      "reason": "below-pool-support",
+      "elapsed": 51,
+      "tick": 1251,
+      "position": {
+        "x": -811.2945556640625,
+        "y": 1596.472412109375,
+        "z": -6753.490234375
+      },
+      "animation": "trnl"
+    }
+  ],
+  "everInsideNativeExit": false,
+  "end": {
+    "tick": 1251,
+    "position": {
+      "x": -811.2945556640625,
+      "y": 1596.472412109375,
+      "z": -6753.490234375
+    },
+    "animation": "trnl",
+    "health": 100
+  },
+  "sharkPaths": [
+    {
+      "name": "REKIN_1",
+      "position": [
+        -527.5392,
+        1620,
+        -6823.8628
+      ],
+      "path": [
+        [
+          -747.8212,
+          1620,
+          -6855.5552
+        ],
+        [
+          -95.3667,
+          1620,
+          -6815.8628
+        ],
+        [
+          -739.4296,
+          1620,
+          -6800.1704
+        ]
+      ]
+    },
+    {
+      "name": "REKIN_2",
+      "position": [
+        -181.3038,
+        1620,
+        -7254.1177
+      ],
+      "path": [
+        [
+          -207.7234,
+          1620,
+          -7479.6304
+        ],
+        [
+          -102.5905,
+          1620,
+          -6813.0151
+        ],
+        [
+          -233.5975,
+          1620,
+          -7469.7075
+        ]
+      ]
+    },
+    {
+      "name": "REKIN_4",
+      "position": [
+        127.2067,
+        1620,
+        -6413.6577
+      ],
+      "path": [
+        [
+          250.6893,
+          1620,
+          -6216.6318
+        ],
+        [
+          -95.9751,
+          1620,
+          -6818.8628
+        ],
+        [
+          226.906,
+          1620,
+          -6205.478
+        ]
+      ]
+    },
+    {
+      "name": "REKIN_3",
+      "position": [
+        336.4608,
+        1620,
+        -6897.8628
+      ],
+      "path": [
+        [
+          548.1788,
+          1620,
+          -6966.5552
+        ],
+        [
+          -95.3667,
+          1620,
+          -6815.8628
+        ],
+        [
+          556.5704,
+          1620,
+          -6911.1704
+        ]
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tick": 8,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6000
+      },
+      "animation": "stop",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 16,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6000
+      },
+      "animation": "stop",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 24,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6000.349609375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 32,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6003.38134765625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 40,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6010.14404296875
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 48,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6022.7353515625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 56,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6036.0595703125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 64,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6049.3837890625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 72,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6062.7080078125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 80,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6076.0322265625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 88,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6089.3564453125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 96,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6102.6806640625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 104,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6116.0048828125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 112,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6129.3291015625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 120,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6142.6533203125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 128,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6155.9775390625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 136,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6169.3017578125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 144,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6182.6259765625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 152,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6195.9501953125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 160,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6209.2744140625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 168,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6222.5986328125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 176,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6235.9228515625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 184,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6249.2470703125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 192,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6262.5712890625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 200,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6275.8955078125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 208,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6289.2197265625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 216,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6302.5439453125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 224,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6315.8681640625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 232,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6329.1923828125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 240,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6342.5166015625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 248,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6355.8408203125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 256,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6369.1650390625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 264,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6382.4892578125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 272,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6395.8134765625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 280,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6409.1376953125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 288,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6422.4619140625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 296,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6435.7861328125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 304,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6449.1103515625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 312,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6462.4345703125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 320,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6475.7587890625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 328,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6489.0830078125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 336,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6502.4072265625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 344,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6515.7314453125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 352,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6529.0556640625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 360,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6542.3798828125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 368,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6555.7041015625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 376,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6569.0283203125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 384,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6582.3525390625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 392,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6595.6767578125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 400,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6609.0009765625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 408,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6622.3251953125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 416,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6635.6494140625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 424,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6648.9736328125
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 432,
+      "position": {
+        "x": -300,
+        "y": 1712,
+        "z": -6662.2978515625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 440,
+      "position": {
+        "x": -300.6833801269531,
+        "y": 1712,
+        "z": -6673.59375
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 448,
+      "position": {
+        "x": -301.9577331542969,
+        "y": 1712,
+        "z": -6679.78759765625
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 456,
+      "position": {
+        "x": -302.4403076171875,
+        "y": 1712,
+        "z": -6681.20654296875
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 464,
+      "position": {
+        "x": -302.4403076171875,
+        "y": 1712,
+        "z": -6681.20654296875
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 472,
+      "position": {
+        "x": -302.4403076171875,
+        "y": 1712,
+        "z": -6681.20654296875
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 480,
+      "position": {
+        "x": -302.4403076171875,
+        "y": 1712,
+        "z": -6681.20654296875
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 488,
+      "position": {
+        "x": -302.4403076171875,
+        "y": 1712,
+        "z": -6681.20654296875
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 496,
+      "position": {
+        "x": -302.4403076171875,
+        "y": 1712,
+        "z": -6681.20654296875
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 504,
+      "position": {
+        "x": -302.78619384765625,
+        "y": 1712,
+        "z": -6681.294921875
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 512,
+      "position": {
+        "x": -305.8503112792969,
+        "y": 1712,
+        "z": -6681.70263671875
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 520,
+      "position": {
+        "x": -312.74835205078125,
+        "y": 1712,
+        "z": -6681.77685546875
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 528,
+      "position": {
+        "x": -323.455810546875,
+        "y": 1712,
+        "z": -6681.69482421875
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 536,
+      "position": {
+        "x": -336.5428161621094,
+        "y": 1712,
+        "z": -6681.59521484375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 544,
+      "position": {
+        "x": -349.86773681640625,
+        "y": 1712,
+        "z": -6681.49365234375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 552,
+      "position": {
+        "x": -363.1926574707031,
+        "y": 1712,
+        "z": -6681.39208984375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 560,
+      "position": {
+        "x": -376.51751708984375,
+        "y": 1712,
+        "z": -6681.29052734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 568,
+      "position": {
+        "x": -389.84246826171875,
+        "y": 1712,
+        "z": -6681.18896484375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 576,
+      "position": {
+        "x": -403.16741943359375,
+        "y": 1712,
+        "z": -6681.08740234375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 584,
+      "position": {
+        "x": -416.4923400878906,
+        "y": 1712,
+        "z": -6680.98583984375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 592,
+      "position": {
+        "x": -429.8172302246094,
+        "y": 1712,
+        "z": -6680.88427734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 600,
+      "position": {
+        "x": -443.14215087890625,
+        "y": 1712,
+        "z": -6680.78271484375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 608,
+      "position": {
+        "x": -456.46710205078125,
+        "y": 1712,
+        "z": -6680.68115234375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 616,
+      "position": {
+        "x": -469.7919616699219,
+        "y": 1712,
+        "z": -6680.57958984375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 624,
+      "position": {
+        "x": -483.11688232421875,
+        "y": 1712,
+        "z": -6680.47802734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 632,
+      "position": {
+        "x": -496.44183349609375,
+        "y": 1712,
+        "z": -6680.37646484375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 640,
+      "position": {
+        "x": -509.76678466796875,
+        "y": 1712,
+        "z": -6680.27490234375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 648,
+      "position": {
+        "x": -523.091552734375,
+        "y": 1712,
+        "z": -6680.17333984375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 656,
+      "position": {
+        "x": -536.416259765625,
+        "y": 1712,
+        "z": -6680.07177734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 664,
+      "position": {
+        "x": -549.740966796875,
+        "y": 1712,
+        "z": -6679.97021484375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 672,
+      "position": {
+        "x": -563.065673828125,
+        "y": 1712,
+        "z": -6679.86865234375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 680,
+      "position": {
+        "x": -576.390380859375,
+        "y": 1712,
+        "z": -6679.76708984375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 688,
+      "position": {
+        "x": -589.715087890625,
+        "y": 1712,
+        "z": -6679.66552734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1712,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 696,
+      "position": {
+        "x": -603.039794921875,
+        "y": 1713.048583984375,
+        "z": -6679.56396484375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1713.048583984375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 704,
+      "position": {
+        "x": -616.364501953125,
+        "y": 1713.6785888671875,
+        "z": -6679.46240234375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1713.6785888671875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 712,
+      "position": {
+        "x": -629.689208984375,
+        "y": 1714.1934814453125,
+        "z": -6679.36083984375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.1934814453125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 720,
+      "position": {
+        "x": -643.013916015625,
+        "y": 1713.95166015625,
+        "z": -6679.25927734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1713.95166015625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 728,
+      "position": {
+        "x": -656.338623046875,
+        "y": 1714.092529296875,
+        "z": -6679.15771484375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.092529296875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 736,
+      "position": {
+        "x": -669.663330078125,
+        "y": 1714.2335205078125,
+        "z": -6679.05615234375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.2335205078125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 744,
+      "position": {
+        "x": -682.988037109375,
+        "y": 1714.3743896484375,
+        "z": -6678.95458984375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.3743896484375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 752,
+      "position": {
+        "x": -696.312744140625,
+        "y": 1714.5152587890625,
+        "z": -6678.85302734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.5152587890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 760,
+      "position": {
+        "x": -709.637451171875,
+        "y": 1714.6561279296875,
+        "z": -6678.75146484375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.6561279296875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 768,
+      "position": {
+        "x": -722.962158203125,
+        "y": 1714.7969970703125,
+        "z": -6678.64990234375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.7969970703125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 776,
+      "position": {
+        "x": -736.286865234375,
+        "y": 1714.9378662109375,
+        "z": -6678.54833984375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.9378662109375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 784,
+      "position": {
+        "x": -749.611572265625,
+        "y": 1715.0787353515625,
+        "z": -6678.44677734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1715.0787353515625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 792,
+      "position": {
+        "x": -762.9306640625,
+        "y": 1715.2161865234375,
+        "z": -6678.15576171875
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1715.2161865234375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 800,
+      "position": {
+        "x": -776.2100219726562,
+        "y": 1715.1146240234375,
+        "z": -6677.05419921875
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1715.1146240234375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 808,
+      "position": {
+        "x": -789.4893188476562,
+        "y": 1714.9398193359375,
+        "z": -6675.95263671875
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.9398193359375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 816,
+      "position": {
+        "x": -800.8027954101562,
+        "y": 1714.802490234375,
+        "z": -6675.6943359375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.802490234375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 824,
+      "position": {
+        "x": -807.08154296875,
+        "y": 1714.7415771484375,
+        "z": -6676.44921875
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7415771484375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 832,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 840,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 848,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 856,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 864,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 872,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 880,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 888,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 896,
+      "position": {
+        "x": -808.5352172851562,
+        "y": 1714.730712890625,
+        "z": -6676.8125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.730712890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 904,
+      "position": {
+        "x": -808.3972778320312,
+        "y": 1714.7564697265625,
+        "z": -6678.23193359375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.7564697265625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 912,
+      "position": {
+        "x": -807.2689819335938,
+        "y": 1714.8524169921875,
+        "z": -6683.09619140625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.8524169921875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 920,
+      "position": {
+        "x": -804.3414916992188,
+        "y": 1715.02783203125,
+        "z": -6691.39697265625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1715.02783203125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 928,
+      "position": {
+        "x": -801.6246948242188,
+        "y": 1715.2540283203125,
+        "z": -6702.82275390625
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.2540283203125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 936,
+      "position": {
+        "x": -800.7831420898438,
+        "y": 1715.416015625,
+        "z": -6711.76953125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.416015625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 944,
+      "position": {
+        "x": -800.9400024414062,
+        "y": 1715.476318359375,
+        "z": -6715.42822265625
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.476318359375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 952,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 960,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 968,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 976,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 984,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 992,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1000,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1008,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1016,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1024,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1032,
+      "position": {
+        "x": -800.9898681640625,
+        "y": 1715.4813232421875,
+        "z": -6715.7578125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.4813232421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1040,
+      "position": {
+        "x": -802.3394775390625,
+        "y": 1715.4576416015625,
+        "z": -6715.29541015625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1715.4576416015625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1048,
+      "position": {
+        "x": -806.8096923828125,
+        "y": 1715.3673095703125,
+        "z": -6713.07177734375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1715.3673095703125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1056,
+      "position": {
+        "x": -814.1253051757812,
+        "y": 1715.1982421875,
+        "z": -6708.17822265625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1715.1982421875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1064,
+      "position": {
+        "x": -824.185546875,
+        "y": 1714.97705078125,
+        "z": -6702.1181640625
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.97705078125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1072,
+      "position": {
+        "x": -832.4540405273438,
+        "y": 1714.820068359375,
+        "z": -6698.5986328125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.820068359375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1080,
+      "position": {
+        "x": -835.9873657226562,
+        "y": 1714.76220703125,
+        "z": -6697.63720703125
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.76220703125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1088,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1096,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1104,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1112,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1120,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1128,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1136,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1144,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1152,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1160,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1168,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1176,
+      "position": {
+        "x": -836.3163452148438,
+        "y": 1714.7574462890625,
+        "z": -6697.5849609375
+      },
+      "animation": "trnr",
+      "material": 0,
+      "floor": 1714.7574462890625,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1184,
+      "position": {
+        "x": -836.0722045898438,
+        "y": 1714.7841796875,
+        "z": -6698.99072265625
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.7841796875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1192,
+      "position": {
+        "x": -834.5818481445312,
+        "y": 1714.8826904296875,
+        "z": -6703.75537109375
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1714.8826904296875,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1200,
+      "position": {
+        "x": -830.9020385742188,
+        "y": 1715.061767578125,
+        "z": -6711.75
+      },
+      "animation": "run",
+      "material": 0,
+      "floor": 1715.061767578125,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1208,
+      "position": {
+        "x": -826.5046997070312,
+        "y": 1715.298583984375,
+        "z": -6722.64013671875
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.298583984375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1216,
+      "position": {
+        "x": -824.3326416015625,
+        "y": 1715.472412109375,
+        "z": -6731.3603515625
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": 1715.472412109375,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1224,
+      "position": {
+        "x": -823.9398193359375,
+        "y": 1709.8724365234375,
+        "z": -6735.001953125
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": null,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1232,
+      "position": {
+        "x": -822.7188720703125,
+        "y": 1691.472412109375,
+        "z": -6737.087890625
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": null,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1240,
+      "position": {
+        "x": -811.2945556640625,
+        "y": 1660.2724609375,
+        "z": -6753.490234375
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": null,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    },
+    {
+      "tick": 1248,
+      "position": {
+        "x": -811.2945556640625,
+        "y": 1616.2724609375,
+        "z": -6753.490234375
+      },
+      "animation": "trnl",
+      "material": 0,
+      "floor": null,
+      "phase": {
+        "phase": 4,
+        "drawPhase": 3,
+        "quarterStep": false
+      }
+    }
+  ]
+}

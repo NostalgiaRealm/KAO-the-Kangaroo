@@ -1,0 +1,61 @@
+{
+  "scope": "Offline analyzer preparation and seven native-only preliminary fits; no browser comparison or runtime launches.",
+  "files": {
+    "tools/analyze_audio_parity.py": "a5370e44ab2dad9332367456c41e03f614df0d3cfd7d16306a2534aa04e40c88",
+    "tools/prepare_audio_parity_manifest.py": "35823b4db1db2a0297fa00a51bda5f65050d8ffbce6afe593b48781a79890472",
+    "tests/audio_parity_analysis_test.py": "663b9bb5b49667761adce7d8062ff5b49fd8855d9b9428297ad30943c77696e2",
+    "docs/audio-parity-analysis.md": "fa72975808ed35a0f34e86ba76165b1331f7fb584f7618c4fc72b4867d93c95a",
+    "evidence/audio-parity-analysis-20261025/native-boss02-analysis.json": "ff99c617e8cb4ae2126021afdd72c3af4e2a748f33749f99e33d80f8a892a9fc",
+    "evidence/audio-parity-analysis-20261025/native-boss02-manifest.json": "1ea6a52816ea1dada5c73e41cbe461e1049b63db293423a03e00ccdab888f861",
+    "evidence/audio-parity-analysis-20261025/native-boss03-analysis.json": "0a9bb57bfc9da829f6ef21487a686647f5f08de034bb8154034d1483da0a278f",
+    "evidence/audio-parity-analysis-20261025/native-boss03-manifest.json": "29c5beb8a21739528102dadd394b0b5d07c0e0bd714ee4bb2fa4e5099ec9ab8e",
+    "evidence/audio-parity-analysis-20261025/native-level17-analysis.json": "cf2e1adeb7790db1559c2092443d7b782fce2be6075bceb88883ce79efd17ad3",
+    "evidence/audio-parity-analysis-20261025/native-level17-manifest.json": "02af08baf6dd87e82a2e3da0d701706cc4b258d8481002ec4911fc4384cd0061",
+    "evidence/audio-parity-analysis-20261025/native-level18-analysis.json": "e19ec3225e0b27fdecfc32829d9d3605258c7ab9fd44caec2a0dce89b9476206",
+    "evidence/audio-parity-analysis-20261025/native-level18-manifest.json": "01e3f6194de840ff0f0bda4005c749563bc4c3f1090724d7f37e176ce561c62b",
+    "evidence/audio-parity-analysis-20261025/native-level28-analysis.json": "8f234bb2ed2e2e212cedda7290650f36d7a61bc34282e37d9f4678b2cf038412",
+    "evidence/audio-parity-analysis-20261025/native-level28-manifest.json": "d83b336cac51996bf9db07128a7f2e17a584b1ffc65d27c2ddeec59f2ea57764",
+    "evidence/audio-parity-analysis-20261025/native-level29-analysis.json": "9bb5bd0b4664e4c75f3c7f71afc9b7f0be10ce568ccbdaaf840c469db5677d0c",
+    "evidence/audio-parity-analysis-20261025/native-level29-manifest.json": "cdbf18cd1034a493943c30b3476b908c7f54bd54263e9542019557316f5b2d18",
+    "evidence/audio-parity-analysis-20261025/native-menu-analysis.json": "d1fac8e4e1ef1a1f56d9da564c09cd8160f7627b492924b8fcaf3bd0d84b425e",
+    "evidence/audio-parity-analysis-20261025/native-menu-manifest.json": "75d57832abef48687c7ae660cb51b962b875b2a53e6a4a30ae8e8b008c90b6be",
+    "evidence/audio-parity-analysis-20261025/native-boss02-analysis.tool.py": "a5370e44ab2dad9332367456c41e03f614df0d3cfd7d16306a2534aa04e40c88",
+    "evidence/audio-parity-analysis-20261025/native-boss03-analysis.tool.py": "a5370e44ab2dad9332367456c41e03f614df0d3cfd7d16306a2534aa04e40c88",
+    "evidence/audio-parity-analysis-20261025/native-level17-analysis.tool.py": "3ae3160568531f82c9645be4b226625d393abba92ea7979cfd7e79c4283e2368",
+    "evidence/audio-parity-analysis-20261025/native-level18-analysis.tool.py": "a5370e44ab2dad9332367456c41e03f614df0d3cfd7d16306a2534aa04e40c88",
+    "evidence/audio-parity-analysis-20261025/native-level28-analysis.tool.py": "a5370e44ab2dad9332367456c41e03f614df0d3cfd7d16306a2534aa04e40c88",
+    "evidence/audio-parity-analysis-20261025/native-level29-analysis.tool.py": "a5370e44ab2dad9332367456c41e03f614df0d3cfd7d16306a2534aa04e40c88",
+    "evidence/audio-parity-analysis-20261025/native-menu-analysis.tool.py": "e53172bef8b6eabb600622470f55971f2001c1ff22c9197f2aba250798e67d48"
+  },
+  "criteria": {
+    "gainToleranceDb": 0.5,
+    "minimumCorrelation": 0.9,
+    "minimumCompetingLagMargin": 0.05,
+    "coarseRate": 8000,
+    "fitRate": 48000,
+    "competingLagExclusionSeconds": 0.5,
+    "fineSearchSeconds": 0.006,
+    "windowSeconds": 2.0,
+    "scope": "Fixed before capture analysis. Only isolated-music/isolated-effect comparisons can satisfy gain parity; mixed-music fits are diagnostic. No unmatched mix RMS parity claim."
+  },
+  "syntheticChecks": {
+    "command": "python3 -m unittest discover -s tests -p audio_parity_analysis_test.py",
+    "passed": 4,
+    "covers": [
+      "22050-to48000 stereo alignment and known gain",
+      "short cue in padded key window",
+      "mixed-source exclusion from isolated gain pass",
+      "loop crossing"
+    ]
+  },
+  "retainedCorrections": [
+    "Initial unittest discovery used a hyphenated filename and found zero tests; corrected filename then executed four.",
+    "Known-gain test exposed arbitrary crop/polyphase origin bias; analyzer was corrected before any capture was analyzed.",
+    "Later analyzer adds diagnostic aggregate and band-dB fields, and uses one complete action window for transient mixed cues. Earlier raw native-menu and Level17 analyses retain their exact tool snapshots."
+  ],
+  "limits": [
+    "Native-only fits are not browser parity.",
+    "Six gameplay scenes have mixed effects and some clipping; rejected windows remain inconclusive under unchanged criteria.",
+    "Boss3 punch was an attempted action without a physical fist sample, so no punch fixture was added."
+  ]
+}

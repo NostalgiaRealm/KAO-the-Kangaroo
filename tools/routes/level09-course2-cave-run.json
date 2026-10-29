@@ -1,0 +1,44 @@
+{
+  "scope": "Ordinary cave-entry recovery after the guarded pursuer hit. Original supported two-waypoint corridor, run without attack, no state or pickup changes.",
+  "scene": "level.09",
+  "sourceBundle": "index-CRP2wjzP.js",
+  "observation": "retry1-bonus-front",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "stopOnDamage": true,
+    "minimumY": 200
+  },
+  "sections": {
+    "bonus-front-to-lower-cave-approach": [
+      {
+        "kind": "walk",
+        "target": [
+          -1300,
+          700
+        ],
+        "radius": 16,
+        "maxTicks": 500,
+        "attack": false,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -1300,
+          540
+        ],
+        "radius": 16,
+        "maxTicks": 650,
+        "attack": false,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

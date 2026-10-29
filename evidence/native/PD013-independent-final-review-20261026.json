@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "reviewer": "campaign_reference",
+  "recordedAt": "2026-10-26T15:11:17.952146+00:00",
+  "scope": "Read-only final PD013 shared-selector integration review; supplements the immutable pre-PD015 review. No tests or runtime rerun.",
+  "result": "No material blocker found. PD013 review closed against final supplied source handoff.",
+  "priorReview": {
+    "path": "evidence/native/PD013-independent-review-20261026.json",
+    "sha256": "1dfa3a90c3cd0e2705e79d46ed0e5c03ef3f61433b0e77b6638486accf96d950"
+  },
+  "finalSourceHandoff": {
+    "path": "evidence/native/PD013-final-source-handoff-20261026.json",
+    "sha256": "b2c0ffa3a87437685cb4833c042f99cfc01fa23d28fc5f27e61a5f82cbc911d3",
+    "allInputHashesMatchAtReview": true
+  },
+  "reviewedIntegration": [
+    "Proxy collider and ordinary scene rendering now consume the same source/target/weight selector. Support retains raw key atweight0 and one interpolation at positiveweight, preserving the original466f50 distinction.",
+    "Selector preserves reverse/clamped/loop boundary rules and0x100000/paused weight admission. Existing ordinary proxy integer advancement remains separate.",
+    "ModelAnimation.poseFrames caches motion/source/target/weight together and invalidates fractional-frame cache; source key remains authoritative for reversal. Existing apply/blend calls invalidate pair cache.",
+    "The support test fixture changed only its fake animation method from interpolated to poseFrames; the retained four directly affected source/integration checks passed. No earlier10-test result is relabeled as rerun on final source."
+  ],
+  "retainedResults": {
+    "priorFocused": 10,
+    "priorCarryArchive": 5,
+    "directlyAffectedAfterSelector": 4,
+    "afterSelectorDurationMs": 158.042307,
+    "reviewerTestRuns": 0
+  },
+  "remainingBoundary": "The campaign_engine compatibility/admission limitation in the prior review remains. Combined build/browser belongs to root. No campaign traversal or whole-game parity claim.",
+  "files": [
+    {
+      "path": "evidence/native/PD013-final-source-handoff-20261026.json",
+      "sha256": "b2c0ffa3a87437685cb4833c042f99cfc01fa23d28fc5f27e61a5f82cbc911d3"
+    },
+    {
+      "path": "evidence/native/PD013-independent-review-20261026.json",
+      "sha256": "1dfa3a90c3cd0e2705e79d46ed0e5c03ef3f61433b0e77b6638486accf96d950"
+    },
+    {
+      "path": "src/proxy-animation.js",
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d"
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "cd7cecaeedb79228c81bb30c6ea31a234efb2c26471c9d9fcb2db7f5ba80047b"
+    },
+    {
+      "path": "src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "d2502ba213cdf70aec13193bb2f30db03c3609cae7139f295e2b3f581524c7ac"
+    },
+    {
+      "path": "tests/player-support-native.test.js",
+      "sha256": "ec349e543880df731d4ae9284a3bff73b9dd3376dad37a7cb4f6a4b4e9b376d9"
+    },
+    {
+      "path": "evidence/native/PD013-PD015-support-integration-20261026.txt",
+      "sha256": "cc5964e58fc2d633a16d2fd8ea54a151e8c9df6373e363c82cbc1a51d9495ec7"
+    }
+  ]
+}

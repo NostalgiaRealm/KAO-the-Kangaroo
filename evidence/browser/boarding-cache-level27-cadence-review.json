@@ -1,0 +1,147 @@
+{
+  "scope": "Read-only diagnosis of failed CKz Level27 controlled boarding fixture. Timing observations establish coarse feedback, not the root cause of missing class36 or a product parity failure.",
+  "sources": {
+    "evidence/browser/boarding-cache-level27-failure.json": "d7164d35ef761be9578e5ed9d440f173ca1131e3c355c5e237e7785586d01b2a",
+    "evidence/browser/boarding-cache-level27-trace.zip": "0cf872db6d728713e187a67940e53229a8c43947cf06d45c8ffc4f680e3f4618"
+  },
+  "approachSamples": 28,
+  "tickGaps": [
+    60,
+    59,
+    54,
+    65,
+    62,
+    67,
+    68,
+    65,
+    60,
+    59,
+    77,
+    58,
+    61,
+    66,
+    69,
+    67,
+    64,
+    73,
+    69,
+    67,
+    62,
+    65,
+    60,
+    56,
+    59,
+    62,
+    65
+  ],
+  "methodDurationsMs": {
+    "keyboardDown": {
+      "count": 27,
+      "min": 69.31299999999828,
+      "max": 115.50600000000122,
+      "mean": 92.01018518518543
+    },
+    "evaluateExpression": {
+      "count": 30,
+      "min": 74.06800000000294,
+      "max": 114.49499999999898,
+      "mean": 94.35939999999991
+    },
+    "keyboardUp": {
+      "count": 33,
+      "min": 74.29000000000087,
+      "max": 112.05199999999968,
+      "mean": 90.76378787878794
+    },
+    "waitForTimeout": {
+      "count": 27,
+      "min": 65.66700000000128,
+      "max": 88.28199999999924,
+      "mean": 76.91148148148143
+    }
+  },
+  "firstObservedBoarding": {
+    "state": {
+      "x": -4390.92529296875,
+      "y": -16.264928817749023,
+      "z": 17448.337890625,
+      "yawUnits": 37799,
+      "animation": "aligator.enter",
+      "frame": 4,
+      "health": 80,
+      "coins": 0,
+      "gloves": 1,
+      "lives": 3,
+      "checkpoints": 1,
+      "deathTicks": 0,
+      "fallTicks": 0
+    },
+    "vehicle": {
+      "active": "aligator",
+      "timer": 16,
+      "lastDetach": null,
+      "records": [
+        {
+          "id": "aligator",
+          "position": {
+            "x": -4390.92529296875,
+            "y": -16.264928817749023,
+            "z": 17448.337890625
+          },
+          "dead": false,
+          "attached": true
+        }
+      ]
+    },
+    "tick": 1909
+  },
+  "failure": "TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.",
+  "finalObservation": {
+    "tick": 2636,
+    "mode": "playing",
+    "state": {
+      "x": -4026.758056640625,
+      "y": -58.071590423583984,
+      "z": 17137.9375,
+      "yawUnits": 44401,
+      "animation": "falldie",
+      "frame": 39.75,
+      "health": 0,
+      "coins": 0,
+      "gloves": 1,
+      "lives": 3,
+      "checkpoints": 1,
+      "deathTicks": 662,
+      "fallTicks": 0
+    },
+    "vehicle": {
+      "active": null,
+      "timer": 81,
+      "lastDetach": {
+        "tick": 1974,
+        "fatal": true,
+        "reason": "surface",
+        "material": 0,
+        "owner": 173490,
+        "ownerFlags": 65551
+      },
+      "records": [
+        {
+          "id": "aligator",
+          "position": {
+            "x": -4026.758056640625,
+            "y": -53.385459899902344,
+            "z": 17137.9375
+          },
+          "dead": true,
+          "attached": false
+        }
+      ]
+    },
+    "pending": [],
+    "bundles": [
+      "http://127.0.0.1:4173/assets/index-CKzThVmZ.js"
+    ]
+  },
+  "harnessChange": "Disable per-action trace screenshots while retaining action/network/DOM trace and terminal screenshot; retain held turn keys rather than resending unchanged values; fail when feedback observations exceed32 logical ticks. No runtime, expected effect/death behavior or saved fixture changed. Not yet rerun."
+}

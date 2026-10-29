@@ -1,0 +1,155 @@
+{
+  "scope": "Preparation for offline saved-report pairing only. No browser, Wine, device or earned state access. Corrected browser paths/bundle are supplied after parent capture; do not substitute old reports.",
+  "inputs": [
+    {
+      "scene": "menu",
+      "nativeReport": "evidence/reference/audio-sample32-menu-20261025-a/report.json",
+      "sha256": "7dd099c92f903f021f48ed28fd1aef2800ccb1a30661c4c1bca5c6d2770e7d42",
+      "completed": true,
+      "nativePhases": [
+        "menu-baseline-1-1",
+        "music-only-1",
+        "music-only-half",
+        "both-zero",
+        "sfx-preview-full",
+        "sfx-preview-stopped-full",
+        "sfx-navigation-full-0",
+        "sfx-navigation-full-1",
+        "sfx-navigation-full-2",
+        "sfx-navigation-full-3",
+        "sfx-preview-half",
+        "sfx-preview-stopped-half",
+        "sfx-navigation-half-0",
+        "sfx-navigation-half-1",
+        "sfx-navigation-half-2",
+        "sfx-navigation-half-3",
+        "both-zero-final"
+      ],
+      "authoredSpawnInteriorZones": []
+    },
+    {
+      "scene": "level.17",
+      "nativeReport": "evidence/reference/audio-sample32-level17-20261025-b/report.json",
+      "sha256": "e5835847824775ede735189baf960fc19409d5cda43e763ffbcf6d49643c8576",
+      "completed": true,
+      "nativePhases": [
+        "stationary-baseline",
+        "stationary-effects-only",
+        "after-jump",
+        "after-punch"
+      ],
+      "authoredSpawnInteriorZones": [
+        {
+          "object": "z_zone_ambient",
+          "sample": "a_lunapb",
+          "nominalSpawnVolume": 1.0
+        }
+      ]
+    },
+    {
+      "scene": "level.18",
+      "nativeReport": "evidence/reference/audio-sample32-level18-20261025-a/report.json",
+      "sha256": "c636498e2802b1ff29b34a5640dac2e168a359445931a9e6c6f7350bd9ed4c98",
+      "completed": true,
+      "nativePhases": [
+        "stationary-baseline",
+        "stationary-effects-only",
+        "after-jump",
+        "after-punch"
+      ],
+      "authoredSpawnInteriorZones": [
+        {
+          "object": "z_zone_ambient20",
+          "sample": "a_grecja",
+          "nominalSpawnVolume": 1.0
+        }
+      ]
+    },
+    {
+      "scene": "level.29",
+      "nativeReport": "evidence/reference/audio-sample32-level29-20261025-a/report.json",
+      "sha256": "de4c676183c310dde371ac01085131d85dab54c585a00b343a82d8fee1779b0c",
+      "completed": true,
+      "nativePhases": [
+        "stationary-baseline",
+        "stationary-effects-only",
+        "after-jump",
+        "after-punch"
+      ],
+      "authoredSpawnInteriorZones": [
+        {
+          "object": "z_zone_amb",
+          "sample": "gorabok",
+          "nominalSpawnVolume": 1.0
+        }
+      ]
+    },
+    {
+      "scene": "level.28",
+      "nativeReport": "evidence/reference/audio-sample32-level28-20261025-a/report.json",
+      "sha256": "54346d25bfea7f7d2f2bb3bf9a18d369376994dfc44a170b872f5092de02b732",
+      "completed": true,
+      "nativePhases": [
+        "stationary-baseline",
+        "stationary-effects-only",
+        "after-jump",
+        "after-punch"
+      ],
+      "authoredSpawnInteriorZones": [
+        {
+          "object": "z_zone_trzcina",
+          "sample": "a_trzcin",
+          "nominalSpawnVolume": 1.0
+        }
+      ]
+    },
+    {
+      "scene": "boss.02",
+      "nativeReport": "evidence/reference/audio-sample32-boss02-20261025-a/report.json",
+      "sha256": "d3fc59ac4ab4a9617c89a9f65f1e4642566c2d17b7bc48d57ff2d155f1f6dbf1",
+      "completed": true,
+      "nativePhases": [
+        "stationary-baseline",
+        "stationary-effects-only",
+        "after-jump",
+        "after-punch"
+      ],
+      "authoredSpawnInteriorZones": [
+        {
+          "object": "z_zone_amb",
+          "sample": "sea2",
+          "nominalSpawnVolume": 1.0
+        }
+      ]
+    },
+    {
+      "scene": "boss.03",
+      "nativeReport": "evidence/reference/audio-sample32-boss03-20261025-a/report.json",
+      "sha256": "0d094a74f37f84949426f8bca98abfce6d4e7f3942172a09fdd5e826984d1ac0",
+      "completed": true,
+      "nativePhases": [
+        "stationary-baseline",
+        "stationary-effects-only",
+        "after-jump",
+        "after-punch"
+      ],
+      "authoredSpawnInteriorZones": [
+        {
+          "object": "z_zone_c",
+          "sample": "a_grecja",
+          "nominalSpawnVolume": 1.0
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    "Both saved captures completed; exact browser bundle hash and owned cleanup retained. Errors/network failures examined.",
+    "Menu distant shark effects disappear from stable baseline. Exact menu move/preview names retain raw1 before global gain.",
+    "Stable authored interior ambient appears in physical allocated buffers at raw1 in baseline and effects-only. Output recordings remain separate evidence.",
+    "Captured enemy dispatches use256/1200; animated map-object dispatches use360/1200. Unexercised paths remain unverified.",
+    "Only compare exact sample raw volume/pan/pitch at matched emitter/listener pose; also inspect fade/user volume/same-sample copy count.",
+    "RNG/idle/attack/jump variants and differing phase durations do not constitute defects without matching trajectories. Boss2 browser8s phases differ from native10s."
+  ],
+  "tool": "tools/compare_audio_parity_metadata.mjs",
+  "command": "node tools/compare_audio_parity_metadata.mjs native-report.json browser-report.json unique-output.json"
+}

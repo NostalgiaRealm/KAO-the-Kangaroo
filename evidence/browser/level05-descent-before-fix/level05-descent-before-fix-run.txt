@@ -1,0 +1,42 @@
+[WebServer] (node:165599) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:165668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/level05-descent.spec.js:6:1 › Level5 material5 chute accepts an ordinary walk without selecting ice animation (10.4s)
+
+
+  1) tests/browser/level05-descent.spec.js:6:1 › Level5 material5 chute accepts an ordinary walk without selecting ice animation 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      41 |     report.rows=await page.evaluate(()=>window.__descentRows);
+      42 |     await page.screenshot({path:'evidence/browser/level05-descent-fixture.png'});
+    > 43 |     expect(report.rows.some(r=>r.state.animation==='ice')).toBe(false);
+         |                                                            ^
+      44 |     expect(report.rows.some(r=>r.state.animation==='snowbord')).toBe(true);
+      45 |     expect(report.end.state.y).toBeLessThan(-1800);expect(report.end.state.health).toBe(100);
+      46 |     expect(report.end.pending).toEqual([]);expect(report.end.unsupported).toEqual([]);
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/level05-descent.spec.js:43:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/level05-descent-Level5-mat-8c7e6-out-selecting-ice-animation/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/level05-descent-Level5-mat-8c7e6-out-selecting-ice-animation/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/level05-descent-Level5-mat-8c7e6-out-selecting-ice-animation/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/level05-descent-Level5-mat-8c7e6-out-selecting-ice-animation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/level05-descent.spec.js:6:1 › Level5 material5 chute accepts an ordinary walk without selecting ice animation 

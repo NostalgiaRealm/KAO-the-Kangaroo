@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "fixture-initializer-correction-awaiting-review",
+  "failure": "Attempt-a stopped during host graph initialization at the first authored cnt token, before original instruction execution or replay rows. Exact failed helper/output retained.",
+  "sourceEvidence": {
+    "strings": [
+      {
+        "address": "004cd790",
+        "fileOffset": 841616,
+        "bytesWithTerminator": "616c6c00",
+        "text": "all"
+      },
+      {
+        "address": "004daf4c",
+        "fileOffset": 896844,
+        "bytesWithTerminator": "656e6400",
+        "text": "end"
+      },
+      {
+        "address": "004daf48",
+        "fileOffset": 896840,
+        "bytesWithTerminator": "636e7400",
+        "text": "cnt"
+      }
+    ],
+    "parser": "45e160 maps all\u2192-1, end\u2192-2, cnt\u2192-3, then resolves end to source frameCount-1. The unchanged helper already resolved end; its wrong same spelling was replaced by cnt.",
+    "affectedAuthoredRows": [
+      235,
+      236,
+      237,
+      238,
+      239
+    ]
+  },
+  "delta": "One dictionary key: same \u2192 cnt. No product/source geometry/acceptance guard or controlled leaf changes.",
+  "preflight": {
+    "authoredRules": 188,
+    "frameTokens": [
+      "18",
+      "30",
+      "all",
+      "cnt",
+      "end"
+    ],
+    "allFrameTokensSupported": true,
+    "astParse": true,
+    "originalInstructionsBeforeFailure": 0,
+    "replayRowsBeforeFailure": 0
+  },
+  "inputs": {
+    "evidence/native/footprint-vehicle-hidden-entry-native-20261026-a.json": "2c7f858e2c916f6340e0ac926f605853449611d95739352f8703cfe22eb9c034",
+    "evidence/native/footprint-vehicle-hidden-entry-native-20261026-a.helper.py": "a894067a0cb70eea86c5551ca3ff1986d7ec11b8fdb8206889a0ee08ecdfa0c1",
+    "tools/native/probe_footprint_vehicle_hidden_entry.py": "e40606f13a4f47c0a776d575f4c8d30292d6c0db8a13ea20957fe1a784733468",
+    "evidence/native/footprint-vehicle-hidden-entry-native-cnt-correction-20261026.patch": "92280e118e25121ecb323171b6198b4b8326b6656522ebc63af3170dde6306b3",
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0045e160.c": "def9b19f0d2c2bbae461dce761064ff1df5480f5e03afe1bfd925d0e50e47a4b",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0045e160.asm": "f9a923a7e340ef1e28c47396da6b0f191135b3725a1a97f8229a63df9c5e0f80",
+    "public/assets/text/charact/denis.win/anim3.def": "5449d3a06969183946308cf0181ac7911735486671266d12f1a4071d56fd5476"
+  }
+}

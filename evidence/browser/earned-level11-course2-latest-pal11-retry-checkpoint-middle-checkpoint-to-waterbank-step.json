@@ -1,0 +1,303 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-middle-checkpoint-to-waterbank.json",
+  "section": "middle-checkpoint-to-waterbank",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal11-retry-checkpoint-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-pal11-retry-checkpoint-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal11-retry-checkpoint-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-pal11-retry-checkpoint-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal11-retry-checkpoint-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "pal11-retry-checkpoint"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal11-retry-checkpoint-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "pal11-retry-checkpoint",
+        "tools/routes/level11-middle-checkpoint-to-waterbank.json",
+        "middle-checkpoint-to-waterbank"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal11-retry-checkpoint-middle-checkpoint-to-waterbank-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-middle-checkpoint-to-waterbank.json",
+        "middle-checkpoint-to-waterbank",
+        "pal11-retry-checkpoint"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal11-retry-checkpoint-middle-checkpoint-to-waterbank-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-waterbank-center-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-first-waterbank-center-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-waterbank-center-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-first-waterbank-center-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-waterbank-center-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "first-waterbank-center"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-first-waterbank-center-capture3.log"
+    }
+  ],
+  "pal11-retry-checkpoint": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 20245,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 20245,
+      "state": {
+        "x": 7574.2822265625,
+        "y": -307.4678039550781,
+        "z": -1751.8013916015625,
+        "yawUnits": 23805,
+        "animation": "stop",
+        "frame": 25.75,
+        "health": 100,
+        "coins": 589,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 20020,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-pal11-retry-checkpoint-middle-checkpoint-to-waterbank-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 75.46027874997226,
+      "end": {
+        "tag": "end",
+        "tick": 21615,
+        "position": {
+          "x": 8839.3740234375,
+          "y": -357.9102783203125,
+          "z": -2316.0458984375
+        },
+        "yaw": 48893,
+        "animation": "stop",
+        "sourceAnimation": "stop",
+        "sourceFrame": 4,
+        "targetFrame": 5,
+        "phase": {
+          "phase": 2,
+          "drawPhase": 1,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 198658,
+        "health": 100,
+        "coins": 589,
+        "lives": 0,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 11,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 291,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 285,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN4",
+          "state": 1,
+          "position": {
+            "x": 8027.8017578125,
+            "y": -357.7542724609375,
+            "z": -1504.4278564453125
+          },
+          "distance": 1147.7688741288152
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-middle-checkpoint-to-waterbank-pal11-retry-checkpoint-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 21744,
+      "mode": "paused",
+      "scene": "level.11",
+      "state": {
+        "x": 8839.2236328125,
+        "y": -357.9073181152344,
+        "z": -2318.144775390625,
+        "yawUnits": 48109,
+        "animation": "stop",
+        "frame": 10.5,
+        "health": 100,
+        "coins": 589,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 3,
+        "drawPhase": 2,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 20020,
+        "suspended": false,
+        "checkpointTick": 20020
+      }
+    }
+  },
+  "first-waterbank-center": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 21744,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 21744,
+      "state": {
+        "x": 8839.2236328125,
+        "y": -357.9073181152344,
+        "z": -2318.144775390625,
+        "yawUnits": 48109,
+        "animation": "stop",
+        "frame": 10.5,
+        "health": 100,
+        "coins": 589,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 20020,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

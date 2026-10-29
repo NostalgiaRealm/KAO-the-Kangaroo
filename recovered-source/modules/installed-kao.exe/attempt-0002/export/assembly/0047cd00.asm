@@ -1,0 +1,105 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0047cd00 FUN_0047cd00
+0047cd00	55	PUSH EBP
+0047cd01	56	PUSH ESI
+0047cd02	8b74240c	MOV ESI,dword ptr [ESP + 0xc]
+0047cd06	57	PUSH EDI
+0047cd07	8b7c2414	MOV EDI,dword ptr [ESP + 0x14]
+0047cd0b	33ed	XOR EBP,EBP
+0047cd0d	896e48	MOV dword ptr [ESI + 0x48],EBP
+0047cd10	f6474801	TEST byte ptr [EDI + 0x48],0x1
+0047cd14	7446	JZ 0x0047cd5c
+0047cd16	e8ab4af8ff	CALL 0x004017c6
+0047cd1b	d94718	FLD float ptr [EDI + 0x18]
+0047cd1e	d8670c	FSUB float ptr [EDI + 0xc]
+0047cd21	d8c9	FMUL ST1
+0047cd23	d8470c	FADD float ptr [EDI + 0xc]
+0047cd26	d91e	FSTP float ptr [ESI]
+0047cd28	d9471c	FLD float ptr [EDI + 0x1c]
+0047cd2b	d86710	FSUB float ptr [EDI + 0x10]
+0047cd2e	d8c9	FMUL ST1
+0047cd30	d84710	FADD float ptr [EDI + 0x10]
+0047cd33	d95e04	FSTP float ptr [ESI + 0x4]
+0047cd36	d94720	FLD float ptr [EDI + 0x20]
+0047cd39	d86714	FSUB float ptr [EDI + 0x14]
+0047cd3c	d8c9	FMUL ST1
+0047cd3e	d84714	FADD float ptr [EDI + 0x14]
+0047cd41	d95e08	FSTP float ptr [ESI + 0x8]
+0047cd44	ddd8	FSTP ST0
+0047cd46	e87b4af8ff	CALL 0x004017c6
+0047cd4b	dc0570714c00	FADD double ptr [0x004c7170]
+0047cd51	d95e3c	FSTP float ptr [ESI + 0x3c]
+0047cd54	8b4710	MOV EAX,dword ptr [EDI + 0x10]
+0047cd57	894604	MOV dword ptr [ESI + 0x4],EAX
+0047cd5a	eb4b	JMP 0x0047cda7
+0047cd5c	d94718	FLD float ptr [EDI + 0x18]
+0047cd5f	d8670c	FSUB float ptr [EDI + 0xc]
+0047cd62	d95c2410	FSTP float ptr [ESP + 0x10]
+0047cd66	e85b4af8ff	CALL 0x004017c6
+0047cd6b	d84c2410	FMUL float ptr [ESP + 0x10]
+0047cd6f	d8470c	FADD float ptr [EDI + 0xc]
+0047cd72	d91e	FSTP float ptr [ESI]
+0047cd74	8b4f10	MOV ECX,dword ptr [EDI + 0x10]
+0047cd77	894e04	MOV dword ptr [ESI + 0x4],ECX
+0047cd7a	d94720	FLD float ptr [EDI + 0x20]
+0047cd7d	d86714	FSUB float ptr [EDI + 0x14]
+0047cd80	d95c2410	FSTP float ptr [ESP + 0x10]
+0047cd84	e83d4af8ff	CALL 0x004017c6
+0047cd89	d84c2410	FMUL float ptr [ESP + 0x10]
+0047cd8d	d84714	FADD float ptr [EDI + 0x14]
+0047cd90	d95e08	FSTP float ptr [ESI + 0x8]
+0047cd93	e82e4af8ff	CALL 0x004017c6
+0047cd98	dc0dc0764c00	FMUL double ptr [0x004c76c0]
+0047cd9e	dc0570714c00	FADD double ptr [0x004c7170]
+0047cda4	d95e3c	FSTP float ptr [ESI + 0x3c]
+0047cda7	896e0c	MOV dword ptr [ESI + 0xc],EBP
+0047cdaa	e8174af8ff	CALL 0x004017c6
+0047cdaf	dc0d08714c00	FMUL double ptr [0x004c7108]
+0047cdb5	896e14	MOV dword ptr [ESI + 0x14],EBP
+0047cdb8	896e18	MOV dword ptr [ESI + 0x18],EBP
+0047cdbb	896e1c	MOV dword ptr [ESI + 0x1c],EBP
+0047cdbe	896e20	MOV dword ptr [ESI + 0x20],EBP
+0047cdc1	dc05b8734c00	FADD double ptr [0x004c73b8]
+0047cdc7	dcc0	FADD ST0,ST0
+0047cdc9	d95e10	FSTP float ptr [ESI + 0x10]
+0047cdcc	d9471c	FLD float ptr [EDI + 0x1c]
+0047cdcf	d86710	FSUB float ptr [EDI + 0x10]
+0047cdd2	d9e1	FABS
+0047cdd4	dc1d20704c00	FCOMP double ptr [0x004c7020]
+0047cdda	dfe0	FNSTSW AX
+0047cddc	f6c401	TEST AH,0x1
+0047cddf	740d	JZ 0x0047cdee
+0047cde1	6808e04d00	PUSH 0x4de008
+0047cde6	e8f953f8ff	CALL 0x004021e4
+0047cdeb	83c404	ADD ESP,0x4
+0047cdee	e8d349f8ff	CALL 0x004017c6
+0047cdf3	dc0d60744c00	FMUL double ptr [0x004c7460]
+0047cdf9	d9471c	FLD float ptr [EDI + 0x1c]
+0047cdfc	d86710	FSUB float ptr [EDI + 0x10]
+0047cdff	d9e1	FABS
+0047ce01	d87610	FDIV float ptr [ESI + 0x10]
+0047ce04	d9c9	FXCH
+0047ce06	dec1	FADDP
+0047ce08	e833620300	CALL 0x004b3040
+0047ce0d	89464c	MOV dword ptr [ESI + 0x4c],EAX
+0047ce10	8b4654	MOV EAX,dword ptr [ESI + 0x54]
+0047ce13	8b5744	MOV EDX,dword ptr [EDI + 0x44]
+0047ce16	83f8ff	CMP EAX,-0x1
+0047ce19	895644	MOV dword ptr [ESI + 0x44],EDX
+0047ce1c	896e40	MOV dword ptr [ESI + 0x40],EBP
+0047ce1f	7526	JNZ 0x0047ce47
+0047ce21	c7465801000000	MOV dword ptr [ESI + 0x58],0x1
+0047ce28	a100cc5800	MOV EAX,[0x0058cc00]
+0047ce2d	8b4f4c	MOV ECX,dword ptr [EDI + 0x4c]
+0047ce30	50	PUSH EAX
+0047ce31	51	PUSH ECX
+0047ce32	e8465bf8ff	CALL 0x0040297d
+0047ce37	894654	MOV dword ptr [ESI + 0x54],EAX
+0047ce3a	896834	MOV dword ptr [EAX + 0x34],EBP
+0047ce3d	8b5654	MOV EDX,dword ptr [ESI + 0x54]
+0047ce40	83c408	ADD ESP,0x8
+0047ce43	c6423e01	MOV byte ptr [EDX + 0x3e],0x1
+0047ce47	5f	POP EDI
+0047ce48	5e	POP ESI
+0047ce49	5d	POP EBP
+0047ce4a	c3	RET

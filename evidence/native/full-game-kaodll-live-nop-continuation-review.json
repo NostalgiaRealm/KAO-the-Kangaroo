@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "scope": "Captured-live-only sequential fallthrough correction proposal, no project mutation performed. Do not apply to opaque original disk body.",
+  "inputSha256": "92d86539b13d652aad8cee46973008d7715f5e852010a7c49cef78aa1f2e7ece",
+  "originalDiskSha256": "cc8d12584de4fbb28bb07cb264c0bfa91012a56df7362343275c04e6bcceba0e",
+  "owners": [
+    {
+      "owner": "10001dad",
+      "expectedBodyEnd": "10001dd5",
+      "sequentialContinuation": "10001dd6",
+      "nopRunStart": "10001dc5",
+      "nopRunEndInclusive": "10001de0",
+      "nopRunBytes": "90909090909090909090909090909090909090909090909090909090",
+      "nextInstruction": "10001de1",
+      "nextInstructionBytes": "33c0",
+      "next32CapturedBytes": "33c0a0dc55011085c00f85e3000000c605dc550110018b450883e8048945ec8b",
+      "next32OriginalDiskBytes": "2df7acdc55011021f29814fcb0fc701116dc550110ecded318b69a29da656880",
+      "originalDiskNopBytes": "90909090909090909090909090909090909090909090909090909090",
+      "ownerFirst16Bytes": "558bec81ec8c0000005356576a006a08",
+      "scope": "Existing true function fallthrough; next non-NOP instruction is not a new function entry."
+    },
+    {
+      "owner": "10002562",
+      "expectedBodyEnd": "10002572",
+      "sequentialContinuation": "10002573",
+      "nopRunStart": "10002562",
+      "nopRunEndInclusive": "1000257d",
+      "nopRunBytes": "90909090909090909090909090909090909090909090909090909090",
+      "nextInstruction": "1000257e",
+      "nextInstructionBytes": "50",
+      "next32CapturedBytes": "50558bec505351525657368b450850e81bf8ffff6683c4043e8b00803d187a01",
+      "next32OriginalDiskBytes": "e12146c6f2527eb9bc4dac20348124068714c252c1039388e0cf687f7c187a01",
+      "originalDiskNopBytes": "90909090909090909090909090909090909090909090909090909090",
+      "ownerFirst16Bytes": "90909090909090909090909090909090",
+      "scope": "Existing true function fallthrough; next non-NOP instruction is not a new function entry."
+    }
+  ],
+  "requiredGuards": [
+    "Exact derived input hash",
+    "Existing owner entry and expected current body end",
+    "Entire28-byte verifiedNOP run and next instruction exact bytes",
+    "Continuation through sequentialNOPs only; no jump/call/return is skipped",
+    "No existing other-function ownership",
+    "Disassemble continuation then fix original owner body, never create a function at1de1/257e",
+    "Preserve bytes and original disk project without continuation changes"
+  ],
+  "knownFurtherBoundary": "Resolver has overlapping anti-disassembly and RET-mediated indirect API calls. This correction only removes the bounded sequential NOP truncation; other flow gaps remain explicitly separate."
+}

@@ -1,0 +1,23 @@
+--- evidence/native/pd030-before/src/game/stun-particles.js
++++ src/game/stun-particles.js
+@@ -15,7 +15,8 @@
+   * not suppress this tail, but gameplay/player-enabled does. */
+  afterSimulationBatch(tick,player=this.getPlayer?.(),{gameplay=true,spawnParticle=this.spawnParticle}={}){
+   if((tick&3)||!gameplay||!player||player.enabled===false)return;
+-  const names=[...player.motions.keys()],index=value=>typeof value==='number'?value:names.indexOf(String(value).toLowerCase()),source=index(player.sourceAnimation),frame=player.sourceFrame;
++  const keys=player.completedDraw??player;
++  const names=[...player.motions.keys()],index=value=>typeof value==='number'?value:names.indexOf(String(value).toLowerCase()),source=index(keys.sourceAnimation),frame=keys.sourceFrame;
+   const position=[f(player.position.x),f(player.position.y),f(player.position.z*this.coordinateZ)];
+   if(source>=0&&source===index(player.config.SplashAni)&&!this.latch&&frame<8){
+    this.spawnEmitter({classId:45,position:[0,0,0],param2:1100,flags:1});
+--- evidence/native/pd030-before/src/game/glove-smoke-particles.js
++++ src/game/glove-smoke-particles.js
+@@ -76,7 +76,7 @@
+   afterSimulationBatch(tick,player=this.getPlayer()){
+     if((tick&3)||!player||player.enabled===false)return;
+     const names=[...player.motions.keys()],index=value=>typeof value==='number'?value:names.indexOf(String(value).toLowerCase());
+-    const source=index(player.sourceAnimation),run=index(player.config.RunAni);
++    const source=index((player.completedDraw??player).sourceAnimation),run=index(player.config.RunAni);
+     if(source===run&&!(tick&7)&&this.runSmokeCount<6){this.spawnEmitter({classId:51,name:'run-smoke',position:[0,0,0]});this.runSmokeCount++;}
+     if(source===2)this.runSmokeCount=0;
+   }

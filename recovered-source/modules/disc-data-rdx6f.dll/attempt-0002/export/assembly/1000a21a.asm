@@ -1,0 +1,8 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 1000a21a __exit
+1000a21a	6a00	PUSH 0x0
+1000a21c	6a01	PUSH 0x1
+1000a21e	ff74240c	PUSH dword ptr [ESP + 0xc]
+1000a222	e822000000	CALL 0x1000a249
+1000a227	83c40c	ADD ESP,0xc
+1000a22a	c3	RET

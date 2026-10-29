@@ -1,0 +1,2604 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "method": "Original45ada0 scheduler plus49f840 completion-link detachment and sound pool.\n\nNo scheduler/allocator/spatial calls are replaced. Synthetic model cue tables\nexercise overlap, movement, completion, simultaneous cues and loop switching;\nthe final case uses the shipped Level28 TASCIAG cue table. Only DirectSound,\ntimer and logging boundaries use the existing sound-pool harness.\n",
+  "fpcw": "007f",
+  "shippedModel": {
+    "path": "public/assets/models/objects/tasciag/output.bin.json",
+    "sha256": "eca60140cc821f49b0c7040146f75946823f5c776c8ae4aa3198e21c75ee0f30"
+  },
+  "models": {
+    "ordinary": {
+      "motions": [
+        {
+          "name": "a",
+          "frameCount": 4
+        },
+        {
+          "name": "b",
+          "frameCount": 4
+        }
+      ],
+      "soundEvents": [
+        {
+          "motion": "a",
+          "frame": 0,
+          "sample": "first"
+        },
+        {
+          "motion": "a",
+          "frame": 1,
+          "sample": "second"
+        },
+        {
+          "motion": "b",
+          "frame": 0,
+          "sample": "first"
+        }
+      ]
+    },
+    "simultaneous": {
+      "motions": [
+        {
+          "name": "a",
+          "frameCount": 4
+        }
+      ],
+      "soundEvents": [
+        {
+          "motion": "a",
+          "frame": 0,
+          "sample": "first"
+        },
+        {
+          "motion": "a",
+          "frame": 0,
+          "sample": "first"
+        },
+        {
+          "motion": "a",
+          "frame": 0,
+          "sample": "second"
+        }
+      ]
+    },
+    "loops": {
+      "motions": [
+        {
+          "name": "a",
+          "frameCount": 4
+        }
+      ],
+      "soundEvents": [
+        {
+          "motion": "a",
+          "frame": 0,
+          "sample": "loop"
+        },
+        {
+          "motion": "a",
+          "frame": 1,
+          "sample": "loop"
+        },
+        {
+          "motion": "a",
+          "frame": 2,
+          "sample": "first"
+        }
+      ]
+    },
+    "tasciag": {
+      "motions": [
+        {
+          "name": "#0",
+          "frameCount": 41
+        }
+      ],
+      "soundEvents": [
+        {
+          "motion": "#0",
+          "motionIndex": 0,
+          "frame": 1,
+          "ratio": [
+            1,
+            31
+          ],
+          "sample": "objects/tasmocia"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "prior-tail-freezes-current-keeps-moving-and-old-completion-does-not-unlink-new",
+      "model": "ordinary",
+      "actors": [
+        "a"
+      ],
+      "steps": [
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 0,
+          "position": [
+            0,
+            0,
+            -500
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -500.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.8333333134651184,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49e620",
+                "first": 0,
+                "second": 805765456
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 0,
+                "sample": 0
+              },
+              {
+                "op": "play",
+                "slot": 0,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -600
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "second",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.7000000476837158,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "second",
+                "volume": 0.7142857313156128,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 0,
+                "second": 805765456
+              },
+              {
+                "address": "0x49f840",
+                "first": 0,
+                "second": 0
+              },
+              {
+                "address": "0x49e620",
+                "first": 1,
+                "second": 805765456
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 1,
+                "sample": 1
+              },
+              {
+                "op": "play",
+                "slot": 1,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 1.75,
+          "position": [
+            0,
+            0,
+            -700
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "second",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -700.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.7000000476837158,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "second",
+                "volume": 0.5833333134651184,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 1,
+                "second": 805765456
+              }
+            ],
+            "deviceCalls": []
+          }
+        },
+        {
+          "op": "complete",
+          "slot": 0,
+          "native": {
+            "emitters": [
+              {
+                "slot": 1,
+                "sample": "second",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -700.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 1,
+                "sample": "second",
+                "volume": 0.5833333134651184,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [],
+            "deviceCalls": [
+              {
+                "op": "stop",
+                "slot": 0
+              },
+              {
+                "op": "release",
+                "slot": 0
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 2,
+          "position": [
+            0,
+            0,
+            -800
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 1,
+                "sample": "second",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -800.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 1,
+                "sample": "second",
+                "volume": 0.46666663885116577,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 1,
+                "second": 805765456
+              }
+            ],
+            "deviceCalls": []
+          }
+        },
+        {
+          "op": "complete",
+          "slot": 1,
+          "native": {
+            "emitters": [],
+            "voices": [],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 0,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [],
+            "deviceCalls": [
+              {
+                "op": "stop",
+                "slot": 1
+              },
+              {
+                "op": "release",
+                "slot": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 0,
+          "position": [
+            0,
+            0,
+            -900
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.3571428656578064,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49e620",
+                "first": 0,
+                "second": 805765456
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 0,
+                "sample": 0
+              },
+              {
+                "op": "play",
+                "slot": 0,
+                "loop": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "simultaneous-cues-retain-all-tails-only-last-follows",
+      "model": "simultaneous",
+      "actors": [
+        "a"
+      ],
+      "steps": [
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 0,
+          "position": [
+            0,
+            0,
+            -600
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 2,
+                "sample": "second",
+                "physical": 2,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.7142857313156128,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.7000000476837158,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 2,
+                "sample": "second",
+                "volume": 0.7142857313156128,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 2,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49e620",
+                "first": 0,
+                "second": 805765424
+              },
+              {
+                "address": "0x49f840",
+                "first": 0,
+                "second": 0
+              },
+              {
+                "address": "0x49e620",
+                "first": 0,
+                "second": 805765424
+              },
+              {
+                "address": "0x49f840",
+                "first": 1,
+                "second": 0
+              },
+              {
+                "address": "0x49e620",
+                "first": 1,
+                "second": 805765424
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 0,
+                "sample": 0
+              },
+              {
+                "op": "play",
+                "slot": 0,
+                "loop": false
+              },
+              {
+                "op": "allocate",
+                "slot": 1,
+                "sample": 0
+              },
+              {
+                "op": "play",
+                "slot": 1,
+                "loop": false
+              },
+              {
+                "op": "allocate",
+                "slot": 2,
+                "sample": 1
+              },
+              {
+                "op": "play",
+                "slot": 2,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 0.5,
+          "position": [
+            0,
+            0,
+            -700
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 2,
+                "sample": "second",
+                "physical": 2,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -700.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.6857143044471741,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.6857143044471741,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 2,
+                "sample": "second",
+                "volume": 0.5833333134651184,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 2,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 2,
+                "second": 805765424
+              }
+            ],
+            "deviceCalls": []
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -800
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 2,
+                "sample": "second",
+                "physical": 2,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -800.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.6857143044471741,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.6857143044471741,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 2,
+                "sample": "second",
+                "volume": 0.46666663885116577,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 2,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 2,
+                "second": 805765424
+              }
+            ],
+            "deviceCalls": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "transition-target-and-disabled-preserve-tail-contract",
+      "model": "ordinary",
+      "actors": [
+        "a"
+      ],
+      "steps": [
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 0,
+          "position": [
+            0,
+            0,
+            -600
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.7142857313156128,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49e620",
+                "first": 0,
+                "second": 805765456
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 0,
+                "sample": 0
+              },
+              {
+                "op": "play",
+                "slot": 0,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -700
+          ],
+          "target": "b",
+          "targetFrame": 0,
+          "blendFrames": 3,
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -700.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -700.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.5833333134651184,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.5833333134651184,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 0,
+                "second": 805765456
+              },
+              {
+                "address": "0x49f840",
+                "first": 0,
+                "second": 0
+              },
+              {
+                "address": "0x49e620",
+                "first": 0,
+                "second": 805765456
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 1,
+                "sample": 0
+              },
+              {
+                "op": "play",
+                "slot": 1,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -800
+          ],
+          "disabled": true,
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -700.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -700.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.5714285373687744,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.5714285373687744,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [],
+            "deviceCalls": []
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -900
+          ],
+          "target": "b",
+          "targetFrame": 0,
+          "blendFrames": 3,
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -700.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.5714285373687744,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.34285715222358704,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 1,
+                "second": 805765456
+              }
+            ],
+            "deviceCalls": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "loop-switch-stops-loop-and-nonloop-tail-stays-independent",
+      "model": "loops",
+      "actors": [
+        "a"
+      ],
+      "steps": [
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 0,
+          "position": [
+            0,
+            0,
+            -600
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "loop",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "loop",
+                "volume": 0.7142857313156128,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 4294967295,
+                "linked": 0,
+                "loopHandles": [
+                  0,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49e620",
+                "first": 2,
+                "second": 805765424
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 0,
+                "sample": 2
+              },
+              {
+                "op": "play",
+                "slot": 0,
+                "loop": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 2,
+          "position": [
+            0,
+            0,
+            -600
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "loop",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "loop",
+                "volume": 0.7000000476837158,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.7142857313156128,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  0,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 0,
+                "second": 805765424
+              },
+              {
+                "address": "0x49e620",
+                "first": 0,
+                "second": 805765424
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 1,
+                "sample": 0
+              },
+              {
+                "op": "play",
+                "slot": 1,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -600
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.7000000476837158,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 1,
+                "second": 805765424
+              },
+              {
+                "address": "0x49ea50",
+                "first": 0,
+                "second": 805765424
+              },
+              {
+                "address": "0x49e950",
+                "first": 0,
+                "second": 0
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "stop",
+                "slot": 0
+              },
+              {
+                "op": "release",
+                "slot": 0
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 2,
+          "position": [
+            0,
+            0,
+            -600
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x30070018"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.7000000476837158,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.6857143044471741,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 1,
+                "second": 805765424
+              },
+              {
+                "address": "0x49f840",
+                "first": 1,
+                "second": 0
+              },
+              {
+                "address": "0x49e620",
+                "first": 0,
+                "second": 805765424
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 0,
+                "sample": 0
+              },
+              {
+                "op": "play",
+                "slot": 0,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "a",
+          "source": "a",
+          "sourceFrame": 0,
+          "position": [
+            0,
+            0,
+            -600
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x30070018"
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 2,
+                "sample": "loop",
+                "physical": 2,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -600.0
+                ],
+                "completionLink": "0x0"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "first",
+                "volume": 0.6857143044471741,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "first",
+                "volume": 0.6857143044471741,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 2,
+                "sample": "loop",
+                "volume": 0.7142857313156128,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "a": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  2,
+                  4294967295,
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 0,
+                "second": 805765424
+              },
+              {
+                "address": "0x49e620",
+                "first": 2,
+                "second": 805765424
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 2,
+                "sample": 2
+              },
+              {
+                "op": "play",
+                "slot": 2,
+                "loop": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "level28-two-near-conveyors-keep-two-generations",
+      "model": "tasciag",
+      "actors": [
+        "tasma1",
+        "tasma2"
+      ],
+      "steps": [
+        {
+          "op": "animation",
+          "actor": "tasma1",
+          "source": "#0",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -850
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "volume": 0.4166666865348816,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "tasma1": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              },
+              "tasma2": {
+                "latestEmitter": 4294967295,
+                "linked": 0,
+                "loopHandles": [
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49e620",
+                "first": 3,
+                "second": 805765360
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 0,
+                "sample": 3
+              },
+              {
+                "op": "play",
+                "slot": 0,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "tasma2",
+          "source": "#0",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -900
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x30070018"
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x30070118"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "volume": 0.40833336114883423,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "volume": 0.3500000238418579,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "tasma1": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              },
+              "tasma2": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49e620",
+                "first": 3,
+                "second": 805765616
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 1,
+                "sample": 3
+              },
+              {
+                "op": "play",
+                "slot": 1,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "tasma1",
+          "source": "#0",
+          "sourceFrame": 0,
+          "position": [
+            0,
+            0,
+            -850
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x30070018"
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x30070118"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "volume": 0.4000000059604645,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "volume": 0.34285715222358704,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "tasma1": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              },
+              "tasma2": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 0,
+                "second": 805765360
+              }
+            ],
+            "deviceCalls": []
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "tasma2",
+          "source": "#0",
+          "sourceFrame": 0,
+          "position": [
+            0,
+            0,
+            -900
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x30070018"
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x30070118"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "volume": 0.4000000059604645,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "volume": 0.34285715222358704,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "tasma1": {
+                "latestEmitter": 0,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              },
+              "tasma2": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 1,
+                "second": 805765616
+              }
+            ],
+            "deviceCalls": []
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "tasma1",
+          "source": "#0",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -850
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x30070118"
+              },
+              {
+                "slot": 2,
+                "sample": "objects/tasmocia",
+                "physical": 2,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x30070018"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "volume": 0.4000000059604645,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "volume": 0.34285715222358704,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 2,
+                "sample": "objects/tasmocia",
+                "volume": 0.4000000059604645,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "tasma1": {
+                "latestEmitter": 2,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              },
+              "tasma2": {
+                "latestEmitter": 1,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 0,
+                "second": 805765360
+              },
+              {
+                "address": "0x49f840",
+                "first": 0,
+                "second": 0
+              },
+              {
+                "address": "0x49e620",
+                "first": 3,
+                "second": 805765360
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 2,
+                "sample": 3
+              },
+              {
+                "op": "play",
+                "slot": 2,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "animation",
+          "actor": "tasma2",
+          "source": "#0",
+          "sourceFrame": 1,
+          "position": [
+            0,
+            0,
+            -900
+          ],
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 2,
+                "sample": "objects/tasmocia",
+                "physical": 2,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x30070018"
+              },
+              {
+                "slot": 3,
+                "sample": "objects/tasmocia",
+                "physical": 3,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x30070118"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "volume": 0.3916666805744171,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "volume": 0.33571428060531616,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 2,
+                "sample": "objects/tasmocia",
+                "volume": 0.3916666805744171,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 3,
+                "sample": "objects/tasmocia",
+                "volume": 0.33571428060531616,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "tasma1": {
+                "latestEmitter": 2,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              },
+              "tasma2": {
+                "latestEmitter": 3,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [
+              {
+                "address": "0x49ea50",
+                "first": 1,
+                "second": 805765616
+              },
+              {
+                "address": "0x49f840",
+                "first": 1,
+                "second": 0
+              },
+              {
+                "address": "0x49e620",
+                "first": 3,
+                "second": 805765616
+              }
+            ],
+            "deviceCalls": [
+              {
+                "op": "allocate",
+                "slot": 3,
+                "sample": 3
+              },
+              {
+                "op": "play",
+                "slot": 3,
+                "loop": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "update",
+          "native": {
+            "emitters": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "physical": 0,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "physical": 1,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x0"
+              },
+              {
+                "slot": 2,
+                "sample": "objects/tasmocia",
+                "physical": 2,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -850.0
+                ],
+                "completionLink": "0x30070018"
+              },
+              {
+                "slot": 3,
+                "sample": "objects/tasmocia",
+                "physical": 3,
+                "fade": 1.0,
+                "linkedPlaying": 1,
+                "flags": 4,
+                "near": 360.0,
+                "far": 1200.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  -900.0
+                ],
+                "completionLink": "0x30070118"
+              }
+            ],
+            "voices": [
+              {
+                "slot": 0,
+                "sample": "objects/tasmocia",
+                "volume": 0.38333335518836975,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 1,
+                "sample": "objects/tasmocia",
+                "volume": 0.3285714387893677,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 2,
+                "sample": "objects/tasmocia",
+                "volume": 0.38333335518836975,
+                "playing": true,
+                "offsetBytes": 0
+              },
+              {
+                "slot": 3,
+                "sample": "objects/tasmocia",
+                "volume": 0.3285714387893677,
+                "playing": true,
+                "offsetBytes": 0
+              }
+            ],
+            "offsetCounter": 0,
+            "errors": [],
+            "actors": {
+              "tasma1": {
+                "latestEmitter": 2,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              },
+              "tasma2": {
+                "latestEmitter": 3,
+                "linked": 1,
+                "loopHandles": [
+                  4294967295
+                ]
+              }
+            },
+            "schedulerCalls": [],
+            "deviceCalls": []
+          }
+        }
+      ]
+    }
+  ]
+}

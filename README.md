@@ -1,0 +1,120 @@
+# KAO the Kangaroo browser port
+
+This is a browser port of the supplied Windows disc edition of KAO the Kangaroo (2000). The project contains reproducible original-asset conversion, a Three.js browser runtime, and native behavior analysis. Normal progression has been played through Levels1–6, Boss1 and Levels08–10. Full campaign traversal is stopped under the user's latest instruction; the closed Level11 session is historical, and the latest genuine durable save remains completed Level10. The current work compares and corrects the port against the [recovered original-code corpus](recovered-source/README.md), with proposed and implemented changes in a [separate register](docs/post-decompilation-changes.md). Complete campaign, optional-content and whole-game audiovisual parity remain unverified. See [PLAN.md](PLAN.md) and [feature parity](docs/feature-parity.md) for outstanding work.
+
+## Prepare and run
+
+Run commands from this project directory:
+
+```bash
+cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
+npm ci
+python3 tools/prepare_assets.py \
+  --source '/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo'
+npm run dev
+```
+
+Open `http://127.0.0.1:5173/`. The splash, logo videos and intro start automatically. If the browser blocks autoplay with sound, playback begins muted and sound becomes available on the first interaction. During the Titus splash or either logo movie, hold **E** or the bottom-right **Skip** button for **1.5 seconds** to skip all remaining startup logos together. The 3D intro is skipped separately with a fresh hold. Releasing early cancels. Escape also skips the in-engine intro. Original font/logo/menu geometry are loaded from converted assets. New Game starts the ordinary campaign. Click an unlocked level on the map to enter it immediately; keyboard and gamepad selection and confirmation remain available.
+
+Requirements: Node.js22.12+ (tested24.13.1), npm, Python3 with Pillow, FFmpeg/ffprobe, and a C compiler for the original ADPCM converter. System packages were already available on the local machine. The preparation script takes an explicit source directory; substitute the location of your own supplied installation. It reads original files and writes only to this project. Prepared assets currently take approximately700MB; extracted sources, analysis evidence, cloned reference prefix and build output require additional space. Runtime asset URLs are relative to the deployment and contain no `/home/rick` dependency.
+
+The original assets remain the original rights holders' content. Runtime code and asset converters are kept separate from generated original-game media. Format research provenance is documented in [asset formats](docs/asset-formats.md).
+
+## Production build
+
+```bash
+cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
+npm run build
+npm run preview
+```
+
+Open `http://127.0.0.1:4173/`. Deploy the entire `dist/` directory to a static HTTP host to run independently of Wine, D7VK, mounted media or the original executable. Vite uses a relative base for subdirectory hosting. Opening `index.html` directly with `file://` is not supported because assets are fetched as modules/JSON. No deployment has been published.
+
+## Controls and settings
+
+The Titus splash, logo movies and in-engine intro have a visible hold-progress bar.
+Hold E or press and hold Skip for 1.5 seconds to skip the complete logo group;
+release and hold again to skip the separate 3D intro. Keyboard users can also focus Skip and hold Enter or Space.
+Moving a touch outside the button or losing focus cancels progress. Intro shot
+changes keep the same hold; pausing requires a new hold after resuming. The
+control also works when replaying the intro and is absent from the campaign
+outro. A paused video resumes when selected. This requested convenience differs
+from the original unskippable startup AVIs; intro Escape remains available.
+
+The original keyboard defaults are preserved: arrows run/backward/turn, Z/X strafe, Space jump, left Ctrl punch, left Alt tail, right Shift glove, left Shift turn180°, Enter place checkpoint, Numpad0 look, Home hold camera close/reset. Escape pauses. Action availability in the input layer does **not** mean every corresponding mechanic has been completed. The parity inventory records remaining gameplay validation.
+
+Options exposes every action's keyboard binding and implemented standard-controller mapping. Controllers can adjust options, open the binding list and navigate menus; physical-controller validation remains outstanding. Resolution chooses the exact base3D dimensions; Auto uses viewport dimensions×DPR once. Render scale25–200% scales both dimensions. UI remains at display resolution; explicit aspect ratios are fitted without stretching. Settings are stored in local browser storage and failures are reported visibly. The world map supports current-save Continue and nine named browser save slots with the original v4 data fields. Save is available from the map; selecting an occupied slot overwrites it immediately, as observed in the supplied Windows edition. Back to map discards unfinished level pickup/inventory changes. Full campaign reachability and every special stage are still unverified.
+
+## Validation
+
+For iteration, select only checks affected by the change. For example, an
+ordinary-player movement change can use the relevant source and browser files:
+
+```bash
+node --test tests/native-trig.test.js tests/player-turnaround.test.js
+npm run build
+npx playwright test tests/browser/player-jump.spec.js tests/browser/player-turnaround.spec.js
+```
+
+Keep existing reports for unaffected systems. Repeat or broaden checks only
+when new changes, a failure, or an unresolved concern warrants it. The following
+are available full-suite/reference commands, not a checklist for every edit:
+
+```bash
+cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
+npm test
+python3 -m unittest discover -s tests -p 'test_*.py'
+npm run test:browser
+node tools/validate_timing.mjs
+node tools/compare_native_enemies.mjs
+```
+
+Browser automation uses installed Linux Chromium (`/usr/bin/chromium-browser`); override with `CHROMIUM_PATH` where needed. Its headless tests explicitly use SwiftShader. Some browser specs write fixed-name evidence files under `evidence/browser/`; to avoid overwriting historical evidence, run them from a scratch working directory with an absolute `-c` config path. Installed Linux Firefox is checked separately after building, with an explicit bundle and unused report tag: `FIREFOX_EXPECTED_BUNDLE=index-xkOLjxtO.js FIREFOX_TEST_TAG=firefox-local-check-1 node tools/validate_firefox.mjs`. Update the bundle argument if the build changes, and use a new tag for each run; the tool refuses mismatches and existing reports. Neither check establishes physical-device, Safari, Windows/macOS, controller or high-refresh hardware coverage. The desktop in-app Chromium preview is inspected separately. Native captures, decompilation and data tables are under `evidence/`; reports distinguish observed, static and unresolved behavior.
+
+The latest build is `index-CTFn3oTV.js` (2026-10-29), including PD001–PD096 and the touch controls.
+- **What changed.** PD092–PD096 cut per-tick CPU work on slow devices without changing results: deferred collider and display poses, direct query-bounds copies, cached object-state meshes, and a matrix refresh limited to proxy meshes.
+- **Measured.** In the Android emulator at 4× CPU throttling, level.01 runs at 23–34 fps at full game speed (previously 11–16).
+- **Evidence.** `evidence/browser/perf-tick-20261029/README.md`.
+
+The previous build was `index-Dj0k12ET.js` (2026-10-28), including PD001–PD091 and the touch controls.
+- **Touch controls.** Detected touch devices get a full-screen game with an overlaid movement stick (the RedCat Spookkasteel graphic), using KAO's digital tank directions, plus action, camera and checkpoint buttons. These were tested with Chromium phone emulation only.
+- **Android performance (PD087–PD091).** Catch-up is capped at 10 ticks per frame, so slow devices run in slow motion instead of pausing themselves. Off-screen proxy collision triangles are rebuilt only when queried. Needless per-draw shader lookups are removed. On touch devices Auto resolution keeps a 1280×720 pixel budget. A lost WebGL context is recovered.
+- **Measured.** In the Android emulator with CPU throttling, level.01 runs at 54–59 fps at 2× (previously 20–27), and at 4× it no longer pauses itself (previously it did after every resume). No physical phone has been tested. See `evidence/browser/android-perf-20261028/README.md` and the probe in `.local/android-perf/probe.mjs`.
+- **Checks.** 1,582 Node tests, the ten PD077–PD086 Chromium cases, three touch cases and all five `tests/browser/platform.spec.js` cases pass.
+
+The previous build was `index-CxQVqZPW.js`, including PD001–PD085 (2026-10-28). The fourth pass checks the remaining items against the original: Restore Keys on the map, the countdown, strict depth, the original image resize for full-screen pictures, and native confirmation of the fuse sound, entry 42, the split rule and the push. PD086 then corrected boss2 starting its chase late; its opening now matches the original exactly (build `index-DLTvJT6x.js`). The full suite (1,574 tests) and ten Chromium cases pass.
+
+The previous build was `index-VqKDi08k.js`, including PD001–PD076 (2026-10-28). The third pass covers saves, options, pushables, hurt and attacks, water, the ride timer, particles, camera boxes and the formerly failing tests; 1,117 affected tests and seven Chromium cases pass.
+
+The previous build was `index-X19rR9e1.js`, including PD001–PD060 and the PD053 two-colour background (2026-10-28). It adds the second comparison pass: music, enemy push, sounds, vehicles, archives, cheats, the P pause and the sky.type 3/4 background. Focused Node checks and six Chromium cases pass; see the area tracking at the end of the change document. No full campaign, Wine capture or full suite was run.
+
+The PD035 combined build was `index-5kSWNAqO.js`, including PD001–PD035 in the [separate change document](docs/post-decompilation-changes.md). One hold skips the entire Titus/X-Ray/Tate group; the 3D intro requires a separate hold. All 36 affected source checks and three focused Chromium cases pass, covering natural autoplay, grouped keyboard skipping and portrait touch skipping. Earlier direct map entry, audio and native comparisons retain their original validation scope. No unrelated suite or full campaign was repeated. See [the PD035 receipt](evidence/browser/PD035-final-validation-20261027.json).
+
+The historical audio correction build is `CcNev4b6`. It adds native music-slider gain, automatic ambient zones, character/scenery sound ranges and animated origins, plus overlapping animation sound tails. Actual original32/browser recordings cover the menu, randomly selected Levels17/18/29/28 and Bosses2/3. All12 isolated menu level comparisons pass; the final Level28 conveyor comparison matches native voice counts and positions. Retained CUE/B9 recordings keep their actual build identities; overlapping mixtures and unmatched action timing have explicit limits. See [audio results](docs/audio-parity-sample.md), [validation](docs/validation.md), and [the exact source/runtime archive](evidence/browser/CcNev4b6-validation-index.json). That campaign later stopped with its Level11 session closed; the genuine completed-Level10 save and Level11 observations are preserved separately. Full-game completion and audiovisual parity remain unverified.
+
+The prior `DjH1NqmF` build uses native float32 trig coefficients for ordinary player movement. All80 Turn180 positions now match the original exactly;10 relevant source checks, two timing schedules and only the two affected Chromium jump/turnaround cases pass. No full suite or vehicle batch was repeated.
+
+The previous `CUJ2D9ww` build corrects cached controls and both vehicle boarding boundaries. The follow-up adds126 exact original floor comparisons,51 relevant source checks and matching60Hz/irregular timing hashes. All six affected vehicle browser checks now pass on that build; the first batch passed five, and only Level27 was repeated after a feedback-observation guard stopped its run. The earlier mixed `CKzThVmZ` result and failures remain archived. The prior `DCRAtiXF` build corrects turnaround movement/collision order;18 focused source checks and one trusted-key browser test pass. The previous `0uLME36y` build adds filtered vehicle input and the original quarter-sampled airborne counter. Its32 focused source tests and six affected Chromium vehicle checks pass; unrelated suites were not repeated. The `DSZTXMt6` controller snapshot previously passed1,034 source/evidence tests and25 Chromium checks, including a fresh ordinary jump/release/pause/landing run. Exact source/runtime/report snapshots are indexed separately under `evidence/browser/`. The earlier `Bq65D7IE` snapshot includes original ice inertia and speed power-up behavior, with1014 source/evidence tests,19 Chromium checks,23 trusted Firefox actions and a fresh ordinary checkpoint/death route. Earned Level6 completed on frozen7F and Boss1 on Bq65D7IE; both durable saves passed clean-restart Continue and named Load. Five new32-bit Wine jump captures include275 exact observed forward-scalar comparisons, with bounded sampling and branch assumptions. Controller/touch tests use synthetic input APIs; physical devices remain unverified. Source changes and earned routes retain their own evidence scopes in [validation](docs/validation.md).
+
+Browser tests serve the static production output on4173; they do not use the
+live Vite server. `npm run test:browser` builds first; a direct
+`playwright test` invocation uses the existing `dist`, so rebuild after product
+changes and record its bundle. The dev watcher excludes the cloned Wine
+environment and does not follow its filesystem links.
+
+Committed coin requirements can be audited from an already exported storage
+snapshot without opening a browser profile or changing a save:
+
+```bash
+node tools/audit_earned_coin_backlog.mjs evidence/browser/earned-boss01-completed-storage.json evidence/browser/new-coin-audit.json
+```
+
+The output path must be new. The optional final argument selects save slot0–9
+(default0/current). This records the EXTRA coin deficit and the source/save
+hashes; it does not infer completed routes or bonus visits from save flags.
+
+## Reference investigation
+
+See [reference environment](docs/reference-environment.md) for isolated prefix creation and launch commands, source hashes, disc mappings, D7VK version, original640×4804:3 vs wrapper2560×1440, and captures. The original installation, configuration and saves must remain untouched. Native testing uses `.local/reference/`, never the original prefix. See [original behavior](docs/original-behavior.md), [validation](docs/validation.md), and [intentional differences](docs/intentional-differences.md).
+
+The current intro/menu/loading work and remaining front-end gaps are documented in [docs/startup-menu-loading.md](docs/startup-menu-loading.md). Startup now includes the original Titus splash before both videos; the in-engine intro retains its music across all eight shots. Main/difficulty menus and loading screens use the recovered original artwork/layout. Run only the focused checks relevant to a change (for example `node --test tests/startup-ui.test.js` and `npx playwright test tests/browser/startup-ui.spec.js` after building); do not rerun the full suite at every step.

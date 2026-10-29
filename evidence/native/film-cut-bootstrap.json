@@ -1,0 +1,286 @@
+{
+  "scope": "Bounded original state15 shot switch, timer adjustment and tick0 bootstrap.\n\n45c630 and timer routines execute; renderer leaves are inert.443340 is replaced\nby its original448490 clock-reset call only.4485b0/render bodies are recorded.\nThis proves control-flow/clock order, not full reset or presentation parity.\n",
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "cases": [
+    {
+      "oldDuration": 1120,
+      "timerOvershoot": 0,
+      "rows": [
+        {
+          "call": "select-cached-shot",
+          "tick": 1120,
+          "shot": 0,
+          "timerOrigin": 10000
+        },
+        {
+          "call": "reset-clock-subsequence",
+          "tick": 1120,
+          "shot": 1,
+          "timerOrigin": 10000
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 1120,
+          "shot": 1,
+          "timerOrigin": 10000,
+          "milliseconds": 88960
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120,
+          "milliseconds": 88960
+        },
+        {
+          "call": "set-relative-timer",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120,
+          "relative": 0
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120,
+          "milliseconds": 88960
+        },
+        {
+          "call": "begin-render",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "logical-dispatch",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "render",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "after-render-increment",
+          "tick": 1,
+          "shot": 1,
+          "timerOrigin": 11120
+        }
+      ]
+    },
+    {
+      "oldDuration": 1120,
+      "timerOvershoot": 1,
+      "rows": [
+        {
+          "call": "select-cached-shot",
+          "tick": 1120,
+          "shot": 0,
+          "timerOrigin": 10000
+        },
+        {
+          "call": "reset-clock-subsequence",
+          "tick": 1120,
+          "shot": 1,
+          "timerOrigin": 10000
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 1120,
+          "shot": 1,
+          "timerOrigin": 10000,
+          "milliseconds": 88968
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11121,
+          "milliseconds": 88968
+        },
+        {
+          "call": "set-relative-timer",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11121,
+          "relative": 1
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11121,
+          "milliseconds": 88968
+        },
+        {
+          "call": "begin-render",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "logical-dispatch",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "render",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "after-render-increment",
+          "tick": 1,
+          "shot": 1,
+          "timerOrigin": 11120
+        }
+      ]
+    },
+    {
+      "oldDuration": 1120,
+      "timerOvershoot": 5,
+      "rows": [
+        {
+          "call": "select-cached-shot",
+          "tick": 1120,
+          "shot": 0,
+          "timerOrigin": 10000
+        },
+        {
+          "call": "reset-clock-subsequence",
+          "tick": 1120,
+          "shot": 1,
+          "timerOrigin": 10000
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 1120,
+          "shot": 1,
+          "timerOrigin": 10000,
+          "milliseconds": 89000
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11125,
+          "milliseconds": 89000
+        },
+        {
+          "call": "set-relative-timer",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11125,
+          "relative": 5
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11125,
+          "milliseconds": 89000
+        },
+        {
+          "call": "begin-render",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "logical-dispatch",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "render",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "after-render-increment",
+          "tick": 1,
+          "shot": 1,
+          "timerOrigin": 11120
+        }
+      ]
+    },
+    {
+      "oldDuration": 1120,
+      "timerOvershoot": 20,
+      "rows": [
+        {
+          "call": "select-cached-shot",
+          "tick": 1120,
+          "shot": 0,
+          "timerOrigin": 10000
+        },
+        {
+          "call": "reset-clock-subsequence",
+          "tick": 1120,
+          "shot": 1,
+          "timerOrigin": 10000
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 1120,
+          "shot": 1,
+          "timerOrigin": 10000,
+          "milliseconds": 89120
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11140,
+          "milliseconds": 89120
+        },
+        {
+          "call": "set-relative-timer",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11140,
+          "relative": 20
+        },
+        {
+          "call": "read-wall-clock",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11140,
+          "milliseconds": 89120
+        },
+        {
+          "call": "begin-render",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "logical-dispatch",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "render",
+          "tick": 0,
+          "shot": 1,
+          "timerOrigin": 11120
+        },
+        {
+          "call": "after-render-increment",
+          "tick": 1,
+          "shot": 1,
+          "timerOrigin": 11120
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "scope": "CPU-only fixture diagnosis using retained arrays and source-defined pass selection. Not a new GPU test, original execution or animation-model comparison.",
+  "matrixBaseline": {
+    "beforeParent": [
+      {
+        "value": 0.9065957045149153,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 0.4220002707997997,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 1,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": true
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": -0.4220002707997997,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 0.9065957045149153,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": -7315,
+        "negativeZero": false
+      },
+      {
+        "value": 52,
+        "negativeZero": false
+      },
+      {
+        "value": -8043,
+        "negativeZero": false
+      },
+      {
+        "value": 1,
+        "negativeZero": false
+      }
+    ],
+    "afterIdentitySceneParent": [
+      {
+        "value": 0.9065957045149153,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 0.4220002707997997,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 1,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": -0.4220002707997997,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": 0.9065957045149153,
+        "negativeZero": false
+      },
+      {
+        "value": 0,
+        "negativeZero": false
+      },
+      {
+        "value": -7315,
+        "negativeZero": false
+      },
+      {
+        "value": 52,
+        "negativeZero": false
+      },
+      {
+        "value": -8043,
+        "negativeZero": false
+      },
+      {
+        "value": 1,
+        "negativeZero": false
+      }
+    ],
+    "differences": [
+      {
+        "index": 6,
+        "before": {
+          "value": 0,
+          "negativeZero": true
+        },
+        "after": {
+          "value": 0,
+          "negativeZero": false
+        },
+        "numericallyEqual": true
+      }
+    ],
+    "conclusion": "Only signed zeros differ after the first parent matrix multiplication. Capture strict baseline after scene insertion/update; do not loosen Object.is."
+  },
+  "additiveSetup": {
+    "groups": [
+      {
+        "start": 0,
+        "count": 384,
+        "alpha": 255,
+        "doubleSided": false
+      }
+    ],
+    "owner255": [
+      {
+        "pass": 0,
+        "passMask": 1,
+        "actorAlpha": 255,
+        "blendMode": 0,
+        "reflected": false,
+        "policy": "owner",
+        "fog": true,
+        "depthWrite": true,
+        "depthFunc": 3,
+        "acceptedGroups": 1
+      }
+    ],
+    "owner128": [
+      {
+        "pass": 1,
+        "passMask": 2,
+        "actorAlpha": 255,
+        "blendMode": 2,
+        "reflected": false,
+        "policy": "owner",
+        "fog": true,
+        "depthWrite": false,
+        "depthFunc": 2,
+        "acceptedGroups": 0
+      }
+    ],
+    "conclusion": "Synthetic material alpha128 was incorrectly also used as native proxy owner alpha. Its pass1/mask2 intentionally rejects these opaque groups before additive styling. Keep source owner255, then apply controlled additive opacity128 after pass selection."
+  },
+  "borrowerSetup": {
+    "correctBorrower": {
+      "vertices": 96,
+      "insideClipVertices": 96,
+      "min": [
+        0.15993764523151427,
+        -0.30127948501934765,
+        0.9994876017122782
+      ],
+      "max": [
+        0.6147890160060969,
+        0.09190596709534851,
+        0.9996638129393547
+      ]
+    },
+    "oldReferenceBorrower": {
+      "vertices": 96,
+      "insideClipVertices": 96,
+      "min": [
+        -0.055790966198653126,
+        0.7509948587955033,
+        0.9999890382790605
+      ],
+      "max": [
+        -0.03465377262856012,
+        0.756639340203932,
+        0.9999894404559747
+      ]
+    },
+    "sourceCause": "addBorrowed(ctx,{reference=false}={}) restores ctx.localBefore only if options.reference is true. Calling addBorrowed(reference) passes the reference context as ctx but leaves the independent option false. Thus reference borrower receives canonical world positions plus authored owner transform again.",
+    "conclusion": "Pass addBorrowed(reference,{reference:true}); retain image equality and borrower-removal visibility witness. No culling/visibility override.",
+    "limit": "The CPU bounds differ but both sets have vertices inside normalized clip space. The failed GPU run shows zero reference borrower-removal pixel difference; this diagnostic does not identify clipping versus culling/occlusion as its raster cause. The incorrect coordinate input is independently established by the call-site default."
+  },
+  "inputs": {
+    "evidence/native/proxy-pose-arithmetic-original-20261026.json": "d5f1058f1917431820c2fa9517a53dc3551c1eb2dee91ba1d1c1fa47ab621db3",
+    "evidence/native/proxy-display-producer-comparison-20261026.json": "b751c1f363f2380a1b6d223753f2ca0ddf2d665e14f68e9556d1726430501b24",
+    "public/assets/models/objects/tasciag/output.bin.json": "eca60140cc821f49b0c7040146f75946823f5c776c8ae4aa3198e21c75ee0f30",
+    "tools/diagnose_proxy_display_fixture.mjs": "ac2a633aa34b69ba547d2175b2adde650e2894d4065e46d34751d0809a5921e0",
+    "evidence/native/PD025-gpu-fixture-before-repair-20261026/tools/proxy-display-gpu-fixture.js": "b2ce5d928f9a8eb0fe3ed4a253aade362aa03fd4991921cf3e69b89323f01721",
+    "evidence/native/PD025-gpu-fixture-before-repair-20261026/tools/validate_proxy_display_gpu.mjs": "8f062b6825e10117ccff883343a49298e2729147dc181bc32b9dc9c849669480",
+    "evidence/browser/PD025-PD026-proxy-display-webgl-20261026-b.json": "436dfb89b090dae94ff0a5fa8e22de716bd2d38827d60c5f41cc1b53244ca17e",
+    "src/proxy-transform.js": "cc8e4e901baa91bb0fcdb39bcdec91c6ccf19ae0200ddc7f73833312dd9cb843",
+    "src/projection.js": "c1bda56597b99fdee367956fa476eb2ffa80bb25271d9806c719b2f658e3afb8",
+    "src/world-render-order.js": "50b813cfc32a6743db063a8f6118253617d078ea721cbb0e14a8b4a8b910d9ff",
+    "src/model-draw.js": "ac0d69869ba2effef91d138912526f9f553fb87a08cf10182871e7d775fba258"
+  }
+}

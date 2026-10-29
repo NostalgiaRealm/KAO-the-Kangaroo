@@ -1,0 +1,100 @@
+{
+  "scope": "One fresh frozen0u second-cradle assessment from actual26345. Same supported ordinary passage takes two modeled20contacts (26444 and26768) but clears to supported exit27040 at40health/fall0. Not immunity; unchanged actual guard pauses each hit for a fresh recovery state. No timing sweep or live operand override.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-d7d0b7b4.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual26345,80health323coins1life,CP13516.",
+    "Preserve ordinary damage; expected first contact near10245/7485 in air.",
+    "No additional jump/restart after a hit unless separately supported by actual recovery state."
+  ],
+  "sections": {
+    "swing2-to-supported-exit": [
+      {
+        "kind": "walk",
+        "target": [
+          10230,
+          7495
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10520,
+          7390
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10700,
+          7315
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry3-swing2-approach-state.json",
+    "level08-course1-retry3-swing2-approach-planning-state.json",
+    "level08-continuation-retry3-swing2-approach-swing2jump-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 27040,
+    "position": {
+      "x": 10683.865234375,
+      "y": -69.03199768066406,
+      "z": 7322.9052734375
+    },
+    "yaw": 44513,
+    "health": 40,
+    "fallTicks": 0,
+    "coins": 323,
+    "lives": 1
+  },
+  "expectedContacts": [
+    {
+      "tick": 26444,
+      "health": 60,
+      "position": {
+        "x": 10244.7421875,
+        "y": 5.504538059234619,
+        "z": 7485.1806640625
+      }
+    },
+    {
+      "tick": 26768,
+      "health": 40,
+      "position": {
+        "x": 10373.5625,
+        "y": -75.03258514404297,
+        "z": 7441.49267578125
+      }
+    }
+  ]
+}

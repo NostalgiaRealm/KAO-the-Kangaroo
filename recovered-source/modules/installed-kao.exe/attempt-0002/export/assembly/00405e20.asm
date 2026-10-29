@@ -1,0 +1,4 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00405e20 reviewed_ilt_target_00405e20
+00405e20	c70524484e0001000000	MOV dword ptr [0x004e4824],0x1
+00405e2a	c3	RET

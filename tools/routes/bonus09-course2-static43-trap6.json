@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "scene": "bonus.09",
+  "sourceBundle": "index-CRP2wjzP.js",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "stopOnDamage": true
+  },
+  "externalController": "bonus09-climb-v1",
+  "scope": "Bounded ordinary-input continuation from original candidate13 waypoints51..53. Fresh actual context is required; no synthetic timing or inventory copied.",
+  "sourceRoute": {
+    "path": "tools/routes/bonus09-collection-candidate13-trap6.json",
+    "waypoints": [
+      51,
+      52,
+      53
+    ]
+  },
+  "detachedContext": {
+    "kind": "trap-crossing",
+    "context": "replaced-with-actual-capture-by-runner",
+    "allowedMoving": [
+      79022
+    ]
+  },
+  "sections": {
+    "collection": [
+      {
+        "kind": "walk",
+        "target": [
+          -4170,
+          -215
+        ],
+        "radius": 10,
+        "maxTicks": 700,
+        "note": "Static west staging aligned with shallow coin27 entry and farstatic28; avoids original long north-side platform approach"
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -4095,
+          -250
+        ],
+        "radius": 5,
+        "maxTicks": 700,
+        "coinIndices": [
+          27
+        ],
+        "note": "Coin27 western pickup box, shallow single Trap6 entry before immediately aligned jump"
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -3889.1201171875,
+          -347.7200012207031
+        ],
+        "radius": 14,
+        "maxTicks": 500,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true,
+        "climbOnHang": true,
+        "coinIndices": [
+          28
+        ],
+        "milestone": "coin-28",
+        "note": "One Trap6 crossing to authored staticcoin28, forward climb only on observed hang"
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

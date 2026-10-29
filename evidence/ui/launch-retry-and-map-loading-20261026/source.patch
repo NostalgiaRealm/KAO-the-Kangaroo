@@ -1,0 +1,52 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -75,7 +75,7 @@
+ let credits = null, creditsView, creditsMetadata;
+ let transitionOverlay;
+ let startupUI, originalFont, mainMenuView, difficultyView, loadingView, filmCollection, filmPreparation, filmShotDurations=[];
+-let frontendMetadata, optionsView, slotsView, pauseView, menuSounds, difficultyAdapter, menuPreview=false, menuTransition, menuChange=null, uiTick=0, uiElapsed=0, uiPrevious=null, difficultyFocus=1, menuSliderRepeat={control:null,direction:0,next:0};
++let frontendMetadata, optionsView, slotsView, pauseView, menuSounds, difficultyAdapter, frontendReady=false, menuPreview=false, menuTransition, menuChange=null, uiTick=0, uiElapsed=0, uiPrevious=null, difficultyFocus=1, menuSliderRepeat={control:null,direction:0,next:0};
+ const transitionPresentation = new NativeTransitionPresentation();
+ const clock = new SimulationClock(1 / 125), input = new ActionInput(), audio = new GameAudio(settings);
+ let videoPlayback = null;
+@@ -254,7 +254,7 @@
+     await creditsView.load(manifest.fontGlyphs);
+     startupUI ||= await loadJSON('startup-ui.json');
+     if(!originalFont){
+-      originalFont=new OriginalFont(manifest.fontGlyphs);await originalFont.load();
++      const font=new OriginalFont(manifest.fontGlyphs);await font.load();originalFont=font;
+       mainMenuView=new OriginalMenu($('#menu .menu-items'),[...document.querySelectorAll('[data-menu]')],startupUI.main,originalFont,creditsMetadata);
+       difficultyView=new OriginalMenu($('#difficulty'),[...document.querySelectorAll('[data-difficulty]')],startupUI.difficulty,originalFont,creditsMetadata);
+       loadingView=new OriginalLoading($('#loading-art'),originalFont,startupUI);
+@@ -346,7 +346,8 @@
+   try { campaign.flushCurrent(); await loadEntry(campaign.enterLevel()); return mode==='playing'; } catch (e) { status(e.message); return false; }
+ }
+ async function initializeFrontend(){
+-  if(optionsView)return;
++  if(frontendReady)return;
++  if(!optionsView){
+   frontendMetadata=await loadJSON('frontend-menus.json');menuTransition=new NativeMenuTransition(creditsMetadata);
+   applyBrightness();
+   const change=(key,value)=>{settings[key]=value;audio.volumes(settings);applyBrightness();savePreferences();};
+@@ -376,11 +377,13 @@
+       }catch(e){status(e.message);}
+     },focus:previewSlotMap});
+   difficultyAdapter={setPage(){},focusFirst(){ document.querySelectorAll('[data-difficulty]')[difficultyFocus].focus(); },draw:options=>difficultyView.draw(options)};
++  }
+   await Promise.all([optionsView.load(),slotsView.load(),pauseView.load(),audio.prepare(manifest.audio.filter(a=>/\/engine\/(?:mnu_move|mnu_entr|sfx_test)\.wav$/.test(a.source)).map(a=>a.url))]);
+   for(const dialog of [$('#frontend-options'),$('#save-slots'),$('#difficulty')])dialog.addEventListener('cancel',event=>{event.preventDefault();closeNativeDialog();});
+   for(const root of [$('#menu'),$('#difficulty'),$('#frontend-options'),$('#save-slots'),$('#pause')])root.addEventListener('focusin',()=>{
+     if(!menuChange?.transitioning)frontendSound().play('engine/mnu_move',sceneTicks);
+   });
++  frontendReady=true;
+ }
+ function frontendSound(){
+   if(scene)return scene.sounds;
+@@ -809,6 +812,7 @@
+     return;
+   }
+   if (!dialog && mode === 'worldmap') {
++    if(!$('#loading').hidden||campaign.active)return true;
+     let navigated=false;
+     for (const [action,direction] of [['forward','up'],['backward','down'],['turnLeft','left'],['turnRight','right']]) if(actions.pressed.has(action)){campaign.select(direction);navigated=true;}
+     mapView.show(campaign.mapState());

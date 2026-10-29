@@ -1,0 +1,37 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 00438fc0 FUN_00438fc0
+ * Signature and identifiers may be inferred. Body: 00438fc0-00439096
+ * Decompiler message: 
+ */
+
+void FUN_00438fc0(undefined2 param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  
+  if (DAT_005261f8 != 0) {
+    DAT_00526204 = DAT_00526204 + 1;
+    if (0xffeff < DAT_005261f4 + 1U) {
+      thunk_FUN_0042ec60(s_dw2__buffer_overflow__004d05e8);
+    }
+    *(undefined1 *)(DAT_005261ec + DAT_005261f4) = 0x87;
+    iVar1 = DAT_005261f4 + 1;
+    uVar2 = DAT_005261f4 + 3;
+    DAT_005261f4 = iVar1;
+    if (0xffeff < uVar2) {
+      thunk_FUN_0042ec60(s_dw2__buffer_overflow__004d05e8);
+    }
+    *(undefined2 *)(DAT_005261ec + DAT_005261f4) = param_1;
+    iVar1 = DAT_005261f4 + 2;
+    uVar2 = DAT_005261f4 + 6;
+    DAT_005261f4 = iVar1;
+    if (0xffeff < uVar2) {
+      thunk_FUN_0042ec60(s_dw2__buffer_overflow__004d05e8);
+    }
+    *(undefined4 *)(DAT_005261ec + DAT_005261f4) = param_2;
+    DAT_005261f4 = DAT_005261f4 + 4;
+  }
+  return;
+}
+

@@ -1,0 +1,277 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-water-bank-jumps.json",
+  "section": "water-bank-jumps",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-water-combat-water-bank-jumps-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "after-water-combat",
+        "tools/routes/level11-water-bank-jumps.json",
+        "water-bank-jumps"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-water-combat-water-bank-jumps-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-water-bank-jumps.json",
+        "water-bank-jumps",
+        "after-water-combat"
+      ],
+      "exitCode": 1,
+      "log": "evidence/browser/level11-course2-latest-after-water-combat-water-bank-jumps-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-water-jumps-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-after-water-jumps-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-water-jumps-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-after-water-jumps-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-water-jumps-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "after-water-jumps"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-water-jumps-capture3.log"
+    }
+  ],
+  "after-water-combat": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 4974,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 4974,
+      "state": {
+        "x": 1702.825927734375,
+        "y": -357.7545471191406,
+        "z": -1492.8948974609375,
+        "yawUnits": 55943,
+        "animation": "fire1m",
+        "frame": 10.25,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-after-water-combat-water-bank-jumps-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 141.6965740359288,
+      "end": {
+        "tag": "end",
+        "tick": 6099,
+        "position": {
+          "x": 2443.566162109375,
+          "y": -315.3827819824219,
+          "z": -1329.5672607421875
+        },
+        "yaw": 43399,
+        "animation": "stop",
+        "sourceAnimation": "stop",
+        "sourceFrame": 4,
+        "targetFrame": 5,
+        "phase": {
+          "phase": 3,
+          "drawPhase": 2,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 272626,
+        "health": 100,
+        "coins": 562,
+        "lives": 2,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 10,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 7,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 29,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN2",
+          "state": 1,
+          "position": {
+            "x": 1539.768798828125,
+            "y": -357.75482177734375,
+            "z": -1612.92529296875
+          },
+          "distance": 947.1755108222812
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-water-bank-jumps-after-water-combat-continuous.json",
+    "success": false,
+    "reason": "below route minimumY",
+    "after": {
+      "tick": 6051,
+      "mode": "paused",
+      "scene": "level.11",
+      "sampledScene": "level.11",
+      "state": {
+        "x": 2340.373779296875,
+        "y": -734.325439453125,
+        "z": -1349.3109130859375,
+        "yawUnits": 41046,
+        "animation": "stop",
+        "frame": 10.5,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 3,
+        "drawPhase": 2,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": -125000,
+        "suspended": false,
+        "checkpointTick": 2472
+      },
+      "animation": "stop",
+      "grounded": false,
+      "groundObject": null,
+      "groundKind": null,
+      "directionDelay": {
+        "forward": 4,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "after-water-jumps": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 6051,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 6051,
+      "state": {
+        "x": 2340.373779296875,
+        "y": -734.325439453125,
+        "z": -1349.3109130859375,
+        "yawUnits": 41046,
+        "animation": "stop",
+        "frame": 10.5,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route stopped; no automatic retry"
+}

@@ -1,0 +1,3 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00401280 KERNEL32.DLL::FindClose
+00401280	ff258cf14800	JMP dword ptr [0x0048f18c]

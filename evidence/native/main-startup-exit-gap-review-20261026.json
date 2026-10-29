@@ -1,0 +1,1019 @@
+{
+  "schema": 1,
+  "scope": "Bounded explicit initializer/terminator table and direct callee/tail closure only. No generic pointer scan or undefined-byte completeness claim.",
+  "source": {
+    "path": "recovered-source/inputs/installed-kao.exe/kao.exe",
+    "sha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754"
+  },
+  "frozen_export": "recovered-source/modules/installed-kao.exe/attempt-0003/export",
+  "inputs": {
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/function_bodies.tsv": "3c9168e03b193a771ebdb8ab1d0597580c1d2d2d222fab5b3fba9a340d9331db",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly.tsv": "f9b38c40c243aeedac20e1a6b76cca67994995cceabfb6a27762204ca57f6210",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/summary.json": "ccbd672b2fb03666f23c12974da96409dabc090ccc18de37882e1522d256fe59",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/instructions_outside_functions.tsv": "12b486fb59467e6b1f419559568d05a32b89ec40e3f1bdc24364869ebc411239",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/executable_undefined_ranges.tsv": "b27e6b3aee5bbcfdb69521d4665ca21cc1fe2e439c29c3be24f9baa2f9daf086",
+    "evidence/native/main-math-seh-reviewed-entries-20261026.json": "701472d554982ba991d32f2dac219edbc268322f7bb3ee422b727c0060e44fa6",
+    "evidence/native/full-game-kaodll-protected-import-bindings.tsv": "d512571ac33e9b38f8c349b8a429591abbea4cfcc3441bc5f8b0fa6e0eda0c11"
+  },
+  "startup_path": [
+    "PE entry004b55a8",
+    "CALL004b563b ->004b425a",
+    "iterator004b4360",
+    "nonzero indirect CALL004b4371"
+  ],
+  "tables": [
+    {
+      "kind": "C++ initializer",
+      "start": "004cc000",
+      "end_exclusive": "004cc208",
+      "dispatcher": "004b425a",
+      "iterator": "004b4360",
+      "call_site": "004b4371",
+      "slot_count": 130,
+      "nonzero": [
+        {
+          "slot": "004cc104",
+          "target": "004a68e0",
+          "bytes": "e0684a00",
+          "previous_owner": null
+        }
+      ],
+      "sha256": "157ecb991875582d406979dd858a12fed19834da72d14cfe9e2ed6c02014f743"
+    },
+    {
+      "kind": "C initializer",
+      "start": "004cc30c",
+      "end_exclusive": "004cc620",
+      "dispatcher": "004b425a",
+      "iterator": "004b4360",
+      "call_site": "004b4371",
+      "slot_count": 197,
+      "nonzero": [
+        {
+          "slot": "004cc410",
+          "target": "004b9c68",
+          "bytes": "689c4b00",
+          "previous_owner": null
+        },
+        {
+          "slot": "004cc414",
+          "target": "004beec7",
+          "bytes": "c7ee4b00",
+          "previous_owner": "004beec7"
+        },
+        {
+          "slot": "004cc51c",
+          "target": "004be1cb",
+          "bytes": "cbe14b00",
+          "previous_owner": null
+        }
+      ],
+      "sha256": "5816b319c7d5ae5457263f8061148fc9d1a6cab0593d2f5fda0b4b8d34bd6626"
+    },
+    {
+      "kind": "pre-terminator",
+      "start": "004cc724",
+      "end_exclusive": "004cc92c",
+      "dispatcher": "004b42c7",
+      "iterator": "004b4360",
+      "call_site": "004b4371",
+      "slot_count": 130,
+      "nonzero": [
+        {
+          "slot": "004cc828",
+          "target": "004b9d0d",
+          "bytes": "0d9d4b00",
+          "previous_owner": null
+        }
+      ],
+      "sha256": "32f34440c10776a5e25b07c37faa3de33e581495965ab9066f42386de6d3ce0e"
+    },
+    {
+      "kind": "terminator",
+      "start": "004cca30",
+      "end_exclusive": "004ccc38",
+      "dispatcher": "004b42c7",
+      "iterator": "004b4360",
+      "call_site": "004b4371",
+      "slot_count": 130,
+      "nonzero": [
+        {
+          "slot": "004ccb34",
+          "target": "004be1dc",
+          "bytes": "dce14b00",
+          "previous_owner": null
+        }
+      ],
+      "sha256": "76b43f1acf7eab53ec81f994d3df4f6a8e4bdfbb1379d2d04f1bc03a8098e1b0"
+    }
+  ],
+  "routines": [
+    {
+      "entry": "004bf1da",
+      "name": "reviewed_crt_close_all_streams",
+      "evidence": "Tail JMP004b9d1b from table-selected004b9d0d; self-contained register save/restore and RET004bf231.",
+      "previous_owner": null,
+      "instructions": [
+        {
+          "address": "004bf1da",
+          "bytes": "56",
+          "instruction": "push esi"
+        },
+        {
+          "address": "004bf1db",
+          "bytes": "57",
+          "instruction": "push edi"
+        },
+        {
+          "address": "004bf1dc",
+          "bytes": "6a03",
+          "instruction": "push 3"
+        },
+        {
+          "address": "004bf1de",
+          "bytes": "33ff",
+          "instruction": "xor edi, edi"
+        },
+        {
+          "address": "004bf1e0",
+          "bytes": "5e",
+          "instruction": "pop esi"
+        },
+        {
+          "address": "004bf1e1",
+          "bytes": "393580946400",
+          "instruction": "cmp dword ptr [0x649480], esi"
+        },
+        {
+          "address": "004bf1e7",
+          "bytes": "7e44",
+          "instruction": "jle 0x4bf22d"
+        },
+        {
+          "address": "004bf1e9",
+          "bytes": "a12c816400",
+          "instruction": "mov eax, dword ptr [0x64812c]"
+        },
+        {
+          "address": "004bf1ee",
+          "bytes": "8b04b0",
+          "instruction": "mov eax, dword ptr [eax + esi*4]"
+        },
+        {
+          "address": "004bf1f1",
+          "bytes": "85c0",
+          "instruction": "test eax, eax"
+        },
+        {
+          "address": "004bf1f3",
+          "bytes": "742f",
+          "instruction": "je 0x4bf224"
+        },
+        {
+          "address": "004bf1f5",
+          "bytes": "f6400c83",
+          "instruction": "test byte ptr [eax + 0xc], 0x83"
+        },
+        {
+          "address": "004bf1f9",
+          "bytes": "740d",
+          "instruction": "je 0x4bf208"
+        },
+        {
+          "address": "004bf1fb",
+          "bytes": "50",
+          "instruction": "push eax"
+        },
+        {
+          "address": "004bf1fc",
+          "bytes": "e8cb4effff",
+          "instruction": "call 0x4b40cc"
+        },
+        {
+          "address": "004bf201",
+          "bytes": "83f8ff",
+          "instruction": "cmp eax, -1"
+        },
+        {
+          "address": "004bf204",
+          "bytes": "59",
+          "instruction": "pop ecx"
+        },
+        {
+          "address": "004bf205",
+          "bytes": "7401",
+          "instruction": "je 0x4bf208"
+        },
+        {
+          "address": "004bf207",
+          "bytes": "47",
+          "instruction": "inc edi"
+        },
+        {
+          "address": "004bf208",
+          "bytes": "83fe14",
+          "instruction": "cmp esi, 0x14"
+        },
+        {
+          "address": "004bf20b",
+          "bytes": "7c17",
+          "instruction": "jl 0x4bf224"
+        },
+        {
+          "address": "004bf20d",
+          "bytes": "a12c816400",
+          "instruction": "mov eax, dword ptr [0x64812c]"
+        },
+        {
+          "address": "004bf212",
+          "bytes": "ff34b0",
+          "instruction": "push dword ptr [eax + esi*4]"
+        },
+        {
+          "address": "004bf215",
+          "bytes": "e83961ffff",
+          "instruction": "call 0x4b5353"
+        },
+        {
+          "address": "004bf21a",
+          "bytes": "a12c816400",
+          "instruction": "mov eax, dword ptr [0x64812c]"
+        },
+        {
+          "address": "004bf21f",
+          "bytes": "59",
+          "instruction": "pop ecx"
+        },
+        {
+          "address": "004bf220",
+          "bytes": "8324b000",
+          "instruction": "and dword ptr [eax + esi*4], 0"
+        },
+        {
+          "address": "004bf224",
+          "bytes": "46",
+          "instruction": "inc esi"
+        },
+        {
+          "address": "004bf225",
+          "bytes": "3b3580946400",
+          "instruction": "cmp esi, dword ptr [0x649480]"
+        },
+        {
+          "address": "004bf22b",
+          "bytes": "7cbc",
+          "instruction": "jl 0x4bf1e9"
+        },
+        {
+          "address": "004bf22d",
+          "bytes": "8bc7",
+          "instruction": "mov eax, edi"
+        },
+        {
+          "address": "004bf22f",
+          "bytes": "5f",
+          "instruction": "pop edi"
+        },
+        {
+          "address": "004bf230",
+          "bytes": "5e",
+          "instruction": "pop esi"
+        },
+        {
+          "address": "004bf231",
+          "bytes": "c3",
+          "instruction": "ret"
+        }
+      ],
+      "instruction_count": 34,
+      "instruction_bytes": 88,
+      "flow_edges": [
+        {
+          "source": "004bf1e7",
+          "kind": "jump",
+          "target": "004bf22d",
+          "previous_owner": null
+        },
+        {
+          "source": "004bf1f3",
+          "kind": "jump",
+          "target": "004bf224",
+          "previous_owner": null
+        },
+        {
+          "source": "004bf1f9",
+          "kind": "jump",
+          "target": "004bf208",
+          "previous_owner": null
+        },
+        {
+          "source": "004bf1fc",
+          "kind": "call",
+          "target": "004b40cc",
+          "previous_owner": "004b40cc"
+        },
+        {
+          "source": "004bf205",
+          "kind": "jump",
+          "target": "004bf208",
+          "previous_owner": null
+        },
+        {
+          "source": "004bf20b",
+          "kind": "jump",
+          "target": "004bf224",
+          "previous_owner": null
+        },
+        {
+          "source": "004bf215",
+          "kind": "call",
+          "target": "004b5353",
+          "previous_owner": "004b5353"
+        },
+        {
+          "source": "004bf22b",
+          "kind": "jump",
+          "target": "004bf1e9",
+          "previous_owner": null
+        }
+      ]
+    },
+    {
+      "entry": "004b9070",
+      "name": "reviewed_crt_flush_all_wrapper",
+      "evidence": "Direct CALL004b9d0d from table-selected shutdown004b9d0d; calls existing004b9079(1).",
+      "previous_owner": null,
+      "instructions": [
+        {
+          "address": "004b9070",
+          "bytes": "6a01",
+          "instruction": "push 1"
+        },
+        {
+          "address": "004b9072",
+          "bytes": "e802000000",
+          "instruction": "call 0x4b9079"
+        },
+        {
+          "address": "004b9077",
+          "bytes": "59",
+          "instruction": "pop ecx"
+        },
+        {
+          "address": "004b9078",
+          "bytes": "c3",
+          "instruction": "ret"
+        }
+      ],
+      "instruction_count": 4,
+      "instruction_bytes": 9,
+      "flow_edges": [
+        {
+          "source": "004b9072",
+          "kind": "call",
+          "target": "004b9079",
+          "previous_owner": "004b9079"
+        }
+      ]
+    },
+    {
+      "entry": "004a68e0",
+      "name": "reviewed_global_audio_shim_initializer",
+      "evidence": "Initializer slot004cc104 ->004a68e0; startup004b425a -> iterator004b4360 CALL EAX004b4371; MOV ECX00634cf8 then JMP004027a2 ->0045c3c0.",
+      "previous_owner": null,
+      "instructions": [
+        {
+          "address": "004a68e0",
+          "bytes": "b9f84c6300",
+          "instruction": "mov ecx, 0x634cf8"
+        },
+        {
+          "address": "004a68e5",
+          "bytes": "e9b8bef5ff",
+          "instruction": "jmp 0x4027a2"
+        }
+      ],
+      "instruction_count": 2,
+      "instruction_bytes": 10,
+      "flow_edges": [
+        {
+          "source": "004a68e5",
+          "kind": "jump",
+          "target": "004027a2",
+          "previous_owner": "004027a2"
+        },
+        {
+          "kind": "tail_target",
+          "target": "004027a2",
+          "previous_owner": "004027a2"
+        }
+      ]
+    },
+    {
+      "entry": "004b9c68",
+      "name": "reviewed_crt_stream_table_initializer",
+      "evidence": "Initializer slot004cc410 ->004b9c68; startup004b425a passes[004cc30c,004cc620) to iterator004b4360.",
+      "previous_owner": null,
+      "instructions": [
+        {
+          "address": "004b9c68",
+          "bytes": "a180946400",
+          "instruction": "mov eax, dword ptr [0x649480]"
+        },
+        {
+          "address": "004b9c6d",
+          "bytes": "56",
+          "instruction": "push esi"
+        },
+        {
+          "address": "004b9c6e",
+          "bytes": "6a14",
+          "instruction": "push 0x14"
+        },
+        {
+          "address": "004b9c70",
+          "bytes": "85c0",
+          "instruction": "test eax, eax"
+        },
+        {
+          "address": "004b9c72",
+          "bytes": "5e",
+          "instruction": "pop esi"
+        },
+        {
+          "address": "004b9c73",
+          "bytes": "7507",
+          "instruction": "jne 0x4b9c7c"
+        },
+        {
+          "address": "004b9c75",
+          "bytes": "b800020000",
+          "instruction": "mov eax, 0x200"
+        },
+        {
+          "address": "004b9c7a",
+          "bytes": "eb06",
+          "instruction": "jmp 0x4b9c82"
+        },
+        {
+          "address": "004b9c7c",
+          "bytes": "3bc6",
+          "instruction": "cmp eax, esi"
+        },
+        {
+          "address": "004b9c7e",
+          "bytes": "7d07",
+          "instruction": "jge 0x4b9c87"
+        },
+        {
+          "address": "004b9c80",
+          "bytes": "8bc6",
+          "instruction": "mov eax, esi"
+        },
+        {
+          "address": "004b9c82",
+          "bytes": "a380946400",
+          "instruction": "mov dword ptr [0x649480], eax"
+        },
+        {
+          "address": "004b9c87",
+          "bytes": "6a04",
+          "instruction": "push 4"
+        },
+        {
+          "address": "004b9c89",
+          "bytes": "50",
+          "instruction": "push eax"
+        },
+        {
+          "address": "004b9c8a",
+          "bytes": "e89a540000",
+          "instruction": "call 0x4bf129"
+        },
+        {
+          "address": "004b9c8f",
+          "bytes": "59",
+          "instruction": "pop ecx"
+        },
+        {
+          "address": "004b9c90",
+          "bytes": "a32c816400",
+          "instruction": "mov dword ptr [0x64812c], eax"
+        },
+        {
+          "address": "004b9c95",
+          "bytes": "85c0",
+          "instruction": "test eax, eax"
+        },
+        {
+          "address": "004b9c97",
+          "bytes": "59",
+          "instruction": "pop ecx"
+        },
+        {
+          "address": "004b9c98",
+          "bytes": "7521",
+          "instruction": "jne 0x4b9cbb"
+        },
+        {
+          "address": "004b9c9a",
+          "bytes": "6a04",
+          "instruction": "push 4"
+        },
+        {
+          "address": "004b9c9c",
+          "bytes": "56",
+          "instruction": "push esi"
+        },
+        {
+          "address": "004b9c9d",
+          "bytes": "893580946400",
+          "instruction": "mov dword ptr [0x649480], esi"
+        },
+        {
+          "address": "004b9ca3",
+          "bytes": "e881540000",
+          "instruction": "call 0x4bf129"
+        },
+        {
+          "address": "004b9ca8",
+          "bytes": "59",
+          "instruction": "pop ecx"
+        },
+        {
+          "address": "004b9ca9",
+          "bytes": "a32c816400",
+          "instruction": "mov dword ptr [0x64812c], eax"
+        },
+        {
+          "address": "004b9cae",
+          "bytes": "85c0",
+          "instruction": "test eax, eax"
+        },
+        {
+          "address": "004b9cb0",
+          "bytes": "59",
+          "instruction": "pop ecx"
+        },
+        {
+          "address": "004b9cb1",
+          "bytes": "7508",
+          "instruction": "jne 0x4b9cbb"
+        },
+        {
+          "address": "004b9cb3",
+          "bytes": "6a1a",
+          "instruction": "push 0x1a"
+        },
+        {
+          "address": "004b9cb5",
+          "bytes": "e8e4b9ffff",
+          "instruction": "call 0x4b569e"
+        },
+        {
+          "address": "004b9cba",
+          "bytes": "59",
+          "instruction": "pop ecx"
+        },
+        {
+          "address": "004b9cbb",
+          "bytes": "33c9",
+          "instruction": "xor ecx, ecx"
+        },
+        {
+          "address": "004b9cbd",
+          "bytes": "b8000c4e00",
+          "instruction": "mov eax, 0x4e0c00"
+        },
+        {
+          "address": "004b9cc2",
+          "bytes": "8b152c816400",
+          "instruction": "mov edx, dword ptr [0x64812c]"
+        },
+        {
+          "address": "004b9cc8",
+          "bytes": "890411",
+          "instruction": "mov dword ptr [ecx + edx], eax"
+        },
+        {
+          "address": "004b9ccb",
+          "bytes": "83c020",
+          "instruction": "add eax, 0x20"
+        },
+        {
+          "address": "004b9cce",
+          "bytes": "83c104",
+          "instruction": "add ecx, 4"
+        },
+        {
+          "address": "004b9cd1",
+          "bytes": "3d800e4e00",
+          "instruction": "cmp eax, 0x4e0e80"
+        },
+        {
+          "address": "004b9cd6",
+          "bytes": "7cea",
+          "instruction": "jl 0x4b9cc2"
+        },
+        {
+          "address": "004b9cd8",
+          "bytes": "33d2",
+          "instruction": "xor edx, edx"
+        },
+        {
+          "address": "004b9cda",
+          "bytes": "b9100c4e00",
+          "instruction": "mov ecx, 0x4e0c10"
+        },
+        {
+          "address": "004b9cdf",
+          "bytes": "8bc2",
+          "instruction": "mov eax, edx"
+        },
+        {
+          "address": "004b9ce1",
+          "bytes": "8bf2",
+          "instruction": "mov esi, edx"
+        },
+        {
+          "address": "004b9ce3",
+          "bytes": "c1f805",
+          "instruction": "sar eax, 5"
+        },
+        {
+          "address": "004b9ce6",
+          "bytes": "83e61f",
+          "instruction": "and esi, 0x1f"
+        },
+        {
+          "address": "004b9ce9",
+          "bytes": "8b0485a0946400",
+          "instruction": "mov eax, dword ptr [eax*4 + 0x6494a0]"
+        },
+        {
+          "address": "004b9cf0",
+          "bytes": "8b04f0",
+          "instruction": "mov eax, dword ptr [eax + esi*8]"
+        },
+        {
+          "address": "004b9cf3",
+          "bytes": "83f8ff",
+          "instruction": "cmp eax, -1"
+        },
+        {
+          "address": "004b9cf6",
+          "bytes": "7404",
+          "instruction": "je 0x4b9cfc"
+        },
+        {
+          "address": "004b9cf8",
+          "bytes": "85c0",
+          "instruction": "test eax, eax"
+        },
+        {
+          "address": "004b9cfa",
+          "bytes": "7503",
+          "instruction": "jne 0x4b9cff"
+        },
+        {
+          "address": "004b9cfc",
+          "bytes": "8309ff",
+          "instruction": "or dword ptr [ecx], 0xffffffff"
+        },
+        {
+          "address": "004b9cff",
+          "bytes": "83c120",
+          "instruction": "add ecx, 0x20"
+        },
+        {
+          "address": "004b9d02",
+          "bytes": "42",
+          "instruction": "inc edx"
+        },
+        {
+          "address": "004b9d03",
+          "bytes": "81f9700c4e00",
+          "instruction": "cmp ecx, 0x4e0c70"
+        },
+        {
+          "address": "004b9d09",
+          "bytes": "7cd4",
+          "instruction": "jl 0x4b9cdf"
+        },
+        {
+          "address": "004b9d0b",
+          "bytes": "5e",
+          "instruction": "pop esi"
+        },
+        {
+          "address": "004b9d0c",
+          "bytes": "c3",
+          "instruction": "ret"
+        }
+      ],
+      "instruction_count": 59,
+      "instruction_bytes": 165,
+      "flow_edges": [
+        {
+          "source": "004b9c73",
+          "kind": "jump",
+          "target": "004b9c7c",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9c7a",
+          "kind": "jump",
+          "target": "004b9c82",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9c8a",
+          "kind": "call",
+          "target": "004bf129",
+          "previous_owner": "004bf129"
+        },
+        {
+          "source": "004b9c98",
+          "kind": "jump",
+          "target": "004b9cbb",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9ca3",
+          "kind": "call",
+          "target": "004bf129",
+          "previous_owner": "004bf129"
+        },
+        {
+          "source": "004b9cb1",
+          "kind": "jump",
+          "target": "004b9cbb",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9cb5",
+          "kind": "call",
+          "target": "004b569e",
+          "previous_owner": "004b569e"
+        },
+        {
+          "source": "004b9cd6",
+          "kind": "jump",
+          "target": "004b9cc2",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9cf6",
+          "kind": "jump",
+          "target": "004b9cfc",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9cfa",
+          "kind": "jump",
+          "target": "004b9cff",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9d09",
+          "kind": "jump",
+          "target": "004b9cdf",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9c7e",
+          "kind": "jump",
+          "target": "004b9c87",
+          "previous_owner": null
+        }
+      ]
+    },
+    {
+      "entry": "004b9d0d",
+      "name": "reviewed_crt_stream_table_terminator",
+      "evidence": "Terminator slot004cc828 ->004b9d0d; exit004b42c7 passes[004cc724,004cc92c) to iterator004b4360.",
+      "previous_owner": null,
+      "instructions": [
+        {
+          "address": "004b9d0d",
+          "bytes": "e85ef3ffff",
+          "instruction": "call 0x4b9070"
+        },
+        {
+          "address": "004b9d12",
+          "bytes": "803dfc7b640000",
+          "instruction": "cmp byte ptr [0x647bfc], 0"
+        },
+        {
+          "address": "004b9d19",
+          "bytes": "7405",
+          "instruction": "je 0x4b9d20"
+        },
+        {
+          "address": "004b9d1b",
+          "bytes": "e9ba540000",
+          "instruction": "jmp 0x4bf1da"
+        },
+        {
+          "address": "004b9d20",
+          "bytes": "c3",
+          "instruction": "ret"
+        }
+      ],
+      "instruction_count": 5,
+      "instruction_bytes": 20,
+      "flow_edges": [
+        {
+          "source": "004b9d0d",
+          "kind": "call",
+          "target": "004b9070",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9d19",
+          "kind": "jump",
+          "target": "004b9d20",
+          "previous_owner": null
+        },
+        {
+          "source": "004b9d1b",
+          "kind": "jump",
+          "target": "004bf1da",
+          "previous_owner": null
+        },
+        {
+          "kind": "tail_target",
+          "target": "004bf1da",
+          "previous_owner": null
+        }
+      ]
+    },
+    {
+      "entry": "004be1cb",
+      "name": "reviewed_crt_install_exception_filter",
+      "evidence": "Initializer slot004cc51c ->004be1cb; protected callsite004be1d0 resolves to SetUnhandledExceptionFilter; stores previous handler00647e04.",
+      "previous_owner": null,
+      "instructions": [
+        {
+          "address": "004be1cb",
+          "bytes": "6885e14b00",
+          "instruction": "push 0x4be185"
+        },
+        {
+          "address": "004be1d0",
+          "bytes": "ff1588b06400",
+          "instruction": "call dword ptr [0x64b088]"
+        },
+        {
+          "address": "004be1d6",
+          "bytes": "a3047e6400",
+          "instruction": "mov dword ptr [0x647e04], eax"
+        },
+        {
+          "address": "004be1db",
+          "bytes": "c3",
+          "instruction": "ret"
+        }
+      ],
+      "instruction_count": 4,
+      "instruction_bytes": 17,
+      "flow_edges": [
+        {
+          "source": "004be1d0",
+          "kind": "call",
+          "target": null,
+          "previous_owner": null
+        }
+      ]
+    },
+    {
+      "entry": "004be1dc",
+      "name": "reviewed_crt_restore_exception_filter",
+      "evidence": "Terminator slot004ccb34 ->004be1dc; protected callsite004be1e2 resolves to SetUnhandledExceptionFilter; restores handler00647e04.",
+      "previous_owner": null,
+      "instructions": [
+        {
+          "address": "004be1dc",
+          "bytes": "ff35047e6400",
+          "instruction": "push dword ptr [0x647e04]"
+        },
+        {
+          "address": "004be1e2",
+          "bytes": "ff1588b06400",
+          "instruction": "call dword ptr [0x64b088]"
+        },
+        {
+          "address": "004be1e8",
+          "bytes": "c3",
+          "instruction": "ret"
+        }
+      ],
+      "instruction_count": 3,
+      "instruction_bytes": 13,
+      "flow_edges": [
+        {
+          "source": "004be1e2",
+          "kind": "call",
+          "target": null,
+          "previous_owner": null
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "table_nonzero_slots": 6,
+    "previously_owned_table_targets": 1,
+    "missing_table_targets": 5,
+    "new_direct_callee": 1,
+    "new_self_contained_tail_target": 1,
+    "targeted_entries": 7,
+    "targeted_instructions": 111,
+    "targeted_instruction_bytes": 322
+  },
+  "existing_unowned_instruction_ranges": [
+    {
+      "start": "00401000",
+      "end_inclusive": "00401000",
+      "length": "1",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "single INT3 padding byte"
+    },
+    {
+      "start": "0047f850",
+      "end_inclusive": "0047f850",
+      "length": "1",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "last byte of already exported instruction0047f84d, owner0047f7c0; function body byte-boundary short"
+    },
+    {
+      "start": "0048d190",
+      "end_inclusive": "0048d190",
+      "length": "1",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "interior byte of already exported instruction0048d18b, owner0048cde0; function body byte-boundary hole"
+    },
+    {
+      "start": "004b1c99",
+      "end_inclusive": "004b1c99",
+      "length": "1",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "single INT3 padding byte"
+    },
+    {
+      "start": "004b3154",
+      "end_inclusive": "004b3171",
+      "length": "30",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "known CRT fmod/exp table-dispatched shared frame/tail; retain original mathDispatch proof, do not invent ordinary function"
+    },
+    {
+      "start": "004b5ca4",
+      "end_inclusive": "004b5ca5",
+      "length": "2",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "known CRT fmod/exp table-dispatched shared frame/tail; retain original mathDispatch proof, do not invent ordinary function"
+    },
+    {
+      "start": "004b5cad",
+      "end_inclusive": "004b5d62",
+      "length": "182",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "known CRT fmod/exp table-dispatched shared frame/tail; retain original mathDispatch proof, do not invent ordinary function"
+    },
+    {
+      "start": "004bc611",
+      "end_inclusive": "004bc655",
+      "length": "69",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "known CRT fmod/exp table-dispatched shared frame/tail; retain original mathDispatch proof, do not invent ordinary function"
+    },
+    {
+      "start": "004bc704",
+      "end_inclusive": "004bc708",
+      "length": "5",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "known CRT fmod/exp table-dispatched shared frame/tail; retain original mathDispatch proof, do not invent ordinary function"
+    },
+    {
+      "start": "004bc751",
+      "end_inclusive": "004bc75d",
+      "length": "13",
+      "note": "Decoded instructions outside any recovered function body.",
+      "classification": "known CRT fmod/exp table-dispatched shared frame/tail; retain original mathDispatch proof, do not invent ordinary function"
+    }
+  ],
+  "retained_limits": [
+    "305 decoded unowned bytes classify as 2 INT3 bytes, 2 bytes from already exported instructions, and 301 bytes of known CRT shared tails; none establishes a missing game routine.",
+    "202854 undefined executable bytes are a database inventory, not an uncovered-code total. Most prior triage ranges are padding/data candidates; the proven startup wrapper supersedes the old unresolved label for004a68e0..004a68e9.",
+    "Protected CallDLL/overlapping resolver paths, CRT shared-frame/SEH boundaries and other unresolved code-or-data ranges retain their existing explicit limits. This bounded pass does not close all indirect callbacks or runtime-managed onexit targets."
+  ],
+  "port_comparison": {
+    "game_wrapper": "004a68e0 selects00634cf8, then004027a2->0045c3c0 writes zero to object+0x10. Existing object methods are a Windows audio shim; this byte starts in zero-initialized .data tail. No concrete missing port state or gameplay behavior established.",
+    "crt": "Stream tables/flush/close and Windows exception-filter install/restore are platform runtime infrastructure. Their missing C export does not imply a missing browser gameplay feature.",
+    "product_changes": false
+  },
+  "prepared_manifests": {
+    "tools/native/full_game/reviewed-entries/installed-kao.exe-startup-exit.tsv": "9509cb6740e6fa26dcb963b93e46e0ce580504e0e4231d16021e343820758162",
+    "tools/native/full_game/reviewed-entries/installed-kao.exe-startup-exit-instructions.tsv": "a6f50393e6f739506cd3abd1550ecebaf1883c7c2398af2163ee304b823cd23b"
+  }
+}

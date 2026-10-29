@@ -1,0 +1,37 @@
+✔ ordinary proxy floor helper matches2216 original queries and1595 accepted height bit patterns (5.855231ms)
+✔ marked TriangleWorld per-face adapter matches all2216 queries without substituting floor arithmetic (12.889444ms)
+✔ unmarked per-face queries retain the exact pre-PD019 evaluator including custom slope/maximum (5.87504ms)
+✔ reused TriangleWorld items clear ordinary eligibility for unmarked and vehicle updates (1.622569ms)
+✖ marked caller gates preserve face flags, requested slope and inclusive maximum (3.441067ms)
+✔ floor winner order, below limit, owner masks and static map fallback remain caller-owned (1.157122ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.574566
+
+✖ failing tests:
+
+test at tests/proxy-floor-query.test.js:83:1
+✖ marked caller gates preserve face flags, requested slope and inclusive maximum (3.441067ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(downward)
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/proxy-floor-query.test.js:91:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "reviewer": "audio_completion",
+  "status": "closed_no_material_blocker",
+  "scope": "Independent read-only PD017 proposal, original ordinary plane loop and final implementation/evidence review. No test, analyzer, emulator, browser, Wine or product edit performed by reviewer.",
+  "findings": [],
+  "reviewedConclusions": [
+    "Original face indices are native A,C,B; helper recovers native Z from prepared corners and reflects the output normal exactly once.",
+    "Edge/cross operations round individually; original normalization sums Y squared plus X squared then Z squared, followed by rounded sqrt/reciprocal and component products. Plane dot uses Z,Y,X, negation last.",
+    "Original ordinary branch normalizes inline. Vehicle branch uses a separate callback path and is excluded by the producer marker.",
+    "Only NativeProxyCollision sets nativeProxyPlane from current pose flags or fallback placement flags; generic default kind proxy does not confer eligibility.",
+    "Ordinary no-motion/static model proxies retain the producer marker; unmarked arbitrary dynamic parts and vehicle proxies retain prior Three plane behavior. Static/moving map source-plane paths are unchanged.",
+    "TriangleWorld changes only selected plane numeric construction. Triangle/polygon/support identity, allocation logic, broadphase bounds, enabled/degenerate predicate and publication ordering remain unchanged.",
+    "PD016 effective-pose cache admission and all world-vertex arithmetic are unchanged; proposal does not infer stale-plane timing from a component probe.",
+    "Original component probe starts after pose/cache with explicit registers and saved stack and runs unchanged original instructions. It establishes plane arithmetic on retained world vertices, not callback timing or a complete floor query."
+  ],
+  "retainedValidation": {
+    "reviewerReranChecks": false,
+    "uniqueFocusedTestsPassed": 6,
+    "initialPlaneTestsPassed": 5,
+    "poseCacheCheckPassed": 1,
+    "amendedStaticControlTestFinalPassed": 1,
+    "amendedStaticControlTestIsRepeatOfOneInitialTest": true,
+    "originalPlaneCases": 21,
+    "originalPlanes": 937,
+    "originalControlCases": 6,
+    "expectedPlaneComparison": "Float32 bit patterns including signed zero"
+  },
+  "retainedFailure": {
+    "path": "evidence/native/PD017-static-proxy-control-check-20261026.txt",
+    "explanation": "The added static-producer test initially compared untouched original signed-zero vertices with the pre-existing fallback matrix output, which normalizes vertex -0 to +0. Final test explicitly verifies that unchanged behavior and excludes only the invalid same-input assertion; direct helper/world signed-zero comparison remains present and passing. No product edit was made for that test failure."
+  },
+  "integrity": {
+    "sourceHashesMatchFinalHandoff": true,
+    "producerOnlyAddsDocumentedMarker": true,
+    "consumerOnlyAddsImportAndNarrowPlaneBranch": true,
+    "beforeProducerSha256": "a525eb9fd29006a554c9e1dd05dd79c38a93b9dc3c4e0e0e7f018e0274d1e9e7",
+    "beforeConsumerSha256": "902d5cf0c2dc9622e7cc64ff4ffccab270dc18dba2b99b41f3ca31c8c02e146a",
+    "captureInputsVerified": [
+      {
+        "path": "evidence/native/proxy-collision-planes-original-20261026.json",
+        "inputFilesVerified": 25,
+        "mismatches": []
+      },
+      {
+        "path": "evidence/native/proxy-collision-plane-controls-original-20261026.json",
+        "inputFilesVerified": 3,
+        "mismatches": []
+      }
+    ]
+  },
+  "proposalRead": {
+    "path": "docs/native-proxy-collision-plane-precision.md",
+    "sha256AtRead": "aaff9e3d0d020a804d94bd3d7c0ef4251261c717f40ce0b0a741325651fd2759",
+    "note": "Live proposal document may append implementation outcomes; the separately bound pre-edit proposal receipt retains its original identity.",
+    "preservedCopy": "evidence/native/PD017-proxy-plane-proposal-before-20261026.md"
+  },
+  "limitations": [
+    "No original callback cadence, endpoint broadphase bounds or degenerate-face query-policy correction is established.",
+    "Controlled centroid floor-height comparisons use the port evaluator with different planes; they are not native complete-query or live-contact validation.",
+    "No visible defect or earned campaign outcome is demonstrated by these small numeric differences.",
+    "PD018 loader flag initialization is separate; controlled PD016 input labels do not establish post-loader runtime flags.",
+    "Root owns production build and browser/integration validation."
+  ],
+  "files": [
+    {
+      "path": "src/proxy-collision-plane.js",
+      "sha256": "0e83db1b8a8aacefe7ccc8fa7cd47e8a170479a72f97bd42c3b7aa47944e7fd8"
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7"
+    },
+    {
+      "path": "src/game/collision.js",
+      "sha256": "63b722186420933272ac951400fe0be93cfcb6624a1169c6ff7fe52947559816"
+    },
+    {
+      "path": "tests/proxy-collision-planes.test.js",
+      "sha256": "7ce882bebdb5cd64237176bfb7cf6775489516d798d1629001b452bc7029a740"
+    },
+    {
+      "path": "src/proxy-world-pose.js",
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+    },
+    {
+      "path": "src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc"
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93"
+    },
+    {
+      "path": "tests/proxy-world-pose.test.js",
+      "sha256": "8627e35e034c1b74e2e682e8fb7ac2c17ec61897f0292de34c63ec38f4438885"
+    },
+    {
+      "path": "tools/native/review_proxy_collision_planes.py",
+      "sha256": "3b5b925722332352199482ad0e373553a7a822aeb15390d2cf38ed8cbc5bab8b"
+    },
+    {
+      "path": "tools/native/review_proxy_plane_controls.py",
+      "sha256": "799dd89c0f4521ed4b88bdddabf9d66e5f478a92098db6fa94735214e9c0b2aa"
+    },
+    {
+      "path": "tools/compare_proxy_collision_planes.mjs",
+      "sha256": "1cd9728ce2899d5da5b1f4c577fc200a02b934efdad77d4384cde18dbed0345b"
+    },
+    {
+      "path": "evidence/native/PD017-plane-proposal-20261026.json",
+      "sha256": "13a90fbb4e6a04c79e277d912c092afb5432b596b055c2802f1f951364908295"
+    },
+    {
+      "path": "evidence/native/proxy-collision-planes-original-20261026.json",
+      "sha256": "5ee0f139a4a182a8d452f9659dff56bfc67a9363f3922ef306358da59e4fedfc"
+    },
+    {
+      "path": "evidence/native/proxy-collision-planes-comparison-20261026.json",
+      "sha256": "1a08aebf6445dba58785493ad16aa7bba00f2e6f66038a6fb34759affe9504de"
+    },
+    {
+      "path": "evidence/native/proxy-collision-plane-controls-original-20261026.json",
+      "sha256": "90d582cf84f62480e4a76f4f5edf90a734ea37974b9bfbf1636d4fc62d365a82"
+    },
+    {
+      "path": "evidence/native/PD017-focused-tests-initial-20261026.txt",
+      "sha256": "e9475ff2cfa802b79f4fa31a95a61f3553b56fa479dd4ab184d864c47ebf866d"
+    },
+    {
+      "path": "evidence/native/PD017-pose-cache-check-20261026.txt",
+      "sha256": "99d417d82550eeaf6212d6d5072d793613736096638c9a487bacf4848c278963"
+    },
+    {
+      "path": "evidence/native/PD017-static-proxy-control-check-20261026.txt",
+      "sha256": "c3b3e27d10eaa931eb341f9ea1b7e6cd2bba572c0d7e6142b0895d32f1ad7eff"
+    },
+    {
+      "path": "evidence/native/PD017-static-proxy-control-final-20261026.txt",
+      "sha256": "0eda3ef62171ef19131b2418b508e5a56ce594b60afa854822a54769dbd433f8"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ac6e0.c",
+      "sha256": "00a4422925a31642f9a44c8a679363c8852cd2191ad96b5dcfa8374d191f35fe"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ac6e0.asm",
+      "sha256": "f54ac4c72d8c9ebf9b84cdd6f0e967593f7990bd7cb3c6d2c035af84ac4fb4ef"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004554c0.c",
+      "sha256": "16f2cb6904d7593910a3e2ed852e7a37581fefa1d99ced3ca050cbd9aaaf76ca"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004554c0.asm",
+      "sha256": "31fdd663d95817e32e73560af2ef8dc07a8d3e87c6c771dbbc67338921e98a4c"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004ad250.c",
+      "sha256": "44b3349844cb8b83feb2b8152fd1002a7fa737f0c02bd2c953c22dae669e8eb7"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004ad250.asm",
+      "sha256": "375d512a34792ef1218fb917281b7e473dafc18d402b5c13cb30adac8d4e8228"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9f30.c",
+      "sha256": "63c799f37a0fe042f71cfd12da0516731b249107a31580eb894b1e868b323c10"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a9f30.asm",
+      "sha256": "e71b9af57fe4f0cf1fe01425652d4e530bdcb7fe51bcc50c3f57d0e059a53f4e"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a7e80.c",
+      "sha256": "00698a0cbcdc8aefcda645c1ddab052902ab66f632cfd72f363f7bc30fe7c100"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004a7e80.asm",
+      "sha256": "974638aec7627189125b18694f7714cc1950eede777598760e4c52a54163ceba"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00466f50.c",
+      "sha256": "e6969952617bb81854fef7c3e830bf7200ed8b3cf73334aaa8cfa3252c45689d"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00466f50.asm",
+      "sha256": "f74348d0e4e6c490ab6b9717ebd297800a55c099022cdb8f3f03b34a370549d6"
+    },
+    {
+      "path": "evidence/native/PD017-validation-handoff-20261026.json",
+      "sha256": "e0ab49a8177341ce4b740b6596e74f21f6a78db79fe4b1cdb3e60d49c780d14e"
+    },
+    {
+      "path": "docs/native-proxy-collision-plane-precision.md",
+      "sha256": "203175577bece70846b8bd60f8dfe02681127daf776b788a2c73bcf97f31a3f0"
+    },
+    {
+      "path": "evidence/native/PD017-proxy-plane-proposal-before-20261026.md",
+      "sha256": "aaff9e3d0d020a804d94bd3d7c0ef4251261c717f40ce0b0a741325651fd2759"
+    },
+    {
+      "path": "evidence/native/PD017-source-snapshot-20261026/src/proxy-collision-plane.js",
+      "sha256": "0e83db1b8a8aacefe7ccc8fa7cd47e8a170479a72f97bd42c3b7aa47944e7fd8"
+    },
+    {
+      "path": "evidence/native/PD017-source-snapshot-20261026/src/proxy-collision.js",
+      "sha256": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7"
+    },
+    {
+      "path": "evidence/native/PD017-source-snapshot-20261026/tests/proxy-collision-planes.test.js",
+      "sha256": "7ce882bebdb5cd64237176bfb7cf6775489516d798d1629001b452bc7029a740"
+    },
+    {
+      "path": "evidence/native/PD017-source-snapshot-20261026/src/game/collision.js",
+      "sha256": "63b722186420933272ac951400fe0be93cfcb6624a1169c6ff7fe52947559816"
+    }
+  ],
+  "finalHandoff": {
+    "path": "evidence/native/PD017-validation-handoff-20261026.json",
+    "sha256": "e0ab49a8177341ce4b740b6596e74f21f6a78db79fe4b1cdb3e60d49c780d14e",
+    "all23BoundFilesVerified": true,
+    "snapshotFiles": 4,
+    "implementationHandoffStatusAtRead": "independent_review_pending; closed by this independent record"
+  },
+  "developmentToolCorrection": "Pre-edit comparison initially had a syntax error in its squared-length expression, producing no result file; successful published comparison follows that correction. Final handoff and updated documentation disclose it. No product change or reviewer rerun."
+}

@@ -1,0 +1,40 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "nativeFunctions": {
+    "0x45a660": "sound.def parser and proportional frame mapping",
+    "0x45a4b0": "cue replacement at duplicate motion/frame",
+    "0x45ada0": "animation sound selection, deduplication, loop/one-shot state",
+    "0x461220": "player distances 0/100000",
+    "0x4564b0": "proxy sound fields and animation distances360/1200",
+    "0x480110": "pickup sample mapping, all nonspatial",
+    "0x41b9a0": "checkpoint particle0xfe",
+    "0x41aff0": "coin multiple-of50 extra-life sound",
+    "0x455a60": "map object sound index/range fields",
+    "0x4ab900": "object script play",
+    "0x4aba30": "zone script play",
+    "0x49f060": "point/zone attenuation",
+    "0x49f370": "angular pan",
+    "0x49f540": "distance and simultaneous-copy culling",
+    "0x49fe20": "global effects slider mapping",
+    "0x49df90": "nonlinear DirectSound attenuation",
+    "0x49e060": "DirectSound balance",
+    "0x4a64e0": "WAV loop marker decode",
+    "0x49d800": "loop marker boolean",
+    "0x49db40": "whole-buffer playback loop"
+  },
+  "corpus": {
+    "modelCues": 344,
+    "modelsWithCues": 64,
+    "nativeWarningRows": 6,
+    "soundObjects": 380,
+    "wavAssets": 323,
+    "loopedWavAssets": 80
+  },
+  "limits": [
+    "Native source evidence, no audio runtime comparison.",
+    "Backend sample-copy allocation and native randomized ambient-loop start offset remain separate.",
+    "Loop marker positions preserved, native only uses their nonzero boolean to loop the entire buffer."
+  ],
+  "runtime": "src/game/sound-events.js",
+  "tests": "tests/sound-events.test.js"
+}

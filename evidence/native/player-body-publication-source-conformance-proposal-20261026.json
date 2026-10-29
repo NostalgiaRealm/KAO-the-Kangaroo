@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "Prospective narrow source-conformance correction only. No product edits by this author; parent owns registration and implementation.",
+  "review": {
+    "path": "evidence/native/player-body-publication-independent-final-review-20261026.json",
+    "sha256": "bbf3bcb0baf51829ab6a56e04aeb65e6407399a2d95f4ccdcaf553869d48a750"
+  },
+  "sourceBefore": {
+    "src/game/death-angel.js": "e93b8cc344c1461fa0912dd0e17858f4f12d71428a5429718f5d6e72466d0731",
+    "src/game/player.js": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca"
+  },
+  "problem": "snapshotDraw currently gates retained-body publication on hurt-modulated final heroAlpha. Original4695f0 gates on deathMode zero and the unmodulated integer body-fade value in ESI; those conditions differ at raw1/final0.",
+  "proposedScope": [
+    "Factor only the existing raw body calculation from nativePlayerOpacity into an exported pure nativePlayerBodyFade helper in death-angel.js. Preserve the current defaults, unsigned480-style limit calculation, branch ordering, integer truncation and numerator wrapping exactly. Do not alter hurt or rendered-opacity arithmetic.",
+    "Have nativePlayerOpacity call that helper and retain its existing mask/multiply/truncation and angel-alpha logic unchanged. This is arithmetic extraction, not a new opacity policy.",
+    "Use the same raw helper for NativePlayer.snapshotDraw publication: retain the existing initial-null override; otherwise publish only when deathMode is zero and the raw fade is positive. Derive death frame count from the player supplied DeathAni motion (or the already initialized death controller equivalent), not a guessed universal constant.",
+    "Preserve live phase/opacity update, captured position/angles/key fields, retry presentation, reset retention and all other capture/restore behavior. Do not change NativePlayerParticles or vehicle code under this correction."
+  ],
+  "focusedValidationPlan": [
+    "Use the retained972 original presentation rows to check raw helper values and publication decisions through actual snapshotDraw, including the two raw1/final0 rows. No original probe rerun is required.",
+    "Check nativePlayerOpacity exact numerical output against the retained rows/established relevant opacity fixture after the extraction.",
+    "Include only directly affected initial-null, hidden-mode retention, raw-zero/full-fade, reset/retry-preservation controls, with any synthetic selector change clearly labeled controlled rather than native-earned.",
+    "Preserve pre-edit source snapshots and exact source delta; record relevant initial failures if any. No broad suite, campaign, browser or Wine is required solely for this two-file gate change."
+  ],
+  "claimBoundary": "A demonstrated source publication-decision mismatch. All captured retained values and alpha outputs are equal; no measured visible or gameplay defect. This change must not be described as fixing an observed visual glitch."
+}

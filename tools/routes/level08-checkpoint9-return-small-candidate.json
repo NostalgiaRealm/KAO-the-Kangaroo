@@ -1,0 +1,89 @@
+{
+  "scope": "Single geometry-based frozen0u return correction from actual7587. Reposition on larger kra16, face grounded and use farther supported takeoff. Prior135-unit short launch overshot; this230-unit launch passes in the bounded CPU model. Carried checkpoint retained, no live operand override.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-5d0d6c35.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual7587,100health323coins2lives and1carriedCP.",
+    "CPU takeoff7967 [1680.509,-703.817,2509.270],grounded/counter16/error1972."
+  ],
+  "sections": {
+    "cp9-medium-to-small-return": [
+      {
+        "kind": "walk",
+        "target": [
+          1700,
+          2520
+        ],
+        "radius": 6,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "face",
+        "target": [
+          1484,
+          2390
+        ],
+        "tolerance": 650,
+        "maxTicks": 300
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1680,
+          2510
+        ],
+        "radius": 4,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          1484,
+          2390
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry2-cp9-return-medium-state.json",
+    "level08-course1-retry2-cp9-return-medium-planning-state.json",
+    "level08-continuation-retry2-cp9-return-medium-checkpoint9returnsmall-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 8072,
+    "position": {
+      "x": 1484.3729248046875,
+      "y": -739.1463623046875,
+      "z": 2391.66943359375
+    },
+    "yaw": 23042,
+    "health": 100,
+    "fallTicks": 0,
+    "coins": 323,
+    "lives": 2,
+    "checkpoints": 1
+  }
+}

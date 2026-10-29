@@ -1,0 +1,11 @@
+--- evidence/native/footprint-vehicle-hidden-entry-native-20261026-a.helper.py
++++ tools/native/probe_footprint_vehicle_hidden_entry.py
+@@ -176,7 +176,7 @@
+         for i,(line,fields) in enumerate(self.rules):
+             source,at,target,frame,blend,flags,*numbers=fields
+             sid=self.ids.get(source.lower(),-1);tid=self.ids[target.lower()]
+-            at_value={'all':-1,'same':-3,'end':self.hero['motions'][sid]['frameCount']-1}.get(at.lower())
++            at_value={'all':-1,'cnt':-3,'end':self.hero['motions'][sid]['frameCount']-1}.get(at.lower())
+             if at_value is None:at_value=int(at)
+             yes=no=0
+             for token in flags.upper().split('&'):

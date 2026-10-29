@@ -1,0 +1,277 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-course2-far-bank-first-stair.json",
+  "section": "far-bank-first-stair",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-jumped-far-bank-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "bridge-jumped-far-bank",
+        "tools/routes/level09-course2-far-bank-first-stair.json",
+        "far-bank-first-stair"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-jumped-far-bank-far-bank-first-stair-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-course2-far-bank-first-stair.json",
+        "far-bank-first-stair",
+        "bridge-jumped-far-bank"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-bridge-jumped-far-bank-far-bank-first-stair-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-far-bank-stair-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-far-bank-stair-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-far-bank-stair-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-far-bank-stair-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-far-bank-stair-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "far-bank-stair"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-far-bank-stair-capture3.log"
+    }
+  ],
+  "bridge-jumped-far-bank": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 21112,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 21112,
+      "state": {
+        "x": 2950.942138671875,
+        "y": 1408.167236328125,
+        "z": 183.1808624267578,
+        "yawUnits": 44344,
+        "animation": "stop",
+        "frame": 4.25,
+        "health": 20,
+        "coins": 433,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-bridge-jumped-far-bank-far-bank-first-stair-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 20,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 883.8611975388184,
+      "end": {
+        "tag": "end",
+        "tick": 21262,
+        "position": {
+          "x": 3049.029052734375,
+          "y": 1542.0291748046875,
+          "z": 3.5739097595214844
+        },
+        "yaw": 36700,
+        "animation": "run",
+        "sourceAnimation": "run",
+        "sourceFrame": 3,
+        "targetFrame": 4,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 200774,
+        "health": 20,
+        "coins": 433,
+        "lives": 3,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": -196,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 17,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 4,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 31,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "SNOWMAN0",
+          "state": 1,
+          "position": {
+            "x": 3188.888916015625,
+            "y": 2102.13134765625,
+            "z": -869.151611328125
+          },
+          "distance": 883.8611975388184
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-far-bank-first-stair-bridge-jumped-far-bank-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 21268,
+      "mode": "paused",
+      "scene": "level.09",
+      "sampledScene": "level.09",
+      "state": {
+        "x": 3049.766845703125,
+        "y": 1542.01806640625,
+        "z": 1.2379419803619385,
+        "yawUnits": 37288,
+        "animation": "stop",
+        "frame": 5.25,
+        "health": 20,
+        "coins": 433,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 2,
+        "drawPhase": 1,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 13778,
+        "suspended": false,
+        "checkpointTick": 1204
+      },
+      "animation": "stop",
+      "grounded": true,
+      "groundObject": 200774,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 15,
+        "backward": 0
+      },
+      "rootScale": 0.1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "far-bank-stair": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 21268,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 21268,
+      "state": {
+        "x": 3049.766845703125,
+        "y": 1542.01806640625,
+        "z": 1.2379419803619385,
+        "yawUnits": 37288,
+        "animation": "stop",
+        "frame": 5.25,
+        "health": 20,
+        "coins": 433,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

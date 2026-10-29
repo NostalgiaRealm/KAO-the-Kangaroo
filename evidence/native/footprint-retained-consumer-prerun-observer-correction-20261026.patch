@@ -1,0 +1,111 @@
+--- evidence/native/footprint-retained-consumer-native-helper-prereview-20261026.py
++++ tools/native/probe_retained_player_particle_consumers.py
+@@ -38,6 +38,17 @@
+  u,put,word,ret,_=machine(binary);u.mem_map(0x20000000,0x100000);cursor=0x20000000;render=1
+  u.mem_write(0x628c7c,Path('evidence/reference/native-sine-table.bin').read_bytes())
+  rows=out['rows'];spawns=[];writes=[];rng_calls=[];substitutions={};executing=False;in_leaf=False;tick=None
++ proof=[];controllers=[];code_bytes={}
++ out.update(controllers=controllers,codeIdentity=proof,substitutions=substitutions,executedOriginalInstructions=code_bytes)
++ pe=struct.unpack_from('<I',binary,60)[0];base=struct.unpack_from('<I',binary,pe+52)[0];optional=struct.unpack_from('<H',binary,pe+20)[0];sections=[]
++ for i in range(struct.unpack_from('<H',binary,pe+6)[0]):
++  header=pe+24+optional+40*i;_,rva,size,raw=struct.unpack_from('<4I',binary,header+8)
++  if struct.unpack_from('<I',binary,header+36)[0]&0x20000000:sections.append((base+rva,size,raw))
++ def original(a,size):
++  for start,length,raw in sections:
++   if start<=a and a+size<=start+length:
++    offset=raw+a-start;return binary[offset:offset+size],offset
++  raise RuntimeError(f'Executed address outside original executable file mapping:{a:08x}+{size}')
+  def alloc(n):
+   nonlocal cursor
+   a=cursor;cursor+=(n+15)&~15
+@@ -50,7 +61,7 @@
+   u.emu_start(a,0x30000000,timeout=1000000,count=100000)
+   if u.reg_read(UC_X86_REG_EIP)!=0x30000000:raise RuntimeError(f'Call bound/return failure at{a:x}')
+   return u.reg_read(UC_X86_REG_EAX)
+- def child(kind,data,entry):
++ def child(kind,data,entry,dispatch_flags=None):
+   nonlocal in_leaf
+   if kind not in(40,43):raise RuntimeError(f'Unexpected child class{kind}')
+   free=next((i for i in range(512)if not word(0x58d5c0+i*0xe0)),None)
+@@ -58,7 +69,8 @@
+   defined={'classId':kind,'position':list(struct.unpack_from('<3f',data,0))}
+   if kind==40:defined.update(param1=struct.unpack_from('<I',data,0x34)[0],liveYawInput=struct.unpack('<H',u.mem_read(0x578d1e,2))[0])
+   else:defined['velocity']=list(struct.unpack_from('<3f',data,36))
+-  spawns.append({'entry':entry,'slot':free,'descriptorHex':data.hex(),'defined':defined})
++  spawns.append({'entry':entry,'slot':free,'descriptorHex':data.hex(),'defined':defined,'dispatchFlags':dispatch_flags,'yawAuthority':'Captured live constructor input; child constructor not executed'if kind==40 else None})
++  if dispatch_flags is not None and dispatch_flags!=0:raise RuntimeError(f'Unexpected child dispatch flags:{dispatch_flags}')
+   in_leaf=True
+   try:
+    g=0x58d5a8+free*0xe0;put(g+0x18,1);u.mem_write(g+0x1c,data);put(g+0x8c,free)
+@@ -67,12 +79,15 @@
+   return free
+  def hook(uc,a,size,user):
+   nonlocal render,in_leaf
++  expected,offset=original(a,size);actual=bytes(u.mem_read(a,size))
++  if actual!=expected:raise RuntimeError(f'Executed original instruction changed:{a:08x}')
++  code_bytes[f'{a:08x}']={'bytes':actual.hex(),'fileOffset':offset}
+   sp=u.reg_read(UC_X86_REG_ESP)
+   if a==0x4991b0:rng_calls.append({'tick':tick,'seedBefore':word(0x5ccd24)})
+   if a==0x48d500:
+    substitutions['child40']=substitutions.get('child40',0)+1;ret(child(40,bytes(u.mem_read(sp+4,104)),'48d500'));return
+   if a==0x477a10:
+-   kind=word(sp+4);substitutions['child-dispatch']=substitutions.get('child-dispatch',0)+1;ret(child(kind,bytes(u.mem_read(word(sp+8),104)),'477a10'));return
++   kind=word(sp+4);substitutions['child-dispatch']=substitutions.get('child-dispatch',0)+1;ret(child(kind,bytes(u.mem_read(word(sp+8),104)),'477a10',word(sp+12)));return
+   if a==0x49a380:ret(alloc(word(sp+4)))
+   elif a==0x496250:
+    p=alloc(64);u.mem_write(p+0x3f,b'\x01');ret(p)
+@@ -91,7 +106,6 @@
+   if 0x58d5a8<=a<0x5a95c0 or a in(0x57fdcc,0x5a95ac,0x5aaf90,0x5aaf94,0x5aaf98,0x5ccd24):
+    writes.append({'pc':f'{u.reg_read(UC_X86_REG_EIP):08x}','address':f'{a:08x}','size':size,'value':value})
+  u.hook_add(UC_HOOK_CODE,hook);u.hook_add(UC_HOOK_MEM_WRITE,memwrite)
+- proof=[]
+  for addr in['0048d6b0','0048e450','0048ddc0','0048e650']:
+   n=b=0
+   for line in Path(f'{BASE}/assembly/{addr}.asm').read_text().splitlines():
+@@ -101,7 +115,6 @@
+   proof.append({'function':addr,'instructions':n,'bytes':b,'allExact':True})
+  for a,k in[(0x5660a8,'RunAni'),(0x569c94,'RStrafeAni'),(0x566220,'LStrafeAni'),(0x565930,'BackAni'),(0x566c70,'ReadyAni')]:put(a,ids[config[k].lower()])
+  put(0x5ccd24,1);put(0x57fdcc,0);put(0x5a95ac,0);fp(0x5aaf90,0,0,0)
+- controllers=[]
+  for r in records(c['scene']):
+   put(0x5a95b0,r['classId']);slot=call(0x48ddc0 if r['classId']==41 else 0x48e650,*struct.unpack('<26I',descriptor(r)))
+   controllers.append({'classId':r['classId'],'slot':slot,'group':0x58d5a8+slot*0xe0,'record':r})
+@@ -114,11 +127,17 @@
+   candidates=[e['state']for e in c['rows'][tick]['events']if e['event']=='dispatcher-entry'];assert len(candidates)==1;s=candidates[0];keys=s['completedDraw']
+   put(0x566040,keys['sourceFrame'],ids[keys['sourceAnimation']],keys['targetFrame'],ids[keys['animation']]);fp(0x578d24,*s['positionNative']);u.mem_write(0x578d1e,struct.pack('<H',s['yawUnits']));put(0x557d3c,tick)
+   spawns.clear();writes.clear();rng_calls.clear();before=latch();executing=True
++  row={'tick':tick,'phase':'prefix'if tick<156 else'focus','input':s,'latchesBefore':before,'status':'running'};rows.append(row)
+   try:
+    for g in controllers:call(0x48d6b0 if g['classId']==41 else 0x48e450,g['group'])
+-  finally:executing=False
+-  rows.append({'tick':tick,'phase':'prefix'if tick<156 else'focus','input':s,'latchesBefore':before,'latchesAfter':latch(),'spawns':spawns.copy(),'writes':writes.copy(),'rngCalls':rng_calls.copy()})
+- out.update(controllers=controllers,codeIdentity=proof,substitutions=substitutions,status='complete')
++   row['status']='complete'
++  except Exception as e:
++   row.update(status='failed',failure={'type':type(e).__name__,'message':str(e)});raise
++  finally:
++   executing=False;row.update(spawns=spawns.copy(),writes=writes.copy(),rngCalls=rng_calls.copy())
++   try:row['latchesAfter']=latch()
++   except Exception as e:row['latchObservationFailure']={'type':type(e).__name__,'message':str(e)}
++ out['status']='complete'
+ 
+ def main():
+  for p in[OUT,SNAPSHOT]:
+--- evidence/native/footprint-retained-consumer-port-helper-prereview-20261026.mjs
++++ tools/native/compare_retained_player_particle_consumers.mjs
+@@ -55,11 +55,13 @@
+    const consumed=manager.state(),expected={source:names.indexOf(s.completedDraw.sourceAnimation),sourceFrame:s.completedDraw.sourceFrame,target:names.indexOf(s.completedDraw.animation),targetFrame:s.completedDraw.targetFrame,
+     position:s.positionNative.slice(),yaw:s.yawUnits,animations:['RunAni','RStrafeAni','LStrafeAni','BackAni'].map(k=>names.indexOf(config[k].toLowerCase())),ready:names.indexOf(config.ReadyAni.toLowerCase())};
+    const selectorDiff=differences(expected,consumed),before=latch();spawns=[];
+-   for(const g of controllers)manager.stepGroup(g.id,row.tick,player);
++   const partial={tick:row.tick,phase:row.phase,expected,consumed,selectorDifferences:selectorDiff,latchesBefore:before,status:'running'};out.rows.push(partial);
++   try{for(const g of controllers)manager.stepGroup(g.id,row.tick,player);}
++   catch(error){Object.assign(partial,{status:'failed',failure:{name:error.name,message:error.message},portSpawns:clone(spawns),latchesAfter:latch(),errors:clone(manager.errors)});throw error;}
+    const after=latch(),nativeChildren=row.spawns.map(s=>s.defined),portChildren=spawns.map(s=>s.defined),fields=differences(nativeChildren,portChildren);
+    const emissions=nativeChildren.length!==portChildren.length||nativeChildren.some((s,i)=>s.classId!==portChildren[i]?.classId);
+    const entry={tick:row.tick,phase:row.phase,expected,consumed,selectorDifferences:selectorDiff,nativeSpawns:row.spawns,portSpawns:clone(spawns),definedFieldMismatches:fields,emissionDiffers:emissions,latchesBefore:before,latchesAfter:after,latchDifferences:differences(row.latchesAfter,after),errors:clone(manager.errors)};
+-   out.rows.push(entry);
++   Object.assign(partial,entry,{status:'complete'});
+    if(fields.length)report.definedFieldMismatches.push({scene:c.scene,branch:c.branch,tick:row.tick,phase:row.phase,differences:fields});
+    if(emissions)report.emissionMismatches.push({scene:c.scene,branch:c.branch,tick:row.tick,phase:row.phase,nativeCount:nativeChildren.length,portCount:portChildren.length});
+    if(selectorDiff.length)report.selectorDifferences.push({scene:c.scene,branch:c.branch,tick:row.tick,phase:row.phase,differences:selectorDiff});

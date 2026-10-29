@@ -1,0 +1,83 @@
+✔ original CRT collision sort preserves unstable ties and large-partition order (1.373981ms)
+✔ original x86 player narrowphase: wall-front (1.888779ms)
+✔ original x86 player narrowphase: wall-back-one-sided (0.207598ms)
+✔ original x86 player narrowphase: wall-back-two-sided (0.232479ms)
+✔ original x86 player narrowphase: orthogonal-corner (0.574066ms)
+✔ original x86 player narrowphase: lower-cone-ledge (0.260678ms)
+✔ original x86 player narrowphase: lower-cone-clear (0.131939ms)
+✔ original x86 player narrowphase: ceiling-contact (0.265908ms)
+✔ original x86 player narrowphase: ceiling-too-deep (0.164579ms)
+✔ original x86 player narrowphase: steep-ramp (0.170919ms)
+✔ original x86 player narrowphase: wall-radius-boundary (0.220308ms)
+✔ original x86 player narrowphase: wall-radius-outside (0.11225ms)
+✔ original x86 player narrowphase: wall-correction-over-limit (0.683866ms)
+✔ original x86 player narrowphase: narrow-corridor-rollback (0.421027ms)
+✔ original x86 player narrowphase: diagonal-wall (0.176629ms)
+✔ original x86 player narrowphase: obtuse-corner (0.346068ms)
+✔ original x86 player narrowphase: acute-corner (0.458227ms)
+✔ original x86 player narrowphase: sloping-ceiling (0.131719ms)
+✔ original x86 player narrowphase: ceiling-contact-upper-boundary (0.081899ms)
+✔ original x86 player narrowphase: ceiling-contact-lower-boundary (0.06058ms)
+✔ original x86 player narrowphase: cone-apex-edge (0.113889ms)
+✔ ordinary floor query uses the pre-gravity origin, +50 search and separate +10/+1 thresholds (1.269392ms)
+✔ ordinary body query uses source object mask9 and excludes noncollision face0x4000 (0.422497ms)
+✔ sphere query preserves native category/face order, cap and ignored vehicle owner (0.550757ms)
+✔ native jump replay through recovered collision adapter: jump-tap-4 (47.289508ms)
+✔ native jump replay through recovered collision adapter: jump-held-50 (38.611821ms)
+✖ 85 original collision latch/gate/reset/sample steps match the production helper (21.372668ms)
+✔ 12 original graph calls preserve ANIMBREAK condition and interpolation gate (1.869288ms)
+✔ real held jump under recovered ceiling geometry changes to jmp3 only on the local wrap (6.684079ms)
+✔ a pre-wrap transient contact clears on a later clean collision rather than queuing a jump break (0.587256ms)
+✔ solver failure reaches the same authored rule and clears its source fall counters (0.500687ms)
+✔ floor damage skips the body query and retains the prior latch; ordinary query then replaces it (0.483107ms)
+✔ reset/native archive retain the latch while component replay restores it (5.036308ms)
+✔ 36 original consumer branches distinguish wrap, local-zero and global camera clocks (23.814843ms)
+✔ real player reset delays pickups and checkpoint until fifth update at each world-clock alignment (4.617612ms)
+✔ an absent hero phase never silently falls back to global quarter ticks (0.152549ms)
+✔ collection before real input sampling makes a newly picked glove available on the same wrap (0.782965ms)
+✔ checkpoint admission precedes graph work but cannot capture until a later global quarter (0.687035ms)
+✔ enemy freeze follows original old-count semantics and does not advance in a skipped AI dispatch (0.447617ms)
+✔ original animation graph retains ordered hold-release jump transitions (3.310769ms)
+✔ root motion reads separate original vector block and wraps samples (0.592586ms)
+✔ steady run uses root motion, matching measured native 208.205 units per second (6.133902ms)
+✔ opposite directions cancel without diagonal normalization (1.434051ms)
+✔ native push acquisition enters PushAni and canceled forward releases with PushNumIFrames (0.717316ms)
+✔ left and right retain native unsigned yaw direction and 196-unit turn step (1.038614ms)
+✔ eligible Look diverts arrows, retains jump, and requires follow camera (1.396721ms)
+✔ glove input and release frame require a live target and consume only on launch (2.866842ms)
+✔ native-map XZ movement agrees exactly with trace forward-100 (2.972271ms)
+✔ native-map XZ movement agrees exactly with trace backward-60 (2.689064ms)
+✔ native-map XZ movement agrees exactly with trace strafe-left-60-steady (3.216391ms)
+✔ real jump root motion yields larger held jump than tap and lands (3.686377ms)
+✔ tick replay is identical across render batching, including stalls (7.146636ms)
+✔ all jump positions and animation frames agree with native trace jump-tap-4 (1.395721ms)
+✔ all jump positions and animation frames agree with native trace jump-held-50 (1.066864ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 53
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.611408
+
+✖ failing tests:
+
+test at tests/player-animation-break.test.js:16:1
+✖ 85 original collision latch/gate/reset/sample steps match the production helper (21.372668ms)
+  AssertionError [ERR_ASSERTION]: ceiling-phase0-then-clear
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-animation-break.test.js:26:62)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

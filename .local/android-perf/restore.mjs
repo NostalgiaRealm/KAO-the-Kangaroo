@@ -1,0 +1,35 @@
+// Trap three.js material-property writes that happen only inside getProgram, per frame, with the cause.
+import {chromium} from 'playwright';
+const browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
+const context = browser.contexts()[0]; const page = context.pages()[0];
+await page.goto('http://127.0.0.1:4176/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://127.0.0.1:4176/'); await page.waitForTimeout(800);
+await page.keyboard.press('KeyA');
+await page.waitForFunction(() => /x-ray\.mp4/.test(document.querySelector('#movie')?.src || ''), null, {timeout: 30000}); await page.keyboard.press('Escape');
+await page.waitForFunction(() => /tate\.mp4/.test(document.querySelector('#movie')?.src || ''), null, {timeout: 30000}); await page.keyboard.press('Escape');
+await page.waitForFunction(() => ['intro', 'paused'].includes(window.__kao.mode), null, {timeout: 60000});
+if (await page.locator('#pause').isVisible()) await page.evaluate(() => document.querySelector('#resume').click());
+await page.keyboard.press('Escape'); await page.waitForSelector('#menu', {state: 'visible'});
+await page.evaluate(() => document.querySelector('[data-menu=new]').click()); await page.waitForTimeout(400);
+await page.evaluate(() => document.querySelector('[data-difficulty=normal]').click());
+await page.waitForFunction(() => window.__kao.scene === 'level.01' && window.__kao.state && document.querySelector('#loading').hidden, null, {timeout: 180000});
+await page.waitForTimeout(2500); if (await page.evaluate(() => window.__kao.mode === 'paused')) await page.evaluate(() => document.querySelector('#resume').click());
+await page.waitForTimeout(1000);
+const shot = async name => { const b = await page.screenshot({path: `${name}.png`}); return b.length; };
+const canvasLit = () => page.evaluate(() => new Promise(done => requestAnimationFrame(() => { const c = document.querySelector('#view'), g = c.getContext('webgl2');
+  if (g.isContextLost()) return done({lost: true}); const px = new Uint8Array(4 * 64), w = g.drawingBufferWidth, h = g.drawingBufferHeight; let lit = 0;
+  for (let i = 0; i < 64; i++) { g.readPixels(Math.floor((i % 8 + .5) * w / 8), Math.floor((Math.floor(i / 8) + .5) * h / 8), 1, 1, g.RGBA, g.UNSIGNED_BYTE, px.subarray(i * 4)); }
+  for (let i = 0; i < 64; i++) if (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2] > 30) lit++; done({lit, w, h}); })));
+const state = () => page.evaluate(() => ({mode: window.__kao.mode, status: document.querySelector('#status').textContent, dims: window.__kao.dimensions && [window.__kao.dimensions.width, window.__kao.dimensions.height]}));
+const out = {};
+await page.evaluate(() => { const c = document.querySelector('#view'); window.__ext = c.getContext('webgl2').getExtension('WEBGL_lose_context'); });
+out.before = {...await state(), canvas: await canvasLit()};
+await page.evaluate(() => window.__ext.loseContext()); await page.waitForTimeout(800);
+out.lost = await state();
+await page.evaluate(() => window.dispatchEvent(new Event('resize'))); await page.waitForTimeout(300); out.lostAfterResize = await state();
+await page.evaluate(() => window.__ext.restoreContext()); await page.waitForTimeout(1500);
+out.restored = await state();
+await page.evaluate(() => document.querySelector('#resume').click()); await page.waitForTimeout(2500);
+out.resumed = {...await state(), canvas: await canvasLit(), tick: await page.evaluate(() => window.__kao.tick)};
+await shot('pd091-after-restore');
+console.log(JSON.stringify(out, null, 1));
+await browser.close().catch(() => {});

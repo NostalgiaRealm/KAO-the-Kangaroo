@@ -1,0 +1,262 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-water-bank-staging.json",
+  "section": "water-bank-staging",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry-after-water-combat-water-bank-staging-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "retry-after-water-combat",
+        "tools/routes/level11-water-bank-staging.json",
+        "water-bank-staging"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry-after-water-combat-water-bank-staging-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level11-course2-latest",
+        "tools/routes/level11-water-bank-staging.json",
+        "water-bank-staging",
+        "retry-after-water-combat"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-retry-after-water-combat-water-bank-staging-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-bank-staging-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level11-course2-latest-bank-staging-state",
+        "earned-level11-course2-latest",
+        "[-1200,18000,-5000,1000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-bank-staging-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level11-course2-latest",
+        "level11-course2-latest-bank-staging-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-bank-staging-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level11_context.mjs",
+        "earned-level11-course2-latest",
+        "bank-staging"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-bank-staging-capture3.log"
+    }
+  ],
+  "retry-after-water-combat": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 6528,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 6528,
+      "state": {
+        "x": 1702.5166015625,
+        "y": -357.7545471191406,
+        "z": -1492.490966796875,
+        "yawUnits": 55943,
+        "animation": "stop",
+        "frame": 0.5,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-retry-after-water-combat-water-bank-staging-D7-wt8RR.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 100,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 114.55506252265675,
+      "end": {
+        "tag": "end",
+        "tick": 7073,
+        "position": {
+          "x": 2088.965576171875,
+          "y": -357.7552795410156,
+          "z": -1249.49658203125
+        },
+        "yaw": 57511,
+        "animation": "stop",
+        "sourceAnimation": "stop",
+        "sourceFrame": 4,
+        "targetFrame": 5,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 203954,
+        "health": 100,
+        "coins": 552,
+        "lives": 1,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 8,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 700,
+          "groundLow": 1,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 47,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "FOKA1",
+          "state": 1,
+          "position": {
+            "x": 2915.656494140625,
+            "y": -357.7550964355469,
+            "z": -2781.16845703125
+          },
+          "distance": 1740.5276804802702
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level11-course2-latest-water-bank-staging-retry-after-water-combat-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 7082,
+      "mode": "paused",
+      "scene": "level.11",
+      "state": {
+        "x": 2089.100830078125,
+        "y": -357.7552795410156,
+        "z": -1249.4471435546875,
+        "yawUnits": 55943,
+        "animation": "stop",
+        "frame": 7,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 1,
+        "drawPhase": 0,
+        "quarterStep": true
+      },
+      "lifecycle": {
+        "lastLoadTick": 2472,
+        "suspended": false,
+        "checkpointTick": 2472
+      }
+    }
+  },
+  "bank-staging": {
+    "bundle": "index-D7-wt8RR.js",
+    "tick": 7082,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 7082,
+      "state": {
+        "x": 2089.100830078125,
+        "y": -357.7552795410156,
+        "z": -1249.4471435546875,
+        "yawUnits": 55943,
+        "animation": "stop",
+        "frame": 7,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

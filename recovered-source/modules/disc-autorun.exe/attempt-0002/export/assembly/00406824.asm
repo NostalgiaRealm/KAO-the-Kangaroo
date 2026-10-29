@@ -1,0 +1,3 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00406824 GDI32.DLL::SetPixel
+00406824	ff2570f34800	JMP dword ptr [0x0048f370]

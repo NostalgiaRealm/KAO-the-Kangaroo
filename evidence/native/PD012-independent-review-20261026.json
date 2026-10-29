@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "reviewer": "audio_completion",
+  "scope": "Independent read-only review of PD012 source lifecycle, original-instruction harnesses, saved results and focused checks. No tests, model runs, browser, Wine or product edits were performed for this review.",
+  "result": "No material blocker found in reviewed scope.",
+  "reviewedBehavior": [
+    "494050 case-insensitive global deduplication preserves existing active/dirty state; new mode1 resource warms at current phase.",
+    "494c00 only marks active resources dirty on cadence;494cc0 only clears activation on actual dirty upload. Clean-active resources persist across render-only calls.",
+    "World difficulty/visibility/zone and owner AABB admission activates textures before per-triangle clipping. Shield activation uses actual render group bounds and draw bit, not cached renderVisible, alpha, scale or visible pixels. Sea activation follows enabled/active state.",
+    "All prepared film scenes share one captured collection; disposing a shot or material binding cannot free or reactivate its shared entry.",
+    "Decode failure publishes no partial state, concurrent acquires deduplicate, disposed late loads reject, and abort/failure cleanup targets the captured scene/film collection.",
+    "Resource reset retains process phase and resets only cadence; pause/checkpoint state does not serialize or rewind resource state. Existing standalone generator API and sea height clock remain separate."
+  ],
+  "evidenceRead": {
+    "originalResourceObservations": 19,
+    "originalResourceEvents": 41,
+    "uniqueUploadedImages": 6,
+    "originalAdmissionCases": 14,
+    "reportedFocusedTests": 87,
+    "reportedFocusedPassed": 87,
+    "newResourceTests": 18,
+    "testsRerunByReviewer": 0
+  },
+  "limitations": [
+    "Browser lifecycle integration is a separate root-owned check and was not reviewed as already completed.",
+    "No full campaign, rendered original-image comparison or device-level GPU claim.",
+    "No shipped procedural billboard exists in the scoped inventory; its admission hook is boundary support, not observed shipped playback.",
+    "Moving-world source admission uses the existing prepared owner transform/bounds path; this review does not independently establish all camera/matrix precision.",
+    "The scene.js full-file digest can later change through separately owned PD013 collision integration; review scope is PD012 procedural construction/render/disposal only."
+  ],
+  "files": [
+    {
+      "path": "docs/native-procedural-resource-lifecycle.md",
+      "sha256": "01c0cbb2cfd355c75aae8c3bff34500fd321c641b570c2e465c497372b1cbad2"
+    },
+    {
+      "path": "src/game/procedural-resources.js",
+      "sha256": "78f5367a150ce0399995cacc90c4fbe9fd3ac9b44519a513c0e411a1ed6a2ce1"
+    },
+    {
+      "path": "src/procedural-texture.js",
+      "sha256": "d9a49543793dbb8caa60db2a622087cb6441cdfba3eebd4b90c516850bd87b42"
+    },
+    {
+      "path": "src/procedural-activation.js",
+      "sha256": "8240af63bb03b8f63c7451d4cab36761009341d4a4a7c1b14f99521f9f1b63c6"
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "f60e9f0f541d7fb66df15c51a40aedfcee386487d53aebff749a7383f8848fa3"
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "aafc785fabb517437e0c9566a84c40e5cb44374bbb42581b0cc3aaa45ca8f406"
+    },
+    {
+      "path": "src/sea-visuals.js",
+      "sha256": "8ebc0fc9c841832289393d4835310429c4c0ab73de1cd7caa3bf0e35c0967489"
+    },
+    {
+      "path": "src/shield-particle-visuals.js",
+      "sha256": "acd77e62cc321c017e55cdd0caccec873accb712779c39d678806029f658423e"
+    },
+    {
+      "path": "src/authored-billboards.js",
+      "sha256": "a76ee2a2f6aab7e4dd1139e648a955df6848d094f249001c9313c5eb9c4c632a"
+    },
+    {
+      "path": "src/film-collection.js",
+      "sha256": "84cf9df8d3f7faa879921afacf2acc34ffdac0d374e891b80a44bae163ae7bcf"
+    },
+    {
+      "path": "src/game/procedural-clock.js",
+      "sha256": "5dea3d11fb4b5b595fc9aae3225fcd2338ab95be81acf14673d1c7eeb4baaa1e"
+    },
+    {
+      "path": "src/particle-visibility.js",
+      "sha256": "72ede9222dd3601192e3d0a78233a44b2bcc8745bfb8669a74c091dd700ada0c"
+    },
+    {
+      "path": "tests/procedural-resources.test.js",
+      "sha256": "cc7be45968a2381491a6558839dca343c8d237e48941259b5ceb27214d7eba01"
+    },
+    {
+      "path": "tools/native/review_procedural_resources.py",
+      "sha256": "9afec387bf4fbb35a47a5d36a588c5447d3277544e29ce1befa51143c7590eda"
+    },
+    {
+      "path": "tools/native/review_procedural_activation.py",
+      "sha256": "c8c41beb874dd9560b726fc429e41b3233b9cad7018267fb1deec33fa29b1b24"
+    },
+    {
+      "path": "tools/native/emulate_particle_scheduler.py",
+      "sha256": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a"
+    },
+    {
+      "path": "evidence/native/PD012-procedural-resource-proposal-20261026.json",
+      "sha256": "59bac0714521a3d23ef4e075cccbebd723f1b61407b3604f6ebc0fa3566d0393"
+    },
+    {
+      "path": "evidence/native/PD012-procedural-resource-native-20261026.json",
+      "sha256": "d2f907d134c6fc037f8fe31138b1c9ac5ca3c434e9876ea4330a3108ff5c8f2c"
+    },
+    {
+      "path": "evidence/native/PD012-procedural-activation-native-20261026.json",
+      "sha256": "5a020005220eea827056334ca595f3f7dadb1347d7e3366346dbfc8de0083524"
+    },
+    {
+      "path": "evidence/native/PD012-procedural-resources-focused-20261026.log",
+      "sha256": "e6f83128885a3606d42ec99eb54679e632346558370be7c632e209d1982ef550"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494050.c",
+      "sha256": "3d6113bd130e6133845e423518aac61393abe0958eda38ddaed7647d6167e4e9"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494c00.c",
+      "sha256": "41081b067698fbcfabd7a3a5608ad05b80a624c7ecf525673e517be26d466e8c"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494c90.c",
+      "sha256": "d6bf66e2b8b4d7fbc7b09042813bc0dcbe85e22170e3533398561fccce4fe14c"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00494cc0.c",
+      "sha256": "cdacf09fe737f5edbca2446c0be40086a109e813a1b41c226053153efd235ac5"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9ce0.c",
+      "sha256": "b695f41b2b1376cd100282ac01a31cc4175ccb85ad54453d9049b2259582525a"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9820.c",
+      "sha256": "aa4dbc241c3251bbe23cdcf571605ecd26ab9768150190198788f800b2ea9c3a"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9390.c",
+      "sha256": "3df0aa5e0d017e9726fb973fa508d5b89a14620bce81b53f76d38643315e3b12"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a9a80.c",
+      "sha256": "e664302738aeb57c1242dd98f4c17e700d39654f43bd30812a06964999388087"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0046d8f0.c",
+      "sha256": "11388ad3502cf49f91fa13d60973beb9ead0cd6994f92479c829cd577bccdf0b"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00470a50.c",
+      "sha256": "ea20254ed262bf9f9bfeded448ad85c5663c416cb600a332ef5c3057a251ec64"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00496e50.c",
+      "sha256": "397e3322d4588545ff8de2cc308ad55d480928b794f87f96bed5e8c92d3a7a94"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00497730.c",
+      "sha256": "790bbfecc78450b201e27f0c0816ec020c3b8f8dc1da3e24ba1878b452284a8f"
+    },
+    {
+      "path": "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004a0470.c",
+      "sha256": "dc7e2841bfb40f9d505046c5d55c417c41faa4cb1b5d5deceeadb8073321dc05"
+    }
+  ]
+}

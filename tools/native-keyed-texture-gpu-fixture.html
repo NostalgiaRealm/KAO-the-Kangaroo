@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Original keyed transparency fixture</title><link rel="icon" href="data:,">
+<style>body{background:#20252a;color:#eee;font:14px system-ui;margin:20px}.cards{display:flex;gap:12px;flex-wrap:wrap}.card{width:240px;padding:12px;background:#303840}.card canvas{width:128px;height:128px;image-rendering:pixelated}pre{white-space:pre-wrap}</style>
+<h1>Original keyed transparency fixture</h1><pre id="status">Running isolated material checks…</pre>
+<script type="module">
+import {runNativeKeyedTextureFixture} from './native-keyed-texture-gpu-fixture.js';
+window.__nativeKeyedTextureResult=runNativeKeyedTextureFixture().then(result=>{window.__nativeKeyedTextureReport=result;document.querySelector('#status').textContent=JSON.stringify(result,null,2);return result;}).catch(error=>{document.querySelector('#status').textContent=error.stack;throw error;});
+</script>

@@ -1,0 +1,113 @@
+✔ 243 original jump/timeout/contact samples and reset retain exact input state (2.116611ms)
+✔ all243 native sampler/reset rows pass through actual NativePlayer and retain native reset counters (35.836863ms)
+✔ actual player floor boundary matches88 native latch outcomes without resampling or changing velocity (22.047399ms)
+✖ real authored jump begins on ground and during seven airborne samples, rejects a new eighth-sample press (2.952428ms)
+✖ low/high floor events accumulate until actual local wrap; noGravity retains contact latches (2.070901ms)
+✔ body failure forces both ground flags on the following floor pass, while skipped queries retain the latch (0.639467ms)
+✖ delayed displacement selects source motion and preserves unflagged motion in both coordinate conventions (0.683417ms)
+✖ filtered direction counters advance before checkpoint hooks on ordinary, dead and attached local wraps (14.79447ms)
+✔ SceneEvents replays complete input/delay state while native archives omit it and reset applies native retention (5.03966ms)
+✔ 88 original floor steps retain low/high/away latches and reset jump only at crossing (0.522268ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 6
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.850521
+
+✖ failing tests:
+
+test at tests/player-jump-input.test.js:51:1
+✖ real authored jump begins on ground and during seven airborne samples, rejects a new eighth-sample press (2.952428ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'jmp4' !== 'jmp1'
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-jump-input.test.js:58:21)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'jmp4',
+    expected: 'jmp1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player-jump-input.test.js:61:1
+✖ low/high floor events accumulate until actual local wrap; noGravity retains contact latches (2.070901ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + -0
+  - 0
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-jump-input.test.js:65:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: -0,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player-jump-input.test.js:79:1
+✖ delayed displacement selects source motion and preserves unflagged motion in both coordinate conventions (0.683417ms)
+  AssertionError [ERR_ASSERTION]: stop/stop/z1
+  + actual - expected
+  
+  + 0
+  - -0
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-jump-input.test.js:85:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: -0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/player-jump-input.test.js:88:1
+✖ filtered direction counters advance before checkpoint hooks on ordinary, dead and attached local wraps (14.79447ms)
+  AssertionError [ERR_ASSERTION]: vehicle/look,forward
+  + actual - expected
+  
+    {
+      backward: 0,
+  +   forward: 14
+  -   forward: 17
+    }
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-jump-input.test.js:96:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { forward: 14, backward: 0 },
+    expected: { forward: 17, backward: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,102 @@
+{
+  "scope": "Detached cadence predictions from one actual pause, followed only if every requested prediction passes by ordinary trusted input. Cadence sensitivity is not a guarantee of live input delivery. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-first-water-stable-candidates.json",
+  "section": "first-water-pal4-to-pal5-edge-stable",
+  "modelCadences": [
+    5,
+    10
+  ],
+  "models": [
+    {
+      "cadence": 5,
+      "path": "evidence/browser/level11-continuation-course2-latest-pal4-center-land-first-water-pal4-to-pal5-edge-stable-D7-wt8RR.json",
+      "log": "evidence/browser/level11-course2-latest-pal4-center-land-first-water-pal4-to-pal5-edge-stable-model.log",
+      "exitCode": 1
+    },
+    {
+      "cadence": 10,
+      "path": "evidence/browser/level11-continuation-course2-latest-pal4-center-land-first-water-pal4-to-pal5-edge-stable-D7-wt8RR-cadence10.json",
+      "log": "evidence/browser/level11-course2-latest-pal4-center-land-first-water-pal4-to-pal5-edge-stable-model-cadence10.log",
+      "exitCode": 1
+    }
+  ],
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-pal4-center-land-first-water-pal4-to-pal5-edge-stable-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "pal4-center-land",
+        "tools/routes/level11-first-water-stable-candidates.json",
+        "first-water-pal4-to-pal5-edge-stable",
+        "5"
+      ],
+      "exitCode": 1,
+      "log": "evidence/browser/level11-course2-latest-pal4-center-land-first-water-pal4-to-pal5-edge-stable-model.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "pal4-center-land",
+        "tools/routes/level11-first-water-stable-candidates.json",
+        "first-water-pal4-to-pal5-edge-stable",
+        "10"
+      ],
+      "exitCode": 1,
+      "log": "evidence/browser/level11-course2-latest-pal4-center-land-first-water-pal4-to-pal5-edge-stable-model-cadence10.log"
+    }
+  ],
+  "pal4-center-land": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 22197,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 22197,
+      "state": {
+        "x": 9096.6982421875,
+        "y": -449.75299072265625,
+        "z": -2307.071533203125,
+        "yawUnits": 48109,
+        "animation": "stop",
+        "frame": 9.75,
+        "health": 100,
+        "coins": 589,
+        "gloves": 0,
+        "lives": 0,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "lifecycle": {
+        "lastLoadTick": 20020,
+        "suspended": false,
+        "checkpointTick": 20020
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "result": "At least one prediction rejected or failed; actual pause unchanged"
+}

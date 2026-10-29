@@ -1,0 +1,74 @@
+{
+  "scope": "Fixture assertion correction only. Initial GPU evidence retained byte-for-byte; no product, game state, source assets, screenshot or initial report edits.",
+  "cause": "Three WebGLRenderer admits drawCount0; WebGLIndexedBufferRenderer calls gl.drawElements and increments renderer.info.calls for that zero-index control draw. Thus2calls and46triangles are one empty control plus one actual138-index ring, not two visible passes.",
+  "initial": {
+    "sha256": {
+      "result.json": "eb1a4c4ed55d187b8ceac0e30a229ba39574281c25d5de9adef08c2f82395eea",
+      "contact-sheet.png": "a05c2e38b96703653d7338616ca427efe53d6570536f18542a7a8fbe6c08a97c"
+    },
+    "failures": [
+      "front-before:expected-one-ring-submission",
+      "front-fixed:expected-one-ring-submission",
+      "back-before:expected-one-ring-submission",
+      "back-fixed:expected-one-ring-submission",
+      "back-half-alpha:expected-one-ring-submission",
+      "back-zero-alpha:expected-one-ring-submission"
+    ],
+    "errors": [],
+    "frontDifferingBytes": 0,
+    "rows": [
+      {
+        "name": "front-before",
+        "calls": 2,
+        "triangles": 46,
+        "nonblack": 22209,
+        "energy": 6130636
+      },
+      {
+        "name": "front-fixed",
+        "calls": 2,
+        "triangles": 46,
+        "nonblack": 22209,
+        "energy": 6130636
+      },
+      {
+        "name": "back-before",
+        "calls": 2,
+        "triangles": 46,
+        "nonblack": 0,
+        "energy": 0
+      },
+      {
+        "name": "back-fixed",
+        "calls": 2,
+        "triangles": 46,
+        "nonblack": 22210,
+        "energy": 6130637
+      },
+      {
+        "name": "back-half-alpha",
+        "calls": 2,
+        "triangles": 46,
+        "nonblack": 22096,
+        "energy": 3035837
+      },
+      {
+        "name": "back-zero-alpha",
+        "calls": 2,
+        "triangles": 46,
+        "nonblack": 0,
+        "energy": 0
+      }
+    ]
+  },
+  "correction": "Tools-only fixture observes actual WebGL drawElements calls, excludes zero-count calls, and requires exactly one nonempty TRIANGLES draw with the original138indices plus46totaltriangles. Pixel/material/alpha checks unchanged.",
+  "correctedFixedOutputs": [
+    "result-corrected.json",
+    "contact-sheet-corrected.png"
+  ],
+  "verification": "Both modified tool files pass node --check; corrected GPU fixture has not been run by campaign_route. Root owns helper restart and browser reload.",
+  "toolSha256": {
+    "tools/portal-ring-two-sided-fixture.js": "3e820e59d1f7e310f479770926ac89f7083877c853f4c3f36582f1c3ff45430e",
+    "tools/serve_portal_ring_fixture.mjs": "79ba9b366f36d35f6c1b7b2efab45eec31253e5dfa7f3dbdb3b2ad5815a82ffa"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "PD004 single-level filtering and PD005 interpolation of encoded texture components; no keyed-alpha change or production build",
+  "files": {
+    "src/native-texture.js": "1c01d48cf7d9b20eb426ae91c9408674de88b362b80c16c9ab59f48ebfdfda7b",
+    "src/model-lighting.js": "7963fe5ad1ac30da7e22355d9085ca381643ae910081645d17e7b71370f2f34d",
+    "src/scene.js": "e9dd181bcec4c3cc371c4b7b5a494fa7ac7272e07820cc379d211bd4bdcd3b1e",
+    "src/sky.js": "36d8774fb6368c0358ca83489cb6a38b10aedb0949190bedf9aaaf71454f00e1",
+    "src/moon-sky.js": "f3147ad1ecb186045ec0ddb33aefa7c4ecf81f398fdb089a87cfc32e5fba1bc6",
+    "src/sea-visuals.js": "ca5823404f3fc0a55e49dafe9cdbd18de09f27f01f15993357d8a7e5026308be",
+    "src/bonus-visuals.js": "e68bcd7d20e763837577a0bc2fd726fce004a0fb5a090b5d465ee2b4e1cecf10",
+    "src/procedural-texture.js": "bddb0f06a843737321fa782ea324f9362b5cd1367c647f2d171c16e125174af4",
+    "tests/native-texture.test.js": "5bfb9ae56d62e185ad87dc96fe7523ba64824734e165068bc03d27e8084f72df",
+    "tools/native-texture-gpu-fixture.js": "0908e00e8498d6ebad6ebbf250948e5a8d75cb539d328d4685ce65397a34acd1",
+    "tools/validate_native_texture_filtering.mjs": "80cb4776523275360b323a6b63c7d3c7203cf60b567fc48ae972ed8cd90d797e",
+    "evidence/native/PD004-PD005-before-20261026.json": "fb1d1b2070169eae2698e9d3a37dd72217081ea3cc3689e6c2f9616e1078355f",
+    "evidence/native/PD004-PD005-focused-tests-20261026.txt": "59c2587d66738d7d9803db487c3ac840a9e7451fbac159d41adcf5b15dc87295",
+    "evidence/native/PD004-PD005-focused-tests-repaired-20261026.txt": "36f3eb53d12e063a5c3ea941570fe54d48edaf4fb20e65964122125bc043e0b4",
+    "evidence/native/PD004-PD005-procedural-binding-repaired-20261026.txt": "0c0e916397ac4e73029cb8335b0862863776ee34c96fb0d93b490750e58569c4",
+    "evidence/browser/PD004-PD005-texture-webgl-final-20261026.json": "74f3f93e7ac48d7453b5927c8af880612cbce52cf2a11d27692c7fdaa58fce7b",
+    "evidence/browser/PD004-PD005-texture-webgl-final-20261026.png": "db3e90d0a04e7e907e580457faa74d2f4c5b6020967d4245bc99c6a0e2b38656"
+  },
+  "checks": {
+    "unique_relevant_unit_checks": 45,
+    "existing_unchanged_passes": 42,
+    "new_checks_passed_after_fixture_repairs": 3,
+    "initial_run": "43/45; two fixture-only failures: unavailable Vite import.meta.env in Node and nonexistent document mock target",
+    "second_new_only_run": "2/3; procedural test image fixture corrected from unsupported 2x2 to16x16",
+    "final_repaired_case": "1/1",
+    "gpu": {
+      "path": "evidence/browser/PD004-PD005-texture-webgl-final-20261026.json",
+      "records": 18,
+      "cpu_expected_assertions": 15,
+      "previous_policy_controls": 3,
+      "errors": 0,
+      "sourceStable": true,
+      "max_expected_channel_error": 0.5,
+      "environment": "isolated headless Chromium ANGLE SwiftShader",
+      "scope": "real shared loader/cache and production standard/custom fragments with controlled geometry, not native GPU screenshot or full-scene comparison"
+    },
+    "review": "campaign_route read-only source review closed with no new blocker; no duplicate test run",
+    "cleanup": "owned browser/server closed; no user browser/Wine/save state used"
+  },
+  "retained_prior_gpu_runs": {
+    "PD004-PD005-texture-webgl-20261026": "17 records passed; superseded by separate raw-mipmap control",
+    "PD004-PD005-texture-webgl-isolated-20261026": "18 pixel records passed, sourceStable false due concurrent parent PD007 API edits; rejected as final identity"
+  },
+  "limits": [
+    "Exact native hardware sub-byte interpolation rounding remains unverified.",
+    "Keyed mask alpha/reference behavior is unchanged and remains separately tracked.",
+    "Full campaign and native screenshot parity are outside these focused checks."
+  ],
+  "concurrent_source_ownership": "scene lighting integration and procedural/sea clock methods include separate parent/reference edits; hashes bind shared files, not exclusive authorship."
+}

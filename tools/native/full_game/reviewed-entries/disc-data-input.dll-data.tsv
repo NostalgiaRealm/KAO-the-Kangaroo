@@ -1,0 +1,6 @@
+# Original input DLL62d2492546003307f47479f5f502a9a66a2e37ea90146d6ee69c7d40af8d3be0
+address	length	evidence
+10001ba0	704	44 records of16-byte input-object format data. Descriptor10001e60 has object-count44 and pointer10001ba0; count*16 ends exactly at descriptor.
+10001e60	24	input data-format descriptor, not code. 10001530 passes address to device vtable+0x2c and reports IDirectInputDevice::SetDataFormat FAILED on failure;24-byte structure is followed byINT3 padding. Two falsely decoded extra bytes extend into padding.
+10001e80	112	7 records of16-byte input-object format data. Descriptor10001ef0 has object-count7 and pointer10001e80; count*16 ends exactly at descriptor.
+10001ef0	24	input data-format descriptor, not code. 100017b0 passes address to same device vtable+0x2c after creating the mouse device and before success string;24-byte structure followed byINT3 padding.

@@ -1,0 +1,6 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0040b200 reviewed_launcher_0040b200
+0040b200	80780c00	CMP byte ptr [EAX + 0xc],0x0
+0040b204	7405	JZ 0x0040b20b
+0040b206	e8e17bffff	CALL 0x00402dec
+0040b20b	c3	RET

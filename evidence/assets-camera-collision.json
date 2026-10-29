@@ -1,0 +1,48 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "sources": {
+    "candidate": "004280b0",
+    "sphereSelection": "00428330",
+    "sphereQuery": "00425240",
+    "sphereOwners": "004253d0",
+    "spherePolygon": "00425820",
+    "edgeCircle": "004920f0",
+    "ray": "00422060",
+    "rayFaces": "004222c0",
+    "rayPolygon": "00422630",
+    "fallback": "004273e0"
+  },
+  "constants": {
+    "heroRadius": 16,
+    "cameraRadius": 28,
+    "heroCenterY": 50,
+    "maximumHeightOverDesiredOrigin": 100,
+    "ownerMask": 99,
+    "excludedFaceFlag": 16384
+  },
+  "schema": {
+    "planes": "per triangle original reflected plane",
+    "polygons": "per original face reflected winding vertex indices",
+    "faceIndices": "per triangle source polygon index"
+  },
+  "runtime": "src/game/native-camera-collision.js",
+  "limits": [
+    "Float32 values are retained but JS does not emulate x87 extended intermediates.",
+    "Source comparison is not a complete native camera-path runtime comparison."
+  ],
+  "fallback": {
+    "runtime": "src/game/camera.js",
+    "initialIntersectionFailures": 4,
+    "laterModeCycle": [
+      "optimal",
+      "above-head",
+      "intersection"
+    ],
+    "aboveHeadDistance": 20,
+    "aboveHeadHeightOffset": 30,
+    "planeDistanceEpsilon": 0.001,
+    "backoffRadius": 28,
+    "successfulFallback": "update orbit parameters; preserve endpoint X/Z; desired endpoint Y; reset failure count",
+    "callback": "intersectSegment(from,to,{objectMask:3}) in prepared world coordinates"
+  }
+}

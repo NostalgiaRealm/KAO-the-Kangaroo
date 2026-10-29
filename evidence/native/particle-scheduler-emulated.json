@@ -1,0 +1,298 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "fpuControlWord": "0x007f",
+  "method": "Original475990 allocator,477610/478f30/477270 traversals; only group callback bodies and audio output captured",
+  "allocation": {
+    "allocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "freed": [
+      1,
+      4
+    ],
+    "reused": [
+      1,
+      4,
+      6
+    ],
+    "highWater": 6,
+    "exhausted": 4294967295,
+    "errors": [
+      "pool capacity"
+    ]
+  },
+  "cases": [
+    {
+      "name": "mixed-slot-order",
+      "groups": [
+        {
+          "phase": "simulation"
+        },
+        {
+          "phase": "render"
+        },
+        {
+          "phase": "simulation",
+          "fast": true
+        },
+        {
+          "phase": "simulation",
+          "visible": false
+        },
+        {
+          "phase": "simulation",
+          "visible": false,
+          "always": true
+        },
+        {
+          "phase": "render",
+          "visible": false
+        },
+        {
+          "phase": "render",
+          "visible": false,
+          "always": true
+        },
+        {
+          "phase": "simulation",
+          "fast": true,
+          "visible": false
+        },
+        {
+          "phase": "render",
+          "fast": true
+        },
+        {
+          "phase": "simulation",
+          "active": false
+        },
+        {
+          "phase": "simulation",
+          "whileSuspended": true
+        },
+        {
+          "phase": "render",
+          "whileSuspended": true
+        },
+        {
+          "phase": "simulation",
+          "visible": false,
+          "dying": true
+        },
+        {
+          "phase": "render",
+          "visible": false,
+          "dying": true
+        }
+      ],
+      "native": [
+        {
+          "tick": 0,
+          "simulation": [
+            0,
+            2,
+            4,
+            10,
+            12
+          ],
+          "render": []
+        },
+        {
+          "tick": 1,
+          "simulation": [
+            2,
+            7,
+            8
+          ],
+          "render": []
+        },
+        {
+          "tick": 2,
+          "simulation": [
+            2,
+            7,
+            8
+          ],
+          "render": []
+        },
+        {
+          "tick": 3,
+          "simulation": [
+            2,
+            7,
+            8
+          ],
+          "render": [
+            1,
+            6,
+            8,
+            11
+          ]
+        },
+        {
+          "tick": 4,
+          "simulation": [
+            0,
+            2,
+            4,
+            10,
+            12
+          ],
+          "render": []
+        },
+        {
+          "tick": 5,
+          "simulation": [
+            2,
+            7,
+            8
+          ],
+          "render": []
+        },
+        {
+          "tick": 6,
+          "simulation": [
+            2,
+            7,
+            8
+          ],
+          "render": []
+        },
+        {
+          "tick": 7,
+          "simulation": [
+            2,
+            7,
+            8
+          ],
+          "render": [
+            1,
+            6,
+            8,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "name": "native-selective-suspension",
+      "groups": [
+        {
+          "phase": "simulation"
+        },
+        {
+          "phase": "render"
+        },
+        {
+          "phase": "simulation",
+          "fast": true
+        },
+        {
+          "phase": "simulation",
+          "visible": false
+        },
+        {
+          "phase": "simulation",
+          "visible": false,
+          "always": true
+        },
+        {
+          "phase": "render",
+          "visible": false
+        },
+        {
+          "phase": "render",
+          "visible": false,
+          "always": true
+        },
+        {
+          "phase": "simulation",
+          "fast": true,
+          "visible": false
+        },
+        {
+          "phase": "render",
+          "fast": true
+        },
+        {
+          "phase": "simulation",
+          "active": false
+        },
+        {
+          "phase": "simulation",
+          "whileSuspended": true
+        },
+        {
+          "phase": "render",
+          "whileSuspended": true
+        },
+        {
+          "phase": "simulation",
+          "visible": false,
+          "dying": true
+        },
+        {
+          "phase": "render",
+          "visible": false,
+          "dying": true
+        }
+      ],
+      "suspended": true,
+      "native": [
+        {
+          "tick": 0,
+          "simulation": [
+            10
+          ],
+          "render": []
+        },
+        {
+          "tick": 1,
+          "simulation": [],
+          "render": []
+        },
+        {
+          "tick": 2,
+          "simulation": [],
+          "render": []
+        },
+        {
+          "tick": 3,
+          "simulation": [],
+          "render": [
+            11
+          ]
+        },
+        {
+          "tick": 4,
+          "simulation": [
+            10
+          ],
+          "render": []
+        },
+        {
+          "tick": 5,
+          "simulation": [],
+          "render": []
+        },
+        {
+          "tick": 6,
+          "simulation": [],
+          "render": []
+        },
+        {
+          "tick": 7,
+          "simulation": [],
+          "render": [
+            11
+          ]
+        }
+      ]
+    }
+  ]
+}

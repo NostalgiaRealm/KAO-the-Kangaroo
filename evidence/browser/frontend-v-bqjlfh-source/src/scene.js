@@ -1,0 +1,501 @@
+import * as THREE from 'three';
+import { assetURL, loadJSON, loadText, parseProperties } from './assets.js';
+import { ModelAnimation } from './animation.js';
+import { applyNativeProjection } from './projection.js';
+import { prepareTextureAnimations } from './texture-animation.js';
+import { prepareProceduralTextures } from './procedural-texture.js';
+import { createNativeSky } from './sky.js';
+import { createBonusVisuals } from './bonus-visuals.js';
+import { createPickupPopupVisuals } from './pickup-popup-visuals.js';
+import { createSceneReflections } from './scene-reflections.js';
+import { SceneEvents } from './scene-events.js';
+import { NativeSoundEvents } from './game/sound-events.js';
+import { NativeObjectStates } from './object-state.js';
+import { NativeEnemies } from './game/enemies.js';
+import {nativeEnemyGeometry} from './game/enemy-geometry.js';
+import { applyNativeColorModulation, createNativeModelLighting } from './model-lighting.js';
+import { NativeProxyCollision } from './proxy-collision.js';
+import { applyNativeProxyRotation } from './proxy-transform.js';
+import { NativePushables } from './game/pushables.js';
+import { createElectricityVisuals } from './electricity-visuals.js';
+import {createEnemyParticleVisuals} from './enemy-particle-visuals.js';
+import {createAnvilParticleVisuals} from './anvil-particle-visuals.js';
+import {createGloveSmokeVisuals} from './glove-smoke-visuals.js';
+import {createSparkParticleVisuals} from './spark-particle-visuals.js';
+import {createStunParticleVisuals} from './stun-particle-visuals.js';
+import {createBossParticleVisuals} from './boss-particle-visuals.js';
+import {createShieldParticleVisuals} from './shield-particle-visuals.js';
+import {createNativeDisabledPlayerContext} from './game/disabled-player.js';
+import {NativeCharacterParticleAttachments} from './game/character-particle-attachments.js';
+import {createWaterEntryVisuals} from './water-entry-visuals.js';
+import {NativeCharacterDistanceFade} from './game/character-distance-fade.js';
+import {createNativeSeaVisuals} from './sea-visuals.js';
+import {createNativeCharacterShadows} from './character-shadow-visuals.js';
+import {renderNativeScenePasses} from './render-passes.js';
+import {prepareNativeFogMaterials} from './native-fog.js';
+import {prepareNativeAdditiveMaterials} from './native-additive.js';
+import {createNativeModelDrawViews,cloneNativeModelDrawViews} from './model-draw.js';
+import {prepareNativeWorldRendering} from './world-rendering.js';
+import {createAuthoredBillboardVisuals} from './authored-billboards.js';
+import { createElectricHurtVisuals } from './electric-hurt-visuals.js';
+import { NativeDynamicLights,nativeElectricityLights } from './dynamic-lights.js';
+import {NativeEnvironmentUVs} from './environment-uv.js';
+import { NativeObjectExplosionVisuals,nativeProxyExplosionOrder } from './object-explosion.js';
+import { createExplosionParticleVisuals } from './explosion-particle-visuals.js';
+import { createLaserVisuals } from './laser-visuals.js';
+import { createFlameVisuals } from './flame-visuals.js';
+import { createWeatherVisuals } from './weather-visuals.js';
+import { createBallisticHazardVisuals } from './ballistic-hazard-visuals.js';
+import { createTeleportVisuals } from './teleport-visuals.js';
+import { createAmbientParticleVisuals } from './ambient-particle-visuals.js';
+import { createDenisSmokeVisuals } from './denis-smoke-visuals.js';
+import { createPlayerParticleVisuals } from './player-particle-visuals.js';
+import { createSnowboardParticleVisuals } from './snowboard-particle-visuals.js';
+import { createVehicleWaterParticleVisuals } from './vehicle-water-particle-visuals.js';
+import { createVehicleHovercraftParticleVisuals } from './vehicle-hovercraft-particle-visuals.js';
+import { TriangleWorld } from './game/collision.js';
+
+function geometry(source) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(source.positions, 3));
+  if (source.uvs?.length) g.setAttribute('uv', new THREE.Float32BufferAttribute(source.uvs, 2));
+  if (source.colors?.length) {
+    // Map470a50 replaces the diffuse alpha with each strip's byte. Actor
+    // fade only selects the owner pass; it does not scale these vertex bytes.
+    const rgba=source.alphaBytes?.length?source.alphaBytes.flatMap((alpha,i)=>[...source.colors.slice(i*3,i*3+3),alpha/255]):null;
+    g.setAttribute('color', new THREE.Float32BufferAttribute(rgba||source.colors, rgba?4:3));
+  }
+  g.setIndex(source.indices); g.computeBoundingSphere(); return g;
+}
+export class OriginalScene {
+  constructor(renderer, manifest,{gloveSmokeState,enemyHistory,attachSounds}={}) {
+    this.renderer = renderer; this.manifest = manifest;this.gloveSmokeState=gloveSmokeState;this.enemyHistory=enemyHistory;this.attachSounds=attachSounds;
+    this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(60, 4 / 3, 2, 40000);
+    this.referenceFov = 0; this.textures = new Map(); this.resources = new Set(); this.animations = [];
+    this.models = new Map(); this.named = new Map(); this.proxyActors = new Map(); this.disposed = false;
+    this.modelDraws = new Map();
+    this.lighting = []; this.enemyRenderers = new Map(); this.proxyColliders = new Map();
+    this.dynamicLights = new NativeDynamicLights();
+    this.environmentUVs = new NativeEnvironmentUVs(this);
+    this.objectExplosions = new NativeObjectExplosionVisuals(this);
+    applyNativeProjection(this.camera, 0, 4 / 3);
+  }
+  own(resource) { this.resources.add(resource); return resource; }
+  worldOwner(mesh,owner) {mesh.userData.nativeWorldOwner=owner;return mesh;}
+  async texture(url) {
+    if (!url) return null;
+    if (!this.textures.has(url)) this.textures.set(url, new THREE.TextureLoader().loadAsync(assetURL(url)).then(t => {
+      t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
+      this.own(t); if (this.disposed) t.dispose(); return t;
+    }).catch(error=>{throw new Error(`Could not load game image: ${url}`,{cause:error});}));
+    return this.textures.get(url);
+  }
+  async load(id, signal, { difficulty = 2, deferActivation = false, filmConfig } = {}) {
+    this.id = id;
+    this.difficulty = difficulty;
+    const info = this.manifest.scenes?.find?.(s => s.id === id);
+    this.data = await loadJSON(info?.url || `scenes/${id}.json`, signal);
+    const data = this.data;
+    //45c740 reads misc.def through451a30 for shot zero only. Later shots
+    //load map/camera/emitter assets without replacing those process settings.
+    this.props = filmConfig ? {...filmConfig} : data.config || parseProperties(data.misc || data.definitions?.misc || '');
+    this.sea={enabled:!['0','false','f'].includes(String(this.props['sea.enable']??0).toLowerCase()),active:true,height:Math.fround(Number(String(this.props['sea.point1']||'0,0,0').split(',')[1]))};
+    this.camera.far = this.props['fog.enable'] === '1' && this.props['fog.farclip'] !== '0' ? +(this.props['fog.max'] ?? 2048) : 32767;
+    const rgb = (this.props['background.color1'] || '130,217,255').split(',').map(Number);
+    this.scene.background = new THREE.Color().setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, THREE.SRGBColorSpace);
+    if (this.props['fog.enable'] === '1') {
+      const fc = (this.props['fog.color'] ?? '190,190,190').split(',').map(Number);
+      const color = new THREE.Color().setRGB(fc[0] / 255, fc[1] / 255, fc[2] / 255, THREE.SRGBColorSpace);
+      this.scene.fog = new THREE.Fog(color, Number(this.props['fog.min']??1024), Number(this.props['fog.max']??2048));
+    }
+    const configuredFov = +(this.props['cma.fov'] || 0);
+    this.referenceFov = configuredFov ? Math.max(10, Math.min(170, configuredFov)) : 0;
+    applyNativeProjection(this.camera, this.referenceFov, this.camera.aspect);
+    this.sky = await createNativeSky(this.props, this.manifest.skyTextures, path => this.texture(path));
+    this.scene.add(this.sky.object);
+    const maps = await Promise.all(data.textures.map(t => this.texture(t.url)));
+    const materials = new Map();
+    const bindings = data.textures.map(() => []);
+    const sourceTopology = new Map(data.collisions.map(part=>[part.sourceOffset,part]));
+    this.worldTextureBindings=bindings;
+    for (const part of data.meshes) {
+      const key = `${part.texture}/${part.displayPass}/${part.blendMode}/${part.doubleSided}/${Boolean(part.colors?.length)}`;
+      if (!materials.has(key)) {
+        materials.set(key, this.own(applyNativeColorModulation(new THREE.MeshBasicMaterial({
+        map: maps[part.texture] || null, vertexColors: Boolean(part.colors?.length),
+        opacity: 1,
+        alphaTest: data.textures[part.texture]?.transparent ? 0.5 : 0,
+        side: part.doubleSided ? THREE.DoubleSide : THREE.FrontSide,
+        }))));
+        bindings[part.texture]?.push(materials.get(key));
+      }
+      const mesh = new THREE.Mesh(this.own(geometry(part)), materials.get(key)); mesh.name = part.name;
+      mesh.userData.motionId = part.motionId;
+      mesh.userData.sourceOffset = part.sourceOffset;
+      this.worldOwner(mesh,{kind:part.kind,sourceIndex:part.sourceOffset,sourceOffset:part.sourceOffset,part:{displayPass:part.displayPass,displayOrder:part.displayOrder,blendMode:part.blendMode,doubleSided:part.doubleSided,rawDisplayInfo:part.rawDisplayInfo,texture:part.texture}});
+      mesh.visible = Boolean(part.flags & difficulty) && !(part.flags & 64);
+      this.dynamicLights.register(mesh,{flags:part.flags});
+      this.environmentUVs.register(mesh,part,sourceTopology.get(part.sourceOffset));
+      this.objectExplosions.register(mesh,{id:part.sourceOffset});
+      this.scene.add(mesh);
+      if (!this.named.has(part.name.toLowerCase())) this.named.set(part.name.toLowerCase(), []);
+      this.named.get(part.name.toLowerCase()).push(mesh);
+    }
+    this.authoredBillboards=await createAuthoredBillboardVisuals(this,{maps,bindings,difficulty,signal});
+    this.textureAnimations = await prepareTextureAnimations(data.textures, path => this.texture(path), bindings);
+    this.proceduralTextures = await prepareProceduralTextures(data.textures, path => this.texture(path), bindings);
+    this.missingModels = [];
+    // Bound concurrent decoding/upload to keep mobile memory pressure manageable.
+    const proxies = [...(data.proxies || [])];
+    await Promise.all(Array.from({ length: 4 }, async () => {
+      while (proxies.length) {
+        if (signal?.aborted) throw signal.reason;
+        const p = proxies.shift();
+        try {
+          const object = await this.model(`objects/${p.model}/output.bin`.toLowerCase(), signal);
+          object.mesh.position.fromArray(p.position); object.mesh.scale.setScalar(p.scale);
+          applyNativeProxyRotation(object.mesh, p.rotationRaw);
+          object.mesh.name = p.name; this.named.set(p.name.toLowerCase(), [object.mesh]);
+          object.mesh.userData.sourceOffset = p.sourceOffset;
+          this.worldOwner(object.mesh,{kind:'proxy',sourceIndex:p.sourceOffset,sourceOffset:p.sourceOffset});
+          object.mesh.visible = Boolean(p.flags & difficulty) && !(p.flags & 64);
+          const actor = { ...object, sourceOffset: p.sourceOffset, flags: p.flags, frame: 0, playing: false, reverse: false, complete: false };
+          this.proxyActors.set(p.name.toLowerCase(), actor);
+          this.proxyColliders.set(p.sourceOffset, { actor, collider: new NativeProxyCollision(object.data, p), version: -1, matrix: new THREE.Matrix4() });
+          if (p.colorsBGRA?.length) {
+            const colors = object.data.mesh.sourceIndices.flatMap(index => p.colorsBGRA.slice(index * 4, index * 4 + 3).reverse().map(c => c / 255));
+            object.mesh.geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3)); object.mesh.material.vertexColors = true;
+          }
+          this.dynamicLights.register(object.mesh,{flags:p.flags});
+          this.objectExplosions.register(object.mesh,{id:p.sourceOffset},{triangleOrder:nativeProxyExplosionOrder(object.data)});
+          this.scene.add(object.mesh);
+        } catch (error) { if (signal?.aborted) throw error; this.missingModels.push({ model: p.model, error: error.message }); }
+      }
+    }));
+    this.cutAnimations = []; this.cutActors = [];
+    for (const item of data.cutsceneObjects || []) {
+      const object = await this.model(item.model, signal, item.texture); this.scene.add(object.mesh); this.cutAnimations.push(object.animation);
+      this.worldOwner(object.mesh,{kind:'cutscene',sourceIndex:this.cutActors.length});
+      this.lightModel(object);
+      this.cutActors.push(object);
+    }
+    const enemyModels = new Map(), enemyDefinitions = new Map();
+    for (const [sourceIndex, enemy] of (data.enemies || []).entries()) {
+      if (enemy.enabledWin === false || enemy.id === 'none' || ((enemy.flags || 0) & 255) !== 0 || /\$dc$/i.test(enemy.enemyname || '')) continue;
+      try {
+        const object = await this.model(`charact/${enemy.id}/output.bin`, signal);
+        enemyModels.set(enemy.id, object.data);
+        if (!enemyDefinitions.has(enemy.id)) enemyDefinitions.set(enemy.id, await loadText(`text/charact/${enemy.id}/enemy.def`, signal));
+        object.mesh.position.fromArray(enemy.position); object.mesh.rotation.y = -(enemy.angle || 0) * Math.PI / 180;
+        object.mesh.name = enemy.enemyname; object.animation.set('stop'); this.scene.add(object.mesh);
+        this.worldOwner(object.mesh,{kind:'character',sourceIndex});
+        this.named.set(enemy.enemyname?.toLowerCase(), [object.mesh]);
+        this.enemyRenderers.set(sourceIndex, object);object.nativeLight=this.lightModel(object);
+      } catch (error) { if (signal?.aborted) throw error; this.missingModels.push({ model: enemy.id, error: error.message }); }
+    }
+    this.enemies = new NativeEnemies(data.enemies || [], { models: enemyModels, definitions: enemyDefinitions, coordinateZ: -1, difficulty,history:this.enemyHistory });
+    this.characterDistanceFade=new NativeCharacterDistanceFade({min:Number(this.props['enemies.mesh.blend.min']??1024),max:Number(this.props['enemies.mesh.blend.max']??2048),coordinateZ:-1});
+    this.renderEnemies();
+    this.bonusVisuals = await createBonusVisuals(this, data.bonuses || [], { difficulty, signal });
+    this.sounds = new NativeSoundEvents(this.manifest.audio, { difficulty });
+    //A prepared future shot must not allocate voices in the live process pool.
+    //Its constructor cues remain local until the shot is selected by activate.
+    if(!deferActivation)this.attachSounds?.(this.sounds);
+    this.sounds.setScene(data, { getPosition: (name, descriptor) => {
+      const moving = this.pushables?.records.get(descriptor.id) || this.events?.transforms.get(descriptor.id);
+      if (moving && this.pushables?.records.has(descriptor.id)) return new THREE.Vector3(...descriptor.center).applyMatrix4(moving.matrix).toArray();
+      if (moving && descriptor.local) return new THREE.Vector3(...descriptor.center).applyMatrix4(moving.matrix).toArray();
+      if (descriptor.center && !descriptor.local) return descriptor.center;
+      const mesh = this.named.get(name.slice(2))?.[0];
+      if (mesh) return new THREE.Box3().setFromObject(mesh, true).getCenter(new THREE.Vector3()).toArray();
+    } });
+    this.objectStates = new NativeObjectStates(data, { difficulty,
+      getMeshes: state => (this.named.get(state.name.toLowerCase()) || []).filter(mesh => mesh.userData.sourceOffset === state.id),
+      getBounds: state => this.objectBounds(state),
+      onApply: state => { for(const mesh of (this.named.get(state.name.toLowerCase())||[]).filter(m=>m.userData.sourceOffset===state.id)) {
+        if(state.alpha!==255&&!mesh.userData.objectMaterial){mesh.material=this.own(applyNativeColorModulation(mesh.material.clone()));mesh.userData.objectMaterial=true;const index=mesh.userData.nativeWorldOwner?.part?.texture;if(index!==undefined)this.worldTextureBindings[index]?.push(mesh.material);}
+        if(mesh.userData.objectMaterial){mesh.material.opacity=mesh.userData.nativeWorldOwner?.part?1:state.alpha/255;const transparent=state.alpha<255;if(mesh.material.transparent!==transparent){mesh.material.transparent=transparent;mesh.material.needsUpdate=true;}}
+      } },
+      onActivate: state => { const bounds=this.objectBounds(state),position=bounds?bounds.min.map((v,i)=>(v+bounds.max[i])*.5):undefined;
+        this.sounds.play(state.nativeFlags&0x80000?'engine/xpld':'engine/wybuch',this.objectStates?.tick||0,{position,near:512,far:700});
+        const actor=this.proxyActors.get(state.name.toLowerCase()),moving=this.events?.moving.get(state.name.toLowerCase());if(actor)actor.playing=false;if(moving)moving.motion.playing=false;
+        this.explosionParticles?.spawnForObject(state);
+      },
+      enableEnemiesInZone: (zone, enabled) => this.enemies.enableInZone(zone, enabled),
+    });
+    this.explosionParticles = await createExplosionParticleVisuals(this,{signal});
+    this.collisionWorld=new TriangleWorld(data.collisions,256,{objectStates:this.objectStates});
+    this.reflections=createSceneReflections(this);
+    this.events = new SceneEvents(this,{deferStart:true});
+    this.pickupPopupVisuals = await createPickupPopupVisuals(this,this.events.pickupPopups,{signal});
+    this.enemies.spawnParticle=record=>this.events.spawnNativeParticle(record);
+    this.characterParticles=new NativeCharacterParticleAttachments(this.enemies,{coordinateZ:-1,spawn:r=>this.events.ballistics.spawnEmitter(r),update:(id,r)=>{const g=this.events.ballistics.groups.get(id);if(g)Object.assign(g.record,r);},remove:(id,immediate)=>this.events.ballistics.remove(id,immediate)});
+    this.enemies.characterParticles=this.characterParticles;
+    this.electricityVisuals = await createElectricityVisuals(this,{signal});
+    this.electricHurtVisuals = await createElectricHurtVisuals(this,{signal});
+    this.enemyParticleVisuals = await createEnemyParticleVisuals(this,{signal});
+    this.waterEntryVisuals = await createWaterEntryVisuals(this,{signal});
+    this.anvilParticleVisuals = await createAnvilParticleVisuals(this,{signal});
+    this.gloveSmokeVisuals = await createGloveSmokeVisuals(this,{signal});
+    this.sparkParticleVisuals = await createSparkParticleVisuals(this,{signal});
+    this.stunParticleVisuals = await createStunParticleVisuals(this,{signal});
+    this.bossParticleVisuals = await createBossParticleVisuals(this,{signal});
+    if(this.enemies.actors.some(a=>a.specialType===4))this.shieldParticleVisuals=await createShieldParticleVisuals(this,{signal});
+    this.pickupParticleVisuals = await createWeatherVisuals(this,{signal,textures:{15:'/assets/images/particle/starb.bmp.png'}});
+    this.laserVisuals = await createLaserVisuals(this,{signal});
+    this.flameVisuals = await createFlameVisuals(this,{signal});
+    this.weatherVisuals = await createWeatherVisuals(this,{signal});
+    this.quakeVisuals = await createWeatherVisuals(this,{signal,textures:{14:'/assets/images/particle/quake.bmp.png'}});
+    this.ballisticVisuals = await createBallisticHazardVisuals(this,{signal});
+    this.teleportVisuals = await createTeleportVisuals(this,{signal});
+    this.impactSmokeVisuals = await createWeatherVisuals(this,{signal,textures:{46:'/assets/images/particle/smoke.bmp.png'}});
+    this.ambientVisuals = await createAmbientParticleVisuals(this,{signal});
+    this.teleportBVisuals = await createWeatherVisuals(this,{signal,textures:{39:'/assets/images/particle/star1.bmp.png'}});
+    this.denisSmokeVisuals = await createDenisSmokeVisuals(this,{signal});
+    this.playerParticleVisuals = await createPlayerParticleVisuals(this,{signal});
+    this.snowboardParticleVisuals = await createSnowboardParticleVisuals(this,{signal});
+    this.vehicleWaterParticleVisuals = await createVehicleWaterParticleVisuals(this,{signal});
+    this.vehicleSnowboardParticleVisuals = await createSnowboardParticleVisuals(this,{signal,classId:35});
+    this.vehicleHovercraftParticleVisuals = await createVehicleHovercraftParticleVisuals(this,{signal});
+    this.seaVisuals=await createNativeSeaVisuals(this,{signal});
+    this.characterShadows=await createNativeCharacterShadows(this,{signal});
+    this.pushables = new NativePushables(data, {
+      isCollidable: record => this.objectStates.collisionEnabled(record.id),
+      isBlocked: record => !this.collisionWorld || this.collisionWorld.pushableBlocked(record),
+      onUpdate: record => {
+        for (const mesh of this.named.get(record.name.toLowerCase()) || [])
+          if (mesh.userData.sourceOffset === record.id) mesh.position.fromArray(record.offset);
+      },
+    });
+    this.prepared=true;
+    if(!deferActivation)this.activate();
+    const spawn = data.spawn?.position || [0, 0, 0]; this.focus = new THREE.Vector3(...spawn);
+    this.camera.position.copy(this.focus).add(new THREE.Vector3(0, 250, 450));
+    this.camera.lookAt(this.focus.clone().add(new THREE.Vector3(0, 70, 0)));
+    if (data.camera) this.applyCamera(0);
+    return this;
+  }
+  /** Select an already prepared shot at the native cut boundary. Constructors
+   * have prepared local resources only: scripts/enemy dispatch, autoplay and
+   * attachment to the shared audio pool happen exactly once here. */
+  activate() {
+    if(this.disposed)throw new Error('Cannot activate an unloaded scene');
+    if(!this.prepared)throw new Error('Cannot activate a scene before loading completes');
+    if(this.activated)return this;
+    this.attachSounds?.(this.sounds);
+    if(!this.deferInitialEvents){
+      const context=createNativeDisabledPlayerContext({coordinateZ:-1}),world=this.collisionWorld;
+      this.enemies.floorAt=(position,actor)=>world.floorAt(position,{above:actor.enemyType===1?0:16})?.y;
+      Object.assign(this.enemies,nativeEnemyGeometry(world,context));
+      this.updateCollisionWorld(world);this.enemies.initialize(context);this.events.start();this.renderEnemies();
+    }
+    this.sounds.startAutoPlay(0);this.activated=true;
+    return this;
+  }
+  async model(source, signal, textureOverride) {
+    signal?.throwIfAborted();
+    const models = this.manifest.models || {};
+    const key = Object.keys(models).find(k => k.toLowerCase() === source.toLowerCase());
+    const info = models[key];
+    const url = info?.url || `models/${source}.json`;
+    if (!this.models.has(url)) this.models.set(url, loadJSON(url, signal));
+    const data = await this.models.get(url);
+    const texture = await this.texture(textureOverride || data.texture || info?.texture);
+    signal?.throwIfAborted();
+    if (this.disposed) throw new Error('Scene was unloaded while loading its model');
+    const material = this.own(applyNativeColorModulation(new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, alphaTest: data.nativeTextureMode===1?0.5:0 })));
+    const mesh = new THREE.Mesh(this.own(geometry(data.mesh)), material); mesh.frustumCulled = false;
+    const animation = new ModelAnimation(data, mesh); animation.apply(); this.animations.push(animation);
+    const draw=createNativeModelDrawViews(mesh,data).attach();this.modelDraws.set(mesh,draw);
+    return { mesh, animation, data, draw };
+  }
+  cloneModelDraw(source,target) {const draw=cloneNativeModelDrawViews(source,target);if(draw)this.modelDraws.set(target,draw);return draw;}
+  removeModelDraw(mesh) {const draw=this.modelDraws.get(mesh);if(draw){draw.dispose();this.modelDraws.delete(mesh);}}
+  lightModel(object) {
+    const light = createNativeModelLighting(object.data, object.mesh);
+    this.lighting.push({ mesh: object.mesh, light }); return light;
+  }
+  objectBounds(state) {
+    if (state.kind === 'pushable') return this.pushables?.records.get(state.id)?.bounds || state.bounds;
+    if (state.kind === 'proxy') {
+      const mesh = this.proxyActors.get(state.name.toLowerCase())?.mesh;
+      if (!mesh) return null;
+      const box = new THREE.Box3().setFromObject(mesh, true);
+      return { min: box.min.toArray(), max: box.max.toArray() };
+    }
+    if (!state.local) return state.bounds;
+    const record = this.events?.transforms.get(state.id);
+    if (!state.bounds || !record) return null;
+    const box = new THREE.Box3(new THREE.Vector3(...state.bounds.min), new THREE.Vector3(...state.bounds.max)).applyMatrix4(record.matrix);
+    return { min: box.min.toArray(), max: box.max.toArray() };
+  }
+  /** Called after script/model poses, before simulation collision queries. */
+  updateCollisionWorld(world) {
+    this.collisionWorld = world;
+    const records = new Map(this.events?.transforms || []);
+    for (const [id, record] of this.pushables?.records || []) {
+      records.set(id, { ...record, previousMatrix: record.previousMatrix.clone() });
+      record.previousMatrix.copy(record.matrix);
+    }
+    world.setMotionTransforms(records, this.difficulty);
+    this.scene.updateMatrixWorld(true);
+    for (const entry of this.proxyColliders.values()) {
+      const { actor, collider } = entry;
+      const version = actor.mesh.geometry.getAttribute('position').version;
+      const changed = version !== entry.version || !entry.matrix.equals(actor.mesh.matrixWorld);
+      if (changed) {
+        collider.update(actor.animation.motion ? actor.animation.vertices : actor.data.mesh.sourcePositions, actor.mesh.matrixWorld);
+        entry.version = version; entry.matrix.copy(actor.mesh.matrixWorld);
+      }
+      if (changed || !world.dynamicParts.has(collider.part.sourceOffset)) world.updateDynamicPart(collider.part);
+    }
+    return world;
+  }
+  stepCharacterFade(view) {
+    for(const actor of this.enemies?.actors||[])this.characterDistanceFade.step(`enemy:${actor.index}`,actor.position,view);
+    this.bossVisuals?.stepCharacterFade(view);
+  }
+  renderEnemies() {
+    for (const actor of this.enemies?.actors || []) {
+      const object = this.enemyRenderers.get(actor.sourceIndex); if (!object) continue;
+      const alpha=this.characterDistanceFade.alpha(`enemy:${actor.index}`,actor.alpha);
+      object.mesh.visible = alpha>0 && Boolean(actor.flags & 1) && !(actor.flags & 32) && actor.scale > 0;
+      object.mesh.position.set(actor.position.x, actor.position.y, actor.position.z);
+      object.mesh.rotation.set(-(actor.pitchIndex||0)*Math.PI/4096,actor.rotationY,(actor.rollIndex||0)*Math.PI/4096,'ZYX'); object.mesh.scale.setScalar(actor.scale);
+      object.mesh.material.opacity = alpha / 255;
+      if(object.nativeLight){const color=actor.color??0xffffffff;object.nativeLight.baseColor.splice(0,3,(color>>>16)&255,(color>>>8)&255,color&255);}
+      const transparent = alpha < 255;
+      if (object.mesh.material.transparent !== transparent) { object.mesh.material.transparent = transparent; object.mesh.material.needsUpdate = true; }
+      const v = actor.visualState;
+      if (v?.source && v?.target) object.animation.blend(v.source, v.sourceFrame, v.target, v.targetFrame, v.blend);
+    }
+  }
+  applyCamera(frame) {
+    const matrices = this.data.camera?.tracks?.[0]?.worldMatrices;
+    if (matrices?.length) {
+      const f = Math.max(0, Math.min(matrices.length - 1, frame));
+      const matrix = new THREE.Matrix4().fromArray(matrices[Math.floor(f)]);
+      matrix.decompose(this.camera.position, this.camera.quaternion, this.camera.scale);
+      if (Math.floor(f) + 1 < matrices.length) {
+        const pos = new THREE.Vector3(), quat = new THREE.Quaternion(), scale = new THREE.Vector3();
+        new THREE.Matrix4().fromArray(matrices[Math.floor(f) + 1]).decompose(pos, quat, scale);
+        this.camera.position.lerp(pos, f % 1); this.camera.quaternion.slerp(quat, f % 1);
+      }
+      return true;
+    }
+    const frames = this.data.camera?.frames || this.data.camera;
+    if (!Array.isArray(frames) || !frames.length) return false;
+    const f = frames[Math.min(frames.length - 1, Math.max(0, Math.floor(frame)))];
+    if (f.position && f.target) { this.camera.position.fromArray(f.position); this.camera.lookAt(...f.target); return true; }
+    return false;
+  }
+  aspect(aspect) { applyNativeProjection(this.camera, this.referenceFov, aspect); this.sky?.aspect?.(aspect); }
+  async soundURLs() {
+    const models = await Promise.all(this.models.values());
+    const samples = new Set([...models.flatMap(m => m.soundEvents || []).map(c => c.sample), ...[...this.sounds.objects.values()].map(s => s.sample), ...[...this.sounds.active.values()].map(s => s.sample)]);
+    return [...samples].map(sample => this.sounds.assets.get(sample.toLowerCase())?.url).filter(Boolean);
+  }
+  render() {
+    this.sky?.updateFog(this.scene.fog);
+    this.events.particleScheduler.syncRenderSlots();
+    this.bossVisuals?.updateProjectiles(this.projectiles?.items.values()||[]);
+    for (const { mesh, light } of this.lighting) if (mesh.visible) light.update(this.camera);
+    this.dynamicLights.update([...nativeElectricityLights(this.events?.electricity.beams.values()||[]),...(this.bossVisuals?.lights||[]),...(this.events.shieldParticles?.lights||[]),...(this.events?.environment?.lights||[]),...(this.events?.flames?.lights||[]),...(this.events?.quake?.lights||[]),...(this.events?.ballistics?.lights||[]),...(this.events?.teleport?.lights||[]),...(this.events?.teleportB?.lights||[]),...(this.events?.pickupParticles?.lights||[]),...(this.events?.enemyParticles?.lights||[]),...(this.events?.gloveSmoke?.lights||[])]);
+    this.explosionParticles?.update();
+    const electricity=this.events.electricity;
+    this.electricityVisuals?.update(electricity.beams.values(),electricity.visualJitterY,electricity.visualJitterWidth);
+    this.electricHurtVisuals?.update(this.events?.electricHurt);
+    this.enemyParticleVisuals?.update(this.events?.enemyParticles);
+    this.waterEntryVisuals?.update(this.events?.waterEntry);
+    this.anvilParticleVisuals?.update(this.events?.anvilParticles);
+    this.gloveSmokeVisuals?.update(this.events?.gloveSmoke);
+    this.sparkParticleVisuals?.update(this.events?.sparkParticles);
+    this.stunParticleVisuals?.update(this.events?.stunParticles);
+    this.bossParticleVisuals?.update(this.events?.bossParticles);
+    this.shieldParticleVisuals?.update(this.events?.shieldParticles);
+    this.pickupParticleVisuals?.update(this.events?.pickupParticles);
+    this.laserVisuals?.update(this.events?.lasers.beams.values()||[]);
+    this.flameVisuals?.update(this.events?.flames);
+    this.weatherVisuals?.update(this.events?.weather);
+    this.quakeVisuals?.update(this.events?.quake);
+    this.ballisticVisuals?.update(this.events?.ballistics);
+    this.teleportVisuals?.update(this.events?.teleport);
+    this.impactSmokeVisuals?.update(this.events?.impactSmoke);
+    this.ambientVisuals?.update(this.events?.ambient);
+    this.teleportBVisuals?.update(this.events?.teleportB);
+    this.denisSmokeVisuals?.update(this.events?.denisSmoke);
+    this.playerParticleVisuals?.update(this.events?.playerParticles);
+    this.snowboardParticleVisuals?.update(this.events?.snowboardParticles);
+    this.vehicleWaterParticleVisuals?.update(this.events?.vehicleWaterParticles);
+    this.vehicleSnowboardParticleVisuals?.update(this.events?.vehicleSnowboardParticles);
+    this.vehicleHovercraftParticleVisuals?.update(this.events?.vehicleHovercraftParticles);
+    this.characterShadows?.update();
+    this.authoredBillboards?.update();
+    this.pickupPopupVisuals?.update();
+    this.environmentUVs.update();
+    this.objectExplosions.beforeRender(this.objectStates?.tick||0);
+    for(const [mesh,draw]of this.modelDraws){
+      if(mesh.userData.nativeWorldOwner||mesh.userData.nativeParticleOrder)mesh.material.transparent=true;
+      draw.update();
+    }
+    prepareNativeWorldRendering(this);
+    this.pickupPopupVisuals?.prepareRender();
+    this.reflections?.update();
+    prepareNativeFogMaterials(this.scene);
+    prepareNativeAdditiveMaterials(this.scene);
+    try{renderNativeScenePasses(this.renderer,this.scene,this.camera);}finally{this.objectExplosions.afterRender();}
+  }
+  dispose() {
+    this.sounds?.dispose();
+    this.reflections?.dispose();
+    this.playerHurtVisuals?.dispose();
+    this.playerAccessoryVisuals?.dispose();
+    this.pickupPopupVisuals?.dispose();
+    this.characterShadows?.dispose();
+    this.authoredBillboards?.dispose();
+    this.seaVisuals?.dispose();
+    this.dynamicLights.dispose();
+    this.environmentUVs.dispose();
+    this.objectExplosions.dispose();
+    this.explosionParticles?.dispose();
+    this.laserVisuals?.dispose();
+    this.flameVisuals?.dispose();
+    this.weatherVisuals?.dispose();
+    this.quakeVisuals?.dispose();
+    this.ballisticVisuals?.dispose();
+    this.teleportVisuals?.dispose();
+    this.impactSmokeVisuals?.dispose();
+    this.ambientVisuals?.dispose();
+    this.teleportBVisuals?.dispose();
+    this.denisSmokeVisuals?.dispose();
+    this.playerParticleVisuals?.dispose();
+    this.snowboardParticleVisuals?.dispose();
+    this.vehicleWaterParticleVisuals?.dispose();
+    this.vehicleSnowboardParticleVisuals?.dispose();
+    this.vehicleHovercraftParticleVisuals?.dispose();
+    this.playerIdleVisuals?.dispose();
+    this.deathAngelVisuals?.dispose();
+    this.vehicleVisuals?.dispose();
+    this.bossVisuals?.dispose();
+    this.electricityVisuals?.dispose();
+    this.electricHurtVisuals?.dispose();
+    this.enemyParticleVisuals?.dispose();
+    this.waterEntryVisuals?.dispose();
+    this.anvilParticleVisuals?.dispose();
+    this.gloveSmokeVisuals?.dispose();
+    this.sparkParticleVisuals?.dispose();
+    this.stunParticleVisuals?.dispose();
+    this.bossParticleVisuals?.dispose();
+    this.shieldParticleVisuals?.dispose();
+    this.pickupParticleVisuals?.dispose();
+    this.sky?.dispose();
+    this.proceduralTextures?.dispose();
+    this.shadows?.dispose();
+    for(const draw of this.modelDraws.values())draw.dispose();this.modelDraws.clear();
+    for (const { light } of this.lighting) light.dispose();
+    this.lighting.length = 0; this.enemyRenderers.clear(); this.proxyColliders.clear(); this.collisionWorld = null;
+    this.disposed = true; for (const resource of this.resources) resource.dispose();
+    this.resources.clear(); this.scene.clear(); this.models.clear(); this.textures.clear(); this.animations.length = 0; this.named.clear(); this.proxyActors.clear();
+  }
+}

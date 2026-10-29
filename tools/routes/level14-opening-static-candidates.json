@@ -1,0 +1,143 @@
+{
+  "scene": "level.14",
+  "scope": "Untested frozen-Cc static opening candidates only. No runtime, earned save, AI/player model, continuous body clearance or validated jump timing. Stop after each section and verify exact support.",
+  "source": {
+    "path": ".local/reference/validated-CcNev4b6-site/assets/scenes/level.14.json",
+    "bytes": 2984805,
+    "sha256": "8c0a1ee1e2f376bed8d9a8efebbae835e2a536031627641a11c99ce84a0118b7"
+  },
+  "driverContract": {
+    "stopOnDamage": true,
+    "minimumY": -90,
+    "maxObservationGapTicks": 32,
+    "forwardCone": 3072
+  },
+  "reviewExpectations": {
+    "opening-stage": {
+      "startBoundaryRequired": true,
+      "targetXZ": [
+        2580,
+        -3650
+      ],
+      "staticFloorY": -0.6980361468030772,
+      "groundObject": 142878,
+      "notYetValidated": "Fresh exact-build detached checks and ordinary observed landing required; source point support is not traversal.",
+      "expectedStartXYZ": [
+        2563.36865234375,
+        -0.6421825885772705,
+        -3613.657958984375
+      ]
+    },
+    "opening-first-pier-jump": {
+      "startBoundaryRequired": true,
+      "targetXZ": [
+        2585,
+        -3865
+      ],
+      "staticFloorY": 42.5474853515625,
+      "groundObject": 95854,
+      "notYetValidated": "Fresh exact-build detached checks and ordinary observed landing required; source point support is not traversal.",
+      "expectedStartXZ": [
+        2580,
+        -3650
+      ]
+    },
+    "opening-second-dock-jump": {
+      "startBoundaryRequired": true,
+      "targetXZ": [
+        2592,
+        -4100
+      ],
+      "staticFloorY": -7.516724109649658,
+      "groundObject": 106744,
+      "notYetValidated": "Fresh exact-build detached checks and ordinary observed landing required; source point support is not traversal.",
+      "expectedStartXZ": [
+        2585,
+        -3865
+      ]
+    }
+  },
+  "sections": {
+    "opening-stage": [
+      {
+        "kind": "walk",
+        "target": [
+          2580,
+          -3650
+        ],
+        "radius": 10,
+        "maxTicks": 450,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "opening-first-pier-jump": [
+      {
+        "kind": "face",
+        "target": [
+          2585,
+          -3865
+        ],
+        "tolerance": 350,
+        "maxTicks": 250
+      },
+      {
+        "kind": "wait",
+        "ticks": 12
+      },
+      {
+        "kind": "walk",
+        "target": [
+          2585,
+          -3865
+        ],
+        "radius": 12,
+        "maxTicks": 650,
+        "land": true,
+        "jump": true,
+        "jumpTicks": 75
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ],
+    "opening-second-dock-jump": [
+      {
+        "kind": "face",
+        "target": [
+          2592,
+          -4100
+        ],
+        "tolerance": 350,
+        "maxTicks": 250
+      },
+      {
+        "kind": "wait",
+        "ticks": 12
+      },
+      {
+        "kind": "walk",
+        "target": [
+          2592,
+          -4100
+        ],
+        "radius": 12,
+        "maxTicks": 650,
+        "land": true,
+        "jump": true,
+        "jumpTicks": 75
+      },
+      {
+        "kind": "wait",
+        "ticks": 32,
+        "pauseAfter": true
+      }
+    ]
+  }
+}

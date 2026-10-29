@@ -1,0 +1,4 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004c5320 Unwind@004c5320
+004c5320	8d4de8	LEA ECX,[EBP + -0x18]
+004c5323	e97bd3f3ff	JMP 0x004026a3

@@ -1,0 +1,180 @@
+{
+  "proposal": "PD006",
+  "scope": "Shared particle-owned dynamic-light lifecycle and render admission; original stale freed/reused light defect intentionally corrected.",
+  "product": [
+    {
+      "path": "src/game/light-pool.js",
+      "sha256": "814a1270cc2fdf59121fb797206132e85729e024f97c1ed71969cb25b31ecf97",
+      "bytes": 2321
+    },
+    {
+      "path": "src/game/particle-scheduler.js",
+      "sha256": "f722890d5501808635c5068a1e8f4dda4ff4fb793184a8b38e22cc6484fbc36b",
+      "bytes": 6869
+    },
+    {
+      "path": "src/game/enemy-particles.js",
+      "sha256": "8698655a51169e181e3d4e9fd5306a11a066b1edbebc57e7415ac772a1ebfd9d",
+      "bytes": 5105
+    },
+    {
+      "path": "src/game/pickup-particles.js",
+      "sha256": "362ebea7eca8b544496e1454e9fd47cc5dba683ea4e1193736d88b5fdafb407f",
+      "bytes": 2705
+    },
+    {
+      "path": "src/game/shield-particles.js",
+      "sha256": "7a88a8466d4fc64b3bd105fc4f2a09660e073c015277ad9b02fd862cbaf9ff1c",
+      "bytes": 1751
+    },
+    {
+      "path": "src/game/glove-smoke-particles.js",
+      "sha256": "b4b0c610d5f13ab34b5d80aa90f00c4a6e008fafe23c59bec52c2a5623d54048",
+      "bytes": 6369
+    },
+    {
+      "path": "src/game/teleport-particles.js",
+      "sha256": "dbce9811e043029ce8b0780d9c4382e8c9474514cfa56612586a880c5577a169",
+      "bytes": 3296
+    },
+    {
+      "path": "src/game/quake-particles.js",
+      "sha256": "e3cb9efebc7c6af13f292b29e48c7f4124b83352b79aac91ba956f816414e22d",
+      "bytes": 4121
+    },
+    {
+      "path": "src/game/teleport-b-particles.js",
+      "sha256": "853ca69ee4467a98c207bd424ee7676f5112a1d2191fa42bd51766fd9882244a",
+      "bytes": 4366
+    },
+    {
+      "path": "src/game/flame-hazards.js",
+      "sha256": "93ad51704043e33d1cbd447d0edad69559cb10e9ce849adf23d185762869d354",
+      "bytes": 7297
+    },
+    {
+      "path": "src/game/ballistic-hazards.js",
+      "sha256": "e085abc583f4d6173bef1a095694de053eed80cfe26bf7bb68dd3331c69b4f7f",
+      "bytes": 10870
+    },
+    {
+      "path": "src/game/environment-effects.js",
+      "sha256": "8915fca6d1b72464a0d6d635130c733b510c870cafa06476c3994ce065f23626",
+      "bytes": 2355
+    },
+    {
+      "path": "src/game/electricity.js",
+      "sha256": "8c936bac5f6b53ce34699f5aafe5424934f8c8acd59c68b7405a49d7e4256e9a",
+      "bytes": 6968
+    },
+    {
+      "path": "src/scene-events.js",
+      "sha256": "914a5ed083c41f1d39f1e54554475e2470a462f1d7638491b4b5445fad81cd18",
+      "bytes": 34497
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "e9dd181bcec4c3cc371c4b7b5a494fa7ac7272e07820cc379d211bd4bdcd3b1e",
+      "bytes": 34142
+    },
+    {
+      "path": "src/dynamic-lights.js",
+      "sha256": "a634da3b61eefcd05b70998d42b67f61feadb61b874f50b647e83dd04ce7ef50",
+      "bytes": 6107
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/light-pool.test.js",
+      "sha256": "ac5ba2f2f7d588910698b14d5d0215c2ad6e583f5f21ced80ccb3c3dd5c4e935",
+      "bytes": 8872
+    },
+    {
+      "path": "tests/glove-smoke.test.js",
+      "sha256": "379fe6910ff249770e871ca803deb4612a2410be401ca0724fbcc927a88cfa74",
+      "bytes": 8172
+    },
+    {
+      "path": "tests/quake-particles.test.js",
+      "sha256": "c0a0a25ebba7511b1aefcdd0da0bf7068301accdb20c35a5aa8df0670aa5b663",
+      "bytes": 3356
+    }
+  ],
+  "tools": [
+    {
+      "path": "tools/native/review_dynamic_light_pool.py",
+      "sha256": "0b9351e3f6f6aecadf3d3a198f915d72e4a954358d11ff6f2a9e3a155d60c581",
+      "bytes": 6288
+    },
+    {
+      "path": "tools/native/emulate_light_visibility.py",
+      "sha256": "eb1806fca761bfb8521e413e62d839480cc78bd3aea4bcbf152721869688109c",
+      "bytes": 2598
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/native/full-game-dynamic-light-pool-review-20261026.json",
+      "sha256": "5f5896810af2049dfcf957c22ad603faf8e5e4f09209399b2e40686b7d64464d",
+      "bytes": 39821
+    },
+    {
+      "path": "evidence/native/full-game-dynamic-light-pool-20261026.json",
+      "sha256": "dffecef8de8be08cb571d99f301a2be63fee51cd896dbc4877766e2ea22c1f55",
+      "bytes": 8477
+    },
+    {
+      "path": "evidence/native/light-visibility-emulated-20261026.json",
+      "sha256": "da880f52c6dfbcc6495b7c240d1503ba9de3f6e98437810c7aa4e642802d2605",
+      "bytes": 18035136
+    },
+    {
+      "path": "evidence/native/PD006-focused-first-20261026.log",
+      "sha256": "cb42aca172c950acbbb419874b828f38285dec3ad881e6cb6c4bfec76c389c2f",
+      "bytes": 14148
+    },
+    {
+      "path": "evidence/native/PD006-focused-correction-20261026.log",
+      "sha256": "1b89e99474c221d0e31f7f0cab29739423b81c202d7cf664b7954076e5f813da",
+      "bytes": 2346
+    }
+  ],
+  "documentation": {
+    "path": "docs/native-light-pool.md",
+    "sha256": "c992669668788022d55ce4a2b03dad7d2f7dbb2721e23e6882c385026173d64f",
+    "bytes": 4220
+  },
+  "validation": {
+    "original_sphere_cases": 16186,
+    "original_sphere_matches": 16186,
+    "new_focused_checks": 10,
+    "affected_existing_checks": 150,
+    "first_run": {
+      "passed": 148,
+      "failed": 2,
+      "failures": [
+        "Glove fixture expected no newly introduced lightHandles field",
+        "Quake mock lacked newly introduced allocateLight method"
+      ]
+    },
+    "corrective_run": {
+      "passed": 25,
+      "failed": 0,
+      "scope": "11 glove +4 quake +10 new light-pool tests; unaffected passing tests not rerun"
+    },
+    "scene_import": true
+  },
+  "limitations": [
+    "No browser/GPU/Wine or campaign run for PD006",
+    "No whole-game equivalence claim",
+    "Dormant actor Link-light lifecycle not integrated; no nonzero setting in45 shipped enemy definitions",
+    "Class11 distinct kernel pending, zero authored records does not establish dynamic unreachability",
+    "Legacy diagnostic snapshots without pool ledger set legacyOrder=true; historical order unrecoverable",
+    "Responsive sphere-plane adaptation differs from native4:3 framing"
+  ],
+  "notes": [
+    "src/dynamic-lights.js keeps root PD001 arithmetic; PD006 adds sphere visibility and update admission options only",
+    "src/scene.js also contains independently authored PD004/005 texture loader; full-file hash records combined current source",
+    "Root owns post-decompilation change register and release build"
+  ]
+}

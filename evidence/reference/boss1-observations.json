@@ -1,0 +1,85 @@
+{
+  "scope": "Bounded native first-boss/anvil evidence with original executable/assets and a synthetic clone-only campaign save. One vulnerability/punch captured; no complete boss/campaign parity claim.",
+  "fixture": {
+    "scene": "boss.01",
+    "index": 6,
+    "difficulty": 2,
+    "lives": 3,
+    "currentSave": "boss1-fixture-current.sav"
+  },
+  "runtime": {
+    "wineDesktop": [
+      640,
+      480
+    ],
+    "hostPosition": [
+      400,
+      100
+    ],
+    "presentationCapFPS": 30,
+    "nativeMemoryAccess": "read-only",
+    "processUntraced": true,
+    "input": "XTest arrow/control keyboard holds, logged; closed-loop target steering is an external test driver"
+  },
+  "firstVulnerability": {
+    "firstObservedTick": 1749,
+    "bossState": 65,
+    "anvilHitLock": 1,
+    "bossMotion": 0,
+    "anvilFade": 799,
+    "anvilFadeStart": 750,
+    "anvilVelocity": -2.25,
+    "anvilPush": 2.049999952316284,
+    "health": 60
+  },
+  "firstPunch": {
+    "firstObservedTick": 1815,
+    "hits": 1,
+    "requiredHits": 3,
+    "bossState": 65,
+    "bossMotion": 3,
+    "health": 60
+  },
+  "returnToWalk": {
+    "firstObservedTick": 2186,
+    "bossState": 1,
+    "anvilHitLock": 0,
+    "health": 40
+  },
+  "additionalEvidence": [
+    "Normal requires3hits",
+    "Anvil starts150wait,2downwardvelocity and.25acceleration pernative tick",
+    "Anvil direct player hit takes25health; boss contact takes20",
+    "Synthetic fixture exhausted3lives; native deletedcurrent.sav and disabledContinue",
+    "Death/retry resets boss hit count; full native-world archive fidelity is separately scoped"
+  ],
+  "samplingLimits": "Last sampled state per observed game tick; 30FPS presentation batches multiple8ms logic ticks. Enemy array read in one pread; timer/player/shared fields are separate reads. First-observed event ticks are not claimed as exact single-tick boundaries.",
+  "files": [
+    {
+      "path": "boss1-idle.json",
+      "sha256": "0870b372e7a3c54371ff8b012b138ed84388d2e9f06f2c345f07411ab15e4bbe"
+    },
+    {
+      "path": "boss1-anvil-approach.json",
+      "sha256": "2c931e68381e34a47b19e40d63296b42e8f9108098e20d3c97c1e400b42c36e9"
+    },
+    {
+      "path": "boss1-targeted-anvil.json",
+      "sha256": "891f6a1ac36280a3864119d42de2f5e76f2982f588c99fe3b471e2d13be38313"
+    },
+    {
+      "path": "boss1-lure-anvil.json",
+      "sha256": "4e410cb71f7b611c9eb46937090dd99171e9d6e72d9539019b1d6629fa4249a7"
+    },
+    {
+      "path": "boss1-lure-input.json",
+      "sha256": "2c767a2967cd2d6e20fa165688368b45dc04eadcd405711d144524a1502e6c12"
+    }
+  ],
+  "cleanup": {
+    "record": "boss1-runtime-cleanup.json",
+    "cloneCurrentRestored": true,
+    "ownedWineProcessesRemaining": 0,
+    "originalTrackedFilesUnchanged": 21
+  }
+}

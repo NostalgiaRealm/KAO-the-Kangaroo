@@ -1,0 +1,30 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 004028f1
+
+void thunk_FUN_0041b6e0(void)
+
+{
+  int iVar1;
+  
+  iVar1 = DAT_0052366c;
+  if (DAT_0052366c != 0) {
+    thunk_FUN_004182d0();
+    thunk_FUN_0049a740(iVar1,0x5e,s_c__tate_tatuator_denis_ainc_safe_004cd338);
+    DAT_0052366c = 0;
+  }
+  iVar1 = DAT_00523668;
+  if (DAT_00523668 != 0) {
+    thunk_FUN_004182d0();
+    thunk_FUN_0049a740(iVar1,0x5e,s_c__tate_tatuator_denis_ainc_safe_004cd338);
+    DAT_00523668 = 0;
+  }
+  iVar1 = DAT_00523664;
+  if (DAT_00523664 != 0) {
+    thunk_FUN_004182d0();
+    thunk_FUN_0049a740(iVar1,0x5e,s_c__tate_tatuator_denis_ainc_safe_004cd338);
+    DAT_00523664 = 0;
+  }
+  return;
+}
+
+

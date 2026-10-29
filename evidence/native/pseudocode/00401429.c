@@ -1,0 +1,22 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 00401429
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 thunk_FUN_00467480(float *param_1)
+
+{
+  float fVar1;
+  
+  fVar1 = SQRT(param_1[2] * param_1[2] + param_1[1] * param_1[1] + *param_1 * *param_1);
+  if (_DAT_004c7084 < fVar1) {
+    fVar1 = _DAT_004c707c / fVar1;
+    *param_1 = fVar1 * *param_1;
+    param_1[1] = fVar1 * param_1[1];
+    param_1[2] = fVar1 * param_1[2];
+    return 1;
+  }
+  return 0;
+}
+
+

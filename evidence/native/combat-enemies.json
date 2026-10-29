@@ -1,0 +1,216 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "sources": {
+    "attackWindows": "0x465cb0",
+    "meleeQuery": "0x40cca0",
+    "actorBoundsTest": "0x407b50",
+    "worldBoundsTest": "0x465970",
+    "gloveTargetEligibility": "0x40f010",
+    "gloveFlight": "0x466300",
+    "gloveDefeat": "0x40f150",
+    "enemyLoad": "0x40d160",
+    "enemyReset": "0x40e5f0",
+    "enemyTick": "0x40c800",
+    "ordinaryState": "0x40b420",
+    "patrol": "0x4099c0",
+    "chase": "0x409dc0",
+    "hiddenRespawn": "0x40b1f0",
+    "zoneEnable": "0x40f180",
+    "visibilityRays": "0x408000",
+    "pathTangents": "0x4a3260",
+    "pathSample": "0x4a33c0",
+    "pathAdvance": "0x4a3520",
+    "modelBoundsLoad": "0x40fb60",
+    "modelBoundsRead": "0x4161c0",
+    "gloveRender": "0x46bfc0",
+    "playerScript": "0x43e8a0..0x43ea30",
+    "surfaceHazards": "0x45f4b0",
+    "recentObjectHazards": "0x4603e0"
+  },
+  "enemyRecord": {
+    "base": "0x513c40",
+    "count": "0x513c30",
+    "stride": 736,
+    "fields": {
+      "position": "0x08",
+      "yawIndex8192": "0x18",
+      "scale": "0x20",
+      "yawDegrees": "0x24",
+      "motion": "0x30",
+      "frame": "0x34",
+      "sourceMotion": "0x3c",
+      "sourceFrame": "0x40",
+      "blendFrames": "0x4c",
+      "blendProgress": "0x50",
+      "health": "0x54",
+      "cooldown": "0x58",
+      "contactCooldown": "0x5c",
+      "state": "0x60",
+      "center": "0x64",
+      "range": "0x70",
+      "speed": "0x74",
+      "pathIndex": "0x7c",
+      "pathFraction": "0x80",
+      "attackPower": "0x118",
+      "enemyType": "0x124",
+      "clock": "0x128",
+      "flags": "0x140",
+      "alpha": "0x144",
+      "destroyable": "0x1e8",
+      "boss": "0x210",
+      "slot": "0x228",
+      "sourceSlot": "0x22c",
+      "noRespawn": "0x2ac"
+    }
+  },
+  "melee": {
+    "attack1": {
+      "motion": "fire1m",
+      "frame": 1
+    },
+    "attack2": {
+      "motion": "fire2m",
+      "frame": 10
+    },
+    "sampleHeights": [
+      64,
+      100
+    ],
+    "reach": 80,
+    "closeReach": 12,
+    "headingRangeDegreesExclusive": [
+      -260,
+      -110
+    ],
+    "selection": "first qualifying record",
+    "ordinaryFilters": "state<=4, EnemyType!=1, flags&1, Destroyable!=0; Boss handlers dispatch separately",
+    "effect": "state5, particles4 and7; ordinary HP is not decremented"
+  },
+  "glove": {
+    "motion": "fire3m",
+    "frame": 15,
+    "originConfig": [
+      0,
+      60,
+      -15
+    ],
+    "headingOffset": 16384,
+    "filters": "state not6/255, runtime flags1 and2 set, Destroyable nonzero",
+    "target": "unrotated raw animated bounds midpoint+position+Y50",
+    "sectorAngleUnitsInclusive": 8192,
+    "selection": "closest3D, no maximum distance",
+    "duration": "max(5,trunc(quadraticArcLength*0.05)*4)",
+    "curve": "origin+forward*(2t-t*t)+perpendicular*t*t; target vector refreshed each tick",
+    "collisionRadius": 5,
+    "effect": "state6 and noRespawn=1",
+    "render": "unscaled motion0, age/4 frames, curve tangent X thenY rotation,8unit quantization"
+  },
+  "ordinaryEnemy": {
+    "initialPosition": "path[0]; placement Center is chase range centre",
+    "initialHealth": 100,
+    "initialFlags": 3,
+    "excludedDifficultyFlags": 0,
+    "runtimeFlags": {
+      "visible": 1,
+      "update": 2,
+      "zoneSuppressed": 32
+    },
+    "shrinkPerTick": 0.05,
+    "cooldownDecrementPerTick": 2,
+    "respawnCooldown": {
+      "easy": 3750,
+      "normal": 2812,
+      "hard": 1875,
+      "nightmare": 1875
+    },
+    "growPerTickBelowCooldown100": 0.01,
+    "alphaStep": 8,
+    "contactReach": -16,
+    "contactGlobalGateTicks": 260,
+    "contactLocalGate": 50,
+    "frozenContactLocalGate": 200,
+    "pathStep": 0.0025,
+    "pathTangents": "0.5*(next-previous), cyclic",
+    "pathAdvanceDistance": "sqrt(3*speed^2)",
+    "patrolMove": "speed*0.5 along degrees heading; turning may reduce speed",
+    "animationPeriodTicks": 4,
+    "enemyRandom": "product=imul(state,0xbb40e64e); result=trunc((product>>>16)*range/65536); state=product+result+7",
+    "resetRandomSeed": "0x8c016377",
+    "initialClockRandomRange": 1000,
+    "clockPeriod": 1024,
+    "sourceProbabilityMultiplier": 1.5,
+    "attackCooldownMultiplier": 0.25,
+    "culling": "only when fog.enable; XZ distance<=fog.max*1.3",
+    "defaultFogMax": 2048,
+    "floorQuery": "ordinary originY+16,flags0x61; butterfly originY,flags0x61"
+  },
+  "implementation": [
+    "src/game/combat.js",
+    "src/game/enemies.js",
+    "src/game/player-effects.js",
+    "src/game/bosses.js"
+  ],
+  "verification": "Unit tests plus evidence/native/enemy-comparison.json:128 captured samples over492 ticks for16 first-level actors. Discrete state/frame/cooldown/flags and RNG agree after explicitly counted asynchronous-read alignment; XZ residual up to0.99955 units and yaw3.063degrees remains unresolved and exceeds the requested0.1-unit positional target. No native combat, boss, chase, geometry or Y comparison.",
+  "remaining": [
+    "native combat/boss/chase replay",
+    "sub0.1unit enemy trajectory residual",
+    "boss3/boss4/boss5 phase handlers",
+    "exact collision adapters",
+    "full particle/sound/light dispatch",
+    "native reset initialization phase comparison",
+    "glove zero-axis singular native x87 edge case"
+  ],
+  "bossControllers": {
+    "implementedTypes": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "modules": [
+      "src/game/bosses.js",
+      "src/game/boss-flying.js",
+      "src/game/boss-shield.js",
+      "src/game/boss-final.js"
+    ],
+    "functions": [
+      "0x41c010",
+      "0x41c1b0",
+      "0x41c330",
+      "0x41c4e0",
+      "0x41cb10",
+      "0x41cf40",
+      "0x41d240",
+      "0x41d3d0",
+      "0x41d470",
+      "0x41da80",
+      "0x41de70",
+      "0x41e400",
+      "0x41ea20",
+      "0x41efe0",
+      "0x41f1f0",
+      "0x41f6c0",
+      "0x4200c0",
+      "0x420200",
+      "0x4202d0",
+      "0x4203c0",
+      "0x420500",
+      "0x4205e0",
+      "0x4207e0",
+      "0x420cb0",
+      "0x420df0",
+      "0x4212b0",
+      "0x421900",
+      "0x4a3ed0"
+    ],
+    "validation": "source-derived phase tests and original asset loading; native fight replay pending",
+    "pending": [
+      "posed particle emitter triangle anchors",
+      "class10/class50 particle engine adapters and visual effects",
+      "native boss comparison",
+      "normal campaign traversal"
+    ]
+  }
+}

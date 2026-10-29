@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "Independent read-only prospective helper review: no material blocker for the declared bounded body-publication investigation.",
+  "design": {
+    "path": "evidence/native/player-body-publication-probe-design-20261026.json",
+    "sha256": "139b7b64a88eb9d02262a33248f6fe2c01a29181fb393e4207afff91c3f54b4c"
+  },
+  "inputs": {
+    "evidence/native/player-body-publication-probe-design-20261026.json": "139b7b64a88eb9d02262a33248f6fe2c01a29181fb393e4207afff91c3f54b4c",
+    "tools/native/replay_player_body_publication.mjs": "5f1ac7e8f912def5c4606344cca1c7710202183d4ffa9371e0ee342d3fa8858e",
+    "tools/native/probe_player_body_publication.py": "cf9abaf6e6a9d83d08b7e5988033404ea460a2739a3b8f4061ea845707fc9e4a",
+    "tools/native/emulate_death_angel.py": "e3b482658e2845db423890f9a9a412b05683e88f19a1cc562160cb14c3bcb7d2",
+    "tools/native/emulate_particle_scheduler.py": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a",
+    "src/game/player.js": "8ff101411e6ad6e556b9dd3f06a31623b22975f90521a0e900bcb38353012cca",
+    "src/game/death-angel.js": "e93b8cc344c1461fa0912dd0e17858f4f12d71428a5429718f5d6e72466d0731",
+    "src/game/player-effects.js": "a33f9d5fe03b79a4434045cb3a22331b5bda53eefd853f96a9a8bd1a4f5a0d1a",
+    "src/game/pickups.js": "9d0f900f95703df99fa5c19add50bf59f550cc5d91f5db717b6dfb0dfa0128a5",
+    "src/game/collision.js": "75e3c826122d6575bd40ae56104fa96d04eaa3b8c1fe35881f1b08e1f975c0b5",
+    "src/main.js": "f60e9f0f541d7fb66df15c51a40aedfcee386487d53aebff749a7383f8848fa3",
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "public/assets/models/charact/denis.win/output.bin.json": "e82e68e34c582143cca33ddcc4e86393e4ba1e3e3da3f66714499b60929e84de",
+    "public/assets/models/charact/angel/output.bin.json": "28dba37c47bc9735b0c55b91eb8b24b47bc6f2e000881231a580d3d72b7f9c00",
+    "public/assets/text/charact/denis.win/anim3.def": "5449d3a06969183946308cf0181ac7911735486671266d12f1a4071d56fd5476",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004695f0.asm": "19ee9fb0f07d63aec6fc338dea719cab2330eb1c97553e4766ca5910a6dcd0ab",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004695f0.c": "66b18487fffcd8f7977b6a08b23c39a79541bb510b328e8fa05615ee6a08708a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00463690.asm": "26f430b47242b221b940706821896928f685f39315490555cb1b3181262fcc90",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00463690.c": "3a326719aa5c26a8d6bce41e73c5449c7df0c6da4a2270fc2bb6590a6988a3bf",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0045f4b0.asm": "4241386959d8525d729f9d5ff2324abbaf9c2e31addd23949e6d4186764aafae",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0045f4b0.c": "ae97f0cc30793ed7f5e85041862b5756b196540db5b934061ece5ec1b09d3a37",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0046a7b0.asm": "4883cf734d9ff5072d7c5e4d57d7799426f162f6d4ff065ba2f5c0328bf01da6",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0046a7b0.c": "10181925f75a8be7163f5624752ae2d07013b2850f1f6489039e4a3d5ed55bc3",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0043e9e0.asm": "93f161f9a1b8d250ad2fa4995b8e79d3950cd6ba2eff3fabf3710d596e9674b2",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0043e9e0.c": "ed56c2ce78f3c9b470c094353fa3736d4feda5388d72ffd67a9e4ee1a73b7d93"
+  },
+  "originalByteCheck": {
+    "function": "004695f0",
+    "method": "Mapped each retained assembly instruction RVA to the immutable PE raw section and compared exact bytes; no original instructions executed.",
+    "instructions": 301,
+    "bytes": 1147,
+    "allExact": true
+  },
+  "findings": [],
+  "review": [
+    "The JavaScript probe initializes clock300/phase0/enter0-1 before dispatch, then uses unchanged NativePlayer updates, finite TriangleWorld move, NativePlayerEffects and NativeDeathAngel. No post-start assignments to frame, blend, pose, clock, health or opacity are made by the observer.",
+    "The one fatal event after the first hazard update invokes effects.hurt(100), not a health assignment. Original463690 admits amount>=100 independently of the lesser-damage cooldown after the250-tick release guard. Subsequent material9 floor effects may update lastDamageTick even after health0; source45f4b0 has no positive-health prerequisite at that damage call.",
+    "Publication identity is observed by completedDraw.position reference retention, matching current snapshotDraw copying versus retained-body branches. The row is captured before the explicit first fatal event; its later rows earn death states through ordinary methods.",
+    "The native helper deliberately restores live clock/pose/selectors/death and angel fixture inputs per call. It keeps the original retained-body storage across those calls, with no restoration into56602c..566057. This establishes matched-input presentation behavior only.",
+    "4696f6 compares raw ESI before final AL is stored566058 and before JLE skips body writes. The code observer samples at that exact instruction. The memory-write observer only records executed writes overlapping56602c..566057; fixture restoration occurs while executing=false and outside that retained-body range.",
+    "The existing emulator context loads the original image/model frame tables, uses007f for probe execution after027f trigonometric initialization, and bounds each call to3seconds/1million instructions with return-PC checking. External leaves are retained and qualified.",
+    "Native alpha equality is checked separately from publication decision; exact body differences are collected independently, so a decision-only difference cannot be relabeled a measured value or visual difference.",
+    "Source/input hashes, immutable first-run helper snapshots, per-case failure retention and no automatic retries satisfy the declared audit boundary."
+  ],
+  "limitations": [
+    "No component, original/native, browser, Wine, test-suite or campaign execution by this reviewer.",
+    "Synthetic finite floor/material9 and an explicit ordinary fatal call are controlled selectors, not supplied-world reachability. Native4695f0 replay is not a full original floor/death/graph simulation.",
+    "The matched native angel input uses the port visual wrapped frame and normalized yaw, so this is not an independent proof of raw unwrapped angel snapshot identity. This does not enter the scoped body publication gate.",
+    "The two helpers do not establish hidden-mode entry, particle emission cadence/lifetime or allocator reuse; those remain separate.",
+    "No product correction is authorized by this review alone."
+  ]
+}

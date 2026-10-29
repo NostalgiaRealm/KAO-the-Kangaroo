@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "status": "Bounded audit complete; a controlled source-order difference exists in menu/outro terrain, with no demonstrated gameplay impact or product fix proposal.",
+  "report": {
+    "path": "evidence/native/static-floor-tie-order-audit-20261026.json",
+    "sha256": "b5162f642a333511a9a0e0ff1d0261470bf63e25a09bb8aacc8cf7a97f5c122b"
+  },
+  "totals": {
+    "scenes": 65,
+    "scenesWithLarge": 6,
+    "queriedScenes": 5,
+    "queries": 1689,
+    "distinctFaceTieQueries": 204,
+    "crossOwnerTieQueries": 79,
+    "largeNonLargeTieQueries": 70,
+    "winnerDifferences": 32,
+    "productionSummaryMismatches": 0
+  },
+  "orderingBoundary": "floorAt calls nearby(position,0), visiting exactly one static grid cell. Its ordinary cell entries retain increasing source insertion order. Only the separate >500-cell large list, inserted before ordinary entries, can change static tie order in the current implementation. Quad triangle copies share source owner/face and are not separate source-order defects.",
+  "gameplayLevelBoundary": {
+    "scenesWithLargeEntries": [
+      "level.16",
+      "level.22"
+    ],
+    "level16": "Both large triangles are floor-ineligible under the audited difficulty2/reset mask9 state.",
+    "level22": {
+      "largeEligibleSourceFace": "496800:1",
+      "queries": 813,
+      "distinctFaceTieQueries": 77,
+      "crossOwnerTieQueries": 14,
+      "largeNonLargeTieQueries": 0,
+      "winnerDifferences": 0
+    },
+    "otherPreparedScenesWithoutLargeEntries": 59
+  },
+  "controlledCandidate": {
+    "scene": "public/assets/scenes/menu.json",
+    "kind": "vertex",
+    "from": {
+      "owner": 6088,
+      "face": 0
+    },
+    "position": {
+      "x": 12828.255859375,
+      "y": 0.5442820191383362,
+      "z": -26657.697265625
+    },
+    "maximum": 100.54428100585938,
+    "browser": {
+      "owner": 6088,
+      "face": 6,
+      "triangle": 116,
+      "height": 0.5442820191383362,
+      "large": true
+    },
+    "sourceOrder": {
+      "owner": 6088,
+      "face": 0,
+      "triangle": 104,
+      "height": 0.5442820191383362,
+      "large": false
+    },
+    "tied": [
+      {
+        "owner": 6088,
+        "face": 6,
+        "triangle": 116,
+        "height": 0.5442820191383362,
+        "large": true
+      },
+      {
+        "owner": 6088,
+        "face": 0,
+        "triangle": 104,
+        "height": 0.5442820191383362,
+        "large": false
+      },
+      {
+        "owner": 6088,
+        "face": 0,
+        "triangle": 105,
+        "height": 0.5442820191383362,
+        "large": false
+      }
+    ]
+  },
+  "candidateScope": "32 source-face winner differences across menu and3outro scenes in1,689 total queries. The retained examples select the same source owner and exactly equal height, but different source plane/type. Same current production candidate set is evaluated in browser order versus original source insertion order; this is not a new native dispatcher capture.",
+  "sourceAssetChecks": [
+    {
+      "scene": "public/assets/scenes/menu.json",
+      "raw": "extracted/world/menu/map-win.bin",
+      "query": {
+        "x": 12828.255859375,
+        "y": 0.5442820191383362,
+        "z": -26657.697265625
+      },
+      "pair": [
+        {
+          "order": "browser",
+          "owner": 6088,
+          "face": 6,
+          "rawFaceOffset": 6720,
+          "plane": [
+            2.2401044574849038e-08,
+            1.0,
+            -2.5336134967801627e-08,
+            -0.5452448129653931
+          ],
+          "type": 0
+        },
+        {
+          "order": "sourceOrder",
+          "owner": 6088,
+          "face": 0,
+          "rawFaceOffset": 6528,
+          "plane": [
+            -4.712144345830893e-07,
+            1.0,
+            5.329551981958502e-07,
+            -0.5240297913551331
+          ],
+          "type": 64
+        }
+      ]
+    },
+    {
+      "scene": "public/assets/scenes/movies/outro/outro-2a.json",
+      "raw": "extracted/world/movies/outro/outro-2a/map-win.bin",
+      "query": {
+        "x": 12828.255859375,
+        "y": 0.5442820191383362,
+        "z": -26657.697265625
+      },
+      "pair": [
+        {
+          "order": "browser",
+          "owner": 5816,
+          "face": 6,
+          "rawFaceOffset": 6448,
+          "plane": [
+            2.2401044574849038e-08,
+            1.0,
+            -2.5336134967801627e-08,
+            -0.5452448129653931
+          ],
+          "type": 0
+        },
+        {
+          "order": "sourceOrder",
+          "owner": 5816,
+          "face": 0,
+          "rawFaceOffset": 6256,
+          "plane": [
+            -4.712144345830893e-07,
+            1.0,
+            5.329551981958502e-07,
+            -0.5240297913551331
+          ],
+          "type": 64
+        }
+      ]
+    },
+    {
+      "scene": "public/assets/scenes/movies/outro/outro-3a.json",
+      "raw": "extracted/world/movies/outro/outro-3a/map-win.bin",
+      "query": {
+        "x": 12828.255859375,
+        "y": 0.5442820191383362,
+        "z": -26657.697265625
+      },
+      "pair": [
+        {
+          "order": "browser",
+          "owner": 5768,
+          "face": 6,
+          "rawFaceOffset": 6400,
+          "plane": [
+            2.2401044574849038e-08,
+            1.0,
+            -2.5336134967801627e-08,
+            -0.5452448129653931
+          ],
+          "type": 0
+        },
+        {
+          "order": "sourceOrder",
+          "owner": 5768,
+          "face": 0,
+          "rawFaceOffset": 6208,
+          "plane": [
+            -4.712144345830893e-07,
+            1.0,
+            5.329551981958502e-07,
+            -0.5240297913551331
+          ],
+          "type": 64
+        }
+      ]
+    },
+    {
+      "scene": "public/assets/scenes/movies/outro/outro-4a.json",
+      "raw": "extracted/world/movies/outro/outro-4a/map-win.bin",
+      "query": {
+        "x": 12828.255859375,
+        "y": 0.5442820191383362,
+        "z": -26657.697265625
+      },
+      "pair": [
+        {
+          "order": "browser",
+          "owner": 6038,
+          "face": 6,
+          "rawFaceOffset": 6670,
+          "plane": [
+            2.2401044574849038e-08,
+            1.0,
+            -2.5336134967801627e-08,
+            -0.5452448129653931
+          ],
+          "type": 2
+        },
+        {
+          "order": "sourceOrder",
+          "owner": 6038,
+          "face": 0,
+          "rawFaceOffset": 6478,
+          "plane": [
+            -4.712144345830893e-07,
+            1.0,
+            5.329551981958502e-07,
+            -0.5240297913551331
+          ],
+          "type": 66
+        }
+      ]
+    }
+  ],
+  "callerBoundary": [
+    "main.dispatchSceneTick only calls player.update in gameplay/returning/initializing modes, so the sampled menu/outro points are not evidence of a player contact.",
+    "Do not declare menu/outro collision geometry unused: scene.activate initializes character geometry/floor readers; character shadows, reflections and particle paths also connect floorAt there.",
+    "No actual authored caller position, animated character trajectory, particle trace or live renderer output has been shown to query the differing terrain vertices.",
+    "Native owner grid masks and complete source dispatcher have not been rerun for these points. A future narrow native query design is required before claiming original selected-face execution or proposing a product change."
+  ],
+  "recommendation": "Retain this concrete controlled candidate and stop at the authorized bounded audit. No gameplay/static tie-order correction is justified by the sampled Level22 results. If independently prioritized, next evidence would be a source-bound single menu point original dispatcher with authentic all-static initialization and explicit caller relevance; do not launch it from this record.",
+  "validationBoundary": "Read-only inventory and one focused JavaScript diagnostic,0.732seconds. No testsuite, original probe rerun, product/shared-doc edit, browser, Wine, build or campaign. No query cap reached; source/assets checked unchanged before/after diagnostic.",
+  "inputs": {
+    "src/game/collision.js": "5c9640de043262922b3085bacb9ed4ab9bf10ab157f6fbdb658e172928edc6b9",
+    "src/map-floor-query.js": "1165deac334eb9cbebbce64a017af297b9af95be91bd01a08f9085dfc35831f1",
+    "src/proxy-floor-query.js": "ca6960fa9ba81a3b0513ad401a082e2ac07439d0240f1d8415a6177a48f825bb",
+    "src/object-state.js": "d204c4f626fe2c5cdbf856cd5e0d0dd8f40bb770baae7ed28d7749e4c901303b",
+    "tools/review_static_floor_tie_order.mjs": "adf84239ebeb304b8b7faec8118a07b8b8f39a0a23b4ec7b66ec215363f9b200",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444d60.asm": "a2aeb790a585c600b31b5e1d48232ef56d91aa960f091db098af712834fe0425",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00444e90.asm": "89c0f1eab9a8131f3b0fe375cb21c88a24ccf83b73f8b5769cecfffc180bae37",
+    "public/assets/scenes/bonus.01.json": "47861fa67dd61f6dd15c6c24edc65a88b46542d7e3ce77f62757537a52ae9426",
+    "public/assets/scenes/bonus.02.json": "d866ab0a664db7b4774382a8689c74cd137bb20f939db9aa8d6aa0047d5f0390",
+    "public/assets/scenes/bonus.03.json": "cdaa20ca806d4bdf936cb479741e800c5bfec31f943865fe618b2eacb3a9b983",
+    "public/assets/scenes/bonus.04.json": "fcc6c4074409a0a2ed0411526a2102824411ea18bf2123246acbfe61845a0c9d",
+    "public/assets/scenes/bonus.05.json": "e5f04b1ef276eec60249206b6508753ce21c67e1d869460842a0c8c5b6c29b2d",
+    "public/assets/scenes/bonus.06.json": "1cb7e781fcfb8387dcc33d5073a8a218a2e14a5271f782b80e48345da5a0573d",
+    "public/assets/scenes/bonus.08.json": "5024b3e866f5390d1622d23093982752d41f277f94e3c57d3b2e17d987a55a5c",
+    "public/assets/scenes/bonus.09.json": "7dd22d402ce6c3d89200132c351a93cb5f86add36575c1491f30a891ced58923",
+    "public/assets/scenes/bonus.11.json": "81f823019df573ed965255fcd97dd40ba6407aabd7f132838b4e37400bca3b8b",
+    "public/assets/scenes/bonus.12.json": "81a52355567af644d43d3e5b24b0fac10da077627c190f89e3404d79599208ee",
+    "public/assets/scenes/bonus.14.json": "8e92309c2387eaadc5bc31d5aa73e8b600350b57ab74bd56beb9a228f97875be",
+    "public/assets/scenes/bonus.16.json": "b764397c2e14d66a294ef0b57c2a8d92febce1e882721ed9327bf0582dae433f",
+    "public/assets/scenes/bonus.17.json": "0814a07a854483f7e5fa0c6747ecf094351d6b665db4a448ecaf31d385bd4d4b",
+    "public/assets/scenes/bonus.18.json": "bde6892c0f1ff2e1677d5382a52d4f99d105ae1e98c71c54e63eb3624d0db872",
+    "public/assets/scenes/bonus.20.json": "0abcd86ad3bb6a3245d10ce72d79786cc3e5660095bd6cdfddf267e3e20c335f",
+    "public/assets/scenes/bonus.21.json": "51d6ea7eeb8c94a1da0dd3b29ccc4df3b28cc377e38618cda40e1bc284571bfc",
+    "public/assets/scenes/bonus.23.json": "ad195bd237d8f15e897ae8af7ac11d94e26d102630cb8d31bcb11aecaf84311a",
+    "public/assets/scenes/bonus.25.json": "17fc060800abd2b2318aa5c017755315ff33ec001e78e90c7c3d065eefc903ac",
+    "public/assets/scenes/bonus.26.json": "854d97b3ca167152a5e91ea9b9fcdd5098febf7d8ebd1dfaedff4da0dfcc2161",
+    "public/assets/scenes/bonus.28.json": "bad82dbb57bea2bc05af7f8b13f5fcb383395971ebf4a0d89b1aa76f177035bb",
+    "public/assets/scenes/bonus.29.json": "86d8bab561efca31a1473fb36a5900ada0bb4951f8be9493d1ac85adcff02259",
+    "public/assets/scenes/boss.01.json": "0f1bd948351e85fb605eba30e77cc39e0e7927f8b290aeb1c5d971150201e2a9",
+    "public/assets/scenes/boss.02.json": "622715c1c35b31a9da4d6725b0da1d92a55838cf4c19ba388aeffc82186ae03b",
+    "public/assets/scenes/boss.03.json": "7652effc2f9a2291932623581604c6afaaab5905447c356b7ddbe59316c7afde",
+    "public/assets/scenes/boss.04.json": "fd9876b1bf6af972ccdc08aff428c14be57c856a7832cd28c205d92cbabfe8ed",
+    "public/assets/scenes/boss.05.json": "dd1d591ddcbc36e54b4d6373e49b2a2d704a8f59c7cf949bcfbf4bc66e324d6a",
+    "public/assets/scenes/extra.json": "376ca5f7a38b40f7a9f243b3780f1c0ea74930e9c378b859d112d2f5fdcbd61a",
+    "public/assets/scenes/level.01.json": "2a2f9439598f8bdea83693cfe1495ecb8bdb9f723d1c486816cb6ecbb8ba786c",
+    "public/assets/scenes/level.02.json": "701da4bf7ac85f24ad4215e8772a22e8e77620875712581f580fa9d918cf050b",
+    "public/assets/scenes/level.03.json": "3577cbb5e3990d87705d59d02b365e6f593e516847379a37b3d5a0eef161b0df",
+    "public/assets/scenes/level.04.json": "652bb01a540183862712cd663695e2cf1c840d2fbafeee77bf185f42a3a1a50d",
+    "public/assets/scenes/level.05.json": "cd372aa497a98af3236cb0593c405a4d5278fb3198257683975cfb19ed9a6be0",
+    "public/assets/scenes/level.06.json": "044fa8352a21f58a18b522922f82df5cfc8a8dfdfff27f41a45627f0760cf64f",
+    "public/assets/scenes/level.08.json": "2914a7efcef76df6563cae6b25efb801822dbc80315f7834a46ccb986a5c3d00",
+    "public/assets/scenes/level.09.json": "5a3ecc21775c25c9c21c82d810ee8f32dc9104f511387b035cee0884dc7d17ce",
+    "public/assets/scenes/level.10.json": "1f41da7f170144f59594f7e2b659f43f1b457e7896deff2ca0c6d87d5d82a94f",
+    "public/assets/scenes/level.11.json": "78a195cba4c942fca3706f40de621c9b79811e99f414039b1215477cd63d2ea3",
+    "public/assets/scenes/level.12.json": "f10f757c5ed6d2a9dbd91edafd3abdadea33938b7127fd006b51faa98323a25f",
+    "public/assets/scenes/level.14.json": "8c0a1ee1e2f376bed8d9a8efebbae835e2a536031627641a11c99ce84a0118b7",
+    "public/assets/scenes/level.15.json": "a30035f6fbcb72c3898aca7647d5c8b94db9882004a4d7986858edd81dadcbab",
+    "public/assets/scenes/level.16.json": "fcd775ecdd062f63479a7527dde02c2d98d57b806468dad6be1780b6b5593f95",
+    "public/assets/scenes/level.17.json": "c4055384bb00c6a278ffd6baf69760931bace59fc828f203ed568f9827f93ff5",
+    "public/assets/scenes/level.18.json": "4078077f35e955f3b80d3653bcb9dcd24e0077bf11ce6b3a52cad8848be2ffc9",
+    "public/assets/scenes/level.20.json": "3824742d0b792059e5cbc9c337060d03f3a33d6e15ec107634c836fc7995a34f",
+    "public/assets/scenes/level.21.json": "e19264996ef113df77f869dd52d09718096ddcb5c9cdc8a3f3a1237387fab48e",
+    "public/assets/scenes/level.22.json": "0d783a6d3276edbfd2493acc8a42b54071d8a3cb6dcba9f5ff1708321c17fc08",
+    "public/assets/scenes/level.23.json": "0644a8b4a75747ab884d84c4d6bb2658e7a7d6b37034553f97bffea592461c71",
+    "public/assets/scenes/level.25.json": "90c493f3e8859a0417e13cf467aef651c7abaa780a8c263b0c61fa9cb5798aff",
+    "public/assets/scenes/level.26.json": "497fe88931044f1c80626d1a6990383d425e56b0edac55b550ad3b60adbb30fb",
+    "public/assets/scenes/level.27.json": "a5ec69fecf9f35cd3421d7b79ae76a8a29a2e472077d9c6f7f63b20101818754",
+    "public/assets/scenes/level.28.json": "ae07244b7c3d4d20209ef674318958d304d26400d25ed29bad6e01b443a38f47",
+    "public/assets/scenes/level.29.json": "8a7f94e05a30a0d9b5f8932284de78d0f9d85b47dc626ecc96f3f411a4787a26",
+    "public/assets/scenes/menu.json": "310b3733dfd7fbb0a1510be2c64499e54bc641de20bd5ccac64fdd769137a75f",
+    "public/assets/scenes/movies/intro/intro-1a.json": "a0a3b0070c7fbb5450bed4e7460b9f3028c826042bf3f30b40defc1b1f0a0d95",
+    "public/assets/scenes/movies/intro/intro-2a.json": "dc37710d4bc262a73379e643b65d2ad844d6dfd296573d625eb07d416370aba7",
+    "public/assets/scenes/movies/intro/intro-3a.json": "7804b570f3d20a82c09f20e21ebe0594e4940c1fff4f8d732548bd1162c9ef58",
+    "public/assets/scenes/movies/intro/intro-4a.json": "7987c58933dfbf94be1cbe42b1676496718a2ba79a4636077f102ff5eac59604",
+    "public/assets/scenes/movies/intro/intro-5a.json": "23b7ffdfdf398a19d7fc21d6c990be9141da92351195b734785b101e8c782ee4",
+    "public/assets/scenes/movies/intro/intro-6a.json": "260b3ad9c47fc4dab0e46699a963fd78748411d3de8a9fc6321b393bff7015e7",
+    "public/assets/scenes/movies/intro/intro-7a.json": "f305b6e65ef7ac6a94c758d69608e61b673a3e396aa4da7af302e1f478fe4ac7",
+    "public/assets/scenes/movies/intro/intro-8a.json": "fcd5288f9d484a5d4a87cf9b0370f974577e00ed6e2c9ef012f9e16a8ff509b7",
+    "public/assets/scenes/movies/outro/outro-1a.json": "3713588c7d7c810bf1758d38598c589f042434d6a4bfd3756f12b113876ed428",
+    "public/assets/scenes/movies/outro/outro-2a.json": "540a6aa72d95d2bcd3cc21d569377d8327044a563cb029f5848b79ab8e823207",
+    "public/assets/scenes/movies/outro/outro-3a.json": "c104dabd76e819793f7464f3861336b4ce200b3411baec56d38055cd142c9395",
+    "public/assets/scenes/movies/outro/outro-4a.json": "3ebef8e70a84ca86ab2f0e4ec1959739bb71e6feabce6a6efe180a3121e64125",
+    "evidence/native/static-floor-tie-order-audit-20261026.json": "b5162f642a333511a9a0e0ff1d0261470bf63e25a09bb8aacc8cf7a97f5c122b",
+    "extracted/world/level.22/map-win.bin": "0a2aee9176e68b63f6a33acf178c25a40f7feeeb8e1271a7ffcb05a5daafc3bc",
+    "extracted/world/menu/map-win.bin": "4cf76a75457aae7c343eec4c4ef12d925ac052ca22a2157bee14efdbfaf092c3",
+    "extracted/world/movies/outro/outro-2a/map-win.bin": "5a902b22d2fff82df9852e4fe58215ca16ccfd015870cbbb1697e475eb9b01d8",
+    "extracted/world/movies/outro/outro-3a/map-win.bin": "7c7e06c294122c06e6607889b92cc85872e0b548526839ff212702a0d4381773",
+    "extracted/world/movies/outro/outro-4a/map-win.bin": "9b2fd6d851d83794b385d6325ae651f32c4582d19b33319881ed9f36117096c5",
+    "src/main.js": "f60e9f0f541d7fb66df15c51a40aedfcee386487d53aebff749a7383f8848fa3",
+    "src/scene.js": "fd6ddbec42787a2c77968273906000b935db61a5a8a4feca1a710de3d954825f",
+    "src/scene-events.js": "6565a0ac1656fdf3f6dac2337b737100c008ca1002d1917bf5dc139103903829",
+    "src/scene-reflections.js": "a85f3e3b02f3d112fabae1b6903ec73877669714feebe88d024b4a1b0f91874e",
+    "src/character-shadow-visuals.js": "8d2bd1bbec748a342b04d8445bc4df94d8327ac96cbecc8c6384b0721064c023",
+    "tools/kao_formats.py": "617f77b7dcbc9aa57f4fef89b4a92827ecb7ebd34acbad52f274bae0ab856a23"
+  }
+}

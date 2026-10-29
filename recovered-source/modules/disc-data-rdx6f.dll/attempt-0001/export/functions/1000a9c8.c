@@ -1,0 +1,91 @@
+/* Module: disc-data-rdx6f.dll; SHA256: 26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+ * Function: 1000a9c8 FUN_1000a9c8
+ * Signature and identifiers may be inferred. Body: 1000a9c8-1000aaf9
+ * Decompiler message: 
+ */
+
+LPSTR FUN_1000a9c8(void)
+
+{
+  char cVar1;
+  WCHAR WVar2;
+  WCHAR *pWVar3;
+  WCHAR *pWVar4;
+  int iVar5;
+  size_t _Size;
+  LPSTR pCVar6;
+  char *pcVar7;
+  LPWCH lpWideCharStr;
+  LPCH pCVar9;
+  LPSTR local_8;
+  char *pcVar8;
+  
+  lpWideCharStr = (LPWCH)0x0;
+  pCVar9 = (LPCH)0x0;
+  if (DAT_100ded20 == 0) {
+    lpWideCharStr = GetEnvironmentStringsW();
+    if (lpWideCharStr != (LPWCH)0x0) {
+      DAT_100ded20 = 1;
+LAB_1000aa1f:
+      if ((lpWideCharStr == (LPWCH)0x0) &&
+         (lpWideCharStr = GetEnvironmentStringsW(), lpWideCharStr == (LPWCH)0x0)) {
+        return (LPSTR)0x0;
+      }
+      WVar2 = *lpWideCharStr;
+      pWVar4 = lpWideCharStr;
+      while (WVar2 != L'\0') {
+        do {
+          pWVar3 = pWVar4;
+          pWVar4 = pWVar3 + 1;
+        } while (*pWVar4 != L'\0');
+        pWVar4 = pWVar3 + 2;
+        WVar2 = *pWVar4;
+      }
+      iVar5 = ((int)pWVar4 - (int)lpWideCharStr >> 1) + 1;
+      _Size = WideCharToMultiByte(0,0,lpWideCharStr,iVar5,(LPSTR)0x0,0,(LPCSTR)0x0,(LPBOOL)0x0);
+      local_8 = (LPSTR)0x0;
+      if (((_Size != 0) && (pCVar6 = _malloc(_Size), pCVar6 != (LPSTR)0x0)) &&
+         (iVar5 = WideCharToMultiByte(0,0,lpWideCharStr,iVar5,pCVar6,_Size,(LPCSTR)0x0,(LPBOOL)0x0),
+         local_8 = pCVar6, iVar5 == 0)) {
+        FUN_10007370(pCVar6);
+        local_8 = (LPSTR)0x0;
+      }
+      FreeEnvironmentStringsW(lpWideCharStr);
+      return local_8;
+    }
+    pCVar9 = GetEnvironmentStrings();
+    if (pCVar9 == (LPCH)0x0) {
+      return (LPSTR)0x0;
+    }
+    DAT_100ded20 = 2;
+  }
+  else {
+    if (DAT_100ded20 == 1) goto LAB_1000aa1f;
+    if (DAT_100ded20 != 2) {
+      return (LPSTR)0x0;
+    }
+  }
+  if ((pCVar9 == (LPCH)0x0) && (pCVar9 = GetEnvironmentStrings(), pCVar9 == (LPCH)0x0)) {
+    return (LPSTR)0x0;
+  }
+  cVar1 = *pCVar9;
+  pcVar7 = pCVar9;
+  while (cVar1 != '\0') {
+    do {
+      pcVar8 = pcVar7;
+      pcVar7 = pcVar8 + 1;
+    } while (*pcVar7 != '\0');
+    pcVar7 = pcVar8 + 2;
+    cVar1 = *pcVar7;
+  }
+  pCVar6 = _malloc((size_t)(pcVar7 + (1 - (int)pCVar9)));
+  if (pCVar6 == (LPSTR)0x0) {
+    pCVar6 = (LPSTR)0x0;
+  }
+  else {
+    FUN_1000cc90((undefined4 *)pCVar6,(undefined4 *)pCVar9,(uint)(pcVar7 + (1 - (int)pCVar9)));
+  }
+  FreeEnvironmentStringsA(pCVar9);
+  return pCVar6;
+}
+

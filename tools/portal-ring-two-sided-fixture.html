@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Original portal ring — isolated rendering check</title>
+<style>
+body{margin:24px;background:#17212a;color:#f4f6f8;font:16px system-ui,sans-serif}h1{font-size:22px}p{max-width:900px;line-height:1.45}#cards{display:grid;grid-template-columns:repeat(3,256px);gap:16px}figure{margin:0}figcaption{min-height:46px;font-size:14px}canvas{width:256px;height:256px;background:#000}pre{white-space:pre-wrap;font-size:12px;max-width:1000px}body[data-status=pass] #status{color:#8de2a3}body[data-status=fail] #status{color:#ff9d9d}@media(max-width:850px){#cards{grid-template-columns:repeat(2,256px)}}
+</style>
+<h1>Original portal ring</h1>
+<p>This isolated check uses the original mesh and texture with the port’s model loader, portal renderer, model command views and additive upload. It does not load gameplay, read or write saves, or interact with another tab. It checks current Vite source, not a frozen production bundle.</p>
+<p id="status">Loading original ring…</p>
+<div id="cards"></div>
+<pre id="result"></pre>
+<script type="module" src="./portal-ring-two-sided-fixture.js"></script>
+</html>

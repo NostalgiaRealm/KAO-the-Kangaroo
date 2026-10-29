@@ -1,0 +1,146 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level11-course2-latest",
+  "bundle": "index-D7-wt8RR.js",
+  "route": "tools/routes/level11-water-approach.json",
+  "section": "water-approach",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level11-course2-latest",
+        "level.11"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-ice-north-water-approach-reuse-handle.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-D7-wt8RR.js",
+        "tools/plan_level11_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-D7-wt8RR-site/assets",
+        "after-ice-north",
+        "tools/routes/level11-water-approach.json",
+        "water-approach"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level11-course2-latest-after-ice-north-water-approach-model.log"
+    }
+  ],
+  "after-ice-north": {
+    "reusedUnchangedActualCapture": true,
+    "tick": 4406,
+    "before": {
+      "mode": "paused",
+      "scene": "level.11",
+      "tick": 4406,
+      "state": {
+        "x": 1302.0556640625,
+        "y": -357.75518798828125,
+        "z": -1766.8050537109375,
+        "yawUnits": 52807,
+        "animation": "stop",
+        "frame": 9.25,
+        "health": 100,
+        "coins": 552,
+        "gloves": 0,
+        "lives": 2,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-D7-wt8RR.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level11-continuation-course2-latest-after-ice-north-water-approach-D7-wt8RR.json",
+    "result": {
+      "ok": false,
+      "stopReason": "damage",
+      "minimumHealth": 80,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 51.567551355309554,
+      "end": {
+        "tag": "end",
+        "tick": 4512,
+        "position": {
+          "x": 1458.3597412109375,
+          "y": -294.930908203125,
+          "z": -1654.20947265625
+        },
+        "yaw": 55159,
+        "animation": "jmp4",
+        "sourceAnimation": "jmp4",
+        "sourceFrame": 7,
+        "targetFrame": 8,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": false,
+        "health": 80,
+        "coins": 552,
+        "lives": 2,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 2.299999952316284,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 16,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 0,
+          "stationaryJump": 0,
+          "previousGrounded": 0,
+          "jumpPrevious": 1,
+          "jumpStart": 4428,
+          "airFrames": 20,
+          "groundFrames": 0,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 1,
+          "gravityTicks": 31,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN2",
+          "state": 1,
+          "position": {
+            "x": 1503.1435546875,
+            "y": -357.7546691894531,
+            "z": -1628.6434326171875
+          },
+          "distance": 51.567551355309554
+        }
+      }
+    }
+  },
+  "result": "Prediction rejected; actual pause unchanged"
+}

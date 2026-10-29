@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "createdAt": "2026-10-26T15:47:06.916950+00:00",
+  "scope": "Consolidated reader/verification index for frozen11 full analysis views plus separately verified7-entry startup/shutdown supplement. Existing exports, latest pointers and counts are preserved; this index does not claim exhaustive unknown indirect/protected-code recovery.",
+  "base": {
+    "path": "recovered-source/verification/pipeline-status-final-20261026.json",
+    "sha256": "b9b29d28680b1ca761e1425011458263eec1b144d5d8db00ae62d6609078403d",
+    "counts": {
+      "analysis_views": 11,
+      "original_PE_files": 7,
+      "original_DOS_files": 1,
+      "functions_across_views": 9331,
+      "decompiled_across_views": 9330,
+      "failed_across_views": 1
+    }
+  },
+  "supplements": [
+    {
+      "path": "recovered-source/supplements/installed-kao-startup-exit-20261026/verification.json",
+      "sha256": "814c635b1e8600bda70dc68148069a6714044b883e1b970f3b9266ab120b5ed0",
+      "reader": "recovered-source/supplements/installed-kao-startup-exit-20261026/README.md",
+      "aggregateC": "recovered-source/supplements/installed-kao-startup-exit-20261026/export/supplement.c",
+      "functionIndex": "recovered-source/supplements/installed-kao-startup-exit-20261026/export/functions.tsv",
+      "newFunctionRecords": 7,
+      "newCFiles": 7,
+      "newInstructions": 111,
+      "newInstructionBytes": 322,
+      "independentReview": {
+        "path": "evidence/native/startup-supplement-independent-review-20261026.json",
+        "sha256": "68ce834c1e16bc8af090df3ef9ff6c2d59a15a2071b2dfef818604ca2772641f"
+      }
+    }
+  ],
+  "combinedCounts": {
+    "fullAnalysisViews": 11,
+    "targetedSupplements": 1,
+    "functionRecordsAcrossViewsAndSupplements": 9338,
+    "cOutputsAcrossViewsAndSupplements": 9337,
+    "retainedFailures": 1,
+    "mainExecutableEntryRecords": 3994
+  },
+  "integrityErrors": [],
+  "limits": [
+    "Undefined executable bytes include alignment, embedded data, code not yet reached by analysis and possibly protected content. They are not automatically missing functions.",
+    "Computed control-flow sites include import dispatch and virtual/interface calls, not exclusively unresolved behavior.",
+    "The captured Kaodll view is derived runtime evidence at its retained capture state; disk original is retained separately. Two source-proven captured NOP continuations were recovered; genuine overlapping instructions are retained in a separate exact CFG because one ordinary listing cannot represent both paths.",
+    "The normalized zero-based DOS relocated entry retains a reproducible Ghidra address-underflow failure after retry. The byte-identical CS1000 view decompiles all 23 discovered routines; this is a tool workaround, not proof of historical DOS load address or complete self-modifying execution.",
+    "Launcher attempt0002 is retained as recovery_incomplete because Ghidra continued exporting after an entry-admission exception. Seven exact source-proven analysis-boundary repairs and full seed audits succeeded in attempt0003.",
+    "No original Windows/DOS program executed for these exports. No port product changes or campaign gameplay validation performed in this phase.",
+    "305 decoded unowned bytes classify as 2 INT3 bytes, 2 bytes from already exported instructions, and 301 bytes of known CRT shared tails; none establishes a missing game routine.",
+    "202854 undefined executable bytes are a database inventory, not an uncovered-code total. Most prior triage ranges are padding/data candidates; the proven startup wrapper supersedes the old unresolved label for004a68e0..004a68e9.",
+    "Protected CallDLL/overlapping resolver paths, CRT shared-frame/SEH boundaries and other unresolved code-or-data ranges retain their existing explicit limits. This bounded pass does not close all indirect callbacks or runtime-managed onexit targets.",
+    "Generated C remains inferred inspection code, not the exact original developer source repository or a guaranteed compilable program.",
+    "Counts across analysis views are not counts of unique original functions. Seven supplement addresses were checked absent from the prior main function index.",
+    "No product correction follows from the supplemental CRT/platform wrappers; gameplay comparisons are recorded separately."
+  ]
+}

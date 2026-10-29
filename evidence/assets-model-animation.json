@@ -1,0 +1,58 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "evidence": [
+    {
+      "address": "0x401299",
+      "behavior": "Build 8192-entry float sine table, cardinal overrides, appended quarter; cosine offset 2048."
+    },
+    {
+      "address": "0x410590",
+      "behavior": "Packed 16-bit key angles shifted 4 bits after unsigned negation of X and Z, quaternion combination."
+    },
+    {
+      "address": "0x411d70",
+      "behavior": "Four-key quaternion, translation and vertex-group interpolation; reversal from source current key; group mask 0x7fff."
+    },
+    {
+      "address": "0x4980a0",
+      "behavior": "Quaternion to row-vector transform."
+    },
+    {
+      "address": "0x494e60",
+      "behavior": "Apply row-vector transform."
+    },
+    {
+      "address": "0x498400",
+      "behavior": "Shortest-path normalized SLERP; normalized linear fallback at 1-abs(dot)<=0.00001."
+    }
+  ],
+  "constants": {
+    "0x4c7ef8": {
+      "type": "double",
+      "value": 0.0007669904152862728
+    },
+    "0x4c7668": {
+      "type": "double",
+      "value": 1e-05
+    }
+  },
+  "corpus": {
+    "models": 300,
+    "keys": 634360,
+    "groupIndexAbove255": 726,
+    "matrixReversal": 148304,
+    "invalidGroupIndices": 0
+  },
+  "implementation": [
+    "tools/kao_formats.py",
+    "src/animation.js"
+  ],
+  "tests": [
+    "tests/animation.test.js",
+    "tests/test_assets.py"
+  ],
+  "limits": [
+    "Reconstructed from preserved native pseudocode and PE constants, not independently compared against native rendered vertices.",
+    "Separate per-part morph motion overrides and runtime injected part offsets are not exposed by the whole-model browser animation API."
+  ]
+}

@@ -1,0 +1,6 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 1000a38c FUN_1000a38c
+1000a38c	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+1000a390	c74050600f0210	MOV dword ptr [EAX + 0x50],0x10020f60
+1000a397	c7401401000000	MOV dword ptr [EAX + 0x14],0x1
+1000a39e	c3	RET

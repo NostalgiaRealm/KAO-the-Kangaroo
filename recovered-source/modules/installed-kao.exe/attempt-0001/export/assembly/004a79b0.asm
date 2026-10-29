@@ -1,0 +1,5 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004a79b0 FUN_004a79b0
+004a79b0	6a00	PUSH 0x0
+004a79b2	ff1588b06400	CALL dword ptr [0x0064b088]
+004a79b8	c3	RET

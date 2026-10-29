@@ -1,0 +1,308 @@
+{
+  "scope": "One detached prediction from a fresh actual pause, followed only on success by ordinary trusted input. No live state/storage writes and no automatic retry.",
+  "label": "earned-level09-course2-crp",
+  "bundle": "index-CRP2wjzP.js",
+  "route": "tools/routes/level09-course2-postbonus-eskimo-melee.json",
+  "section": "postbonus-eskimo-melee",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-start-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-postbonus-eskimo-start-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-start-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-postbonus-eskimo-start-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-start-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "postbonus-eskimo-start"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-start-capture3.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level09_continuation.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "postbonus-eskimo-start",
+        "tools/routes/level09-course2-postbonus-eskimo-melee.json",
+        "postbonus-eskimo-melee"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-start-postbonus-eskimo-melee-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_continuous_playthrough.mjs",
+        "earned-level09-course2-crp",
+        "tools/routes/level09-course2-postbonus-eskimo-melee.json",
+        "postbonus-eskimo-melee",
+        "postbonus-eskimo-start"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-start-postbonus-eskimo-melee-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level09-course2-crp",
+        "level.09"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-end-capture0.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-scene-snapshot.mjs",
+        "level09-course2-crp-postbonus-eskimo-end-state",
+        "earned-level09-course2-crp",
+        "[-6000,6000,-6000,8000]"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-end-capture1.log"
+    },
+    {
+      "arguments": [
+        "node",
+        ".local/reference/read-planning-state.mjs",
+        "earned-level09-course2-crp",
+        "level09-course2-crp-postbonus-eskimo-end-planning-state"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-end-capture2.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level09_context.mjs",
+        "earned-level09-course2-crp",
+        "postbonus-eskimo-end"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/level09-course2-crp-postbonus-eskimo-end-capture3.log"
+    }
+  ],
+  "postbonus-eskimo-start": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 14673,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 14673,
+      "state": {
+        "x": -1294.9051513671875,
+        "y": 396.39215087890625,
+        "z": 768.1116333007812,
+        "yawUnits": 146,
+        "animation": "fire1m",
+        "frame": 5.5,
+        "health": 20,
+        "coins": 424,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "model": {
+    "path": "evidence/browser/level09-continuation-course2-crp-postbonus-eskimo-start-postbonus-eskimo-melee-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "stopReason": "all observed targets reached",
+      "minimumHealth": 20,
+      "maximumFall": 0,
+      "minimumEnemyDistance": 185.1860486597152,
+      "end": {
+        "tag": "end",
+        "tick": 15123,
+        "position": {
+          "x": -1385.5914306640625,
+          "y": 393.3429870605469,
+          "z": 1169.9183349609375
+        },
+        "yaw": 1714,
+        "animation": "fire1m",
+        "sourceAnimation": "fire1m",
+        "sourceFrame": 6,
+        "targetFrame": 7,
+        "phase": {
+          "phase": 1,
+          "drawPhase": 0,
+          "quarterStep": true
+        },
+        "grounded": true,
+        "groundObject": 152692,
+        "health": 20,
+        "coins": 424,
+        "lives": 3,
+        "gloves": 0,
+        "gloveInFlight": false,
+        "checkpoints": 0,
+        "freezeTicks": 0,
+        "fallTicks": 0,
+        "cachedControls": {
+          "turn": 0,
+          "forward": 0.9200000166893005,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 17,
+          "backward": 0
+        },
+        "inputState": {
+          "stationaryCount": 0,
+          "stationaryCooldown": 0,
+          "stationaryReady": 0,
+          "walkableGrace": 1,
+          "stationaryJump": 0,
+          "previousGrounded": 1,
+          "jumpPrevious": 0,
+          "jumpStart": 0,
+          "airFrames": 0,
+          "groundFrames": 336,
+          "groundLow": 0,
+          "groundHigh": 0,
+          "noGround": 0,
+          "gravityTicks": 0,
+          "forcedGround": 0
+        },
+        "surfaceMaterial": 0,
+        "iceInertia": [
+          0,
+          0,
+          0
+        ],
+        "rootScale": 1,
+        "floorQueryFound": true,
+        "cameraKillLatched": false,
+        "cameraKill2Latched": false,
+        "nearestEnemy": {
+          "name": "PINGWIN1",
+          "state": 1,
+          "position": {
+            "x": 360.09075927734375,
+            "y": 1064.33056640625,
+            "z": 566.0203857421875
+          },
+          "distance": 1847.1867911365207
+        }
+      }
+    }
+  },
+  "live": {
+    "path": "evidence/browser/earned-level09-course2-crp-postbonus-eskimo-melee-postbonus-eskimo-start-continuous.json",
+    "success": true,
+    "reason": "all observed targets reached",
+    "after": {
+      "tick": 15129,
+      "mode": "paused",
+      "scene": "level.09",
+      "sampledScene": "level.09",
+      "state": {
+        "x": -1386.1925048828125,
+        "y": 393.3426818847656,
+        "z": 1173.5487060546875,
+        "yawUnits": 1714,
+        "animation": "fire1m",
+        "frame": 7.5,
+        "health": 20,
+        "coins": 424,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 3,
+        "drawPhase": 2,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 13778,
+        "suspended": false,
+        "checkpointTick": 1204
+      },
+      "animation": "fire1m",
+      "grounded": true,
+      "groundObject": 152692,
+      "groundKind": "static",
+      "directionDelay": {
+        "forward": 16,
+        "backward": 0
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      }
+    }
+  },
+  "postbonus-eskimo-end": {
+    "bundle": "index-CRP2wjzP.js",
+    "tick": 15129,
+    "before": {
+      "mode": "paused",
+      "scene": "level.09",
+      "tick": 15129,
+      "state": {
+        "x": -1386.1925048828125,
+        "y": 393.3426818847656,
+        "z": 1173.5487060546875,
+        "yawUnits": 1714,
+        "animation": "fire1m",
+        "frame": 7.5,
+        "health": 20,
+        "coins": 424,
+        "gloves": 0,
+        "lives": 3,
+        "checkpoints": 0,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "scripts": [
+        "http://127.0.0.1:4179/assets/index-CRP2wjzP.js"
+      ]
+    }
+  },
+  "result": "Observed route passed"
+}

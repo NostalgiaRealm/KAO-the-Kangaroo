@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "createdUtc": "2026-10-26T17:39:56.414782+00:00",
+  "status": "Prospective bounded original-instruction design recorded before native execution. No product correction proposed.",
+  "question": "Does the original near-horizontal perimeter direction path produce a different actual narrowphase contact result for supplied geometry, beyond unused diagnostic line constants?",
+  "originalEntry": "00423820",
+  "productionCaller": {
+    "original": "0046a7b0 calls423820 with radius25,height100,step40,bottom20,current and previous positions,mask9,callback469ed0.",
+    "port": "TriangleWorld.move invokes nativePlayerCollision; that solver invokes nativePlayerSeparationDirection422fd0 and nativePlayerSeparationDistance4234e0 after clipping and polygon intersection.",
+    "nativeObservationAddresses": [
+      "00422fd0 entry and its true return address",
+      "00423110 branch entry",
+      "00452370 entry and its true return address",
+      "00425240 sphere-enumeration hook",
+      "mapped callback RET"
+    ]
+  },
+  "operationsUnderInvestigation": [
+    "452370 source line normalization and products/addition at measuredPC24.",
+    "422fd0 near-horizontal polygon orientation, maximum signed distance and resulting horizontal direction.",
+    "Original422fd0/4234e0 and parent423820 execute without replacing arithmetic; complete parent result is the acceptance criterion."
+  ],
+  "inputsDescription": {
+    "scene": "level.01",
+    "sourceFaces": [
+      [
+        7320,
+        0
+      ],
+      [
+        8810,
+        0
+      ],
+      [
+        13610,
+        21
+      ]
+    ],
+    "caseCount": 8,
+    "selection": "First4 eligible source owners generated16 deterministic edge-midpoint controls. Eight were not admitted by current production sphere query and remain in the failed intake; eight admitted controls on three owners are retained. Selection was by branch/caller eligibility, not numerical mismatch.",
+    "queryConstruction": "First two eligible non-axis edges length>=35; prepared point5 or10 outside edge and30 below midpoint, prior point20 outside at sameY. Float32 input values. Selected face floor query at+50 rejects each outside point.",
+    "geometry": "Original raw32-byte face and16-byte vertex records, source indices/order/planes, with only loader455a60 face flags applied. Prepared equality and Z-reflected/reversed polygon relationship asserted.",
+    "shape": "Standard source25/100/40/20. The positions are controlled probes, not captured gameplay; competing world faces and complete floor/body caller state are absent."
+  },
+  "executionBoundary": {
+    "realOriginal": "All parent423820 clipping, originalCRTsort, cylinder/cone predicates, direction, distance and final checks. Read-only call/return observers.",
+    "replaced": "Only original425240 candidate enumeration returns one already-admitted supplied face; final callback records arguments and returns. No predicate/math/result replaced.",
+    "fpcw": "007f",
+    "budget": "Eight fresh machines;3seconds/2million instructions maximum each. Stop and retain failure if return,source-byte,branch-entry or observer guards fail.",
+    "preservation": "PE,extracted map,prepared scene,prior20-case receipt and product source remain unchanged. No Wine, browser, campaign or build."
+  },
+  "outputs": [
+    "Final native success/displacement/contact direction/mode compared with production in prepared coordinates.",
+    "Original422fd0 polygon/plane/origin inputs and final direction, plus452370 inputs/results to localize a demonstrated difference.",
+    "Actual near-horizontal branch entry count and sphere-hook metadata.",
+    "Exact source geometry identity and before/after immutable input hashes."
+  ],
+  "decisionRule": "No product edits. If final contact direction/displacement differs, isolate the consumed source operation and write a prospective change for root registration. If no contact difference emerges, retain bounded no-change result and stop. Tiny unused intermediates alone are insufficient.",
+  "limitations": [
+    "No claim that all original sphere admission matches; excluded cases are not investigated here.",
+    "No full-world mixed-category/contact-order or live path/damage effect claim.",
+    "Other numerical branches are outside this scoped comparison.",
+    "Prior20 native fixtures are neither overwritten nor rerun."
+  ],
+  "inputs": {
+    "tools/native/review_player_perimeter.py": "b4316cb198787dd21e81580e5204e94aad217f97d7cead8ff610263667d8dfd5",
+    "tools/prepare_player_perimeter_probe.mjs": "be83af23ab51130264d8ca1c20bb0c5c2ee49795047c9b80542ed8696f48935f",
+    "tools/native/emulate_particle_scheduler.py": "12853ada1179b71b007fee1c11a766e54f7815829c43a1ac91da6b50a5b6143a",
+    "tools/native/emulate_player_collision.py": "258454ce9e0d4206feea53f9e692ceadf736140c43c313028b58e3ae02857185",
+    "evidence/native/player-perimeter-probe-inputs-20261026.json": "3b9429bfe179fe9894a33d8e1dbd6bb030a3d0a2e15f4522cbd7e2c84432cdb8",
+    "evidence/native/player-perimeter-probe-inputs-failed-20261026-a.json": "d429564ff1c09b5637c21617d8f10742882c0aa26a7cc4abcea8ac1d4f255512",
+    "evidence/native/player-perimeter-intake-attempt-a-20261026.mjs": "7d77ceb473b4e0aa913c53a9e745af92dcb66346387a3931b22b06885c10061b",
+    "evidence/native/player-collision-emulated.json": "e1a95099b5a67be277bfe4b71d15ccc1fb4236232cf6242c50077c7bd50ea71a",
+    "evidence/native/player-separation-source-review-20261026.json": "d48ece7fd213af4f03710ad097de06cfe5109f9e9ac085b30498e187155ddd00",
+    "evidence/native/player-separation-source-review-correction-20261026.json": "96b204a10c61b0b7f5b9d8fa7452378049874a9f1f178e6b62d3182d284cc0a8",
+    "public/assets/scenes/level.01.json": "2a2f9439598f8bdea83693cfe1495ecb8bdb9f723d1c486816cb6ecbb8ba786c",
+    "extracted/world/level.01/map-win.bin": "b6e0f07d9d5688bd33ef80d9041f1d3bf31165e802f7f5dd8260e1b6ee0273b2",
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+    "src/game/native-player-collision.js": "d60d8fde923b89270bfa9d29fd431664da4f74acd0256141066554b5e1b9e533",
+    "src/game/native-camera-collision.js": "730a7eddf14b4bd3733caf08db20c41e71a7593db4eea891bc86e96ba202fbeb",
+    "src/game/collision.js": "75e3c826122d6575bd40ae56104fa96d04eaa3b8c1fe35881f1b08e1f975c0b5",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/0046a7b0.c": "10181925f75a8be7163f5624752ae2d07013b2850f1f6489039e4a3d5ed55bc3",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/0046a7b0.asm": "4883cf734d9ff5072d7c5e4d57d7799426f162f6d4ff065ba2f5c0328bf01da6",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00423820.c": "0f3ed954bbd9615435cd0b59ccc06d001aeb28ed47ecc3eaa637ea7c27a41777",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00423820.asm": "dd43d2cc02098f66143b68f182da75f2001d4bfc4175f409cc4857697c2e1fc8",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00422fd0.c": "0081b25cbff65f2b3c69d441bdb404af250b120b617be7742b5279fdaa6b707a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00422fd0.asm": "9bebe4d5664202f0a3f2e04d2bd1821e79f4c87f8fde264f598c8b964f3443dd",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00452370.c": "875e58ee0f487a36262768baf34026a788f0f9fb90677d56b16cf0795dc71dc1",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00452370.asm": "63086ca64b52e694b516ea30d325f7a571934c3606c690833eb843751799c2aa",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004234e0.c": "d898ea9354475ea3da5345b21c943b3e131eac09b6d29c7215383791877e70b0",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004234e0.asm": "d639bba59e0abe6b3c1d44a41bcdf3ea79e67e8981e2b1e90c5ade0ffedaa273",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/004228f0.c": "c76cd4c008b1a5d9d73c935dbf1f102251ce9a685327f91600ecf2cf8a0dd24a",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/004228f0.asm": "11da20c1825f266f3b35fd997cc0d284ad973c9f5d6e7b1eaad0d4fbb0e82dfa",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00423310.c": "636db7239905eae5ef87d7572a46834fbb34779ee01aa0094f023516ba10ae13",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00423310.asm": "ac0c931eb48fc7661cb88406f97b7f8ad48405534d3b777e1560ab4295411fc2",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00422c00.c": "6f4cb456ce1d228abf861232580e108641abfba91e0c7c07c9620713cf5099e7",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00422c00.asm": "a47a30bd1b94a5b8c2949af1c88408640eb2bf23f66042fb8964dbd06a3cd0b2",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/functions/00422dc0.c": "f3b02e4a5a395c2b411477da524032eb0f5a711ecbde77e95fb9cf6fae6b6bf1",
+    "recovered-source/modules/installed-kao.exe/attempt-0003/export/assembly/00422dc0.asm": "0e54898c38abea115f5f157972fad2b1451b8f1cabf05b9b7b3d0fec07dff322"
+  }
+}

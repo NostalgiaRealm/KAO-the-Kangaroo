@@ -1,0 +1,59 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 004a3520 FUN_004a3520
+ * Signature and identifiers may be inferred. Body: 004a3520-004a36e5
+ * Decompiler message: 
+ */
+
+int FUN_004a3520(float *param_1,float param_2,float param_3,int param_4,float param_5,float *param_6
+                ,float *param_7)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float local_8;
+  int local_4;
+  
+  local_8 = *param_1;
+  local_4 = 0;
+  while (((local_8 <= param_2 && (0.0 < param_5)) || ((param_2 <= local_8 && (param_5 < 0.0))))) {
+    DAT_0061a514 = DAT_0061a514 + param_3;
+    if ((DAT_0061a514 <= 0.0) && (param_3 < 0.0)) {
+      if (DAT_0061a510 == 0) {
+        DAT_0061a510 = *(uint *)(&DAT_0061a410 + param_4 * 4);
+      }
+      DAT_0061a514 = DAT_0061a514 + 1.0;
+      DAT_0061a510 = DAT_0061a510 - 1;
+    }
+    if ((1.0 <= DAT_0061a514) && (0.0 < param_3)) {
+      DAT_0061a510 = (DAT_0061a510 + 1) % *(uint *)(&DAT_0061a410 + param_4 * 4);
+      DAT_0061a514 = 0.0;
+    }
+    thunk_FUN_004a33c0(param_6,&DAT_005f6410 +
+                               (((int)DAT_0061a510 % *(int *)(&DAT_0061a410 + param_4 * 4)) * 0x40 +
+                               param_4) * 0x24,
+                       &DAT_005f6410 +
+                       (((int)(DAT_0061a510 + 1) % *(int *)(&DAT_0061a410 + param_4 * 4)) * 0x40 +
+                       param_4) * 0x24,DAT_0061a514);
+    param_6[1] = param_7[1];
+    fVar1 = *param_7;
+    fVar2 = *param_6;
+    fVar3 = param_7[1];
+    fVar4 = param_6[1];
+    fVar5 = param_7[2];
+    fVar6 = param_6[2];
+    *param_7 = *param_6;
+    param_7[1] = param_6[1];
+    local_4 = local_4 + 1;
+    param_7[2] = param_6[2];
+    local_8 = SQRT((fVar3 - fVar4) * (fVar3 - fVar4) +
+                   (fVar5 - fVar6) * (fVar5 - fVar6) + (fVar1 - fVar2) * (fVar1 - fVar2)) * param_5
+              + local_8;
+  }
+  *param_1 = local_8;
+  return local_4;
+}
+

@@ -1,0 +1,28 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bcb92 FUN_004bcb92
+004bcb92	8b4c2404	MOV ECX,dword ptr [ESP + 0x4]
+004bcb96	33d2	XOR EDX,EDX
+004bcb98	890dc07b6400	MOV dword ptr [0x00647bc0],ECX
+004bcb9e	b838304e00	MOV EAX,0x4e3038
+004bcba3	3b08	CMP ECX,dword ptr [EAX]
+004bcba5	7420	JZ 0x004bcbc7
+004bcba7	83c008	ADD EAX,0x8
+004bcbaa	42	INC EDX
+004bcbab	3da0314e00	CMP EAX,0x4e31a0
+004bcbb0	72f1	JC 0x004bcba3
+004bcbb2	83f913	CMP ECX,0x13
+004bcbb5	721d	JC 0x004bcbd4
+004bcbb7	83f924	CMP ECX,0x24
+004bcbba	7718	JA 0x004bcbd4
+004bcbbc	c705bc7b64000d000000	MOV dword ptr [0x00647bbc],0xd
+004bcbc6	c3	RET
+004bcbc7	8b04d53c304e00	MOV EAX,dword ptr [EDX*0x8 + 0x4e303c]
+004bcbce	a3bc7b6400	MOV [0x00647bbc],EAX
+004bcbd3	c3	RET
+004bcbd4	81f9bc000000	CMP ECX,0xbc
+004bcbda	7212	JC 0x004bcbee
+004bcbdc	81f9ca000000	CMP ECX,0xca
+004bcbe2	c705bc7b640008000000	MOV dword ptr [0x00647bbc],0x8
+004bcbec	760a	JBE 0x004bcbf8
+004bcbee	c705bc7b640016000000	MOV dword ptr [0x00647bbc],0x16
+004bcbf8	c3	RET

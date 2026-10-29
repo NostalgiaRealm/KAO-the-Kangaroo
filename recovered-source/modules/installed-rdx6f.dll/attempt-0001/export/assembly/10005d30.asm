@@ -1,0 +1,5 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 10005d30 FUN_10005d30
+10005d30	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+10005d34	8b048544e10d10	MOV EAX,dword ptr [EAX*0x4 + 0x100de144]
+10005d3b	c3	RET

@@ -1,0 +1,163 @@
+{
+  "scope": "CPU-only Level08 opening candidate using current corrected player input/direction-delay code. Two bounded trials passed with100health; not an earned/native traversal. Original failed early jumps and held-jump bounces remain retained as rejected strategies, not engine defects.",
+  "scene": "level.08",
+  "progressionIndex": 7,
+  "preconditions": [
+    "Observe actual authored Level08 spawn near[89.46,-652.036,-843.221] on the new production build; do not transfer a CPU state into the browser.",
+    "Wait through enter until stopped, alive and grounded; the CPU reference begins stop at121.",
+    "zone_lont has not fired and all four kladka_tnt bridges remain unactivated.",
+    "Use the updated continuous trusted-key loop with jumpTicks/land/wait support. Preserve keys across walk/jump legs and execute only the explicit neutral waits. A fresh owned scene-scopes.json is required for read-only grounded observations."
+  ],
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "jumpTicksMeaning": "Hold jump only while elapsed logical ticks since this leg started is less than72; then release even before arrival. Do not restart the pulse on landing or observation.",
+    "landMeaning": "A jump leg completes only inside its radius AND grounded. Continue steering after jump release if still outside radius.",
+    "waitMeaning": "Release all keys for the exact stated logical ticks, then continue within the same loop.",
+    "failStops": [
+      "health below starting value",
+      "playerY below -780 (conservative planner stop, not a native death predicate)",
+      "clock rewind",
+      "observation gap above32",
+      "leg maxTicks exceeded",
+      "unexpected scene or mode change"
+    ],
+    "stopOnDamage": true,
+    "minimumY": -780
+  },
+  "sections": {
+    "spawn-to-kra00": [
+      {
+        "kind": "walk",
+        "target": [
+          120,
+          -600
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "milestone": "departure edge on kladka_tnt_02"
+      },
+      {
+        "kind": "walk",
+        "target": [
+          100,
+          -300
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true,
+        "milestone": "grounded on kladka_tnt_01; fuse now active"
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          0,
+          -200
+        ],
+        "radius": 6,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "milestone": "departure edge of timed TNT platform"
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -75,
+          60
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true,
+        "milestone": "grounded on kra_02 before TNT bridge activation"
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -104,
+          300
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true,
+        "milestone": "grounded on large kra_00"
+      },
+      {
+        "kind": "wait",
+        "ticks": 24
+      },
+      {
+        "kind": "walk",
+        "target": [
+          -104,
+          450
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "milestone": "large platform center"
+      },
+      {
+        "kind": "wait",
+        "ticks": 60,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-opening-westedge-cadence5-seed1-launch120_-600-pulse.json",
+    "level08-opening-westedge-cadence8-seed2-launch120_-600-pulse.json"
+  ],
+  "expectedCPUOnly": {
+    "health": 100,
+    "damageEvents": 0,
+    "firstTNTArrivalTicks": [
+      425,
+      426
+    ],
+    "kra02ArrivalTicks": [
+      700,
+      705
+    ],
+    "endTicks": [
+      1037,
+      1038
+    ],
+    "endRegion": {
+      "x": [
+        -105,
+        -103
+      ],
+      "y": [
+        -701,
+        -699
+      ],
+      "z": [
+        435,
+        438
+      ]
+    },
+    "sourceTimer": "In5tick trial b_boom736 and bridge activation740. These absolute ticks are observations, not admission guards."
+  },
+  "next": "Pause on kra_00 and capture ordinary read-only position/platform/script state before planning the next floating-platform sequence. No downstream route has been validated."
+}

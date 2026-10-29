@@ -1,0 +1,58 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 00401447 thunk_FUN_004938b0
+ * Signature and identifiers may be inferred. Body: 00401447-0040144b
+ * Decompiler message: 
+ */
+
+void thunk_FUN_004938b0(int param_1,int param_2,int param_3,int param_4,float param_5,
+                       undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9,
+                       undefined4 param_10)
+
+{
+  float *pfVar1;
+  int iVar2;
+  float fStack_80;
+  float fStack_7c;
+  float afStack_78 [10];
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  float fStack_40;
+  float fStack_3c;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  float fStack_20;
+  float fStack_1c;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+  
+  (*DAT_005ccda8)(3,param_6);
+  fStack_80 = (float)((DAT_00632c88 * param_1) / 0x280);
+  fStack_7c = (float)((DAT_00628c74 * param_2) / 0x1e0);
+  afStack_78[6] = (float)(((param_3 + param_1) * DAT_00632c88) / 0x280);
+  afStack_78[2] = (float)param_7;
+  fStack_3c = (float)(((param_4 + param_2) * DAT_00628c74) / 0x1e0);
+  afStack_78[3] = (float)param_8;
+  uStack_50 = param_9;
+  uStack_4c = param_8;
+  uStack_10 = param_9;
+  uStack_c = param_10;
+  uStack_30 = param_7;
+  uStack_2c = param_10;
+  pfVar1 = afStack_78;
+  iVar2 = 4;
+  afStack_78[7] = fStack_7c;
+  fStack_40 = fStack_80;
+  fStack_20 = afStack_78[6];
+  fStack_1c = fStack_3c;
+  do {
+    pfVar1[4] = param_5;
+    *pfVar1 = DAT_004de6b8;
+    pfVar1[1] = DAT_004de6bc;
+    pfVar1[5] = 0.0;
+    pfVar1 = pfVar1 + 8;
+    iVar2 = iVar2 + -1;
+  } while (iVar2 != 0);
+  thunk_FUN_0043a3f0(&fStack_80,4);
+  return;
+}
+

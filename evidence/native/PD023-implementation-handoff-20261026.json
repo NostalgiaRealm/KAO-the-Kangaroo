@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "change": "PD023",
+  "stage": "Implemented and focused production-component checks passed; independent final source review and root combined build pending.",
+  "sourceChanges": [
+    {
+      "path": "src/game/collision.js",
+      "beforeSha256": "1dae485bae278b72f63966bd8ece1d7f2351fb0eeaf869b8a620d9650bf27e2e",
+      "afterSha256": "5c9640de043262922b3085bacb9ed4ab9bf10ab157f6fbdb658e172928edc6b9",
+      "scope": "Only floorAt maximum setup: float32 call operands and rounded sum once before unchanged nearby/evaluator loop."
+    }
+  ],
+  "unchangedBoundaries": {
+    "src/map-floor-query.js": true,
+    "src/proxy-floor-query.js": true,
+    "src/object-state.js": true
+  },
+  "sourceValidation": {
+    "log": "evidence/native/PD023-focused-tests-20261026.txt",
+    "command": "node --test tests/floor-dispatch-maximum.test.js",
+    "passed": 2,
+    "failed": 0,
+    "durationMs": 101.543817,
+    "originalControls": 4,
+    "originalOwnerCount": 137,
+    "originalFaceCount": 2539,
+    "coverage": [
+      "Actual production floorAt with all Level1 static source owners, runtime flags and competing candidates; no nearby override.",
+      "Exact original hit/no-hit, accepted float32 height, owner/category and static support absence.",
+      "Owner mask, ignoreOwner, slope, below filter, infinite maximum preserved under directly relevant controls.",
+      "Operand quantization checked with tiny perturbations that map to retained native float inputs; this is ABI-derived, not a new original capture."
+    ]
+  },
+  "originalEvidence": "Corrected-b probe executes authentic44d60/44e90/4acd50 plus original4a8310/4a7e80 initialization. All137 raw owners/2539faces retained. Attempt-a observation-only callback failure and exact helper remain separately preserved.",
+  "result": "One previously missed full-static floor admission now matches original; all four native controls pass.",
+  "limitations": [
+    "Moving/pushable/proxy lists omitted in both original and port component fixture; no claim for full original scene or live player/campaign.",
+    "Actual floorAt static result exposes owner/category/height, not static face index. Prior full-candidate diagnostic proves selected source face10 for the original controls.",
+    "Historical comparison remains bound to before-source and is not relabeled as current production result.",
+    "No face kernels, owner masks/boxes, ranking/order, below threshold, support, assets or clocks changed.",
+    "No new original execution beyond corrected four-case probe; no broad suite/build/browser/Wine/campaign run for implementation."
+  ],
+  "pending": [
+    "Independent final read-only implementation review.",
+    "Root-owned combined source build with separately authorized PD022; no repeated bridge/loader browser needed unless new failure."
+  ],
+  "files": {
+    "src/game/collision.js": "5c9640de043262922b3085bacb9ed4ab9bf10ab157f6fbdb658e172928edc6b9",
+    "tests/floor-dispatch-maximum.test.js": "09db77d63d4cc160cbedfaf74f51f9d5f9ec1bff82cf3abe8e0a4ef0be56f7fa",
+    "evidence/native/PD023-focused-tests-20261026.txt": "a7e29c628492d5b1fd24609eb056da647000047f2213f6cc918cd4de76a3cd80",
+    "evidence/native/PD023-before-source-20261026.json": "8ef2f05bbbd2d448b94fae091e239ecdc6688fe104f0f8934bf2c0a8208ab045",
+    "evidence/native/PD023-after-20261026/src/game/collision.js": "5c9640de043262922b3085bacb9ed4ab9bf10ab157f6fbdb658e172928edc6b9",
+    "evidence/native/PD023-source-delta-20261026.patch": "d6d9506d37e316bee10435ecf9023839930d52ee97c47772528c8d14f99c5245",
+    "evidence/native/PD023-floor-maximum-proposal-20261026.json": "11147cf6f6fbd6a9f2f236df0a106731bb6e4c849f7bf5c9a6fca1405d957d37",
+    "evidence/native/floor-dispatch-maximum-proposal-20261026.md": "4c2ee5e0a3b55c48696742d8acf1029a422d8a716fcf781b976f5243d57d1943",
+    "evidence/native/PD023-independent-probe-review-20261026.json": "d9b4979e0fc03fd9ad49732587aa1fe28ba2db70875b6e616ddeaaec12b70460",
+    "evidence/native/floor-dispatch-maximum-probe-design-20261026.json": "ecaca579378166f0d123e7c1e5b23eb10aeaeef446858bb91513e591ebf7a970",
+    "evidence/native/floor-dispatch-maximum-original-20261026.json": "596fe3cc33023496ec514679ceeb37cd661e321ca3b4282ef33e3b220abc6ef7",
+    "evidence/native/floor-dispatch-maximum-helper-attempt-a-20261026.py": "1af435c6dcf37985b8c7ef1bfefd0fb712c88f9ec83a2cdf1f85903e164338c5",
+    "evidence/native/floor-dispatch-maximum-probe-observation-correction-20261026.json": "f5dfdc98fdc79566da6aaea4ab94afb90e4f92f381511e16737a1e926a80891c",
+    "evidence/native/floor-dispatch-maximum-original-20261026-b.json": "992bf63b5d9b9131cf33fd962c2bbaf768060edbf7f885ab83b4df90325e50d1",
+    "evidence/native/floor-dispatch-maximum-comparison-20261026.json": "dc791c7b5589258ed3dab3f90a9f84e5d15329cf574adffc71d0398faab25653",
+    "tools/native/review_floor_dispatch_maximum.py": "a9848313002ef99bcb8ff94d770988ee5a63b8d4986993b2ad183e2376904524",
+    "tools/compare_floor_dispatch_maximum.mjs": "a9007dd3b0433e7f609911551b7241df465e45fcd04f34b13248b41a0819f8e5",
+    "src/map-floor-query.js": "1165deac334eb9cbebbce64a017af297b9af95be91bd01a08f9085dfc35831f1",
+    "src/proxy-floor-query.js": "ca6960fa9ba81a3b0513ad401a082e2ac07439d0240f1d8415a6177a48f825bb",
+    "src/object-state.js": "d204c4f626fe2c5cdbf856cd5e0d0dd8f40bb770baae7ed28d7749e4c901303b",
+    "public/assets/scenes/level.01.json": "2a2f9439598f8bdea83693cfe1495ecb8bdb9f723d1c486816cb6ecbb8ba786c",
+    "extracted/world/level.01/map-win.bin": "b6e0f07d9d5688bd33ef80d9041f1d3bf31165e802f7f5dd8260e1b6ee0273b2",
+    "recovered-source/inputs/installed-kao.exe/kao.exe": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754"
+  }
+}

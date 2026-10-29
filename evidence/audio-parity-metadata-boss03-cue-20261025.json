@@ -1,0 +1,2631 @@
+{
+  "scope": "Offline metadata inventory from saved reports only. Sample IDs are local to the native process and are joined through captured filenames, not compared numerically with browser slots. Name normalization removes waves.win/ and.wav and lowercases. No waveform/audio output analysis; absence of a short cue in sampled metadata is not proof of silence. No identical tick/pose/RNG/process-history assumption.",
+  "inventory": {
+    "path": "evidence/audio-parity-inventory-20261025.json",
+    "sha256": "2cfbd7c6e182fd2bf852c4eebbbf5ee378f01ec829691783e88885ecb9f82b8c"
+  },
+  "native": {
+    "path": "evidence/reference/audio-sample32-boss03-20261025-a/report.json",
+    "sha256": "0d094a74f37f84949426f8bca98abfce6d4e7f3942172a09fdd5e826984d1ac0",
+    "completed": true,
+    "scene": "boss.03",
+    "nonfiniteTokensMappedToNull": 0
+  },
+  "browser": {
+    "path": "evidence/browser/audio-parity-browser-boss03-cue-a/report.json",
+    "sha256": "04c06c98d92a81c6729d99ea50a4741ff7c9a17b74899ff22e1f2404c78e07af",
+    "captureSucceeded": true,
+    "bundle": "index-CUEg92ts.js",
+    "bundleSha256": "eac6963e5927899507205150aaa72258476e1a1b3c7f7f3a35db0af8a5963812"
+  },
+  "coordinateNote": "Native XYZ versus browser prepared XYZ: reflect Z once before geometric comparisons. Emitter near/far integers in native report are raw float32 bits decoded here. Native frequencyRatio is the recorded field; browser rate is accepted playback ratio. Gain units differ intentionally.",
+  "comparisonLimit": "Native mixer cadence is outer-render callback; browser normalized8ms tick. Boss2 browser phases are8s versus native10s to avoid natural death during observation overhead. Phase lengths and cumulative world ticks are not equivalent. Later phases may have different NPC phases/pose, and native/browser menu navigation occurs on differing pages. Inspect captured positions/settings and recordings before attributing mix differences to a defect.",
+  "browserRangeAudit": {
+    "source": "43bac0 character256/1200;4564b0 animated map object360/1200. Classification uses actual dispatch IDs, not sample filename. No observed row means this path was not exercised.",
+    "groups": [
+      {
+        "role": "character",
+        "id": "owner:4/animation:enemy:0:oneShot",
+        "name": "charact/fly",
+        "near": 256,
+        "far": 1200,
+        "expectedNear": 256,
+        "expectedFar": 1200,
+        "matches": true,
+        "observations": 209,
+        "firstTick": 396,
+        "lastTick": 3713
+      }
+    ]
+  },
+  "captureStatus": {
+    "nativeCompleted": true,
+    "browserSucceeded": true,
+    "browserErrors": [],
+    "browserHttpFailures": [],
+    "browserRequestFailures": [
+      {
+        "url": "http://127.0.0.1:36135/assets/audio/waves.win/stracks/80.adp.wav",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:36135/assets/audio/waves.win/stracks/100.adp.wav",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://127.0.0.1:36135/assets/audio/waves.win/stracks/101.adp.wav",
+        "error": "net::ERR_ABORTED"
+      }
+    ],
+    "qualification": "Metadata inventories may be useful even from failed capture; they never upgrade a failed capture to completed verification."
+  },
+  "phases": [
+    {
+      "nativePhase": "stationary-baseline",
+      "browserPhase": "baseline-music1-effects1",
+      "nativeTicks": [
+        305,
+        1559
+      ],
+      "browserTicks": [
+        396,
+        1653
+      ],
+      "nativeHealth": {
+        "count": 391,
+        "min": 100,
+        "median": 100,
+        "max": 100
+      },
+      "browserHealth": {
+        "count": 197,
+        "min": 100,
+        "median": 100,
+        "max": 100
+      },
+      "nativeDuration": 10.007874965667725,
+      "browserDuration": 10.049,
+      "native": {
+        "observationCount": 391,
+        "coherentMixerTickCount": 389,
+        "samples": [
+          {
+            "name": "a_grecja",
+            "nativeSampleIds": [
+              83
+            ],
+            "physicalObservations": 391,
+            "observedRows": 391,
+            "observedFraction": 1,
+            "rawVolume": {
+              "count": 391,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 391,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 391,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 391,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 391,
+            "emitterNear": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          {
+            "name": "charact/fly",
+            "nativeSampleIds": [
+              84
+            ],
+            "physicalObservations": 172,
+            "observedRows": 172,
+            "observedFraction": 0.4398976982097187,
+            "rawVolume": {
+              "count": 172,
+              "min": 0.3454820513725281,
+              "median": 0.8104156255722046,
+              "max": 0.9762722849845886
+            },
+            "pan": {
+              "count": 172,
+              "min": -0.18014578521251678,
+              "median": -0.01151521410793066,
+              "max": 0.1438010334968567
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 172,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 172,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 172,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 183,
+            "emitterNear": {
+              "count": 183,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 183,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "charact/odkret",
+            "nativeSampleIds": [
+              69
+            ],
+            "physicalObservations": 32,
+            "observedRows": 32,
+            "observedFraction": 0.08184143222506395,
+            "rawVolume": {
+              "count": 32,
+              "min": 0.9790200591087341,
+              "median": 0.9790200591087341,
+              "max": 0.9990000128746033
+            },
+            "pan": {
+              "count": 32,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 32,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 32,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 32,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 33,
+            "emitterNear": {
+              "count": 33,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 33,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "charact/zakret",
+            "nativeSampleIds": [
+              68
+            ],
+            "physicalObservations": 31,
+            "observedRows": 31,
+            "observedFraction": 0.0792838874680307,
+            "rawVolume": {
+              "count": 31,
+              "min": 0.9790200591087341,
+              "median": 0.9790200591087341,
+              "max": 0.9990000128746033
+            },
+            "pan": {
+              "count": 31,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 31,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 31,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 31,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 33,
+            "emitterNear": {
+              "count": 33,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 33,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "engine/prad",
+            "nativeSampleIds": [
+              5
+            ],
+            "physicalObservations": 0,
+            "observedRows": 0,
+            "observedFraction": 0,
+            "rawVolume": null,
+            "pan": null,
+            "recordedPitchOrAcceptedRate": null,
+            "requestedPoolPitch": null,
+            "nativePlayingObservations": 0,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 391,
+            "emitterNear": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          }
+        ],
+        "musicSlider": {
+          "count": 391,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "effectsSlider": {
+          "count": 391,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGain": null,
+        "musicGainUnits": "DirectSound hundredthdB",
+        "positionSamples": [
+          {
+            "position": [
+              336.12188720703125,
+              34.257205963134766,
+              74.3647232055664
+            ],
+            "yaw": 23620,
+            "listener": [
+              336.12188720703125,
+              134.2572021484375,
+              74.3647232055664
+            ]
+          },
+          {
+            "position": [
+              336.12188720703125,
+              34.257205963134766,
+              74.3647232055664
+            ],
+            "yaw": 23620,
+            "listener": [
+              336.12188720703125,
+              134.2572021484375,
+              74.3647232055664
+            ]
+          }
+        ]
+      },
+      "browser": {
+        "observationCount": 197,
+        "samples": [
+          {
+            "name": "a_grecja",
+            "nativeSampleIds": [],
+            "physicalObservations": 197,
+            "observedRows": 197,
+            "observedFraction": 1,
+            "rawVolume": {
+              "count": 197,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 197,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 197,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 197,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 197,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 197,
+            "emitterNear": {
+              "count": 197,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 197,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "charact/den_land",
+            "nativeSampleIds": [],
+            "physicalObservations": 4,
+            "observedRows": 4,
+            "observedFraction": 0.02030456852791878,
+            "rawVolume": {
+              "count": 4,
+              "min": 0.9790199995040894,
+              "median": 0.9790199995040894,
+              "max": 0.9790199995040894
+            },
+            "pan": {
+              "count": 4,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 4,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 4,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 4,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 5,
+            "emitterNear": {
+              "count": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 5,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "charact/fly",
+            "nativeSampleIds": [],
+            "physicalObservations": 86,
+            "observedRows": 86,
+            "observedFraction": 0.4365482233502538,
+            "rawVolume": {
+              "count": 86,
+              "min": 0.33229926228523254,
+              "median": 0.78125,
+              "max": 0.9533719420433044
+            },
+            "pan": {
+              "count": 86,
+              "min": -0.16016842424869537,
+              "median": -0.01235381793230772,
+              "max": 0.14676670730113983
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 86,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 86,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 86,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 87,
+            "emitterNear": {
+              "count": 87,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 87,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "charact/hey",
+            "nativeSampleIds": [],
+            "physicalObservations": 6,
+            "observedRows": 6,
+            "observedFraction": 0.030456852791878174,
+            "rawVolume": {
+              "count": 6,
+              "min": 0.9790199995040894,
+              "median": 0.9790199995040894,
+              "max": 0.9990000128746033
+            },
+            "pan": {
+              "count": 6,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 6,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 6,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 6,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 6,
+            "emitterNear": {
+              "count": 6,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 6,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "engine/prad",
+            "nativeSampleIds": [],
+            "physicalObservations": 0,
+            "observedRows": 0,
+            "observedFraction": 0,
+            "rawVolume": null,
+            "pan": null,
+            "recordedPitchOrAcceptedRate": null,
+            "requestedPoolPitch": null,
+            "browserOutputVoiceObservations": 0,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 197,
+            "emitterNear": {
+              "count": 197,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 197,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          }
+        ],
+        "musicSlider": {
+          "count": 197,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "effectsSlider": {
+          "count": 197,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGain": {
+          "count": 197,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGainUnits": "HTMLMediaElement linear volume",
+        "positionSamples": [
+          {
+            "position": [
+              336.12188720703125,
+              34.257205963134766,
+              -74.3647232055664
+            ],
+            "yaw": 23620,
+            "listener": {
+              "position": [
+                336.12188720703125,
+                134.2572021484375,
+                -74.3647232055664
+              ],
+              "yawUnits": 23620
+            }
+          },
+          {
+            "position": [
+              336.12188720703125,
+              34.257205963134766,
+              -74.3647232055664
+            ],
+            "yaw": 23620,
+            "listener": {
+              "position": [
+                336.12188720703125,
+                134.2572021484375,
+                -74.3647232055664
+              ],
+              "yawUnits": 23620
+            }
+          }
+        ]
+      },
+      "ambient": {
+        "native": [
+          {
+            "zone": "z_zone_c",
+            "name": "a_grecja",
+            "authoredBounds": {
+              "min": [
+                -2207,
+                -434,
+                -2136
+              ],
+              "max": [
+                2191,
+                2247,
+                2280
+              ]
+            },
+            "nominalSpawnVolume": 1,
+            "authoredSpawnInside": true,
+            "insideListenerRows": 391,
+            "phaseRows": 391,
+            "expectedInsideRawVolume": 1,
+            "insideObservedRows": 391,
+            "insideObservedRawVolume": {
+              "count": 391,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "qualification": "Raw volume1 is the unscaled spatial target inside bounds. Fade, user volume, capacity and overlapping same-name zones still require inspection. Physical observations are allocated buffers, not proof of audible output. Outside-zone nominal spawn volume assumes fresh range residue."
+          }
+        ],
+        "browser": [
+          {
+            "zone": "z_zone_c",
+            "name": "a_grecja",
+            "authoredBounds": {
+              "min": [
+                -2207,
+                -434,
+                -2136
+              ],
+              "max": [
+                2191,
+                2247,
+                2280
+              ]
+            },
+            "nominalSpawnVolume": 1,
+            "authoredSpawnInside": true,
+            "insideListenerRows": 197,
+            "phaseRows": 197,
+            "expectedInsideRawVolume": 1,
+            "insideObservedRows": 197,
+            "insideObservedRawVolume": {
+              "count": 197,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "qualification": "Raw volume1 is the unscaled spatial target inside bounds. Fade, user volume, capacity and overlapping same-name zones still require inspection. Physical observations are allocated buffers, not proof of audible output. Outside-zone nominal spawn volume assumes fresh range residue."
+          }
+        ]
+      },
+      "pairedGeometry": {
+        "sampling": "At most8 evenly spaced rows each side; native coherent mixer snapshots only. One closest pair per exact filename. Listener and positional emitter distances<=1 world unit, yaw<=8 native units. No matching pair means no geometric comparison, not failure. Matching geometry alone does not establish matching fade/user volume/copy count or device output.",
+        "pairs": []
+      },
+      "cueVariantFamilies": [],
+      "observedPhysicalOnlyNative": [
+        "charact/odkret",
+        "charact/zakret"
+      ],
+      "observedPhysicalOnlyBrowser": [
+        "charact/den_land",
+        "charact/hey"
+      ]
+    },
+    {
+      "nativePhase": "stationary-effects-only",
+      "browserPhase": "effects-only-stationary",
+      "nativeTicks": [
+        1584,
+        2838
+      ],
+      "browserTicks": [
+        1653,
+        2907
+      ],
+      "nativeHealth": {
+        "count": 391,
+        "min": 80,
+        "median": 80,
+        "max": 100
+      },
+      "browserHealth": {
+        "count": 197,
+        "min": 20,
+        "median": 60,
+        "max": 100
+      },
+      "nativeDuration": 10.014259576797485,
+      "browserDuration": 10.042,
+      "native": {
+        "observationCount": 391,
+        "coherentMixerTickCount": 387,
+        "samples": [
+          {
+            "name": "a_grecja",
+            "nativeSampleIds": [
+              83
+            ],
+            "physicalObservations": 391,
+            "observedRows": 391,
+            "observedFraction": 1,
+            "rawVolume": {
+              "count": 391,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 391,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 391,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 391,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 391,
+            "emitterNear": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          {
+            "name": "charact/fly",
+            "nativeSampleIds": [
+              84
+            ],
+            "physicalObservations": 140,
+            "observedRows": 140,
+            "observedFraction": 0.35805626598465473,
+            "rawVolume": {
+              "count": 140,
+              "min": 0.3319304883480072,
+              "median": 0.7175697088241577,
+              "max": 1
+            },
+            "pan": {
+              "count": 140,
+              "min": -0.10280217975378036,
+              "median": -0.051192887127399445,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 140,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 140,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 140,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 149,
+            "emitterNear": {
+              "count": 149,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 149,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "charact/ouch",
+            "nativeSampleIds": [
+              49
+            ],
+            "physicalObservations": 8,
+            "observedRows": 8,
+            "observedFraction": 0.020460358056265986,
+            "rawVolume": {
+              "count": 8,
+              "min": 0.9790200591087341,
+              "median": 0.9790200591087341,
+              "max": 0.9990000128746033
+            },
+            "pan": {
+              "count": 8,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 8,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 8,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 8,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 9,
+            "emitterNear": {
+              "count": 9,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 9,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "engine/deszcz",
+            "nativeSampleIds": [
+              17
+            ],
+            "physicalObservations": 193,
+            "observedRows": 193,
+            "observedFraction": 0.4936061381074169,
+            "rawVolume": {
+              "count": 193,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 193,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 193,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 193,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 193,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 194,
+            "emitterNear": {
+              "count": 194,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 194,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "engine/mnu_move",
+            "nativeSampleIds": [
+              1
+            ],
+            "physicalObservations": 36,
+            "observedRows": 21,
+            "observedFraction": 0.05370843989769821,
+            "rawVolume": {
+              "count": 36,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 36,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 36,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 36,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 36,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 36,
+            "emitterNear": {
+              "count": 36,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 36,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          {
+            "name": "engine/porazeni",
+            "nativeSampleIds": [
+              9
+            ],
+            "physicalObservations": 58,
+            "observedRows": 58,
+            "observedFraction": 0.1483375959079284,
+            "rawVolume": {
+              "count": 58,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 58,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 58,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 58,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 58,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 60,
+            "emitterNear": {
+              "count": 60,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 60,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          {
+            "name": "engine/prad",
+            "nativeSampleIds": [
+              5
+            ],
+            "physicalObservations": 68,
+            "observedRows": 68,
+            "observedFraction": 0.17391304347826086,
+            "rawVolume": {
+              "count": 68,
+              "min": 0.45215854048728943,
+              "median": 0.8307849764823914,
+              "max": 1
+            },
+            "pan": {
+              "count": 68,
+              "min": -0.05347519367933273,
+              "median": -0.0010389763629063964,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 68,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 68,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 68,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 391,
+            "emitterNear": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 103.42665100097656
+            },
+            "emitterFar": {
+              "count": 391,
+              "min": 0,
+              "median": 0,
+              "max": 646.4165649414062
+            }
+          }
+        ],
+        "musicSlider": {
+          "count": 391,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "effectsSlider": {
+          "count": 391,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGain": {
+          "count": 391,
+          "min": -10000,
+          "median": -10000,
+          "max": -10000
+        },
+        "musicGainUnits": "DirectSound hundredthdB",
+        "positionSamples": [
+          {
+            "position": [
+              336.12188720703125,
+              34.257205963134766,
+              74.3647232055664
+            ],
+            "yaw": 23620,
+            "listener": [
+              336.12188720703125,
+              134.2572021484375,
+              74.3647232055664
+            ]
+          },
+          {
+            "position": [
+              368.968505859375,
+              34.257205963134766,
+              47.06915283203125
+            ],
+            "yaw": 23620,
+            "listener": [
+              368.968505859375,
+              134.2572021484375,
+              47.06915283203125
+            ]
+          }
+        ]
+      },
+      "browser": {
+        "observationCount": 197,
+        "samples": [
+          {
+            "name": "a_grecja",
+            "nativeSampleIds": [],
+            "physicalObservations": 197,
+            "observedRows": 197,
+            "observedFraction": 1,
+            "rawVolume": {
+              "count": 197,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 197,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 197,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 197,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 197,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 197,
+            "emitterNear": {
+              "count": 197,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 197,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "charact/fly",
+            "nativeSampleIds": [],
+            "physicalObservations": 64,
+            "observedRows": 64,
+            "observedFraction": 0.3248730964467005,
+            "rawVolume": {
+              "count": 64,
+              "min": 0.423813134431839,
+              "median": 0.7163325548171997,
+              "max": 0.9230952262878418
+            },
+            "pan": {
+              "count": 64,
+              "min": -0.21233685314655304,
+              "median": -0.09178830683231354,
+              "max": 0.012090476229786873
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 64,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 64,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 64,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 66,
+            "emitterNear": {
+              "count": 66,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 66,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "charact/ouch",
+            "nativeSampleIds": [],
+            "physicalObservations": 16,
+            "observedRows": 16,
+            "observedFraction": 0.08121827411167512,
+            "rawVolume": {
+              "count": 16,
+              "min": 0.9790199995040894,
+              "median": 0.9790199995040894,
+              "max": 0.9790199995040894
+            },
+            "pan": {
+              "count": 16,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 16,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 16,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 16,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 17,
+            "emitterNear": {
+              "count": 17,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 17,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "engine/deszcz",
+            "nativeSampleIds": [],
+            "physicalObservations": 95,
+            "observedRows": 95,
+            "observedFraction": 0.48223350253807107,
+            "rawVolume": {
+              "count": 95,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 95,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 95,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 95,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 95,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 95,
+            "emitterNear": {
+              "count": 95,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 95,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "engine/mnu_move",
+            "nativeSampleIds": [],
+            "physicalObservations": 9,
+            "observedRows": 9,
+            "observedFraction": 0.04568527918781726,
+            "rawVolume": {
+              "count": 9,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 9,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 9,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 9,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 9,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 9,
+            "emitterNear": {
+              "count": 9,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 9,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "engine/prad",
+            "nativeSampleIds": [],
+            "physicalObservations": 32,
+            "observedRows": 32,
+            "observedFraction": 0.16243654822335024,
+            "rawVolume": {
+              "count": 32,
+              "min": 0.4520529806613922,
+              "median": 0.7807399034500122,
+              "max": 0.9800000190734863
+            },
+            "pan": {
+              "count": 32,
+              "min": -0.04937531426548958,
+              "median": -0.03177126124501228,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 32,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 32,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 32,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 197,
+            "emitterNear": {
+              "count": 197,
+              "min": 0,
+              "median": 0,
+              "max": 104.99786376953125
+            },
+            "emitterFar": {
+              "count": 197,
+              "min": 0,
+              "median": 0,
+              "max": 656.2366333007812
+            }
+          }
+        ],
+        "musicSlider": {
+          "count": 197,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "effectsSlider": {
+          "count": 197,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGain": {
+          "count": 197,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "musicGainUnits": "HTMLMediaElement linear volume",
+        "positionSamples": [
+          {
+            "position": [
+              336.12188720703125,
+              34.257205963134766,
+              -74.3647232055664
+            ],
+            "yaw": 23620,
+            "listener": {
+              "position": [
+                336.12188720703125,
+                134.2572021484375,
+                -74.3647232055664
+              ],
+              "yawUnits": 23620
+            }
+          },
+          {
+            "position": [
+              464.00274658203125,
+              34.257205963134766,
+              31.904462814331055
+            ],
+            "yaw": 23620,
+            "listener": {
+              "position": [
+                464.01385498046875,
+                134.2572021484375,
+                31.913692474365234
+              ],
+              "yawUnits": 23620
+            }
+          }
+        ]
+      },
+      "ambient": {
+        "native": [
+          {
+            "zone": "z_zone_c",
+            "name": "a_grecja",
+            "authoredBounds": {
+              "min": [
+                -2207,
+                -434,
+                -2136
+              ],
+              "max": [
+                2191,
+                2247,
+                2280
+              ]
+            },
+            "nominalSpawnVolume": 1,
+            "authoredSpawnInside": true,
+            "insideListenerRows": 391,
+            "phaseRows": 391,
+            "expectedInsideRawVolume": 1,
+            "insideObservedRows": 391,
+            "insideObservedRawVolume": {
+              "count": 391,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "qualification": "Raw volume1 is the unscaled spatial target inside bounds. Fade, user volume, capacity and overlapping same-name zones still require inspection. Physical observations are allocated buffers, not proof of audible output. Outside-zone nominal spawn volume assumes fresh range residue."
+          }
+        ],
+        "browser": [
+          {
+            "zone": "z_zone_c",
+            "name": "a_grecja",
+            "authoredBounds": {
+              "min": [
+                -2207,
+                -434,
+                -2136
+              ],
+              "max": [
+                2191,
+                2247,
+                2280
+              ]
+            },
+            "nominalSpawnVolume": 1,
+            "authoredSpawnInside": true,
+            "insideListenerRows": 197,
+            "phaseRows": 197,
+            "expectedInsideRawVolume": 1,
+            "insideObservedRows": 197,
+            "insideObservedRawVolume": {
+              "count": 197,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "qualification": "Raw volume1 is the unscaled spatial target inside bounds. Fade, user volume, capacity and overlapping same-name zones still require inspection. Physical observations are allocated buffers, not proof of audible output. Outside-zone nominal spawn volume assumes fresh range residue."
+          }
+        ]
+      },
+      "pairedGeometry": {
+        "sampling": "At most8 evenly spaced rows each side; native coherent mixer snapshots only. One closest pair per exact filename. Listener and positional emitter distances<=1 world unit, yaw<=8 native units. No matching pair means no geometric comparison, not failure. Matching geometry alone does not establish matching fade/user volume/copy count or device output.",
+        "pairs": []
+      },
+      "cueVariantFamilies": [],
+      "observedPhysicalOnlyNative": [
+        "engine/porazeni"
+      ],
+      "observedPhysicalOnlyBrowser": []
+    },
+    {
+      "nativePhase": "after-jump",
+      "browserPhase": "effects-only-after-jump",
+      "nativeTicks": [
+        2884,
+        3259
+      ],
+      "browserTicks": [
+        2950,
+        3330
+      ],
+      "nativeHealth": {
+        "count": 119,
+        "min": 60,
+        "median": 80,
+        "max": 80
+      },
+      "browserHealth": {
+        "count": 61,
+        "min": 20,
+        "median": 20,
+        "max": 20
+      },
+      "nativeDuration": 3.006829261779785,
+      "browserDuration": 3.039,
+      "native": {
+        "observationCount": 119,
+        "coherentMixerTickCount": 119,
+        "samples": [
+          {
+            "name": "a_grecja",
+            "nativeSampleIds": [
+              83
+            ],
+            "physicalObservations": 119,
+            "observedRows": 119,
+            "observedFraction": 1,
+            "rawVolume": {
+              "count": 119,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 119,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 119,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 119,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 119,
+            "emitterNear": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          {
+            "name": "charact/fly",
+            "nativeSampleIds": [
+              84
+            ],
+            "physicalObservations": 51,
+            "observedRows": 51,
+            "observedFraction": 0.42857142857142855,
+            "rawVolume": {
+              "count": 51,
+              "min": 0.7699299454689026,
+              "median": 0.8444429039955139,
+              "max": 0.8794394731521606
+            },
+            "pan": {
+              "count": 51,
+              "min": 0,
+              "median": 0.05939926952123642,
+              "max": 0.08371931314468384
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 51,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 51,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 51,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 54,
+            "emitterNear": {
+              "count": 54,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 54,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "charact/jump4",
+            "nativeSampleIds": [
+              76
+            ],
+            "physicalObservations": 13,
+            "observedRows": 13,
+            "observedFraction": 0.1092436974789916,
+            "rawVolume": {
+              "count": 13,
+              "min": 0.9790200591087341,
+              "median": 0.9790200591087341,
+              "max": 0.9790200591087341
+            },
+            "pan": {
+              "count": 13,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 13,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 13,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 13,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 13,
+            "emitterNear": {
+              "count": 13,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 13,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "charact/ouch",
+            "nativeSampleIds": [
+              49
+            ],
+            "physicalObservations": 8,
+            "observedRows": 8,
+            "observedFraction": 0.06722689075630252,
+            "rawVolume": {
+              "count": 8,
+              "min": 0.9790200591087341,
+              "median": 0.9790200591087341,
+              "max": 0.9990000128746033
+            },
+            "pan": {
+              "count": 8,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 8,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 8,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 8,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 9,
+            "emitterNear": {
+              "count": 9,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 9,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "engine/impact",
+            "nativeSampleIds": [
+              54
+            ],
+            "physicalObservations": 5,
+            "observedRows": 5,
+            "observedFraction": 0.04201680672268908,
+            "rawVolume": {
+              "count": 5,
+              "min": 0.9800000190734863,
+              "median": 0.9800000190734863,
+              "max": 1
+            },
+            "pan": {
+              "count": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 5,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 5,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 5,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 7,
+            "emitterNear": {
+              "count": 7,
+              "min": 512,
+              "median": 512,
+              "max": 512
+            },
+            "emitterFar": {
+              "count": 7,
+              "min": 1024,
+              "median": 1024,
+              "max": 1024
+            }
+          },
+          {
+            "name": "engine/prad",
+            "nativeSampleIds": [
+              5
+            ],
+            "physicalObservations": 0,
+            "observedRows": 0,
+            "observedFraction": 0,
+            "rawVolume": null,
+            "pan": null,
+            "recordedPitchOrAcceptedRate": null,
+            "requestedPoolPitch": null,
+            "nativePlayingObservations": 0,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 119,
+            "emitterNear": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          }
+        ],
+        "musicSlider": {
+          "count": 119,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "effectsSlider": {
+          "count": 119,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGain": {
+          "count": 119,
+          "min": -10000,
+          "median": -10000,
+          "max": -10000
+        },
+        "musicGainUnits": "DirectSound hundredthdB",
+        "positionSamples": [
+          {
+            "position": [
+              368.968505859375,
+              188.44776916503906,
+              47.06915283203125
+            ],
+            "yaw": 23620,
+            "listener": [
+              368.968505859375,
+              288.3929443359375,
+              47.06915283203125
+            ]
+          },
+          {
+            "position": [
+              398.3297119140625,
+              34.257205963134766,
+              22.669971466064453
+            ],
+            "yaw": 23620,
+            "listener": [
+              398.27764892578125,
+              134.2572021484375,
+              22.713207244873047
+            ]
+          }
+        ]
+      },
+      "browser": {
+        "observationCount": 61,
+        "samples": [
+          {
+            "name": "a_grecja",
+            "nativeSampleIds": [],
+            "physicalObservations": 61,
+            "observedRows": 61,
+            "observedFraction": 1,
+            "rawVolume": {
+              "count": 61,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 61,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 61,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 61,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 61,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 61,
+            "emitterNear": {
+              "count": 61,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 61,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "charact/fly",
+            "nativeSampleIds": [],
+            "physicalObservations": 29,
+            "observedRows": 29,
+            "observedFraction": 0.47540983606557374,
+            "rawVolume": {
+              "count": 29,
+              "min": 0.6459408402442932,
+              "median": 0.6964159607887268,
+              "max": 0.8573794364929199
+            },
+            "pan": {
+              "count": 29,
+              "min": -0.09963848441839218,
+              "median": -0.06061331555247307,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 29,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 29,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 29,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 29,
+            "emitterNear": {
+              "count": 29,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 29,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "engine/prad",
+            "nativeSampleIds": [],
+            "physicalObservations": 0,
+            "observedRows": 0,
+            "observedFraction": 0,
+            "rawVolume": null,
+            "pan": null,
+            "recordedPitchOrAcceptedRate": null,
+            "requestedPoolPitch": null,
+            "browserOutputVoiceObservations": 0,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 61,
+            "emitterNear": {
+              "count": 61,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 61,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          }
+        ],
+        "musicSlider": {
+          "count": 61,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "effectsSlider": {
+          "count": 61,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGain": {
+          "count": 61,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "musicGainUnits": "HTMLMediaElement linear volume",
+        "positionSamples": [
+          {
+            "position": [
+              463.8111572265625,
+              34.257205963134766,
+              31.745254516601562
+            ],
+            "yaw": 23620,
+            "listener": {
+              "position": [
+                463.8111572265625,
+                134.2572021484375,
+                31.745254516601562
+              ],
+              "yawUnits": 23620
+            }
+          },
+          {
+            "position": [
+              467.50823974609375,
+              34.257205963134766,
+              34.81752395629883
+            ],
+            "yaw": 23620,
+            "listener": {
+              "position": [
+                467.50823974609375,
+                134.2572021484375,
+                34.81752395629883
+              ],
+              "yawUnits": 23620
+            }
+          }
+        ]
+      },
+      "ambient": {
+        "native": [
+          {
+            "zone": "z_zone_c",
+            "name": "a_grecja",
+            "authoredBounds": {
+              "min": [
+                -2207,
+                -434,
+                -2136
+              ],
+              "max": [
+                2191,
+                2247,
+                2280
+              ]
+            },
+            "nominalSpawnVolume": 1,
+            "authoredSpawnInside": true,
+            "insideListenerRows": 119,
+            "phaseRows": 119,
+            "expectedInsideRawVolume": 1,
+            "insideObservedRows": 119,
+            "insideObservedRawVolume": {
+              "count": 119,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "qualification": "Raw volume1 is the unscaled spatial target inside bounds. Fade, user volume, capacity and overlapping same-name zones still require inspection. Physical observations are allocated buffers, not proof of audible output. Outside-zone nominal spawn volume assumes fresh range residue."
+          }
+        ],
+        "browser": [
+          {
+            "zone": "z_zone_c",
+            "name": "a_grecja",
+            "authoredBounds": {
+              "min": [
+                -2207,
+                -434,
+                -2136
+              ],
+              "max": [
+                2191,
+                2247,
+                2280
+              ]
+            },
+            "nominalSpawnVolume": 1,
+            "authoredSpawnInside": true,
+            "insideListenerRows": 61,
+            "phaseRows": 61,
+            "expectedInsideRawVolume": 1,
+            "insideObservedRows": 61,
+            "insideObservedRawVolume": {
+              "count": 61,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "qualification": "Raw volume1 is the unscaled spatial target inside bounds. Fade, user volume, capacity and overlapping same-name zones still require inspection. Physical observations are allocated buffers, not proof of audible output. Outside-zone nominal spawn volume assumes fresh range residue."
+          }
+        ]
+      },
+      "pairedGeometry": {
+        "sampling": "At most8 evenly spaced rows each side; native coherent mixer snapshots only. One closest pair per exact filename. Listener and positional emitter distances<=1 world unit, yaw<=8 native units. No matching pair means no geometric comparison, not failure. Matching geometry alone does not establish matching fade/user volume/copy count or device output.",
+        "pairs": []
+      },
+      "cueVariantFamilies": [
+        {
+          "family": "charact/jump variants",
+          "native": [
+            "charact/jump4"
+          ],
+          "browser": [],
+          "classification": "Names retained exactly. Non-equivalent animation/trajectory/RNG histories; family membership does not prove interchangeability or a defect."
+        }
+      ],
+      "observedPhysicalOnlyNative": [
+        "charact/jump4",
+        "charact/ouch",
+        "engine/impact"
+      ],
+      "observedPhysicalOnlyBrowser": []
+    },
+    {
+      "nativePhase": "after-punch",
+      "browserPhase": "effects-only-after-punch",
+      "nativeTicks": [
+        3288,
+        3667
+      ],
+      "browserTicks": [
+        3359,
+        3738
+      ],
+      "nativeHealth": {
+        "count": 119,
+        "min": 60,
+        "median": 60,
+        "max": 60
+      },
+      "browserHealth": {
+        "count": 61,
+        "min": 20,
+        "median": 20,
+        "max": 20
+      },
+      "nativeDuration": 3.0068359375,
+      "browserDuration": 3.036,
+      "native": {
+        "observationCount": 119,
+        "coherentMixerTickCount": 117,
+        "samples": [
+          {
+            "name": "a_grecja",
+            "nativeSampleIds": [
+              83
+            ],
+            "physicalObservations": 119,
+            "observedRows": 119,
+            "observedFraction": 1,
+            "rawVolume": {
+              "count": 119,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 119,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 119,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 119,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 119,
+            "emitterNear": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          {
+            "name": "charact/fly",
+            "nativeSampleIds": [
+              84
+            ],
+            "physicalObservations": 53,
+            "observedRows": 53,
+            "observedFraction": 0.44537815126050423,
+            "rawVolume": {
+              "count": 53,
+              "min": 0.5545619130134583,
+              "median": 0.6351764798164368,
+              "max": 0.7633278369903564
+            },
+            "pan": {
+              "count": 53,
+              "min": 0,
+              "median": 0,
+              "max": 0.023750530555844307
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 53,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 53,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "nativePlayingObservations": 53,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 57,
+            "emitterNear": {
+              "count": 57,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 57,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "engine/prad",
+            "nativeSampleIds": [
+              5
+            ],
+            "physicalObservations": 0,
+            "observedRows": 0,
+            "observedFraction": 0,
+            "rawVolume": null,
+            "pan": null,
+            "recordedPitchOrAcceptedRate": null,
+            "requestedPoolPitch": null,
+            "nativePlayingObservations": 0,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 119,
+            "emitterNear": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 119,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          }
+        ],
+        "musicSlider": {
+          "count": 119,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "effectsSlider": {
+          "count": 119,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGain": {
+          "count": 119,
+          "min": -10000,
+          "median": -10000,
+          "max": -10000
+        },
+        "musicGainUnits": "DirectSound hundredthdB",
+        "positionSamples": [
+          {
+            "position": [
+              398.1180419921875,
+              34.257205963134766,
+              22.845855712890625
+            ],
+            "yaw": 23620,
+            "listener": [
+              398.1180419921875,
+              134.2572021484375,
+              22.845855712890625
+            ]
+          },
+          {
+            "position": [
+              401.81512451171875,
+              34.257205963134766,
+              19.773582458496094
+            ],
+            "yaw": 23620,
+            "listener": [
+              401.81512451171875,
+              134.2572021484375,
+              19.773582458496094
+            ]
+          }
+        ]
+      },
+      "browser": {
+        "observationCount": 61,
+        "samples": [
+          {
+            "name": "a_grecja",
+            "nativeSampleIds": [],
+            "physicalObservations": 61,
+            "observedRows": 61,
+            "observedFraction": 1,
+            "rawVolume": {
+              "count": 61,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "pan": {
+              "count": 61,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 61,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 61,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 61,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 61,
+            "emitterNear": {
+              "count": 61,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 61,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "charact/fist",
+            "nativeSampleIds": [],
+            "physicalObservations": 5,
+            "observedRows": 5,
+            "observedFraction": 0.08196721311475409,
+            "rawVolume": {
+              "count": 5,
+              "min": 0.9790199995040894,
+              "median": 0.9790199995040894,
+              "max": 0.9790199995040894
+            },
+            "pan": {
+              "count": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 5,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 5,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 5,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 5,
+            "emitterNear": {
+              "count": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 5,
+              "min": 100000,
+              "median": 100000,
+              "max": 100000
+            }
+          },
+          {
+            "name": "charact/fly",
+            "nativeSampleIds": [],
+            "physicalObservations": 25,
+            "observedRows": 25,
+            "observedFraction": 0.4098360655737705,
+            "rawVolume": {
+              "count": 25,
+              "min": 0.6544615030288696,
+              "median": 0.7959372997283936,
+              "max": 0.8914955854415894
+            },
+            "pan": {
+              "count": 25,
+              "min": 0,
+              "median": 0.00506080174818635,
+              "max": 0.03712928667664528
+            },
+            "recordedPitchOrAcceptedRate": {
+              "count": 25,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "requestedPoolPitch": {
+              "count": 25,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "browserOutputVoiceObservations": 25,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 26,
+            "emitterNear": {
+              "count": 26,
+              "min": 256,
+              "median": 256,
+              "max": 256
+            },
+            "emitterFar": {
+              "count": 26,
+              "min": 1200,
+              "median": 1200,
+              "max": 1200
+            }
+          },
+          {
+            "name": "engine/prad",
+            "nativeSampleIds": [],
+            "physicalObservations": 0,
+            "observedRows": 0,
+            "observedFraction": 0,
+            "rawVolume": null,
+            "pan": null,
+            "recordedPitchOrAcceptedRate": null,
+            "requestedPoolPitch": null,
+            "browserOutputVoiceObservations": 0,
+            "pausedPhysicalObservations": 0,
+            "emitterObservations": 61,
+            "emitterNear": {
+              "count": 61,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "emitterFar": {
+              "count": 61,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          }
+        ],
+        "musicSlider": {
+          "count": 61,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "effectsSlider": {
+          "count": 61,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "musicGain": {
+          "count": 61,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "musicGainUnits": "HTMLMediaElement linear volume",
+        "positionSamples": [
+          {
+            "position": [
+              467.50823974609375,
+              34.257205963134766,
+              34.81752395629883
+            ],
+            "yaw": 23620,
+            "listener": {
+              "position": [
+                467.50823974609375,
+                134.2572021484375,
+                34.81752395629883
+              ],
+              "yawUnits": 23620
+            }
+          },
+          {
+            "position": [
+              467.50823974609375,
+              34.257205963134766,
+              34.81752395629883
+            ],
+            "yaw": 23620,
+            "listener": {
+              "position": [
+                467.50823974609375,
+                134.2572021484375,
+                34.81752395629883
+              ],
+              "yawUnits": 23620
+            }
+          }
+        ]
+      },
+      "ambient": {
+        "native": [
+          {
+            "zone": "z_zone_c",
+            "name": "a_grecja",
+            "authoredBounds": {
+              "min": [
+                -2207,
+                -434,
+                -2136
+              ],
+              "max": [
+                2191,
+                2247,
+                2280
+              ]
+            },
+            "nominalSpawnVolume": 1,
+            "authoredSpawnInside": true,
+            "insideListenerRows": 119,
+            "phaseRows": 119,
+            "expectedInsideRawVolume": 1,
+            "insideObservedRows": 119,
+            "insideObservedRawVolume": {
+              "count": 119,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "qualification": "Raw volume1 is the unscaled spatial target inside bounds. Fade, user volume, capacity and overlapping same-name zones still require inspection. Physical observations are allocated buffers, not proof of audible output. Outside-zone nominal spawn volume assumes fresh range residue."
+          }
+        ],
+        "browser": [
+          {
+            "zone": "z_zone_c",
+            "name": "a_grecja",
+            "authoredBounds": {
+              "min": [
+                -2207,
+                -434,
+                -2136
+              ],
+              "max": [
+                2191,
+                2247,
+                2280
+              ]
+            },
+            "nominalSpawnVolume": 1,
+            "authoredSpawnInside": true,
+            "insideListenerRows": 61,
+            "phaseRows": 61,
+            "expectedInsideRawVolume": 1,
+            "insideObservedRows": 61,
+            "insideObservedRawVolume": {
+              "count": 61,
+              "min": 1,
+              "median": 1,
+              "max": 1
+            },
+            "qualification": "Raw volume1 is the unscaled spatial target inside bounds. Fade, user volume, capacity and overlapping same-name zones still require inspection. Physical observations are allocated buffers, not proof of audible output. Outside-zone nominal spawn volume assumes fresh range residue."
+          }
+        ]
+      },
+      "pairedGeometry": {
+        "sampling": "At most8 evenly spaced rows each side; native coherent mixer snapshots only. One closest pair per exact filename. Listener and positional emitter distances<=1 world unit, yaw<=8 native units. No matching pair means no geometric comparison, not failure. Matching geometry alone does not establish matching fade/user volume/copy count or device output.",
+        "pairs": []
+      },
+      "cueVariantFamilies": [],
+      "observedPhysicalOnlyNative": [],
+      "observedPhysicalOnlyBrowser": [
+        "charact/fist"
+      ]
+    }
+  ],
+  "unpairedNativePhases": []
+}

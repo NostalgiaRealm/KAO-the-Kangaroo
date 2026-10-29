@@ -1,0 +1,101 @@
+{
+  "scope": "Supported five-leg prefix of one frozen0u continuation from actual bonus return18948. Jumps east down from portal pillar, then uses normal banks. Later exploratory east-edge walking failed and is excluded. No live final-course completion claim.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-75bc2311.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual parent pause18948,80health294coins2lives,CP2492; optional bonus returned normally.",
+    "No reliance on timed podest100. Stop on second bank before choosing central route through narrow support."
+  ],
+  "sections": {
+    "portal-return-to-mainbank": [
+      {
+        "kind": "walk",
+        "target": [
+          5950,
+          8528
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6230,
+          8540
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6190,
+          8750
+        ],
+        "radius": 14,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6180,
+          8835
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6150,
+          9020
+        ],
+        "radius": 16,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-bonus-return-state.json",
+    "level08-course1-retry1-bonus-return-planning-state.json",
+    "level08-continuation-retry1-bonus-return-returnmain-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 19553,
+    "position": {
+      "x": 6153.12646484375,
+      "y": 96.76591491699219,
+      "z": 9008.4951171875
+    },
+    "health": 80,
+    "fallTicks": 0,
+    "coins": 294,
+    "lives": 2
+  }
+}

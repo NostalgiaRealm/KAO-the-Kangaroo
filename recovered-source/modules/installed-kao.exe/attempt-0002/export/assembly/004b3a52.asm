@@ -1,0 +1,12 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004b3a52 __abnormal_termination
+004b3a52	33c0	XOR EAX,EAX
+004b3a54	648b0d00000000	MOV ECX,dword ptr FS:[0x0]
+004b3a5b	817904c8394b00	CMP dword ptr [ECX + 0x4],0x4b39c8
+004b3a62	7510	JNZ 0x004b3a74
+004b3a64	8b510c	MOV EDX,dword ptr [ECX + 0xc]
+004b3a67	8b520c	MOV EDX,dword ptr [EDX + 0xc]
+004b3a6a	395108	CMP dword ptr [ECX + 0x8],EDX
+004b3a6d	7505	JNZ 0x004b3a74
+004b3a6f	b801000000	MOV EAX,0x1
+004b3a74	c3	RET

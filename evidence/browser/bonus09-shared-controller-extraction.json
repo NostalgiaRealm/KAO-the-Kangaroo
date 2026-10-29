@@ -1,0 +1,110 @@
+{
+  "scope": "Pure external-controller extraction comparison only. No game simulation/browser/native runtime. Recorded5-tick control observations supply position/yaw/ground owner; missing animation and health use the latest preceding retained8-tick sample, while explicit climb-stage rows retain their actual animation. Both old and new wrappers receive identical declared observations; this does not reproduce unrecorded state or prove live route timing.",
+  "cases": [
+    {
+      "file": "evidence/browser/bonus09-collection-candidate7-trap4-climb-BJtlFwMf.json",
+      "observations": 743,
+      "exact": true,
+      "serializedExact": true,
+      "ordinaryForward": 5,
+      "neutralWait": 15,
+      "staticSupportMilestones": 1
+    },
+    {
+      "file": "evidence/browser/bonus09-collection-actual-static6-trap3-pickup-quarter-BJtlFwMf.json",
+      "observations": 72,
+      "exact": true,
+      "serializedExact": true,
+      "ordinaryForward": 0,
+      "neutralWait": 0,
+      "staticSupportMilestones": 0
+    },
+    {
+      "file": "evidence/browser/bonus09-collection-actual-trap3-to-static1-BJtlFwMf.json",
+      "observations": 107,
+      "exact": true,
+      "serializedExact": true,
+      "ordinaryForward": 0,
+      "neutralWait": 0,
+      "staticSupportMilestones": 0
+    }
+  ],
+  "guards": [
+    {
+      "name": "damage",
+      "reason": "health decreased"
+    },
+    {
+      "name": "fall",
+      "reason": "death or fall"
+    },
+    {
+      "name": "rewind",
+      "reason": "simulation clock rewind"
+    },
+    {
+      "name": "gap",
+      "reason": "observation gap exceeded32 ticks"
+    },
+    {
+      "name": "timeout",
+      "reason": "waypoint duration exceeded"
+    },
+    {
+      "name": "mode",
+      "reason": "scene or mode transition"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/browser/bonus09-collection-pre-shared-controller-tool.mjs",
+      "bytes": 27661,
+      "sha256": "b1f342d067d92145c24ef12c29b64f0917af7d625989a3862b17880605013f57"
+    },
+    {
+      "path": "tools/check_bonus09_route_controller.mjs",
+      "bytes": 5476,
+      "sha256": "a74347d3e20eda8a60689490d71f8e51271bf834455d7f2127f6fd5f96b8a868"
+    },
+    {
+      "path": "tools/bonus09_route_controller.mjs",
+      "bytes": 1930,
+      "sha256": "3825dce5fa82360387c9458e379fda171b66d9c1523b25bd8bdc23593bae6b29"
+    },
+    {
+      "path": "tools/observed_route_controller.mjs",
+      "bytes": 8533,
+      "sha256": "8e28514fe28e01b0bc619688670a271410cfcb1f786f213e1e3c14f4f99851ed"
+    },
+    {
+      "path": "evidence/browser/bonus09-collection-candidate7-trap4-climb-BJtlFwMf.json",
+      "bytes": 2704754,
+      "sha256": "b40fe805f7c3fc0a7d60fe27de3858b6a0f2808f3830a3f6ae3b004976182cb9"
+    },
+    {
+      "path": "tools/routes/bonus09-collection-candidate7-trap4-climb.json",
+      "bytes": 21861,
+      "sha256": "89b5864f563c19103632448b0f97147f88b8da1143ace75f0449fe76ca12dea5"
+    },
+    {
+      "path": "evidence/browser/bonus09-collection-actual-static6-trap3-pickup-quarter-BJtlFwMf.json",
+      "bytes": 596427,
+      "sha256": "7dc0e5f876c4cf12dad9000e498bf5c50c60eb1a9d1d9e7736bb12d87104cd39"
+    },
+    {
+      "path": "tools/routes/bonus09-earned-static6-trap3-pickup-quarter.json",
+      "bytes": 2173,
+      "sha256": "9982c1aa2f8a77abb8a447beae250bb0e07ad7157b220f4504be089c762fd01e"
+    },
+    {
+      "path": "evidence/browser/bonus09-collection-actual-trap3-to-static1-BJtlFwMf.json",
+      "bytes": 641465,
+      "sha256": "647e9243521584a9bf272fa6fb5fc5305bb9d6957e94eca062689d38b35830bb"
+    },
+    {
+      "path": "tools/routes/bonus09-earned-trap3-to-static1.json",
+      "bytes": 1647,
+      "sha256": "52a91c090b8282007bbaad479eeaefcb0c78084ff61757e78b76f8992f3fd1e9"
+    }
+  ]
+}

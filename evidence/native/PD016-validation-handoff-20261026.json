@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "status": "Implemented; focused checks pass and independent review closed with no findings",
+  "scope": "PD016 canonical ordinary animated proxy collision world vertices and bounds; collision pose admission independent from display geometry version.",
+  "productFiles": [
+    "src/proxy-world-pose.js",
+    "src/proxy-collision.js",
+    "src/scene.js"
+  ],
+  "sourceValidation": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "newWorldPoseTests": 4,
+    "affectedSupportTests": 4,
+    "existingStaticPlacementTest": 1,
+    "originalCases": 21,
+    "originalNonemptyParts": 41,
+    "originalWorldVertices": 606,
+    "numericTolerance": 0,
+    "allOriginalWorldVerticesExact": true,
+    "canonicalBoundsExact": true,
+    "poseOnlyDirtyRefreshVerified": true,
+    "fallbacksVerified": [
+      "static",
+      "absent",
+      "invalid pose",
+      "vehicle"
+    ]
+  },
+  "sourceBoundary": {
+    "frozenBuild": "DcwY-OKG",
+    "frozenSourceFiles": 194,
+    "currentSourceFiles": 195,
+    "exactSourceChanges": [
+      {
+        "path": "src/proxy-collision.js",
+        "before": "cd7cecaeedb79228c81bb30c6ea31a234efb2c26471c9d9fcb2db7f5ba80047b",
+        "after": "a525eb9fd29006a554c9e1dd05dd79c38a93b9dc3c4e0e0e7f018e0274d1e9e7"
+      },
+      {
+        "path": "src/proxy-world-pose.js",
+        "before": null,
+        "after": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+      },
+      {
+        "path": "src/scene.js",
+        "before": "d287d8eb0464b98ab89ca294b5c71cf73afd932811114ae4bba40a331bf1a359",
+        "after": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93"
+      }
+    ],
+    "allOtherFrozenSourceFilesUnchanged": true,
+    "originalCaptureInputChecks": [
+      {
+        "path": "evidence/native/proxy-pose-arithmetic-original-20261026.json",
+        "referencedInputCount": 22,
+        "hashMismatches": []
+      },
+      {
+        "path": "evidence/native/proxy-pose-arithmetic-boundaries-original-20261026.json",
+        "referencedInputCount": 22,
+        "hashMismatches": []
+      }
+    ],
+    "preservedProposalCopySha256": "17a864e50a74952df808667248415daca9c7543bc628b75c836c167a00ad5625"
+  },
+  "independentReview": {
+    "path": "evidence/native/PD016-independent-final-review-20261026.json",
+    "sha256": "5184991c91d4ab2feaf1686ee73a6a6c66c1471203dbeb832fa01589d47af6d2",
+    "reviewer": "campaign_reference",
+    "findings": [],
+    "reviewerRanTests": false,
+    "all40ReviewedFileHashesStillMatch": true
+  },
+  "proposalPreservation": {
+    "liveProposalUnchanged": true,
+    "path": "docs/native-proxy-world-pose-precision.md",
+    "preservedCopy": "evidence/native/PD016-proxy-world-pose-proposal-before-20261026.md",
+    "sha256": "17a864e50a74952df808667248415daca9c7543bc628b75c836c167a00ad5625",
+    "outcomes": "Recorded here separately to preserve all review-bound proposal bytes."
+  },
+  "limitations": [
+    "No visible pixel or gameplay consequence established for the small prior numeric residual.",
+    "Original projected494f00 and plane refresh disabled in captured fixtures; exact world vertices/bounds do not prove camera/GPU parity, collision-plane arithmetic, floor decisions or campaign traversal.",
+    "Shared poseModel/local display buffers, sound bounds, dynamic lighting, explosions, vehicle transforms and support arithmetic remain unchanged.",
+    "No build, browser, Wine, campaign or broad suite was run for this correction. Root owns production build and integration.",
+    "Investigation initially had a tool-only zero-vertex capture-index error; it was corrected before reports were produced, as disclosed in the pre-edit proposal. All product-focused test runs passed."
+  ],
+  "files": [
+    {
+      "path": "src/proxy-world-pose.js",
+      "sha256": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493"
+    },
+    {
+      "path": "src/proxy-collision.js",
+      "sha256": "a525eb9fd29006a554c9e1dd05dd79c38a93b9dc3c4e0e0e7f018e0274d1e9e7"
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93"
+    },
+    {
+      "path": "src/animation.js",
+      "sha256": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674"
+    },
+    {
+      "path": "src/proxy-animation.js",
+      "sha256": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d"
+    },
+    {
+      "path": "src/game/player-support.js",
+      "sha256": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc"
+    },
+    {
+      "path": "tests/proxy-world-pose.test.js",
+      "sha256": "8627e35e034c1b74e2e682e8fb7ac2c17ec61897f0292de34c63ec38f4438885"
+    },
+    {
+      "path": "tests/player-support-native.test.js",
+      "sha256": "ec349e543880df731d4ae9284a3bff73b9dd3376dad37a7cb4f6a4b4e9b376d9"
+    },
+    {
+      "path": "tests/proxy-transform.test.js",
+      "sha256": "5bf098024c8a1360714b0cdd5ffd3a8aabed3bb5b6f7462a17149eb5b9418df0"
+    },
+    {
+      "path": "docs/native-proxy-world-pose-precision.md",
+      "sha256": "17a864e50a74952df808667248415daca9c7543bc628b75c836c167a00ad5625"
+    },
+    {
+      "path": "evidence/native/PD016-proxy-world-pose-proposal-before-20261026.md",
+      "sha256": "17a864e50a74952df808667248415daca9c7543bc628b75c836c167a00ad5625"
+    },
+    {
+      "path": "evidence/native/PD016-proxy-world-pose-proposal-20261026.json",
+      "sha256": "4a4a246d98f1c0ed0a85a21a2c8a2581abff380e258abe03e3bd0ecd2084ce10"
+    },
+    {
+      "path": "evidence/native/PD016-before-20261026.json",
+      "sha256": "2dc67a2743b318f2de2ebed3ca11d5442f2c54b70d390fd25e18972a69da06f3"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-original-20261026.json",
+      "sha256": "d5f1058f1917431820c2fa9517a53dc3551c1eb2dee91ba1d1c1fa47ab621db3"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-comparison-20261026.json",
+      "sha256": "19a483cfa6c7701108dea0240c4b1bd8e75cc7c83118329407cb892efc86c393"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-boundaries-original-20261026.json",
+      "sha256": "5b87e22c38655cd9d775c22b60d7ade6cdd93162b9b20987f8c24118bf714db2"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-boundaries-comparison-20261026.json",
+      "sha256": "e23e00646c8e3b1c1cfd350413b3e22e36f0a4ee3117494c72c7b169b39705cd"
+    },
+    {
+      "path": "evidence/native/proxy-pose-arithmetic-boundaries-inputs-20261026.json",
+      "sha256": "0de961a17cdafd48324d29fdad938340081c5eeddc752fe684dfd5132f7ac752"
+    },
+    {
+      "path": "evidence/native/PD016-world-pose-focused-20261026.txt",
+      "sha256": "79af37a81adaedf601687e1698e0a21d649be54a15579c60d254c8b5a4d5a876"
+    },
+    {
+      "path": "evidence/native/PD016-support-integration-20261026.txt",
+      "sha256": "2f3c37adfc1b14ef488cff2f9ee128ac2e9254f337e8fce341ddd07a64c4b884"
+    },
+    {
+      "path": "evidence/native/PD016-static-fallback-20261026.txt",
+      "sha256": "d40d0bbbf610c9969984e9708acb49dc134171fa74c1e7226500eaeb250e43c7"
+    },
+    {
+      "path": "evidence/native/PD016-independent-final-review-20261026.json",
+      "sha256": "5184991c91d4ab2feaf1686ee73a6a6c66c1471203dbeb832fa01589d47af6d2"
+    }
+  ]
+}

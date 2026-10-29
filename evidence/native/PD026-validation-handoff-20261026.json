@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "status": "PD026 implemented; two focused checks passed. GPU and production integration pending separately.",
+  "scope": "Only exclusion of onBeforeRender from model draw control property copies; preserve callbacks owned by individual material uniforms and wrappers.",
+  "productFiles": [
+    "src/model-draw.js"
+  ],
+  "sourceBefore": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+  "sourceAfter": "ac0d69869ba2effef91d138912526f9f553fb87a08cf10182871e7d775fba258",
+  "checks": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "attempts": 1,
+    "durationMilliseconds": 62.071138,
+    "log": "evidence/native/PD026-focused-tests-20261026.txt",
+    "coverage": [
+      "actual motyl1 keyed command geometry, repeated opaque/faded sync and texture changes",
+      "independent cloned material uniforms and render callback ownership"
+    ]
+  },
+  "limitations": [
+    "Source tests do not execute native renderer or GPU pixels.",
+    "Existing full RGB, key policy and intentional fade adaptation unchanged."
+  ],
+  "files": [
+    {
+      "path": "src/model-draw.js",
+      "sha256": "ac0d69869ba2effef91d138912526f9f553fb87a08cf10182871e7d775fba258",
+      "bytes": 8987
+    },
+    {
+      "path": "evidence/native/PD026-before/src/model-draw.js",
+      "sha256": "15f6b0062f61509ff738c8c0d55221420d224a51d58cc2d82a3e96e6258e856f",
+      "bytes": 8970
+    },
+    {
+      "path": "evidence/native/PD026-after/src/model-draw.js",
+      "sha256": "ac0d69869ba2effef91d138912526f9f553fb87a08cf10182871e7d775fba258",
+      "bytes": 8987
+    },
+    {
+      "path": "evidence/native/PD026-source-delta-20261026.patch",
+      "sha256": "3d0464c67d0380397726fafaed6023ec72c2ec2912083efcf578b19ae595e36a",
+      "bytes": 915
+    },
+    {
+      "path": "tests/model-draw-keyed-callback.test.js",
+      "sha256": "1d013e14eb72d2ced1d21cfae31f2628b5d26fe768adebaf670c57741320d18e",
+      "bytes": 4210
+    },
+    {
+      "path": "evidence/native/PD026-focused-tests-20261026.txt",
+      "sha256": "e3dac02d8b38795b28d6a38faedb45a32a7fbdcffc8a30887246a25278bc75a9",
+      "bytes": 317
+    },
+    {
+      "path": "evidence/native/PD026-model-draw-callback-proposal-20261026.json",
+      "sha256": "7adcf1c69822c9103a6cbfd0dc1a0468a577087d98561ac04219fd5b3fb2d891",
+      "bytes": 2628
+    },
+    {
+      "path": "evidence/native/PD026-independent-prospective-review-20261026.json",
+      "sha256": "6438671b62637588f835f9fe79394380a175ae8665adcdc36eb616b9ba6da548",
+      "bytes": 5367
+    },
+    {
+      "path": "evidence/native/model-draw-keyed-callback-diagnostic-20261026.json",
+      "sha256": "fe86cd5820b20f91bdcfc66166d497f35cab8e0c11ddeaf486f3047357f635c8",
+      "bytes": 5108
+    },
+    {
+      "path": "evidence/native/PD026-proposal-register-before-20261026.md",
+      "sha256": "26cf3c94500d7259e774972b2d0ffa74ac6ca5a0b508ea45ecc6d0ae0b7b507c",
+      "bytes": 114218
+    }
+  ]
+}

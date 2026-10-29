@@ -1,0 +1,77 @@
+✔ 85 original collision latch/gate/reset/sample steps match the production helper (30.342705ms)
+✔ 12 original graph calls preserve ANIMBREAK condition and interpolation gate (1.726763ms)
+✔ real held jump under recovered ceiling geometry changes to jmp3 only on the local wrap (5.998995ms)
+✖ a pre-wrap transient contact clears on a later clean collision rather than queuing a jump break (1.213555ms)
+✔ solver failure reaches the same authored rule and clears its source fall counters (0.533938ms)
+✔ floor damage skips the body query and retains the prior latch; ordinary query then replaces it (0.501898ms)
+✔ reset/native archive retain the latch while component replay restores it (6.073285ms)
+✔ 243 original jump/timeout/contact samples and reset retain exact input state (2.831198ms)
+✔ 88 original floor steps retain low/high/away latches and reset jump only at crossing (0.630747ms)
+✔ a genuine graph call advances original frame keys even when world time is zero (8.143997ms)
+✔ real player reset and archive restore match every original phase step at all four world-time residues (6.164995ms)
+✔ ordinary local phase uses original unsigned wrap and keeps the last draw snapshot after world time advances (5.484027ms)
+✔ ordinary death and fatal riding share reset-local graph, angel and snapshot timing (36.907318ms)
+✔ active riding advances controls and both animation graphs only on the local wrap, and owns no second clock increment (17.492738ms)
+✔ SceneEvents component replay restores phase without changing world time; native archive omits it and player reset restarts it (5.103819ms)
+✔ bonus and checkpoint hooks surround fresh input before graph/vehicle controls on each actual local wrap (21.494101ms)
+✔ original named flag table distinguishes ICE from all seven material animation flags (0.667498ms)
+✔ 48 original floor/history/input cases match material flags, ground gate, misses and reset retention (10.354948ms)
+✔ real Level5 walk off plateau falls onto material5 and enters snowboard instead of hovering in ice (60.450132ms)
+✔ real SceneEvents replays surface condition history while native-world restore omits it and reset retains only material booleans (5.946345ms)
+✔ original animation graph retains ordered hold-release jump transitions (1.765783ms)
+✔ root motion reads separate original vector block and wraps samples (0.610198ms)
+✔ steady run uses root motion, matching measured native 208.205 units per second (9.613831ms)
+✔ opposite directions cancel without diagonal normalization (2.39055ms)
+✔ native push acquisition enters PushAni and canceled forward releases with PushNumIFrames (0.723017ms)
+✔ left and right retain native unsigned yaw direction and 196-unit turn step (1.207975ms)
+✔ eligible Look diverts arrows, retains jump, and requires follow camera (1.494514ms)
+✔ glove input and release frame require a live target and consume only on launch (3.032748ms)
+✔ native-map XZ movement agrees exactly with trace forward-100 (3.608446ms)
+✔ native-map XZ movement agrees exactly with trace backward-60 (3.273987ms)
+✔ native-map XZ movement agrees exactly with trace strafe-left-60-steady (3.962133ms)
+✔ real jump root motion yields larger held jump than tap and lands (5.864266ms)
+✔ tick replay is identical across render batching, including stalls (8.580765ms)
+✔ all jump positions and animation frames agree with native trace jump-tap-4 (2.6035ms)
+✔ all jump positions and animation frames agree with native trace jump-held-50 (1.770922ms)
+✔ original vehicle profiles use Easy/Normal/Hard including nightmareHard fallback (1.079385ms)
+✔ all six shipped rideable definitions resolve original vehicle and Kao animations (53.29305ms)
+✔ ride animation enter locks until its end, then selects ground and one-shot speed (0.380769ms)
+✔ vehicle movement uses per-tick3x vertical-speed vector and four-tick acceleration (0.478638ms)
+✔ native physics state archive preserves attached movement and visual states (57.034036ms)
+✔ negative banking caps slope pitch at configured degrees per native tick (0.148449ms)
+✔ safe vehicle exit uses configured leave pose; collision destroys ride and deducts100 directly (51.11678ms)
+✔ script count start/stop resumes elapsed ticks and preserves original7200tick display (0.400299ms)
+✔ countdown uses125ticks per second, decrements before four-tick script batches, archives independently (0.212159ms)
+✔ recorded alligator fatal pose intersects original pole faces with native radius6 and mask21 (26.870169ms)
+✔ native player reset clears transient attachment without vehicle detach side effects (0.199399ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 45
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 283.137205
+
+✖ failing tests:
+
+test at tests/player-animation-break.test.js:64:1
+✖ a pre-wrap transient contact clears on a later clean collision rather than queuing a jump break (1.213555ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'jmp3' !== 'jmp2'
+  
+      at TestContext.<anonymous> (file:///home/rick/Documents/Rebuilds/KAO%20the%20Kangaroo/tests/player-animation-break.test.js:67:131)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'jmp3',
+    expected: 'jmp2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

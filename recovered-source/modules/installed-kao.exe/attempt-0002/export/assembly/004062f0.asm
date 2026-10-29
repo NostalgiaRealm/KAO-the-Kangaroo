@@ -1,0 +1,6 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004062f0 reviewed_ilt_target_004062f0
+004062f0	33c0	XOR EAX,EAX
+004062f2	a3ccaa4d00	MOV [0x004daacc],EAX
+004062f7	a380f64c00	MOV [0x004cf680],EAX
+004062fc	c3	RET

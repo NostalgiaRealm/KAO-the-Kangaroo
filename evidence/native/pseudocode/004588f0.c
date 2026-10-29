@@ -1,0 +1,14 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 004588f0
+
+undefined4 FUN_004588f0(void)
+
+{
+  if ((DAT_0055a6d0 != '\0') && (DAT_0055a6b0 == 0x1c)) {
+    DAT_0055a6b0 = 0;
+    return 1;
+  }
+  return 0;
+}
+
+

@@ -1,0 +1,376 @@
+{
+  "scope": "One actual Level10 pause, one bounded prediction, then ordinary keys only on success.",
+  "label": "earned-level10-course1-crp",
+  "route": "tools/routes/level10-retry2-second-pickup.json",
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level10-course1-crp",
+        "level.10"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry2-boarded-retry2-second-pickup-retry2-boarded-handle.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level10_context.mjs",
+        "earned-level10-course1-crp",
+        "retry2-boarded"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry2-boarded-retry2-second-pickup-retry2-boarded-context.log"
+    },
+    {
+      "arguments": [
+        "python3",
+        "tools/run_frozen_planner.py",
+        "--bundle",
+        "index-CRP2wjzP.js",
+        "tools/plan_level10_route.mjs",
+        "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/reference/validated-CRP2wjzP-site/assets",
+        "retry2-boarded",
+        "tools/routes/level10-retry2-second-pickup.json"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry2-boarded-retry2-second-pickup-model.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/drive_level10_route.mjs",
+        "earned-level10-course1-crp",
+        "evidence/browser/earned-level10-course1-crp-retry2-boarded-retry2-second-pickup-live-route.json",
+        "retry2-boarded-retry2-second-pickup"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry2-boarded-retry2-second-pickup-live.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_owned_scene_handle.mjs",
+        "earned-level10-course1-crp",
+        "level.10"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry2-boarded-retry2-second-pickup-retry2-second-pickup-handle.log"
+    },
+    {
+      "arguments": [
+        "node",
+        "tools/capture_level10_context.mjs",
+        "earned-level10-course1-crp",
+        "retry2-second-pickup"
+      ],
+      "exitCode": 0,
+      "log": "evidence/browser/earned-level10-course1-crp-retry2-boarded-retry2-second-pickup-retry2-second-pickup-context.log"
+    }
+  ],
+  "retry2-boarded": {
+    "tick": 260,
+    "state": {
+      "x": 5755.1748046875,
+      "y": 2872.912109375,
+      "z": -4281.41064453125,
+      "yawUnits": 37680,
+      "animation": "decha.enter",
+      "frame": 2.75,
+      "health": 100,
+      "coins": 454,
+      "gloves": 0,
+      "lives": 1,
+      "checkpoints": 1,
+      "deathTicks": 0,
+      "fallTicks": 0
+    },
+    "context": "evidence/browser/level10-course1-crp-retry2-boarded-context.json"
+  },
+  "model": {
+    "path": "evidence/browser/level10-continuation-course1-crp-retry2-boarded-retry2-second-pickup-CRP2wjzP.json",
+    "result": {
+      "ok": true,
+      "reason": null,
+      "minHealth": 100,
+      "maxFall": 0,
+      "end": {
+        "tag": "end",
+        "tick": 2228,
+        "position": {
+          "x": 10511.7724609375,
+          "y": 2453.961669921875,
+          "z": -9948.578125
+        },
+        "yaw": 32526,
+        "animation": "decha.normal.gnd",
+        "sourceAnimation": "decha.normal.gnd",
+        "sourceFrame": 6,
+        "targetFrame": 7,
+        "phase": {
+          "phase": 4,
+          "drawPhase": 3,
+          "quarterStep": false
+        },
+        "grounded": true,
+        "groundObject": 380858,
+        "surfaceMaterial": 3,
+        "health": 100,
+        "coins": 464,
+        "lives": 1,
+        "fallTicks": 0,
+        "airFrames": 0,
+        "groundNormal": {
+          "x": 0.45138585567474365,
+          "y": 0.7986495494842529,
+          "z": 0.39800718426704407
+        },
+        "cachedControls": {
+          "turn": 263,
+          "forward": 0,
+          "strafe": 0
+        },
+        "directionDelay": {
+          "forward": 0,
+          "backward": 16
+        },
+        "vehicle": {
+          "lastDetach": null,
+          "countDownTicks": 0,
+          "countStopped": true,
+          "countValue": 0,
+          "countBounces": 0,
+          "countResults": false,
+          "activeId": 380858,
+          "timer": 1979,
+          "heightOffset": 0,
+          "previousFloor": 2445.216552734375,
+          "hadFloor": true,
+          "slopeRise": 2.99139404296875,
+          "initial": false,
+          "control": {
+            "forward": false,
+            "backward": true,
+            "left": false,
+            "right": true,
+            "strafeLeft": false,
+            "strafeRight": false,
+            "fire": false
+          },
+          "motion": {
+            "velocity": {
+              "x": -0.5417620539665222,
+              "y": 0,
+              "z": 1.3988195657730103
+            },
+            "strafe": 0.41065090894699097,
+            "bank": 0.41065090894699097,
+            "pitch": 4929,
+            "roll": 2242,
+            "yaw": 32526,
+            "control": {
+              "forward": false,
+              "backward": true,
+              "left": false,
+              "right": true,
+              "strafeLeft": false,
+              "strafeRight": false,
+              "fire": false
+            }
+          },
+          "records": [
+            {
+              "sourceOffset": 380858,
+              "position": {
+                "x": 10511.7724609375,
+                "y": 2453.961669921875,
+                "z": -9948.578125
+              },
+              "yawUnits": 32526,
+              "flags": 73743,
+              "dead": false,
+              "attached": true,
+              "animation": {
+                "state": 3,
+                "sourceSlot": 3,
+                "targetSlot": 3,
+                "sourceFrame": 6,
+                "targetFrame": 7,
+                "blendFrames": 0,
+                "blendProgress": 0,
+                "locked": false,
+                "previousSpeedup": false,
+                "previousSlowdown": true
+              },
+              "heroAnimation": {
+                "state": 3,
+                "sourceSlot": 3,
+                "targetSlot": 3,
+                "sourceFrame": 6,
+                "targetFrame": 7,
+                "blendFrames": 0,
+                "blendProgress": 0,
+                "locked": false,
+                "previousSpeedup": false,
+                "previousSlowdown": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "live": {
+    "success": true,
+    "reason": "all required route points reached",
+    "after": {
+      "tick": 2270,
+      "mode": "paused",
+      "scene": "level.10",
+      "sampledScene": "level.10",
+      "state": {
+        "x": 10503.4794921875,
+        "y": 2474.09765625,
+        "z": -9978.9228515625,
+        "yawUnits": 34101,
+        "animation": "decha.normal.gnd",
+        "frame": 14.25,
+        "health": 100,
+        "coins": 464,
+        "gloves": 0,
+        "lives": 1,
+        "checkpoints": 1,
+        "deathTicks": 0,
+        "fallTicks": 0
+      },
+      "phase": {
+        "phase": 2,
+        "drawPhase": 1,
+        "quarterStep": false
+      },
+      "lifecycle": {
+        "lastLoadTick": 0,
+        "suspended": false,
+        "checkpointTick": 0
+      },
+      "animation": "decha.normal.gnd",
+      "grounded": true,
+      "groundObject": 380858,
+      "groundKind": "proxy",
+      "directionDelay": {
+        "forward": 0,
+        "backward": 14
+      },
+      "rootScale": 1,
+      "cachedControls": {
+        "turn": 0,
+        "forward": 0,
+        "strafe": 0
+      },
+      "vehicle": {
+        "lastDetach": null,
+        "countDownTicks": 0,
+        "countStopped": true,
+        "countValue": 0,
+        "countBounces": 0,
+        "countResults": false,
+        "activeId": 380858,
+        "timer": 2021,
+        "heightOffset": 0,
+        "previousFloor": 2471.529052734375,
+        "hadFloor": true,
+        "slopeRise": 2.60723876953125,
+        "initial": false,
+        "control": {
+          "forward": false,
+          "backward": false,
+          "left": false,
+          "right": false,
+          "strafeLeft": false,
+          "strafeRight": false,
+          "fire": false
+        },
+        "motion": {
+          "velocity": {
+            "x": -0.29236745834350586,
+            "y": 0,
+            "z": 1.497961163520813
+          },
+          "strafe": 0.43020424246788025,
+          "bank": 0.43020424246788025,
+          "pitch": 4165,
+          "roll": 2349,
+          "yaw": 34101,
+          "control": {
+            "forward": false,
+            "backward": false,
+            "left": false,
+            "right": false,
+            "strafeLeft": false,
+            "strafeRight": false,
+            "fire": false
+          }
+        },
+        "records": [
+          {
+            "sourceOffset": 380858,
+            "position": {
+              "x": 10503.4794921875,
+              "y": 2474.09765625,
+              "z": -9978.9228515625
+            },
+            "yawUnits": 34101,
+            "flags": 73743,
+            "dead": false,
+            "attached": true,
+            "animation": {
+              "state": 3,
+              "sourceSlot": 3,
+              "targetSlot": 3,
+              "sourceFrame": 14,
+              "targetFrame": 15,
+              "blendFrames": 0,
+              "blendProgress": 0,
+              "locked": false,
+              "previousSpeedup": false,
+              "previousSlowdown": false
+            },
+            "heroAnimation": {
+              "state": 3,
+              "sourceSlot": 3,
+              "targetSlot": 3,
+              "sourceFrame": 14,
+              "targetFrame": 15,
+              "blendFrames": 0,
+              "blendProgress": 0,
+              "locked": false,
+              "previousSpeedup": false,
+              "previousSlowdown": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  "retry2-second-pickup": {
+    "tick": 2270,
+    "state": {
+      "x": 10503.4794921875,
+      "y": 2474.09765625,
+      "z": -9978.9228515625,
+      "yawUnits": 34101,
+      "animation": "decha.normal.gnd",
+      "frame": 14.25,
+      "health": 100,
+      "coins": 464,
+      "gloves": 0,
+      "lives": 1,
+      "checkpoints": 1,
+      "deathTicks": 0,
+      "fallTicks": 0
+    },
+    "context": "evidence/browser/level10-course1-crp-retry2-second-pickup-context.json"
+  },
+  "result": "Observed route passed"
+}

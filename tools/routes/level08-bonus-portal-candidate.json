@@ -1,0 +1,122 @@
+{
+  "scope": "One bounded frozen0u local chain from actual southern bank17183. Final jump was tested with an explicitly reduced CPU forward counter17\u219216 as a lower-speed sensitivity; this is not an exact-input replay. Driver contains only trusted-key route commands, never the CPU operand override. Timed podest remains active and original bonus request is observed. No earned bonus-entry/completion claim until actual transition.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-92f59718.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused17183,80health288coins2lives,CP2492.",
+    "No neutral waits on timed podest. Supported north-tip takeoff is target[5732,8827],radius4; preserve approach alignment.",
+    "Final bonus scene-change guard is expected; capture actual fresh bonus entry before using the separate interior route."
+  ],
+  "sections": {
+    "southern-bank-to-bonus-portal": [
+      {
+        "kind": "walk",
+        "target": [
+          5780,
+          8940
+        ],
+        "radius": 12,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          5720,
+          8875
+        ],
+        "radius": 8,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          5732,
+          8827
+        ],
+        "radius": 4,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          5840,
+          8615
+        ],
+        "radius": 12,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          5870,
+          8528
+        ],
+        "radius": 12,
+        "maxTicks": 800,
+        "requireTarget": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-southern-bank-state.json",
+    "level08-course1-retry1-southern-bank-planning-state.json",
+    "level08-continuation-retry1-southern-bank-bonustip16-cadence5-0uLME36y.json"
+  ],
+  "sensitivity": [
+    {
+      "scope": "CPU-only controlled lower-speed operand sensitivity; not a live state change or exact-input replay",
+      "tick": 17483,
+      "before": 17,
+      "after": 16,
+      "target": [
+        5840,
+        8615
+      ]
+    }
+  ],
+  "expectedCPUOnly": {
+    "tick": 17643,
+    "position": {
+      "x": 5866.7373046875,
+      "y": 150.11019897460938,
+      "z": 8536.09765625
+    },
+    "health": 80,
+    "fallTicks": 0,
+    "coins": 288,
+    "lives": 2,
+    "requests": [
+      {
+        "kind": "bonus",
+        "target": "bonus.08"
+      }
+    ]
+  },
+  "timingScope": {
+    "firstObservedPodestTriggerTick": 17281,
+    "finalJumpBegins": 17483,
+    "firstObservedBonusRequestTick": 17633,
+    "sourcePodestDelayTicks": 400,
+    "note": "Trigger observations sampled every8ticks; exact dispatch trigger may precede first sample. Departure is roughly200ticks after trigger, comfortably before expiry. No refresh-cadence sweep was run."
+  }
+}

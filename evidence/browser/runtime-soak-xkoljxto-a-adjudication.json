@@ -1,0 +1,141 @@
+{
+  "reviewedAt": "2026-10-25T14:43:50.991883+00:00",
+  "scope": "Offline adjudication of retained run; no browser or test repetition.",
+  "rawReport": "evidence/browser/runtime-soak-xkoljxto-a.json",
+  "rawReportSha256": "0d3e9749993e4ac35d2682778d2bf38ae5f443e8bd232dd38e5a67ea2fead9bd",
+  "rawPassed": false,
+  "independentReview": "evidence/browser/runtime-soak-xkoljxto-a-independent-review.json",
+  "independentReviewSha256": "afd2bb2c4dc8a0dfc27d7257be9dabb6ff65d802c2fc7f8d0ba1ec804d87065e",
+  "executedToolSha256Verified": true,
+  "bundle": "index-xkOLjxtO.js",
+  "bundleSha256": "77bb395ef603f03de315c3436860ac75bbd5bffcbdf38205ab7122896501cd1b",
+  "declaredResourceCriteriaPassed": true,
+  "standaloneCopiedSiteEvidenceAccepted": true,
+  "requestClassification": {
+    "counts": {
+      "80.adp.wav": 1,
+      "100.adp.wav": 1,
+      "1.adp.wav": 12,
+      "101.adp.wav": 11
+    },
+    "observedOrderMatchesTransitions": true,
+    "exactError": "net::ERR_ABORTED",
+    "expectedSequence": "80,100, then (1,101) eleven times, then1",
+    "basis": "Twelve Level1 departures and eleven world-map departures replace HTMLMediaElement.src; each entry track advances during its active sample and each settled map track101 is unpaused with positive media time. Built playMusic contains the inspected pause/src replacement branch.",
+    "limitation": "Request records have no per-event timestamps. Attribution is a supported sequence/count inference, not a timestamp-correlated network trace or proof of audible output."
+  },
+  "assessment": {
+    "warmHeapRange": 456092,
+    "warmHeapSlopePerCycle": 60759.26666666667,
+    "warmHeapMedian": 12679284,
+    "domNodeRange": 2,
+    "listenerRange": 0,
+    "audioBufferCounts": [
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97
+    ]
+  },
+  "successiveCallbackTiming": [
+    {
+      "cycle": 0,
+      "successiveIntervalCount": 241,
+      "meanMilliseconds": 16.66639004149377,
+      "p95Milliseconds": 16.700000000000728,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 1,
+      "successiveIntervalCount": 241,
+      "meanMilliseconds": 16.66597510373444,
+      "p95Milliseconds": 16.700000000004366,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 2,
+      "successiveIntervalCount": 241,
+      "meanMilliseconds": 16.66597510373444,
+      "p95Milliseconds": 16.700000000004366,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 3,
+      "successiveIntervalCount": 241,
+      "meanMilliseconds": 16.66639004149377,
+      "p95Milliseconds": 16.700000000004366,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 4,
+      "successiveIntervalCount": 240,
+      "meanMilliseconds": 16.665416666666655,
+      "p95Milliseconds": 16.700000000004366,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 5,
+      "successiveIntervalCount": 240,
+      "meanMilliseconds": 16.666250000000005,
+      "p95Milliseconds": 16.70000000001164,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 6,
+      "successiveIntervalCount": 241,
+      "meanMilliseconds": 16.66597510373444,
+      "p95Milliseconds": 16.80000000000291,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 7,
+      "successiveIntervalCount": 239,
+      "meanMilliseconds": 16.805439330543933,
+      "p95Milliseconds": 16.80000000000291,
+      "maxMilliseconds": 33.30000000000291
+    },
+    {
+      "cycle": 8,
+      "successiveIntervalCount": 241,
+      "meanMilliseconds": 16.6663900414938,
+      "p95Milliseconds": 16.79999999998836,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 9,
+      "successiveIntervalCount": 240,
+      "meanMilliseconds": 16.665833333333346,
+      "p95Milliseconds": 16.70000000001164,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 10,
+      "successiveIntervalCount": 240,
+      "meanMilliseconds": 16.665833333333346,
+      "p95Milliseconds": 16.70000000001164,
+      "maxMilliseconds": 16.80000000000291
+    },
+    {
+      "cycle": 11,
+      "successiveIntervalCount": 241,
+      "meanMilliseconds": 16.66556016597508,
+      "p95Milliseconds": 16.80000000000291,
+      "maxMilliseconds": 16.80000000000291
+    }
+  ],
+  "limits": [
+    "Warm heap slope remains positive60759.27 bytes/cycle, below declared65536; this does not prove absence of a longer-term leak.",
+    "Twelve ordinary Level1 entries with4-second active samples, Linux headless Chromium155 and SwiftShader640x480; no campaign completion, native output parity, physical-device display or mobile benchmark.",
+    "Final success screenshot was skipped by the failed network assertion.",
+    "Count/elapsed rAF estimates include the first callback; interval statistics here exclude its mixed-clock delta.",
+    "Only the observed 562 unique requests establish runtime independence for this flow, not every unvisited level."
+  ]
+}

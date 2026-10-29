@@ -1,0 +1,21 @@
+# Native additive vertex upload
+
+Mode1 uses ONE/ONE blending, but that does not make source diffuse alpha irrelevant. `rdx6f.dll` scales every diffuse RGB byte by its alpha before uploading the vertex and forces uploaded alpha255. This happens before interpolation and texture modulation. Texture alpha is not the factor. Applying alpha to the final fragment instead would give different interpolation and incorrectly incorporate texture alpha.
+
+The executable's polygon frontend `00439550` calls interface slot`005ccda0`, corresponding to DLL table`1001e2b0+78 → 10001073 → 100048e0 → 100051f0`. Billboards`004973e0`, indexed particles`00497900`, the model frontends and sky polygons reach this sink. The line frontend`0043b1e0` uses slot`005ccda4 → 1000112c → 10004f30`.
+
+Both upload branches, at`10005008` and`100052e8`, compute the float32 factor `alpha/255`. For each channel the source computes a float32 product, subtracts0.5, then uses FISTP with the measured gameplay control word007f (round nearest, ties even). This is not simple truncation: input channel255 with alpha255 becomes254; input254 remains254. The CPU helper retains this rule, including the zero-channel−0.5 boundary. The original double reciprocal at`10018050` matters: multiplying by a float32 reciprocal would disagree in164 of65,536 channel/alpha pairs, while float32 division by255 agrees with the original results.
+
+Only the polygon sink also attenuates the factor when the global fog **visibility** byte is below64: `factor = float32(float32(visibility/64) * factor)`. The line sink does not. Visibility is255 minus the ordinary quantized fog amount; disabling global fog yields255. Normal D3D fog is explicitly disabled for blend mode1 by`10005a7a → 10005a22`, so the extra polygon attenuation is not an ordinary fog-color blend.
+
+`nativeAdditiveDiffuse` reproduces packed-byte upload on CPU. The separate standard-material hook converts vertex diffuse before interpolation and keeps texture multiplication in encoded RGB through the existing native color hook. `prepareNativeAdditiveMaterials(scene)` runs after dynamic visual updates and before rendering. It refreshes source color/alpha, current blend mode, primitive type and global fog range. `material.fog:false` correctly suppresses normal fog but does not erase the polygon far-fog rule. Material clones reinstall hooks through WeakMap/WeakSet ownership rather than copied diagnostic flags. The helper leaves all other blend modes unchanged. The custom celestial shader converts its constant original alpha254 diffuse on CPU.
+
+This is an effect-local byte conversion performed by the original renderer, not a16-bit output mode, palette restriction or reduction in texture color. Full-color textures and WebGL output remain enabled.
+
+## Validation
+
+`tools/native/emulate_additive_upload.py` executes the unmodified original DLL upload functions up to the GPU boundary, under FPCW007f. `evidence/native/additive-upload-emulated.json` retains the DLL hash, constants, all65,536 channel/alpha pairs tested independently through both sinks, and1,760 mixed-color/mode/fog cases. The CPU helper matches every result exactly. Source-mode0/2/3 inputs remain unchanged. Unit tests cover both shader-hook installation orders, blend changes, global fog independent of material fog, line selection, clones and the celestial frontend/upload boundary.
+
+`tools/validate_additive_upload.mjs` is a separate headless WebGL shader/readback check with no game state or production rebuild. Its first run found that SwiftShader optimized division by255 into the known inaccurate float32 reciprocal multiplication. The retained diagnostic is`evidence/native/additive-upload-webgl-reciprocal-diagnostic.json`. The final shader reads the256 exact float32 alpha factors from64 packed uniform vectors, avoiding that optimization. `evidence/native/additive-upload-webgl.json` records zero differing samples across393,216 rendered cases: all65,536 input pairs at fog visibility255/64/63/32/1/0. Shader compilation and console checks also pass, including the no-vertex-color path.
+
+That GPU check uses isolated constant-color quads without texture filtering. Other GPU compiler arithmetic, interpolation, clipping and rasterization remain distinct from original CPU vertex conversion; these checks do not establish native screenshot or campaign parity.

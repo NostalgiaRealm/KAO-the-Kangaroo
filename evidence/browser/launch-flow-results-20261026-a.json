@@ -1,0 +1,243 @@
+{
+  "config": {
+    "argv": [
+      "/home/rick/.nvm/versions/node/v24.13.1/bin/node",
+      "/home/rick/Documents/Rebuilds/KAO the Kangaroo/node_modules/.bin/playwright",
+      "test",
+      "tests/browser/launch-flow.spec.js",
+      "--config",
+      ".local/launch-flow-playwright.config.mjs"
+    ],
+    "configFile": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/.local/launch-flow-playwright.config.mjs",
+    "rootDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "snapshotDir": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4175",
+          "viewport": {
+            "width": 1280,
+            "height": 960
+          },
+          "launchOptions": {
+            "executablePath": "/usr/bin/chromium-browser",
+            "args": [
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader",
+              "--autoplay-policy=document-user-activation-required"
+            ],
+            "ignoreDefaultArgs": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "evidence/browser/launch-flow-results-20261026-a.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4175",
+      "url": "http://127.0.0.1:4175",
+      "reuseExistingServer": false,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "launch-flow.spec.js",
+      "file": "launch-flow.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "fresh startup plays both videos and the engine intro without input, then unlocks sound on interaction",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6163,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/launch-flow.spec.js:32:32",
+                    "location": {
+                      "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/launch-flow.spec.js",
+                      "column": 32,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   await page.waitForFunction(()=>window.__kao?.mode==='video'&&document.querySelector('#movie').currentTime>.3);\n  31 |   const automatic=await page.evaluate(()=>({activation:navigator.userActivation.hasBeenActive,muted:document.querySelector('#movie').muted,paused:document.querySelector('#movie').paused,audio:window.__kao.audio.state}));\n> 32 |   expect(automatic.activation).toBe(false);expect(automatic.paused).toBe(false);expect(automatic.muted).toBe(true);\n     |                                ^\n  33 |   await page.waitForFunction(()=>window.__kao.mode==='intro'&&window.__kao.tick>20&&document.querySelector('#loading').hidden,null,{timeout:60000});\n  34 |   const intro=await page.evaluate(()=>({activation:navigator.userActivation.hasBeenActive,tick:window.__kao.tick,audio:window.__kao.audio.state,movies:window.__launchMovies}));\n  35 |   expect(intro.activation).toBe(false);expect(intro.audio).toBe('suspended');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/launch-flow.spec.js",
+                        "column": 32,
+                        "line": 32
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  30 |   await page.waitForFunction(()=>window.__kao?.mode==='video'&&document.querySelector('#movie').currentTime>.3);\n  31 |   const automatic=await page.evaluate(()=>({activation:navigator.userActivation.hasBeenActive,muted:document.querySelector('#movie').muted,paused:document.querySelector('#movie').paused,audio:window.__kao.audio.state}));\n> 32 |   expect(automatic.activation).toBe(false);expect(automatic.paused).toBe(false);expect(automatic.muted).toBe(true);\n     |                                ^\n  33 |   await page.waitForFunction(()=>window.__kao.mode==='intro'&&window.__kao.tick>20&&document.querySelector('#loading').hidden,null,{timeout:60000});\n  34 |   const intro=await page.evaluate(()=>({activation:navigator.userActivation.hasBeenActive,tick:window.__kao.tick,audio:window.__kao.audio.state,movies:window.__launchMovies}));\n  35 |   expect(intro.activation).toBe(false);expect(intro.audio).toBe('suspended');\n    at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/launch-flow.spec.js:32:32"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T20:50:35.586Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/launch-flow-fresh-startup--3e681-nlocks-sound-on-interaction/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/launch-flow-fresh-startup--3e681-nlocks-sound-on-interaction/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/test-results/launch-flow-fresh-startup--3e681-nlocks-sound-on-interaction/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/launch-flow.spec.js",
+                    "column": 32,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d87edf1275756be99c8f-48558b181e72e7718bf8",
+          "file": "launch-flow.spec.js",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "map pointer and keyboard confirmation launch the chosen unlocked level without an extra action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18154,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T20:50:42.331Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d87edf1275756be99c8f-4afa92ce1f52ad940e52",
+          "file": "launch-flow.spec.js",
+          "line": 46,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-26T20:50:34.932Z",
+    "duration": 25801.406,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

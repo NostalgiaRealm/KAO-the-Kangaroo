@@ -1,0 +1,48 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 004a85d0 FUN_004a85d0
+ * Signature and identifiers may be inferred. Body: 004a85d0-004a86c2
+ * Decompiler message: 
+ */
+
+void FUN_004a85d0(void)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  int iVar5;
+  float local_c;
+  float local_8;
+  float local_4;
+  
+  uVar4 = 0;
+  if (DAT_00635798 != 0) {
+    iVar5 = 0;
+    do {
+      iVar1 = iVar5 + DAT_00635794;
+      iVar2 = *(int *)(iVar5 + 0x1a4 + DAT_00635794);
+      if (-1 < iVar2) {
+        if ((*(uint *)(iVar1 + 0x34) & 0x40000) == 0) {
+          if (*(int *)(iVar1 + 0x1a8) != 0) {
+            thunk_FUN_0049e950(*(undefined4 *)(iVar1 + 0x1a0),0);
+          }
+        }
+        else if (((DAT_004d2d48 & *(uint *)(iVar1 + 0x34)) != 0) && (*(int *)(iVar1 + 0x1a8) == 0))
+        {
+          local_c = (*(float *)(iVar1 + 4) + *(float *)(iVar1 + 0x10)) * 0.5;
+          local_8 = (*(float *)(iVar1 + 8) + *(float *)(iVar1 + 0x14)) * 0.5;
+          local_4 = (*(float *)(iVar1 + 0xc) + *(float *)(iVar1 + 0x18)) * 0.5;
+          uVar3 = thunk_FUN_0049e620(*(undefined4 *)(iVar2 * 0x10 + 0xc + DAT_006357a4),&local_c,
+                                     *(undefined4 *)(iVar1 + 0x1ac),*(undefined4 *)(iVar1 + 0x1b0),
+                                     iVar1 + 0x1a8,0);
+          *(undefined4 *)(iVar1 + 0x1a0) = uVar3;
+        }
+      }
+      uVar4 = uVar4 + 1;
+      iVar5 = iVar5 + 0x200;
+    } while (uVar4 < DAT_00635798);
+  }
+  return;
+}
+

@@ -1,0 +1,90 @@
+{
+  "scope": "Four supported legs of one frozen0u jump trial from actual hazard-approach25308. Jump passes original damage20 kolyska1 without modeled damage; next hazard contact beyond10163/7544 is excluded. Single observed-state timing, not universal immunity.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-47de300c.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual paused25308,80health315coins3lives,CP2492.",
+    "Use ordinary run to8085 then jump toward10000/7830. Stop before the later hazard; rejected punch/run-only attempts remain separate."
+  ],
+  "sections": {
+    "swing1-to-next-hazard": [
+      {
+        "kind": "walk",
+        "target": [
+          9896,
+          8085
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10000,
+          7830
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10033,
+          7676
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          10163,
+          7544
+        ],
+        "radius": 18,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "attack": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 0,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-retry1-hazard-approach-state.json",
+    "level08-course1-retry1-hazard-approach-planning-state.json",
+    "level08-continuation-retry1-hazard-approach-swingjump-cadence5-0uLME36y.json",
+    "level08-swing-floor-survey.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 25848,
+    "position": {
+      "x": 10151.8291015625,
+      "y": -77.41291046142578,
+      "z": 7554.28955078125
+    },
+    "health": 80,
+    "fallTicks": 0,
+    "coins": 317,
+    "lives": 3
+  }
+}

@@ -1,0 +1,120 @@
+// Binary SHA256 cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+// Ghidra generated pseudocode; noncompilable; not original source. Function 004207e0
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_004207e0(int param_1)
+
+{
+  float fVar1;
+  undefined4 uVar2;
+  undefined2 extraout_var;
+  uint uVar3;
+  float10 fVar4;
+  float local_8c;
+  float local_88;
+  float local_84;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_74;
+  float local_70;
+  float local_6c;
+  float fStack_68;
+  float fStack_64;
+  float fStack_60;
+  float fStack_44;
+  float fStack_40;
+  float fStack_3c;
+  undefined4 uStack_28;
+  
+  local_88 = 0.0;
+  local_8c = (_DAT_00513bd4 - DAT_00578d24) * _DAT_004c756c;
+  local_84 = (_DAT_00513bdc - DAT_00578d2c) * _DAT_004c756c;
+  local_80 = *(float *)(param_1 + 8) - DAT_00578d24;
+  local_7c = *(float *)(param_1 + 0xc) - DAT_00578d28;
+  local_78 = *(float *)(param_1 + 0x10) - DAT_00578d2c;
+  fVar4 = (float10)thunk_FUN_0040b190(&local_80);
+  fVar4 = -fVar4;
+  local_74 = -32.0;
+  local_70 = 128.0;
+  local_6c = 256.0;
+  local_8c = DAT_00578d24 + (float)((float10)local_8c * fVar4);
+  local_84 = (float)(fVar4 * (float10)local_84 + (float10)DAT_00578d2c);
+  local_88 = DAT_00578d28 + (float)(fVar4 * (float10)local_88) + (float)_DAT_004c71b0;
+  thunk_FUN_00466840(&local_74,&local_74,
+                     CONCAT22(extraout_var,*(short *)(param_1 + 0x18) + 0x1000) << 3);
+  local_74 = local_74 + *(float *)(param_1 + 8);
+  local_70 = local_70 + *(float *)(param_1 + 0xc);
+  local_6c = local_6c + *(float *)(param_1 + 0x10);
+  thunk_FUN_004078f0(&local_8c,&local_74,0);
+  fVar4 = (float10)FUN_004b314a();
+  local_80 = (float)fVar4;
+  FUN_004b314a();
+  thunk_FUN_00407250(*(undefined4 *)(param_1 + 0x24),local_80);
+  fVar4 = (float10)FUN_004b314a();
+  local_80 = (float)fVar4;
+  *(float *)(param_1 + 0x24) = (float)fVar4;
+  uVar2 = thunk_FUN_004071e0(local_80);
+  *(undefined4 *)(param_1 + 0x18) = uVar2;
+  uVar3 = *(uint *)(param_1 + 0x34) % *(uint *)(param_1 + 0x38);
+  if (uVar3 == 0) {
+    if (DAT_005238b0 == 0) {
+      thunk_FUN_00408660(param_1,0);
+      uStack_28 = *(undefined4 *)(param_1 + 0x118);
+      fStack_68 = *(float *)(param_1 + 0x178);
+      fStack_64 = *(float *)(param_1 + 0x17c);
+      fStack_60 = *(float *)(param_1 + 0x180);
+      fStack_44 = *(float *)(param_1 + 0x19c) - fStack_68;
+      fStack_40 = *(float *)(param_1 + 0x1a0) - fStack_64;
+      fStack_3c = *(float *)(param_1 + 0x1a4) - fStack_60;
+      fVar1 = SQRT(fStack_44 * fStack_44 + fStack_40 * fStack_40 + fStack_3c * fStack_3c);
+      if (_DAT_004c7084 < fVar1) {
+        fVar1 = _DAT_004c707c / fVar1;
+        fStack_44 = fStack_44 * fVar1;
+        fStack_40 = fStack_40 * fVar1;
+        fStack_3c = fStack_3c * fVar1;
+      }
+      fStack_44 = fStack_44 * DAT_0052385c;
+      fStack_40 = fStack_40 * DAT_0052385c;
+      fStack_3c = fStack_3c * DAT_0052385c;
+      thunk_FUN_004764e0(0x32,&fStack_68,0,1);
+      DAT_00523894 = DAT_00523894 + 1;
+      DAT_005238b0 = 8;
+    }
+LAB_00420ab5:
+    if (DAT_00523894 < 5) {
+      if (4 < (int)uVar3) {
+        local_80 = (float)(*(int *)(param_1 + 0x38) + -4);
+        local_7c = 0.0;
+        DAT_0052386c = (float)(int)(uVar3 - 4) / (float)(int)local_80;
+      }
+      *(byte *)(DAT_00523898 + 0x6d) = *(byte *)(DAT_00523898 + 0x6d) | 1;
+      goto LAB_00420b0d;
+    }
+  }
+  else if ((4 < (int)uVar3) || ((int)uVar3 < 2)) goto LAB_00420ab5;
+  *(byte *)(DAT_00523898 + 0x6d) = *(byte *)(DAT_00523898 + 0x6d) & 0xfe;
+  DAT_0052386c = 0.0;
+LAB_00420b0d:
+  if (DAT_00566998 != 0) {
+    *(undefined1 *)(param_1 + 0x60) = 1;
+    thunk_FUN_004083b0(param_1,0,0);
+    *(undefined4 *)(param_1 + 0x58) = 600;
+    DAT_0052386c = 1.0;
+    *(byte *)(DAT_00523898 + 0x6d) = *(byte *)(DAT_00523898 + 0x6d) | 1;
+    DAT_00523894 = 5;
+    return;
+  }
+  if ((DAT_00523894 == DAT_00523864) || (DAT_004daad0 < 1)) {
+    *(undefined1 *)(param_1 + 0x60) = 0x45;
+    thunk_FUN_004083b0(param_1,2,0);
+    *(byte *)(DAT_00523898 + 0x6d) = *(byte *)(DAT_00523898 + 0x6d) & 0xfe;
+  }
+  if (DAT_005238b0 != 0) {
+    DAT_005238b0 = DAT_005238b0 + -1;
+  }
+  return;
+}
+
+

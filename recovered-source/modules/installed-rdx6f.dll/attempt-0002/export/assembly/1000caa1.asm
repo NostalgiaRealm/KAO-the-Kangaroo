@@ -1,0 +1,17 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000caa1 FUN_1000caa1
+1000caa1	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+1000caa5	832524ed0d1000	AND dword ptr [0x100ded24],0x0
+1000caac	83f8fe	CMP EAX,-0x2
+1000caaf	7510	JNZ 0x1000cac1
+1000cab1	c70524ed0d1001000000	MOV dword ptr [0x100ded24],0x1
+1000cabb	ff25d8130e10	JMP dword ptr [0x100e13d8]
+1000cac1	83f8fd	CMP EAX,-0x3
+1000cac4	7510	JNZ 0x1000cad6
+1000cac6	c70524ed0d1001000000	MOV dword ptr [0x100ded24],0x1
+1000cad0	ff25d4130e10	JMP dword ptr [0x100e13d4]
+1000cad6	83f8fc	CMP EAX,-0x4
+1000cad9	750f	JNZ 0x1000caea
+1000cadb	a170ed0d10	MOV EAX,[0x100ded70]
+1000cae0	c70524ed0d1001000000	MOV dword ptr [0x100ded24],0x1
+1000caea	c3	RET

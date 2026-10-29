@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "proposal": "PD018",
+  "date": "2026-10-26",
+  "status": "one-line source correction implemented; consumer source review complete; production browser validation pending",
+  "scope": "Original loader-derived flags at the actual scene proxy actor creation boundary only. No selector or arithmetic implementation changed.",
+  "registration": {
+    "path": "evidence/native/PD018-register-before-20261026.md",
+    "sha256": "529d24c5ad0942ab5e47eb690f8419446f05655d45d7d4145471cf420711a2bb",
+    "sourceEditsOccurredAfterSnapshot": true
+  },
+  "initialProposal": {
+    "path": "evidence/native/PD018-proxy-loader-flags-proposal-before-20261026.md",
+    "sha256": "f90b86318ce410de0ff1e5a9c02794567f4fec010b3dfd2f75428f21d2221f61",
+    "currentProposalUnchanged": true
+  },
+  "sourceDelta": {
+    "path": "evidence/native/PD018-scene-delta-20261026.diff",
+    "sha256": "1493d7c573ceed2ff6ba919cc1e3c1f172e5fd3c5fb61e8d060bd0e087e121e2",
+    "file": "src/scene.js",
+    "beforeSha256": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93",
+    "afterSha256": "d8b05da950563a7f87488a36dd7a2ee475bd1bd7fec9f7b9c0ed7fdea145bc4c",
+    "removedLines": [
+      "-          const actor = { ...object, sourceOffset: p.sourceOffset, flags: p.flags, frame: 0, playing: false, reverse: false, complete: false };"
+    ],
+    "addedLines": [
+      "+          const actor = { ...object, sourceOffset: p.sourceOffset, flags: p.flags | 0x100000, frame: 0, playing: false, reverse: false, complete: false };"
+    ],
+    "scopeNote": "Diff extent is provenance, not a behavioral test."
+  },
+  "consumerSourceReview": [
+    {
+      "boundary": "already-set flag",
+      "finding": "Bitwise OR is idempotent for the already-set native bit and preserves all other flag bits. Prepared placement and object-state source metadata are not assigned by actor creation.",
+      "paths": [
+        "src/scene.js",
+        "src/object-state.js"
+      ],
+      "basis": "source review, not runtime execution"
+    },
+    {
+      "boundary": "static no-motion owners",
+      "finding": "ModelAnimation.motion remains absent. selectNativeProxyPose returns null for missing frameCount; rendering does not pose the actor. Canonical world helper returns null and collision retains existing fallback. No playback is started.",
+      "paths": [
+        "src/animation.js",
+        "src/proxy-animation.js",
+        "src/proxy-world-pose.js",
+        "src/proxy-collision.js",
+        "src/scene-events.js"
+      ],
+      "basis": "source review"
+    },
+    {
+      "boundary": "vehicle ownership",
+      "finding": "Raw placement 0x2000 still selects NativeVehicles. SceneEvents clock and ordinary render exclusions, canonical world exclusion and ordinary plane marker all retain 0x2000 checks; adding 0x100000 does not clear them.",
+      "paths": [
+        "src/vehicle-visuals.js",
+        "src/scene-events.js",
+        "src/proxy-collision.js"
+      ],
+      "basis": "source review"
+    },
+    {
+      "boundary": "render and collision/support pose",
+      "finding": "SceneEvents.render and KaoScene.updateCollisionWorld explicitly pass actor.flags to unchanged selector/collider interfaces. Paused weight stays zero, reverse and 0x200000 endpoint selection remain distinct. Generic explicit flag-clear selection remains supported for controlled direct callers.",
+      "paths": [
+        "src/scene-events.js",
+        "src/scene.js",
+        "src/proxy-animation.js",
+        "src/proxy-collision.js"
+      ],
+      "basis": "source review; production integration pending"
+    },
+    {
+      "boundary": "capture and restore",
+      "finding": "Actor capture omits flags and restore only writes frame, playing, reverse, complete, selected motion and visibility. Initialized flags persist on replay restore and fresh scene initialization supplies them before restore. NativeObjectStates mutable snapshots do not replace nativeFlags. No archive schema change.",
+      "paths": [
+        "src/scene-events.js",
+        "src/object-state.js"
+      ],
+      "basis": "source review, not runtime restore test"
+    },
+    {
+      "boundary": "script state and sound",
+      "finding": "Existing vPlay/vPause/vReverse handlers do not assign flags; difficulty, playing, reverse and loop state remain independent. Sound bounds already assumed the native loader bit and are unchanged.",
+      "paths": [
+        "src/scene-events.js",
+        "src/proxy-sound.js"
+      ],
+      "basis": "source review plus original instructions retained in prospective evidence"
+    }
+  ],
+  "reviewedConsumerFilesUnchangedSinceBeforeEdit": {
+    "src/scene-events.js": true,
+    "src/object-state.js": true,
+    "src/proxy-animation.js": true,
+    "src/proxy-collision.js": true,
+    "src/proxy-world-pose.js": true,
+    "src/proxy-sound.js": true,
+    "src/vehicle-visuals.js": true,
+    "src/animation.js": true,
+    "src/game/player-support.js": true,
+    "tools/kao_formats.py": true
+  },
+  "validation": {
+    "testsRun": [],
+    "arithmeticFixturesRerun": false,
+    "buildRun": false,
+    "wineRun": false,
+    "campaignRun": false,
+    "browserStatus": "pending root combined build",
+    "plannedProductionBoundaryTool": "tools/validate_built_proxy_loader.mjs",
+    "plannedBrowserScope": "Fresh isolated unchanged Level1 via ordinary New Game; read-only raw/actor/collider flag and fractional pose observations. Not earned campaign progression."
+  },
+  "limitations": [
+    "Source review establishes dataflow and exclusions, not browser execution or visible-pixel equivalence.",
+    "Existing arithmetic fixture results retain their original source/build labels.",
+    "No whole-game or campaign equivalence claim."
+  ],
+  "files": {
+    "docs/native-proxy-loader-flags.md": "f90b86318ce410de0ff1e5a9c02794567f4fec010b3dfd2f75428f21d2221f61",
+    "docs/post-decompilation-changes.md": "1ffa67ac8e89f3b64ce943c47597d05ae1097b21823edaff0549a9545e5a6e0a",
+    "evidence/native/PD018-before-source-20261026.json": "a0cd21a9d044d417c02592d19fafe371c411f9093992855d4e6e321c358709ae",
+    "evidence/native/PD018-proxy-loader-flags-proposal-20261026.json": "36a04b179f430d0032eae810fb2db31b93ef0044d3357aadd5deb57955be9dff",
+    "evidence/native/PD018-proxy-loader-flags-proposal-before-20261026.md": "f90b86318ce410de0ff1e5a9c02794567f4fec010b3dfd2f75428f21d2221f61",
+    "evidence/native/PD018-register-before-20261026.md": "529d24c5ad0942ab5e47eb690f8419446f05655d45d7d4145471cf420711a2bb",
+    "evidence/native/PD018-scene-before-20261026.js": "903bcd4fbb02aa726104125947ecc879c5128bc028605313698c4ffc3a7b2e93",
+    "evidence/native/PD018-scene-delta-20261026.diff": "1493d7c573ceed2ff6ba919cc1e3c1f172e5fd3c5fb61e8d060bd0e087e121e2",
+    "src/animation.js": "b51abfb8758f3ba45ac5c027454fb6adce96c5708104e450463d067f66fe3674",
+    "src/game/player-support.js": "a5cdf8bb74602b4062be169a83505f82a55d8e2166d03aef30a38b7322fe8bdc",
+    "src/object-state.js": "d204c4f626fe2c5cdbf856cd5e0d0dd8f40bb770baae7ed28d7749e4c901303b",
+    "src/proxy-animation.js": "64028ce00ec02cbcc4d27ac0122df0c43df009ee617c3eadc65b24226686d93d",
+    "src/proxy-collision.js": "453636017751d8cfb7dc2d79baa3fa4fe22b8b89752c84cefe8801e7504151a7",
+    "src/proxy-sound.js": "494d03625d10598af5bbbd70ff1e138fd79aff52cced73fc22d070d2729b615d",
+    "src/proxy-world-pose.js": "61d7154e2a879ef08d1b70924689fbbf8d4c25ff8d623ae438877dfa85b15493",
+    "src/scene-events.js": "d2502ba213cdf70aec13193bb2f30db03c3609cae7139f295e2b3f581524c7ac",
+    "src/scene.js": "d8b05da950563a7f87488a36dd7a2ee475bd1bd7fec9f7b9c0ed7fdea145bc4c",
+    "src/vehicle-visuals.js": "01a6294e758805b4041e762de91eb28f7a944b72f5f82a48d1a6b8d7a7b1650e",
+    "tools/kao_formats.py": "617f77b7dcbc9aa57f4fef89b4a92827ecb7ebd34acbad52f274bae0ab856a23"
+  }
+}

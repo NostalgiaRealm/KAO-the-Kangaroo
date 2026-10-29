@@ -1,0 +1,91 @@
+--- before/src/main.js
++++ src/main.js
+@@ -78,7 +78,7 @@
+ let frontendMetadata, optionsView, slotsView, pauseView, menuSounds, difficultyAdapter, frontendReady=false, menuPreview=false, menuTransition, menuChange=null, uiTick=0, uiElapsed=0, uiPrevious=null, difficultyFocus=1, menuSliderRepeat={control:null,direction:0,next:0};
+ const transitionPresentation = new NativeTransitionPresentation();
+ const clock = new SimulationClock(1 / 125), input = new ActionInput(), audio = new GameAudio(settings);
+-let videoPlayback = null;
++let videoPlayback = null, startupLogos = null;
+ // Register before hold-to-skip, which consumes E and touch events.
+ installStartupAudioUnlock({target:window,document,unlockAudio:()=>audio.unlock(),getVideo:()=>videoPlayback,onError:error=>status(error.message)});
+ const movieSkip = new MovieSkipControl({root:$('#movie-skip'),button:$('#movie-skip-button'),progress:$('#movie-skip-progress')});
+@@ -222,17 +222,29 @@
+ $('#load-slot').onclick = () => openSlots('load'); $('#save-slot').onclick = () => openSlots('save');
+ 
+ $('#movie').onclick = () => { if (mediaPaused) { mediaPaused = false; videoPlayback?.play().then(result => { if(result==='blocked'){mediaPaused=true;status('Playback paused. Select the video to resume.');}else if(result==='playing')status(); }).catch(e => status(e.message)); } };
+-async function playVideo(video) {
++async function playStartupLogos() {
++  const sequence={skipped:false,finish:null};
++  sequence.skip=()=>{if(startupLogos!==sequence)return;sequence.skipped=true;sequence.finish?.();};
++  startupLogos=sequence;
++  try {
++    await playSplash(sequence);
++    for(const video of manifest.videos){if(sequence.skipped)break;await playVideo(video,sequence);}
++  } finally {
++    sequence.finish=null;
++    if(startupLogos===sequence){startupLogos=null;movieSkip.end();}
++  }
++}
++async function playVideo(video,sequence) {
+   mediaPaused=false; status(); showMode('video'); const element = $('#movie'); element.src = assetURL(video.url); element.volume = settings.masterVolume * settings.videoVolume;
+   const playback=new StartupVideoPlayback(element,{isCurrent:()=>videoPlayback===playback,canPlay:()=>mode==='video'&&!mediaPaused&&!document.hidden});
+   videoPlayback=playback;
+   try { await new Promise((resolve, reject) => {
+     movieResolve = resolve; element.onended = resolve;
+-    movieSkip.begin(resolve);
++    sequence.finish=resolve;
+     element.onerror = () => reject(new Error(`Video playback failed: ${video.source}`));
+     playback.play().then(result=>{if(movieResolve===resolve&&result==='blocked'){mediaPaused=true;status('Playback paused. Select the video to resume.');}}).catch(error => { if (movieResolve === resolve) reject(error); });
+   }); } finally {
+-    movieSkip.end();
++    sequence.finish=null;
+     playback.dispose();if(videoPlayback===playback)videoPlayback=null;
+     movieResolve = null; mediaPaused=false; element.pause(); element.onended = null; element.onerror = null; element.removeAttribute('src'); element.load();
+   }
+@@ -263,25 +275,27 @@
+     refreshSaveButtons();
+     $('#scene-list').replaceChildren(...manifest.scenes.map(s => new Option(s.id, s.id)));
+     // Static 0x44c1e0 and isolated native capture establish X-Ray then Tate.
+-    await playSplash();
+-    for (const video of manifest.videos) await playVideo(video);
++    await playStartupLogos();
+     await playIntro();
+   } catch (e) { bootStarted = false; showMode('gate'); $('#retry-start').disabled = false; status(e.message); }
+ }
+-async function playSplash(){
++async function playSplash(sequence){
+   const image=$('#splash img'),timing=startupUI.splash;
+   image.src=assetURL(timing.image);await image.decode();image.style.opacity='0';showMode('splash');
+   const total=timing.fadeInTicks+timing.holdTicks+timing.fadeOutTicks;
+   await new Promise(resolve=>{
+-    let elapsed=0,previous=null;
++    let elapsed=0,previous=null,frame=null,finished=false;
++    const finish=()=>{if(finished)return;finished=true;if(frame!==null)cancelAnimationFrame(frame);sequence.finish=null;resolve();};
++    sequence.finish=finish;
+     function draw(now){
++      if(finished)return;
+       // Hidden documents retain the splash, instead of advancing invisibly.
+       if(previous!==null&&!document.hidden)elapsed+=Math.min(now-previous,100);
+       previous=now;const tick=Math.floor(elapsed*timing.ticksPerSecond/1000);
+       image.style.opacity=String(splashOpacity(tick,timing));
+-      if(tick>=total){resolve();return;}requestAnimationFrame(draw);
+-    }
+-    requestAnimationFrame(draw);
++      if(tick>=total){finish();return;}frame=requestAnimationFrame(draw);
++    }
++    frame=requestAnimationFrame(draw);
+   });
+ }
+ $('#retry-start').onclick = start;
+@@ -467,7 +481,10 @@
+ function openSlots(action) {openNativeDialog($('#save-slots'),slotsView,action);}
+ function openOriginalOptions(){openNativeDialog($('#frontend-options'),optionsView,'options');}
+ function syncIntroSkip() {
+-  if(mode==='video')return; // Each AVI owns its separate playVideo callback.
++  if(startupLogos&&['splash','video'].includes(mode)){
++    if(movieSkip.callback!==startupLogos.skip)movieSkip.begin(startupLogos.skip);
++    return; // One hold spans the bitmap and both logo movies.
++  }
+   const available=mode==='intro'&&filmKind==='intro'&&filmCollection&&!filmPreparation&&!filmFinishing&&$('#loading').hidden&&!document.hidden;
+   if(available){if(movieSkip.callback!==finishFilm)movieSkip.begin(finishFilm);}
+   else movieSkip.end();

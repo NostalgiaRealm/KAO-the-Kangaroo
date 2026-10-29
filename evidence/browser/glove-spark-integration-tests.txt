@@ -1,0 +1,57 @@
+[WebServer] (node:452991) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:453060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/bosses.spec.js:5:104 › boss.01 controlled save fixture loads and simulates its original boss assets (5.2s)
+  ✓   2 tests/browser/bosses.spec.js:5:104 › boss.02 controlled save fixture loads and simulates its original boss assets (4.8s)
+  ✓   3 tests/browser/bosses.spec.js:5:104 › boss.03 controlled save fixture loads and simulates its original boss assets (4.8s)
+  ✓   4 tests/browser/bosses.spec.js:5:104 › boss.04 controlled save fixture loads and simulates its original boss assets (4.9s)
+  ✓   5 tests/browser/bosses.spec.js:5:104 › boss.05 controlled save fixture loads and simulates its original boss assets (4.7s)
+  ✓   6 tests/browser/campaign.spec.js:16:1 › checkpoint, map rollback, named save and Continue persist with original entry resets (7.9s)
+  ✓   7 tests/browser/campaign.spec.js:40:1 › repeated ordinary gameplay entry releases hero props and graphics resources (9.5s)
+  ✓   8 tests/browser/platform.spec.js:13:1 › original startup order, intro assets, fresh menu, settings persistence and scale (2.0s)
+  ✓   9 tests/browser/platform.spec.js:35:1 › new-game asset loading, movement, held jump and pause clear held inputs (5.6s)
+  ✓  10 tests/browser/platform.spec.js:54:1 › phone portrait reflows controls and keeps UI independent of render scale (3.0s)
+  ✓  11 tests/browser/vehicles.spec.js:11:121 › level.03 controlled save fixture boards the original vehicle through keyboard movement (7.8s)
+  ✘  12 tests/browser/vehicles.spec.js:11:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement (48.0s)
+(node:455589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 tests/browser/vehicles.spec.js:11:121 › level.10 controlled save fixture boards the original vehicle through keyboard movement (6.4s)
+  ✓  14 tests/browser/vehicles.spec.js:11:121 › level.15 controlled save fixture boards the original vehicle through keyboard movement (6.9s)
+  ✓  15 tests/browser/vehicles.spec.js:11:121 › level.22 controlled save fixture boards the original vehicle through keyboard movement (6.7s)
+  ✓  16 tests/browser/vehicles.spec.js:11:121 › extra controlled save fixture boards the original vehicle through keyboard movement (7.2s)
+
+
+  1) tests/browser/vehicles.spec.js:11:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement 
+
+    TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.
+
+      39 |     await page.keyboard.up('ArrowLeft');await page.keyboard.up('ArrowRight');
+      40 |   }
+    > 41 |   if(!boarded)await page.waitForFunction(()=>!!window.__kao.vehicle?.active,null,{timeout:15000});boarded=true;await page.keyboard.up('ArrowUp');
+         |                          ^
+      42 |   await page.keyboard.up('Space');
+      43 |   const expectedClass={'level.03':48,'level.27':36,'level.10':35,'level.15':34,'level.22':33,extra:35}[scene];
+      44 |   await page.waitForFunction(classId=>window.__kao.particles?.slots.some(s=>s.classId===classId),expectedClass,{timeout:5000});
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js:41:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/vehicles-level-27-controll-3324e-e-through-keyboard-movement/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/vehicles.spec.js:11:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement 
+  15 passed (2.3m)

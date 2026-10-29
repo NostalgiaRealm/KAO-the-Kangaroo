@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-22",
+  "comparison": "Source-driven ordinary controller against read-only memory samples of supplied Windows game",
+  "alignment": "First native jmp1 source animation. Same fixed native 8ms tick, original model displacement and flat spawn floor. Jump fixtures explicitly seed phase4 before the observed graph wrap; steady traces seed the phase immediately after their first sampled tick.",
+  "limitations": "Trace reads are not atomic. This validates recorded ordinary jumps and XZ motions, not full terrain collision, campaign, combat or vehicles.",
+  "jumps": [
+    {
+      "trace": "evidence/reference/jump-tap-4.json",
+      "nativeStartTick": 9768,
+      "comparedSamples": 120,
+      "maxVerticalError": 0.0000152587890625,
+      "animationMismatches": 0,
+      "portRise": 38.342811584472656,
+      "nativeRise": 38.342811584472656,
+      "portLandingTick": 36,
+      "passed": true
+    },
+    {
+      "trace": "evidence/reference/jump-held-50.json",
+      "nativeStartTick": 12004,
+      "comparedSamples": 120,
+      "maxVerticalError": 0.0000152587890625,
+      "animationMismatches": 0,
+      "portRise": 156.9749526977539,
+      "nativeRise": 156.9749526977539,
+      "portLandingTick": 92,
+      "passed": true
+    }
+  ],
+  "horizontal": [
+    {
+      "trace": "evidence/reference/forward-100.json",
+      "comparedSamples": 250,
+      "maxHorizontalError": 0,
+      "animationMismatches": 0,
+      "passed": true,
+      "note": "Original native-map Z sign and float32 position stores. Terrain Y excluded; strafe terminal sample has one non-atomic frame mismatch."
+    },
+    {
+      "trace": "evidence/reference/backward-60.json",
+      "comparedSamples": 250,
+      "maxHorizontalError": 0,
+      "animationMismatches": 0,
+      "passed": true,
+      "note": "Original native-map Z sign and float32 position stores. Terrain Y excluded; strafe terminal sample has one non-atomic frame mismatch."
+    },
+    {
+      "trace": "evidence/reference/strafe-left-60-steady.json",
+      "comparedSamples": 250,
+      "maxHorizontalError": 0,
+      "animationMismatches": 1,
+      "passed": true,
+      "note": "Original native-map Z sign and float32 position stores. Terrain Y excluded; strafe terminal sample has one non-atomic frame mismatch."
+    }
+  ],
+  "run": {
+    "trace": "evidence/reference/forward-100.json",
+    "range": [
+      17449,
+      17489
+    ],
+    "measuredUnitsPerSecond": 208.20479624938105,
+    "sourceUnitsPerSecond": 208.20669829845428,
+    "csvColumnOrder": [
+      "strafe",
+      "forward",
+      "backward",
+      "turn"
+    ]
+  },
+  "turn": {
+    "trace": "evidence/reference/turn-right-50.json",
+    "measuredUnitsPerTick": 196,
+    "sourceUnitsPerTick": 196,
+    "rightIncreasesYaw": true
+  }
+}

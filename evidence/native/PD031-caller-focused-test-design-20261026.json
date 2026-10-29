@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "Prepared four focused caller tests before product implementation notification; not executed.",
+  "expectedAPI": "heroShadowState(player,{position,visible=true}) -> {position,plane:player.floorPlane,scale:player.leave?.renderScale??1,visible:visible&&!player.vehicles?.active}",
+  "inputs": {
+    "tests/hero-shadow-caller.test.js": "e1e052b09887566f2479e795ae85c43ad79e5898766efd09eefca43339c43757",
+    "evidence/native/PD031-hero-shadow-proposal-20261026.json": "09fa7e8afd24e06f9e6a48fcb359c75a9c10d46b3058d0385d0eda2f30979943",
+    "evidence/native/player-leave-emulated.json": "629aee9a7989197dec75b7b55630fbb14aa10c0c098550ecadfa0ee47b7d20fa",
+    "evidence/native/footprint-vehicle-hidden-entry-native-20261026-b.json": "b0ff6bb0b8ca85328abc78f24a7a4d68b505311a104b034664455798c346e477",
+    "tests/shadows.test.js": "bceb29d35cf1e1c055f37bf456c77152dc9f0defe26befb92534c0f7269a9f6a"
+  },
+  "cases": 4,
+  "casesScope": [
+    "Cache identity and displayed position with throwing live-position/world getters; existing caller visibilityfalse retained.",
+    "Two supplied attachedmiss controls at156 (body255/deathmode0) suppress; detachedcontrolsvisible. Controlledstate fixture, not actual shadowrender.",
+    "Original leave samples1,.5,0 feed actual shadowgeometry at exact radii24,12,0. No replay of leavecontroller or nativekernel.",
+    "Resetnull/undefined/zeroNoGravity suppress actual shadowmesh; retrydisplayposition is kept and validcache restoresgeometry."
+  ],
+  "runAfterRootImplementation": [
+    "node --test tests/hero-shadow-caller.test.js",
+    "node --test --test-name-pattern=\"Hero and pickup shadows inherit|hero shadow uses\" tests/shadows.test.js"
+  ],
+  "limits": [
+    "No body-model cull or native demo branch implemented.",
+    "No pixel parity claim; tests exercise source-selected caller/geometry boundaries.",
+    "Normal missing-floor sentinel follow-up is excluded until separately registered."
+  ]
+}

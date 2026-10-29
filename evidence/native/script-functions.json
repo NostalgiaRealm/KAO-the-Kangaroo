@@ -1,0 +1,1938 @@
+{
+  "binarySha256": "cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754",
+  "format": "absolute PE virtual addresses as integers",
+  "sourceFunctions": {
+    "resolveSymbol": 4460800,
+    "parseDirective": 4462944,
+    "parseSkill": 4463248,
+    "parseFile": 4464112,
+    "parseActions": 4465600,
+    "evaluate": 4467104,
+    "dispatchQueue": 4469072
+  },
+  "types": [
+    {
+      "id": 0,
+      "prefix": "c_",
+      "resolver": 4456928
+    },
+    {
+      "id": 1,
+      "prefix": "o_",
+      "resolver": 4457040
+    },
+    {
+      "id": 2,
+      "prefix": "l_",
+      "resolver": 4457296
+    },
+    {
+      "id": 3,
+      "prefix": "z_",
+      "resolver": 4457424
+    },
+    {
+      "id": 4,
+      "prefix": "b_",
+      "resolver": 4457552
+    },
+    {
+      "id": 5,
+      "prefix": "s_",
+      "resolver": 4457760
+    },
+    {
+      "id": 6,
+      "prefix": "t_",
+      "resolver": null
+    },
+    {
+      "id": 7,
+      "prefix": "n_",
+      "resolver": null
+    },
+    {
+      "id": 8,
+      "prefix": "g_",
+      "resolver": 4458000
+    },
+    {
+      "id": 9,
+      "prefix": "p_",
+      "resolver": 4458128
+    },
+    {
+      "id": 10,
+      "prefix": "x_",
+      "resolver": 4457168
+    },
+    {
+      "id": 11,
+      "prefix": "a_",
+      "resolver": 4458192
+    }
+  ],
+  "directives": [
+    {
+      "name": "define",
+      "length": 6,
+      "kind": 0,
+      "noParameters": false
+    },
+    {
+      "name": "#define",
+      "length": 7,
+      "kind": 0,
+      "noParameters": false
+    },
+    {
+      "name": "#if",
+      "length": 3,
+      "kind": 1,
+      "noParameters": false
+    },
+    {
+      "name": "if",
+      "length": 2,
+      "kind": 1,
+      "noParameters": false
+    },
+    {
+      "name": "#endif",
+      "length": 6,
+      "kind": 2,
+      "noParameters": true
+    },
+    {
+      "name": "endif",
+      "length": 5,
+      "kind": 2,
+      "noParameters": true
+    },
+    {
+      "name": "#fi",
+      "length": 3,
+      "kind": 2,
+      "noParameters": true
+    },
+    {
+      "name": "fi",
+      "length": 2,
+      "kind": 2,
+      "noParameters": true
+    },
+    {
+      "name": "#else",
+      "length": 5,
+      "kind": 3,
+      "noParameters": true
+    },
+    {
+      "name": "else",
+      "length": 4,
+      "kind": 3,
+      "noParameters": true
+    },
+    {
+      "name": "#el",
+      "length": 3,
+      "kind": 3,
+      "noParameters": true
+    },
+    {
+      "name": "el",
+      "length": 2,
+      "kind": 3,
+      "noParameters": true
+    }
+  ],
+  "skillAliases": [
+    {
+      "name": "easy",
+      "mask": 1
+    },
+    {
+      "name": "medium",
+      "mask": 2
+    },
+    {
+      "name": "hard",
+      "mask": 4
+    },
+    {
+      "name": "nightmare",
+      "mask": 8
+    }
+  ],
+  "conditions": [
+    {
+      "tableIndex": 0,
+      "tableAddress": 5049664,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bVisible",
+      "arguments": [],
+      "thunk": 4205650,
+      "handler": 4445680
+    },
+    {
+      "tableIndex": 1,
+      "tableAddress": 5049676,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bCollide",
+      "arguments": [],
+      "thunk": 4201785,
+      "handler": 4445776
+    },
+    {
+      "tableIndex": 2,
+      "tableAddress": 5049688,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bPause",
+      "arguments": [],
+      "thunk": 4205865,
+      "handler": 4445728
+    },
+    {
+      "tableIndex": 3,
+      "tableAddress": 5049700,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bFinished",
+      "arguments": [],
+      "thunk": 4204980,
+      "handler": 4445824
+    },
+    {
+      "tableIndex": 4,
+      "tableAddress": 5049712,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bFinishedOnce",
+      "arguments": [],
+      "thunk": 4203085,
+      "handler": 4445872
+    },
+    {
+      "tableIndex": 5,
+      "tableAddress": 5049724,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bExploded",
+      "arguments": [],
+      "thunk": 4200940,
+      "handler": 4445936
+    },
+    {
+      "tableIndex": 6,
+      "tableAddress": 5049736,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bExplode",
+      "arguments": [],
+      "thunk": 4203910,
+      "handler": 4445984
+    },
+    {
+      "tableIndex": 7,
+      "tableAddress": 5049748,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bExplodedOnce",
+      "arguments": [],
+      "thunk": 4198925,
+      "handler": 4446032
+    },
+    {
+      "tableIndex": 8,
+      "tableAddress": 5049760,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bHeroHit",
+      "arguments": [],
+      "thunk": 4204810,
+      "handler": 4446096
+    },
+    {
+      "tableIndex": 9,
+      "tableAddress": 5049772,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bHeroStand",
+      "arguments": [],
+      "thunk": 4200755,
+      "handler": 4446160
+    },
+    {
+      "tableIndex": 10,
+      "tableAddress": 5049784,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bFrame",
+      "arguments": [
+        7
+      ],
+      "thunk": 4204500,
+      "handler": 4446240
+    },
+    {
+      "tableIndex": 11,
+      "tableAddress": 5049796,
+      "signature": 117899777,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "bFrameInRange",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4204020,
+      "handler": 4446352
+    },
+    {
+      "tableIndex": 12,
+      "tableAddress": 5049808,
+      "signature": 2,
+      "targetType": 2,
+      "targetPrefix": "l_",
+      "name": "bVisible",
+      "arguments": [],
+      "thunk": 4200580,
+      "handler": 4448720
+    },
+    {
+      "tableIndex": 13,
+      "tableAddress": 5049820,
+      "signature": 2,
+      "targetType": 2,
+      "targetPrefix": "l_",
+      "name": "bPause",
+      "arguments": [],
+      "thunk": 4203815,
+      "handler": 4448768
+    },
+    {
+      "tableIndex": 14,
+      "tableAddress": 5049832,
+      "signature": 2,
+      "targetType": 2,
+      "targetPrefix": "l_",
+      "name": "bFinished",
+      "arguments": [],
+      "thunk": 4201270,
+      "handler": 4448880
+    },
+    {
+      "tableIndex": 15,
+      "tableAddress": 5049844,
+      "signature": 2,
+      "targetType": 2,
+      "targetPrefix": "l_",
+      "name": "bFinishedOnce",
+      "arguments": [],
+      "thunk": 4198860,
+      "handler": 4448816
+    },
+    {
+      "tableIndex": 16,
+      "tableAddress": 5049856,
+      "signature": 259,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "bInside",
+      "arguments": [
+        0
+      ],
+      "thunk": 4200030,
+      "handler": 4449200
+    },
+    {
+      "tableIndex": 17,
+      "tableAddress": 5049868,
+      "signature": 3,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "bDenisInside",
+      "arguments": [],
+      "thunk": 4206545,
+      "handler": 4449392
+    },
+    {
+      "tableIndex": 18,
+      "tableAddress": 5049880,
+      "signature": 3,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "bEnemyInside",
+      "arguments": [],
+      "thunk": 4201455,
+      "handler": 4449536
+    },
+    {
+      "tableIndex": 19,
+      "tableAddress": 5049892,
+      "signature": 3,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "bEnable",
+      "arguments": [],
+      "thunk": 4206215,
+      "handler": 4449600
+    },
+    {
+      "tableIndex": 20,
+      "tableAddress": 5049904,
+      "signature": 3,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "bHeroHit",
+      "arguments": [],
+      "thunk": 4203615,
+      "handler": 4449648
+    },
+    {
+      "tableIndex": 21,
+      "tableAddress": 5049916,
+      "signature": 0,
+      "targetType": 0,
+      "targetPrefix": "c_",
+      "name": "bAlive",
+      "arguments": [],
+      "thunk": 4202140,
+      "handler": 4450464
+    },
+    {
+      "tableIndex": 22,
+      "tableAddress": 5049928,
+      "signature": 0,
+      "targetType": 0,
+      "targetPrefix": "c_",
+      "name": "bVisible",
+      "arguments": [],
+      "thunk": 4203490,
+      "handler": 4450528
+    },
+    {
+      "tableIndex": 23,
+      "tableAddress": 5049940,
+      "signature": 0,
+      "targetType": 0,
+      "targetPrefix": "c_",
+      "name": "bEnable",
+      "arguments": [],
+      "thunk": 4204045,
+      "handler": 4450576
+    },
+    {
+      "tableIndex": 24,
+      "tableAddress": 5049952,
+      "signature": 4,
+      "targetType": 4,
+      "targetPrefix": "b_",
+      "name": "bValue",
+      "arguments": [],
+      "thunk": 4198920,
+      "handler": 4450896
+    },
+    {
+      "tableIndex": 25,
+      "tableAddress": 5049964,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "bRandom",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200110,
+      "handler": 4452640
+    },
+    {
+      "tableIndex": 26,
+      "tableAddress": 5049976,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "bCaseRandom",
+      "arguments": [
+        7
+      ],
+      "thunk": 4203585,
+      "handler": 4452688
+    },
+    {
+      "tableIndex": 27,
+      "tableAddress": 5049988,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "bPlayerAgain",
+      "arguments": [],
+      "thunk": 4204305,
+      "handler": 4452736
+    },
+    {
+      "tableIndex": 28,
+      "tableAddress": 5050000,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "bCameraInvertY",
+      "arguments": [],
+      "thunk": 4199070,
+      "handler": 4452768
+    },
+    {
+      "tableIndex": 29,
+      "tableAddress": 5050012,
+      "signature": 8,
+      "targetType": 8,
+      "targetPrefix": "g_",
+      "name": "bVisible",
+      "arguments": [],
+      "thunk": 4199030,
+      "handler": 4454384
+    },
+    {
+      "tableIndex": 30,
+      "tableAddress": 5050024,
+      "signature": 10,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "bVisible",
+      "arguments": [],
+      "thunk": 4200710,
+      "handler": 4447584
+    },
+    {
+      "tableIndex": 31,
+      "tableAddress": 5050036,
+      "signature": 10,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "bCollide",
+      "arguments": [],
+      "thunk": 4204905,
+      "handler": 4447632
+    },
+    {
+      "tableIndex": 32,
+      "tableAddress": 5050048,
+      "signature": 10,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "bHeroHit",
+      "arguments": [],
+      "thunk": 4205810,
+      "handler": 4447840
+    },
+    {
+      "tableIndex": 33,
+      "tableAddress": 5050060,
+      "signature": 10,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "bHeroStand",
+      "arguments": [],
+      "thunk": 4204950,
+      "handler": 4447904
+    },
+    {
+      "tableIndex": 34,
+      "tableAddress": 5050072,
+      "signature": 10,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "bExploded",
+      "arguments": [],
+      "thunk": 4198590,
+      "handler": 4447680
+    },
+    {
+      "tableIndex": 35,
+      "tableAddress": 5050084,
+      "signature": 10,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "bExplode",
+      "arguments": [],
+      "thunk": 4206350,
+      "handler": 4447728
+    },
+    {
+      "tableIndex": 36,
+      "tableAddress": 5050096,
+      "signature": 10,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "bExplodedOnce",
+      "arguments": [],
+      "thunk": 4202625,
+      "handler": 4447776
+    },
+    {
+      "tableIndex": 37,
+      "tableAddress": 5050108,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bVisible",
+      "arguments": [],
+      "thunk": 4202770,
+      "handler": 4454592
+    },
+    {
+      "tableIndex": 38,
+      "tableAddress": 5050120,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bCollide",
+      "arguments": [],
+      "thunk": 4207070,
+      "handler": 4454688
+    },
+    {
+      "tableIndex": 39,
+      "tableAddress": 5050132,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bPause",
+      "arguments": [],
+      "thunk": 4203940,
+      "handler": 4454640
+    },
+    {
+      "tableIndex": 40,
+      "tableAddress": 5050144,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bFinished",
+      "arguments": [],
+      "thunk": 4203200,
+      "handler": 4454736
+    },
+    {
+      "tableIndex": 41,
+      "tableAddress": 5050156,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bFinishedOnce",
+      "arguments": [],
+      "thunk": 4202195,
+      "handler": 4454784
+    },
+    {
+      "tableIndex": 42,
+      "tableAddress": 5050168,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bExploded",
+      "arguments": [],
+      "thunk": 4199865,
+      "handler": 4454848
+    },
+    {
+      "tableIndex": 43,
+      "tableAddress": 5050180,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bExplode",
+      "arguments": [],
+      "thunk": 4206050,
+      "handler": 4454960
+    },
+    {
+      "tableIndex": 44,
+      "tableAddress": 5050192,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bExplodedOnce",
+      "arguments": [],
+      "thunk": 4199740,
+      "handler": 4454896
+    },
+    {
+      "tableIndex": 45,
+      "tableAddress": 5050204,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bHeroHit",
+      "arguments": [],
+      "thunk": 4201595,
+      "handler": 4455008
+    },
+    {
+      "tableIndex": 46,
+      "tableAddress": 5050216,
+      "signature": 11,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bHeroStand",
+      "arguments": [],
+      "thunk": 4205150,
+      "handler": 4455072
+    },
+    {
+      "tableIndex": 47,
+      "tableAddress": 5050228,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bFrame",
+      "arguments": [
+        7
+      ],
+      "thunk": 4204755,
+      "handler": 4455152
+    },
+    {
+      "tableIndex": 48,
+      "tableAddress": 5050240,
+      "signature": 117899787,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "bFrameInRange",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4206655,
+      "handler": 4455264
+    }
+  ],
+  "actions": [
+    {
+      "tableIndex": 0,
+      "tableAddress": 5050256,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vVisible",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200565,
+      "handler": 4446480
+    },
+    {
+      "tableIndex": 1,
+      "tableAddress": 5050268,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vCollide",
+      "arguments": [
+        7
+      ],
+      "thunk": 4202925,
+      "handler": 4446528
+    },
+    {
+      "tableIndex": 2,
+      "tableAddress": 5050280,
+      "signature": 117899777,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vPlay",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4206265,
+      "handler": 4446752
+    },
+    {
+      "tableIndex": 3,
+      "tableAddress": 5050292,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vPause",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200250,
+      "handler": 4446592
+    },
+    {
+      "tableIndex": 4,
+      "tableAddress": 5050304,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vAlpha",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199720,
+      "handler": 4446672
+    },
+    {
+      "tableIndex": 5,
+      "tableAddress": 5050316,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vBlendFactor",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199720,
+      "handler": 4446672
+    },
+    {
+      "tableIndex": 6,
+      "tableAddress": 5050328,
+      "signature": 117899777,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vExplode",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4198845,
+      "handler": 4446960
+    },
+    {
+      "tableIndex": 7,
+      "tableAddress": 5050340,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vPlaySound",
+      "arguments": [
+        7
+      ],
+      "thunk": 4202870,
+      "handler": 4447200
+    },
+    {
+      "tableIndex": 8,
+      "tableAddress": 5050352,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vStopSound",
+      "arguments": [
+        7
+      ],
+      "thunk": 4204140,
+      "handler": 4447264
+    },
+    {
+      "tableIndex": 9,
+      "tableAddress": 5050364,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vReverse",
+      "arguments": [
+        7
+      ],
+      "thunk": 4206030,
+      "handler": 4447328
+    },
+    {
+      "tableIndex": 10,
+      "tableAddress": 5050376,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vEnableAExplode",
+      "arguments": [
+        7
+      ],
+      "thunk": 4206985,
+      "handler": 4447376
+    },
+    {
+      "tableIndex": 11,
+      "tableAddress": 5050388,
+      "signature": 459009,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vEnableDExplode",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199510,
+      "handler": 4447424
+    },
+    {
+      "tableIndex": 12,
+      "tableAddress": 5050400,
+      "signature": 1,
+      "targetType": 1,
+      "targetPrefix": "o_",
+      "name": "vFollowRotation",
+      "arguments": [],
+      "thunk": 4202850,
+      "handler": 4447472
+    },
+    {
+      "tableIndex": 13,
+      "tableAddress": 5050412,
+      "signature": 459010,
+      "targetType": 2,
+      "targetPrefix": "l_",
+      "name": "vVisible",
+      "arguments": [
+        7
+      ],
+      "thunk": 4202655,
+      "handler": 4448928
+    },
+    {
+      "tableIndex": 14,
+      "tableAddress": 5050424,
+      "signature": 117899778,
+      "targetType": 2,
+      "targetPrefix": "l_",
+      "name": "vPlay",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4203435,
+      "handler": 4449040
+    },
+    {
+      "tableIndex": 15,
+      "tableAddress": 5050436,
+      "signature": 459010,
+      "targetType": 2,
+      "targetPrefix": "l_",
+      "name": "vPause",
+      "arguments": [
+        7
+      ],
+      "thunk": 4205265,
+      "handler": 4448976
+    },
+    {
+      "tableIndex": 16,
+      "tableAddress": 5050448,
+      "signature": 459011,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "vEnable",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199635,
+      "handler": 4449712
+    },
+    {
+      "tableIndex": 17,
+      "tableAddress": 5050460,
+      "signature": 459011,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "vPlaySound",
+      "arguments": [
+        7
+      ],
+      "thunk": 4202575,
+      "handler": 4449760
+    },
+    {
+      "tableIndex": 18,
+      "tableAddress": 5050472,
+      "signature": 459011,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "vStopSound",
+      "arguments": [
+        7
+      ],
+      "thunk": 4201630,
+      "handler": 4449824
+    },
+    {
+      "tableIndex": 19,
+      "tableAddress": 5050484,
+      "signature": 3,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "vHideBonuses",
+      "arguments": [],
+      "thunk": 4201485,
+      "handler": 4449888
+    },
+    {
+      "tableIndex": 20,
+      "tableAddress": 5050496,
+      "signature": 459011,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "vShowBonuses",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200455,
+      "handler": 4450032
+    },
+    {
+      "tableIndex": 21,
+      "tableAddress": 5050508,
+      "signature": 459011,
+      "targetType": 3,
+      "targetPrefix": "z_",
+      "name": "vEnableObjects",
+      "arguments": [
+        7
+      ],
+      "thunk": 4198640,
+      "handler": 4450192
+    },
+    {
+      "tableIndex": 22,
+      "tableAddress": 5050520,
+      "signature": 459008,
+      "targetType": 0,
+      "targetPrefix": "c_",
+      "name": "vActivate",
+      "arguments": [
+        7
+      ],
+      "thunk": 4204525,
+      "handler": 4450624
+    },
+    {
+      "tableIndex": 23,
+      "tableAddress": 5050532,
+      "signature": 459008,
+      "targetType": 0,
+      "targetPrefix": "c_",
+      "name": "vVisible",
+      "arguments": [
+        7
+      ],
+      "thunk": 4203345,
+      "handler": 4450672
+    },
+    {
+      "tableIndex": 24,
+      "tableAddress": 5050544,
+      "signature": 0,
+      "targetType": 0,
+      "targetPrefix": "c_",
+      "name": "vKill",
+      "arguments": [],
+      "thunk": 4203375,
+      "handler": 4450720
+    },
+    {
+      "tableIndex": 25,
+      "tableAddress": 5050556,
+      "signature": 459008,
+      "targetType": 0,
+      "targetPrefix": "c_",
+      "name": "vHurt",
+      "arguments": [
+        7
+      ],
+      "thunk": 4201995,
+      "handler": 4450784
+    },
+    {
+      "tableIndex": 26,
+      "tableAddress": 5050568,
+      "signature": 0,
+      "targetType": 0,
+      "targetPrefix": "c_",
+      "name": "vRemove",
+      "arguments": [],
+      "thunk": 4205970,
+      "handler": 4450864
+    },
+    {
+      "tableIndex": 27,
+      "tableAddress": 5050580,
+      "signature": 459012,
+      "targetType": 4,
+      "targetPrefix": "b_",
+      "name": "vSet",
+      "arguments": [
+        7
+      ],
+      "thunk": 4202865,
+      "handler": 4450928
+    },
+    {
+      "tableIndex": 28,
+      "tableAddress": 5050592,
+      "signature": 262404,
+      "targetType": 4,
+      "targetPrefix": "b_",
+      "name": "vCopy",
+      "arguments": [
+        4
+      ],
+      "thunk": 4206450,
+      "handler": 4450976
+    },
+    {
+      "tableIndex": 29,
+      "tableAddress": 5050604,
+      "signature": 262404,
+      "targetType": 4,
+      "targetPrefix": "b_",
+      "name": "vXor",
+      "arguments": [
+        4
+      ],
+      "thunk": 4202025,
+      "handler": 4451024
+    },
+    {
+      "tableIndex": 30,
+      "tableAddress": 5050616,
+      "signature": 262404,
+      "targetType": 4,
+      "targetPrefix": "b_",
+      "name": "vAnd",
+      "arguments": [
+        4
+      ],
+      "thunk": 4206555,
+      "handler": 4451088
+    },
+    {
+      "tableIndex": 31,
+      "tableAddress": 5050628,
+      "signature": 262404,
+      "targetType": 4,
+      "targetPrefix": "b_",
+      "name": "vOr",
+      "arguments": [
+        4
+      ],
+      "thunk": 4205370,
+      "handler": 4451152
+    },
+    {
+      "tableIndex": 32,
+      "tableAddress": 5050640,
+      "signature": 4,
+      "targetType": 4,
+      "targetPrefix": "b_",
+      "name": "vNot",
+      "arguments": [],
+      "thunk": 4205115,
+      "handler": 4451216
+    },
+    {
+      "tableIndex": 33,
+      "tableAddress": 5050652,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vExplodeAll",
+      "arguments": [],
+      "thunk": 4204100,
+      "handler": 4452256
+    },
+    {
+      "tableIndex": 34,
+      "tableAddress": 5050664,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraAngle",
+      "arguments": [
+        7
+      ],
+      "thunk": 4201260,
+      "handler": 4451312
+    },
+    {
+      "tableIndex": 35,
+      "tableAddress": 5050676,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vForceCameraHome",
+      "arguments": [],
+      "thunk": 4199075,
+      "handler": 4451376
+    },
+    {
+      "tableIndex": 36,
+      "tableAddress": 5050688,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraDist",
+      "arguments": [
+        7
+      ],
+      "thunk": 4203315,
+      "handler": 4451424
+    },
+    {
+      "tableIndex": 37,
+      "tableAddress": 5050700,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraOrigin",
+      "arguments": [
+        7
+      ],
+      "thunk": 4198575,
+      "handler": 4451552
+    },
+    {
+      "tableIndex": 38,
+      "tableAddress": 5050712,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraTarget",
+      "arguments": [
+        7
+      ],
+      "thunk": 4204245,
+      "handler": 4451488
+    },
+    {
+      "tableIndex": 39,
+      "tableAddress": 5050724,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraFollow",
+      "arguments": [
+        7
+      ],
+      "thunk": 4206435,
+      "handler": 4451616
+    },
+    {
+      "tableIndex": 40,
+      "tableAddress": 5050736,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vContinue",
+      "arguments": [],
+      "thunk": 4203065,
+      "handler": 4452096
+    },
+    {
+      "tableIndex": 41,
+      "tableAddress": 5050748,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vAttackExplodeRange",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199440,
+      "handler": 4452064
+    },
+    {
+      "tableIndex": 42,
+      "tableAddress": 5050760,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraFollowAngle",
+      "arguments": [
+        7
+      ],
+      "thunk": 4205555,
+      "handler": 4451696
+    },
+    {
+      "tableIndex": 43,
+      "tableAddress": 5050772,
+      "signature": 196869,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraOriginPos",
+      "arguments": [
+        3
+      ],
+      "thunk": 4206850,
+      "handler": 4451760
+    },
+    {
+      "tableIndex": 44,
+      "tableAddress": 5050784,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraAttachPath",
+      "arguments": [],
+      "thunk": 4206305,
+      "handler": 4451904
+    },
+    {
+      "tableIndex": 45,
+      "tableAddress": 5050796,
+      "signature": 393477,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraAttachPath1",
+      "arguments": [
+        6
+      ],
+      "thunk": 4206860,
+      "handler": 4451952
+    },
+    {
+      "tableIndex": 46,
+      "tableAddress": 5050808,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraDetachPath",
+      "arguments": [],
+      "thunk": 4199040,
+      "handler": 4452016
+    },
+    {
+      "tableIndex": 47,
+      "tableAddress": 5050820,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraInvertY",
+      "arguments": [
+        7
+      ],
+      "thunk": 4203525,
+      "handler": 4452128
+    },
+    {
+      "tableIndex": 48,
+      "tableAddress": 5050832,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCameraInvertInvertY",
+      "arguments": [],
+      "thunk": 4200185,
+      "handler": 4452192
+    },
+    {
+      "tableIndex": 49,
+      "tableAddress": 5050844,
+      "signature": 393477,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vNext",
+      "arguments": [
+        6
+      ],
+      "thunk": 4198965,
+      "handler": 4452848
+    },
+    {
+      "tableIndex": 50,
+      "tableAddress": 5050856,
+      "signature": 393477,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vBonus",
+      "arguments": [
+        6
+      ],
+      "thunk": 4204710,
+      "handler": 4452896
+    },
+    {
+      "tableIndex": 51,
+      "tableAddress": 5050868,
+      "signature": 393477,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vText",
+      "arguments": [
+        6
+      ],
+      "thunk": 4204275,
+      "handler": 4453648
+    },
+    {
+      "tableIndex": 52,
+      "tableAddress": 5050880,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vLogNum",
+      "arguments": [
+        7
+      ],
+      "thunk": 4204180,
+      "handler": 4453856
+    },
+    {
+      "tableIndex": 53,
+      "tableAddress": 5050892,
+      "signature": 393477,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vLogText",
+      "arguments": [
+        6
+      ],
+      "thunk": 4204675,
+      "handler": 4453920
+    },
+    {
+      "tableIndex": 54,
+      "tableAddress": 5050904,
+      "signature": 262405,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vLogBool",
+      "arguments": [
+        4
+      ],
+      "thunk": 4202445,
+      "handler": 4453984
+    },
+    {
+      "tableIndex": 55,
+      "tableAddress": 5050916,
+      "signature": 101122565,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vPictogram",
+      "arguments": [
+        7,
+        6
+      ],
+      "thunk": 4199165,
+      "handler": 4453120
+    },
+    {
+      "tableIndex": 56,
+      "tableAddress": 5050928,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCaseRandom",
+      "arguments": [
+        7
+      ],
+      "thunk": 4201250,
+      "handler": 4452800
+    },
+    {
+      "tableIndex": 57,
+      "tableAddress": 5050940,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCountStart",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200810,
+      "handler": 4454064
+    },
+    {
+      "tableIndex": 58,
+      "tableAddress": 5050952,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCountStop",
+      "arguments": [],
+      "thunk": 4200760,
+      "handler": 4454192
+    },
+    {
+      "tableIndex": 59,
+      "tableAddress": 5050964,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCountResults",
+      "arguments": [],
+      "thunk": 4200400,
+      "handler": 4454272
+    },
+    {
+      "tableIndex": 60,
+      "tableAddress": 5050976,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vCountDown",
+      "arguments": [
+        7
+      ],
+      "thunk": 4205255,
+      "handler": 4454320
+    },
+    {
+      "tableIndex": 61,
+      "tableAddress": 5050988,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vSeaEnable",
+      "arguments": [],
+      "thunk": 4198470,
+      "handler": 4452368
+    },
+    {
+      "tableIndex": 62,
+      "tableAddress": 5051000,
+      "signature": 5,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vSeaDisable",
+      "arguments": [],
+      "thunk": 4204740,
+      "handler": 4452400
+    },
+    {
+      "tableIndex": 63,
+      "tableAddress": 5051012,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vSkyEnable",
+      "arguments": [
+        7
+      ],
+      "thunk": 4204760,
+      "handler": 4452432
+    },
+    {
+      "tableIndex": 64,
+      "tableAddress": 5051024,
+      "signature": 117899781,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vBckgndColor",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4203925,
+      "handler": 4452464
+    },
+    {
+      "tableIndex": 65,
+      "tableAddress": 5051036,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vFogEnable",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200520,
+      "handler": 4452512
+    },
+    {
+      "tableIndex": 66,
+      "tableAddress": 5051048,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vFogColor",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200115,
+      "handler": 4452544
+    },
+    {
+      "tableIndex": 67,
+      "tableAddress": 5051060,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vFogMin",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200445,
+      "handler": 4452576
+    },
+    {
+      "tableIndex": 68,
+      "tableAddress": 5051072,
+      "signature": 459013,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vFogMax",
+      "arguments": [
+        7
+      ],
+      "thunk": 4202250,
+      "handler": 4452608
+    },
+    {
+      "tableIndex": 69,
+      "tableAddress": 5051084,
+      "signature": 117899781,
+      "targetType": 5,
+      "targetPrefix": "s_",
+      "name": "vSetDspLevels",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4205050,
+      "handler": 4451264
+    },
+    {
+      "tableIndex": 70,
+      "tableAddress": 5051096,
+      "signature": 459016,
+      "targetType": 8,
+      "targetPrefix": "g_",
+      "name": "vVisible",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199415,
+      "handler": 4454432
+    },
+    {
+      "tableIndex": 71,
+      "tableAddress": 5051108,
+      "signature": 459017,
+      "targetType": 9,
+      "targetPrefix": "p_",
+      "name": "vOff",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200585,
+      "handler": 4454496
+    },
+    {
+      "tableIndex": 72,
+      "tableAddress": 5051120,
+      "signature": 9,
+      "targetType": 9,
+      "targetPrefix": "p_",
+      "name": "vOn",
+      "arguments": [],
+      "thunk": 4201965,
+      "handler": 4454544
+    },
+    {
+      "tableIndex": 73,
+      "tableAddress": 5051132,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vVisible",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200575,
+      "handler": 4448064
+    },
+    {
+      "tableIndex": 74,
+      "tableAddress": 5051144,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vCollide",
+      "arguments": [
+        7
+      ],
+      "thunk": 4202605,
+      "handler": 4448128
+    },
+    {
+      "tableIndex": 75,
+      "tableAddress": 5051156,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vCollideFO",
+      "arguments": [
+        7
+      ],
+      "thunk": 4201980,
+      "handler": 4448192
+    },
+    {
+      "tableIndex": 76,
+      "tableAddress": 5051168,
+      "signature": 117899786,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vExplode",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4199735,
+      "handler": 4448256
+    },
+    {
+      "tableIndex": 77,
+      "tableAddress": 5051180,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vPlaySound",
+      "arguments": [
+        7
+      ],
+      "thunk": 4205325,
+      "handler": 4448496
+    },
+    {
+      "tableIndex": 78,
+      "tableAddress": 5051192,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vStopSound",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199700,
+      "handler": 4448560
+    },
+    {
+      "tableIndex": 79,
+      "tableAddress": 5051204,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vAlpha",
+      "arguments": [
+        7
+      ],
+      "thunk": 4198775,
+      "handler": 4447984
+    },
+    {
+      "tableIndex": 80,
+      "tableAddress": 5051216,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vBlendFactor",
+      "arguments": [
+        7
+      ],
+      "thunk": 4198775,
+      "handler": 4447984
+    },
+    {
+      "tableIndex": 81,
+      "tableAddress": 5051228,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vEnableAExplode",
+      "arguments": [
+        7
+      ],
+      "thunk": 4198690,
+      "handler": 4448624
+    },
+    {
+      "tableIndex": 82,
+      "tableAddress": 5051240,
+      "signature": 459018,
+      "targetType": 10,
+      "targetPrefix": "x_",
+      "name": "vEnableDExplode",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199870,
+      "handler": 4448672
+    },
+    {
+      "tableIndex": 83,
+      "tableAddress": 5051252,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vVisible",
+      "arguments": [
+        7
+      ],
+      "thunk": 4203725,
+      "handler": 4455472
+    },
+    {
+      "tableIndex": 84,
+      "tableAddress": 5051264,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vCollide",
+      "arguments": [
+        7
+      ],
+      "thunk": 4203150,
+      "handler": 4455520
+    },
+    {
+      "tableIndex": 85,
+      "tableAddress": 5051276,
+      "signature": 117899787,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vPlay",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4201335,
+      "handler": 4455664
+    },
+    {
+      "tableIndex": 86,
+      "tableAddress": 5051288,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vPause",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200290,
+      "handler": 4455584
+    },
+    {
+      "tableIndex": 87,
+      "tableAddress": 5051300,
+      "signature": 117899787,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vExplode",
+      "arguments": [
+        7,
+        7
+      ],
+      "thunk": 4203450,
+      "handler": 4455888
+    },
+    {
+      "tableIndex": 88,
+      "tableAddress": 5051312,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vPlaySound",
+      "arguments": [
+        7
+      ],
+      "thunk": 4203920,
+      "handler": 4456128
+    },
+    {
+      "tableIndex": 89,
+      "tableAddress": 5051324,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vStopSound",
+      "arguments": [
+        7
+      ],
+      "thunk": 4205640,
+      "handler": 4456192
+    },
+    {
+      "tableIndex": 90,
+      "tableAddress": 5051336,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vReverse",
+      "arguments": [
+        7
+      ],
+      "thunk": 4201180,
+      "handler": 4456256
+    },
+    {
+      "tableIndex": 91,
+      "tableAddress": 5051348,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vAlpha",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200960,
+      "handler": 4455392
+    },
+    {
+      "tableIndex": 92,
+      "tableAddress": 5051360,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vBlendFactor",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200960,
+      "handler": 4455392
+    },
+    {
+      "tableIndex": 93,
+      "tableAddress": 5051372,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vEnableAExplode",
+      "arguments": [
+        7
+      ],
+      "thunk": 4199545,
+      "handler": 4456304
+    },
+    {
+      "tableIndex": 94,
+      "tableAddress": 5051384,
+      "signature": 459019,
+      "targetType": 11,
+      "targetPrefix": "a_",
+      "name": "vEnableDExplode",
+      "arguments": [
+        7
+      ],
+      "thunk": 4200360,
+      "handler": 4456352
+    }
+  ]
+}

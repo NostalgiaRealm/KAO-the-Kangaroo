@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "failureReport": "evidence/browser/pd025-c2nboadf-browser-20261026-a.json",
+  "failureReportSha256": "febaddd32fa983cab8f7d2a50bd724c1d783881106824ebc63a94d22334349d4",
+  "diagnosis": "Strict matrix comparison used a standalone expected Object3D, while production attaches the owner to its identity parent. First parent matrix multiplication normalizes signed zero components. The recorded difference consists only of zero signs; current canonical and local position comparisons already passed.",
+  "correction": "Attach expected source object to an identity Object3D parent and update world matrix, matching observed scene ownership. Strict deep equality remains; no product or source pose expectation changed.",
+  "before": {
+    "path": "evidence/native/PD025-built-display-runner-before-parent-fix-20261026.mjs",
+    "sha256": "e8a476b3c79dd7fc46c5bfb85220794b28bc5fcfb3f16e39dda1230c03929296"
+  },
+  "after": {
+    "path": "tools/validate_built_proxy_display.mjs",
+    "sha256": "055a01f8c84907be97a0b678d4462819b0a9794665be5c6d6b73e3199d5cd874"
+  },
+  "cleanup": "Failed run retained; own CDP, Chromium and preview closed."
+}

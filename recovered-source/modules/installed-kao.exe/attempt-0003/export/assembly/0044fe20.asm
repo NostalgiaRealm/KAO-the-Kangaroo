@@ -1,0 +1,62 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0044fe20 FUN_0044fe20
+0044fe20	51	PUSH ECX
+0044fe21	d944240c	FLD float ptr [ESP + 0xc]
+0044fe25	d8442410	FADD float ptr [ESP + 0x10]
+0044fe29	d9542400	FST float ptr [ESP]
+0044fe2d	dc1d80724c00	FCOMP double ptr [0x004c7280]
+0044fe33	dfe0	FNSTSW AX
+0044fe35	f6c440	TEST AH,0x40
+0044fe38	7406	JZ 0x0044fe40
+0044fe3a	d9442408	FLD float ptr [ESP + 0x8]
+0044fe3e	59	POP ECX
+0044fe3f	c3	RET
+0044fe40	d9442400	FLD float ptr [ESP]
+0044fe44	dc1d70704c00	FCOMP double ptr [0x004c7070]
+0044fe4a	dfe0	FNSTSW AX
+0044fe4c	f6c441	TEST AH,0x41
+0044fe4f	7518	JNZ 0x0044fe69
+0044fe51	d944240c	FLD float ptr [ESP + 0xc]
+0044fe55	d8742400	FDIV float ptr [ESP]
+0044fe59	d95c240c	FSTP float ptr [ESP + 0xc]
+0044fe5d	d9442410	FLD float ptr [ESP + 0x10]
+0044fe61	d8742400	FDIV float ptr [ESP]
+0044fe65	d95c2410	FSTP float ptr [ESP + 0x10]
+0044fe69	d944240c	FLD float ptr [ESP + 0xc]
+0044fe6d	dc2d70714c00	FSUBR double ptr [0x004c7170]
+0044fe73	d8642410	FSUB float ptr [ESP + 0x10]
+0044fe77	dc3d70704c00	FDIVR double ptr [0x004c7070]
+0044fe7d	d9442408	FLD float ptr [ESP + 0x8]
+0044fe81	d85c240c	FCOMP float ptr [ESP + 0xc]
+0044fe85	dfe0	FNSTSW AX
+0044fe87	f6c401	TEST AH,0x1
+0044fe8a	740e	JZ 0x0044fe9a
+0044fe8c	d874240c	FDIV float ptr [ESP + 0xc]
+0044fe90	d84c2408	FMUL float ptr [ESP + 0x8]
+0044fe94	d84c2408	FMUL float ptr [ESP + 0x8]
+0044fe98	59	POP ECX
+0044fe99	c3	RET
+0044fe9a	d9442408	FLD float ptr [ESP + 0x8]
+0044fe9e	d9442410	FLD float ptr [ESP + 0x10]
+0044fea2	dc2d70704c00	FSUBR double ptr [0x004c7070]
+0044fea8	ded9	FCOMPP
+0044feaa	dfe0	FNSTSW AX
+0044feac	f6c441	TEST AH,0x41
+0044feaf	750e	JNZ 0x0044febf
+0044feb1	d9442408	FLD float ptr [ESP + 0x8]
+0044feb5	dcc0	FADD ST0,ST0
+0044feb7	d864240c	FSUB float ptr [ESP + 0xc]
+0044febb	dec9	FMULP
+0044febd	59	POP ECX
+0044febe	c3	RET
+0044febf	d9442408	FLD float ptr [ESP + 0x8]
+0044fec3	dc2d70704c00	FSUBR double ptr [0x004c7070]
+0044fec9	d9c9	FXCH
+0044fecb	d8742410	FDIV float ptr [ESP + 0x10]
+0044fecf	d8c9	FMUL ST1
+0044fed1	d8c9	FMUL ST1
+0044fed3	dc2d70704c00	FSUBR double ptr [0x004c7070]
+0044fed9	d9c9	FXCH
+0044fedb	ddd8	FSTP ST0
+0044fedd	59	POP ECX
+0044fede	c3	RET

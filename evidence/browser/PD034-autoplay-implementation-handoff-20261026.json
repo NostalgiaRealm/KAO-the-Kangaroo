@@ -1,0 +1,158 @@
+{
+  "change": "PD034 startup autoplay and browser audio permission",
+  "status": "source and focused checks complete; independent source review and root browser validation remain separate",
+  "scope": {
+    "productFiles": [
+      "src/audio.js",
+      "src/platform/startup-playback.js"
+    ],
+    "newTests": [
+      "tests/audio-autoplay.test.js",
+      "tests/startup-playback.test.js"
+    ],
+    "parentOwnedIntegration": [
+      "src/main.js",
+      "index.html"
+    ],
+    "noBrowserBuildOrNativeExecution": true
+  },
+  "api": {
+    "video": "StartupVideoPlayback(element,{isCurrent,canPlay,onMuted}); play/unlock return playing|blocked|cancelled; pause/dispose invalidate pending generations",
+    "gesture": "installStartupAudioUnlock({target,document,unlockAudio,getVideo,onError}) returns listener disposer; start both operations synchronously inside trusted capture event",
+    "audio": "ensureContext synchronously enables decoding; unlock is called by trusted gestures; resume does not await initially suspended context; NotAllowedError music remains retryable"
+  },
+  "initialAudioHistory": {
+    "boundary": "Explicit suspended AudioContext before its first successful unlock only",
+    "behavior": "Native scheduler advances unchanged. No WebAudio sources are created while locked. Retain current live/unpaused physical phase, discard expired presentation history, compact again at successful unlock. No post-unlock catch-up policy change.",
+    "firstPresentationEdge": "ensureContext records the initial suspended state so permission arriving before first presentNative also compacts correctly.",
+    "initialFollowup": "This edge was added after the first 25 passing checks; its affected nine-check file was run once after the edit."
+  },
+  "checks": [
+    {
+      "report": "PD034-autoplay-focused-first-20261026.json",
+      "passed": 25,
+      "newVideo": 11,
+      "newAudio": 8,
+      "existingAudioCancellation": 6,
+      "exitCode": 0
+    },
+    {
+      "report": "PD034-audio-initial-history-final-20261026.json",
+      "passed": 9,
+      "exitCode": 0
+    },
+    {
+      "report": "PD034-native-history-compatibility-20261026.json",
+      "passed": 7,
+      "exitCode": 0
+    }
+  ],
+  "totals": {
+    "checkExecutions": 41,
+    "distinctChecks": 33,
+    "failed": 0,
+    "repeatedAfterRelevantSourceChange": 8
+  },
+  "limits": [
+    "Mock media/WebAudio permission tests and real native scheduling logic; browser permission behavior remains for the root isolated browser check.",
+    "No original-game behavior claim for these user-requested startup adaptations.",
+    "No changes to output sample-rate selection, source mixing, native cue allocation or post-unlock catch-up delivery."
+  ],
+  "inputs": [
+    {
+      "path": "src/audio.js",
+      "sha256": "14f25fadede07363bd97e0de7ca33536942bb14f3cfd163a5d0ca4881d94305e",
+      "bytes": 18625
+    },
+    {
+      "path": "src/platform/startup-playback.js",
+      "sha256": "db7cf3bf23fa5cf374a6d667f15e1c16aae0791b6220769c0e611d42f87c786d",
+      "bytes": 2294
+    },
+    {
+      "path": "tests/audio-autoplay.test.js",
+      "sha256": "bf21e32b0a6cfb3a21f3c138d5253005805711451dc59ba5e7d9ded4492d4293",
+      "bytes": 6888
+    },
+    {
+      "path": "tests/startup-playback.test.js",
+      "sha256": "da7e415ac662322972d41f023c9e95a422addcf0d07d875cbcd96f8366cf6e63",
+      "bytes": 6274
+    },
+    {
+      "path": "evidence/browser/PD034-autoplay-source-after-20261026/src/audio.js",
+      "sha256": "14f25fadede07363bd97e0de7ca33536942bb14f3cfd163a5d0ca4881d94305e",
+      "bytes": 18625
+    },
+    {
+      "path": "evidence/browser/PD034-autoplay-source-after-20261026/src/platform/startup-playback.js",
+      "sha256": "db7cf3bf23fa5cf374a6d667f15e1c16aae0791b6220769c0e611d42f87c786d",
+      "bytes": 2294
+    },
+    {
+      "path": "evidence/browser/PD034-autoplay-source-after-20261026/tests/audio-autoplay.test.js",
+      "sha256": "bf21e32b0a6cfb3a21f3c138d5253005805711451dc59ba5e7d9ded4492d4293",
+      "bytes": 6888
+    },
+    {
+      "path": "evidence/browser/PD034-autoplay-source-after-20261026/tests/startup-playback.test.js",
+      "sha256": "da7e415ac662322972d41f023c9e95a422addcf0d07d875cbcd96f8366cf6e63",
+      "bytes": 6274
+    },
+    {
+      "path": "evidence/browser/launch-flow-before-20261026/src/audio.js",
+      "sha256": "42237dc025962a75553f464c43875e5356621d8d82bcc7a724c14fbe7c6bd963",
+      "bytes": 16396
+    },
+    {
+      "path": "evidence/browser/PD034-autoplay-source-20261026.patch",
+      "sha256": "ea9a85c54b2e3256505c2c88dc5c6c067332bb18b6b515c87c983e5c3d2b96c1",
+      "bytes": 22190
+    },
+    {
+      "path": "tests/audio-cancellation.test.js",
+      "sha256": "866f54e4c929920108e352940d06eb10e613e0dee8ad6a2f2a20948e1c3f29ca",
+      "bytes": 3454
+    },
+    {
+      "path": "tests/sound-runtime.test.js",
+      "sha256": "5d36dd21e465a34424859d468c0c78b21a436f3eb1992733d5d2d4bb0810c620",
+      "bytes": 22591
+    },
+    {
+      "path": "src/game/sound-runtime.js",
+      "sha256": "7f9575d41194fcb3fa804ec0c283801d8558e74c12a021561015e17db18cdacb",
+      "bytes": 7484
+    },
+    {
+      "path": "evidence/browser/PD034-autoplay-focused-first-20261026.json",
+      "sha256": "e472cdccea4e1cbb0baae2b88a9bf544ff33090be27dff8a9e23d251c56cdbc9",
+      "bytes": 339
+    },
+    {
+      "path": "evidence/browser/PD034-autoplay-focused-first-20261026.txt",
+      "sha256": "f3779f0b0cd25f604537513c2c6cf803fda82026a69296fa91166e182c489980",
+      "bytes": 2596
+    },
+    {
+      "path": "evidence/browser/PD034-audio-initial-history-final-20261026.json",
+      "sha256": "858774a0cb94aed68d1d249e9cc8e2a4d8bd9e95fa140f9f9a25dc3205d2d1f2",
+      "bytes": 266
+    },
+    {
+      "path": "evidence/browser/PD034-audio-initial-history-final-20261026.txt",
+      "sha256": "6cb32cec155135f399622d7dbe569a9717b793406be0238fb055bbd969185ef8",
+      "bytes": 1097
+    },
+    {
+      "path": "evidence/browser/PD034-native-history-compatibility-20261026.json",
+      "sha256": "6886f980b0102f98c8235d0b64cf0055d67495e79769bb68171d2a9309e13324",
+      "bytes": 472
+    },
+    {
+      "path": "evidence/browser/PD034-native-history-compatibility-20261026.txt",
+      "sha256": "daa415b81f9036d56528a64baceb39438f383dacc6d94c924edfdd9759d74699",
+      "bytes": 902
+    }
+  ]
+}

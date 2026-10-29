@@ -1,0 +1,129 @@
+{
+  "scope": "Historical first-step CPU candidate, now rejected by actual second-jump failure. Only gap-to-first-island remains an observed safe-prefix handoff for the next attempt; gap-to-step1-top is preserved for trace provenance and must not be replayed unchanged. No runtime defect or later success claim.",
+  "scene": "level.08",
+  "sourceBundle": "index-0uLME36y.js",
+  "planningManifest": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/evidence/browser/frozen-planner-0uLME36y-plan_level08_continuation-0536bebd.json",
+  "driverContract": {
+    "turnDeadband": 650,
+    "forwardCone": 4096,
+    "maxObservationGapTicks": 32,
+    "maximumRecommendedObservationTicks": 8,
+    "requireGroundedField": true,
+    "stopOnDamage": true,
+    "minimumY": -920
+  },
+  "preconditions": [
+    "Actual gap11730,80health263coins3lives,CP2492. Region2 initially disabled; preserve ordinary crossing of the narrow t12 gate.",
+    "No waits on the pressure step. The final target7070/4600 aligns forward with its caught ledge; do not replace it with earlier7065/4540 that left the steering cone after catch."
+  ],
+  "sections": {
+    "gap-to-step1-top": [
+      {
+        "kind": "walk",
+        "target": [
+          6410,
+          4280
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6530,
+          4330
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6790,
+          4350
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          6860,
+          4420
+        ],
+        "radius": 10,
+        "maxTicks": 800,
+        "requireTarget": true
+      },
+      {
+        "kind": "walk",
+        "target": [
+          7070,
+          4600
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ],
+    "gap-to-first-island": [
+      {
+        "kind": "walk",
+        "target": [
+          6410,
+          4280
+        ],
+        "radius": 22,
+        "maxTicks": 800,
+        "requireTarget": true,
+        "jump": true,
+        "jumpTicks": 72,
+        "land": true
+      },
+      {
+        "kind": "wait",
+        "ticks": 24,
+        "pauseAfter": true
+      }
+    ]
+  },
+  "evidence": [
+    "level08-course1-gap-state.json",
+    "level08-course1-gap-planning-state.json",
+    "level08-continuation-gap-stepclimb-cadence5-0uLME36y.json"
+  ],
+  "expectedCPUOnly": {
+    "tick": 12549,
+    "position": {
+      "x": 7063.22314453125,
+      "y": -475.5421447753906,
+      "z": 4594.306640625
+    },
+    "health": 80,
+    "fallTicks": 0,
+    "coins": 264,
+    "lives": 3
+  },
+  "rejectedAlternatives": [
+    "step1: walking from first island toward6670 crossed a second water gap; fallTicks4.",
+    "stepjump: second gap passed, but target7065/4540 no longer aligned with forced catch yaw; remained safely hanging until boundedtimeout. stepclimb changes only that final target."
+  ],
+  "rejectedActual": "Actual second jump reached the step side too late; fall at12192. Recorded X velocity is source-consistent with16-counter speed instead of the candidate17-counter speed. See level08-step1-takeoff-survey.json. Revised takeoff awaits fresh actual first-island state."
+}

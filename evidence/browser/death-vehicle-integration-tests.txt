@@ -1,0 +1,86 @@
+[WebServer] (node:426444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+(node:426517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/campaign.spec.js:16:1 › checkpoint, map rollback, named save and Continue persist with original entry resets (10.1s)
+  ✓   2 tests/browser/campaign.spec.js:40:1 › repeated ordinary gameplay entry releases hero props and graphics resources (11.8s)
+  ✓   3 tests/browser/platform.spec.js:13:1 › original startup order, intro assets, fresh menu, settings persistence and scale (2.9s)
+  ✓   4 tests/browser/platform.spec.js:35:1 › new-game asset loading, movement, held jump and pause clear held inputs (6.4s)
+  ✓   5 tests/browser/platform.spec.js:54:1 › phone portrait reflows controls and keeps UI independent of render scale (3.4s)
+  ✘   6 tests/browser/vehicles.spec.js:7:121 › level.03 controlled save fixture boards the original vehicle through keyboard movement (9.7s)
+(node:427579) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 tests/browser/vehicles.spec.js:7:121 › level.27 controlled save fixture boards the original vehicle through keyboard movement (18.2s)
+  ✓   8 tests/browser/vehicles.spec.js:7:121 › level.10 controlled save fixture boards the original vehicle through keyboard movement (5.0s)
+  ✓   9 tests/browser/vehicles.spec.js:7:121 › level.15 controlled save fixture boards the original vehicle through keyboard movement (5.8s)
+  ✓  10 tests/browser/vehicles.spec.js:7:121 › level.22 controlled save fixture boards the original vehicle through keyboard movement (5.2s)
+  ✘  11 tests/browser/vehicles.spec.js:7:121 › extra controlled save fixture boards the original vehicle through keyboard movement (7.6s)
+
+
+  1) tests/browser/vehicles.spec.js:7:121 › level.03 controlled save fixture boards the original vehicle through keyboard movement 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      56 |     const hit=evidence.vehicle.lastDetach,original=world.sphereQuery(hit.center,hit.radius,{objectMask:21});
+      57 |     for(const contact of hit.contacts)expect(original.some(item=>item.sourceOffset===contact.sourceOffset&&item.faceIndex===contact.faceIndex)).toBe(true);
+    > 58 |   }else{expect(evidence.state.health).toBeGreaterThan(0);expect(evidence.vehicle.active).toBeTruthy();}
+         |                                       ^
+      59 |   expect(errors).toEqual([]);expect(missing).toEqual([]);
+      60 |   expect(activeEffects.pending).toEqual([]);expect(evidence.pending).toEqual([]);
+      61 | });
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js:58:39
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/vehicles-level-03-controll-51156-e-through-keyboard-movement/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/vehicles-level-03-controll-51156-e-through-keyboard-movement/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/vehicles-level-03-controll-51156-e-through-keyboard-movement/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/vehicles-level-03-controll-51156-e-through-keyboard-movement/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/vehicles.spec.js:7:121 › extra controlled save fixture boards the original vehicle through keyboard movement 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      56 |     const hit=evidence.vehicle.lastDetach,original=world.sphereQuery(hit.center,hit.radius,{objectMask:21});
+      57 |     for(const contact of hit.contacts)expect(original.some(item=>item.sourceOffset===contact.sourceOffset&&item.faceIndex===contact.faceIndex)).toBe(true);
+    > 58 |   }else{expect(evidence.state.health).toBeGreaterThan(0);expect(evidence.vehicle.active).toBeTruthy();}
+         |                                       ^
+      59 |   expect(errors).toEqual([]);expect(missing).toEqual([]);
+      60 |   expect(activeEffects.pending).toEqual([]);expect(evidence.pending).toEqual([]);
+      61 | });
+        at /home/rick/Documents/Rebuilds/KAO the Kangaroo/tests/browser/vehicles.spec.js:58:39
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/vehicles-extra-controlled--c3f7c-e-through-keyboard-movement/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/vehicles-extra-controlled--c3f7c-e-through-keyboard-movement/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/vehicles-extra-controlled--c3f7c-e-through-keyboard-movement/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/vehicles-extra-controlled--c3f7c-e-through-keyboard-movement/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/vehicles.spec.js:7:121 › level.03 controlled save fixture boards the original vehicle through keyboard movement 
+    tests/browser/vehicles.spec.js:7:121 › extra controlled save fixture boards the original vehicle through keyboard movement 
+  9 passed (1.5m)

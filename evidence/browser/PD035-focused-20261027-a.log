@@ -1,0 +1,44 @@
+✔ first intro waits for loading and requires a fresh hold after the Tate boundary (4.976345ms)
+✔ one touch hold survives a synchronous internal shot cut and skips the collection once (1.018105ms)
+✔ blur pauses and hides intro control; resume requires a new hold (1.564552ms)
+✔ visibilitychange pauses and hides intro control; resume requires a new hold (0.810386ms)
+✔ replaying intro resets the target; entering ordinary scene loading cancels its hold immediately (1.218784ms)
+✔ finishFilm hides the control and pauses before awaiting menu, rejecting duplicate finishes (0.710377ms)
+✔ completed startup does not block a later outro, which never exposes hold control (0.924115ms)
+✔ natural final-shot completion and a due hold or Escape finish dispatch only once (1.415823ms)
+✔ preparation and shot activation failures leave no active skip target (1.514773ms)
+✔ font decode failure leaves a retryable startup and publishes UI only after success (3.200634ms)
+✔ an in-flight automatic or retry startup rejects duplicate starts before its first pending load (0.979445ms)
+✔ frontend image failure retries existing views and installs listeners once (4.437987ms)
+✔ frontend audio failure retries existing views and installs listeners once (0.794856ms)
+✔ world-map loading consumes navigation, confirmation and pause before active campaign selection (0.804626ms)
+✔ E requires 1500 ms of continuous real elapsed time, emits once and blocks gameplay propagation (1.382533ms)
+✔ short E release resets progress, repeated held E cannot skip the next movie (0.313978ms)
+✔ natural movie transition cancels an unfinished hold and does not accumulate across movies or inputs (0.362668ms)
+✔ a touch hold skips at 1500 ms, while taps, secondary pointers and ordinary clicks do not (0.206259ms)
+✔ pointercancel cancels touch progress and requires a new press (0.196579ms)
+✔ pointerleave cancels touch progress and requires a new press (0.131189ms)
+✔ lostpointercapture cancels touch progress and requires a new press (0.142999ms)
+✔ outside-move cancels touch progress and requires a new press (0.152639ms)
+✔ buttons-released cancels touch progress and requires a new press (0.1245ms)
+✔ blur discards hold time and does not resume on a repeated key (0.235029ms)
+✔ visibilitychange discards hold time and does not resume on a repeated key (0.155219ms)
+✔ orientationchange discards hold time and does not resume on a repeated key (0.08249ms)
+✔ button-blur discards hold time and does not resume on a repeated key (0.097359ms)
+✔ focused accessible button supports Space/Enter holds; normal keys are untouched outside videos (0.185959ms)
+✔ tracked button Enter stays quarantined but cannot restart a hold after focus moves elsewhere (0.129009ms)
+✔ ending a movie cancels the queued frame even when that old callback is already detached (0.12092ms)
+✔ one Titus hold cancels its frame and bypasses both movies; the intro needs a fresh hold (1.98762ms)
+✔ a partial hold spans the natural Titus-to-X-Ray boundary and skips all remaining logos once (1.361603ms)
+✔ one X-Ray hold bypasses Tate and releases the current video handlers (0.906895ms)
+✔ natural AVI boundaries preserve a partial group hold and natural completion remains ordered (0.963575ms)
+✔ logo media-error ends the group cleanly and a later startup can retry (1.104015ms)
+✔ logo play-error ends the group cleanly and a later startup can retry (0.881805ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.679065

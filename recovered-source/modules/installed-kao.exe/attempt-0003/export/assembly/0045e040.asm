@@ -1,0 +1,9 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0045e040 reviewed_ilt_target_0045e040
+0045e040	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+0045e044	d900	FLD float ptr [EAX]
+0045e046	d94008	FLD float ptr [EAX + 0x8]
+0045e049	d9f3	FPATAN
+0045e04b	dc0d30764c00	FMUL double ptr [0x004c7630]
+0045e051	dc0d20764c00	FMUL double ptr [0x004c7620]
+0045e057	e9e44f0500	JMP 0x004b3040

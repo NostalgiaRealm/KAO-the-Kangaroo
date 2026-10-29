@@ -1,0 +1,195 @@
+--- C2NBoAdF/src/game/collision.js
++++ DEapE1-N/src/game/collision.js
+@@ -225,7 +225,7 @@
+     const bodyCollisionRan=!(context.noCollision || player?.health<=0 || player?.vehicles?.active);
+     const collision = !bodyCollisionRan ? {position:{x:p.x,y:p.y,z:p.z},contacts:[],success:true,ceiling:false} : nativePlayerCollision(this, p, from);
+     return { position: collision.position, floorHeight, floorQueryFound:!!floor, grounded, ceiling: collision.ceiling, groundNormalY, groundObject,
+-      groundNormal:floor?.normal, floorPlane:floor?.plane, surfaceFlags, objectDamage, contacts: collision.contacts, collisionSucceeded: collision.success, bodyCollisionRan, floorProbePosition: floorOrigin,
++      groundNormal:floor?.normal, floorPlane:context.noGravity?[0,0,0,0]:floor?floor.plane:[0,1,0,65536], surfaceFlags, objectDamage, contacts: collision.contacts, collisionSucceeded: collision.success, bodyCollisionRan, floorProbePosition: floorOrigin,
+       floorTailResolved:floorState.floorTailResolved,floorTailHeight:floorState.floorTailHeight,floorTailStartY:floorState.floorTailStartY };
+   }
+ }
+--- C2NBoAdF/src/game/death-angel.js
++++ DEapE1-N/src/game/death-angel.js
+@@ -8,12 +8,17 @@
+ export function nativeDeathRootSample(source,sourceFrame,target,targetFrame,weight){
+  const a=sample(source,sourceFrame),b=sample(target,targetFrame),raw=a.map((v,k)=>f(f(f(b[k]-v)*f(weight))+v));return [-raw[0],raw[2],-raw[1]];
+ }
++/**4695f0 tests this raw integer fade before applying hurt opacity. */
++export function nativePlayerBodyFade({deathTicks=0,deathFrames=41}={}){
++ const limit=(deathFrames*12-12)>>>0;
++ return !deathTicks?255:deathTicks<limit?Math.trunc(((limit*255-deathTicks*255)>>>0)/limit):0;
++}
+ /**4695f0: hurt opacity has a70% middle plateau. Both ends ramp over one
+  * NoHurtTime interval; the complete immunity interval is four times as long. */
+ export function nativePlayerOpacity({tick=0,lastDamageTick=-248,noHurtTime=62,deathTicks=0,deathFrames=41,deathMode=0,active=false}){
+  const elapsed=(tick-lastDamageTick)>>>0,duration=(noHurtTime*4)>>>0,quarter=duration>>>2;let hurt=1;
+  if(elapsed<=duration){let ratio=1;if(quarter&&elapsed<quarter)ratio=f(elapsed/quarter);else if(quarter&&duration-quarter<elapsed)ratio=f((duration-elapsed)/quarter);hurt=f(1-f(ratio*.3));}
+- const limit=(deathFrames*12-12)>>>0,body=!deathTicks?255:deathTicks<limit?Math.trunc(((limit*255-deathTicks*255)>>>0)/limit):0;
++ const body=nativePlayerBodyFade({deathTicks,deathFrames});
+  return {heroAlpha:deathMode?0:Math.trunc(f((body&255)*hurt))&255,angelAlpha:!active?0:deathMode===2?128:Math.trunc(f(Math.min(deathTicks,128)*hurt))&255,hurt};
+ }
+ function move(position,root,yaw,scale,coordinateZ){const q=(yaw&65535)>>>3,s=sine(q),c=sine(q+2048),[x,y,z]=root,raw=point(position);raw[2]=f(raw[2]*coordinateZ);
+--- C2NBoAdF/src/game/glove-smoke-particles.js
++++ DEapE1-N/src/game/glove-smoke-particles.js
+@@ -76,7 +76,7 @@
+   afterSimulationBatch(tick,player=this.getPlayer()){
+     if((tick&3)||!player||player.enabled===false)return;
+     const names=[...player.motions.keys()],index=value=>typeof value==='number'?value:names.indexOf(String(value).toLowerCase());
+-    const source=index(player.sourceAnimation),run=index(player.config.RunAni);
++    const source=index((player.completedDraw??player).sourceAnimation),run=index(player.config.RunAni);
+     if(source===run&&!(tick&7)&&this.runSmokeCount<6){this.spawnEmitter({classId:51,name:'run-smoke',position:[0,0,0]});this.runSmokeCount++;}
+     if(source===2)this.runSmokeCount=0;
+   }
+--- C2NBoAdF/src/game/player-particles.js
++++ DEapE1-N/src/game/player-particles.js
+@@ -12,7 +12,8 @@
+   }
+   state(player=this.getPlayer()){
+     if(!player)return null;const names=[...player.motions.keys()],id=name=>typeof name==='number'?name:names.indexOf(String(name).toLowerCase()),config=player.config||{};
+-    return {source:id(player.sourceAnimation),sourceFrame:player.sourceFrame,target:id(player.animation),targetFrame:player.targetFrame,
++    const keys=player.completedDraw??player;
++    return {source:id(keys.sourceAnimation),sourceFrame:keys.sourceFrame,target:id(keys.animation),targetFrame:keys.targetFrame,
+       position:[player.position.x,player.position.y,player.position.z*(player.coordinateZ??this.coordinateZ)],yaw:player.yawUnits,
+       animations:['RunAni','RStrafeAni','LStrafeAni','BackAni'].map(k=>id(config[k])),ready:id(config.ReadyAni)};
+   }
+--- C2NBoAdF/src/game/player.js
++++ DEapE1-N/src/game/player.js
+@@ -8,7 +8,7 @@
+ import {NativePlayerSupport} from './player-support.js';
+ import {applyPlayerCollisionState} from './player-collision-state.js';
+ import {applyIceBodyRoot,clearIceInertia} from './player-ice.js';
+-import {nativeDeathRootSample} from './death-angel.js';
++import {nativeDeathRootSample,nativePlayerBodyFade} from './death-angel.js';
+ import {createPlayerInputState,resetPlayerInputState,playerStationary,advancePlayerFloorInput,samplePlayerInputState} from './player-input-state.js';
+ import {advanceDirectionDelay} from './player-direction-delay.js';
+ import {nativePlayerControlCache} from './player-control-cache.js';
+@@ -88,7 +88,7 @@
+     this.animation = options.initialAnimation || 'enter'; this.sourceAnimation = this.animation;
+     this.sourceFrame = 0; this.targetFrame = 1; this.frame = 0;
+     this.blendFrames = 0; this.blendProgress = 0;
+-    this.multipliers = [0, 0, 0, 1]; this.rootScale = 1;
++    this.multipliers = [.001, 0, 0, 0]; this.rootScale = 1;
+     this.sampledFlags = new Set();
+     this.animationBreak=false; //565fc8 starts in BSS; reset deliberately retains it.
+     this.inputState=createPlayerInputState();this.inputPreviousPosition=copy(this.position);this.stationary=false;
+@@ -157,12 +157,16 @@
+     return {source:state.sourceAnimation,sourceFrame:state.sourceFrame+offset,target:state.animation,targetFrame:state.targetFrame+offset,
+       blend:state.blendFrames?Math.min(1,(state.blendProgress+quarter)/state.blendFrames):quarter};
+   }
+-  /**4695f0 copies visible body keys/pose, while phase and opacity update even
+-   * for an invisible body. Keep only this small presentation record: it never
+-   * feeds physics, animation selection or native world archives. */
++  /**4695f0 copies body keys/pose while its raw death fade is positive, before
++   * hurt opacity is applied. Phase and opacity update even for a hidden body.
++   * Particle controllers also read its retained animation keys. It never
++   * feeds physics, the animation graph or native world archives. */
+   snapshotDraw() {
+     const deathAngel=this.deathAngel?.visualState;
+-    const body=!this.completedDraw||(deathAngel?.heroAlpha??255)>0?{
++    const publishBody=!this.completedDraw||(!this.deathMode&&(!this.deathTicks||nativePlayerBodyFade({
++      deathTicks:this.deathTicks,deathFrames:this.deathAngel?.deathFrames??this.motions.get(String(this.config.DeathAni).toLowerCase()).frameCount,
++    })>0));
++    const body=publishBody?{
+       position:copy(this.position),yawUnits:this.yawUnits,pitchUnits:this.pitchUnits||0,rollUnits:this.rollUnits||0,
+       sourceAnimation:this.sourceAnimation,animation:this.animation,sourceFrame:this.sourceFrame,targetFrame:this.targetFrame,
+       blendFrames:this.blendFrames,blendProgress:this.blendProgress,
+@@ -214,7 +218,7 @@
+     this.cachedControls={turn:0,forward:0,strafe:0};
+     this.animation = this.sourceAnimation = animation; this.sourceFrame = 0; this.targetFrame = 1;
+     this.blendFrames = 0; this.blendProgress = 0; this.sampledFlags.clear();
+-    this.multipliers = [0, 0, 0, 1]; this.rootScale = 1;
++    this.multipliers = [.001, 0, 0, 0]; this.rootScale = 1;
+     this.cameraLookActive = false;
+     this.cameraInvertY=0;this.pitchUnits=0;this.rollUnits=0;
+     this.deathTicks = 0;this.deathMode=0;this.deathAngel?.reset();this.fallRecovery?.reset();
+--- C2NBoAdF/src/game/reflections.js
++++ DEapE1-N/src/game/reflections.js
+@@ -44,7 +44,7 @@
+  restore(snapshot){this.entries=structuredClone(snapshot);}
+ }
+ 
+-/**4695f0 retains its previous reflection snapshot while body alpha is zero.
++/**4695f0 publishes reflections with the mode-zero, positive raw body-fade gate.
+  * Inputs use prepared planes/XYZ; dot product is invariant under Z reflection.
+  * 42ca60 truncates only the attached vehicle height, not the player's height. */
+ export class NativeHeroReflectionState {
+--- C2NBoAdF/src/game/stun-particles.js
++++ DEapE1-N/src/game/stun-particles.js
+@@ -15,7 +15,8 @@
+   * not suppress this tail, but gameplay/player-enabled does. */
+  afterSimulationBatch(tick,player=this.getPlayer?.(),{gameplay=true,spawnParticle=this.spawnParticle}={}){
+   if((tick&3)||!gameplay||!player||player.enabled===false)return;
+-  const names=[...player.motions.keys()],index=value=>typeof value==='number'?value:names.indexOf(String(value).toLowerCase()),source=index(player.sourceAnimation),frame=player.sourceFrame;
++  const keys=player.completedDraw??player;
++  const names=[...player.motions.keys()],index=value=>typeof value==='number'?value:names.indexOf(String(value).toLowerCase()),source=index(keys.sourceAnimation),frame=keys.sourceFrame;
+   const position=[f(player.position.x),f(player.position.y),f(player.position.z*this.coordinateZ)];
+   if(source>=0&&source===index(player.config.SplashAni)&&!this.latch&&frame<8){
+    this.spawnEmitter({classId:45,position:[0,0,0],param2:1100,flags:1});
+--- C2NBoAdF/src/game/vehicles.js
++++ DEapE1-N/src/game/vehicles.js
+@@ -196,7 +196,7 @@
+   p.fallRecovery?.update({position:query,floorFound:!!floor});
+   const h=Number.isFinite(floor?.y??floor?.height)?f((floor.y??floor.height)+this.heightOffset):null,material=((floor?.surfaceFlags||0)&0x3c)>>>2;
+   p.grounded=h!==null&&p.position.y<=h+10;p.floorHeight=h;p.surfaceMaterial=material;
+-  p.floorPlane=floor?.plane;p.surfaceFlags=floor?.surfaceFlags??0;
++  p.floorPlane=p.noGravity?.has(p.animation)?[0,0,0,0]:floor?floor.plane:[0,1,0,65536];p.surfaceFlags=floor?.surfaceFlags??0;
+   if(h!==null){if(p.position.y<=h+1){p.position.y=h;p.verticalVelocity=0;}else if(p.descending){p.position.y=f(Math.max(h,p.position.y+p.verticalVelocity));p.verticalVelocity=f(p.verticalVelocity-profile.gravity);}}
+   else if(p.descending){p.position.y=f(p.position.y+p.verticalVelocity);p.verticalVelocity=f(p.verticalVelocity-profile.gravity);}
+   p.recordFloorInput?.({floorHeight:h,floorQueryFound:!!floor,normal:floor?.normal,surfaceFlags:floor?.surfaceFlags??0},{preGravityPosition,velocity:floorVelocity,noGravity:p.noGravity?.has(p.animation)});
+--- C2NBoAdF/src/main.js
++++ DEapE1-N/src/main.js
+@@ -36,7 +36,7 @@
+ import { createNativeTransitionMaskOverlay } from './transition-mask-overlay.js';
+ import { WorldMapView } from './world-map.js';
+ import { NativeCombat, findWorldMeleeTargets } from './game/combat.js';
+-import { createNativeShadows } from './shadows.js';
++import { createNativeShadows, heroShadowState } from './shadows.js';
+ import { NativePlayerEffects } from './game/player-effects.js';
+ import { createNativeDisabledPlayerContext } from './game/disabled-player.js';
+ import { createEnemyHistory } from './game/enemies.js';
+@@ -1058,7 +1058,7 @@
+     scene.playerHurtVisuals?.update();
+     scene.playerIdleVisuals?.update(hero.mesh);
+     scene.renderEnemies();scene.vehicleVisuals?.update();
+-    heroShadow?.update({ position: hero.mesh.position.toArray(), plane: player.world.floorAt(player.position)?.plane, visible: hero.mesh.visible&&deathPresentation?.heroShadowVisible!==false });
++    heroShadow?.update(heroShadowState(player, { position: hero.mesh.position.toArray(), visible: hero.mesh.visible&&deathPresentation?.heroShadowVisible!==false }));
+     if (gloveGraphic) {
+       const projectile = combat.projectile;
+       gloveGraphic.mesh.visible = !!projectile?.renderPosition;
+--- C2NBoAdF/src/scene-reflections.js
++++ DEapE1-N/src/scene-reflections.js
+@@ -1,5 +1,6 @@
+ import {NativeReflectionProbe,NativePickupReflectionCache,NativeHeroReflectionState,nativeCharacterReflection} from './game/reflections.js';
+ import {createNativeReflectionVisuals} from './reflection-visuals.js';
++import {nativePlayerBodyFade} from './game/death-angel.js';
+ 
+ /**Connect only the original owners with reflection calls. Cached proxy/hero
+  * values survive native world reset/load; checkpoint visual state is archived
+@@ -51,7 +52,9 @@
+    if(player&&hero){
+     //4695f0 snapshots during the logical player tick. Camera-look hiding is
+     //only a draw gate; a vehicle may detach before the next browser render.
+-    const bodyVisible=(player.deathAngel?.visualState.heroAlpha??255)>0;
++    const bodyVisible=!player.deathMode&&(!player.deathTicks||nativePlayerBodyFade({
++     deathTicks:player.deathTicks,deathFrames:player.deathAngel?.deathFrames??player.motions.get(String(player.config.DeathAni).toLowerCase()).frameCount,
++    })>0);
+     heroState.update({position:player.position,floorPlane:player.floorPlane,surfaceFlags:player.surfaceFlags,mapReflective:probe.hasReflectiveFaces,bodyVisible});
+     if(bodyVisible&&scene.vehicles.active)proxyStates.set(scene.vehicles.active.sourceOffset,heroState.vehicle);
+    }
+--- C2NBoAdF/src/shadows.js
++++ DEapE1-N/src/shadows.js
+@@ -1,6 +1,13 @@
+ import { BufferGeometry, Float32BufferAttribute, Mesh, MeshBasicMaterial, Group, DoubleSide } from 'three';
+ import { applyNativeColorModulation } from './model-lighting.js';
+ import {NATIVE_RENDER_LAYERS} from './render-passes.js';
++
++/** 0x46cf70 ordinary play uses the movement plane and departure scale,
++ * and suppresses the hero shadow while a vehicle is attached. */
++export function heroShadowState(player, {position, visible = true}) {
++  return {position, plane: player.floorPlane, scale: player.leave?.renderScale ?? 1,
++    visible: visible && !player.vehicles?.active};
++}
+ 
+ /** 0x4175a0 case1: square at vertical ground hit, then orthogonally project
+  * each corner onto the unit plane with one original unit of normal offset.
