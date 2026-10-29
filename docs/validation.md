@@ -844,7 +844,8 @@ the earlier batch and failure. Earned progression remains separate and incomplet
 | Fairphone 5 (Android 15), Chrome 156, Adreno 643 | 2026-10-29: real device over USB. Found and fixed black squares around keyed sprites (PD098), verified on coins in level.01. No full gameplay or touch-input pass recorded on the device |
 | Windows/macOS/iOS browser, other physical Android devices | Unverified |
 | Linux installed Firefox158, headless WebGL2 | Original menu/level1, trusted movement/checkpoint, map/manual save/reload and entry resets |
-| Safari/WebKit | Unverified |
+| Playwright WebKit (build 2370, WPE WebKit 2.55, Safari 27.2 UA), Linux headless | 2026-10-29 against the live site https://games.nostalgiarealm.com/kao/ (build index-DeBn_U0R.js): desktop 1280×800 and iPhone 13 emulation each ran startup → intro → menu → level.01 with 250/250 requests OK, no console or page errors, no missing models, 125 ticks/s, forward movement (keyboard; touch stick on iPhone); both startup movies decoded and played unmuted; touch overlay shown in portrait. One "rendering interruption" auto-pause per run (headless; not seen as a site fault). iPhone emulation left the AudioContext suspended after synthetic taps. `evidence/browser/webkit-live-20261029/` |
+| Real Safari (macOS/iOS) | Unverified |
 | Physical game controller / high-refresh display | Unverified |
 | Normal campaign through ending / optional content | Incomplete implementation; not tested |
 
