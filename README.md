@@ -30,6 +30,29 @@ npm run preview
 
 Open `http://127.0.0.1:4173/`. Deploy the entire `dist/` directory to a static HTTP host to run independently of Wine, D7VK, mounted media or the original executable. Vite uses a relative base for subdirectory hosting. Opening `index.html` directly with `file://` is not supported because assets are fetched as modules/JSON. No deployment has been published.
 
+### Publish to the website
+
+`tools/deploy-website.sh` builds, stages `dist/` in `.local/web-deploy/kao` (ignored) and mirrors it over SSH with rsync to `/var/www/games.nostalgiarealm.com/kao` for **https://games.nostalgiarealm.com/kao/**:
+
+```bash
+tools/deploy-website.sh --dry-run   # list what would change on the server
+tools/deploy-website.sh             # build, stage, upload and check the live site
+```
+
+Only changed files are sent; they are all put in place at the end, and files that no longer exist are removed afterwards, inside the destination folder only. The stage rewrites only files whose content changed, so a rebuild does not resend the ~740 MB of unchanged assets. Nginx keeps running; the hashed bundle names in `index.html` make browsers load the new code. Afterwards the script checks that the public address serves the new `index.html` and that the bundle has a JavaScript `Content-Type`. It refuses any destination that is not an absolute path ending in `/kao`.
+
+One-time setup:
+
+1. SSH key login to the server (default target is the `Debian` alias from `~/.ssh/config`): `ssh-copy-id Debian`.
+2. Make the folder writable for your account so no `sudo` is needed; Nginx only needs to read it:
+
+   ```bash
+   sudo install -d -o rick -g www-data -m 755 /var/www/games.nostalgiarealm.com/kao
+   ```
+
+3. Nginx must serve the folder as static files and redirect `/kao` to `/kao/`, because asset URLs are relative to the page. No special headers are required. Do not add a catch-all that returns `index.html` for missing `.js`, `.json` or binary files.
+4. Different target or folder: set `KAO_DEPLOY_HOST`, `KAO_DEPLOY_PATH` or `KAO_DEPLOY_URL` in `~/.config/kao-the-kangaroo/deploy.env`.
+
 ## Controls and settings
 
 The Titus splash, logo movies and in-engine intro have a visible hold-progress bar.
