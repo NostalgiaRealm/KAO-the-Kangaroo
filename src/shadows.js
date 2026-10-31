@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, Mesh, MeshBasicMaterial, Group, DoubleSide, LessDepth } from 'three';
+import { BufferGeometry, Float32BufferAttribute, Mesh, MeshBasicMaterial, Group, DoubleSide, LessDepth, Sphere } from 'three';
 import { applyNativeColorModulation } from './model-lighting.js';
 import {NATIVE_RENDER_LAYERS} from './render-passes.js';
 
@@ -96,6 +96,14 @@ function shadowMesh(texture, color) {
   const mesh = new Mesh(geometry, material); mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = 10;
   return mesh;
 }
+/** The smallest sphere around a quad's corners that is centred on their mean. */
+export function sphereOfQuad(positions, sphere) {
+  const x = (positions[0] + positions[3] + positions[6] + positions[9]) / 4, y = (positions[1] + positions[4] + positions[7] + positions[10]) / 4, z = (positions[2] + positions[5] + positions[8] + positions[11]) / 4;
+  let squared = 0;
+  for (let i = 0; i < 12; i += 3) squared = Math.max(squared, (positions[i] - x) ** 2 + (positions[i + 1] - y) ** 2 + (positions[i + 2] - z) ** 2);
+  sphere.center.set(x, y, z); sphere.radius = Math.sqrt(squared);
+  return sphere;
+}
 function writeVertices(mesh, positions, visible) {
   mesh.visible = Boolean(positions && visible);
   if (positions) { mesh.geometry.getAttribute('position').array.set(positions); mesh.geometry.getAttribute('position').needsUpdate = true; }
@@ -121,7 +129,15 @@ export async function createNativeShadows(loadTexture, descriptors = {}) {
       // Pickup source UV differs by a quarter-turn from hero; bitmap is nearly
       // radial but retain its original orientation and original border pixels.
       mesh.geometry.getAttribute('uv').array.set([0,1, 1,1, 1,0, 0,0]);
-      return { mesh, update({ floorPosition, visible = true }) { writeVertices(mesh, floorPosition ? pickupShadowVertices(floorPosition, type) : null, visible); } };
+      //PD107/PD108: a pickup shadow's quad is static between floor changes, so it
+      //is uploaded only when it changes and culled by its own exact bounds.
+      mesh.frustumCulled = true; mesh.boundingSphere = new Sphere();
+      return { mesh, update({ floorPosition, visible = true }) {
+        const positions = floorPosition ? pickupShadowVertices(floorPosition, type) : null, array = mesh.geometry.getAttribute('position').array;
+        if (positions && positions.every((value, i) => array[i] === Math.fround(value))) { mesh.visible = Boolean(visible); return; }
+        writeVertices(mesh, positions, visible);
+        if (positions) sphereOfQuad(positions, mesh.boundingSphere);
+      } };
     },
     dispose() { for (const mesh of meshes) { mesh.geometry.dispose(); mesh.material.dispose(); } },
   };

@@ -14,6 +14,7 @@ export function objectExplosionFaces(scene,state) {
   let parts,matrix;
   if(state.kind==='proxy') {
     const entry=scene.proxyColliders.get(state.id);if(!entry)return [];
+    scene.syncProxyCollider?.(entry);
     const {actor,collider}=entry;actor.mesh.updateWorldMatrix(true,false);
     parts=[collider.update(actor.animation.motion?actor.animation.vertices:actor.data.mesh.sourcePositions,actor.mesh.matrixWorld)];
   } else {

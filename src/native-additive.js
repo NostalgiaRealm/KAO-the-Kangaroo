@@ -91,16 +91,17 @@ ${shader.fragmentShader}`.replace('vec4 diffuseColor = vec4( diffuse, opacity );
 /** Global fog values are still needed for additive materials whose normal
  * fog is disabled. Custom sky shaders convert their constant diffuse on CPU.
  * Return value is useful for inspection/tests; no simulation state is read. */
+export function prepareNativeAdditiveMaterial(scene,object,material){
+ if(material.isShaderMaterial||material.isRawShaderMaterial||!material.userData.nativeEncodedModulation)return 0;
+ if(!installed.has(material)&&!mode1(material))return 0;
+ applyNativeAdditiveDiffuse(material);const u=installed.get(material);
+ u.kaoAdditiveEnabled.value=Number(mode1(material));u.kaoAdditiveRGB.value=material.color?.toArray()||[1,1,1];u.kaoAdditiveAlpha.value=material.opacity;
+ u.kaoAdditiveLine.value=Number(!!object.isLine);u.kaoAdditiveFogEnabled.value=Number(!!scene.fog);
+ u.kaoAdditiveFogNear.value=scene.fog?.near??1024;u.kaoAdditiveFogFar.value=scene.fog?.far??2048;return 1;
+}
 export function prepareNativeAdditiveMaterials(scene){
  let count=0;
- scene.traverse(object=>{const materials=object.material;if(!materials)return;
-  for(const material of Array.isArray(materials)?materials:[materials]){
-   if(material.isShaderMaterial||material.isRawShaderMaterial||!material.userData.nativeEncodedModulation)continue;
-   if(!installed.has(material)&&!mode1(material))continue;
-   applyNativeAdditiveDiffuse(material);const u=installed.get(material);
-   u.kaoAdditiveEnabled.value=Number(mode1(material));u.kaoAdditiveRGB.value=material.color?.toArray()||[1,1,1];u.kaoAdditiveAlpha.value=material.opacity;
-   u.kaoAdditiveLine.value=Number(!!object.isLine);u.kaoAdditiveFogEnabled.value=Number(!!scene.fog);
-   u.kaoAdditiveFogNear.value=scene.fog?.near??1024;u.kaoAdditiveFogFar.value=scene.fog?.far??2048;count++;
-  }
+ scene.traverseVisible(object=>{const materials=object.material;if(!materials)return; //PD118
+  for(const material of Array.isArray(materials)?materials:[materials])count+=prepareNativeAdditiveMaterial(scene,object,material);
  });return count;
 }

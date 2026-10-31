@@ -78,3 +78,13 @@ test('PD092: deferred collider poses publish exactly the immediate positions, bo
  }
  assert.ok(deferredCount>0,'at least one original case is deferred');
 });
+
+test('PD148: a kept pose is an exact copy, and writes to the output do not change it',()=>{
+ const c=cases[0],data=model(c),collider=new NativeProxyCollision(data,c.placement),motion=data.motions[0],selection={sourceFrame:0,targetFrame:1,weight:.25},matrix=collider.ownerMatrix;
+ assert.ok(Object.isFrozen(matrix));
+ const first=poseNativeProxyWorld(data,motion,motion,selection,matrix,new Float32Array(data.mesh.sourcePositions.length)).slice();
+ const reused=new Float32Array(first.length).fill(99),second=poseNativeProxyWorld(data,motion,motion,selection,matrix,reused);
+ assert.equal(second,reused);assert.deepEqual(second,first);second.fill(7);
+ assert.deepEqual(poseNativeProxyWorld(data,motion,motion,selection,matrix,new Float32Array(first.length)),first);
+ const thawed=[...matrix];assert.deepEqual(poseNativeProxyWorld(data,motion,motion,selection,thawed,new Float32Array(first.length)),first);
+});

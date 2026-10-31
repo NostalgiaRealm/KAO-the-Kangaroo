@@ -26,7 +26,7 @@ function fixture(c=native.cases[0],placement={...c.placement}){
  const draw=createNativeModelDrawViews(mesh,data).attach(),state={activatedTick:-1,exploded:false};
  const display=new NativeProxyDisplay(actor,placement,draw,{getState:()=>state});
  return{c,data,mesh,animation,actor,draw,state,display,
-  prepare(tick=c.quarter){draw.update();return display.prepare(tick);},
+  prepare(tick=c.quarter){draw.update();const active=display.prepare(tick);display.register();return active;}, // PD151: scene.render registers after batching
   dispose(){display.dispose();draw.dispose();mesh.geometry?.dispose();mesh.material.dispose();}};
 }
 function drawEnabled(object){
@@ -71,7 +71,7 @@ test('PD025 actual draw identity survives copied callbacks and switches a shared
  x.prepare();assert.equal(borrowed.geometry.getAttribute(attribute),undefined);
  borrowed.geometry.setAttribute(attribute,x.display.attribute);
  for(let pass=0;pass<2;pass++){
-  x.draw.update();material.onBeforeRender=copiedCallback;x.display.prepare(x.c.quarter);const v=material.version;
+  x.draw.update();material.onBeforeRender=copiedCallback;x.display.prepare(x.c.quarter);x.display.register();const v=material.version;
   assert.equal(drawEnabled(entry.mesh),true);const enabledVersion=material.version;assert(enabledVersion>=v);
   assert.equal(drawEnabled(entry.mesh),true);assert.equal(material.version,enabledVersion);
   assert.equal(drawEnabled(borrowed),false);assert.equal(material.version,enabledVersion+1);

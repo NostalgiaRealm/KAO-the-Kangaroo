@@ -12,17 +12,17 @@ const immediate=(motion,s,t,w)=>{const v=new Float32Array(data.objects.reduce((n
   const out=new Float32Array(data.mesh.sourceIndices.length*3);data.mesh.sourceIndices.forEach((x,i)=>{out[i*3]=v[x*3];out[i*3+1]=v[x*3+1];out[i*3+2]=v[x*3+2];});return {v,out};};
 const position=m=>m.geometry.getAttribute('position');
 
-test('PD093: deferred proxy poses equal immediate poses when read, and keep the version count',()=>{
+test('PD093: deferred proxy poses equal immediate poses when read, and bump the version once when flushed',()=>{
  const {mesh,animation}=make(),motion=animation.motion,count=motion.frameCount;assert.ok(count>1);
  const poses=[[0,1,0],[0,1,.25],[0,1,.5],[1,(2%count),.75],[1,(2%count),.75]];
  let version=position(mesh).version;
  for(const[s,t,w]of poses){animation.poseFrames(s,t,w);}
- // Four distinct poses bump the version four times; the repeated one does not.
- assert.equal(position(mesh).version,version+4);
+ // PD113: nothing is uploaded until the pose is read.
+ assert.equal(position(mesh).version,version);
  const last=immediate(motion,1,2%count,.75);
  assert.deepEqual(Array.from(animation.vertices),Array.from(last.v),'vertices getter computes the latest pose');
  assert.deepEqual(Array.from(position(mesh).array),Array.from(last.out),'and writes the geometry');
- assert.equal(position(mesh).version,version+4,'flushing does not bump again');
+ assert.equal(position(mesh).version,version+1,'the flush bumps once for the latest pose');
  // flushPendingPoses resolves every pending animation before drawing.
  const other=make();other.animation.poseFrames(0,1,.5);flushPendingPoses();
  assert.deepEqual(Array.from(position(other.mesh).array),Array.from(immediate(other.animation.motion,0,1,.5).out));

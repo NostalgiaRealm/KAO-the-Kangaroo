@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {InventoryHUD,nativeBossHud} from '../src/hud.js';
+//PD102: the dimmed heart backdrop is pre-rendered on its own canvas.
+globalThis.document??={createElement:()=>({width:0,height:0,getContext:()=>({drawImage(){},fillRect(){}})})};
 
 const evidence=JSON.parse(fs.readFileSync(new URL('../evidence/native/boss-hud-emulated.json',import.meta.url)));
 const types={101:6,102:1,103:3,104:4};
@@ -25,7 +27,7 @@ test('actual HUD canvas submissions match original boss draw rectangles/counts a
   const boss={requiredHits:row.requiredHits,hits:row.hits,enemies:{actors:[{specialType:types[row.texture]??0}]}};
   const before=JSON.stringify(boss);
   hud.draw(player,row.tick,'boss.fixture',null,boss);
-  const actual=draws.filter(d=>d.image.includes('/misc/bosses/')).map(d=>({texture:Number(/\/(\d)\.tga/.exec(d.image)[1])+100,x:d.args[0],y:d.args[1],width:d.args[2],height:d.args[3]}));
+  const actual=draws.filter(d=>typeof d.image==='string'&&d.image.includes('/misc/bosses/')).map(d=>({texture:Number(/\/(\d)\.tga/.exec(d.image)[1])+100,x:d.args[0],y:d.args[1],width:d.args[2],height:d.args[3]}));
   const expected=row.native.draws.map(({texture,x,y,width,height})=>({texture,x,y,width,height}));
   assert.deepEqual(actual,expected,JSON.stringify(row));assert.equal(JSON.stringify(boss),before);
   if(types[row.texture])assert.match(canvas['aria-label'],new RegExp(`boss hits remaining ${Math.max(0,row.requiredHits-row.hits)}`));

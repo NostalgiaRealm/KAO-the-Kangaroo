@@ -1,3 +1,4 @@
+import {clonePlain} from './clone-plain.js';
 /** Evidence-based ordinary Kao controller.
  * Tick: 8 ms; animation state: every 4 ticks. See docs/original-behavior.md.
  * Native references: 00464b90 state graph, 00465740 input displacement,
@@ -180,7 +181,7 @@ export class NativePlayer {
       sourceAnimation:this.sourceAnimation,animation:this.animation,sourceFrame:this.sourceFrame,targetFrame:this.targetFrame,
       blendFrames:this.blendFrames,blendProgress:this.blendProgress,
     }:this.completedDraw;
-    this.completedDraw={...body,drawPhase:this.drawPhase,deathAngel:deathAngel&&structuredClone(deathAngel)};
+    this.completedDraw={...body,drawPhase:this.drawPhase,deathAngel:deathAngel&&clonePlain(deathAngel)};
     return this.completedDraw;
   }
   /**State7 with a nonzero restored tick renders once before another player

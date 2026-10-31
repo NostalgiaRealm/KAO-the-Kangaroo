@@ -1,5 +1,5 @@
 import {keyQuaternion,nativeSlerp,vertexGroupIndex} from './animation.js';
-import {nativeSupportMultiply,nativeSupportModelExchange} from './game/player-support.js';
+import {nativeSupportMultiply,nativeSupportModelExchange,nativeSupportPlacement} from './game/player-support.js';
 
 const f=Math.fround,mul=(a,b)=>f(a*b),lerp=(a,b,t)=>f(mul(f(b-a),t)+a);
 
@@ -37,7 +37,32 @@ export function nativeProxyWorldPoseValid(data,source,target,selection){
  }
  return true;
 }
+/** PD148: this function's result follows only from the arguments below, so a looping
+ * animation's poses are kept per placement and returned as exact copies. */
+const poseCache=new WeakMap(),MAX_CACHED_POSE_BYTES=32*1024*1024;let cachedPoseBytes=0;
+const placements=new WeakMap();
+/** The limit is per loaded scene; an unloaded scene's poses go with its placements. */
+export function resetNativeProxyPoseBudget(){cachedPoseBytes=0;}
+/** One frozen placement matrix per placement record, so collision and display share poses. */
+export function nativeProxyOwnerMatrix(placement){
+ let matrix=placements.get(placement);if(!matrix)placements.set(placement,matrix=Object.freeze(nativeSupportPlacement(placement)));
+ return matrix;
+}
+function cachedPoseSlot(source,target,selection,ownerMatrix){
+ const quarter=selection.weight*4;if(!Number.isInteger(quarter)||quarter<0||quarter>3||!Number.isInteger(selection.sourceFrame)||!Number.isInteger(selection.targetFrame)||!Object.isFrozen(ownerMatrix))return null;
+ let bySource=poseCache.get(ownerMatrix);if(!bySource)poseCache.set(ownerMatrix,bySource=new Map());
+ let byTarget=bySource.get(source);if(!byTarget)bySource.set(source,byTarget=new Map());
+ let poses=byTarget.get(target);if(!poses)byTarget.set(target,poses=new Map());
+ return {poses,key:(selection.sourceFrame*65536+selection.targetFrame)*4+quarter};
+}
 export function poseNativeProxyWorld(data,source,target,selection,ownerMatrix,output){
+ const slot=selection?cachedPoseSlot(source,target,selection,ownerMatrix):null,kept=slot?.poses.get(slot.key);
+ if(kept){output.set(kept);return output;}
+ const posed=computeNativeProxyWorldPose(data,source,target,selection,ownerMatrix,output);
+ if(posed&&slot&&cachedPoseBytes<MAX_CACHED_POSE_BYTES){const copy=Float32Array.from(output.length===posed.length?posed:posed.subarray(0,output.length));slot.poses.set(slot.key,copy);cachedPoseBytes+=copy.byteLength;}
+ return posed;
+}
+function computeNativeProxyWorldPose(data,source,target,selection,ownerMatrix,output){
  const keys=poseKeys(data,source,target,selection);if(!keys)return null;
  const {a,b,c,d,weight}=keys;
  const placement=nativeSupportMultiply(nativeSupportModelExchange,ownerMatrix);let cursor=0;

@@ -72,8 +72,15 @@ export class NativeDynamicLights {
   update(lights,{view,...visibility}={}) {
     lights=[...lights].filter(l=>Number.isFinite(l.radius)&&l.radius>0&&(!view||nativeLightSphereVisible(l.position,l.radius,view,visibility)));
     for(const record of this.records) {
-      const {mesh,base,color}=record;if(!mesh.visible)continue;
+      const {mesh,base,color}=record;if(!mesh.visible||mesh.userData.nativeCulled)continue;
       if(!lights.length&&!record.dirty)continue;
+      //PD133: no light reaches anything this proxy can pose; it adds nothing and reads nothing.
+      if(record.reach&&!record.dirty){
+       let reached=false;const {min,max}=record.reach;
+       for(let i=0;i<lights.length&&!reached;i++){const light=lights[i],p=point(light.position),r=light.radius;reached=min.x<p.x+r&&p.x-r<max.x&&min.y<p.y+r&&p.y-r<max.y&&min.z<p.z+r&&p.z-r<max.z;}
+       if(!reached)continue;
+      }
+      record.beforeRead?.();
       mesh.updateWorldMatrix(true,false);
       const positions=mesh.geometry.getAttribute('position');
       if(record.version!==positions.version||!record.matrix.equals(mesh.matrixWorld)) {

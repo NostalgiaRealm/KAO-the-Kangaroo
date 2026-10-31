@@ -98,11 +98,11 @@ export function poseModel(data, motion, frame, output) {
 }
 
 /** PD093: proxy display poses are computed once per presented frame, not every
- * tick. `poseFrames` bumps the geometry version at once (change detection is
- * unchanged); the vertices follow when read or when `flushPendingPoses` runs
- * before drawing. */
+ * tick. The vertices and the geometry version follow when read or when
+ * `flushPendingPoses` runs before drawing (PD113: not for a culled proxy or one
+ * drawn from its world positions, which do not read this geometry). */
 const pendingPoses = new Set();
-export function flushPendingPoses() { for (const animation of pendingPoses) animation.flushPose(); }
+export function flushPendingPoses() { for (const animation of pendingPoses) { const data = animation.mesh.userData; if (!data?.nativeCulled && !data?.nativeWorldOnly) animation.flushPose(); } }
 
 export class ModelAnimation {
   constructor(data, mesh) {
@@ -118,7 +118,7 @@ export class ModelAnimation {
     const pending = this.pendingPose; if (!pending) return;
     this.discardPose();
     poseBlendedModel(this.data, pending.motion, pending.sourceFrame, pending.motion, pending.targetFrame, pending.weight, this.storedVertices);
-    this.copyGeometry(pending.attribute);
+    this.copyGeometry(pending.attribute).needsUpdate = true;
   }
   discardPose() { if (this.pendingPose) { this.pendingPose = null; pendingPoses.delete(this); } }
   set(name, frame = 0) {
@@ -160,7 +160,7 @@ export class ModelAnimation {
     if(pair&&pair[0]===this.motion&&pair[1]===sourceFrame&&pair[2]===targetFrame&&pair[3]===weight)return;
     const attribute=this.mesh.geometry.getAttribute('position');
     this.pendingPose={motion:this.motion,sourceFrame,targetFrame,weight,attribute};pendingPoses.add(this);
-    attribute.needsUpdate=true;this.lastFrame=-1;this.lastPair=[this.motion,sourceFrame,targetFrame,weight];
+    this.lastFrame=-1;this.lastPair=[this.motion,sourceFrame,targetFrame,weight];
   }
   interpolated(frame) { this.apply(frame); }
 }

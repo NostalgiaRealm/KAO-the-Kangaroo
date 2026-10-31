@@ -1,9 +1,10 @@
 import {Float32BufferAttribute,Matrix4} from 'three';
 import {selectNativeProxyPose} from './proxy-animation.js';
-import {poseNativeProxyWorld} from './proxy-world-pose.js';
+import {poseNativeProxyWorld,nativeProxyOwnerMatrix} from './proxy-world-pose.js';
 import {nativeSupportPlacement} from './game/player-support.js';
 
 const ATTRIBUTE='kaoProxyWorldPosition',DEFINE='KAO_NATIVE_PROXY_WORLD';
+export const NATIVE_PROXY_WORLD_DEFINE=DEFINE;
 const registeredDraws=new WeakMap(),installedMaterials=new WeakMap(),identity=new Matrix4();
 
 function supportedDraw(object,geometry,material){
@@ -61,7 +62,7 @@ export class NativeProxyDisplay {
  #ownerMatrix;#sourceMatrix;#sourceFlags;#sourceOffset;#draws=new Map();#cache=null;#topology=null;#disposed=false;
  constructor(actor,placement,draw,{getState=()=>null}={}){
   this.actor=actor;this.mesh=actor.mesh;this.data=actor.data;this.draw=draw;this.getState=getState;
-  this.#ownerMatrix=nativeSupportPlacement(placement);this.#sourceFlags=placement.flags??0;this.#sourceOffset=placement.sourceOffset;
+  this.#ownerMatrix=nativeProxyOwnerMatrix(placement);this.#sourceFlags=placement.flags??0;this.#sourceOffset=placement.sourceOffset;
   this.mesh.updateWorldMatrix(true,false);this.#sourceMatrix=this.mesh.matrixWorld.clone();
   this.world=new Float32Array(this.data.mesh.sourcePositions.length);
   this.attribute=new Float32BufferAttribute(new Float32Array(this.data.mesh.sourceIndices.length*3),3);
@@ -99,19 +100,22 @@ export class NativeProxyDisplay {
    const target=actor.flags&0x100000?motion:data.motions[0],cache=this.#cache;
    if(selection){
     const changed=!cache||cache.motion!==motion||cache.target!==target||cache.geometry!==this.mesh.geometry||
-     ['sourceFrame','targetFrame','weight'].some(key=>cache[key]!==selection[key]);
+     cache.sourceFrame!==selection.sourceFrame||cache.targetFrame!==selection.targetFrame||cache.weight!==selection.weight;
     if(changed){
      let posed;
      try{posed=poseNativeProxyWorld(data,motion,target,selection,this.#ownerMatrix,this.world);}catch(error){if(!(error instanceof RangeError))throw error;}
      if(posed){
-      for(let i=0;i<data.mesh.sourceIndices.length;i++){
-       const source=data.mesh.sourceIndices[i]*3;this.attribute.setXYZ(i,this.world[source],this.world[source+1],this.world[source+2]);
-      }
+      const indices=data.mesh.sourceIndices,world=this.world,output=this.attribute.array;
+      for(let i=0,o=0;i<indices.length;i++,o+=3){const source=indices[i]*3;output[o]=world[source];output[o+1]=world[source+1];output[o+2]=world[source+2];}
       this.attribute.needsUpdate=true;this.#cache={motion,target,geometry:this.mesh.geometry,...selection};this.active=true;
      }else this.#cache=null;
     }else this.active=true;
    }
   }
+  return this.active;
+ }
+ /** PD151: needed only for this proxy's own view draws; batched views have none. */
+ register(){
   const current=new Map();
   // Synchronize after normal draw/pass preparation. A clone copying the
   // attribute or borrowing a material is absent from this exact draw registry.

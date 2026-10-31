@@ -11,8 +11,12 @@ const familyFor=kind=>['angel','glove','idle-prop','accessory'].includes(kind)?'
  * Scene owns any extra material needed by source calls that repeat a command. */
 export function prepareNativeWorldRendering(scene){
  for(const [mesh,draw]of scene.modelDraws){
-  const owner=mesh.userData.nativeWorldOwner;if(!owner)continue;
+  const owner=mesh.userData.nativeWorldOwner;if(!owner||mesh.userData.nativeCulled)continue;
   const alpha=owner.kind==='proxy'?(scene.objectStates?.get(owner.sourceOffset)?.alpha??255):byte(mesh.material.opacity);
+  //PD120: the world passes follow from these and the synchronized views.
+  const applied=draw.nativeWorldApplied,exploded=!!owner.exploded;
+  if(applied&&applied.revision===draw.revision&&applied.alpha===alpha&&applied.exploded===exploded&&applied.owner===owner)continue;
+  draw.nativeWorldApplied={revision:draw.revision,alpha,exploded,owner};
   const passes=nativeWorldModelPasses(owner.kind,alpha,{hasAlpha:draw.views.some(v=>v.group.alpha<255),activated:!!owner.exploded});
   for(const entry of draw.views){
    const calls=passes.map(pass=>({pass,state:nativeModelCommandState(entry.group,pass.actorAlpha,{passMask:pass.passMask})})).filter(c=>c.state.visible);
@@ -24,7 +28,7 @@ export function prepareNativeWorldRendering(scene){
      if(!repeats[i-1]){
       const material=scene.own(applyNativeColorModulation(entry.material.clone()));
       target=new THREE.Mesh(entry.geometry,material);target.frustumCulled=false;target.name=`${entry.mesh.name}:world-repeat-${i}`;
-      target.userData.nativeModelDrawView=true;target.userData.nativeModelCommand=entry.mesh.userData.nativeModelCommand;draw.object.add(target);repeats[i-1]=target;
+      target.userData.nativeModelDrawView=true;target.userData.nativeModelCommand=entry.mesh.userData.nativeModelCommand;draw.object.add(target);target.updateWorldMatrix(true,false);repeats[i-1]=target; //PD131: a frozen owner's walk no longer reaches it
      }else target=repeats[i-1];
      target.geometry=entry.geometry;target.material.copy(entry.material);target.layers.mask=entry.mesh.layers.mask;
     }
@@ -35,11 +39,15 @@ export function prepareNativeWorldRendering(scene){
    entry.worldRepeats=repeats;
   }
  }
- scene.scene.traverse(mesh=>{
+ //PD108: draw-view groups hold only views and their repeats, which have no owner.
+ const prepare=mesh=>{
   const owner=mesh.userData.nativeWorldOwner;if(!owner||scene.modelDraws.has(mesh))return;
   let state,family=owner.kind,command=0;
+  //PD118: the draw state follows from these alone; it is reapplied when one changes.
+  const alpha=owner.part?scene.objectStates?.get(owner.sourceOffset)?.alpha??255:255,exploded=!!owner.exploded,material=mesh.material,applied=mesh.userData.nativeWorldApplied;
+  if(applied&&applied.material===material&&applied.alpha===alpha&&applied.exploded===exploded&&applied.owner===owner&&!mesh.userData.objectMaterial)return;
+  mesh.userData.nativeWorldApplied={material,alpha,exploded,owner};
   if(owner.part){
-   const alpha=scene.objectStates?.get(owner.sourceOffset)?.alpha??255;
    state=nativeMapBlockState(owner.part,alpha,{exploded:!!owner.exploded});
    state.side=state.doubleSided?THREE.DoubleSide:THREE.FrontSide;command=owner.part.displayOrder;
    mesh.material.opacity=1;
@@ -52,5 +60,17 @@ export function prepareNativeWorldRendering(scene){
   }else return;
   applyNativeWorldDrawState(mesh.material,state);
   setNativeWorldRenderOrder(mesh,{pass:state.pass,family,index:owner.sourceIndex,subdraw:owner.subdraw??0,command});
- });
+ };
+ //PD152: a flat list of the owners, refreshed when the top level changes and periodically.
+ const cache=scene.worldOwnerList??={list:[],children:-1,age:0},root=scene.scene;
+ if(cache.children!==root.children.length||++cache.age>=64){
+  cache.children=root.children.length;cache.age=0;cache.list.length=0;
+  const visit=mesh=>{
+   if(mesh.userData.nativeWorldOwner&&!scene.modelDraws.has(mesh))cache.list.push(mesh);
+   const children=mesh.children;
+   for(let i=0;i<children.length;i++)if(!children[i].userData.nativeModelDrawViews)visit(children[i]);
+  };
+  visit(root);
+ }
+ for(let i=0;i<cache.list.length;i++)prepare(cache.list[i]);
 }

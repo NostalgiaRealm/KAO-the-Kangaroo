@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import {nativeHudHealthStep,nativeHudHeartDraw,NativeHudHealth} from '../src/game/hud-health.js';
 import {SimulationClock} from '../src/platform/clock.js';
 import {InventoryHUD} from '../src/hud.js';
+//PD102: the dimmed heart backdrop is pre-rendered on its own canvas.
+globalThis.document??={createElement:()=>({width:0,height:0,getContext:()=>({drawImage(){},fillRect(){}})})};
 const fixture=JSON.parse(fs.readFileSync(new URL('../evidence/native/hud-health-emulated.json',import.meta.url)));
 
 test('health state and integer sprite/UV crop match440 original454010 calls including damage, healing and clock rewind',()=>{
@@ -41,9 +43,9 @@ test('entry sampling shows a healed replacement on its first zero-step frame and
  for(const key of ['mul',...'0123456789'])hud.glyphs[key]={url:`glyph-${key}`,left:0,advance:20};
  const heart={naturalWidth:64,naturalHeight:64};hud.images.set('images/misc/heart.bmp.keyed.png',heart);
  const first={health:20,lives:2,coins:0,gloves:0,checkpoints:0};hud.update(first,0);hud.draw(first,0,'level.01');
- assert.deepEqual(draws.filter(d=>d[0]===heart).map(d=>d.slice(5)),[[],[582,46,48,9]]);
+ assert.deepEqual(draws.filter(d=>d[0]===heart).map(d=>d.slice(5)),[[582,46,48,9]]);assert.equal(draws.filter(d=>d[0]===hud.heartBackdrop).length,1);
  const replacement={...first,health:100};hud.enter(replacement,0);hud.draw(replacement,0,'level.02');
- assert.deepEqual(draws.filter(d=>d[0]===heart),[[heart,582,8,48,48],[heart,0,0,64,64,582,8,48,48]]);
+ assert.deepEqual(draws.filter(d=>d[0]===hud.heartBackdrop||d[0]===heart),[[hud.heartBackdrop,582,8,48,48],[heart,0,0,64,64,582,8,48,48]]);
  replacement.health=20;hud.update(replacement,3);hud.update(replacement,103);hud.draw(replacement,103,'level.02');
  const fill=draws.find(d=>d[0]===heart&&d.length===9);assert.equal(fill[2],3.200000762939453);assert.equal(fill[4],60.79999923706055);
  assert.deepEqual(fill.slice(5),[582,10,48,45]);const state={...hud.health.state};

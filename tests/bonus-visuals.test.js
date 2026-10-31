@@ -24,7 +24,7 @@ test('ordinary pickup instances share the original stepped pose and own their in
  visual.updateNativeTicks(4);const frame1=a.geometry.getAttribute('position').array.slice();
  for(const tick of[5,6,7]){visual.updateNativeTicks(tick);assert.deepEqual(a.geometry.getAttribute('position').array,frame1);}
  visual.updateNativeTicks(8);assert.notDeepEqual(a.geometry.getAttribute('position').array,frame1);
- b.rotation.y=Math.PI/2;for(const light of lights)light.update(scene.camera);
+ b.matrixAutoUpdate=true;b.rotation.y=Math.PI/2;for(const light of lights)light.update(scene.camera); // PD125: placed pickups keep their matrix; this test turns one.
  assert.notDeepEqual(a.geometry.getAttribute('color').array,b.geometry.getAttribute('color').array);
  for(const draw of draws)draw.dispose();for(const light of lights)light.dispose();for(const resource of resources)resource.dispose();
 });

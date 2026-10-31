@@ -42,7 +42,9 @@ export async function createNativeCharacterShadows(scene,{signal,floorAt}={}){
    const cache=new Map();
    for(const command of commands){const key=`${command.alpha}:${command.doubleSided}`;let index=cache.get(key);
     if(index===undefined){index=materials.length;cache.set(key,index);materials.push(material({texture:type===1?texture:null,side:command.doubleSided?THREE.DoubleSide:THREE.FrontSide,stencil:model}));}
-    command.material=index;geometry.addGroup(command.first,command.count,index);
+    command.material=index;
+    //PD139: consecutive commands with one material are one draw of the same triangles in the same order.
+    const last=geometry.groups.at(-1);if(last&&last.materialIndex===index&&last.start+last.count===command.first)last.count+=command.count;else geometry.addGroup(command.first,command.count,index);
    }
    const mesh=new THREE.Mesh(geometry,materials);mesh.visible=false;mesh.frustumCulled=false;mesh.layers.set(NATIVE_RENDER_LAYERS.shadows);mesh.renderOrder=100+entries.size;object.add(mesh);
    const entry={object:source,type,size,getState,mesh,commands,materials};entries.set(id,entry);return entry;

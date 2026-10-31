@@ -43,6 +43,12 @@ import { NativeVehicleHovercraftParticles } from './game/vehicle-hovercraft-part
 import { createVehicleParticleState,resetVehicleParticleStateForLevel } from './game/vehicle-particle-state.js';
 import { NativeParticleVisibility,nativeParticleGroupBounds } from './particle-visibility.js';
 
+function poseActorAt(scene,actor,tick){
+  if((actor.flags&0x2000)&&scene.vehicles)return;
+  const pose=selectNativeProxyPose({frame:actor.frame,frameCount:actor.animation.motion?.frameCount,reverse:actor.reverse,playing:actor.playing,flags:actor.flags,tick});
+  if(pose)actor.animation.poseFrames(pose.sourceFrame,pose.targetFrame,pose.weight);
+}
+const composePosition=new THREE.Vector3(),composeRotation=new THREE.Quaternion(),UNIT_SCALE=new THREE.Vector3(1,1,1);
 /** Handlers whose native implementation has been recovered. Other handlers
  * remain visible in events.unsupported instead of masquerading as success. */
 export class SceneEvents {
@@ -384,21 +390,20 @@ export class SceneEvents {
       this.particles.restoreNative(snapshot.particles,{clearGroups:()=>{}});
     }
   }
+  poseActor(actor,tick=this.poseTick){poseActorAt(this.scene,actor,tick);}
   render(tick) {
     this.poseTick=tick; // Current source quarter, independent of script updates.
     for (const object of this.moving.values()) {
       const pose = object.motion.sample(tick);
       object.previousMatrix.copy(object.matrix);
-      object.matrix.compose(new THREE.Vector3(...pose.position), new THREE.Quaternion(...pose.quaternion), new THREE.Vector3(1, 1, 1));
+      composePosition.fromArray(pose.position); composeRotation.fromArray(pose.quaternion); object.matrix.compose(composePosition, composeRotation, UNIT_SCALE); //PD123
       for (const mesh of object.meshes) {
         mesh.visible = object.visible && Boolean(object.flags & this.scene.difficulty);
         mesh.position.fromArray(pose.position); mesh.quaternion.fromArray(pose.quaternion);
       }
     }
-    for (const actor of this.actors.values()) if(!(actor.flags&0x2000)||!this.scene.vehicles){
-      const pose=selectNativeProxyPose({frame:actor.frame,frameCount:actor.animation.motion?.frameCount,reverse:actor.reverse,playing:actor.playing,flags:actor.flags,tick});
-      if(pose)actor.animation.poseFrames(pose.sourceFrame,pose.targetFrame,pose.weight);
-    }
-    this.scene.objectStates?.apply();
+    //PD129: a proxy's display pose is selected when it is read or presented (`poseActor`),
+    //from the same frame, flags and tick; between presentations each tick would overwrite it.
+    if(!this.scene.deferProxyPoses)for (const actor of this.actors.values()) poseActorAt(this.scene,actor,tick);
   }
 }

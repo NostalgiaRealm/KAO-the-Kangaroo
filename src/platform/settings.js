@@ -6,7 +6,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   brightness:0.2, deadzone: 0.2, bindings: {},
 });
 export const RESOLUTIONS = Object.freeze({
-  auto: 'Auto / native', '640x480': '640 × 480', '1280x720': '1280 × 720',
+  auto: 'Auto / native', full: 'Full screen resolution', '640x480': '640 × 480', '1280x720': '1280 × 720',
   '1920x1080': '1920 × 1080', '2560x1440': '2560 × 1440', '3840x2160': '3840 × 2160',
 });
 const clamp = (n, lo, hi, fallback) => typeof n === 'number' && Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
@@ -28,15 +28,18 @@ export function normalizeSettings(raw = {}) {
   return s;
 }
 
-/** Auto pixel budget on touch devices (PD090): 1280×720. */
-export const TOUCH_AUTO_PIXELS = 1280 * 720;
+/** Auto pixel budget on touch devices (PD134; PD101 960×540, PD090 1280×720): 854×480. */
+export const TOUCH_AUTO_PIXELS = 854 * 480;
 /** The selected preset is the exact base pixel size. CSS fits without stretching.
  * DPR is applied only in Auto mode; renderer pixel ratio must remain one.
  * `autoPixels` limits Auto's effective pixel ratio (never below 1). */
 export function renderDimensions(settings, cssWidth, cssHeight, dpr = 1, maxSize = 16384, maxPixels = 33554432, { autoPixels = Infinity } = {}) {
   const s = normalizeSettings(settings);
   let width, height, budgeted = false;
-  if (s.resolution === 'auto') {
+  const fitted = s.resolution === 'auto' || s.resolution === 'full';
+  if (fitted) {
+    //PD101: 'full' is Auto without the touch-device budget.
+    if (s.resolution === 'full') autoPixels = Infinity;
     const limit = Math.max(1, Math.sqrt(autoPixels / Math.max(1, cssWidth * cssHeight)));
     if (dpr > limit) { dpr = limit; budgeted = true; }
     width = Math.max(1, Math.round(cssWidth * dpr));
@@ -51,7 +54,7 @@ export function renderDimensions(settings, cssWidth, cssHeight, dpr = 1, maxSize
   height = Math.max(1, Math.floor(height * reduction));
   //Auto fills the stage: keep its exact aspect so pixel rounding at fractional
   //ratios cannot letterbox by a CSS pixel.
-  const aspect = s.resolution === 'auto' && cssWidth > 0 && cssHeight > 0 ? cssWidth / cssHeight : width / height;
+  const aspect = fitted && cssWidth > 0 && cssHeight > 0 ? cssWidth / cssHeight : width / height;
   return { base, requested, width, height, aspect, fallback: reduction < 1, budgeted };
 }
 

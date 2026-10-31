@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import {configureNativeTexture} from './native-texture.js';
 import { assetURL, loadJSON, loadText, parseProperties } from './assets.js';
 import { ModelAnimation, flushPendingPoses } from './animation.js';
+import { RenderCull } from './render-cull.js';
+import { selectNativeProxyPose } from './proxy-animation.js';
+import { poseNativeProxyWorld, resetNativeProxyPoseBudget } from './proxy-world-pose.js';
+import { NativeProxyBatches } from './proxy-batches.js';
 import { applyNativeProjection,nativeProjection } from './projection.js';
 import { prepareTextureAnimations } from './texture-animation.js';
 import { prepareProceduralTextures,NativeProceduralTextureCollection } from './procedural-texture.js';
@@ -35,8 +39,8 @@ import {NativeCharacterDistanceFade} from './game/character-distance-fade.js';
 import {createNativeSeaVisuals} from './sea-visuals.js';
 import {createNativeCharacterShadows} from './character-shadow-visuals.js';
 import {renderNativeScenePasses,nativeBackgroundSplitFraction} from './render-passes.js';
-import {prepareNativeFogMaterials} from './native-fog.js';
-import {prepareNativeAdditiveMaterials} from './native-additive.js';
+import {prepareNativeFogMaterial} from './native-fog.js';
+import {prepareNativeAdditiveMaterial} from './native-additive.js';
 import {createNativeModelDrawViews,cloneNativeModelDrawViews} from './model-draw.js';
 import {prepareNativeWorldRendering} from './world-rendering.js';
 import {createAuthoredBillboardVisuals} from './authored-billboards.js';
@@ -72,7 +76,51 @@ function geometry(source) {
   g.setIndex(source.indices); g.computeBoundingSphere(); return g;
 }
 const EMPTY_MESHES = Object.freeze([]);
+/** PD125/PD131: an object that never moves keeps its world matrices. Its subtree is
+ * computed once and then leaves three's per-frame walk; later children (repeated
+ * draws) compute their own. */
+export function freezeMatrices(object) {
+  object.updateMatrix(); object.matrixAutoUpdate = false; object.updateMatrixWorld(true);
+  object.updateMatrixWorld = FROZEN_MATRIX_WORLD;
+}
+const FROZEN_MATRIX_WORLD = () => {};
+/** PD149: a visual with no entries and a manager with no groups has nothing to do. */
+function updateParticleVisual(visual, manager) { if (visual && !(visual.entries?.size === 0 && manager?.groups?.size === 0)) visual.update(manager); }
+/** One proxy's collision state from the inputs captured at this tick's usual points. */
+function syncProxyEntry(entry, world, scene = entry.scene) {
+  if (!entry.stale) return;
+  entry.stale = false;
+  const { actor, collider } = entry;
+  if (entry.refreshPending) { entry.refreshPending = false; collider.refreshQueryBounds(entry.refreshState); }
+  if (!entry.poseState) return;
+  //PD096: only proxy actor matrices are read in-tick; other readers refresh their own.
+  //PD111: a mesh whose placement is unchanged keeps its world matrix (only vehicles move).
+  const mesh = actor.mesh, placed = entry.placed, { position: at, quaternion: turn, scale } = mesh;
+  if (!placed || placed[0] !== at.x || placed[1] !== at.y || placed[2] !== at.z || placed[3] !== turn.x || placed[4] !== turn.y || placed[5] !== turn.z || placed[6] !== turn.w || placed[7] !== scale.x || placed[8] !== scale.y || placed[9] !== scale.z) {
+    if (!mesh.matrixAutoUpdate) mesh.updateMatrix();
+    mesh.updateWorldMatrix(true, false);
+    for (const child of mesh.children) child.updateWorldMatrix(false, true);
+    entry.placed = [at.x, at.y, at.z, turn.x, turn.y, turn.z, turn.w, scale.x, scale.y, scale.z];
+    entry.moved = true;
+  }
+  const poseChanged = collider.setSupportPose(entry.poseState, mesh.matrixWorld);
+  const version = mesh.geometry.getAttribute('position').version;
+  const changed = poseChanged || version !== entry.version || (entry.moved && !entry.matrix.equals(mesh.matrixWorld));
+  entry.moved = false;
+  if (changed) {
+    //PD092/PD093: deferred canonical pose; display vertices are read only off that path.
+    collider.update(actor.animation.motion ? () => { scene?.events?.poseActor?.(actor); return actor.animation.vertices; } : actor.data.mesh.sourcePositions, mesh.matrixWorld, { defer: true });
+    entry.version = version; entry.matrix.copy(mesh.matrixWorld);
+  }
+  if (changed || entry.queryBoundsVersion !== collider.queryBounds.version || !world.dynamicParts.has(collider.part.sourceOffset) || entry.world !== world) {
+    const bucket = world.updateDynamicPart(collider.part); entry.queryBoundsVersion = collider.queryBounds.version;
+    if (entry.lazy && (entry.bucket !== bucket || entry.world !== world)) { entry.bucket = bucket; bucket.maxBox = entry.maxBox; bucket.sync = () => syncProxyEntry(entry, world); world.bucketIndexFor = -1; }
+    entry.world = world;
+  }
+}
+
 export class OriginalScene {
+  batchPickups = true; //PD132
   constructor(renderer, manifest,{gloveSmokeState,enemyHistory,attachSounds,proceduralCollection}={}) {
     this.renderer = renderer; this.manifest = manifest;this.gloveSmokeState=gloveSmokeState;this.enemyHistory=enemyHistory;this.attachSounds=attachSounds;
     this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(60, 4 / 3, 2, 40000);
@@ -224,7 +272,7 @@ export class OriginalScene {
       if (moving && descriptor.local) return new THREE.Vector3(...descriptor.center).applyMatrix4(moving.matrix).toArray();
       if (descriptor.center && !descriptor.local) return descriptor.center;
       const mesh = this.named.get(name.slice(2))?.[0];
-      if (mesh) return new THREE.Box3().setFromObject(mesh, true).getCenter(new THREE.Vector3()).toArray();
+      if (mesh) { const actor = this.proxyActors.get(name.slice(2)); if (actor) { this.events?.poseActor?.(actor); actor.animation.flushPose(); } return new THREE.Box3().setFromObject(mesh, true).getCenter(new THREE.Vector3()).toArray(); }
     } });
     this.objectStates = new NativeObjectStates(data, { difficulty,
       getMeshes: state => this.stateMeshes(state),
@@ -242,6 +290,10 @@ export class OriginalScene {
     });
     this.explosionParticles = await createExplosionParticleVisuals(this,{signal});
     this.collisionWorld=new TriangleWorld(data.collisions,256,{objectStates:this.objectStates});
+    this.prepareProxyColliders();
+    //PD125: only movers, enemies and vehicles change their placement after load.
+    this.scene.updateMatrix();this.scene.matrixAutoUpdate=false;
+    for(const child of this.scene.children)if(child.userData.nativeWorldOwner?.kind==='static'&&child.userData.motionId===undefined)freezeMatrices(child);
     this.reflections=createSceneReflections(this);
     this.events = new SceneEvents(this,{deferStart:true});
     this.pickupPopupVisuals = await createPickupPopupVisuals(this,this.events.pickupPopups,{signal});
@@ -338,8 +390,9 @@ export class OriginalScene {
   objectBounds(state) {
     if (state.kind === 'pushable') return this.pushables?.records.get(state.id)?.bounds || state.bounds;
     if (state.kind === 'proxy') {
-      const mesh = this.proxyActors.get(state.name.toLowerCase())?.mesh;
+      const actor = this.proxyActors.get(state.name.toLowerCase()), mesh = actor?.mesh;
       if (!mesh) return null;
+      this.events?.poseActor?.(actor); actor.animation.flushPose(); //PD107/PD129: an out-of-view proxy may still hold a deferred pose.
       const box = new THREE.Box3().setFromObject(mesh, true);
       return { min: box.min.toArray(), max: box.max.toArray() };
     }
@@ -351,10 +404,43 @@ export class OriginalScene {
   }
   /** Called after script/model poses, before simulation collision queries. */
   refreshProxyQueryBounds(tick){
-    for(const {actor,collider} of this.proxyColliders.values())collider.refreshQueryBounds({motion:actor.animation.motion,frame:actor.frame,playing:actor.playing,reverse:actor.reverse,tick,flags:actor.flags});
+    for(const entry of this.proxyColliders.values()){
+      const {actor}=entry,state=entry.refreshState??={};
+      state.motion=actor.animation.motion;state.frame=actor.frame;state.playing=actor.playing;state.reverse=actor.reverse;state.tick=tick;state.flags=actor.flags;
+      if(entry.lazy){entry.refreshPending=true;entry.stale=true;}else entry.collider.refreshQueryBounds(state);
+    }
   }
-  captureProxyQueryBounds(){return [...this.proxyColliders].map(([id,{collider}])=>[id,collider.queryBounds.capture()]);}
+  /** PD116: an ordinary proxy's box over all its frames holds every owner box it can
+   * have. From here on a query outside that box needs nothing from this proxy, so
+   * its per-tick inputs are kept and applied when a query overlaps it. */
+  prepareProxyColliders(){
+    this.deferProxyPoses=true;resetNativeProxyPoseBudget();
+    for(const entry of this.proxyColliders.values()){
+      const {actor,collider}=entry;if(actor.flags&0x2000||!actor.data.motions?.length)continue;
+      const box=new THREE.Box3();let complete=true;
+      for(const motion of actor.data.motions)for(let frame=0;frame<motion.frameCount&&complete;frame++){
+        const bounds=collider.queryBounds.frameBounds(motion,frame)?.rounded;
+        if(!bounds){complete=false;break;}
+        box.expandByPoint(new THREE.Vector3(...bounds.min));box.expandByPoint(new THREE.Vector3(...bounds.max));
+      }
+      if(!complete)continue;
+      entry.lazy=true;entry.maxBox=box;freezeMatrices(actor.mesh);
+      //PD155: the poses play will ask for, computed once now.
+      const scratch=new Float32Array(actor.data.mesh.sourcePositions.length);
+      for(const motion of actor.data.motions)for(let frame=0;frame<motion.frameCount;frame++)for(let quarter=1;quarter<4;quarter++){
+        const selection=selectNativeProxyPose({frame,frameCount:motion.frameCount,playing:true,flags:actor.flags,tick:quarter});
+        if(selection)try{poseNativeProxyWorld(actor.data,motion,actor.flags&0x100000?motion:actor.data.motions[0],selection,collider.ownerMatrix,scratch);}catch(error){if(!(error instanceof RangeError))throw error;}
+      }
+      //PD113/PD133: a light that reaches this proxy reads its local vertices, so they are posed first.
+      const light=this.dynamicLights.records.find(record=>record.mesh===actor.mesh);
+      if(light){const center=box.getCenter(new THREE.Vector3());light.reach=box.clone().expandByVector(box.getSize(new THREE.Vector3()).multiplyScalar(.25).addScalar(32));
+       light.beforeRead=()=>{this.events?.poseActor?.(actor);actor.animation.flushPose();};}
+    }
+  }
+  syncProxyColliders(){for(const entry of this.proxyColliders.values())syncProxyEntry(entry,this.collisionWorld);}
+  captureProxyQueryBounds(){this.syncProxyColliders();return [...this.proxyColliders].map(([id,{collider}])=>[id,collider.queryBounds.capture()]);}
   restoreProxyQueryBounds(snapshot,{reset=false}={}){
+    this.syncProxyColliders();
     if(reset)for(const {collider} of this.proxyColliders.values())collider.restoreQueryBounds(null,{reset:true});
     else for(const [id,state] of snapshot||[])this.proxyColliders.get(id)?.collider.restoreQueryBounds(state);
   }
@@ -376,24 +462,16 @@ export class OriginalScene {
       record.previousMatrix.copy(record.matrix);
     }
     world.setMotionTransforms(records, this.difficulty, this.events?.poseTick);
-    //PD096: only proxy actor matrices are read in-tick; other readers refresh their own.
-    for (const { actor } of this.proxyColliders.values()) actor.mesh.updateWorldMatrix(true, false);
     for (const entry of this.proxyColliders.values()) {
-      const { actor, collider } = entry;
-      const poseChanged=collider.setSupportPose({motion:actor.animation.motion,frame:actor.frame,playing:actor.playing,reverse:actor.reverse,tick:this.events?.poseTick??0,flags:actor.flags},actor.mesh.matrixWorld);
-      const version = actor.mesh.geometry.getAttribute('position').version;
-      const changed = poseChanged || version !== entry.version || !entry.matrix.equals(actor.mesh.matrixWorld);
-      if (changed) {
-        //PD092/PD093: deferred canonical pose; display vertices are read only off that path.
-        collider.update(actor.animation.motion ? () => actor.animation.vertices : actor.data.mesh.sourcePositions, actor.mesh.matrixWorld, { defer: true });
-        entry.version = version; entry.matrix.copy(actor.mesh.matrixWorld);
-      }
-      if (changed || entry.queryBoundsVersion!==collider.queryBounds.version || !world.dynamicParts.has(collider.part.sourceOffset)) {
-        world.updateDynamicPart(collider.part);entry.queryBoundsVersion=collider.queryBounds.version;
-      }
+      const { actor } = entry, state = entry.poseState ??= {};
+      state.motion = actor.animation.motion; state.frame = actor.frame; state.playing = actor.playing; state.reverse = actor.reverse; state.tick = this.events?.poseTick ?? 0; state.flags = actor.flags;
+      entry.stale = true; entry.scene = this;
+      if (!entry.lazy || !entry.bucket || entry.world !== world) syncProxyEntry(entry, world);
     }
     return world;
   }
+  syncProxyCollider(entry, world = this.collisionWorld) { syncProxyEntry(entry, world); }
+  freezeMatrices(object) { freezeMatrices(object); }
   stepCharacterFade(view) {
     for(const actor of this.enemies?.actors||[])this.characterDistanceFade.step(`enemy:${actor.index}`,actor.position,view);
     this.bossVisuals?.stepCharacterFade(view);
@@ -408,9 +486,11 @@ export class OriginalScene {
       object.mesh.material.opacity = alpha / 255;
       if(object.nativeLight){const color=actor.color??0xffffffff;object.nativeLight.baseColor.splice(0,3,(color>>>16)&255,(color>>>8)&255,color&255);}
       const transparent = alpha < 255;
-      if (object.mesh.material.transparent !== transparent) { object.mesh.material.transparent = transparent; object.mesh.material.needsUpdate = true; }
+      //PD126: scene.render keeps a world owner's material transparent at draw time.
+      if (!object.mesh.userData.nativeWorldOwner && object.mesh.material.transparent !== transparent) { object.mesh.material.transparent = transparent; object.mesh.material.needsUpdate = true; }
       const v = actor.visualState;
-      if (v?.source && v?.target) object.animation.blend(v.source, v.sourceFrame, v.target, v.targetFrame, v.blend);
+      //PD115: a hidden enemy's pose has no reader.
+      if (object.mesh.visible && v?.source && v?.target) object.animation.blend(v.source, v.sourceFrame, v.target, v.targetFrame, v.blend);
     }
   }
   applyCamera(frame) {
@@ -441,13 +521,39 @@ export class OriginalScene {
     const samples = new Set([...models.flatMap(m => m.soundEvents || []).map(c => c.sample), ...[...this.sounds.objects.values()].map(s => s.sample), ...[...this.sounds.active.values()].map(s => s.sample)]);
     return [...samples].map(sample => this.sounds.assets.get(sample.toLowerCase())?.url).filter(Boolean);
   }
+  /** PD131: scene children that can hold a sea, particle or shadow draw. A world
+   * owner and its draw views are all on the world layer. */
+  laterPassRoots(){
+    const roots=this.laterRoots??=[];roots.length=0;
+    for(const child of this.scene.children)if(!(child.userData.nativeWorldOwner&&child.layers.mask===1&&!child.userData.nativeParticleOrder))roots.push(child);
+    return roots;
+  }
+  /** PD107: objects whose conservative bounds are outside the view skip every
+   * per-frame step below and are not drawn. Their state is rebuilt on the first
+   * frame they are back in view, so nothing they would have drawn is lost. */
+  cullDraws() {
+    const cull=this.renderCull??=new RenderCull();this.camera.updateWorldMatrix(true,false);cull.begin(this.camera);
+    for(const {actor,collider,maxBox} of this.proxyColliders.values()){
+      const mesh=actor.mesh,draw=this.modelDraws.get(mesh);if(!draw)continue;
+      const culled=!!maxBox&&collider.usesCanonicalPose&&draw.emptyControl&&!mesh.userData.nativeWorldOwner?.exploded&&!(actor.flags&0x2000)&&!cull.boxVisible(maxBox);
+      mesh.userData.nativeCulled=culled;draw.object.visible=!culled;
+    }
+    for(const mesh of this.bonusVisuals?.objects??[]){
+      const sphere=mesh?.userData.nativeCullSphere;if(!sphere)continue;
+      const draw=this.modelDraws.get(mesh),culled=!!draw&&draw.emptyControl&&!mesh.userData.nativeWorldOwner?.exploded&&!cull.sphereVisible(sphere,mesh);
+      mesh.userData.nativeCulled=culled;if(draw)draw.object.visible=!culled;
+    }
+  }
   render() {
-    flushPendingPoses(); //PD093: display poses deferred from this frame's ticks.
+    this.objectStates?.apply(); //PD112: once per presented frame; its writes are read below.
+    this.cullDraws();
+    //PD129: display poses for this frame's proxies in view.
+    if(this.deferProxyPoses)for(const actor of this.events.actors.values())if(!actor.mesh.userData.nativeCulled)this.events.poseActor(actor);
     this.proceduralCollection.beforeRender(); //494cc0 precedes all owner activation.
     this.sky?.updateFog(this.scene.fog);
     this.events.particleScheduler.syncRenderSlots();
     this.bossVisuals?.updateProjectiles(this.projectiles?.items.values()||[]);
-    for (const { mesh, light } of this.lighting) if (mesh.visible) light.update(this.camera);
+    for (const { mesh, light } of this.lighting) if (mesh.visible&&!mesh.userData.nativeCulled) light.update(this.camera);
     this.camera.updateWorldMatrix(true,false);
     this.dynamicLights.update(this.events.particleScheduler.lights,{
       view:nativeParticleViewFromPreparedMatrix(this.camera.matrixWorldInverse),coordinateZ:-1,farClip:this.camera.far,
@@ -456,43 +562,45 @@ export class OriginalScene {
     this.explosionParticles?.update();
     const electricity=this.events.electricity;
     this.electricityVisuals?.update(electricity.beams.values(),electricity.visualJitterY,electricity.visualJitterWidth);
-    this.electricHurtVisuals?.update(this.events?.electricHurt);
-    this.enemyParticleVisuals?.update(this.events?.enemyParticles);
-    this.waterEntryVisuals?.update(this.events?.waterEntry);
-    this.anvilParticleVisuals?.update(this.events?.anvilParticles);
-    this.gloveSmokeVisuals?.update(this.events?.gloveSmoke);
-    this.sparkParticleVisuals?.update(this.events?.sparkParticles);
-    this.stunParticleVisuals?.update(this.events?.stunParticles);
-    this.bossParticleVisuals?.update(this.events?.bossParticles);
-    this.shieldParticleVisuals?.update(this.events?.shieldParticles);
-    this.pickupParticleVisuals?.update(this.events?.pickupParticles);
+    updateParticleVisual(this.electricHurtVisuals,this.events?.electricHurt);
+    updateParticleVisual(this.enemyParticleVisuals,this.events?.enemyParticles);
+    updateParticleVisual(this.waterEntryVisuals,this.events?.waterEntry);
+    updateParticleVisual(this.anvilParticleVisuals,this.events?.anvilParticles);
+    updateParticleVisual(this.gloveSmokeVisuals,this.events?.gloveSmoke);
+    updateParticleVisual(this.sparkParticleVisuals,this.events?.sparkParticles);
+    updateParticleVisual(this.stunParticleVisuals,this.events?.stunParticles);
+    updateParticleVisual(this.bossParticleVisuals,this.events?.bossParticles);
+    updateParticleVisual(this.shieldParticleVisuals,this.events?.shieldParticles);
+    updateParticleVisual(this.pickupParticleVisuals,this.events?.pickupParticles);
     this.laserVisuals?.update(this.events?.lasers.beams.values()||[]);
-    this.flameVisuals?.update(this.events?.flames);
-    this.weatherVisuals?.update(this.events?.weather);
-    this.quakeVisuals?.update(this.events?.quake);
-    this.ballisticVisuals?.update(this.events?.ballistics);
-    this.teleportVisuals?.update(this.events?.teleport);
-    this.ringVisuals?.update(this.events?.ring);
-    this.impactSmokeVisuals?.update(this.events?.impactSmoke);
-    this.ambientVisuals?.update(this.events?.ambient);
-    this.teleportBVisuals?.update(this.events?.teleportB);
-    this.denisSmokeVisuals?.update(this.events?.denisSmoke);
-    this.playerParticleVisuals?.update(this.events?.playerParticles);
-    this.snowboardParticleVisuals?.update(this.events?.snowboardParticles);
-    this.vehicleWaterParticleVisuals?.update(this.events?.vehicleWaterParticles);
-    this.vehicleSnowboardParticleVisuals?.update(this.events?.vehicleSnowboardParticles);
-    this.vehicleHovercraftParticleVisuals?.update(this.events?.vehicleHovercraftParticles);
+    updateParticleVisual(this.flameVisuals,this.events?.flames);
+    updateParticleVisual(this.weatherVisuals,this.events?.weather);
+    updateParticleVisual(this.quakeVisuals,this.events?.quake);
+    updateParticleVisual(this.ballisticVisuals,this.events?.ballistics);
+    updateParticleVisual(this.teleportVisuals,this.events?.teleport);
+    updateParticleVisual(this.ringVisuals,this.events?.ring);
+    updateParticleVisual(this.impactSmokeVisuals,this.events?.impactSmoke);
+    updateParticleVisual(this.ambientVisuals,this.events?.ambient);
+    updateParticleVisual(this.teleportBVisuals,this.events?.teleportB);
+    updateParticleVisual(this.denisSmokeVisuals,this.events?.denisSmoke);
+    updateParticleVisual(this.playerParticleVisuals,this.events?.playerParticles);
+    updateParticleVisual(this.snowboardParticleVisuals,this.events?.snowboardParticles);
+    updateParticleVisual(this.vehicleWaterParticleVisuals,this.events?.vehicleWaterParticles);
+    updateParticleVisual(this.vehicleSnowboardParticleVisuals,this.events?.vehicleSnowboardParticles);
+    updateParticleVisual(this.vehicleHovercraftParticleVisuals,this.events?.vehicleHovercraftParticles);
     this.characterShadows?.update();
     this.authoredBillboards?.update();
     this.pickupPopupVisuals?.update();
     this.environmentUVs.update();
     this.objectExplosions.beforeRender(this.objectStates?.tick||0);
     for(const [mesh,draw]of this.modelDraws){
+      if(mesh.userData.nativeCulled)continue;
       if(mesh.userData.nativeWorldOwner||mesh.userData.nativeParticleOrder)mesh.material.transparent=true;
       draw.update();
     }
     prepareNativeWorldRendering(this);
-    for(const display of this.proxyDisplays.values())display.prepare(this.events.poseTick??0);
+    for(const display of this.proxyDisplays.values())if(!display.mesh.userData.nativeCulled){display.prepare(this.events.poseTick??0);display.mesh.userData.nativeWorldOnly=display.active;}
+    flushPendingPoses(); //PD093: display poses deferred from this frame's ticks.
     const proceduralView=nativeParticleViewFromPreparedMatrix(this.camera.matrixWorldInverse),proceduralVisibility={
       farClip:this.camera.far,planes:adaptedParticlePlanes(nativeParticlePlanes(nativeProjection(this.referenceFov).angle),this.camera.aspect),
     };
@@ -501,10 +609,21 @@ export class OriginalScene {
     this.shieldParticleVisuals?.activateProcedural(this.events.shieldParticles,proceduralView,proceduralVisibility);
     this.pickupPopupVisuals?.prepareRender();
     this.reflections?.update();
-    prepareNativeFogMaterials(this.scene);
-    prepareNativeAdditiveMaterials(this.scene);
+    //PD106: a control mesh with a suppressed range would only add an empty draw.
+    const emptied=this.emptiedControls??=[];emptied.length=0;
+    for(const [mesh,draw]of this.modelDraws)if(mesh.layers.mask&&draw.emptyControl){emptied.push(mesh,mesh.layers.mask);mesh.layers.mask=0;}
+    (this.proxyBatches??=new NativeProxyBatches(this)).update(this.proxyDisplays.values(),emptied); //PD140
+    for(const display of this.proxyDisplays.values())if(!display.mesh.userData.nativeCulled&&display.draw?.object.visible!==false)display.register(); //PD151
+    const preparedScene=this.scene; //PD138
+    preparedScene.traverseVisible(object=>{const materials=object.material;if(!materials)return;
+      if(Array.isArray(materials)){for(const material of materials){prepareNativeFogMaterial(material);prepareNativeAdditiveMaterial(preparedScene,object,material);}}
+      else{prepareNativeFogMaterial(materials);prepareNativeAdditiveMaterial(preparedScene,object,materials);}
+    });
     const fraction=nativeBackgroundSplitFraction(this.skyType,this.backgroundPitch);
-    try{renderNativeScenePasses(this.renderer,this.scene,this.camera,{backgroundSplit:fraction===null?null:{fraction,lower:this.backgroundColor2}});}finally{this.objectExplosions.afterRender();}
+    try{renderNativeScenePasses(this.renderer,this.scene,this.camera,{backgroundSplit:fraction===null?null:{fraction,lower:this.backgroundColor2},laterRoots:this.laterPassRoots()});}finally{
+      for(let i=0;i<emptied.length;i+=2)emptied[i].layers.mask=emptied[i+1];
+      this.objectExplosions.afterRender();
+    }
   }
   dispose() {
     this.sounds?.dispose();

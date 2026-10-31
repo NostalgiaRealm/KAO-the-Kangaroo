@@ -54,8 +54,11 @@ export function applyNativeColorModulation(material) {
 /** Equal-weight unit face normals, summed at the original shared vertices.
  * This must use faces from T83d, not the duplicated display-command vertices.
  * Input/output axes are the prepared Three.js axes. */
+let scratchTransformed = new Float32Array(0), scratchNormals = new Float32Array(0);
 export function nativeModelColors(positions, faces, matrix, sourceIndices, baseColor = [255, 255, 255], output) {
-  const n = positions.length, transformed = new Float32Array(n), normals = new Float32Array(n);
+  //PD118: scratch buffers are reused; normals start from zero as a new array would.
+  const n = positions.length; if (scratchTransformed.length < n) { scratchTransformed = new Float32Array(n); scratchNormals = new Float32Array(n); }
+  const transformed = scratchTransformed, normals = scratchNormals; normals.fill(0, 0, n);
   const e = matrix.elements || matrix;
   for (let i = 0; i < n; i += 3) {
     const x = positions[i], y = positions[i + 1], z = positions[i + 2];
@@ -64,7 +67,7 @@ export function nativeModelColors(positions, faces, matrix, sourceIndices, baseC
     transformed[i + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
   }
   for (const face of faces) {
-    const [a, b, c] = face.map(v => v * 3);
+    const a = face[0] * 3, b = face[1] * 3, c = face[2] * 3;
     const ux = f(transformed[b] - transformed[a]), uy = f(transformed[b + 1] - transformed[a + 1]), uz = f(transformed[b + 2] - transformed[a + 2]);
     const vx = f(transformed[c] - transformed[a]), vy = f(transformed[c + 1] - transformed[a + 1]), vz = f(transformed[c + 2] - transformed[a + 2]);
     let x = f(f(uy * vz) - f(uz * vy)), y = f(f(uz * vx) - f(ux * vz)), z = f(f(ux * vy) - f(uy * vx));
@@ -73,7 +76,9 @@ export function nativeModelColors(positions, faces, matrix, sourceIndices, baseC
       const inverse = f(1 / f(Math.sqrt(squared))); //00418100 reciprocal sqrt.
       x = f(inverse * x); y = f(inverse * y); z = f(inverse * z);
     }
-    for (const i of [a, b, c]) { normals[i] += x; normals[i + 1] += y; normals[i + 2] += z; }
+    normals[a] += x; normals[a + 1] += y; normals[a + 2] += z;
+    normals[b] += x; normals[b + 1] += y; normals[b + 2] += z;
+    normals[c] += x; normals[c + 1] += y; normals[c + 2] += z;
   }
   output ||= new Float32Array(sourceIndices.length * 3);
   for (let i = 0; i < sourceIndices.length; i++) {
@@ -93,10 +98,14 @@ export function createNativeModelLighting(data, mesh, { getPositions, baseColor 
   colors.fill(1);
   geometry.setAttribute('color', new BufferAttribute(colors, 3));
   for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) { material.vertexColors = true; applyNativeColorModulation(material); }
-  const matrix = new Matrix4();
+  const matrix = new Matrix4(), lastMatrix = new Matrix4(), lastColor = [NaN, NaN, NaN]; let lastVersion = -1, lastAttribute = null;
   function update(camera) {
     mesh.updateWorldMatrix(true, false); camera.updateWorldMatrix(true, false);
     matrix.multiplyMatrices(camera.matrixWorldInverse, mesh.matrixWorld);
+    //PD130: the colours follow only from the pose, this matrix and the base colour.
+    const posed = geometry.getAttribute('position').version, colorAttribute = geometry.getAttribute('color');
+    if (lastVersion === posed && lastAttribute === colorAttribute && !getPositions && matrix.equals(lastMatrix) && lastColor[0] === baseColor[0] && lastColor[1] === baseColor[1] && lastColor[2] === baseColor[2]) return;
+    lastVersion = posed; lastAttribute = colorAttribute; lastMatrix.copy(matrix); lastColor[0] = baseColor[0]; lastColor[1] = baseColor[1]; lastColor[2] = baseColor[2];
     let positions = getPositions?.();
     if (!positions) {
       // Read current command vertices; retained source positions cover any

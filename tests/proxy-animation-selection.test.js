@@ -43,7 +43,7 @@ test('explicit-pair cache invalidates across set, fractional apply and blend API
   animation.poseFrames(1,0,.5);const first=position.version;animation.poseFrames(1,0,.5);assert.equal(position.version,first);
   animation.apply(.5);assert.equal(animation.vertices[0],6);animation.poseFrames(1,0,.5);assert.equal(animation.vertices[0],4);
   animation.blend('move',0,'move',0,0);assert.equal(animation.vertices[0],1);animation.poseFrames(1,0,.5);assert.equal(animation.vertices[0],4);
-  animation.set('move');const before=position.version;animation.poseFrames(1,0,.5);assert.equal(position.version,before+1);
+  animation.set('move');const before=position.version;animation.poseFrames(1,0,.5);assert.equal(position.version,before,'PD113: deferred until read');assert.equal(animation.vertices[0],4);assert.equal(position.version,before+1);
   mesh.geometry.dispose();mesh.material.dispose();
 });
 test('ordinary proxy render keeps vehicle-manager ownership and motionless models unchanged',()=>{

@@ -4,7 +4,13 @@ import {selectNativeProxyPose} from './proxy-animation.js';
 const clone=structuredClone;
 const plain=b=>!!b&&Object.keys(b).length===2&&[b.min,b.max].every(v=>Array.isArray(v)&&v.length===3&&Object.keys(v).length===3&&v.every(n=>typeof n==='number'));
 const copyBounds=b=>plain(b)?{min:[b.min[0],b.min[1],b.min[2]],max:[b.max[0],b.max[1],b.max[2]]}:clone(b);
-const equal=(a,b)=>a===b||!!a&&!!b&&a.min.every((v,i)=>v===b.min[i])&&a.max.every((v,i)=>v===b.max[i]);
+const equal=(a,b)=>{
+ if(a===b)return true;if(!a||!b)return false;
+ const{min:p,max:q}=a,{min:r,max:s}=b;
+ for(let i=0;i<p.length;i++)if(p[i]!==r[i])return false;
+ for(let i=0;i<q.length;i++)if(q[i]!==s[i])return false;
+ return true;
+};
 
 /** Collision owner+04..18, separate from instantaneous vertices and audio.
  * 4ad250 caches integer endpoint boxes;4aa890 selects them after scripts.
@@ -18,6 +24,8 @@ export class NativeProxyQueryBounds {
     this.current=clone(this.initial);
   }
   frameBounds(motion,frame){
+    //PD111: only validated frames are cached, so a hit needs no further checks.
+    const hit=this.frames.get(motion)?.get(frame);if(hit!==undefined)return hit;
     if(!this.eligible||!this.data.motions.includes(motion)||!Number.isInteger(frame)||frame<0||frame>=motion.frameCount)return null;
     let frames=this.frames.get(motion);if(!frames){frames=new Map();this.frames.set(motion,frames);}
     if(frames.has(frame))return frames.get(frame);

@@ -23,6 +23,7 @@ export function nativeModelCommandState(group,actorAlpha=255,{passMask=3,policy=
   ...(policy==='split'?{transparent:pass===2,depthWrite:pass===1,blending:pass===2?THREE.NormalBlending:THREE.NoBlending}:{}),pass};
 }
 export const nativeModelKeyedTexture=data=>data.nativeTextureMode===1;
+let nextSyncCycle=0;
 const ignored=new Set(['id','uuid','version','userData','_listeners','name','type','onBeforeCompile','onBeforeRender','customProgramCacheKey','opacity','side','transparent','depthWrite','visible']);
 const shaderFields=new Set(['map','alphaMap','alphaTest','vertexColors','fog','side','transparent','flatShading','premultipliedAlpha','alphaHash','alphaToCoverage']);
 
@@ -37,10 +38,10 @@ export function createNativeModelDrawViews(mesh,data,{policy='owner',passMask=3,
  if(adapters.has(mesh))return adapters.get(mesh);
  if(Array.isArray(mesh.material))throw new TypeError('Model draw views require one control material');
  if(!['owner','split'].includes(policy))throw new TypeError('Unknown model draw owner policy');
- const groups=nativeModelCommandGroups(data),object=new THREE.Group(),views=[];object.name='native-model-draw-views';object.userData.nativeModelDrawViews=true;
- let attached=false,disposed=false,currentGeometry=null,hasSuppression=false,controlVersion=-1;
+ const groups=nativeModelCommandGroups(data),object=new THREE.Group(),views=[];object.name='native-model-draw-views';object.userData.nativeModelDrawViews=true;object.matrixAutoUpdate=false; //PD118: identity
+ let attached=false,disposed=false,currentGeometry=null,hasSuppression=false,controlVersion=-1,keysVersion=-1,syncedKeyCount=-1,syncedKeys=[],synced=null,syncedVersion,syncedMirrored,syncedPolicy,syncedPass,syncedReflected,syncedAlpha,syncedDouble,syncedMask,syncedOrder,syncedParticle,syncedWorld,syncedOpacity,syncedVisible,syncedTransparent,syncedDepthWrite,syncedMap,syncedAlphaTest,syncedFog,syncedColors,syncedBlending,syncedDepthFunc,syncCycle=nextSyncCycle++,boundPosition,boundColor,boundUv,boundIndex,bindCycle=syncCycle;
  for(const group of groups){const geometry=new THREE.BufferGeometry(),material=applyNativeColorModulation(mesh.material.clone());material.visible=true;
-  const view=new THREE.Mesh(geometry,material);view.frustumCulled=false;view.name=`native-model-commands-${group.start}`;view.userData.nativeModelDrawView=true;view.userData.nativeModelCommand={...group};object.add(view);views.push({group,mesh:view,geometry,material});}
+  const view=new THREE.Mesh(geometry,material);view.frustumCulled=false;view.matrixAutoUpdate=false;view.name=`native-model-commands-${group.start}`;view.userData.nativeModelDrawView=true;view.userData.nativeModelCommand={...group};object.add(view);views.push({group,mesh:view,geometry,material});}
  function restoreRange(){if(hasSuppression){unsuppress(currentGeometry);hasSuppression=false;}}
  //PD089: while the control mesh's own range is suppressed it draws nothing, but
  //Three still runs its two-pass side swap for transparent double-sided
@@ -53,21 +54,40 @@ export function createNativeModelDrawViews(mesh,data,{policy='owner',passMask=3,
  };
  const restorePass=function(){if(forcedPass){forcedPass.forceSinglePass=false;forcedPass=null;}};
  function bindGeometry(){
-  if(mesh.geometry!==currentGeometry){const previousRange=suppressed.get(currentGeometry)?.range;if(previousRange&&!suppressed.has(mesh.geometry)&&mesh.geometry.drawRange.count===0)mesh.geometry.setDrawRange(previousRange.start,previousRange.count);restoreRange();currentGeometry=mesh.geometry;}
+  if(mesh.geometry!==currentGeometry){boundPosition=undefined;const previousRange=suppressed.get(currentGeometry)?.range;if(previousRange&&!suppressed.has(mesh.geometry)&&mesh.geometry.drawRange.count===0)mesh.geometry.setDrawRange(previousRange.start,previousRange.count);restoreRange();currentGeometry=mesh.geometry;}
   if(attached&&!hasSuppression){suppress(currentGeometry);hasSuppression=true;}
+  //PD128: rebind when an attribute a view reads changed, rechecking everything on the cycle.
+  const attributes=currentGeometry.attributes;
+  if(boundPosition===attributes.position&&boundColor===attributes.color&&boundUv===attributes.uv&&boundIndex===currentGeometry.index&&(++bindCycle%30))return;
+  boundPosition=attributes.position;boundColor=attributes.color;boundUv=attributes.uv;boundIndex=currentGeometry.index;
   for(const entry of views){const g=entry.geometry;for(const key of Object.keys(g.attributes))if(!currentGeometry.attributes[key])g.deleteAttribute(key);
    for(const[key,attribute]of Object.entries(currentGeometry.attributes))if(g.getAttribute(key)!==attribute)g.setAttribute(key,attribute);
    if(g.index!==currentGeometry.index)g.setIndex(currentGeometry.index);g.setDrawRange(entry.group.start,entry.group.count);
   }
  }
- const api={mesh,data,object,views,
+ const api={mesh,data,object,views,revision:0,dirty:false,
+  /**PD106: the control mesh's own range is suppressed, so its draw would be empty.*/
+  get emptyControl(){return attached&&hasSuppression&&currentGeometry?.drawRange.count===0;},
   get policy(){return policy;},get options(){return{policy,passMask,reflected,actorAlpha,forceDoubleSided};},
   setPolicy(next){if(next.policy!==undefined){if(!['owner','split'].includes(next.policy))throw new TypeError('Unknown model draw owner policy');policy=next.policy;}if(next.passMask!==undefined)passMask=next.passMask;if(next.reflected!==undefined)reflected=next.reflected;if('actorAlpha'in next)actorAlpha=next.actorAlpha;if(next.forceDoubleSided!==undefined)forceDoubleSided=next.forceDoubleSided;return api;},
   attach(){if(disposed)throw new Error('Model draw views disposed');if(!attached){attached=true;mesh.add(object);mesh.onBeforeRender=skipEmptyPasses;mesh.onAfterRender=restorePass;}api.update();return api;},
   detach(){if(attached){restoreRange();object.removeFromParent();attached=false;restorePass();if(mesh.onBeforeRender===skipEmptyPasses)delete mesh.onBeforeRender;if(mesh.onAfterRender===restorePass)delete mesh.onAfterRender;}return api;},
   update(){if(disposed)return;const control=mesh.material;if(Array.isArray(control))throw new TypeError('Model control material changed to array');bindGeometry();mesh.updateWorldMatrix(true,false);const matrixMirrored=mesh.matrixWorld.determinant()<0;
+   //PD108: the synchronized fields are read once per update, not once per view.
+   //PD127: fields are added when a material is installed, which also bumps its version.
+   if(keysVersion!==control.version){keysVersion=control.version;const keys=Object.keys(control);if(keys.length!==syncedKeyCount){syncedKeyCount=keys.length;syncedKeys=keys.filter(key=>!ignored.has(key));synced=null;}}
+   //PD120: with every input as it was at the last sync, the views are already right.
+   let same=!!synced&&syncedVersion===control.version&&syncedMirrored===matrixMirrored&&syncedPolicy===policy&&syncedPass===passMask&&syncedReflected===reflected&&syncedAlpha===actorAlpha&&syncedDouble===forceDoubleSided&&syncedMask===mesh.layers.mask&&syncedOrder===mesh.renderOrder&&syncedParticle===mesh.userData.nativeParticleOrder&&syncedWorld===mesh.userData.nativeWorldOrder&&syncedOpacity===control.opacity&&syncedVisible===control.visible&&syncedTransparent===control.transparent&&syncedDepthWrite===control.depthWrite;
+   //PD128: fields changed at run time every frame, all of them on a staggered cycle.
+   if(same&&(syncedMap!==control.map||syncedAlphaTest!==control.alphaTest||syncedFog!==control.fog||syncedColors!==control.vertexColors||syncedBlending!==control.blending||syncedDepthFunc!==control.depthFunc))same=false;
+   if(same&&!(++syncCycle%30))for(let i=0;i<syncedKeys.length;i++)if(synced[i]!==control[syncedKeys[i]]){same=false;break;}
+   if(same&&!api.dirty)return api;
+   synced??=new Array(syncedKeys.length);for(let i=0;i<syncedKeys.length;i++)synced[i]=control[syncedKeys[i]];
+   syncedVersion=control.version;syncedMirrored=matrixMirrored;syncedPolicy=policy;syncedPass=passMask;syncedReflected=reflected;syncedAlpha=actorAlpha;syncedDouble=forceDoubleSided;syncedMask=mesh.layers.mask;syncedOrder=mesh.renderOrder;syncedParticle=mesh.userData.nativeParticleOrder;syncedWorld=mesh.userData.nativeWorldOrder;syncedOpacity=control.opacity;syncedVisible=control.visible;syncedTransparent=control.transparent;syncedDepthWrite=control.depthWrite;
+   syncedMap=control.map;syncedAlphaTest=control.alphaTest;syncedFog=control.fog;syncedColors=control.vertexColors;syncedBlending=control.blending;syncedDepthFunc=control.depthFunc;
+   api.dirty=false;api.revision++;
    for(const entry of views){const state=nativeModelCommandState(entry.group,actorAlpha??byte(control.opacity*255),{policy,passMask,reflected,matrixMirrored,forceDoubleSided}),material=entry.material;let recompile=controlVersion!==control.version;
-    for(const key of Object.keys(control)){if(ignored.has(key))continue;if(shaderFields.has(key)&&material[key]!==control[key])recompile=true;material[key]=control[key];}
+    for(let i=0;i<syncedKeys.length;i++){const key=syncedKeys[i],value=control[key];if(material[key]===value)continue;if(shaderFields.has(key))recompile=true;material[key]=value;}
     const transparent=policy==='split'?state.transparent:control.transparent;
     if(material.side!==state.side||material.transparent!==transparent)recompile=true;
     material.side=state.side;material.transparent=transparent;material.depthWrite=policy==='split'?state.depthWrite:control.depthWrite;

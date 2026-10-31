@@ -13,7 +13,7 @@ export async function createDeathAngelVisuals(scene,player,{signal,sounds=scene.
   for(const m of Array.isArray(object.mesh.material)?object.mesh.material:[object.mesh.material]){m.alphaTest=0;m.transparent=true;m.depthWrite=true;m.needsUpdate=true;}
  }catch(error){dispose();throw error;}
  return {object,controller,update(heroMesh,{heroVisible=true,pass=0}={}){if(disposed)return null;const state=controller.visualState;
-  if(heroMesh){heroMesh.visible=heroVisible&&state.heroAlpha!==0;for(const m of Array.isArray(heroMesh.material)?heroMesh.material:[heroMesh.material]){m.opacity=state.heroAlpha/255;const transparent=state.heroAlpha!==255;if(m.transparent!==transparent){m.transparent=transparent;m.needsUpdate=true;}}}
+  if(heroMesh){heroMesh.visible=heroVisible&&state.heroAlpha!==0;for(const m of Array.isArray(heroMesh.material)?heroMesh.material:[heroMesh.material]){m.opacity=state.heroAlpha/255;const transparent=state.heroAlpha!==255;if(!heroMesh.userData.nativeWorldOwner&&m.transparent!==transparent){m.transparent=transparent;m.needsUpdate=true;}}}
   const mesh=object.mesh;mesh.visible=heroVisible&&pass===0&&state.active&&state.angelAlpha!==0;if(!mesh.visible)return state;
   object.animation.blend(object.data.motions[0].name,state.frame,object.data.motions[0].name,state.nextFrame,state.weight);
   mesh.position.set(state.position.x,state.position.y,state.position.z);mesh.rotation.set(0,controller.coordinateZ*(state.yawUnits&~7)*Math.PI/32768,0);mesh.scale.setScalar(1);

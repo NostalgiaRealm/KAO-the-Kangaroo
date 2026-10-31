@@ -59,7 +59,10 @@ export function nativeSegmentIntersection(world, from, to, { objectMask = 3 } = 
   const start = v3(from), end = v3(to), midpoint = start.clone().add(end).multiplyScalar(.5);
   let nearest = null, fraction = 2;
   const clipped = new Map();
-  const candidates = [...world.nearby(midpoint, start.distanceTo(end) * .5, { objectMask })].sort((a, b) =>
+  //PD109: a hit point lies on the segment and inside the polygon, so a polygon box
+  //well clear of the segment's box cannot be hit, whatever the rounding.
+  const lowX = Math.min(start.x, end.x) - 2, highX = Math.max(start.x, end.x) + 2, lowY = Math.min(start.y, end.y) - 2, highY = Math.max(start.y, end.y) + 2, lowZ = Math.min(start.z, end.z) - 2, highZ = Math.max(start.z, end.z) + 2;
+  const candidates = world.nearby(midpoint, start.distanceTo(end) * .5, { objectMask, staticBounds: { low: [lowX, lowY, lowZ], high: [highX, highY, highZ] } }).sort((a, b) =>
     (CATEGORY[a.kind] ?? 0) - (CATEGORY[b.kind] ?? 0) || (a.sourceOffset ?? 0) - (b.sourceOffset ?? 0) || (a.faceIndex ?? 0) - (b.faceIndex ?? 0));
   for (const item of candidates) {
     if (item.ownerBox) {
@@ -79,6 +82,7 @@ export function nativeSegmentIntersection(world, from, to, { objectMask = 3 } = 
   return nearest;
 }
 
+const sphereProjected = new Vector3(), sphereOutward = new Vector3(), sphereEdge = new Vector3(), sphereToPoint = new Vector3();
 /** 0x4920f0 tests strict roots on a finite segment/circle intersection. */
 export function nativeEdgeCircleIntersects(a, b, center, radius) {
   const edge = b.clone().sub(a), delta = a.clone().sub(center);
@@ -92,21 +96,40 @@ export function nativeEdgeCircleIntersects(a, b, center, radius) {
 /** Native0x4253d0/0x425820 sphere against convex source polygon. */
 export function nativeSphereIntersectsPolygon(item, center, radius) {
   if (!(radius > 0) || (item.type & 0x4000)) return false;
-  if (item.ownerBox && ['x','y','z'].some(axis => !(item.ownerBox.min[axis] < center[axis]+radius && center[axis]-radius < item.ownerBox.max[axis]))) return false;
+  const owner = item.ownerBox;
+  if (owner && !(owner.min.x < center.x+radius && center.x-radius < owner.max.x && owner.min.y < center.y+radius && center.y-radius < owner.max.y && owner.min.z < center.z+radius && center.z-radius < owner.max.z)) return false;
   const n = item.normal, distance = Math.fround(n.dot(center) + planeDistance(item));
   if (Math.abs(distance) > radius) return false;
-  const polygon = polygonOf(item);
-  for (const axis of ['x','y','z'])
-    if (polygon.every(p => p[axis] < center[axis]-radius) || polygon.every(p => p[axis] > center[axis]+radius)) return false;
-  const projected = center.clone().addScaledVector(n, -distance), circleRadius = Math.fround(Math.sqrt(radius*radius-distance*distance));
-  for (let i = 0; i < polygon.length; i++) {
-    const a = polygon[i], b = polygon[(i + 1) % polygon.length];
-    const outward = new Vector3().crossVectors(n, a.clone().sub(b)).normalize();
-    const edgeDistance = projected.clone().sub(a).dot(outward);
+  const polygon = polygonOf(item), count = polygon.length;
+  //PD154: the three axis tests and the edge loop without closures or new vectors.
+  let allLowX = true, allHighX = true, allLowY = true, allHighY = true, allLowZ = true, allHighZ = true;
+  for (let i = 0; i < count; i++) {
+    const p = polygon[i];
+    if (!(p.x < center.x-radius)) allLowX = false; if (!(p.x > center.x+radius)) allHighX = false;
+    if (!(p.y < center.y-radius)) allLowY = false; if (!(p.y > center.y+radius)) allHighY = false;
+    if (!(p.z < center.z-radius)) allLowZ = false; if (!(p.z > center.z+radius)) allHighZ = false;
+  }
+  if (allLowX || allHighX || allLowY || allHighY || allLowZ || allHighZ) return false;
+  const projected = sphereProjected.copy(center).addScaledVector(n, -distance), circleRadius = Math.fround(Math.sqrt(radius*radius-distance*distance));
+  for (let i = 0; i < count; i++) {
+    const a = polygon[i], b = polygon[(i + 1) % count];
+    const outward = sphereOutward.crossVectors(n, sphereEdge.subVectors(a, b)).normalize();
+    const edgeDistance = sphereToPoint.subVectors(projected, a).dot(outward);
     if (circleRadius <= edgeDistance) return false;
     if (edgeDistance > 0 && !nativeEdgeCircleIntersects(a, b, projected, circleRadius)) return false;
   }
   return true;
+}
+
+/** PD109/PD117: nativeSphereIntersectsPolygon's own first rejections, on the
+ * polygon's box of a static triangle and on a proxy's shared owner box. */
+function sphereFilters(center,radius){
+  if(!(radius>0))return {};
+  const lowX=center.x-radius,highX=center.x+radius,lowY=center.y-radius,highY=center.y+radius,lowZ=center.z-radius,highZ=center.z+radius;
+  return {
+    staticBounds:{low:[lowX,lowY,lowZ],high:[highX,highY,highZ]},
+    acceptOwner:box=>box.min.x<highX&&lowX<box.max.x&&box.min.y<highY&&lowY<box.max.y&&box.min.z<highZ&&lowZ<box.max.z,
+  };
 }
 
 /** 00425240 visits static, moving, pushable, then model-proxy records, in
@@ -114,11 +137,11 @@ export function nativeSphereIntersectsPolygon(item, center, radius) {
 export function nativeSphereQuery(world,position,radius,{objectMask=1,ignoreOwner,limit=Infinity}={}) {
   const center=v3(position),seen=new Set(),result=[];
   const category={static:0,moving:1,pushable:2,proxy:3};
-  const candidates=[...world.nearby(center,radius,{objectMask})].sort((a,b)=>
+  const candidates=world.nearby(center,radius,{objectMask,...sphereFilters(center,radius)}).sort((a,b)=>
     (category[a.kind]??0)-(category[b.kind]??0)||(a.sourceOffset??0)-(b.sourceOffset??0)||(a.faceIndex??0)-(b.faceIndex??0));
   for(const item of candidates) {
     if(ignoreOwner!==undefined&&item.sourceOffset===ignoreOwner)continue;
-    const key=item.sourceOffset!==undefined&&item.faceIndex!==undefined?`${item.sourceOffset}:${item.faceIndex}`:item;
+    const key=item.sourceOffset!==undefined&&item.faceIndex!==undefined?item.sourceOffset*16777216+item.faceIndex:item;
     if(seen.has(key))continue;seen.add(key);
     if(nativeSphereIntersectsPolygon(item,center,radius))result.push(item);
     if(result.length>=limit)break;
@@ -135,7 +158,7 @@ export function nativeCameraSafe(world, candidate, target, { heroOrigin, radius 
     const hero = v3(heroOrigin); hero.y += 50;
     if (hero.distanceToSquared(point) <= (16 + radius) ** 2) return false;
   }
-  for (const item of world.nearby(point, radius, { objectMask: 3 }))
+  for (const item of world.nearby(point, radius, { objectMask: 3, ...sphereFilters(point, radius) }))
     if (nativeSphereIntersectsPolygon(item, point, radius)) return false;
   return !nativeSegmentIntersection(world, target, candidate);
 }

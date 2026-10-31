@@ -61,8 +61,11 @@ gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,vKaoFogAmount);
 /** Call after dynamically created particle/character meshes are present and
  * before rendering. Custom sky/sea shaders have their own explicit fog path.
  * Existing materials are unchanged after their first installation. */
+/** PD138: for the one per-frame material walk in scene.render. */
+export function prepareNativeFogMaterial(material){if(material.fog&&!material.isShaderMaterial&&!material.isRawShaderMaterial)applyNativeFog(material);}
 export function prepareNativeFogMaterials(scene){
- scene.traverse(object=>{const materials=object.material;
+ //PD118: only drawn objects need it; a hidden one is prepared when it is next shown.
+ scene.traverseVisible(object=>{const materials=object.material;
   if(!materials)return;
   for(const material of Array.isArray(materials)?materials:[materials]){
    if(material.fog&&!material.isShaderMaterial&&!material.isRawShaderMaterial)applyNativeFog(material);

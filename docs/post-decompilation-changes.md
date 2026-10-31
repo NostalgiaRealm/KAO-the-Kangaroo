@@ -4293,3 +4293,200 @@ The port's portrait projection keeps the horizontal coverage by widening the ver
 - the Skip button is hidden;
 - one press reaches the intro, which took 3.9 s to load;
 - a second press reaches the menu in 1.5 s, without opening the difficulty dialog.
+
+## PD101–PD105 — 30 FPS target on constrained phones (level.01)
+
+**2026-10-31 — Proposals recorded before edits.** The user asked to apply the applicable mobile-performance fixes from the RedCat Spookkasteel port (`docs/mobile-performance.md` there, commit `8535adf6d`) with a goal of 30 FPS at 800×360, DPR 2, 8× CPU throttle, verified on level.01 only, and approved going on until the goal is reached.
+
+**Measurement.** `tools/mobile-performance.mjs`: Chrome 145 headless, emulated phone, CDP CPU throttling, SwiftShader. It compares builds; it does not predict a phone's frame rate. Another program was using about 16 cores during these runs.
+
+**Baseline** on `index-DeBn_U0R.js`: 3.1–4.2 fps at 31–42 ticks/s (1431×644 with MSAA, 229 ms of callback per frame). At 50 % render scale: about 7.5 fps, 90 ms of callback, with no further gain at 25 %. A trace of that 50 % run shows 46 ms per frame in compositor commit, 36 ms of it in `CanvasResourceProviderSharedImage::ProduceCanvasResource`, the 2D HUD canvas. The profile shows simulation 30 %, `scene.render` 22 %.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD101 | MSAA and pixel budget on touch devices | Browser adaptation, from Spookkasteel: touch devices create the context without MSAA, Auto stops at a 960×540 pixel budget instead of 1280×720, and a new "Full screen resolution" option (touch devices only) uses every screen pixel. |
+| PD102 | HUD canvas redrawn every frame | `InventoryHUD.draw` clears and redraws the full-DPR canvas each frame, with a `filter` on the heart and an `aria-label` write. Redraw only when something drawn changed (same pixels, value for value); pre-render the dimmed heart. |
+| PD103 | sRGB output curve | Browser adaptation, from Spookkasteel: on touch devices replace three's `pow()` output curve with its sqrt-based form, within 0.39 of a byte. |
+| PD104 | 90/120 Hz phones | Browser adaptation, from Spookkasteel: touch devices render at most 60 frames per second. Simulation still follows elapsed time. |
+| PD105 | Repeated scene traversal | `renderNativeScenePasses` renders four layers, and each `renderer.render` refreshes every world matrix. Refresh once, in the first pass; nothing moves between passes. |
+
+Not applicable from Spookkasteel: its world-lighting shader, BSP sweeps, PVS and room queries, and anisotropy (this port has none of them).
+
+**2026-10-31 — Proposed after the first measurement (before their edits).** With PD101–PD105 in place: 9.6 fps standing, 8.1 fps running. A draw census at the level.01 start found 362 draws: 71 empty (control meshes whose range is suppressed), and 145 outside the view frustum (84 pickups, 18 pickup shadows, 35 proxies, 8 billboards). None of the removals below changes a drawn pixel.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD106 | Empty control-mesh draws | While a control mesh draws nothing, take it out of the render list for the frame (layer mask 0, restored after the passes). |
+| PD107 | Work for objects outside the view | Skip pose, lighting, draw-view sync and upload, and the draws themselves, for pickups and ordinary proxies whose conservative bounds are outside the frustum. Proxy bounds come from the query bounds with a margin; vehicles, exploded owners and anything without canonical bounds are never skipped. |
+| PD108 | Per-frame scene walk and sync | The world-order walk skips draw-view groups, which hold no owners. Unchanged pickup shadows are not re-uploaded. `model-draw` reads the control's keys once per update instead of once per view. |
+
+**2026-10-31 — Proposed after the PD106–PD108 measurement (before their edits).** 10.2 fps standing, 12.4 fps running. A batch of ticks is now the largest item at 42 % of main-thread time, about 4.2 ms per tick at 8× throttle, spread over many items. At 30 fps each frame runs about 4.2 ticks, so tick work has to fall by about half. Each proposal keeps every query result value for value.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD109 | `TriangleWorld.nearby` | Replace the per-call `Set`, string cell keys, array copies and closures with stamps and numeric keys, keeping the result order. Static triangles whose source polygon cannot pass the caller's own first rejection test (sphere query axis test; floor containment; segment containment) are dropped before the sort. |
+| PD110 | Moving-object triangles every tick | `setMotionTransforms` recalculates all triangles of every mover each tick. Capture each mover's matrix and compute its triangles when a query first overlaps the mover's transformed box. Enabling, owner-box selection and values are unchanged. |
+| PD111 | Proxy bookkeeping per tick | Reuse a proxy's world matrix unless its placement changed; look up cached frame bounds first; no closures in the bounds comparison and pose change test. |
+| PD112 | Object-state apply every tick | `objectStates.apply()` only writes mesh visibility and material fields, read at render time. Run it once per presented frame, at the start of `scene.render`. Effect: a state change after the last tick's apply appears in the frame it happens, not the next one. |
+
+**2026-10-31 — Proposed after the PD109–PD112 measurement (before their edits).** On a quiet machine: 12.9 fps standing, 14.7 fps running, at 114–122 ticks/s, with a 76 ms frame. Per frame there are 155 `bufferSubData` calls, and the 15 Hz coin animation redraws the full HUD canvas.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD113 | Local pose of world-displayed proxies | A proxy drawn through `kaoProxyWorldPosition` never reads its local `position` attribute, yet it is posed and uploaded every frame. Pose it only when something reads it: `poseFrames` no longer bumps the attribute version; the flush does. Readers of the local geometry flush first. |
+| PD114 | Spinning HUD coin | Draw the coin on its own small canvas, so its animation no longer redraws and re-uploads the whole HUD. |
+| PD115 | Hidden enemies | `renderEnemies` poses every enemy each frame, 13 of 16 of them hidden. Pose only visible ones. |
+
+**2026-10-31 — Proposed after the PD113–PD115 measurement (before their edits).** 13–15 fps at 121–124 ticks/s: `renderMs` 24, about 4 ms per tick, about 15 ms of commit. Proxy upkeep is about 9 % of the thread, and rebuilding proxy triangles for overlapping queries about 4.5 %.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD116 | Proxy upkeep with no reader | An ordinary proxy's query bounds, pose selection and collision capture are read only by a query overlapping its owner box. Precompute each proxy's box over all its frames at load (this also moves the per-frame bounds cache out of play). Per tick, keep only the inputs; apply them when a query overlaps that box or the state is read or saved. The inputs are captured at their usual points, so the applied values are those an immediate update would produce. |
+| PD117 | Triangles rebuilt for a whole proxy | Split the rebuild: corners and boxes first, and normal, plane and polygon only for triangles a query's region overlaps. Sphere queries skip a proxy whose owner box fails their first rejection test. |
+| PD118 | Remaining per-frame walks | Fog and additive preparation visit visible objects only. World draw state is reapplied only when an owner's alpha or material changed. Identity groups, draw views, static meshes, placed proxies and the scene root stop recomposing their matrices. Allocation-free model lighting. Offscreen pickup sprites skip their billboard calculation when the scene has no reflections. |
+
+**2026-10-31 — Proposed after the PD116–PD118 measurement (before their edits).** 18 fps standing and 14–20 fps running at full game speed, with a 54 ms frame.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD119 | Coin canvas upload | The coin canvas still re-uploads at 15 Hz, about 4 ms of commit per frame. Draw all coin frames once on one strip and move it with a CSS transform, which needs no canvas upload. |
+| PD120 | Model draw sync | Skip a draw's per-view sync and world-state pass when its control material, policy, layers and mirroring are unchanged since the last frame. |
+| PD121 | Dynamic-light flush | Local proxy vertices are flushed only when a light actually passes the visibility test, not whenever a light exists. |
+| PD122 | Static floor candidates | `floorAt` looks at a point. A finer grid of static triangles (by source polygon) replaces testing every triangle in the 256-unit cell. A triangle stays a candidate only under the existing cell rule, so results and their order are unchanged. |
+| PD123 | Small per-tick allocations | Plain-object copy instead of `structuredClone` for particle attachment descriptors; no temporary vectors in mover matrices. |
+
+**2026-10-31 — Proposed after the PD119–PD123 measurement (before their edits).** 20.7 fps standing, 14.8 fps running. There are now about 126 draws and 43 uploads per frame, but 9.5 `nearby` calls per tick, each testing 216 mover triangles and 109 proxies.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD124 | `nearby` over all proxies and movers | Index proxies by the grid cells of their all-frames box, keeping map order; test a mover's triangles only when its group is hit. |
+| PD125 | Matrices recomposed every frame | The scene root, static meshes and pickups keep their matrix; `updateMatrixWorld` then skips about a thousand products per frame. Only movers and vehicles recompose. |
+| PD126 | Program lookups for characters | `renderEnemies` and the hero presentation clear `transparent` while `scene.render` forces it back on for world owners, bumping four control materials and their views every frame. World-owned meshes keep it set; the state at draw time is the same. |
+| PD127 | `snapshotDraw` and control keys | Plain copy instead of `structuredClone` for the per-tick draw snapshot. `Object.keys` on a control material only when its version changes. |
+
+**2026-10-31 — Proposed after the PD124–PD127 measurement (before their edits).** 23 fps standing, 16–18 fps running, full game speed, with a 42 ms frame. The rest is spread thinly over per-frame work.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD128 | Model-draw input checks | Compare the material fields that change at run time on every frame and the full list on a staggered 30-frame cycle. Rebind view geometry only when the mesh's geometry or its position, colour, uv or index attribute changed, also rechecked on that cycle. |
+| PD129 | Proxy display preparation | No per-frame `Map`, closures or attribute setters. Proxy poses for display are selected once per presented frame for proxies in view, not per tick for all. |
+| PD130 | Model lighting | Recompute a model's colours only when its pose or its camera-relative matrix changed. |
+| PD131 | Scene graph walks | Frozen proxies, static meshes and pickups leave `updateMatrixWorld` after their one computation. The sea, particle and shadow passes walk only the scene children that can hold those layers. |
+
+**2026-10-31 — Correction and next proposals.** The figures after PD125 (23 fps) were too high: PD125 froze the scene root, so draw views of proxies were left at an identity matrix and some plants disappeared. A screenshot comparison caught it; PD131's `freezeMatrices` computes those matrices before freezing, and level.01 again matches the baseline. The real figure at that point is about 20 fps standing and 15 fps running, with 182 draws and 94 uploads per frame. The true running profile also shows dynamic lights: as soon as one is visible, every proxy in view is posed, uploaded and rescanned.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD132 | Pickups and their shadows | The 24 coin sprites and 24 shadows in view are separate draws with separate uploads, but share texture and state. Draw each set as one mesh with all its quads. Coins are alpha-tested with depth, shadows keep their source order, so the picture is unchanged. Scenes with reflections keep the separate meshes. |
+| PD133 | Dynamic lights over all proxies | A proxy whose all-frames box (with margin) no visible light reaches keeps its deferred pose and skips the rescan. |
+
+**2026-10-31 — Proposed after the PD132–PD133 measurement (before their edits).** About 20 fps standing and 16 fps running at full game speed. The budget is 125 × tick + fps × (render + commit) ≤ 1000 ms at this throttle; a tick costs about 3 ms and render plus commit about 31 ms, of which the software GPU's wait scales with pixels. Render scale 80 % alone gives 25.6 fps standing.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD134 | Pixel budget | Browser adaptation: lower the touch Auto budget to the first value that reaches the goal. The Full screen resolution option and presets stay available. |
+| PD135 | Proxy boxes | Inline the corner and box arithmetic of the first rebuild stage. |
+| PD136 | Tighter proxy culling | Test the expanded all-frames box against the frustum instead of the sphere around it. |
+| PD137 | Repeated camera tests | Dropped before implementation: object-state changes also change the answer, so reuse could not be shown to be exact, and it would only help while standing. |
+| PD138 | Fog and additive walks | One walk per frame instead of two. |
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD139 | Character model shadows | A draw census on the running path found about 70 draws for model shadows of nearby characters, one per source command. Consecutive commands with one material become one draw of the same triangles in the same order. |
+
+**2026-10-31 — Proposed after the PD134–PD139 measurement (before its edit).** Median of three: 24 fps standing, 19.5 fps running, at full game speed. Lower resolution now helps little (716×322 gives 26 and 22 fps), so the budget stays at 854×480. A draw census shows that 54 proxy draws have only 8 different states, none of them blended, and each makes its own upload.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD140 | Proxy draws | Proxies drawn from their world positions with no blending already hold world-space vertices. Draw each state's proxies as one mesh with those vertices, uvs and colours and one upload, with the source vertex, face and order data unchanged. Blended, mirrored, repeated, exploded and local-geometry draws stay separate. |
+
+**2026-10-31 — Measurement note.** PD140 cuts draws from 182 to 86 and uploads from 94 to 33 at the level start, but the median frame rate barely changes on this software-GPU benchmark (23 fps standing, 18 fps running): GL calls cost little here, and the frame rate is quantized to display intervals. It is kept because on a real phone draw calls and uploads cost more. Remaining time is script work and the software GPU's wait.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD141 | Pixel budget (PD134 continued) | Touch Auto stops at 640×480 worth of pixels, the original game's own count. |
+| PD142 | Walks over hidden draws | A proxy with all views batched hides its view group for the frame, so three's walks and the material walk skip it. Batched pickup sprites and shadows stop updating their unused matrices. |
+| PD143 | `nearby` closures | Numeric bounds in place of per-call filter closures for sphere and floor queries. |
+
+**2026-10-31 — Proposed after the PD141–PD143 measurement (before their edits).** Median of three: 29.2 fps standing, 20.3 fps running, at 826×372. Standing has essentially reached the goal; running has not. Running costs more in queries near proxies and in particle groups.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD144 | Sphere and segment candidates | Use the 64-unit static grid for these queries too, under the same cell rule. Their callers sort or only test for a hit, so the result is unchanged. |
+| PD145 | Per-particle allocations | No `Object.assign` with new arrays per particle where the fields can be written in place, in the group steps that run in level.01. Values and order are unchanged. |
+
+**2026-10-31 — Found by hiding overlay layers (before the edit).** Hiding `#inventory-hud` raises standing from about 24 to about 30 fps and removes the 3.4 ms `ProduceCanvasResource` per frame, although the canvas is not drawn to. Chrome re-produces a visible full-DPR 2D canvas each frame in this mode.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD146 | HUD presentation | Draw the HUD on an `OffscreenCanvas` and present it through an `ImageBitmapRenderingContext` only when it changed; browsers without one keep the direct 2D canvas. The same pixels reach the screen. |
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD147 | Touch overlay compositing | Hiding `#touch` raises standing by several fps because the overlay is composited over the view each frame. Give each control its own small layer so only their areas are blended. The look is unchanged. |
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD148 | Repeated proxy poses | `poseNativeProxyWorld` is a pure function of a proxy's placement, its two motions and frames, and a weight of 0, ¼, ½ or ¾. Animations loop, so keep each result for reuse, up to 32 MB in total. Display and collision read identical values, without the three SLERPs and the vertex loop. |
+| PD149 | Idle particle visuals | Skip a particle visual's update while it has no entries and its manager has no groups. There is nothing for it to do. |
+
+**2026-10-31 — Proposed after the PD146–PD149 measurement (before their edits).** On a quiet machine, four runs: 30.7–36.3 fps standing (goal reached), 22.6–27.2 fps running at full game speed, with a 37 ms running frame. The remaining gap is about 4 ms.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD150 | Hidden menu views | Do not lay out the main and difficulty menu views while they are hidden. |
+| PD151 | Batched proxies' draw registry | A proxy whose views are all batched has no view draw that needs the world-position registry; register only otherwise. |
+| PD152 | Remaining walks | A flat list for the world-state pass; batched sources leave the matrix walk; a live `dialog` collection replaces two `querySelector` calls per frame. |
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD153 | HUD quad covers the whole view | The HUD canvas is one full-screen blended layer, a real fill cost on phones too. Present it as a top strip and a bottom strip (plus a middle strip for the pause text) inside the `#inventory-hud` element, which keeps its label and hidden state. The drawing and the pixels are unchanged. |
+| PD154 | Allocations in frequent queries | No closures or temporary vectors in `nativeSphereIntersectsPolygon`, and `nearby` without per-call closures, same arithmetic. |
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD155 | Pose cache warm-up | Fill the PD148 cache for each proxy's forward poses at level load, within its 32 MB limit, so a proxy coming into view for the first time costs a copy rather than a computed pose during play. |
+
+### PD101–PD155 outcomes
+
+**Goal reached on level.01 in this benchmark.** 800×360, DPR 2, 8× CPU throttle, `tools/mobile-performance.mjs`, Chrome 145 headless with SwiftShader, on a quiet machine:
+
+| Build | Render size | Standing | Running | Game speed |
+| --- | --- | --- | --- | --- |
+| `index-DeBn_U0R.js` (before) | 1431×644 with MSAA | 6.9–7.0 fps | 6.5–6.6 fps | 65–70 ticks/s of 125 |
+| `index-DpiFT5TT.js`, five runs | 954×429 | 42.5–44.7 fps | 32.1–33.2 fps | 125 ticks/s, no auto-pauses |
+| `index-C5H87eci.js` (final), three runs | 954×429 | 41.5–45.1 fps | 31.3–34.4 fps | 125 ticks/s, no auto-pauses |
+
+The final build differs from `index-DpiFT5TT.js` only by the HUD's fallback path for browsers without `OffscreenCanvas`.
+
+**Limits.**
+- This is an emulated phone with a software GPU on a desktop CPU. The numbers compare builds; they do not predict a phone's frame rate.
+- Only level.01 was measured. The running sample covers about 1,400 units from the start.
+- Another program on the machine lowers results a lot: with one using 16 cores, the same builds gave about 20 fps running. Many intermediate figures above were taken under that load, so only the medians on a quiet machine should be compared.
+- No physical phone or real Safari was tested.
+
+Other budgets on the same quiet machine: 826×372 (`640 × 480`) gave 30.9–51.3 fps standing and 24.0–38.7 running; 1074×484 (`960 × 540`) gave 38.5–40.7 and 27.0–31.6.
+
+**Records that changed from their proposal.**
+- **PD103.** Measured with a sweep, the curve stays within 0.41 of a byte, not the 0.39 stated by the Spookkasteel notes.
+- **PD125.** Introduced a real defect: freezing the scene root left proxy draw views at an identity matrix, so some plants vanished, and the 23 fps measured there was too high. Caught by comparing screenshots. PD131's `freezeMatrices` computes the subtree first; repeated draws added later compute their own matrix.
+- **PD134/PD141.** The budget went 960×540 → 854×480 → 640×480 → back to 854×480. PD141's 640×480 is not kept: it turned thin branches into dotted lines without MSAA, and once PD148/PD155 worked it was not needed.
+- **PD137.** Dropped before implementation.
+- **PD140, PD151.** Kept although they barely move this benchmark, which spends little on GL calls; on a real phone draws and uploads cost more. Draws at the level start fell from 362 to about 86, uploads from 155 to about 33.
+- **PD148.** The first version's 32 MB limit counted scenes already unloaded, so the intro and menu used it up before level.01 and nearly every pose was recomputed. The limit now applies per loaded scene (level.01 needs 15.3 MB). This fix and PD155 gave the largest late gain.
+
+**What was not taken from Spookkasteel.** Its world lighting shader, BSP sweeps, PVS and room queries, corona rays and anisotropy have no counterpart here.
+
+**Picture.** Touch devices now render without MSAA at a lower resolution, so edges are softer and thin branches can break up slightly. That is the intended trade-off (PD101, PD134) and "Full screen resolution" or a preset raises the resolution again; MSAA stays off on touch devices. Desktop keeps MSAA and its resolution. Screenshots of level.01 (menu, start, path, water) on desktop and touch were compared by eye with the baseline, which is not a pixel comparison. The HUD's empty heart now also dims in browsers without a canvas `filter`, such as Safari, where it did not before (PD102).
+
+**Gameplay.** Traces of `index-CShey3Vm.js`/`index-DpiFT5TT.js` against `index-DeBn_U0R.js` with the same input tick (611, tank controls, desktop, ticks up to 2,000) show no difference at any common tick (159–224 ticks per pair) in player position, yaw, animation, health, coins, camera and all enemy actors. Evidence: `trace-final.json`, `trace-baseline.json`, `cmp.cjs`.
+
+**Tests and checks.**
+- **Node.** 1,602 tests pass. New: `tests/nearby-equivalence.test.js` (floor, sphere, segment and camera queries on level.01 against the plain scan they replaced, 1,500 sample points), `tests/render-quality.test.js`, and cases for PD102 and PD148. Adjusted to the new behaviour, with the reason noted: `animation-deferred-pose`, `proxy-animation-selection`, `moving-owner-boxes`, `bonus-visuals`, `hud-boss`, `hud-health`, `proxy-display`, `proxy-query-bounds`, `vehicle-snowboard`.
+- **Chromium.** The three touch cases pass on `index-DpiFT5TT.js`.
+- **Playwright WebKit (desktop and iPhone 13 emulation).** Startup to level.01 on `index-C5H87eci.js`: no console or page errors, no failed requests, 125 ticks/s, forward movement.
+- **Not run, as instructed.** Other levels, the campaign, full browser suites, an independent review, the Wine reference, a physical device.
+
+**Risk outside level.01.** PD107, PD113, PD116, PD120, PD128, PD129, PD132, PD140 and PD142 change when work happens in every scene. They were verified only on level.01. Levels with reflections, vehicles, exploding proxies and dynamic lights exercise paths this pass did not run in play.
+
+**Build.** `index-C5H87eci.js`, 1,267,436 bytes, SHA-256 `b8dd45e23de3df88534fa2aa342712ebc42ae7b93bb498e1ebed288cba30023a`, CSS `index-7IjWmZM6.css`. Evidence: `evidence/browser/mobile-perf-20261031/`. Not deployed.

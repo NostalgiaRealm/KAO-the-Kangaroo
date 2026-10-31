@@ -49,8 +49,9 @@ export class NativeTeleportBParticles {
       p.age++;const ratio=Math.min(1,f(p.age/p.lifetime)),alpha=f(f(1-ratio)*255);
       let size=f(f(alpha*p.growth)*.00390625);if(ratio<.1)size=f(f(size*ratio)*10);
       const angle=(p.id+p.age*2)*1024;
-      Object.assign(p,{size,rgba:((Math.trunc(alpha)<<24)|0xffffff)>>>0,rotation:[0,0,angle&65535],
-        drawFlags:(p.drawFlags&0xef)|0xc|(angle===-65536?16:0),drawPosition:p.position.slice(),drawn:true});
+      //PD145: written in place; capture and restore copy these records.
+      p.size=size;p.rgba=((Math.trunc(alpha)<<24)|0xffffff)>>>0;if(p.rotation){p.rotation[0]=0;p.rotation[1]=0;p.rotation[2]=angle&65535;}else p.rotation=[0,0,angle&65535];
+      p.drawFlags=(p.drawFlags&0xef)|0xc|(angle===-65536?16:0);if(p.drawPosition){p.drawPosition[0]=p.position[0];p.drawPosition[1]=p.position[1];p.drawPosition[2]=p.position[2];}else p.drawPosition=p.position.slice();p.drawn=true;
       if(p.age>=p.lifetime)this.initializeParticle(group,p);
     }
     if(group.light)group.light.position={x:group.position[0],y:group.position[1],z:group.position[2]*this.coordinateZ};

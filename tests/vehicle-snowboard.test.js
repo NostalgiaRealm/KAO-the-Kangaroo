@@ -18,6 +18,6 @@ test('vehicle35 ribbon and spray inherit fog, install native vertex hook and pre
  const scene={scene:new THREE.Scene(),camera:new THREE.PerspectiveCamera(),texture:async()=>new THREE.Texture()},v=await createSnowboardParticleVisuals(scene,{classId:35});v.update(m);
  const ribbon=v.entries.get(id),spray=v.spray.entries.get(id);assert.ok(spray.mesh.renderOrder<ribbon.mesh.renderOrder);
  for(const e of[ribbon,spray]){assert.equal(e.material.fog,true);assert.equal(e.material.blendSrc,THREE.SrcAlphaFactor);assert.equal(e.material.depthWrite,false);}
- prepareNativeFogMaterials(scene.scene);for(const e of[ribbon,spray]){const shader={vertexShader:THREE.ShaderLib.basic.vertexShader,fragmentShader:THREE.ShaderLib.basic.fragmentShader};e.material.onBeforeCompile(shader);assert.match(shader.vertexShader,/vKaoFogAmount=kaoFogAmount/);}
+ scene.scene.traverse(o=>{o.visible=true;});prepareNativeFogMaterials(scene.scene);for(const e of[ribbon,spray]){const shader={vertexShader:THREE.ShaderLib.basic.vertexShader,fragmentShader:THREE.ShaderLib.basic.fragmentShader};e.material.onBeforeCompile(shader);assert.match(shader.vertexShader,/vKaoFogAmount=kaoFogAmount/);}
  const version=spray.material.version;v.update(m);assert.equal(spray.material.version,version);v.dispose();assert.equal(scene.scene.children.length,0);
 });

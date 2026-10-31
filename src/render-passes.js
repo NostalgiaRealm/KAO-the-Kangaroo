@@ -12,8 +12,9 @@ export function nativeBackgroundSplitFraction(skyType,pitch){
  let t=(pitch+0x2000)&0xffff;if(t>0x8000)t=0;else if(t>0x4000)t=0x4000;
  return t/16384;
 }
-export function renderNativeScenePasses(renderer,scene,camera,{backgroundSplit=null}={}){
- const background=scene.background,mask=camera.layers.mask,autoClear=renderer.autoClear,autoReset=renderer.info?.autoReset;
+export function renderNativeScenePasses(renderer,scene,camera,{backgroundSplit=null,laterRoots=null}={}){
+ const children=scene.children;
+ const background=scene.background,mask=camera.layers.mask,autoClear=renderer.autoClear,autoReset=renderer.info?.autoReset,sceneMatrices=scene.matrixWorldAutoUpdate,cameraMatrices=camera.matrixWorldAutoUpdate;
  const split=backgroundSplit&&background?.isColor&&renderer.setScissor?backgroundSplit:null;
  const clearColor=split?renderer.getClearColor(new Color()):null,clearAlpha=split?renderer.getClearAlpha():1;
  try{
@@ -29,11 +30,14 @@ export function renderNativeScenePasses(renderer,scene,camera,{backgroundSplit=n
   camera.layers.set(NATIVE_RENDER_LAYERS.world);renderer.render(scene,camera);
   // A Color background makes Three clear even when autoClear is false.
   scene.background=null;renderer.autoClear=false;
+  //PD105: nothing moves between passes, so the first pass's matrix refresh holds.
+  scene.matrixWorldAutoUpdate=false;camera.matrixWorldAutoUpdate=false;
+  if(laterRoots)scene.children=laterRoots; //PD131
   for(const layer of[NATIVE_RENDER_LAYERS.sea,NATIVE_RENDER_LAYERS.particles,NATIVE_RENDER_LAYERS.shadows]){
    renderer.setTransparentSort?.(layer===NATIVE_RENDER_LAYERS.particles?compareNativeParticleRenderItems:null);
    camera.layers.set(layer);renderer.render(scene,camera);
   }
- }finally{if(split){renderer.setScissorTest(false);renderer.setClearColor(clearColor,clearAlpha);}renderer.setTransparentSort?.(null);scene.background=background;camera.layers.mask=mask;renderer.autoClear=autoClear;if(renderer.info)renderer.info.autoReset=autoReset;}
+ }finally{if(split){renderer.setScissorTest(false);renderer.setClearColor(clearColor,clearAlpha);}renderer.setTransparentSort?.(null);scene.background=background;camera.layers.mask=mask;renderer.autoClear=autoClear;scene.children=children;scene.matrixWorldAutoUpdate=sceneMatrices;camera.matrixWorldAutoUpdate=cameraMatrices;if(renderer.info)renderer.info.autoReset=autoReset;}
 }
 import {Color,Vector4} from 'three';
 import {compareNativeParticleRenderItems} from './particle-render-order.js';

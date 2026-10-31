@@ -18,6 +18,7 @@ import { MovieSkipControl } from './platform/movie-skip.js';
 import { StartupVideoPlayback, installStartupAudioUnlock } from './platform/startup-playback.js';
 import { BrowserStore } from './platform/storage.js';
 import { DEFAULT_SETTINGS, RESOLUTIONS, renderDimensions, TOUCH_AUTO_PIXELS } from './platform/settings.js';
+import { FrameLimiter, fastSrgbOutput } from './render-quality.js';
 import { SimulationClock } from './platform/clock.js';
 import { NativeProceduralClock } from './game/procedural-clock.js';
 import { NativeProceduralTextureCollection } from './procedural-texture.js';
@@ -54,7 +55,6 @@ import { createVehicleRuntime } from './vehicle-visuals.js';
 import { NativeVehicleEffectEmitters } from './game/vehicle-effect-emitters.js';
 import { nativeVehicleEmitterVertices } from './game/vehicle-emitter-vertices.js';
 import { NativePlayerContacts } from './game/player-contacts.js';
-import { flushPendingPoses } from './animation.js';
 import { cameraRelativeAllowsFollow } from './game/camera-relative-controls.js';
 import { NativePlayerLedge } from './game/ledge.js';
 import { NativePlayerSliding } from './game/sliding.js';
@@ -96,7 +96,7 @@ installStartupAudioUnlock({target:window,document,unlockAudio:()=>audio.unlock()
 const movieSkip = new MovieSkipControl({root:$('#movie-skip'),button:$('#movie-skip-button'),progress:$('#movie-skip-progress'),
   isTapMode:e=>touchControlsEnabled(settings.touch,{device:touchDevice,touched:touchSeen})||(settings.touch!=='off'&&e?.pointerType==='touch'),
   canTap:e=>!mediaPaused&&!document.querySelector('dialog[open]')&&!e.target?.closest?.('button,a,input,select,textarea,summary,label,dialog,footer,#pause')});
-const inventory = new InventoryHUD($('#inventory-hud'));
+const inventory = new InventoryHUD($('#inventory-hud'), $('#inventory-coin canvas'));
 try { store = new BrowserStore(localStorage); settings = store.settings(); } catch (e) { storageProblem = e.message; }
 const status = (text = '') => { $('#status').textContent = text; };
 /** Each original play call supplies its own position and near/far range;
@@ -117,7 +117,7 @@ function showMode(next) {
   $('#world-map').hidden = mode !== 'worldmap' && !(mode === 'paused' && priorMode === 'worldmap');
   syncTouchControls();
   input.clear(); resize();
-  $('#inventory-hud').hidden = mode !== 'playing' && !(mode === 'paused' && priorMode === 'playing');
+  $('#inventory-hud').hidden = $('#inventory-coin').hidden = mode !== 'playing' && !(mode === 'paused' && priorMode === 'playing');
   $('#level-name').hidden = mode === 'playing';
   $('#hud').classList.toggle('boss-hud',mode==='playing'&&Boolean(nativeBossHud(scene?.bosses)));
   if (mode === 'playing') $('#view').focus({ preventScroll: true });
@@ -246,6 +246,7 @@ window.addEventListener('keydown',e=>{
 attachInput(input, { onBlur: () => { cancelBindingCapture(); pause({focusLoss:true}); } });
 // Touch screens: detected up front, and on the first real touch anywhere (Auto).
 const touchDevice = isTouchDevice();
+const frameLimiter = touchDevice ? new FrameLimiter() : null;
 let touchSeen = false;
 function syncTouchControls() {
   const touch = mode === 'playing' && touchControlsEnabled(settings.touch, { device: touchDevice, touched: touchSeen });
@@ -374,7 +375,7 @@ async function loadScene(id, nextMode, difficultyMask = 2, {filmContinuation=fal
   filmCollection?.dispose(); filmCollection=null;
   loading?.abort(); loading = new AbortController(); const signal = loading.signal;
   clock.pause(); audio.pause(); audio.sceneReset(); lastAudioFrameMilliseconds=null; input.clear(); $('#loading').hidden = false; $('#loading-text').textContent = startupUI.loading.text;
-  $('#inventory-hud').hidden = true; transitionPresentation.clear(); renderTransitionPresentation();
+  $('#inventory-hud').hidden = $('#inventory-coin').hidden = true; transitionPresentation.clear(); renderTransitionPresentation();
   $('#menu').hidden = true; $('#pause').hidden = true; $('#movie').hidden = true; $('#world-map').hidden = true;
   $('#loading').classList.toggle('film-cut',filmContinuation);
   $('#loading').setAttribute('aria-hidden',String(filmContinuation));
@@ -595,7 +596,7 @@ async function playIntro(index = 0, kind = 'intro') {
     scene?.dispose();scene=null;player=hero=pickups=lifecycle=checkpointGraphic=followCamera=null;
     resetProceduralResources();
     pendingTransition=null;combat=heroShadow=gloveGraphic=null;
-    for(const selector of ['#menu','#pause','#movie','#world-map','#inventory-hud'])$(selector).hidden=true;
+    for(const selector of ['#menu','#pause','#movie','#world-map','#inventory-hud','#inventory-coin'])$(selector).hidden=true;
     $('#loading').hidden=false;$('#loading').classList.remove('film-cut');$('#loading').setAttribute('aria-hidden','false');
     const filmProceduralResources=proceduralResources;
     const collection=new PreparedFilmCollection({
@@ -866,7 +867,7 @@ function openOptions() {
   for (const key of Object.keys(DEFAULT_SETTINGS)) if (form.elements[key]) form.elements[key].value = settings[key];
   bindings(); $('#storage-error').textContent = storageProblem; $('#options').showModal(); resize();
 }
-for (const [value, name] of Object.entries(RESOLUTIONS)) $('#resolution').add(new Option(name, value));
+for (const [value, name] of Object.entries(RESOLUTIONS)) if (value !== 'full' || touchDevice) $('#resolution').add(new Option(name, value));
 function cancelBindingCapture() { if(captureAction) { captureAction=null; bindings();optionsView?.setCapture(null); } }
 $('#pause-settings').onclick = openOriginalOptions; $('#browser-options').onclick=openOptions; $('#close-options').onclick = () => { cancelBindingCapture(); $('#options').close(); input.clear(); };
 for(const dialog of document.querySelectorAll('dialog')) {
@@ -1116,12 +1117,16 @@ function dispatchSceneTick(tick,state,{returning=false,initializing=false}={}){
   transitionPresentation.advance(tick);
 }
 let lastAudioFrameMilliseconds=null;
+const dialogElements=document.getElementsByTagName('dialog');
+function anyDialogOpen(){for(let i=0;i<dialogElements.length;i++)if(dialogElements[i].open)return true;return false;} //PD152
 function frame(milliseconds) {
   requestAnimationFrame(frame);
+  if(frameLimiter&&!frameLimiter.ready(milliseconds))return; //PD104
   let audioElapsed=lastAudioFrameMilliseconds===null?0:Math.max(0,milliseconds-lastAudioFrameMilliseconds);lastAudioFrameMilliseconds=milliseconds;
-  mainMenuView?.draw();difficultyView?.draw();if(mode==='paused')pauseView?.draw({centerY:priorMode==='worldmap'?240:330});drawNativeDialog(milliseconds);
+  if(mode!=='playing'){mainMenuView?.draw();difficultyView?.draw();} //PD150: hidden during play; their layout forces a reflow
+  if(mode==='paused')pauseView?.draw({centerY:priorMode==='worldmap'?240:330});drawNativeDialog(milliseconds);
   input.gamepads(navigator.getGamepads?.(), settings.deadzone);
-  if (mode !== 'playing' || document.querySelector('dialog[open]')) {
+  if (mode !== 'playing' || anyDialogOpen()) {
     const state = input.consume(), modalHandled=menuInput(state);
     if (!modalHandled && state.pressed.has('pause') && mode !== 'credits') { if (mode === 'paused') resume(); else pause(); }
   }
@@ -1129,7 +1134,7 @@ function frame(milliseconds) {
   //Those transitions discard both the saved origin and this local interval.
   if(lastAudioFrameMilliseconds===null)audioElapsed=0;
   if(menuPreview||mode==='worldmap'||(mode==='paused'&&priorMode==='worldmap'))mapView?.draw(milliseconds);
-  if (!scene || ['gate', 'video', 'paused'].includes(mode) || $('#loading').hidden === false || (document.querySelector('dialog[open]')&&mode!=='menu')) {
+  if (!scene || ['gate', 'video', 'paused'].includes(mode) || $('#loading').hidden === false || (anyDialogOpen()&&mode!=='menu')) {
     clock.reset();
     if((mode==='paused'||(!scene&&mode==='worldmap'))&&audio.context?.state==='running'){
       if(audioElapsed>clock.maxGapSeconds*1000){pause({focusLoss:true});status('Paused after a rendering interruption. Continue when ready.');}
@@ -1166,8 +1171,6 @@ function frame(milliseconds) {
     sceneTime = sceneTicks / 125;
     dispatchSceneTick(tick,state);
   });
-  //PD093: proxy display poses deferred during the tick batch are computed once here.
-  flushPendingPoses();
   if (!scene) return;
   if (result.interrupted) { pause({focusLoss:true}); status('Paused after a rendering interruption. Continue when ready.'); return; }
   const renderTick=scene.boundaryRenderTick??sceneTicks;
@@ -1235,7 +1238,8 @@ function frame(milliseconds) {
   renderTransitionPresentation();
 }
 try {
-  renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: true, alpha: false, stencil:true });
+  if(touchDevice)THREE.ShaderChunk.colorspace_pars_fragment=fastSrgbOutput(THREE.ShaderChunk.colorspace_pars_fragment); //PD103
+  renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: !touchDevice, alpha: false, stencil:true }); //PD101
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setClearColor(0x000000); resize();
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); pause({focusLoss:true}); status('Graphics context lost. Waiting for the browser to restore rendering…'); });
   //PD091: Three re-creates its GPU state on restore and re-uploads resources on the next draw.

@@ -1,3 +1,4 @@
+import {clonePlain} from './clone-plain.js';
 import {nativeActorEmitterVertices} from './actor-anchors.js';
 const f=Math.fround,vec=value=>String(value??'0,0,0').split(',').map(n=>f(Number(n)));
 function color(value){const parts=String(value??0).split(',').map(Number);return parts.length===3?((parts[0]&255)<<16)|((parts[1]&255)<<8)|(parts[2]&255):Number(value)>>>0;}
@@ -21,14 +22,15 @@ export class NativeCharacterParticleAttachments {
   }
   update(tick){if(tick&3)return;
     for(const r of this.records.values())if(r.active){
-      const a=this.enemies.actors[r.actorIndex],pose={...a,motion:a.blendFrames?a.sourceMotion:a.motion,frame:Math.trunc(a.blendFrames?a.sourceFrame:a.frame)};
+      //PD154: the actor's other fields are read through, not copied.
+      const a=this.enemies.actors[r.actorIndex],pose=Object.create(a);pose.motion=a.blendFrames?a.sourceMotion:a.motion;pose.frame=Math.trunc(a.blendFrames?a.sourceFrame:a.frame);
       //43cb50 samples only the first/source integer pose with416440; it
       // deliberately does not interpolate the two rendered poses.
       const v=this.vertices(pose,0,{coordinateZ:this.coordinateZ});if(!v)continue;
       const position=[0,1,2].map(k=>f(f(f(v[2][k]+v[1][k])+v[0][k])*f(1/3)));
       r.descriptor.position=position;r.descriptor.min=position.map((n,k)=>f(n+r.min[k]));r.descriptor.max=position.map((n,k)=>f(n+r.max[k]));
-      if(r.pending){r.handle=this.spawn?.(structuredClone(r.descriptor));r.pending=false;}
-      else this.updateDescriptor?.(r.handle,structuredClone(r.descriptor));
+      if(r.pending){r.handle=this.spawn?.(clonePlain(r.descriptor));r.pending=false;}
+      else this.updateDescriptor?.(r.handle,clonePlain(r.descriptor));
     }
   }
   capture(){return structuredClone([...this.records]);}

@@ -23,7 +23,7 @@ function fixture(){
  const collider=new NativeProxyCollision(data,caseData.placement),actor={mesh,data,frame:0,playing:true,reverse:false,complete:false,flags:caseData.placement.flags|0x100000,animation:new ModelAnimation(data,mesh)};
  const world=new TriangleWorld([]),scene={difficulty:2,id:'level.08',data:{zones:[],scripts:{particle:'',prog_ini:'a_kladka_1.vPlay(0,1)',prog_run:''}},scene:new Scene(),sky:{object:new Object3D()},enemies:{random:new EnemyRandom(),resolve(){}},proxyActors:new Map([[caseData.name,actor]]),proxyColliders:new Map([[caseData.placement.sourceOffset,{actor,collider,version:-1,matrix:new Matrix4()}]]),collisionWorld:world};
  scene.scene.background=new Color(0);scene.scene.add(mesh);
- for(const name of['refreshProxyQueryBounds','captureProxyQueryBounds','restoreProxyQueryBounds','updateCollisionWorld'])scene[name]=OriginalScene.prototype[name].bind(scene);
+ for(const name of['refreshProxyQueryBounds','captureProxyQueryBounds','restoreProxyQueryBounds','updateCollisionWorld','syncProxyCollider','syncProxyColliders'])scene[name]=OriginalScene.prototype[name].bind(scene);
  return {scene,actor,collider,mesh,world};
 }
 

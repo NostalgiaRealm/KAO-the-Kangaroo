@@ -1,6 +1,6 @@
 import {nativeSupportPlacement,nativeSupportFromThree,nativeSupportKeyMatrix,nativeSupportMultiply,nativeSupportModelExchange} from './game/player-support.js';
 import {selectNativeProxyPose} from './proxy-animation.js';
-import {poseNativeProxyWorld,nativeProxyWorldPoseValid} from './proxy-world-pose.js';
+import {poseNativeProxyWorld,nativeProxyWorldPoseValid,nativeProxyOwnerMatrix} from './proxy-world-pose.js';
 import {NativeProxyQueryBounds} from './proxy-query-bounds.js';
 
 /** Native 0x4554c0 creates model-proxy collision triangles from T83d faces.
@@ -9,7 +9,7 @@ import {NativeProxyQueryBounds} from './proxy-query-bounds.js';
 export class NativeProxyCollision {
   constructor(data, placement) {
     this.data = data;
-    this.placement=placement;this.ownerMatrix=nativeSupportPlacement(placement);this.pose=null;
+    this.placement=placement;this.ownerMatrix=nativeProxyOwnerMatrix(placement);this.pose=null; //PD148: frozen placements key the pose cache
     this.queryBounds=new NativeProxyQueryBounds(data,this.ownerMatrix,placement.flags);this.usesCanonicalPose=false;
     const vertexParts=data.objects?.flatMap((object,index)=>Array(object.vertexCount).fill(index));
     this.positions = new Float32Array(data.mesh.sourcePositions.length); this.bounds = null; this.pendingPose = null;
@@ -33,7 +33,7 @@ export class NativeProxyCollision {
   restoreQueryBounds(state,{reset=false}={}){const changed=reset?this.queryBounds.resetNative():this.queryBounds.restore(state);this.part.queryBounds=this.usesCanonicalPose?this.queryBounds.current:null;return changed;}
   setSupportPose({motion,frame=0,playing=false,reverse=false,tick=0,flags=this.placement.flags}={},matrix){
     const pose={motion,flags,...selectNativeProxyPose({frame,frameCount:motion?.frameCount,reverse,playing,flags,tick})},previous=this.pose;
-    const changed=!previous||['motion','flags','sourceFrame','targetFrame','weight'].some(key=>pose[key]!==previous[key]);
+    const changed=!previous||pose.motion!==previous.motion||pose.flags!==previous.flags||pose.sourceFrame!==previous.sourceFrame||pose.targetFrame!==previous.targetFrame||pose.weight!==previous.weight;
     this.pose=pose;
     // Vehicle placement is mutable; ordinary proxy placement is source type6.
     if(matrix&&(flags&0x2000))this.ownerMatrix=nativeSupportFromThree(matrix);
