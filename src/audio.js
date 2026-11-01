@@ -203,11 +203,20 @@ export class GameAudio {
   /**44aad0's retry branch calls45d2a0: the current track restarts at sample0
    * while playback continues. Pause and focus-loss state are left unchanged. */
   restartMusic(){if(this.track)this.music.currentTime=0;}
-  async playCurrentMusic(){const generation=this.musicGeneration;try{await this.music.play();if(generation===this.musicGeneration)this.musicBlocked=false;}catch(error){
-    if(error.name==='NotAllowedError'){if(generation===this.musicGeneration)this.musicBlocked=true;return;}
-    // A deliberate pause/track replacement cancels pending HTMLMedia playback.
-    if(error.name!=='AbortError'||generation===this.musicGeneration)throw error;
-  }}
+  async playCurrentMusic(){
+    const generation=this.musicGeneration;
+    for(let attempt=0;attempt<2;attempt++){
+      try{await this.music.play();if(generation===this.musicGeneration)this.musicBlocked=false;return;}
+      catch(error){
+        if(error.name==='NotAllowedError'){if(generation===this.musicGeneration)this.musicBlocked=true;return;}
+        if(error.name!=='AbortError')throw error;
+        // A deliberate pause/track replacement cancels pending HTMLMedia playback.
+        // PD156: so can something outside the game, such as a browser add-on that
+        // moves the element. Music never stops the game; if it is still wanted, try again.
+        if(generation!==this.musicGeneration||!this.music.paused)return;
+      }
+    }
+  }
   async buffer(url, signal) {
     const context=this.ensureContext();
     return cachedAudioBuffer(this.buffers,url,async()=>{

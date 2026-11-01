@@ -1,0 +1,13 @@
+PD156: Firefox 158.0.1, headless, isolated profiles, startup to the 3D intro (firefox-media-log.mjs).
+
+index-C5H87eci.js, live site, Plasma Integration 2.1 only   gate with the AbortError message: 3 of 3 starts
+index-C5H87eci.js, live site, no add-ons                    intro reached: 2 of 2
+index-C5H87eci.js, live site, uBlock Origin 1.75.0 only     intro reached: 3 of 4 (the other still on a logo video at the 70 s limit)
+index-C2fzQa7R.js, local, Plasma Integration only           intro reached: 2 of 2 (play rejected once, retried, played)
+index-C2fzQa7R.js, local, Plasma, uBlock, Containers        intro reached: 2 of 2 (same)
+index-C2fzQa7R.js, local, no add-ons                        intro reached: 2 of 2 (no rejection)
+
+Failing log, old build:
+ play AUDIO 80.adp.wav / play AUDIO 80.adp.wav / play-REJECT AbortError / play-ok, then the startup error
+Fixed log:
+ play / play / play-REJECT AbortError / play (retry) / play-ok / play-ok, intro continues

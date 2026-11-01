@@ -4490,3 +4490,34 @@ Other budgets on the same quiet machine: 826×372 (`640 × 480`) gave 30.9–51.
 **Risk outside level.01.** PD107, PD113, PD116, PD120, PD128, PD129, PD132, PD140 and PD142 change when work happens in every scene. They were verified only on level.01. Levels with reflections, vehicles, exploding proxies and dynamic lights exercise paths this pass did not run in play.
 
 **Build.** `index-C5H87eci.js`, 1,267,436 bytes, SHA-256 `b8dd45e23de3df88534fa2aa342712ebc42ae7b93bb498e1ebed288cba30023a`, CSS `index-7IjWmZM6.css`. Evidence: `evidence/browser/mobile-perf-20261031/`. Not deployed.
+
+## PD156 — Interrupted music start stopped the game (port defect)
+
+**2026-10-31 — Proposal recorded before the edit.** In the user's Firefox profile, the 3D intro failed with "Unable to start the game" and Firefox's message "The fetching process for the media resource was aborted by the user agent at the user's request." Private windows and new profiles worked.
+
+**Evidence.** On `index-C5H87eci.js` in isolated Firefox 158 profiles against the live site, with every media call logged: with only the Plasma Integration add-on (`plasma-browser-integration@kde.org` 2.1), both starts reached the error. With no add-ons, both starts worked. Three runs with uBlock Origin 1.75.0 at default settings worked; a fourth was still on a logo video at the 70-second limit. In the failing runs the music's `play()` is rejected with `AbortError` about 2 ms after the call, with no `pause()` or `load()` from the page's own code, and the game's next `play()` succeeds. The add-on's page script replaces `window.Audio` and briefly adds the element to the DOM.
+
+**Defect.** `GameAudio.playCurrentMusic` tolerates `AbortError` only when the game itself cancelled the play. The film path awaits it (`await audio.playMusic`), so an interruption from outside the game became a startup failure. Native music has no such failure mode.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD156 | Music `AbortError` | An `AbortError` never fails the caller. If the game still wants this music and the element is paused, try once more. Other errors, such as an unsupported file, stay visible. |
+
+### PD156 outcome — interrupted music start: corrected
+
+`playCurrentMusic` no longer fails its caller on `AbortError`. If the same music is still wanted and the element is paused, it tries once more; a second interruption gives up quietly and a later resume starts the music. `NotAllowedError` and other errors behave as before.
+
+**Result** (`evidence/browser/pd156-firefox-20261031/`, Firefox 158 headless, isolated profiles):
+
+| Build | Add-ons | Result |
+| --- | --- | --- |
+| `index-C5H87eci.js` (live) | Plasma Integration | The startup error, 3 of 3 starts |
+| `index-C2fzQa7R.js` | Plasma Integration | 3D intro reached, 2 of 2; rejected once, retried, played |
+| `index-C2fzQa7R.js` | Plasma Integration, uBlock Origin, Multi-Account Containers | 3D intro reached, 2 of 2 |
+| `index-C2fzQa7R.js` | None | 3D intro reached, 2 of 2; no rejection |
+
+**Tests.** 1,604 Node tests pass. `audio-cancellation` "uncancelled music playback errors remain visible" asserted the defect, so it now uses another error; two PD156 cases cover the retry and the cases that must not retry.
+
+**Limits.** The check ends when the intro starts, in headless Firefox: playing audio was confirmed from the `play()` results, not by listening. The add-on's copies had default settings. The exact way the add-on interrupts the play was not traced. `StartupVideoPlayback` has a similar rule for `AbortError` and is unchanged, as no failure was observed there. Nothing else was re-measured for this one-function change.
+
+**Build.** `index-C2fzQa7R.js`, 1,267,492 bytes, SHA-256 `3dfea1d3c120d942ae3b694addf2884e3e6426082da2db3ac94173f4f602f653`, CSS `index-7IjWmZM6.css`. Not committed or deployed at the time of this entry.
