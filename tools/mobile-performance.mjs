@@ -21,6 +21,7 @@ const context = await browser.newContext(device), page = await context.newPage()
 page.on('pageerror', e => errors.push(e.message));
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 await page.addInitScript(storedSettings => {
+  performance.setResourceTimingBufferSize(20000); // The default keeps only the first 250 entries.
   if (storedSettings) localStorage.setItem('kao-port-v1:settings', JSON.stringify({ version: 1, data: JSON.parse(storedSettings) }));
   // Time each animation-frame callback of the game's own loop.
   const raf = window.requestAnimationFrame.bind(window), perf = window.__perf = { work: [], stamps: [], record: false };
@@ -49,14 +50,15 @@ await page.waitForTimeout(3000); await resume();
 if (process.env.HIDE_HUD) await page.addStyleTag({ content: `${process.env.HIDE_HUD}{display:none!important}` });
 if (process.env.EXTRA_CSS) await page.addStyleTag({ content: process.env.EXTRA_CSS });
 const sample = async ms => {
-  await page.evaluate(() => { const p = window.__perf; p.work = []; p.stamps = []; p.record = true; p.tick0 = window.__kao.tick; p.t0 = performance.now(); p.paused = 0;
+  await page.evaluate(() => { const p = window.__perf; p.work = []; p.stamps = []; p.record = true; p.tick0 = window.__kao.tick; p.t0 = performance.now(); p.paused = 0; p.resources0 = performance.getEntriesByType('resource').length;
   });
   let pauses = 0; const end = Date.now() + ms;
   while (Date.now() < end) { await page.waitForTimeout(400); if (await mode() === 'paused') { pauses++; await resume(); } }
   return { ...(await page.evaluate(() => {
     const p = window.__perf; p.record = false; const t = performance.now() - p.t0, g = p.stamps.slice(1).map((v, i) => v - p.stamps[i]), s = [...g].sort((a, b) => a - b), w = [...p.work].sort((a, b) => a - b);
     const q = (a, f) => +(a[Math.floor(a.length * f)] ?? 0).toFixed(1);
-    return { fps: +(g.length * 1000 / Math.max(1, s.reduce((a, b) => a + b, 0))).toFixed(1), frames: g.length, ticksPerSecond: Math.round((window.__kao.tick - p.tick0) * 1000 / t),
+    const fetched = performance.getEntriesByType('resource').slice(p.resources0);
+    return { fetched: fetched.length, fetchedKiB: Math.round(fetched.reduce((a, e) => a + (e.decodedBodySize || 0), 0) / 1024), fetchMs: Math.round(fetched.reduce((a, e) => a + e.duration, 0)), fetchedNames: fetched.slice(0, 12).map(e => e.name.split('/assets/').pop()), over50: g.filter(v => v > 50).length, over100: g.filter(v => v > 100).length, fps: +(g.length * 1000 / Math.max(1, s.reduce((a, b) => a + b, 0))).toFixed(1), frames: g.length, ticksPerSecond: Math.round((window.__kao.tick - p.tick0) * 1000 / t),
       gapP50: q(s, .5), gapP95: q(s, .95), gapMax: +(s.at(-1) ?? 0).toFixed(0), workP50: q(w, .5), workP95: q(w, .95), workMean: +(w.reduce((a, b) => a + b, 0) / Math.max(1, w.length)).toFixed(1), ticksPerFrame: +((window.__kao.tick - p.tick0) / Math.max(1, g.length)).toFixed(1) };
   })), autoPauses: pauses };
 };
