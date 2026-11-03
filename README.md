@@ -14,7 +14,7 @@ python3 tools/prepare_assets.py \
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/`. The splash, logo videos and intro start automatically. If the browser blocks autoplay with sound, playback begins muted and sound becomes available on the first interaction. During the Titus splash or either logo movie, hold **E** or the bottom-right **Skip** button for **1.5 seconds** to skip all remaining startup logos together (on touch screens a single press anywhere skips instead). The 3D intro is skipped separately with a fresh hold. Releasing early cancels. Escape also skips the in-engine intro. Original font/logo/menu geometry are loaded from converted assets. New Game starts the ordinary campaign. Movement is camera-relative by default; Options → Movement controls restores the original tank controls. Click an unlocked level on the map to enter it immediately; keyboard and gamepad selection and confirmation remain available.
+Open `http://127.0.0.1:5173/`. The splash, logo videos and intro start automatically. If the browser blocks autoplay with sound, playback begins muted and sound becomes available on the first interaction. During the Titus splash or either logo movie, hold **E** or the bottom-right **Skip** ring for **2 seconds** to skip all remaining startup logos together (they show only on the first launch in a browser) (on touch screens a single press anywhere skips instead). The 3D intro is skipped separately with a fresh hold. Releasing early cancels. Escape also skips the in-engine intro. Original font/logo/menu geometry are loaded from converted assets. New Game starts the ordinary campaign. Movement is camera-relative by default; Options → Movement controls restores the original tank controls. Click an unlocked level on the map to enter it immediately; keyboard and gamepad selection and confirmation remain available.
 
 Requirements: Node.js22.12+ (tested24.13.1), npm, Python3 with Pillow, FFmpeg/ffprobe, and a C compiler for the original ADPCM converter. System packages were already available on the local machine. The preparation script takes an explicit source directory; substitute the location of your own supplied installation. It reads original files and writes only to this project. Prepared assets currently take approximately700MB; extracted sources, analysis evidence, cloned reference prefix and build output require additional space. Runtime asset URLs are relative to the deployment and contain no `/home/rick` dependency.
 
@@ -55,8 +55,9 @@ One-time setup:
 
 ## Controls and settings
 
-The Titus splash, logo movies and in-engine intro have a visible hold-progress bar.
-Hold E or press and hold Skip for 1.5 seconds to skip the complete logo group;
+The Titus splash and logo movies show only on the first launch in a browser (PD158); later launches start with the in-engine intro. The first click or tap makes the game fullscreen (PD159).
+The logo group and the in-engine intro show a Skip ring that fills while held (PD160).
+Hold E or press and hold Skip for 2 seconds to skip the complete logo group;
 release and hold again to skip the separate 3D intro. Keyboard users can also focus Skip and hold Enter or Space.
 Moving a touch outside the button or losing focus cancels progress. Intro shot
 changes keep the same hold; pausing requires a new hold after resuming. The

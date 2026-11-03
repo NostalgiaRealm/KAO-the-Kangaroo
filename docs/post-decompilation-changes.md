@@ -4538,3 +4538,29 @@ Other budgets on the same quiet machine: 826×372 (`640 × 480`) gave 30.9–51.
 - **Node.** `tests/game-icon.test.js` checks the page link and the icon's structure (two 32×32 images, 4 and 8 bits, laid out back to back), and that the exporter reproduces the file from the original `kao.exe` when the installation is present. 1,607 tests pass.
 - **Firefox 158**, isolated profile, local build: the icon is served as `image/x-icon` and decodes at 32×32.
 - **Not run.** Chromium and WebKit were not checked: Playwright's browser downloads are no longer on this machine.
+
+## PD158–PD159 — Startup logos once, fullscreen on first click (browser adaptations)
+
+**2026-11-03 — Proposals recorded before the edits.** At the user's request.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD158 | Startup logos every launch | The original shows the Titus splash and the X-Ray and Tate movies on every launch. Show them only until they have finished or been skipped once in this browser, remembered in its storage (`kao-port-v1:startupLogos`). Later launches go straight to the in-engine 3D intro, which is unchanged. If storage is unavailable, the logos keep showing. |
+| PD159 | Fullscreen | The game enters fullscreen on the first click or tap of each page load, from a trusted pointer release outside the Fullscreen button. A user who leaves fullscreen is not forced back in; the button still toggles it. Browsers without element fullscreen (iPhone Safari) are unaffected. |
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD160 | Skip hold indicator | At the user's request, the hold-to-skip control matches the RedCat Spookkasteel port: no panel, a white "Skip" label beside a 44-pixel ring that fills clockwise from the top over 2 seconds, with the key (E) in its centre. The hold becomes 2 seconds instead of 1.5 (PD numbers from the 2026-10-27 request). The control stays a button, so a mouse or pen can still hold it; touch screens keep PD100's tap-anywhere skip. |
+
+### PD158–PD160 outcomes
+
+All three are implemented: `src/platform/startup-once.js` (PD158, PD159), and the ring markup, styles and 2-second default in `index.html`, `src/style.css` and `src/platform/movie-skip.js` (PD160).
+
+**Firefox 158, isolated profiles** (`evidence/browser/pd158-pd160-20261103/`):
+- **PD158.** The first launch runs splash, X-Ray and Tate, then the intro (24 s) and stores `{"seen":true}`. The second launch goes from boot straight to the intro in 2 s. A 2-second hold during the splash skips the group and is also remembered.
+- **PD160.** At 1 s the ring is half filled (51 %); 2 seconds skip; a 1.5-second hold no longer skips the 3D intro. Screenshot: `skip-ring-mid-hold.png`.
+- **PD159, not verified in a browser.** The click handler runs and requests fullscreen, but headless Firefox rejects every fullscreen request, even from a plain test page. Chromium and WebKit could not be run here.
+
+**Tests.** 1,611 Node tests pass. New: `tests/startup-once.test.js` and a PD160 case in `tests/movie-skip.test.js`. The existing movie-skip logic tests now pass `duration:1500` explicitly, so they still test the hold logic at the timings they were written for. `tests/browser/movie-skip.spec.js` was updated to the 2-second hold but not run, since its browser is not installed. `launch-retry-lifecycle` gained the two new helpers in its fixture.
+
+**Build.** `index-CpEa66dg.js`, 1,268,266 bytes, SHA-256 `b88507a8254f0020e700891b53abdf7daa693320e8257950cd8f9cecb85eb61a`, CSS `index-CmCRPLf3.css`. Not committed or deployed at the time of this entry.

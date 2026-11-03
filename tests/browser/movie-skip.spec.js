@@ -25,17 +25,17 @@ test('E hold from X-Ray skips all remaining logos and requires a fresh hold for 
  await page.keyboard.up('KeyE');expect(await progress.evaluate(p=>p.value)).toBe(0);await expect(movie).toHaveAttribute('src',/x-ray\.mp4/);
  await page.keyboard.down('KeyE');await page.waitForTimeout(300);
  await page.evaluate(()=>window.dispatchEvent(new Event('blur')));expect(await progress.evaluate(p=>p.value)).toBe(0);expect(await movie.evaluate(v=>v.paused)).toBe(true);
- await page.waitForTimeout(1650);await page.keyboard.down('KeyE');await page.waitForTimeout(100);await expect(movie).toHaveAttribute('src',/x-ray\.mp4/);expect(await progress.evaluate(p=>p.value)).toBe(0);
+ await page.waitForTimeout(2150);await page.keyboard.down('KeyE');await page.waitForTimeout(100);await expect(movie).toHaveAttribute('src',/x-ray\.mp4/);expect(await progress.evaluate(p=>p.value)).toBe(0);
  await page.keyboard.up('KeyE');await movie.click();
  const firstStart=await page.evaluate(()=>performance.now());await page.keyboard.down('KeyE');
- await engineIntro(page);const firstEnd=await page.evaluate(()=>performance.now());expect(firstEnd-firstStart).toBeGreaterThanOrEqual(1500);
+ await engineIntro(page);const firstEnd=await page.evaluate(()=>performance.now());expect(firstEnd-firstStart).toBeGreaterThanOrEqual(2000);
  expect(observations.movieRequests.some(url=>/\/x-ray\.mp4(?:\?|$)/.test(url))).toBe(true);
  expect(observations.movieRequests.some(url=>/\/tate\.mp4(?:\?|$)/.test(url))).toBe(false);
  // Keep the original physical key held through the entire logo/intro boundary.
- await page.keyboard.down('KeyE');await page.waitForTimeout(1650);expect(await page.evaluate(()=>__kao.mode)).toBe('intro');expect(await progress.evaluate(p=>p.value)).toBe(0);
+ await page.keyboard.down('KeyE');await page.waitForTimeout(2150);expect(await page.evaluate(()=>__kao.mode)).toBe('intro');expect(await progress.evaluate(p=>p.value)).toBe(0);
  await page.keyboard.up('KeyE');await page.keyboard.down('KeyE');await page.waitForTimeout(400);await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
  await expect(page.locator('#pause')).toBeVisible();await expect(page.locator('#movie-skip')).toBeHidden();expect(await progress.evaluate(p=>p.value)).toBe(0);
- await page.locator('#resume').click();await expect(page.locator('#movie-skip')).toBeVisible();await page.keyboard.down('KeyE');await page.waitForTimeout(1650);expect(await page.evaluate(()=>__kao.mode)).toBe('intro');
+ await page.locator('#resume').click();await expect(page.locator('#movie-skip')).toBeVisible();await page.keyboard.down('KeyE');await page.waitForTimeout(2150);expect(await page.evaluate(()=>__kao.mode)).toBe('intro');
  await page.keyboard.up('KeyE');await page.keyboard.down('KeyE');await expect(page.locator('#menu')).toBeVisible();await page.keyboard.up('KeyE');await expect(page.locator('#movie-skip')).toBeHidden();
  const ended=await page.evaluate(()=>window.__skipMovieEnds);expect(ended).toEqual([]);expect(observations.errors).toEqual([]);
  await fs.writeFile(`evidence/browser/${evidencePrefix}-keyboard.json`,JSON.stringify({scope:'Isolated browser; short E release and controlled focus loss in X-Ray, resumed playback, one hold skips the remaining logo group without requesting Tate, held-key quarantine into the separate engine intro, and intro pause/resume followed by a fresh hold to menu. No campaign input.',firstHoldToIntroObservedMs:firstEnd-firstStart,ended,...observations},null,2)+'\n');

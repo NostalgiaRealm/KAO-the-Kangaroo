@@ -13,7 +13,7 @@ function fixture(){
   button.getBoundingClientRect=()=>({left:10,top:20,right:130,bottom:70});
   button.setPointerCapture=id=>captures.add(id);button.hasPointerCapture=id=>captures.has(id);
   button.releasePointerCapture=id=>{captures.delete(id);button.dispatchEvent(event('lostpointercapture',{pointerId:id}));};
-  const control=new MovieSkipControl({root,button,progress,target,document:doc,now:()=>wall,requestFrame:fn=>{frames.set(++id,fn);return id;},cancelFrame:id=>frames.delete(id)});
+  const control=new MovieSkipControl({duration:1500,root,button,progress,target,document:doc,now:()=>wall,requestFrame:fn=>{frames.set(++id,fn);return id;},cancelFrame:id=>frames.delete(id)});
   const key=(type,code='KeyE',props={})=>{const e=event(type,{code,repeat:false,...props});target.dispatchEvent(e);return e;};
   const pointer=(type,props={})=>{const e=event(type,{pointerId:1,button:0,buttons:1,isPrimary:true,clientX:40,clientY:40,...props});button.dispatchEvent(e);return e;};
   const advance=ms=>{wall+=ms;const queued=[...frames.values()];frames.clear();for(const fn of queued)fn(wall);};
@@ -124,7 +124,7 @@ test('touch tap mode: hidden button, one fresh press anywhere skips at once and 
  const target=new EventTarget(),doc=new EventTarget(),button=new EventTarget(),root={hidden:false},progress={value:0};doc.hidden=false;
  button.classList={add(){},remove(){}};button.hasPointerCapture=()=>false;
  let tap=true,allow=true,wall=0,skips=0;
- const control=new MovieSkipControl({root,button,progress,target,document:doc,isTapMode:()=>tap,canTap:()=>allow,now:()=>wall,requestFrame:()=>0,cancelFrame:()=>{}});
+ const control=new MovieSkipControl({duration:1500,root,button,progress,target,document:doc,isTapMode:()=>tap,canTap:()=>allow,now:()=>wall,requestFrame:()=>0,cancelFrame:()=>{}});
  const press=(type,props={})=>{const e=event(type,{pointerId:3,button:0,isPrimary:true,pointerType:'touch',...props});doc.dispatchEvent(e);return e;};
  control.begin(()=>skips++);assert.equal(root.hidden,true,'the Skip button and hint stay hidden on touch');
  allow=false;assert.equal(press('pointerdown').defaultPrevented,false);assert.equal(skips,0,'controls/dialogs keep their taps');allow=true;
@@ -137,4 +137,14 @@ test('touch tap mode: hidden button, one fresh press anywhere skips at once and 
  wall=1200;assert.equal(press('click').defaultPrevented,true);wall=2000;assert.equal(press('pointerup').defaultPrevented,false,'swallowing ends after its window');
  tap=false;control.begin(()=>skips++);assert.equal(root.hidden,false,'mouse/keyboard keep the hold button');
  assert.equal(press('pointerdown',{pointerType:'mouse'}).defaultPrevented,false);assert.equal(skips,2);control.dispose();
+});
+test('PD160: the default hold is 2 seconds and fills the ring and its progressbar value',()=>{
+ const target=new EventTarget(),doc=new EventTarget(),button=new EventTarget(),root={hidden:true},bar={value:null,setAttribute:(k,v)=>{bar[k]=v;}};
+ const progress={value:0,style:{strokeDashoffset:''},closest:()=>bar};let wall=0,frame=null,skips=0;doc.hidden=false;button.classList={add(){},remove(){}};
+ const control=new MovieSkipControl({root,button,progress,target,document:doc,now:()=>wall,requestFrame:fn=>(frame=fn,1),cancelFrame:()=>{frame=null;}});
+ assert.equal(control.duration,2000);control.begin(()=>skips++);
+ const e=new Event('keydown',{cancelable:true});Object.defineProperty(e,'code',{value:'KeyE'});Object.defineProperty(e,'repeat',{value:false});target.dispatchEvent(e);
+ wall=500;frame();assert.equal(progress.style.strokeDashoffset,'75');assert.equal(bar['aria-valuenow'],'25');
+ wall=1999;frame();assert.equal(skips,0);wall=2000;frame();assert.equal(skips,1);assert.equal(progress.style.strokeDashoffset,'100');assert.equal(bar['aria-valuenow'],'0');
+ control.dispose();
 });

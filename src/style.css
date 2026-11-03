@@ -34,8 +34,13 @@
 #pause-logo{position:absolute;left:27.34375%;top:-12.5%;width:45.3125%;height:60.416667%;object-fit:contain;pointer-events:none;}
 #pause{z-index:8;min-width:0}
 :root #pause .frontend-menu-button{margin:0;min-width:0}
-#movie-skip{position:absolute;z-index:6;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:.35rem;max-width:calc(100vw - 2rem);padding:.65rem;background:#000b;border-radius:8px;text-align:center}
-#movie-skip-button{min-width:96px;min-height:48px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#movie-skip-progress{display:block;width:100%;height:6px;appearance:none;border:0;border-radius:3px;overflow:hidden;background:#ffffff40;color:#ffe441;pointer-events:none}
-#movie-skip-progress::-webkit-progress-bar{background:#ffffff40}#movie-skip-progress::-webkit-progress-value{background:#ffe441}#movie-skip-progress::-moz-progress-bar{background:#ffe441}
-#movie-skip-hint{font-size:.75rem;line-height:1.35;color:#fff;pointer-events:none}
+/* PD160: the RedCat Spookkasteel port's hold-to-skip ring. */
+#movie-skip{position:absolute;z-index:6;right:max(24px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));pointer-events:none}
+#movie-skip[hidden]{display:none}
+#movie-skip-button{display:flex;align-items:center;gap:12px;margin:0;padding:0;border:0;background:none;color:white;font:18px system-ui,sans-serif;text-shadow:0 1px 5px #000;pointer-events:auto;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#movie-skip-button:hover,#movie-skip-button:focus,#movie-skip-button:active,#movie-skip-button.held{background:none;color:white}
+.skip-circle{position:relative;width:44px;height:44px;display:grid;place-items:center}
+.skip-circle svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke-width:3}
+.skip-track{stroke:#ffffff40}
+#movie-skip-progress{stroke:#fff;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
+.skip-circle b{font-size:16px}

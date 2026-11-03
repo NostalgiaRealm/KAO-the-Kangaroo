@@ -13,6 +13,7 @@ import { OriginalScene } from './scene.js';
 import { loadJSON, loadText, assetURL } from './assets.js';
 import { ActionInput, ACTIONS, attachInput } from './platform/input.js';
 import { attachTouchStick, isTouchDevice, touchControlsEnabled } from './platform/touch-controls.js';
+import { installClickFullscreen, rememberStartupLogos, startupLogosSeen } from './platform/startup-once.js';
 import { navigateMenuControls } from './platform/menu-input.js';
 import { MovieSkipControl } from './platform/movie-skip.js';
 import { StartupVideoPlayback, installStartupAudioUnlock } from './platform/startup-playback.js';
@@ -89,6 +90,8 @@ const transitionPresentation = new NativeTransitionPresentation();
 // PD087: at most 10 ticks (80 ms) per rendered frame; slower devices run in slow motion.
 const clock = new SimulationClock(1 / 125, { maxStepsPerFrame: 10 }), input = new ActionInput(), audio = new GameAudio(settings);
 let videoPlayback = null, startupLogos = null;
+//PD159: fullscreen on the first click or tap; registered on window so tap-to-skip cannot swallow it.
+installClickFullscreen({target:window,element:$('#game'),document,exclude:event=>!!event.target?.closest?.('#fullscreen')});
 // Register before hold-to-skip, which consumes E and touch events.
 installStartupAudioUnlock({target:window,document,unlockAudio:()=>audio.unlock(),getVideo:()=>videoPlayback,onError:error=>status(error.message)});
 // Touch screens skip films and logos with a single press anywhere (no button).
@@ -342,7 +345,8 @@ async function start() {
     refreshSaveButtons();
     $('#scene-list').replaceChildren(...manifest.scenes.map(s => new Option(s.id, s.id)));
     // Static 0x44c1e0 and isolated native capture establish X-Ray then Tate.
-    await playStartupLogos();
+    //PD158: only until they have finished or been skipped once in this browser.
+    if(!startupLogosSeen(store)){await playStartupLogos();rememberStartupLogos(store);}
     await playIntro();
   } catch (e) { bootStarted = false; showMode('gate'); $('#retry-start').disabled = false; status(e.message); }
 }

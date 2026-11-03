@@ -24,7 +24,7 @@ function startupFixture({failFont=false,pendingFont=null}={}){
     NativeCampaign:class{constructor(){this.metadata={};}},WorldMapView:class{async load(){}},CreditsView:class{async load(){}},
     OriginalFont:class{constructor(){counts.font++;}async load(){counts.fontLoads++;if(pendingFont)await pendingFont.promise;if(failFont){failFont=false;throw Error('font decode failed');}}},
     OriginalMenu:class{constructor(){counts.menus++;}},OriginalLoading:class{constructor(){counts.loading++;}},
-    async initializeFrontend(){counts.frontend++;},refreshSaveButtons(){},async playStartupLogos(){},async playIntro(){counts.intro++;context.mode='intro';},Option:class{},startSelectedLevel(){},pause(){},
+    async initializeFrontend(){counts.frontend++;},refreshSaveButtons(){},async playStartupLogos(){},startupLogosSeen(){return false;},rememberStartupLogos(){},async playIntro(){counts.intro++;context.mode='intro';},Option:class{},startSelectedLevel(){},pause(){},
   });
   vm.runInContext(section('async function start()','async function playSplash('),context);
   return{context,counts,messages,dom};

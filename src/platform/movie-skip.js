@@ -6,7 +6,7 @@
 export class MovieSkipControl {
   constructor({root,button,progress,target=window,document:doc=document,surface=doc,
     isTapMode=()=>false,canTap=()=>true,swallowMs=700,
-    now=()=>performance.now(),requestFrame=fn=>requestAnimationFrame(fn),cancelFrame=id=>cancelAnimationFrame(id),duration=1500}) {
+    now=()=>performance.now(),requestFrame=fn=>requestAnimationFrame(fn),cancelFrame=id=>cancelAnimationFrame(id),duration=2000}) {
     Object.assign(this,{root,button,progress,doc,now,requestFrame,cancelFrame,duration,isTapMode,canTap,swallowMs});
     this.callback=null;this.hold=null;this.frame=null;this.keysDown=new Set();this.listeners=[];this.swallowUntil=-Infinity;
     const listen=(node,type,fn,capture=false)=>{node.addEventListener(type,fn,capture);this.listeners.push(()=>node.removeEventListener(type,fn,capture));};
@@ -65,15 +65,21 @@ export class MovieSkipControl {
     if(!this.hold||!this.callback)return;
     if(this.doc.hidden){this.cancel();return;}
     const elapsed=Math.max(0,this.now()-this.hold.start);
-    this.progress.value=Math.min(this.duration,elapsed);
+    this.render(Math.min(this.duration,elapsed));
     if(elapsed>=this.duration){const callback=this.callback;this.end();callback();}
     else this.frame=this.requestFrame(()=>this.advance(hold));
   }
   cancel() {
     const pointerId=this.hold?.pointerId;this.hold=null;
     if(this.frame!==null)this.cancelFrame(this.frame);this.frame=null;
-    this.progress.value=0;this.button.classList.remove('held');
+    this.render(0);this.button.classList.remove('held');
     if(pointerId!==undefined&&this.button.hasPointerCapture(pointerId))this.button.releasePointerCapture(pointerId);
+  }
+  /** Held milliseconds; PD160 draws them as the ring's filled share. */
+  render(held) {
+    const progress=this.progress;progress.value=held;
+    if(progress.style)progress.style.strokeDashoffset=String(100*(1-held/this.duration));
+    progress.closest?.('[role=progressbar]')?.setAttribute('aria-valuenow',String(Math.round(100*held/this.duration)));
   }
   end() {
     this.callback=null;this.cancel();this.root.hidden=true;
