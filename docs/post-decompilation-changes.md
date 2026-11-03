@@ -4521,3 +4521,20 @@ Other budgets on the same quiet machine: 826×372 (`640 × 480`) gave 30.9–51.
 **Limits.** The check ends when the intro starts, in headless Firefox: playing audio was confirmed from the `play()` results, not by listening. The add-on's copies had default settings. The exact way the add-on interrupts the play was not traced. `StartupVideoPlayback` has a similar rule for `AbortError` and is unchanged, as no failure was observed there. Nothing else was re-measured for this one-function change.
 
 **Build.** `index-C2fzQa7R.js`, 1,267,492 bytes, SHA-256 `3dfea1d3c120d942ae3b694addf2884e3e6426082da2db3ac94173f4f602f653`, CSS `index-7IjWmZM6.css`. Not committed or deployed at the time of this entry.
+
+## PD157 — The game's icon was missing (port omission)
+
+**2026-11-03 — Proposal recorded before the edit.** The builds and the website use an empty favicon (`<link rel="icon" href="data:,">`), so browsers show no game icon. The original ships no separate `.ico`: the installation has none, and the disc's `AUTORUN.INF` sets its drive icon from `autorun.exe`. The game's own icon is the `RT_GROUP_ICON` resource 114 in `kao.exe` (SHA-256 `cd6b1434…4754`). It holds two 32×32 images, 16 colours (resource 1, 744 bytes) and 256 colours (resource 2, 2,216 bytes), and Windows shows it for the executable and its shortcuts.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD157 | Game icon and favicon | `tools/native/export_icon.py` rebuilds a standard `.ico` from that group. Both images are copied byte for byte; only the directory entries change their resource id to a file offset. `tools/prepare_assets.py` writes it as `public/assets/kao.ico` with the other `kao.exe` exports, and the page links it as the icon. |
+
+### PD157 outcome — game icon: restored
+
+`public/assets/kao.ico` is 2,998 bytes, SHA-256 `c410c66e2171b3a9524c6e8aa652a4b6726d75a6e784bdb536310c71ad576782`. Both images equal, byte for byte, the `RT_ICON` resources 1 and 2 that 7-Zip extracts from `kao.exe`. The page links it with `<link rel="icon" href="./assets/kao.ico" type="image/x-icon">`; the bundle is unchanged (`index-C2fzQa7R.js`).
+
+**Checks.**
+- **Node.** `tests/game-icon.test.js` checks the page link and the icon's structure (two 32×32 images, 4 and 8 bits, laid out back to back), and that the exporter reproduces the file from the original `kao.exe` when the installation is present. 1,607 tests pass.
+- **Firefox 158**, isolated profile, local build: the icon is served as `image/x-icon` and decodes at 32×32.
+- **Not run.** Chromium and WebKit were not checked: Playwright's browser downloads are no longer on this machine.

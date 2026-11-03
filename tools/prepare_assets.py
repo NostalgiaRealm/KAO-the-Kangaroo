@@ -328,5 +328,8 @@ def main():
                         str(source/'kao.exe'),'--output',str(out/'startup-ui.json')],check=True)
         subprocess.run([sys.executable,str(Path(__file__).parent/'native/export_frontend_menus.py'),
                         str(source/'kao.exe'),'--output',str(out/'frontend-menus.json')],check=True)
+        # PD157: the game's icon is kao.exe's icon group; the original has no separate .ico.
+        subprocess.run([sys.executable,str(Path(__file__).parent/'native/export_icon.py'),
+                        str(source/'kao.exe'),'--output',str(out/'kao.ico')],check=True)
     print(json.dumps({'members':len(members),'scenes':len(manifest['scenes']),'models':len(manifest['models']),'errors':manifest['errors']},indent=2))
 if __name__=='__main__':main()
