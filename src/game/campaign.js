@@ -46,6 +46,13 @@ export class NativeCampaign {
       } catch (error) { return { slot, exists: true, valid: false, error: error.message }; }
     });
   }
+  /** PD161: a stored slot as the original .sav file (current.sav, kao1.sav … kao9.sav). */
+  exportSlot(slot) {
+    const record = this.store.read(this._slot(slot));
+    if (record === null) throw new CampaignError('The selected save slot is empty', 'empty-slot');
+    this._decode(record);
+    return { name: slot ? `kao${slot}.sav` : 'current.sav', bytes: Uint8Array.from(record.bytes) };
+  }
   newGame(difficulty = 2) {
     const next = createNativeCampaign(this.metadata.levels.length, difficulty);
     // 00449b50 case1 saves before entering the first level.

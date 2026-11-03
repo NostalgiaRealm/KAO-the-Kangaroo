@@ -60,6 +60,8 @@
         <label>Movement controls <select name="controls"><option value="camera">Camera-relative (Dreamcast-style)</option><option value="tank">Tank controls (original PC)</option></select></label>
         <label>Controller deadzone <input name="deadzone" type="range" min="0.05" max="0.7" step="0.05"></label>
         <details><summary>Customize controls</summary><p class="small">Select a key binding, then press a key. Directional keys follow the Movement controls setting: camera-relative, or the original tank controls.</p><div id="bindings"></div><button type="button" id="restore-bindings">Restore keys</button></details>
+        <fieldset id="save-export"><legend>Export save game</legend><p class="small">Downloads the save as the original game's .sav file.</p>
+          <label>Save <select id="export-slot"></select></label><button type="button" id="export-save">Export</button><p id="export-status" class="small" role="status"></p></fieldset>
         <p id="storage-error" role="alert"></p>
         <button type="submit">Save options</button><button type="button" id="close-options">Back</button>
       </form>

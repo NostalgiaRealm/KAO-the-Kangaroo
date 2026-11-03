@@ -865,8 +865,22 @@ for (const b of document.querySelectorAll('[data-menu]')) b.onclick = () => {
   }
 };
 $('#close-message').onclick = () => $('#message').close();
+//PD161: export a stored save as the original .sav file.
+function refreshSaveExport(){
+  const select=$('#export-slot'),saves=campaign?campaign.slots().filter(slot=>slot.exists&&slot.valid):[];
+  select.replaceChildren(...saves.map(slot=>new Option(slot.slot?`Slot ${slot.slot} (${slot.name})`:`Current game (${slot.name})`,String(slot.slot))));
+  select.disabled=$('#export-save').disabled=!saves.length;$('#export-status').textContent=saves.length?'':'No saved games yet.';
+}
+$('#export-save').onclick=()=>{
+  try{
+    const {name,bytes}=campaign.exportSlot(Number($('#export-slot').value));
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'})),link=document.createElement('a');
+    link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $('#export-status').textContent=`Exported ${name}.`;
+  }catch(error){$('#export-status').textContent=error.message;}
+};
 function openOptions() {
-  cancelBindingCapture();
+  cancelBindingCapture();refreshSaveExport();
   input.clear(); const form = $('#settings-form');
   for (const key of Object.keys(DEFAULT_SETTINGS)) if (form.elements[key]) form.elements[key].value = settings[key];
   bindings(); $('#storage-error').textContent = storageProblem; $('#options').showModal(); resize();

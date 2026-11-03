@@ -4564,3 +4564,7 @@ All three are implemented: `src/platform/startup-once.js` (PD158, PD159), and th
 **Tests.** 1,611 Node tests pass. New: `tests/startup-once.test.js` and a PD160 case in `tests/movie-skip.test.js`. The existing movie-skip logic tests now pass `duration:1500` explicitly, so they still test the hold logic at the timings they were written for. `tests/browser/movie-skip.spec.js` was updated to the 2-second hold but not run, since its browser is not installed. `launch-retry-lifecycle` gained the two new helpers in its fixture.
 
 **Build.** `index-CpEa66dg.js`, 1,268,266 bytes, SHA-256 `b88507a8254f0020e700891b53abdf7daa693320e8257950cd8f9cecb85eb61a`, CSS `index-CmCRPLf3.css`. Not committed or deployed at the time of this entry.
+
+## PD161 — Export a save game to a file (browser addition)
+
+**2026-11-03 — Recorded with the edit.** At the user's request, Browser settings gains "Export save game": choose the current game or a numbered slot and download it as the original `.sav` file (`current.sav`, `kao1.sav` … `kao9.sav`). The download holds exactly the bytes the port stores, the original v4 save layout, so the PC game should be able to read it; that was not tested. Only valid stored saves are listed. As the user asked, no checks were run beyond building.
