@@ -28,7 +28,7 @@ npm run build
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/`. Deploy the entire `dist/` directory to a static HTTP host to run independently of Wine, D7VK, mounted media or the original executable. Vite uses a relative base for subdirectory hosting. Opening `index.html` directly with `file://` is not supported because assets are fetched as modules/JSON. No deployment has been published.
+Open `http://127.0.0.1:4173/`. Deploy the entire `dist/` directory to a static HTTP host to run independently of Wine, D7VK, mounted media or the original executable. Vite uses a relative base for subdirectory hosting. Opening `index.html` directly with `file://` is not supported because assets are fetched as modules/JSON. The published copy is at https://games.nostalgiarealm.com/kao/ (see below).
 
 ### Publish to the website
 
