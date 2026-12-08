@@ -25,6 +25,7 @@ def offset(va):
     raise ValueError(f'Unmapped address {va:#x}')
 def out(name,value):
     path=root/'evidence/native'/name
+    path.parent.mkdir(parents=True,exist_ok=True)  # absent in the release source archive
     path.write_text(json.dumps(value,indent=2)+'\n')
     print(path)
 

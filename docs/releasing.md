@@ -44,7 +44,7 @@ Keep these apart in the notes. A later one does not stand in for an earlier one.
 | Kind | What it says |
 |---|---|
 | Source | The tree's tests pass (`npm test`) |
-| Archive | The source archive unpacks, installs and builds the same site as the `-web.zip` (`distTreeSha256` in BUILD-INFO) |
+| Archive | The source archive unpacks, installs and builds the same site as the `-web.zip`. Compare file by file: a fresh `prepare:assets` is not byte-identical (PNG and video encoder versions, the added `parentIndex` field), so `distTreeSha256` in BUILD-INFO identifies the published build rather than a reproducible one |
 | Gameplay | Someone or something played that part in a browser: [validation.md](validation.md) |
 | Live site | The published URL serves this build |
 | Real device | It works on that device. Only the Fairphone 5 coin fix (PD098) so far |
