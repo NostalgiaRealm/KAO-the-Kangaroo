@@ -1,5 +1,9 @@
 # KAO the Kangaroo browser port
 
+**Play it: <https://games.nostalgiarealm.com/kao/>**
+
+Version 1.0.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.0.0.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo). Releases: [`docs/releasing.md`](docs/releasing.md). The original game files the port is built from are in [`original-game/`](original-game/README.md). Developed through AI-assisted reverse engineering with Claude.
+
 This is a browser port of the supplied Windows disc edition of KAO the Kangaroo (2000). The project contains reproducible original-asset conversion, a Three.js browser runtime, and native behavior analysis. Normal progression has been played through Levels1–6, Boss1 and Levels08–10. Full campaign traversal is stopped under the user's latest instruction; the closed Level11 session is historical, and the latest genuine durable save remains completed Level10. The current work compares and corrects the port against the [recovered original-code corpus](recovered-source/README.md), with proposed and implemented changes in a [separate register](docs/post-decompilation-changes.md). Complete campaign, optional-content and whole-game audiovisual parity remain unverified. See [PLAN.md](PLAN.md) and [feature parity](docs/feature-parity.md) for outstanding work.
 
 ## Prepare and run
@@ -7,23 +11,20 @@ This is a browser port of the supplied Windows disc edition of KAO the Kangaroo 
 Run commands from this project directory:
 
 ```bash
-cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
-npm ci
-python3 tools/prepare_assets.py \
-  --source '/home/rick/Games/kao-original-disc/drive_c/Program Files (x86)/KAO the Kangaroo'
+npm ci                    # also joins original-game/installed/kao.pak from large-files/
+npm run prepare:assets    # converts original-game/installed/ into public/assets/
 npm run dev
 ```
 
 Open `http://127.0.0.1:5173/`. The splash, logo videos and intro start automatically. If the browser blocks autoplay with sound, playback begins muted and sound becomes available on the first interaction. During the Titus splash or either logo movie, hold **E** or the bottom-right **Skip** ring for **2 seconds** to skip all remaining startup logos together (they show only on the first launch in a browser) (on touch screens a single press anywhere skips instead). The 3D intro is skipped separately with a fresh hold. Releasing early cancels. Escape also skips the in-engine intro. Original font/logo/menu geometry are loaded from converted assets. New Game starts the ordinary campaign. Movement is camera-relative by default; Options → Movement controls restores the original tank controls. Click an unlocked level on the map to enter it immediately; keyboard and gamepad selection and confirmation remain available.
 
-Requirements: Node.js22.12+ (tested24.13.1), npm, Python3 with Pillow, FFmpeg/ffprobe, and a C compiler for the original ADPCM converter. System packages were already available on the local machine. The preparation script takes an explicit source directory; substitute the location of your own supplied installation. It reads original files and writes only to this project. Prepared assets currently take approximately700MB; extracted sources, analysis evidence, cloned reference prefix and build output require additional space. Runtime asset URLs are relative to the deployment and contain no `/home/rick` dependency.
+Requirements: Node.js22.12+ (tested24.13.1), npm, Python3 with Pillow, FFmpeg/ffprobe, and a C compiler for the original ADPCM converter. System packages were already available on the local machine. `npm run prepare:assets` reads the original installation in [`original-game/installed/`](original-game/README.md); to convert another copy, run `python3 tools/prepare_assets.py --source <game folder>`. It reads original files and writes only to this project. Prepared assets currently take approximately700MB; extracted sources, analysis evidence, cloned reference prefix and build output require additional space. Runtime asset URLs are relative to the deployment and contain no `/home/rick` dependency.
 
 The original assets remain the original rights holders' content. Runtime code and asset converters are kept separate from generated original-game media. Format research provenance is documented in [asset formats](docs/asset-formats.md).
 
 ## Production build
 
 ```bash
-cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
 npm run build
 npm run preview
 ```
@@ -85,7 +86,6 @@ when new changes, a failure, or an unresolved concern warrants it. The following
 are available full-suite/reference commands, not a checklist for every edit:
 
 ```bash
-cd '/home/rick/Documents/Rebuilds/KAO the Kangaroo'
 npm test
 python3 -m unittest discover -s tests -p 'test_*.py'
 npm run test:browser
@@ -95,7 +95,11 @@ node tools/compare_native_enemies.mjs
 
 Browser automation uses installed Linux Chromium (`/usr/bin/chromium-browser`); override with `CHROMIUM_PATH` where needed. Its headless tests explicitly use SwiftShader. Some browser specs write fixed-name evidence files under `evidence/browser/`; to avoid overwriting historical evidence, run them from a scratch working directory with an absolute `-c` config path. Installed Linux Firefox is checked separately after building, with an explicit bundle and unused report tag: `FIREFOX_EXPECTED_BUNDLE=index-xkOLjxtO.js FIREFOX_TEST_TAG=firefox-local-check-1 node tools/validate_firefox.mjs`. Update the bundle argument if the build changes, and use a new tag for each run; the tool refuses mismatches and existing reports. Neither check establishes physical-device, Safari, Windows/macOS, controller or high-refresh hardware coverage. The desktop in-app Chromium preview is inspected separately. Native captures, decompilation and data tables are under `evidence/`; reports distinguish observed, static and unresolved behavior.
 
-The latest build is `index-DeBn_U0R.js` (2026-10-29), including PD001–PD100.
+Version 1.0.0 includes PD001–PD161; its build identity (bundle name, dist tree hash, input hashes) is in the release's `BUILD-INFO-1.0.0.json`. Later changes are in [the register](docs/post-decompilation-changes.md) and [CHANGELOG.md](CHANGELOG.md). Highlights since PD097:
+
+- **Phone performance (PD101–PD155).** Level 1 runs at 30+ fps at 800×360, DPR 2, with 8× CPU throttling (emulated, software GPU).
+- **Startup and skip (PD156–PD160).** An interrupted music start (Firefox with Plasma Integration) no longer stops the game; the original icon is the favicon; the logos show once per browser; the first click goes fullscreen; the skip hold is a 2-second ring.
+- **Save export (PD161).** Browser settings → Export save game downloads a save as the original `.sav` file.
 - **Touch skipping (PD100).** On touch screens the Skip button is hidden; one press anywhere skips the logos, the intro or the outro.
 - **Portrait main menu (PD099).** In portrait the main menu keeps its original 4:3 vertical framing and crops the sides, instead of showing the edge of the water below the original frame.
 - **Coins on phones (PD098).** Coins and other keyed sprites drew as black squares on a Fairphone 5 (Adreno 643). The fix moves the keyed shader's discard out of uniform branches, verified on the phone.

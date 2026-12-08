@@ -1,6 +1,6 @@
 {
   "name": "kao-browser-port",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,9 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
     "test:browser": "npm run build && playwright test",
-    "prepare:assets": "python3 tools/prepare_assets.py"
+    "prepare:assets": "python3 tools/prepare_assets.py --source original-game/installed",
+    "postinstall": "node tools/large-files.mjs restore",
+    "release:archives": "node tools/package-release.mjs"
   },
   "dependencies": { "three": "0.186.1" },
   "devDependencies": { "@playwright/test": "1.64.1", "vite": "8.3.5" },
