@@ -195,3 +195,27 @@ These checks are separate in kind. None of them is a claim of whole-game parity.
   - gamepad and touch input;
   - the gamma ramp (`SetGammaRamp` is recorded, not applied);
   - Firefox and Safari.
+
+## Live at /kao/ (2026-12-09)
+
+`docs/nginx-kao.conf` is `/etc/nginx/snippets/kao.conf` on the server, in place of the 1.x `/kao/` locations:
+- **`/kao/`:** this port, from `/var/www/games.nostalgiarealm.com/kao-recomp/`. The start page is served uncompressed so
+  the social preview tags are added.
+- **`/kao/classic/`:** the 1.x port, from its unchanged folder `kao/`. `tools/deploy-website.sh` now checks this address.
+- **`/kao-recomp/`:** redirects to `/kao/`.
+
+The site-config backup has the suffix `-kao-switch`. To go back, restore the old three locations and reload.
+
+Checked after the switch:
+- Headers and preview tags on `/kao/`.
+- A `kao.pak` byte range answered 206.
+- The `.gz` copy of `kao.wasm` served.
+- In Chromium, `/kao/` from the intro to level 1 at 62 fps with music. The save import marker and `current.sav` were
+  present in IndexedDB.
+- `/kao/classic/` started the 1.x startup logos with no console errors and all assets answering 200.
+
+Upload a new build with:
+
+```bash
+rsync -rlc --delete --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
+```
