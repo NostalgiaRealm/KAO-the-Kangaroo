@@ -22,7 +22,7 @@ config="${XDG_CONFIG_HOME:-$HOME/.config}/kao-the-kangaroo/deploy.env"
 [ -f "$config" ] && . "$config"
 host="${KAO_DEPLOY_HOST:-Debian}"
 dest="${KAO_DEPLOY_PATH:-/var/www/games.nostalgiarealm.com/kao}"
-url="${KAO_DEPLOY_URL-https://games.nostalgiarealm.com/kao/}"
+url="${KAO_DEPLOY_URL-https://games.nostalgiarealm.com/kao/classic/}"   # /kao/ is the recompiled port since 2026-12-09 (docs/nginx-kao.conf)
 stage="$root/.local/web-deploy/kao"
 dry=
 case "${1:-}" in
