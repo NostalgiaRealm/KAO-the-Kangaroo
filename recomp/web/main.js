@@ -81,7 +81,11 @@ async function play(language) {
   sink.resume();
   resize();
   renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || 2 });
-  const [files, saves] = await Promise.all([fetch('./kao-data/files.json').then((r) => r.json()), store.all().catch(() => ({}))]);
+  // build.json (a production build, tools/recomp/package.mjs) names the folder of this build's game module; the dev
+  // server has none and serves it at game/
+  const site = new URL('./', location.href).href;
+  const build = await fetch(site + 'build.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const [files, saves] = await Promise.all([fetch(site + 'kao-data/files.json').then((r) => r.json()), store.all().catch(() => ({}))]);
   window.__kao = { renderer, sink, ctrl, input };
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   let frames = 0, last = performance.now();
@@ -105,7 +109,7 @@ async function play(language) {
       default: break;
     }
   };
-  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: new URL('../../', import.meta.url).href, language, files, saves });
+  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves });
 }
 const lang = document.getElementById('language');
 document.getElementById('play').addEventListener('click', () => { play(lang.value).catch((e) => say(String(e))); });

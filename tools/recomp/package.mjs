@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+// Production build of the recompiled port: dist/site, a folder any web server can serve (with the headers in
+// docs/nginx-kao-recomp.conf). Usage: node tools/recomp/package.mjs
+//
+//   index.html, assets/        the page, its scripts and the game worker (hashed names, vite.recomp.config.js)
+//   build.json                 what was built; names game/<revision>/ for the page
+//   game/<revision>/           kao.wasm, kao.meta.json, kao.codemap.bin (public/game, tools/recomp/build.py)
+//   kao-data/files.json        the original files below, with their sizes
+//   kao-data/game/<name>       the installation's data files (kao.pak, the two films, LLload.bmp): no program
+//   kao-data/disc/kao.dat      the one file the game reads from the disc (kao.exe's only disc path is %sDATA\kao.dat)
+//
+// Next to every file of the page and the module that gzip makes at least a tenth smaller lies <file>.gz (nginx
+// gzip_static). The original files get none: kao.pak is read by byte ranges.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { constants, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const SITE = join(ROOT, 'dist/site');
+const BUILT = join(ROOT, 'dist/recomp-build');
+const MODULE = join(ROOT, 'public/game');
+const INSTALLED = join(ROOT, 'original-game/installed');
+const DISC = join(ROOT, 'original-game/disc/data');
+const GAME_FILES = ['kao.pak', 'x-ray.avi', 'tate.avi', 'LLload.bmp'];
+const DISC_FILES = ['kao.dat'];
+const MODULE_FILES = ['kao.wasm', 'kao.meta.json', 'kao.codemap.bin'];
+
+const fail = (s) => { console.error(s); process.exit(1); };
+const copy = (from, to) => { mkdirSync(dirname(to), { recursive: true }); copyFileSync(from, to, constants.COPYFILE_FICLONE); };
+for (const f of MODULE_FILES) if (!existsSync(join(MODULE, f))) fail(`Missing public/game/${f}: run tools/recomp/build.py --out public/game (docs/recomp.md)`);
+for (const f of GAME_FILES) if (!existsSync(join(INSTALLED, f))) fail(`Missing original-game/installed/${f} (kao.pak: npm ci restores it from large-files/)`);
+
+console.log('== vite build (vite.recomp.config.js)');
+const v = spawnSync('npx', ['vite', 'build', '--config', 'vite.recomp.config.js', '--logLevel', 'warn'], { cwd: ROOT, stdio: 'inherit' });
+if (v.status !== 0) fail('vite build failed');
+
+rmSync(join(ROOT, 'dist/site'), { recursive: true, force: true });
+mkdirSync(SITE, { recursive: true });
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+for (const f of walk(BUILT)) copy(f, join(SITE, relative(BUILT, f)));
+renameSync(join(SITE, 'recomp.html'), join(SITE, 'index.html'));
+
+// the module's folder is named after its content: a page never pairs one build's code map with another's module
+const hash = createHash('sha256');
+for (const f of MODULE_FILES) hash.update(readFileSync(join(MODULE, f)));
+const revision = hash.digest('hex').slice(0, 12);
+for (const f of MODULE_FILES) copy(join(MODULE, f), join(SITE, 'game', revision, f));
+
+const files = { game: {}, disc: {} };
+for (const f of GAME_FILES) { copy(join(INSTALLED, f), join(SITE, 'kao-data/game', f)); files.game[f] = statSync(join(INSTALLED, f)).size; }
+for (const f of DISC_FILES) { copy(join(DISC, f), join(SITE, 'kao-data/disc', f)); files.disc[f] = statSync(join(DISC, f)).size; }
+writeFileSync(join(SITE, 'kao-data/files.json'), JSON.stringify(files));
+
+const git = (...a) => spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+writeFileSync(join(SITE, 'build.json'), JSON.stringify({
+  name: 'KAO the Kangaroo (recompiled)', version: pkg.version, commit: git('rev-parse', '--short=12', 'HEAD'),
+  dirty: git('status', '--porcelain', '--untracked-files=no') !== '', built: new Date().toISOString(),
+  game: `game/${revision}/`,
+}, null, 1));
+
+let gz = 0;
+for (const f of walk(SITE)) {
+  if (f.includes('/kao-data/game/') || !/\.(html|js|css|json|wasm|bin)$/.test(f)) continue;
+  const data = readFileSync(f), z = gzipSync(data, { level: 9 });
+  if (z.length <= data.length * 0.9) { writeFileSync(f + '.gz', z); gz++; }
+}
+copy(join(ROOT, 'docs/nginx-kao-recomp.conf'), join(ROOT, 'dist/nginx-kao-recomp.conf'));
+
+const size = walk(SITE).reduce((n, f) => n + statSync(f).size, 0);
+console.log(`== dist/site: module game/${revision}/, ${walk(SITE).length} files (${gz} .gz), ${(size / 1048576).toFixed(1)} MB`);

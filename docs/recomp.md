@@ -71,6 +71,50 @@ Then open `http://127.0.0.1:5174/recomp.html`.
   under `/kao-data/` (`vite.config.js`).
 - **`?dev`** adds check helpers (`__press`, `__shot`). With `KAO_SNAP_DIR` set, `__shot` saves PNGs there.
 
+## Production build
+
+```bash
+npm run recomp:package
+```
+
+`tools/recomp/package.mjs` builds the page with `vite.recomp.config.js` (page only, no `public/`) and writes
+`dist/site/`, about 250 MB, almost all of it `kao.pak`:
+
+| Path | What |
+|---|---|
+| `index.html`, `assets/` | the page and the game worker (hashed names) |
+| `build.json` | version, commit, build time, and the module folder the page loads (`game/<revision>/`) |
+| `game/<revision>/` | `kao.wasm`, `kao.meta.json`, `kao.codemap.bin`; the revision is the first 12 hex digits of their SHA-256, so a page never pairs one build's code map with another build's module |
+| `kao-data/game/` | `kao.pak`, `x-ray.avi`, `tate.avi`, `LLload.bmp`: no program file |
+| `kao-data/disc/kao.dat` | the only disc file the game reads (`%sDATA\kao.dat` is kao.exe's only disc path) |
+| `kao-data/files.json` | those files with their sizes |
+| `*.gz` | gzip copies of the page and module files; none for the original files, since `kao.pak` is read by byte ranges |
+
+The web server must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`
+on every answer, answer byte ranges, and must not answer missing files with `index.html`. An nginx snippet is in
+`docs/nginx-kao-recomp.conf` (copied to `dist/` by the package step). It serves the build at `/kao-recomp/`, beside the
+1.x port at `/kao/`.
+
+Check a build locally:
+
+```bash
+npm run recomp:serve
+```
+
+Then open `http://127.0.0.1:4180/kao-recomp/`. `tools/recomp/serve-site.mjs` serves `dist/site` as the nginx snippet
+does (headers, ranges, `.gz`, no fallback).
+
+Checked on 2026-12-09, build `game/218c9699b724/` from commit 016a06a4 plus the packaging changes, in Chromium (the
+built-in pane) through `serve-site.mjs` at `/kao-recomp/`:
+- the page is cross-origin isolated;
+- byte ranges of `kao.pak` are answered with 206;
+- `kao.exe` gives 404;
+- films, cutscene, menu, a new game to level 1 at about 60 fps;
+- the music stream plays (RMS levels checked, not listened to);
+- `current.sav` is stored.
+
+The nginx snippet itself has not been run through nginx.
+
 Headless:
 
 ```bash
@@ -121,5 +165,5 @@ These checks are separate in kind. None of them is a claim of whole-game parity.
   - a playthrough beyond the start of level 1;
   - gamepad and touch input;
   - the gamma ramp (`SetGammaRamp` is recorded, not applied);
-  - a production build (the `/kao-data/` files and `files.json` must be published beside the page);
+  - putting the build on the web server (`docs/nginx-kao-recomp.conf`);
   - Firefox and Safari.

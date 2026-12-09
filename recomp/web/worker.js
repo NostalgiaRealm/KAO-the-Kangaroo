@@ -5,7 +5,7 @@
 // (allowed in a worker), the rest whole on first read. Frames go to the page as recorder ops (recomp/host/recorder.js),
 // sound as batches for the page's sink (recomp/web/audio.js).
 //
-// Page -> worker: { t: 'start', ctrl, input, base, language, files, saves }   files: { game: { name: size }, disc: { ... } };
+// Page -> worker: { t: 'start', ctrl, input, base, game, language, files, saves }   base: the site; game: its folder of the module   files: { game: { name: size }, disc: { ... } };
 //   saves: { name: bytes } the game wrote before (kept by the page in IndexedDB)
 // Worker -> page: { t: 'frame', ops, width, height }, { t: 'audio', list }, { t: 'log', s }, { t: 'messagebox', caption,
 //   text }, { t: 'exit', code }, { t: 'crash', message, stack }, { t: 'registry', key, value }, { t: 'save', path, data },
@@ -56,12 +56,12 @@ function rangedReader(url, size) {
 }
 
 async function start(d) {
-  const { base } = d;
+  const { base } = d, moduleDir = base + (d.game || 'game/');
   const ctrl = new Int32Array(d.ctrl), input = new Int32Array(d.input);
   const [meta, codeMap, wasm] = await Promise.all([
-    fetch(base + 'game/kao.meta.json').then((r) => r.json()),
-    fetch(base + 'game/kao.codemap.bin').then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
-    WebAssembly.compileStreaming(fetch(base + 'game/kao.wasm')),
+    fetch(moduleDir + 'kao.meta.json').then((r) => r.json()),
+    fetch(moduleDir + 'kao.codemap.bin').then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
+    WebAssembly.compileStreaming(fetch(moduleDir + 'kao.wasm')),
   ]);
 
   const vfs = new Vfs();

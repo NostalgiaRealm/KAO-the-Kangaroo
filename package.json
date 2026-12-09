@@ -11,7 +11,10 @@
     "test:browser": "npm run build && playwright test",
     "prepare:assets": "python3 tools/prepare_assets.py --source original-game/installed",
     "postinstall": "node tools/large-files.mjs restore",
-    "release:archives": "node tools/package-release.mjs"
+    "release:archives": "node tools/package-release.mjs",
+    "recomp:build": "$HOME/.local/share/reverse-engineering/python-analysis/bin/python -I tools/recomp/build.py --out public/game",
+    "recomp:package": "node tools/recomp/package.mjs",
+    "recomp:serve": "node tools/recomp/serve-site.mjs"
   },
   "dependencies": { "three": "0.186.1" },
   "devDependencies": { "@playwright/test": "1.64.1", "vite": "8.3.5" },
