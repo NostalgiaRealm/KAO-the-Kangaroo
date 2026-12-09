@@ -4752,3 +4752,20 @@ no real device, nothing heard: the audio checks read the messages the page's sou
   this worktree: 187 of 1,313 fail on the 1.x port's generated assets (`public/assets`, `extracted/`), which only the
   main checkout has.
 
+## PD186 — Silent game when the browser held the sound back (port defect, 2026-12-09)
+
+**Recorded with the edit.** The user reported that 2.1.1 played no audio at all in their Chromium window. Not
+reproduced: in the app's browser pane the live 2.1.1 plays (AudioContext `running`, output RMS 0.16, both music
+halves streaming at real time), but that pane lets pages start sound without a click, so it cannot show Chromium's
+autoplay rule. The user's window could not be inspected (Claude in Chrome not connected). **The cause in the user's
+window is not established.**
+
+Found in the code: the page creates and resumes its AudioContext only in the Play click (`play()`) and when a hidden
+tab becomes visible. With `?autostart` (no click) or any start the browser does not count as a user activation, a
+Chromium context stays `suspended`, and nothing resumes it: the game is silent for the whole visit.
+
+Correction (`recomp/web/main.js`, `audio.js` `contextState()`): after the start, the next click, tap or key press
+resumes a suspended context, and while it is suspended (page visible, not after Exit) the status line says "Click or
+press a key to turn on the sound". Check (dev server, pane): context suspended by hand → the hint within 1 s; a Shift
+press → `running`, hint gone. Not checked in a standard Chromium or in the user's window.
+

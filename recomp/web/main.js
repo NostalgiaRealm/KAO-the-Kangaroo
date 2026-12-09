@@ -211,6 +211,17 @@ document.getElementById('play').addEventListener('click', () => {
 });
 if (params.has('autostart')) play(params.get('lang') || 'ENG').catch((e) => say(String(e)));
 
+// PD186: a browser lets sound start only from a click, tap or key press. A context made without one (?autostart, or a
+// start the browser did not count) stays suspended and the game is silent: the next such input turns the sound on,
+// and until then the page says so. Nothing is said while the page is hidden or after Exit (the sound is held there).
+const SOUND_HINT = 'Click or press a key to turn on the sound';
+const soundOff = () => started && !document.hidden && document.getElementById('ended').hidden && sink.contextState() === 'suspended';
+const wakeSound = () => { if (soundOff()) sink.resume(); };
+for (const type of ['pointerdown', 'keydown', 'touchend']) window.addEventListener(type, wakeSound, true);
+setInterval(() => {
+  if (soundOff()) { if (!status.textContent) say(SOUND_HINT); } else if (status.textContent === SOUND_HINT) say('');
+}, 1000);
+
 // development checks (?dev): key presses and pictures saved through the dev server (vite.config.js /kao-dev/snap)
 if (params.has('dev')) {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));

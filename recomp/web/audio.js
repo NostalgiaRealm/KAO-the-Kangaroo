@@ -190,6 +190,8 @@ export function createAudioSink() {
     reset,
     resume: () => { ensure(); if (ctx.state === 'suspended') ctx.resume().catch(() => {}); },
     suspend: () => { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); },
+    /** 'none' before the first sound, else the AudioContext's state ('suspended' until the browser allows sound). */
+    contextState: () => (ctx ? ctx.state : 'none'),
     mute: (on) => { muted = !!on; applyMaster(); },
     setVolume: (v) => { level0 = Math.max(0, Math.min(1, v)); applyMaster(); },
     /**
