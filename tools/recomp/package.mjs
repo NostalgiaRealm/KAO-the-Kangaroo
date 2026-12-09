@@ -68,7 +68,7 @@ for (const f of walk(SITE)) {
   const data = readFileSync(f), z = gzipSync(data, { level: 9 });
   if (z.length <= data.length * 0.9) { writeFileSync(f + '.gz', z); gz++; }
 }
-copy(join(ROOT, 'docs/nginx-kao-recomp.conf'), join(ROOT, 'dist/nginx-kao-recomp.conf'));
+for (const f of ['nginx-kao-recomp.conf', 'nginx-kao-recomp-cache.conf']) copy(join(ROOT, 'docs', f), join(ROOT, 'dist', f));
 
 const size = walk(SITE).reduce((n, f) => n + statSync(f).size, 0);
 console.log(`== dist/site: module game/${revision}/, ${walk(SITE).length} files (${gz} .gz), ${(size / 1048576).toFixed(1)} MB`);

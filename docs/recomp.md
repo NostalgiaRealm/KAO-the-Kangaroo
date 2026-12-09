@@ -113,7 +113,23 @@ built-in pane) through `serve-site.mjs` at `/kao-recomp/`:
 - the music stream plays (RMS levels checked, not listened to);
 - `current.sav` is stored.
 
-The nginx snippet itself has not been run through nginx.
+Deployed on 2026-12-09 to https://games.nostalgiarealm.com/kao-recomp/ (folder
+`/var/www/games.nostalgiarealm.com/kao-recomp/`, rsync of `dist/site`). Server set-up: `docs/nginx-kao-recomp.conf` as
+`/etc/nginx/snippets/kao-recomp.conf`, included after the 1.x `/kao/` locations, and `docs/nginx-kao-recomp-cache.conf`
+as `/etc/nginx/conf.d/kao-recomp-cache.conf`; `nginx -t` passed. Checked on the live address:
+- isolation and security headers on the page;
+- `kao.wasm` served as its `.gz` with `application/wasm`, immutable;
+- a `kao.pak` range answered 206;
+- `kao.exe` gives 404;
+- `/kao/` (1.x) still 200;
+- in Chromium (built-in pane), a new game reached level 1 at 61 fps (draw and texture counts as in the local check),
+  with the music stream playing (RMS level only).
+
+Upload a new build:
+
+```bash
+rsync -rlc --delete --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
+```
 
 Headless:
 
@@ -165,5 +181,4 @@ These checks are separate in kind. None of them is a claim of whole-game parity.
   - a playthrough beyond the start of level 1;
   - gamepad and touch input;
   - the gamma ramp (`SetGammaRamp` is recorded, not applied);
-  - putting the build on the web server (`docs/nginx-kao-recomp.conf`);
   - Firefox and Safari.
