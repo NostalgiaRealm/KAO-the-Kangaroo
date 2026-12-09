@@ -42,12 +42,46 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) sink.suspend(); else sink.resume();
 });
 
+// The game's saves (current.sav, kao1..9.sav, kao.set) in IndexedDB, one record per file name.
+const store = {
+  db: null,
+  open() {
+    if (!this.db) this.db = new Promise((resolve, reject) => {
+      const r = indexedDB.open('kao-recomp', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('files');
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+    });
+    return this.db;
+  },
+  async run(mode, fn) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('files', mode), os = tx.objectStore('files');
+      const req = fn(os);
+      tx.oncomplete = () => resolve(req && req.result);
+      tx.onerror = () => reject(tx.error);
+    });
+  },
+  async all() {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const out = {}, tx = db.transaction('files'), cur = tx.objectStore('files').openCursor();
+      cur.onsuccess = () => { const c = cur.result; if (c) { out[c.key] = c.value; c.continue(); } };
+      tx.oncomplete = () => resolve(out);
+      tx.onerror = () => reject(tx.error);
+    });
+  },
+  put(name, bytes) { return this.run('readwrite', (os) => os.put(bytes, name)); },
+  remove(name) { return this.run('readwrite', (os) => os.delete(name)); },
+};
+
 async function play(language) {
   document.getElementById('start').remove();
   sink.resume();
   resize();
   renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || 2 });
-  const files = await fetch('./kao-data/files.json').then((r) => r.json());
+  const [files, saves] = await Promise.all([fetch('./kao-data/files.json').then((r) => r.json()), store.all().catch(() => ({}))]);
   window.__kao = { renderer, sink, ctrl, input };
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   let frames = 0, last = performance.now();
@@ -62,6 +96,8 @@ async function play(language) {
         if (params.has('stats') && performance.now() - last > 1000) { say(`${frames} fps, ${renderer.stats.draws} draws, ${renderer.textures.size} textures`); frames = 0; renderer.stats.draws = 0; last = performance.now(); }
         break;
       case 'audio': sink.handle(d.list); break;
+      case 'save': store.put(d.path, d.data).catch((e) => console.warn('save', d.path, e)); break;
+      case 'delete': store.remove(d.path).catch(() => {}); break;
       case 'log': console.log('[kao]', d.s); break;
       case 'messagebox': console.warn('MessageBox', d.caption, d.text); say(`${d.caption}: ${d.text}`); break;
       case 'exit': say('The game has ended (exit code ' + d.code + ').'); break;
@@ -69,7 +105,7 @@ async function play(language) {
       default: break;
     }
   };
-  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: new URL('../../', import.meta.url).href, language, files });
+  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: new URL('../../', import.meta.url).href, language, files, saves });
 }
 const lang = document.getElementById('language');
 document.getElementById('play').addEventListener('click', () => { play(lang.value).catch((e) => say(String(e))); });

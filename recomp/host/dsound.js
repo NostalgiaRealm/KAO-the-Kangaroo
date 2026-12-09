@@ -294,5 +294,18 @@ export function installDsound(m, host) {
     return S_OK;
   };
   // kao.exe imports DSOUND by ordinal: #1 DirectSoundCreate, #2 DirectSoundEnumerateA (dsound.def)
-  for (const [name, n, fn] of [['DirectSoundEnumerateA', 2, () => S_OK], ['DirectSoundCreate', 3, create], ['#2', 2, () => S_OK], ['#1', 3, create]]) m.api('DSOUND.DLL!' + name, n, fn);
+  // As Windows lists them: the Primary Sound Driver (no GUID), then the card. kao.exe keeps the list and creates the
+  // device kao.ini's SDevice names (the launcher writes 1: the card), so both must be there.
+  const enumerate = (cb, ctx) => {
+    const guid = m.lowAlloc(16);
+    for (let k = 0; k < 4; k++) u32[(guid >> 2) + k] = [0xBD6DD71A, 0x11D03E7E, 0x0A00C9A9, 0x20D01EC9][k];
+    const devices = [[0, 'Primary Sound Driver', ''], [guid, 'Web Audio', 'webaudio.vxd']];
+    for (const [g, desc, mod] of devices) {
+      const d = m.lowAlloc(desc.length + 1), n = m.lowAlloc(mod.length + 1);
+      m.writeCStr(d, desc); m.writeCStr(n, mod);
+      if (!m.call(cb, [g, d, n, ctx])) break;
+    }
+    return S_OK;
+  };
+  for (const [name, n, fn] of [['DirectSoundEnumerateA', 2, enumerate], ['DirectSoundCreate', 3, create], ['#2', 2, enumerate], ['#1', 3, create]]) m.api('DSOUND.DLL!' + name, n, fn);
 }

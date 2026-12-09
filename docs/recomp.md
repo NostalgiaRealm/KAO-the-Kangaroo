@@ -1,0 +1,125 @@
+# Recompiled port (2.0 line)
+
+The original `kao.exe` and `rdx6f.dll` (Tate Interactive, 2000) run in the browser as WebAssembly, statically
+recompiled from their x86 code. The game logic, physics, menus, saves, the renderer DLL's Direct3D calls and the
+film playback are the original code. Only the operating system and DirectX underneath are new (the host). This is the
+model of the RedCat Superkarts and RedCat Spookkasteel recompiled ports. The 1.x line, a Three.js reimplementation,
+stays on the `javascript-port` branch.
+
+## Pipeline
+
+1. **Decompile and coverage** (`recovered-source/COVERAGE_REPORT.md`, `tools/native/full_game/`): every function of
+   every shipped module is in a Ghidra export. kao.exe has 4,042 functions (attempt-0005) and rdx6f.dll 563
+   (attempt-0004). The gap adjudication accounts for every computed jump.
+2. **Recompile** (`tools/recomp/build.py`, `lift.py`, `wasmgen.py`): x86 → Wasm, one Wasm function per x86 function,
+   with the signature `(esp, eax, ecx, edx) -> (esp, eax)`. Indirect calls go through a code map. Imports are host
+   functions.
+   - **Modules:** kao.exe at 0x400000; rdx6f.dll relocated to 0x660000.
+   - **Lifted:** 2,189 functions, of which 2,125 lifted. The 64 that fail are x87 CRT helpers and are replaced by host
+     math.
+   - **Ghidra coverage:** `recovered-source/verification/recomp-coverage.tsv`.
+   - **Build:** `~/.local/share/reverse-engineering/python-analysis/bin/python -I tools/recomp/build.py --out public/game`
+     writes `kao.wasm`, `kao.meta.json` and `kao.codemap.bin`.
+3. **LaserLock**: the 331 protected call sites (`FF15 [0x64B088]`) are patched back to their real imports from
+   `recovered-source/analysis/protected-import-bindings.tsv`. `Kaodll32.dll` does not run; its `CallDLL` stays unbound
+   and is never reached.
+
+## Host (`recomp/host/`)
+
+| File | What |
+|---|---|
+| `kao.js` | `Game`: instantiates the module, installs the host, runs the original entry |
+| `machine.js`, `win32.js`, `vfs.js`, `winmm.js` | memory, Win32 basics, files, timers (from the Superkarts recomp) |
+| `kao-win32.js` | module handles, `LoadLibraryA` of rdx6f, registry, events and the music thread, message loop |
+| `dx6.js` | DirectDraw 4 / Direct3D 3 (DX6): surfaces, flip chain, Z buffer, textures, viewports, Device3 draws |
+| `recorder.js` | each frame's draws and state as plain ops for the renderer |
+| `dsound.js` | DirectSound buffers, `IDirectSoundNotify`, the music ring streamed as the play cursor passes it |
+| `dinput.js` | DirectInput keyboard (DIK scancodes) and mouse |
+| `avi.js` | AVIFIL32: RIFF/AVI parsing and a Cinepak decoder for `x-ray.avi` and `tate.avi` |
+| `gdi.js` | DIB bitmaps, memory DCs, `StretchBlt` onto a surface DC (the film frames, `LLload.bmp`) |
+| `config.js` | the `kao.ini` the original launcher writes (640×480×16, rdx6, sound on 22 kHz) |
+
+The whole program runs in one worker (`recomp/web/worker.js`) and blocks where the original blocks:
+- **Flip** waits for the next 60 Hz frame (the original waits for the vertical blank).
+- **Sleep** sleeps.
+- **Clock:** the game's clock is real time; it times its frames with `timeGetTime` and `rdtsc`.
+- **Music thread:** the thread kao.exe starts (0x406d70) runs cooperatively. Each signal of its event lets it make
+  one pass of its wait loop.
+
+## Page (`recomp.html`, `recomp/web/`, `recomp/render/gl-renderer.js`)
+
+- **Renderer:** replays each frame's ops in WebGL2 into a framebuffer of 640×480 × `scale` (default 2), then scales
+  it to the canvas at 4:3.
+  - All the game's vertices are pre-transformed (`XYZRHW`).
+  - Stage 0 colour/alpha ops, alpha test, blending, cull mode, Z function, vertex fog, Z bias.
+- **Keyboard:** written to shared memory by virtual-key code and by DirectInput scancode.
+- **Sound:** Web Audio (`audio.js`).
+- **Saves:** `current.sav`, `kao1.sav`–`kao9.sav` and `kao.set` are kept in IndexedDB (`kao-recomp`) and handed back to
+  the game folder at the next start.
+- **Files:**
+  - `kao.pak` (250 MB) is read by 256 KB byte ranges with synchronous requests from the worker.
+  - The disc's `DATA` folder is drive `D:`. The CD check (0x495f40) finds `D:\DATA\kao.dat` (666 bytes).
+
+Run it locally:
+
+```bash
+npx vite --host 127.0.0.1 --port 5174
+```
+
+Then open `http://127.0.0.1:5174/recomp.html`.
+- **Dev server:** sets the COOP/COEP headers and serves `original-game/installed` and `original-game/disc/data`
+  under `/kao-data/` (`vite.config.js`).
+- **`?dev`** adds check helpers (`__press`, `__shot`). With `KAO_SNAP_DIR` set, `__shot` saves PNGs there.
+
+Headless:
+
+```bash
+node tools/recomp/run-headless.mjs --frames 1500 --every 100
+```
+
+Options:
+- `--keys frame:code,...` presses keys. The code is matched both as a virtual key and as a DIK scancode.
+- `--hold N` sets how many frames a key stays down.
+- `--hook module.mjs` adds instrumentation.
+- `--trace-api` prints each API call.
+
+## Host corrections found while bringing it up
+
+These are host bugs. None of them is a change to the game.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Log file `D\kao.log` | Superkarts command line and environment | `C:\KAO\kao.exe`, `TEMP=C:\WINDOWS\TEMP` |
+| Log file not created | `_sopen` probes `lseek(-1, SEEK_END)` | `SetFilePointer` returns error 131 for a negative position |
+| "INSERT GAME CD" | no CD drive | disc mounted as `D:` |
+| Only the sky drawn | rdx6f clears Z with `Blt(DDBLT_DEPTHFILL)` = 0x02000000; the host tested 0x800 | flag value corrected |
+| Terrain missing | D3DCULL_CCW mapped to GL back faces | CCW (on screen) = GL front faces with `frontFace(CCW)` |
+| No sound at all | `DirectSoundEnumerateA` never called the callback; kao.ini's `SDevice=1` picks the second device | Primary Sound Driver and one card enumerated |
+| Fatal "Cannot open avi file x-ray.avi" | no AVIFIL32 | AVI parser and Cinepak decoder |
+
+The Cinepak decoder matches ffmpeg bit for bit on every frame of both films (141 and 391 frames, max channel
+difference 0).
+
+## Validation so far (2026-12-09)
+
+These checks are separate in kind. None of them is a claim of whole-game parity.
+
+- **Headless boot:** the run reaches 3D frames. Over 1,500 frames:
+  - boot, both films, the 3D intro cutscene;
+  - rdx6f's own DirectDraw/Direct3D set-up (640×480×16, one back buffer, HAL device).
+- **Browser (Chromium, built-in pane):**
+  - films and cutscene;
+  - main menu and difficulty menu by keyboard;
+  - level 1 loads and plays at 60 fps;
+  - the pause menu;
+  - `current.sav` written and offered as CONTINUE after a reload;
+  - sound buffers and the music stream play (RMS levels checked, not listened to).
+  - Pictures are in `evidence/recomp/browser/`. `level01-native-vs-recomp.png` puts the native reference frame
+    (`evidence/reference/visual-level01-native.png`, from the 1.x work) beside the recompiled port at the start of
+    level 1.
+- **Not yet done:**
+  - a playthrough beyond the start of level 1;
+  - gamepad and touch input;
+  - the gamma ramp (`SetGammaRamp` is recorded, not applied);
+  - a production build (the `/kao-data/` files and `files.json` must be published beside the page);
+  - Firefox and Safari.

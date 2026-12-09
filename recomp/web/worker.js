@@ -5,9 +5,11 @@
 // (allowed in a worker), the rest whole on first read. Frames go to the page as recorder ops (recomp/host/recorder.js),
 // sound as batches for the page's sink (recomp/web/audio.js).
 //
-// Page -> worker: { t: 'start', ctrl, input, base, language, files }   files: { name: size } of the game folder and the disc
+// Page -> worker: { t: 'start', ctrl, input, base, language, files, saves }   files: { game: { name: size }, disc: { ... } };
+//   saves: { name: bytes } the game wrote before (kept by the page in IndexedDB)
 // Worker -> page: { t: 'frame', ops, width, height }, { t: 'audio', list }, { t: 'log', s }, { t: 'messagebox', caption,
-//   text }, { t: 'exit', code }, { t: 'crash', message, stack }, { t: 'registry', key, value }
+//   text }, { t: 'exit', code }, { t: 'crash', message, stack }, { t: 'registry', key, value }, { t: 'save', path, data },
+//   { t: 'delete', path }
 import { Game } from '../host/kao.js';
 import { Vfs } from '../host/vfs.js';
 import { defaultIni } from '../host/config.js';
@@ -70,6 +72,13 @@ async function start(d) {
   }
   for (const [name, size] of Object.entries(d.files.disc)) vfs.addLazy('D:\\DATA\\' + name, size, () => syncGet(base + 'kao-data/disc/' + encodeURIComponent(name)));
   vfs.add('kao.ini', new TextEncoder().encode(defaultIni({ language: d.language || 'ENG' })));
+  // the saves the page kept (current.sav, kao1..9.sav, kao.set: the game folder's files the game writes), and what the
+  // game writes or deletes of them goes back to the page
+  const SAVED = /^(current|kao[1-9])\.sav$|^kao\.set$/;
+  for (const [name, bytes] of Object.entries(d.saves || {})) vfs.add(name, new Uint8Array(bytes));
+  vfs.onWrite = (path, data) => { if (SAVED.test(path)) post({ t: 'save', path, data: data.slice() }); };
+  const remove = vfs.remove.bind(vfs);
+  vfs.remove = (path) => { remove(path); const n = path.toLowerCase(); if (SAVED.test(n)) post({ t: 'delete', path: n }); };
 
   const audioQ = [], transfers = [];
   const flushAudio = () => { if (audioQ.length) post({ t: 'audio', list: audioQ.splice(0) }, transfers.splice(0)); };
