@@ -99,6 +99,7 @@ joy1–joy16 can be bound there directly.
 | Lost WebGL context | textures kept and uploaded again on restore | PD175 |
 | Exit | an end screen with Play again | PD176 |
 | Pointer and touch in menus and on the map | rows and map pictures read from the game; drives its own Up/Down/arrows/Enter (`host/menu-pointer.js`) | PD177 |
+| Original defects the 1.x port corrected | sky UV, reflections, light slots, keyed fade, particles class 4/11/28/35/45, glove path (`host/defects.js`, one renderer rule) | PD178 |
 
 ## Production build
 

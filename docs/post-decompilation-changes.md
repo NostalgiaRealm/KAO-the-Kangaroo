@@ -4691,7 +4691,7 @@ Each changes only the defective value. The original code, addresses and offsets 
 | Class11 ring (`0x47e730`) | degenerate descriptor only | a mesh with a non-finite scale not drawn |
 | Glove path (`0x465cb0`) | at a = 0, b = 0, b/a below ~1e-8: 5 ticks (the recomp's 53-bit x87 is exact elsewhere) | those cases only: the finite limit or the asinh form, original quantization and minimum |
 
-Checks (module rebuilt, all eleven wraps bound per the build log):
+Checks (module rebuilt, all ten wraps bound per the build log):
 - Headless, level 1, 7,000 and 14,000 frames with forward, jumps, turns and punches: no failure; of the counters
   (`host.defectStats`) only the sky correction fired (once). The other corrections need events these runs did not
   reach (enemy effects, lights being freed, reflective floors, the glove, the snowboard); they are not exercised yet.
