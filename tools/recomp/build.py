@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Builds public/game/rcskspel.wasm, rcskspel.meta.json and rcskspel.codemap.bin from RedCat SuperKarts' rcskspel.dat.
+"""Builds public/game/kao.wasm, kao.meta.json and kao.codemap.bin from KAO the Kangaroo's kao.exe and rdx6f.dll.
 
 Usage: tools/recomp/build.py [--out public/game] [--no-names] [--fpu-pc 53]
-The recompiler is the one of the RedCat Spookkasteel recompiled port (RCSPOOK_MAIN/tools/recomp), which took
-its core from Maisy's Playhouse and A2 Racer 4. Inputs come from the SuperKarts reconstruction's export
-(original-source/: inputs/rcskspel.dat and modules/rcskspel.dat/*.tsv); SUPERKARTS_ORIGINAL_SOURCE overrides
-its location. Needs capstone (the reverse-engineering Python environment has it).
+The recompiler is the one of RedCat SuperKarts' recompiled port (RedCat Superkarts Recomp/tools/recomp), which took
+its core from RedCat Spookkasteel, Maisy's Playhouse and A2 Racer 4. Inputs: the original files in
+original-game/installed/ and the latest verified Ghidra export of each module (recovered-source/modules/<id>/
+latest.json). Needs capstone and pefile (the reverse-engineering Python environment has them).
 """
 import argparse
 import csv
@@ -31,11 +31,18 @@ import replacements as RP  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-# The original executable and Ghidra's function lists come from the SuperKarts reconstruction beside this folder.
-# In the published repository original-source/ lies in the repository itself; in a checkout where this port is a
-# folder of its own it is read from the JavaScript port's checkout beside it
-SK = os.environ.get('SUPERKARTS_ORIGINAL_SOURCE') or next((p for p in (os.path.join(ROOT, 'original-source'), os.path.normpath(os.path.join(ROOT, '..', 'RedCat Superkarts', 'original-source'))) if os.path.isdir(os.path.join(p, 'modules'))), os.path.join(ROOT, 'original-source'))
-RCSKSPEL_SHA256 = '68e5c9139a9251d36b5cbb526738c5a3ce7d85c17bc95793927da705ad65fd4f'
+ORIG = os.path.join(ROOT, 'original-game', 'installed')
+RECOVERED = os.path.join(ROOT, 'recovered-source')
+KAO_SHA256 = 'cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754'
+RDX6F_SHA256 = '7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f'
+
+
+def export_dir(module_id):
+    """The latest verified Ghidra export of a module (workflow.py writes latest.json)."""
+    latest = json.load(open(os.path.join(RECOVERED, 'modules', module_id, 'latest.json')))
+    if latest['state'] != 'export_verified':
+        raise SystemExit('%s: latest attempt is %s, not export_verified' % (module_id, latest['state']))
+    return os.path.join(RECOVERED, 'modules', module_id, os.path.basename(latest['attempt_path']), 'export')
 
 # Functions that never return although they end in a ret, found by their bytes. Ghidra's own no-return
 # flags cannot be used as they are: the recompiler only trusts functions without a ret, and both of
@@ -55,6 +62,8 @@ def find_noreturn(img):
         for lo, hi in img.text_ranges:
             blob = bytes(img.mem[lo - img.base:hi - img.base])
             hits += [lo + mt.start() for mt in pat.finditer(blob)]
+        if not hits:
+            continue  # kao.exe has no C++ throw (no 0xE06D7363 in the image)
         if len(hits) != 1:
             raise SystemExit('no-return signature %s: %d matches' % (name, len(hits)))
         out[hits[0]] = name
@@ -67,6 +76,7 @@ MATH_IMPORTS = [
     ('acos', [F64], [F64]), ('asin', [F64], [F64]), ('pow', [F64, F64], [F64]),
     ('atan', [F64], [F64]), ('exp', [F64], [F64]), ('log', [F64], [F64]), ('log10', [F64], [F64]),
     ('sinh', [F64], [F64]), ('cosh', [F64], [F64]), ('tanh', [F64], [F64]),
+    ('rdtsc', [], [I64]),
 ]
 
 
@@ -186,6 +196,22 @@ def build_runtime_helpers(ctx, first_index):
     c.get(2)
     add('repe_cmpsd', [I32, I32, I32], [I32], [(2, I32)], c)
 
+    # repe_cmpsw(esi, edi, ecx) -> ecx (KAO: 0x43246b, 0x4332a2, 0x430f94)
+    c = Code()
+    c.block(); c.loop()
+    c.get(2); c.op(I32_EQZ); c.br_if(1)
+    c.get(2); c.i32(1); c.op(I32_SUB); c.set(2)
+    c.get(0); c.mem(I32_LOAD16_U); c.i32(16); c.op(I32_SHL); c.set(3)
+    c.get(1); c.mem(I32_LOAD16_U); c.i32(16); c.op(I32_SHL); c.set(4)
+    c.get(0); c.i32(2); c.op(I32_ADD); c.set(0)
+    c.get(1); c.i32(2); c.op(I32_ADD); c.set(1)
+    c.get(3); c.gset(G_A)
+    c.get(4); c.gset(G_B)
+    c.get(3); c.get(4); c.op(I32_EQ); c.br_if(0)
+    c.end(); c.end()
+    c.get(2)
+    add('repe_cmpsw', [I32, I32, I32], [I32], [(2, I32)], c)
+
     # fcom(a, b) -> FPU status bits C0/C2/C3
     c = Code()
     c.get(0); c.get(1); c.op(F64_LT); c.if_(); c.i32(0x100); c.op(RETURN); c.end()
@@ -295,84 +321,51 @@ def ctx_math_pow2(ctx):
 
 
 MODULES = [
-    # id in RC_ORIGINAL_DECOMPILED/decompiled, file under originals/, name, relocate?
-    # The Genesis3D render driver (D3DDrv.dll) is not recompiled: source/host/gdriver.js implements
-    # the driver table that the engine gets from DriverHook.
-    ('rcskspel.dat', 'rcskspel.dat', 'GAME', False),
+    # Ghidra module id (recovered-source/modules/), file under original-game/installed/, name, relocate?
+    # kao.exe keeps its preferred base 0x400000 (it has relocations, so its data needs no word-by-word code scan).
+    # rdx6f.dll (preferred 0x10000000) is the renderer kao.exe loads with LoadLibraryA("rdx6f.dll") at 0x49936a
+    # (kao.ini RInterface=rdx6) and binds with GetProcAddress at 0x4993d3; it is relocated behind kao.exe, as Windows
+    # would when its base is taken. Kaodll32.dll (LaserLock) is not recompiled: CALLDLL_PATCHES remove its only use.
+    ('installed-kao.exe', 'kao.exe', 'KAO', False),
+    ('installed-rdx6f.dll', 'rdx6f.dll', 'RDX6', True),
 ]
-
+SHA256 = {'kao.exe': KAO_SHA256, 'rdx6f.dll': RDX6F_SHA256}
 
 # Functions of the game that the host takes over (bound in source/host/); pop is the number of stack bytes the
-# function removes. Two kinds (docs/recompiler.md, Hooks):
-#  - replace (keep_body): direct calls go to the hook; the code map (calls by address, the host's m.call) still
-#    reaches the original body. An unbound one stops the race (machine.js onUnimplemented).
-#  - wrap: every call (direct, tail, by address, m.call) goes to the hook, and the original body stays in the table
-#    (meta.hooks[name].body), as the guards of eh.js keep theirs. Until the host binds it, the hook runs the body
-#    (machine.js), so a wasm with a new wrap runs unchanged with a host that does not know it. The host wraps it with
-#    m.wrap(name, fn) and calls the original with m.callOriginal(addr, ...). The build checks that the declared pop is
-#    every ret's, that the function has no try block (those are hook!eh_ thunks already) and no callee-saved
-#    register inputs. Wraps take thunk ids from the top of the table ('late'), so the ids of the imports, the other
-#    hooks and the host's own thunks (COM methods, stored in game memory) do not move.
+# function removes. Kinds as in RedCat Superkarts Recomp (docs/recompiler.md, Hooks): replace (keep_body) or wrap.
 GAME_HOOKS = {
-    # WinMain: the host runs init_main 0x442FC0 and start_game 0x42F930, then one pass of the loop per tick
-    # (source/host/race.js) instead of the original's busy-waiting loop. keep_body keeps its callees reachable.
-    0x004432A0: {'hook': 'WinMain', 'pop': 16, 'keep_body': True},
-    # The NPC driving step 0x406940(ai), cdecl, plain RET at 0x406b37. Called at 0x40b0f2 (NPC callback 0x40b0b0) and
-    # 0x4022b4; it holds 0x4062b0 -> 0x406100, which multiplies the velocities +0x9c/+0xa0/+0xa4 once one is >= 30.
-    # The JS port's actor.prepare window (race-simulation.js:419, :442-446; npc-velocity-safety.js:82-92): the host
-    # resets a velocity that was finite before and is not after (safeguards).
-    0x00406940: {'hook': 'NpcPrepare', 'pop': 0, 'wrap': True, 'conv': 'cdecl (ai index)'},
-    # The kart shadow 0x4260c0(slot), cdecl, plain RET at 0x4264b1. Only ever called by address: 0x4264c0 registers it
-    # (PUSH 0x4260c0, CALL 0x493190 -> [0x6802c4]) and 0x4931a0 calls [0x6802c4] (PUSH ECX, CALL EAX, POP ECX) from
-    # 0x4918f0/0x4916f0, right before the kart when racer +0x28 != -1. As a wrap the code map sends that call to the
-    # hook, so no pointer swap is needed (visuals: surface grid; free flight hides the player's shadow, JS
-    # driving-view.js:228).
-    0x004260C0: {'hook': 'KartShadow', 'pop': 0, 'wrap': True, 'conv': 'cdecl (engine slot)'},
-    # The render 0x430020 (track, objects, effects, HUD pass; Begin/EndScene), no arguments, plain RET at 0x43046a; its
-    # first instruction loads EAX from 0x53ba04, so no register inputs. Called only at 0x42f663 (HANDLE_GAME's render,
-    # return 0x42f668) and 0x42f703 (the pause entry's, return 0x42f708, kept by GAME_PATCHES 0x42f6d8), and by free
-    # flight's pass (source/host/free-flight.js, m.call). The racer draw 0x490d40 multiplies every kart part's matrix
-    # (wheels, driver: racer +0x64.., count +0x8c) by the body's in place (0x4a2560), which only the object pass
-    # 0x491530 sets back; the pause entry and free flight render without it, so source/host/render-replay.js puts back the
-    # part matrices the render before found.
-    0x00430020: {'hook': 'Render', 'pop': 0, 'wrap': True, 'conv': 'cdecl ()'},
-    # The camera mode setter 0x41e280(mode), cdecl, plain RETs at 0x41e9dc and 0x41eaff (cases 0-10 of a jump table;
-    # the mode goes to 0x4e3064). Key 3 held selects mode 5, the look back (0x41d969..0x41d99d), and its release the
-    # mode before (0x4e2ac8). The host sets mode 5's camera offset and aim the way A2 Racer 4's look back has them
-    # (source/host/look-back.js; docs/intentional-differences.md).
-    0x0041E280: {'hook': 'CameraMode', 'pop': 0, 'wrap': True, 'conv': 'cdecl (mode)'},
-    # CBonusController::PickUp 0x4514e0 (JS native-bonus.js:121), thiscall ECX = bonus object with two stack arguments
-    # (PUSH EDI, PUSH ESI, MOV ECX,EBP at 0x45418b..0x45418d), RET 8 at 0x451588/0x451634. Called only at 0x45418f
-    # (0x4540c0). Safeguards phase 2: the JS port's pickup exclusion after a soft-lock relocation (race-simulation.js:
-    # 487, 529-530).
-    0x004514E0: {'hook': 'BonusPickUp', 'pop': 8, 'wrap': True, 'conv': 'thiscall (ecx bonus; arg1 = ESI, arg2 = EDI of 0x4540c0)'},
-    # The rescue entry's step 0x48ca60, thiscall ECX = entry (0x11b0 bytes), plain RET at 0x48d012/0x48d207/0x48d342.
-    # Called only at 0x48db19 (0x48db00, from HANDLE_GAME at 0x42f618). It has an EH frame without a try block, so no
-    # guard. The JS port's player stuck recovery replaces its grow-frame-0 destination (native-rescue.js:228-233).
-    0x0048CA60: {'hook': 'RescueUpdate', 'pop': 0, 'wrap': True, 'conv': 'thiscall (ecx rescue entry)'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.
-# The build checks the original bytes and stops on a mismatch, so a patch only lands on the code it was written for.
-# Lifting decodes the patched image (recursive descent from the entries, Recompiler.decode) and .text is not emitted
-# as data, so a patch changes code only. meta.patches records them. docs/recompiler.md, Byte patches.
+# The build checks the original bytes and stops on a mismatch.
 GAME_PATCHES = {
-    # Pause entry, the JS port's intentional departure (Rick, 2026-10-28; its docs/original-comparison-2026-10-28.md:
-    # 964-969): on the pass where P or Esc set 0x53b9f8 (0x42f9c0), HANDLE_GAME 0x42f4c0 runs one more object pass
-    # 0x491530 (three pushes at 0x42f6e3/0x42f6ea/0x42f6fa, ADD ESP,0xC at 0x42f700) before render 0x430020, present
-    # 0x430470 and the pause 0x42f350. Only the object pass is left out: MOV ECX,[0x53b9d0] at 0x42f6d8 becomes
-    # JMP 0x42f703 (rel32 0x26). The render and present stay, because 0x42f9c0's P branch sets the "pauze" notice
-    # (0x430610(1)) after the pass's own render and that second render is the only one that draws it before the
-    # pause loop 0x42f220 removes it again (0x430610(2) at 0x42f27d); the JS port shows the notice with its own HUD
-    # (driving-view.js:394). The skipped code is stack-neutral, no reference targets 0x42f6d9..0x42f702
-    # (references.tsv), and the 00 left at 0x42f6dd is dead (a linear decode resyncs at 0x42f6e3).
-    0x0042F6D8: ('8b0dd0b953', 'e926000000', 'pause entry: no extra object pass 0x491530 (render and present stay: the pauze notice)'),
 }
+
+
+def calldll_patches():
+    """LaserLock: all 331 protected sites in kao.exe are CALL [0x64b088] (FF 15 88 B0 64 00, Kaodll32!CallDLL), whose
+    resolver looks the caller up by return RVA and either calls or jumps to an original import
+    (recovered-source/analysis/protected-import-bindings.md: every record decoded statically from the live Kaodll32
+    image, every resolved address equal to an entry of kao.exe's own import table). Each site becomes the instruction
+    the record selects, at the same length: CALL [iat] (FF 15) for flag 0, JMP [iat] (FF 25) for flag 1, the jump
+    substitution that discards the return address CallDLL was called with."""
+    out = {}
+    with open(os.path.join(RECOVERED, 'analysis', 'protected-import-bindings.tsv'), newline='') as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            a, iat, flag = int(row['callsite'], 16), int(row['iat'], 16), row['flag']
+            op = {'0': 'ff15', '1': 'ff25'}[flag]
+            out[a] = ('ff1588b06400', op + struct.pack('<I', iat).hex(),
+                      'LaserLock CallDLL -> %s %s!%s' % (row['instruction'], row['dll'], row['name'] or '#' + row['ordinal']))
+    if len(out) != 331:
+        raise SystemExit('protected-import-bindings.tsv: %d sites, expected 331' % len(out))
+    return out
 
 
 def apply_patches(img, md):
     out = []
-    for a, (old, new, what) in sorted(GAME_PATCHES.items()):
+    allp = dict(GAME_PATCHES)
+    allp.update(calldll_patches())
+    for a, (old, new, what) in sorted(allp.items()):
         old_b, new_b = bytes.fromhex(old), bytes.fromhex(new)
         if len(old_b) != len(new_b):
             raise SystemExit('patch %08x: %d original bytes, %d new' % (a, len(old_b), len(new_b)))
@@ -383,7 +376,7 @@ def apply_patches(img, md):
         img.mem[o:o + len(new_b)] = new_b
         asm = '; '.join('%s %s' % (x.mnemonic, x.op_str) for x in md.disasm(new_b, a))
         out.append({'addr': a, 'old': old, 'new': new, 'asm': asm, 'what': what})
-        print('  patch %08x %s -> %s (%s): %s' % (a, old, new, asm, what))
+    print('  %d byte patches (%d LaserLock call sites)' % (len(out), len(allp) - len(GAME_PATCHES)))
     return out
 
 
@@ -391,7 +384,7 @@ def load_inventory(img):
     """Ghidra's function lists (functions.tsv of the decompilation package), shifted to this build's addresses."""
     ghidra, noreturn = {}, set()
     for m in img.modules:
-        d = os.path.join(SK, 'modules', m['id'])
+        d = export_dir(m['id'])
         with open(os.path.join(d, 'functions.tsv'), newline='') as f:
             for row in csv.DictReader(f, delimiter='\t'):
                 a = int(row['address'], 16) + m['delta']
@@ -417,7 +410,7 @@ def load_unowned_starts(img):
     """
     out = []
     for m in img.modules:
-        f = os.path.join(SK, 'modules', m['id'], 'instructions_outside_functions.tsv')
+        f = os.path.join(export_dir(m['id']), 'instructions_outside_functions.tsv')
         if not os.path.exists(f):
             continue
         with open(f, newline='') as fh:
@@ -426,12 +419,43 @@ def load_unowned_starts(img):
     return out
 
 
+def write_ghidra_coverage(img, ghidra, rec, failed):
+    """recovered-source/verification/recomp-coverage.tsv: every function of the Ghidra exports and what the
+    recompilation made of it: lifted (its own Wasm function), inside (its entry is code of a lifted function, e.g. an
+    incremental-linking JMP thunk folded into its caller's flow), replaced (CRT signature or hook), failed, or
+    unreached (no path from an entry point, an export, a stored code pointer or a relocated code address)."""
+    failed_names = {n for n, _ in failed}
+    covered = {}
+    for a, fn in rec.funcs.items():
+        for b in fn.blocks.values():
+            for i in b.insns:
+                covered.setdefault(i.addr, a)
+    rows, count = [], Counter()
+    for a, g in sorted(ghidra.items()):
+        if a in rec.replacements and not rec.replacements[a].get('keep_body'):
+            st = 'replaced'
+        elif a in rec.funcs:
+            st = 'failed' if rec.funcs[a].name in failed_names else 'lifted'
+        elif a in covered:
+            st = 'inside %08x' % covered[a]
+        else:
+            st = 'unreached'
+        count[st.split()[0]] += 1
+        rows.append('%s\t%08x\t%08x\t%s\t%s' % (g['module'], a, g['orig'], g['name'], st))
+    path = os.path.join(RECOVERED, 'verification', 'recomp-coverage.tsv')
+    with open(path, 'w') as f:
+        f.write('module\tbuild_address\toriginal_address\tghidra_name\tstatus\n' + '\n'.join(rows) + '\n')
+    print('ghidra functions:', dict(count), '->', os.path.relpath(path, ROOT))
+
+
 def build(args):
     t0 = time.time()
-    specs = [{'id': i, 'path': os.path.join(SK, 'inputs', p), 'name': n, 'relocate': r} for i, p, n, r in MODULES]
+    specs = [{'id': i, 'path': os.path.join(ORIG, p), 'name': n, 'relocate': r} for i, p, n, r in MODULES]
     img = Image(specs, first_dll_base=R.DLL_BASE)
-    if img.sha256 != RCSKSPEL_SHA256:
-        raise SystemExit('rcskspel.dat: unexpected SHA-256 %s' % img.sha256)
+    for m in img.modules:
+        want = SHA256[os.path.basename(m['path'])]
+        if m['sha256'] != want:
+            raise SystemExit('%s: unexpected SHA-256 %s' % (m['path'], m['sha256']))
     for m in img.modules:
         print('%-9s base %08x (preferred %08x) size %06x entry %08x exports %d sha256 %s' % (m['name'], m['base'], m['preferred'], m['size'], m['entry'], len(m['exports']), m['sha256'][:16]))
     if img.end > CODE_MAP or CODE_MAP + (img.end - MAP_LO) * 2 > HEAP_BASE:
@@ -698,6 +722,7 @@ def build(args):
     rec.problems['failed'] = ['%s: %s' % x for x in failed]
     for name, why in failed[:40]:
         print('  FAIL', name, why)
+    write_ghidra_coverage(img, ghidra, rec, failed)
 
     # Table: 0 = bad call, then thunks, replacement bodies and lifted functions.
     table = [badcall_idx] + [ctx.thunk_first + k for k in range(N_THUNKS)]
@@ -787,11 +812,11 @@ def build(args):
     mod.exports.append(('__call', 0, call_idx))
     wasm = mod.encode(with_names=not args.no_names)
     os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(args.out, 'rcskspel.wasm'), 'wb') as f:
+    with open(os.path.join(args.out, 'kao.wasm'), 'wb') as f:
         f.write(wasm)
 
     meta = {
-        'source': 'rcskspel.dat',
+        'source': 'kao.exe + rdx6f.dll',
         'modules': [{'name': m['name'], 'file': os.path.basename(m['path']), 'sha256': m['sha256'], 'base': m['base'],
                      'preferredBase': m['preferred'], 'size': m['size'], 'entry': m['entry'], 'isDll': m['is_dll'],
                      'exports': m['exports']} for m in img.modules],
@@ -814,9 +839,9 @@ def build(args):
         'patches': patches,
     }
     # The code map is large: it goes to its own binary file (u32 address, u32 table index pairs).
-    with open(os.path.join(args.out, 'rcskspel.codemap.bin'), 'wb') as f:
+    with open(os.path.join(args.out, 'kao.codemap.bin'), 'wb') as f:
         f.write(b''.join(struct.pack('<II', a, i) for a, i in code_map))
-    with open(os.path.join(args.out, 'rcskspel.meta.json'), 'w') as f:
+    with open(os.path.join(args.out, 'kao.meta.json'), 'w') as f:
         json.dump(meta, f)
 
     # Compile report for debugging. Not used at run time.

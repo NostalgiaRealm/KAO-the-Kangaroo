@@ -1204,13 +1204,13 @@ class FnLifter:
                 return
             raise Unsupported('%s at %08x' % (mn, i.addr))
         if kind == 'cmps':
-            if rep == 'repe' and width in (1, 4):
+            if rep == 'repe' and width in (1, 2, 4):
                 c.get(L_ECX)
                 c.set(L_T2)
                 c.get(L_ESI)
                 c.get(L_EDI)
                 c.get(L_ECX)
-                c.call(self.ctx.rt['repe_cmpsb' if width == 1 else 'repe_cmpsd'])
+                c.call(self.ctx.rt[{1: 'repe_cmpsb', 2: 'repe_cmpsw', 4: 'repe_cmpsd'}[width]])
                 c.set(L_ECX)
                 c.get(L_ESI)
                 c.get(L_T2)
@@ -1827,6 +1827,17 @@ class FnLifter:
             self.wr_reg(REG_AL)
         elif mn in ('nop', 'cld', 'wait', 'pause'):
             pass
+        elif mn == 'rdtsc':
+            # KAO times frames with it (0x428172, 0x448641); the host returns a cycle count (env.rdtsc)
+            c.call(self.ctx.rt['rdtsc'])
+            c.set(L_IA)
+            c.get(L_IA)
+            c.op(I32_WRAP_I64)
+            c.set(L_EAX)
+            c.get(L_IA)
+            c.i64(32)
+            c.op(I64_SHR_U, I32_WRAP_I64)
+            c.set(L_EDX)
         elif mn == 'pushal':
             # eax, ecx, edx, ebx, the esp before, ebp, esi, edi, from high to low.
             c.get(L_ESP)
