@@ -74,3 +74,18 @@ async function play(language) {
 const lang = document.getElementById('language');
 document.getElementById('play').addEventListener('click', () => { play(lang.value).catch((e) => say(String(e))); });
 if (params.has('autostart')) play(params.get('lang') || 'ENG').catch((e) => say(String(e)));
+
+// development checks (?dev): key presses and pictures saved through the dev server (vite.config.js /kao-dev/snap)
+if (params.has('dev')) {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  window.__press = async (code, ms = 150) => { window.dispatchEvent(new KeyboardEvent('keydown', { code })); await wait(ms); window.dispatchEvent(new KeyboardEvent('keyup', { code })); };
+  window.__shot = async (name) => {
+    const r = window.__kao.renderer, w = 640, h = 480;
+    const c = new OffscreenCanvas(w, h);
+    c.getContext('2d').putImageData(new ImageData(r.snapshot(w, h), w, h), 0, 0);
+    await fetch('/kao-dev/snap?name=' + name, { method: 'POST', body: await c.convertToBlob({ type: 'image/png' }) });
+    return name;
+  };
+  // from the start to level 1 of a new game on Normal: skip the films' cutscene, New game, Normal
+  window.__toLevel1 = async () => { await wait(12000); await window.__press('Escape'); await wait(2500); await window.__press('Enter'); await wait(1500); await window.__press('Enter'); await wait(13000); };
+}

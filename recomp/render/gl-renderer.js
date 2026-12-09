@@ -29,6 +29,7 @@ uniform bool uHasTex, uFog, uSpecular;
 uniform ivec3 uColor, uAlpha;   // op, arg1, arg2 (D3DTOP_*, D3DTA_*)
 uniform vec3 uFogColor;
 uniform int uAlphaFunc; uniform float uAlphaRef;
+uniform int uDebug;
 out vec4 outColor;
 vec4 arg(int a, vec4 tex) {
   int s = a & 7;
@@ -71,6 +72,10 @@ void main() {
   if (uSpecular) c = clamp(c + vSpec.rgb, 0.0, 1.0);
   if (uFog) c = mix(uFogColor, c, vSpec.a);
   outColor = vec4(c, a);
+  if (uDebug == 1) outColor = vec4(tex.rgb, 1.0);
+  if (uDebug == 2) outColor = vec4(vDiff.rgb, 1.0);
+  if (uDebug == 3) outColor = vec4(vec3(a), 1.0);
+  if (uDebug == 4) outColor = vec4(vSpec.aaa, 1.0);
 }`;
 
 const VS2D = `#version 300 es
@@ -181,7 +186,10 @@ export class GLRenderer {
     gl.clearDepth(1);
     gl.depthMask(true);
     gl.disable(gl.SCISSOR_TEST);
+    gl.colorMask(true, true, true, true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // the game's back buffer (RGB565 / X8R8G8B8) has no alpha: destination alpha stays 1 (D3DBLEND_DESTALPHA reads 1)
+    gl.colorMask(true, true, true, false);
   }
 
   /** A screen rect { l, t, r, b } as a GL scissor box in the framebuffer. */
@@ -252,6 +260,7 @@ export class GLRenderer {
     gl.uniform1f(u.uAlphaRef, (rs[24] & 0xFF) / 255);
     gl.uniform1i(u.uFog, rs[28] && !dbg.nofog ? 1 : 0);
     gl.uniform1i(u.uSpecular, rs[29] ? 1 : 0);
+    gl.uniform1i(u.uDebug, dbg.output | 0);
     const fc = rs[34] >>> 0;
     gl.uniform3f(u.uFogColor, ((fc >> 16) & 0xFF) / 255, ((fc >> 8) & 0xFF) / 255, (fc & 0xFF) / 255);
     const st = this.tss.get(0) || new Map();
@@ -290,6 +299,7 @@ export class GLRenderer {
   /** One frame: ops in order into the framebuffer, then the framebuffer onto the canvas. */
   frame(ops, width, height) {
     const gl = this.gl;
+    if (this.capture) { this.captured = ops; this.capture = false; }
     this.target(width, height);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
     gl.viewport(0, 0, width * this.scale, height * this.scale);
@@ -381,6 +391,7 @@ export class GLRenderer {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const sx = Math.floor((x + 0.5) * W / w), sy = H - 1 - Math.floor((y + 0.5) * H / h);
       out.set(all.subarray((sy * W + sx) * 4, (sy * W + sx) * 4 + 4), (y * w + x) * 4);
+      out[(y * w + x) * 4 + 3] = 255;
     }
     return out;
   }
@@ -394,6 +405,7 @@ export class GLRenderer {
     gl.disable(gl.SCISSOR_TEST);
     gl.viewport(0, 0, c.width, c.height);
     gl.clearColor(0, 0, 0, 1);
+    gl.colorMask(true, true, true, true);
     gl.clear(gl.COLOR_BUFFER_BIT);
     const a = 4 / 3;
     let w = c.width, h = Math.round(w / a);
@@ -401,5 +413,6 @@ export class GLRenderer {
     const x = (c.width - w) >> 1, y = (c.height - h) >> 1;
     gl.blitFramebuffer(0, 0, this.screen.w * this.scale, this.screen.h * this.scale, x, y, x + w, y + h, gl.COLOR_BUFFER_BIT, gl.LINEAR);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
+    gl.colorMask(true, true, true, false);
   }
 }
