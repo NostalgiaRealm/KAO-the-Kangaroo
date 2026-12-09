@@ -1,0 +1,23 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 1000df93 FUN_1000df93
+1000df93	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+1000df97	56	PUSH ESI
+1000df98	57	PUSH EDI
+1000df99	8b30	MOV ESI,dword ptr [EAX]
+1000df9b	8b7804	MOV EDI,dword ptr [EAX + 0x4]
+1000df9e	8bce	MOV ECX,ESI
+1000dfa0	03f6	ADD ESI,ESI
+1000dfa2	8930	MOV dword ptr [EAX],ESI
+1000dfa4	8d343f	LEA ESI,[EDI + EDI*0x1]
+1000dfa7	c1e91f	SHR ECX,0x1f
+1000dfaa	0bf1	OR ESI,ECX
+1000dfac	8b4808	MOV ECX,dword ptr [EAX + 0x8]
+1000dfaf	8bd7	MOV EDX,EDI
+1000dfb1	897004	MOV dword ptr [EAX + 0x4],ESI
+1000dfb4	c1ea1f	SHR EDX,0x1f
+1000dfb7	d1e1	SHL ECX,0x1
+1000dfb9	0bca	OR ECX,EDX
+1000dfbb	5f	POP EDI
+1000dfbc	894808	MOV dword ptr [EAX + 0x8],ECX
+1000dfbf	5e	POP ESI
+1000dfc0	c3	RET

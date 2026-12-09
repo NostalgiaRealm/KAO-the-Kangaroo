@@ -1,0 +1,9 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000c461 gap_routine_1000c461
+1000c461	6a01	PUSH 0x1
+1000c463	ff742410	PUSH dword ptr [ESP + 0x10]
+1000c467	ff742410	PUSH dword ptr [ESP + 0x10]
+1000c46b	ff742410	PUSH dword ptr [ESP + 0x10]
+1000c46f	e8e8fdffff	CALL 0x1000c25c
+1000c474	83c410	ADD ESP,0x10
+1000c477	c3	RET

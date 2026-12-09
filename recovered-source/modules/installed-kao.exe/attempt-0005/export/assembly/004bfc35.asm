@@ -1,0 +1,8 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bfc35 gap_routine_004bfc35
+004bfc35	6a01	PUSH 0x1
+004bfc37	6803010000	PUSH 0x103
+004bfc3c	ff74240c	PUSH dword ptr [ESP + 0xc]
+004bfc40	e886000000	CALL 0x004bfccb
+004bfc45	83c40c	ADD ESP,0xc
+004bfc48	c3	RET

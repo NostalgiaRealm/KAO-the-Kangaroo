@@ -1,0 +1,3 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00401bea reviewed_ilt_target_0044bc90
+00401bea	e9a1a00400	JMP 0x0044bc90

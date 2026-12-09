@@ -1,0 +1,16 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000ad9f gap_routine_1000ad9f
+1000ad9f	56	PUSH ESI
+1000ada0	e8c5270000	CALL 0x1000d56a
+1000ada5	8b30	MOV ESI,dword ptr [EAX]
+1000ada7	dbe3	FNINIT
+1000ada9	e8c4c8ffff	CALL 0x10007672
+1000adae	85f6	TEST ESI,ESI
+1000adb0	7416	JZ 0x1000adc8
+1000adb2	8b4604	MOV EAX,dword ptr [ESI + 0x4]
+1000adb5	f70008000100	TEST dword ptr [EAX],0x10008
+1000adbb	740b	JZ 0x1000adc8
+1000adbd	83602000	AND dword ptr [EAX + 0x20],0x0
+1000adc1	c74024ffff0000	MOV dword ptr [EAX + 0x24],0xffff
+1000adc8	5e	POP ESI
+1000adc9	c3	RET

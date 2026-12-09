@@ -1,0 +1,7 @@
+; module=disc-data-input.dll sha256=62d2492546003307f47479f5f502a9a66a2e37ea90146d6ee69c7d40af8d3be0
+; 100048e7 FUN_100048e7
+100048e7	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+100048eb	830004	ADD dword ptr [EAX],0x4
+100048ee	8b00	MOV EAX,dword ptr [EAX]
+100048f0	8b40fc	MOV EAX,dword ptr [EAX + -0x4]
+100048f3	c3	RET

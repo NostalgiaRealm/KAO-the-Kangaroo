@@ -3,28 +3,33 @@
   "kind": "original-pe",
   "state": "export_verified",
   "input_sha256": "b22b824af6d2f91898700721c20215380f233e795596535b01f4299832b74f5b",
-  "started_utc": "2026-10-26T13:12:25Z",
-  "attempt_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/disc-data-sound.dll/attempt-0003",
+  "started_utc": "2026-12-09T04:02:12Z",
+  "attempt_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004",
   "command": [
-    "/home/rick/.local/bin/ghidra-headless",
-    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/projects/disc-data-sound.dll",
+    "/home/rick/.local/share/reverse-engineering/container-host-bin/ghidra-headless",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/projects/disc-data-sound.dll",
     "analysis",
     "-process",
     "sound.dll",
     "-noanalysis",
     "-scriptPath",
-    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/disc-data-sound.dll/attempt-0003/scripts",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004/scripts",
     "-max-cpu",
     "2",
     "-analysisTimeoutPerFile",
     "1800",
     "-log",
-    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/disc-data-sound.dll/attempt-0003/ghidra.log",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004/ghidra.log",
     "-scriptlog",
-    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/disc-data-sound.dll/attempt-0003/script.log",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004/script.log",
+    "-postScript",
+    "RecoverReviewedEntries.java",
+    "b22b824af6d2f91898700721c20215380f233e795596535b01f4299832b74f5b",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004/reviewed-entries.tsv",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004/reviewed-recovery.tsv",
     "-postScript",
     "ExportAuditedModule.java",
-    "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/disc-data-sound.dll/attempt-0003/export",
+    "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004/export",
     "disc-data-sound.dll",
     "b22b824af6d2f91898700721c20215380f233e795596535b01f4299832b74f5b",
     "45",
@@ -32,8 +37,9 @@
   ],
   "scripts_sha256": {
     "ExportAuditedModule.java": "30f6ac5dda8cf6b054b8f9a43b53aa505fb7c4f30963f78e6fcdea9eb5ddbb9f",
-    "workflow.py": "31cc2cadee9dba76c16c9d54e8ab32c729386d956f064fffc5521b7add3eebb0",
-    "verify_exports.py": "cd41e3619fcb48bafe5a209d1459aba4c4c39275e6b505700fbe4bf678d7e76e"
+    "workflow.py": "ad4aa69d6354c761d4ba8db8a12dfc6fc40e8700d3bcd87a2c4acf88c7b2b63a",
+    "verify_exports.py": "1c478efa55aa8f5403a4540a1e89485655821a7b7cad1c291dce1902d4993c88",
+    "RecoverReviewedEntries.java": "ffe27eaac44a9404e7d08d68a90afe02f519fda434e6b033753c642b1279fd45"
   },
   "owned_project_before": [
     {
@@ -47,9 +53,9 @@
       "sha256": "ca0ef1d41b15e0a4b0e8744e5867a37dd04c75dc06d2e4f2cd755dbd9404de7b"
     },
     {
-      "path": "analysis.rep/idata/00/~00000000.db/db.2.gbf",
+      "path": "analysis.rep/idata/00/~00000000.db/db.3.gbf",
       "bytes": 2310144,
-      "sha256": "c3b07551df769e77bf18aea6ce6db817470431f060de06fe60e2fbf738fb03da"
+      "sha256": "b779b716143b895033a3c7c62bec9e003ad15e5c6bcbfb6dcee7016c7ce71ae8"
     },
     {
       "path": "analysis.rep/idata/~index.bak",
@@ -82,10 +88,15 @@
       "sha256": "0a5034997e47499d758115fa580ad21d96557d2a32c89f2263bcfd3fa8a9a6e5"
     }
   ],
+  "reviewed_entries": {
+    "source": "recovered-source/verification/gap-adjudication/disc-data-sound.dll-entries.tsv",
+    "snapshot": "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004/reviewed-entries.tsv",
+    "sha256": "8f843f0da335e87b69a509b8433b54e5c900a22f3c23543da22a3a82d778d9db"
+  },
   "exit_code": 0,
   "verification": {
     "module_id": "disc-data-sound.dll",
-    "export_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo/recovered-source/modules/disc-data-sound.dll/attempt-0003/export",
+    "export_path": "/home/rick/Documents/Rebuilds/KAO the Kangaroo Recomp/recovered-source/modules/disc-data-sound.dll/attempt-0004/export",
     "errors": [],
     "summary": {
       "schema": 1,
@@ -98,23 +109,23 @@
       "compiler": "windows",
       "image_base": "10000000",
       "ghidra_version": "12.1.4",
-      "functions": 129,
-      "decompiled": 129,
+      "functions": 136,
+      "decompiled": 136,
       "failed": 0,
       "retried_functions": 0,
       "strings": 108,
-      "references": 3079,
-      "instructions": 6337,
-      "computed_control_flow_sites": 171,
+      "references": 3130,
+      "instructions": 6534,
+      "computed_control_flow_sites": 172,
       "executable_bytes": 20480,
-      "executable_instruction_bytes": 17783,
+      "executable_instruction_bytes": 18250,
       "executable_defined_data_bytes": 272,
-      "executable_undefined_bytes": 2425,
+      "executable_undefined_bytes": 1958,
       "instruction_bytes_outside_functions": 0,
       "pcode_origins_outside_executable": 0,
       "scope": "All currently discovered nonexternal functions exported with explicit failures. Undefined ranges, indirect targets, protected code and decompiler diagnostics require adjudication. This is not proof of original-source recovery or port parity."
     },
-    "instruction_bytes_compared": 17783,
+    "instruction_bytes_compared": 18250,
     "pe_executable_mapping": {
       "expected_file_backed_ranges": [
         [
@@ -185,8 +196,8 @@
     "scope": "Output/index/byte integrity only. Decompiler failure, undefined code and indirect-target counts remain findings even when this verification passes."
   },
   "preservation_error": null,
-  "finished_utc": "2026-10-26T13:12:30Z",
-  "elapsed_seconds": 4.994,
+  "finished_utc": "2026-12-09T04:02:17Z",
+  "elapsed_seconds": 5.214,
   "owned_project_after": [
     {
       "path": "analysis.gpr",
@@ -199,9 +210,9 @@
       "sha256": "ca0ef1d41b15e0a4b0e8744e5867a37dd04c75dc06d2e4f2cd755dbd9404de7b"
     },
     {
-      "path": "analysis.rep/idata/00/~00000000.db/db.3.gbf",
+      "path": "analysis.rep/idata/00/~00000000.db/db.4.gbf",
       "bytes": 2310144,
-      "sha256": "b779b716143b895033a3c7c62bec9e003ad15e5c6bcbfb6dcee7016c7ce71ae8"
+      "sha256": "4c27a756862e09ea7adda64bafacca420e5b447db5e0aa0848a37f5c62c595a8"
     },
     {
       "path": "analysis.rep/idata/~index.bak",
@@ -238,7 +249,7 @@
     {
       "path": "STARTED.json",
       "bytes": 165,
-      "sha256": "212a00aa86e9d40bbc9e346d6996f2ca17685632113032d1bee4dd7008c515a9"
+      "sha256": "f76c12284f9f1710fbabac5f57e942401572d70ea5de2b799b7de6d3fe17676c"
     },
     {
       "path": "assembly/10001000.asm",
@@ -726,6 +737,11 @@
       "sha256": "6f0b2b7a623816afc82e06b0e6540fcf4208c3f7aba0a8cc180ca2042e068e0d"
     },
     {
+      "path": "assembly/10004ab5.asm",
+      "bytes": 1624,
+      "sha256": "6ad6c1aa36b19c237135d6e490206a666f1aa4781fb852f121dfd0cc9ce3b36e"
+    },
+    {
       "path": "assembly/10004b36.asm",
       "bytes": 719,
       "sha256": "7a535f195ec195eac55c091bb4eaa5ebf9134b6e6db1d0f1b1db7407f8984925"
@@ -734,6 +750,11 @@
       "path": "assembly/10004b64.asm",
       "bytes": 1367,
       "sha256": "4f84e0fef879e4c1623c84608469e6729b51d26bf1cc31dad21e13b715d2e64a"
+    },
+    {
+      "path": "assembly/10004bc0.asm",
+      "bytes": 228,
+      "sha256": "bff576e3b096a70a2ab2b3717f028057effcc310a00ed27572cc91256e10267f"
     },
     {
       "path": "assembly/10004bc9.asm",
@@ -796,6 +817,11 @@
       "sha256": "d37754718bd0607afe008fb543076d59defcc9eeb199a3f2cbda0d2a0950959a"
     },
     {
+      "path": "assembly/10005180.asm",
+      "bytes": 1742,
+      "sha256": "00669922e021f4aaf53b466492881cff5b756a2fbf417a9845b942364d3184b8"
+    },
+    {
       "path": "assembly/10005210.asm",
       "bytes": 1023,
       "sha256": "41361addbef29e839d0e44b79ec01b4638cb8aea876659591705dab3e40c7487"
@@ -824,6 +850,11 @@
       "path": "assembly/1000530e.asm",
       "bytes": 1328,
       "sha256": "f2623f092c171087f59a97aeceb69a157d151a7035afe236d2ac56284bbf3e71"
+    },
+    {
+      "path": "assembly/10005399.asm",
+      "bytes": 243,
+      "sha256": "4c44b945335a495b2bd8d768e9f5ab38f596d059a35f6e684b09c9f985bdc50c"
     },
     {
       "path": "assembly/100053a2.asm",
@@ -881,14 +912,29 @@
       "sha256": "db5c432eddd5bb15786ac162e1ea97ee6c46f92405a036ea81056d5654bf1865"
     },
     {
+      "path": "assembly/10005900.asm",
+      "bytes": 756,
+      "sha256": "1e1f7e5dcc5f8c3743e1f0a22c241ae7a4e30a65de9c7002bed6c8fe1695f81a"
+    },
+    {
+      "path": "assembly/10005940.asm",
+      "bytes": 206,
+      "sha256": "c04b72fb6f8c5e2044addb3648a458ac98211e84775c8837f4153adae2e1c9b5"
+    },
+    {
+      "path": "assembly/100059c8.asm",
+      "bytes": 1843,
+      "sha256": "54e739bb1431c275f7d04275f3450813677af3c2c56b361e3cba593a2304086e"
+    },
+    {
       "path": "assembly/10005a0c.asm",
       "bytes": 185,
       "sha256": "b29c35ba64fdd086d418cbdea5866153adec237ed78758773d8e78e7fff96933"
     },
     {
       "path": "assembly.tsv",
-      "bytes": 265113,
-      "sha256": "28bb5974b21955f5cca1ec05ed071a889f239be0cb6317749a952c2d03c0eaee"
+      "bytes": 272597,
+      "sha256": "c3304e81858112627476eb159382552ab7a231dc5bcd24daa81f5e6cb6f9106a"
     },
     {
       "path": "bookmarks.tsv",
@@ -897,13 +943,13 @@
     },
     {
       "path": "calls.tsv",
-      "bytes": 25309,
-      "sha256": "22d508bc0319580b1807084325c5cd591056dbf1c40f062a5e00fd6b52d0e031"
+      "bytes": 25662,
+      "sha256": "b15725db306cfdb95d0396b45aea502b61ce72549adf09ffc9599d0864a578b2"
     },
     {
       "path": "decompile_attempts.jsonl",
-      "bytes": 19712,
-      "sha256": "06685d8f4c729292d10fd1011dfbf12ff612666da5687d2c388868806a18f6e6"
+      "bytes": 20775,
+      "sha256": "715b3a663f1410dc97ef28c9b10d26b981c8b346100906f5119261400dba40d3"
     },
     {
       "path": "defined_data.tsv",
@@ -917,13 +963,13 @@
     },
     {
       "path": "executable_instruction_ranges.tsv",
-      "bytes": 5825,
-      "sha256": "d5ec83bb533b3c4ffc6f99321dd50e2eaa5759f825182276cfa856899256aa7b"
+      "bytes": 5974,
+      "sha256": "3194cdf107b5128aa9fdf334827675e805c88b1d965808e52cf9c394348af016"
     },
     {
       "path": "executable_undefined_ranges.tsv",
-      "bytes": 11530,
-      "sha256": "9d430f81bb9b825350a092a59f514e32c3e708a2b0cfb1e53fd555e69b2ff8dd"
+      "bytes": 11830,
+      "sha256": "27a76218402048dbc7dfbd74fb201e1a6f41856b18ee16bfafb59b154b2a6ada"
     },
     {
       "path": "exports.tsv",
@@ -937,13 +983,13 @@
     },
     {
       "path": "full_decompilation.c",
-      "bytes": 166443,
-      "sha256": "fe3f098dacedb6a732ed8dd1e2605894e0bd9dec00122e68f20e3c1a6843e750"
+      "bytes": 172707,
+      "sha256": "d1ac3d394046b8e37a059b41ac46edefb05ef0bec174c89fa8114daac1a3149c"
     },
     {
       "path": "function_bodies.tsv",
-      "bytes": 5226,
-      "sha256": "bd12e3dd6209701e837ca88c5ecf1cd1d697b2333d63bdf85843d59b44788035"
+      "bytes": 5494,
+      "sha256": "b5e148affac83e6c1e2c02c01c28666d03abc8ab42ee17935335f00cb15ee3ca"
     },
     {
       "path": "functions/10001000.c",
@@ -1431,6 +1477,11 @@
       "sha256": "034662fa138a5ec8b1e88e830466934454fba2420f7e36b729b531e14d9039bd"
     },
     {
+      "path": "functions/10004ab5.c",
+      "bytes": 1027,
+      "sha256": "d042c81e1bf1f85077cafab7bfa1f6ddb62dd58ef491ebefc995be4ac40a4576"
+    },
+    {
       "path": "functions/10004b36.c",
       "bytes": 511,
       "sha256": "0b6e591fd9d15c2f0b6ab9404b8ebd2e368f6ca773ccf16d85f78ca6d0c9ed64"
@@ -1439,6 +1490,11 @@
       "path": "functions/10004b64.c",
       "bytes": 845,
       "sha256": "6a17def4ace8c38569670aad3c1a255947c98b4c9eb16e0d616af53b1753bf0a"
+    },
+    {
+      "path": "functions/10004bc0.c",
+      "bytes": 314,
+      "sha256": "abd244a13d65a6ca87c9cd2319c71e4e853eb335291f5723eb4114a17a046665"
     },
     {
       "path": "functions/10004bc9.c",
@@ -1501,6 +1557,11 @@
       "sha256": "afa83cfd613265de2c2e52d0dd1c9f114d369b24a0050c135ae4f7988aa3e33c"
     },
     {
+      "path": "functions/10005180.c",
+      "bytes": 1934,
+      "sha256": "0d27ce508e4125f7fc81134dadddb6696d8b86c9809c11195af4eadad3a73524"
+    },
+    {
       "path": "functions/10005210.c",
       "bytes": 1511,
       "sha256": "a4da6f9d83c9e4c1d73282eecd59b1a1767576f974008c381b765887717f55a1"
@@ -1529,6 +1590,11 @@
       "path": "functions/1000530e.c",
       "bytes": 1138,
       "sha256": "e7786f7afd25b9dbe626a5797a6fc5a92028eeb0d20a79364a011b47f0e8a333"
+    },
+    {
+      "path": "functions/10005399.c",
+      "bytes": 447,
+      "sha256": "490be624c87bd6a6fd9b6b64408db432b244a403f8cc9cf65d0453d98392dcd9"
     },
     {
       "path": "functions/100053a2.c",
@@ -1586,14 +1652,29 @@
       "sha256": "fab208dc545183efbaccb2035e54a0434fb6b0d072520582fb149f0f7103300a"
     },
     {
+      "path": "functions/10005900.c",
+      "bytes": 627,
+      "sha256": "f66130a68cef58116b5e2cfc8720b221cca81017b8787b4b7a52c1026631925f"
+    },
+    {
+      "path": "functions/10005940.c",
+      "bytes": 344,
+      "sha256": "35947b9f52c0d550c30d898339d8c118766752267794c73d6fafcfefa25b916e"
+    },
+    {
+      "path": "functions/100059c8.c",
+      "bytes": 1564,
+      "sha256": "387e40e4428a18529308e2ca45f51930c9ab98882cf34c37e1f30cb3f37cf9dc"
+    },
+    {
       "path": "functions/10005a0c.c",
       "bytes": 592,
       "sha256": "88d47329650a7bbc658a17acc495bb4f7ad703e73913ed1fd7f0c049f848f21b"
     },
     {
       "path": "functions.tsv",
-      "bytes": 21925,
-      "sha256": "e94dde1a5e417e46b7c58781d9d95e41854f58f14da08e97b421c528f75a3668"
+      "bytes": 23032,
+      "sha256": "a22e4d94d8458a76c51e3b7276007a4e054138ade7f0df965e9b2fe26a082de9"
     },
     {
       "path": "imports.tsv",
@@ -1612,13 +1693,13 @@
     },
     {
       "path": "pcode_origins.tsv",
-      "bytes": 114306,
-      "sha256": "39ebcfbf06b275995ce33dcdea7e84de0c2d39a79204a511c24d37e39f5fa43f"
+      "bytes": 118254,
+      "sha256": "d2d9504f137a127695de5d98a24665bc964c37e31e961cb5ca26a91a43478ce8"
     },
     {
       "path": "references.tsv",
-      "bytes": 166771,
-      "sha256": "29c7da0b013526b4f576d131c385c6487265887d8f1b23d40624f5d573fdd79f"
+      "bytes": 169712,
+      "sha256": "5c4e936163a168ab6369cb86c971ef9711433be5be5fbb153909ea2a6c1e0157"
     },
     {
       "path": "strings.tsv",
@@ -1628,17 +1709,17 @@
     {
       "path": "summary.json",
       "bytes": 1040,
-      "sha256": "d8db721d810332be6ff4f8f67873668a4bb2d41a34641fd0ef5ac79fe92fcaf6"
+      "sha256": "f16b42c045d99ebb14c08b2266d264f7e9b6e70f41bb305b6f9fd05d7c85a32a"
     },
     {
       "path": "symbols.tsv",
-      "bytes": 73027,
-      "sha256": "83ebfd33c0331a75a8b92b30e808ecdb3b4d558483b523613a16ee19273b8bdb"
+      "bytes": 74267,
+      "sha256": "23d211e0aeaee8f832934710e9efe24d8fcd80123b70e44535faa11f65253fec"
     },
     {
       "path": "unresolved_control_flow.tsv",
-      "bytes": 28161,
-      "sha256": "187aeea670de619385010947656b0c8ad5ef210ceeed2664f3253e918ffbfe8e"
+      "bytes": 28327,
+      "sha256": "2daf6799a86ad2e93ed0cab0eeaedc7c51e65d71cc97f4aa4d995f9e06d75c4e"
     }
   ]
 }

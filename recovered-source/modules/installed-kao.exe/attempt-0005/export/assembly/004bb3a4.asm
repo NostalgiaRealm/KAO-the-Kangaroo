@@ -1,0 +1,13 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bb3a4 gap_routine_004bb3a4
+004bb3a4	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+004bb3a8	83c00f	ADD EAX,0xf
+004bb3ab	24f0	AND AL,0xf0
+004bb3ad	3d80070000	CMP EAX,0x780
+004bb3b2	7709	JA 0x004bb3bd
+004bb3b4	6a01	PUSH 0x1
+004bb3b6	a3ac2e4e00	MOV [0x004e2eac],EAX
+004bb3bb	58	POP EAX
+004bb3bc	c3	RET
+004bb3bd	33c0	XOR EAX,EAX
+004bb3bf	c3	RET

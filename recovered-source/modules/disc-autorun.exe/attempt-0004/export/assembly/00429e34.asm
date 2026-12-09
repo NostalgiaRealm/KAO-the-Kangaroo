@@ -1,0 +1,4 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00429e34 reviewed_launcher_00429e34
+00429e34	b804000000	MOV EAX,0x4
+00429e39	c3	RET

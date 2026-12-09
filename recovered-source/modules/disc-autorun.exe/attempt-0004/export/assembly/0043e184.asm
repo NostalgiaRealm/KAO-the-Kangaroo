@@ -1,0 +1,39 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0043e184 FUN_0043e184
+0043e184	55	PUSH EBP
+0043e185	8bec	MOV EBP,ESP
+0043e187	81c4fcfdffff	ADD ESP,0xfffffdfc
+0043e18d	53	PUSH EBX
+0043e18e	8985fcfdffff	MOV dword ptr [EBP + 0xfffffdfc],EAX
+0043e194	33db	XOR EBX,EBX
+0043e196	c68500feffff00	MOV byte ptr [EBP + 0xfffffe00],0x0
+0043e19d	8b85fcfdffff	MOV EAX,dword ptr [EBP + 0xfffffdfc]
+0043e1a3	83782c00	CMP dword ptr [EAX + 0x2c],0x0
+0043e1a7	7412	JZ 0x0043e1bb
+0043e1a9	55	PUSH EBP
+0043e1aa	8b85fcfdffff	MOV EAX,dword ptr [EBP + 0xfffffdfc]
+0043e1b0	8b10	MOV EDX,dword ptr [EAX]
+0043e1b2	ff5234	CALL dword ptr [EDX + 0x34]
+0043e1b5	e82affffff	CALL 0x0043e0e4
+0043e1ba	59	POP ECX
+0043e1bb	8b85fcfdffff	MOV EAX,dword ptr [EBP + 0xfffffdfc]
+0043e1c1	83783000	CMP dword ptr [EAX + 0x30],0x0
+0043e1c5	741d	JZ 0x0043e1e4
+0043e1c7	8b85fcfdffff	MOV EAX,dword ptr [EBP + 0xfffffdfc]
+0043e1cd	8b4030	MOV EAX,dword ptr [EAX + 0x30]
+0043e1d0	e8575dfcff	CALL 0x00403f2c
+0043e1d5	8d9500feffff	LEA EDX,[EBP + 0xfffffe00]
+0043e1db	e8eca5fcff	CALL 0x004087cc
+0043e1e0	85c0	TEST EAX,EAX
+0043e1e2	741b	JZ 0x0043e1ff
+0043e1e4	b301	MOV BL,0x1
+0043e1e6	8b85fcfdffff	MOV EAX,dword ptr [EBP + 0xfffffdfc]
+0043e1ec	83c030	ADD EAX,0x30
+0043e1ef	8d9500feffff	LEA EDX,[EBP + 0xfffffe00]
+0043e1f5	b900020000	MOV ECX,0x200
+0043e1fa	e8195bfcff	CALL 0x00403d18
+0043e1ff	8bc3	MOV EAX,EBX
+0043e201	5b	POP EBX
+0043e202	8be5	MOV ESP,EBP
+0043e204	5d	POP EBP
+0043e205	c3	RET

@@ -1,0 +1,7 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 0044bc40 reviewed_ilt_target_0044bc40
+0044bc40	e85172fbff	CALL 0x00402e96
+0044bc45	39442404	CMP dword ptr [ESP + 0x4],EAX
+0044bc49	1bc0	SBB EAX,EAX
+0044bc4b	f7d8	NEG EAX
+0044bc4d	c3	RET

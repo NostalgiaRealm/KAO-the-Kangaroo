@@ -1,0 +1,34 @@
+/* Module: disc-data-rdx6f.dll; SHA256: 26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+ * Function: 10003100 FUN_10003100
+ * Signature and identifiers may be inferred. Body: 10003100-10003163
+ * Decompiler message: 
+ */
+
+undefined4 FUN_10003100(void)
+
+{
+  undefined4 *puVar1;
+  uint uVar2;
+  
+  thunk_FUN_10002bb0();
+  if (DAT_10025cb8 != 0) {
+    uVar2 = 0;
+    if (DAT_10025cb8 != 0) {
+      puVar1 = &DAT_10025e20;
+      do {
+        thunk_FUN_10001470();
+        thunk_FUN_100013a0(uVar2);
+        thunk_FUN_100021a0();
+        thunk_FUN_10002e20((int)puVar1);
+        puVar1[0x28] = 0;
+        thunk_FUN_10003020((int)puVar1);
+        thunk_FUN_10002780((int)puVar1);
+        uVar2 = uVar2 + 1;
+        puVar1 = puVar1 + 0xbf1;
+      } while (uVar2 < DAT_10025cb8);
+    }
+    return 1;
+  }
+  return 0;
+}
+

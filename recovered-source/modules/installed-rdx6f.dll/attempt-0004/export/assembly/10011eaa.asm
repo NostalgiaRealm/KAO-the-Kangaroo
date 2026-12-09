@@ -1,0 +1,10 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 10011eaa gap_routine_10011eaa
+10011eaa	6a0b	PUSH 0xb
+10011eac	e83c81ffff	CALL 0x10009fed
+10011eb1	e80a000000	CALL 0x10011ec0
+10011eb6	6a0b	PUSH 0xb
+10011eb8	e89181ffff	CALL 0x1000a04e
+10011ebd	59	POP ECX
+10011ebe	59	POP ECX
+10011ebf	c3	RET

@@ -1,0 +1,19 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 0045b050 FUN_0045b050
+ * Signature and identifiers may be inferred. Body: 0045b050-0045b075
+ * Decompiler message: 
+ */
+
+void FUN_0045b050(undefined4 *param_1)
+
+{
+  int iVar1;
+  
+  thunk_FUN_0049a740(param_1[7],0x11c,s_C__Tate_Tatuator_denis_asrc_mesh_004da3b4);
+  for (iVar1 = 9; iVar1 != 0; iVar1 = iVar1 + -1) {
+    *param_1 = 0;
+    param_1 = param_1 + 1;
+  }
+  return;
+}
+

@@ -1,0 +1,6 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000ee0c gap_routine_1000ee0c
+1000ee0c	6a01	PUSH 0x1
+1000ee0e	e802000000	CALL 0x1000ee15
+1000ee13	59	POP ECX
+1000ee14	c3	RET

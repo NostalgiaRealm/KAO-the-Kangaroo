@@ -1,0 +1,5 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0042b654 reviewed_launcher_0042b654
+0042b654	83782400	CMP dword ptr [EAX + 0x24],0x0
+0042b658	0f95c0	SETNZ AL
+0042b65b	c3	RET

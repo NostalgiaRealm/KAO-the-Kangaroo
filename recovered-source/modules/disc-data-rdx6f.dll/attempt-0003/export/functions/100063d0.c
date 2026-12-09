@@ -1,0 +1,34 @@
+/* Module: disc-data-rdx6f.dll; SHA256: 26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+ * Function: 100063d0 FUN_100063d0
+ * Signature and identifiers may be inferred. Body: 100063d0-1000641a
+ * Decompiler message: 
+ */
+
+undefined4 * __cdecl FUN_100063d0(undefined4 *param_1,uint param_2)
+
+{
+  undefined4 *puVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  
+  if (param_1 == (undefined4 *)0x0) {
+    return (undefined4 *)0x0;
+  }
+  puVar1 = _malloc(param_2);
+  if (puVar1 == (undefined4 *)0x0) {
+    (**(code **)(DAT_100de130 + 0xc))(s_CreateLocalCopy____Failed_to_all_1001e62c,param_2);
+  }
+  puVar3 = puVar1;
+  for (uVar2 = param_2 >> 2; uVar2 != 0; uVar2 = uVar2 - 1) {
+    *puVar3 = *param_1;
+    param_1 = param_1 + 1;
+    puVar3 = puVar3 + 1;
+  }
+  for (uVar2 = param_2 & 3; uVar2 != 0; uVar2 = uVar2 - 1) {
+    *(undefined1 *)puVar3 = *(undefined1 *)param_1;
+    param_1 = (undefined4 *)((int)param_1 + 1);
+    puVar3 = (undefined4 *)((int)puVar3 + 1);
+  }
+  return puVar1;
+}
+

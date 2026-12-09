@@ -1,0 +1,9 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 10009fde FUN_10009fde
+10009fde	55	PUSH EBP
+10009fdf	8bec	MOV EBP,ESP
+10009fe1	8b4508	MOV EAX,dword ptr [EBP + 0x8]
+10009fe4	ff348508090210	PUSH dword ptr [EAX*0x4 + 0x10020908]
+10009feb	ff1560130e10	CALL dword ptr [0x100e1360]
+10009ff1	5d	POP EBP
+10009ff2	c3	RET

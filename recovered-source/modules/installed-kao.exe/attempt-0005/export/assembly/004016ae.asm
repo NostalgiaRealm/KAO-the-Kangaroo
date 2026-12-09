@@ -1,0 +1,3 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004016ae thunk_FUN_0043f120
+004016ae	e96dda0300	JMP 0x0043f120

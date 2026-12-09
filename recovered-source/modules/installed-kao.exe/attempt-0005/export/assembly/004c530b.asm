@@ -1,0 +1,4 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004c530b reviewed_callback_004c530b
+004c530b	b878ae4c00	MOV EAX,0x4cae78
+004c5310	e923e4feff	JMP 0x004b3738

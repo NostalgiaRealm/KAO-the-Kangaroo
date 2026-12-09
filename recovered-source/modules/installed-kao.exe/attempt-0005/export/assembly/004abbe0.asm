@@ -1,0 +1,178 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004abbe0 FUN_004abbe0
+004abbe0	83ec18	SUB ESP,0x18
+004abbe3	a148576300	MOV EAX,[0x00635748]
+004abbe8	8b0d38576300	MOV ECX,dword ptr [0x00635738]
+004abbee	d90538784c00	FLD float ptr [0x004c7838]
+004abbf4	03c1	ADD EAX,ECX
+004abbf6	8b0d3c576300	MOV ECX,dword ptr [0x0063573c]
+004abbfc	d9542408	FST float ptr [ESP + 0x8]
+004abc00	8bd0	MOV EDX,EAX
+004abc02	48	DEC EAX
+004abc03	85d2	TEST EDX,EDX
+004abc05	c7442400d7877d7f	MOV dword ptr [ESP],0x7f7d87d7
+004abc0d	c7442404d7877d7f	MOV dword ptr [ESP + 0x4],0x7f7d87d7
+004abc15	c744240cd7877dff	MOV dword ptr [ESP + 0xc],0xff7d87d7
+004abc1d	c7442410d7877dff	MOV dword ptr [ESP + 0x10],0xff7d87d7
+004abc25	c7442414d7877dff	MOV dword ptr [ESP + 0x14],0xff7d87d7
+004abc2d	0f8689000000	JBE 0x004abcbc
+004abc33	83c10c	ADD ECX,0xc
+004abc36	8d5001	LEA EDX,[EAX + 0x1]
+004abc39	d9442400	FLD float ptr [ESP]
+004abc3d	d859f8	FCOMP float ptr [ECX + -0x8]
+004abc40	dfe0	FNSTSW AX
+004abc42	f6c401	TEST AH,0x1
+004abc45	7507	JNZ 0x004abc4e
+004abc47	8b41f8	MOV EAX,dword ptr [ECX + -0x8]
+004abc4a	89442400	MOV dword ptr [ESP],EAX
+004abc4e	d9442404	FLD float ptr [ESP + 0x4]
+004abc52	d859fc	FCOMP float ptr [ECX + -0x4]
+004abc55	dfe0	FNSTSW AX
+004abc57	f6c401	TEST AH,0x1
+004abc5a	7507	JNZ 0x004abc63
+004abc5c	8b41fc	MOV EAX,dword ptr [ECX + -0x4]
+004abc5f	89442404	MOV dword ptr [ESP + 0x4],EAX
+004abc63	d811	FCOM float ptr [ECX]
+004abc65	dfe0	FNSTSW AX
+004abc67	f6c401	TEST AH,0x1
+004abc6a	7504	JNZ 0x004abc70
+004abc6c	ddd8	FSTP ST0
+004abc6e	d901	FLD float ptr [ECX]
+004abc70	d944240c	FLD float ptr [ESP + 0xc]
+004abc74	d85904	FCOMP float ptr [ECX + 0x4]
+004abc77	dfe0	FNSTSW AX
+004abc79	f6c441	TEST AH,0x41
+004abc7c	7407	JZ 0x004abc85
+004abc7e	8b4104	MOV EAX,dword ptr [ECX + 0x4]
+004abc81	8944240c	MOV dword ptr [ESP + 0xc],EAX
+004abc85	d9442410	FLD float ptr [ESP + 0x10]
+004abc89	d85908	FCOMP float ptr [ECX + 0x8]
+004abc8c	dfe0	FNSTSW AX
+004abc8e	f6c441	TEST AH,0x41
+004abc91	7407	JZ 0x004abc9a
+004abc93	8b4108	MOV EAX,dword ptr [ECX + 0x8]
+004abc96	89442410	MOV dword ptr [ESP + 0x10],EAX
+004abc9a	d9442414	FLD float ptr [ESP + 0x14]
+004abc9e	d8590c	FCOMP float ptr [ECX + 0xc]
+004abca1	dfe0	FNSTSW AX
+004abca3	f6c441	TEST AH,0x41
+004abca6	7407	JZ 0x004abcaf
+004abca8	8b410c	MOV EAX,dword ptr [ECX + 0xc]
+004abcab	89442414	MOV dword ptr [ESP + 0x14],EAX
+004abcaf	81c100020000	ADD ECX,0x200
+004abcb5	4a	DEC EDX
+004abcb6	7581	JNZ 0x004abc39
+004abcb8	d9542408	FST float ptr [ESP + 0x8]
+004abcbc	a140576300	MOV EAX,[0x00635740]
+004abcc1	8b0d44576300	MOV ECX,dword ptr [0x00635744]
+004abcc7	8bd0	MOV EDX,EAX
+004abcc9	48	DEC EAX
+004abcca	85d2	TEST EDX,EDX
+004abccc	0f8689000000	JBE 0x004abd5b
+004abcd2	83c10c	ADD ECX,0xc
+004abcd5	8d5001	LEA EDX,[EAX + 0x1]
+004abcd8	d9442400	FLD float ptr [ESP]
+004abcdc	d859f8	FCOMP float ptr [ECX + -0x8]
+004abcdf	dfe0	FNSTSW AX
+004abce1	f6c401	TEST AH,0x1
+004abce4	7507	JNZ 0x004abced
+004abce6	8b41f8	MOV EAX,dword ptr [ECX + -0x8]
+004abce9	89442400	MOV dword ptr [ESP],EAX
+004abced	d9442404	FLD float ptr [ESP + 0x4]
+004abcf1	d859fc	FCOMP float ptr [ECX + -0x4]
+004abcf4	dfe0	FNSTSW AX
+004abcf6	f6c401	TEST AH,0x1
+004abcf9	7507	JNZ 0x004abd02
+004abcfb	8b41fc	MOV EAX,dword ptr [ECX + -0x4]
+004abcfe	89442404	MOV dword ptr [ESP + 0x4],EAX
+004abd02	d811	FCOM float ptr [ECX]
+004abd04	dfe0	FNSTSW AX
+004abd06	f6c401	TEST AH,0x1
+004abd09	7504	JNZ 0x004abd0f
+004abd0b	ddd8	FSTP ST0
+004abd0d	d901	FLD float ptr [ECX]
+004abd0f	d944240c	FLD float ptr [ESP + 0xc]
+004abd13	d85904	FCOMP float ptr [ECX + 0x4]
+004abd16	dfe0	FNSTSW AX
+004abd18	f6c441	TEST AH,0x41
+004abd1b	7407	JZ 0x004abd24
+004abd1d	8b4104	MOV EAX,dword ptr [ECX + 0x4]
+004abd20	8944240c	MOV dword ptr [ESP + 0xc],EAX
+004abd24	d9442410	FLD float ptr [ESP + 0x10]
+004abd28	d85908	FCOMP float ptr [ECX + 0x8]
+004abd2b	dfe0	FNSTSW AX
+004abd2d	f6c441	TEST AH,0x41
+004abd30	7407	JZ 0x004abd39
+004abd32	8b4108	MOV EAX,dword ptr [ECX + 0x8]
+004abd35	89442410	MOV dword ptr [ESP + 0x10],EAX
+004abd39	d9442414	FLD float ptr [ESP + 0x14]
+004abd3d	d8590c	FCOMP float ptr [ECX + 0xc]
+004abd40	dfe0	FNSTSW AX
+004abd42	f6c441	TEST AH,0x41
+004abd45	7407	JZ 0x004abd4e
+004abd47	8b410c	MOV EAX,dword ptr [ECX + 0xc]
+004abd4a	89442414	MOV dword ptr [ESP + 0x14],EAX
+004abd4e	81c100020000	ADD ECX,0x200
+004abd54	4a	DEC EDX
+004abd55	7581	JNZ 0x004abcd8
+004abd57	d9542408	FST float ptr [ESP + 0x8]
+004abd5b	a150576300	MOV EAX,[0x00635750]
+004abd60	8b0d54576300	MOV ECX,dword ptr [0x00635754]
+004abd66	8bd0	MOV EDX,EAX
+004abd68	48	DEC EAX
+004abd69	85d2	TEST EDX,EDX
+004abd6b	7666	JBE 0x004abdd3
+004abd6d	56	PUSH ESI
+004abd6e	57	PUSH EDI
+004abd6f	8d710c	LEA ESI,[ECX + 0xc]
+004abd72	8d7801	LEA EDI,[EAX + 0x1]
+004abd75	d9442408	FLD float ptr [ESP + 0x8]
+004abd79	d85ef8	FCOMP float ptr [ESI + -0x8]
+004abd7c	dfe0	FNSTSW AX
+004abd7e	f6c401	TEST AH,0x1
+004abd81	7507	JNZ 0x004abd8a
+004abd83	8b46f8	MOV EAX,dword ptr [ESI + -0x8]
+004abd86	89442408	MOV dword ptr [ESP + 0x8],EAX
+004abd8a	d944240c	FLD float ptr [ESP + 0xc]
+004abd8e	d85efc	FCOMP float ptr [ESI + -0x4]
+004abd91	dfe0	FNSTSW AX
+004abd93	f6c401	TEST AH,0x1
+004abd96	7507	JNZ 0x004abd9f
+004abd98	8b4efc	MOV ECX,dword ptr [ESI + -0x4]
+004abd9b	894c240c	MOV dword ptr [ESP + 0xc],ECX
+004abd9f	d81e	FCOMP float ptr [ESI]
+004abda1	dfe0	FNSTSW AX
+004abda3	f6c401	TEST AH,0x1
+004abda6	7506	JNZ 0x004abdae
+004abda8	8b16	MOV EDX,dword ptr [ESI]
+004abdaa	89542410	MOV dword ptr [ESP + 0x10],EDX
+004abdae	8d4604	LEA EAX,[ESI + 0x4]
+004abdb1	8d4c2414	LEA ECX,[ESP + 0x14]
+004abdb5	50	PUSH EAX
+004abdb6	8d542418	LEA EDX,[ESP + 0x18]
+004abdba	51	PUSH ECX
+004abdbb	52	PUSH EDX
+004abdbc	e8566df5ff	CALL 0x00402b17
+004abdc1	d944241c	FLD float ptr [ESP + 0x1c]
+004abdc5	83c40c	ADD ESP,0xc
+004abdc8	81c600020000	ADD ESI,0x200
+004abdce	4f	DEC EDI
+004abdcf	75a4	JNZ 0x004abd75
+004abdd1	5f	POP EDI
+004abdd2	5e	POP ESI
+004abdd3	d944240c	FLD float ptr [ESP + 0xc]
+004abdd7	d8442400	FADD float ptr [ESP]
+004abddb	8b44241c	MOV EAX,dword ptr [ESP + 0x1c]
+004abddf	d80d4c714c00	FMUL float ptr [0x004c714c]
+004abde5	d918	FSTP float ptr [EAX]
+004abde7	d9442410	FLD float ptr [ESP + 0x10]
+004abdeb	d8442404	FADD float ptr [ESP + 0x4]
+004abdef	d80d4c714c00	FMUL float ptr [0x004c714c]
+004abdf5	d95804	FSTP float ptr [EAX + 0x4]
+004abdf8	d9442414	FLD float ptr [ESP + 0x14]
+004abdfc	d8c1	FADD ST0,ST1
+004abdfe	d80d4c714c00	FMUL float ptr [0x004c714c]
+004abe04	d95808	FSTP float ptr [EAX + 0x8]
+004abe07	ddd8	FSTP ST0
+004abe09	83c418	ADD ESP,0x18
+004abe0c	c3	RET

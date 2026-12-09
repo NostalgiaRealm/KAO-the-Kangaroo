@@ -1,0 +1,41 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 00401442 reviewed_ilt_target_004a9990
+ * Signature and identifiers may be inferred. Body: 00401442-00401446
+ * Decompiler message: 
+ */
+
+void reviewed_ilt_target_004a9990(void)
+
+{
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  
+  uVar2 = 0;
+  if (DAT_00635738 != 0) {
+    iVar3 = 0;
+    do {
+      iVar1 = iVar3 + DAT_0063573c;
+      if (*(int *)(iVar3 + 0x5c + DAT_0063573c) != 0) {
+        (**(code **)(iVar1 + 0x20))(iVar1,1);
+        if (((*(uint *)(iVar1 + 0x34) & 0x8600) == 0) || (*(int *)(iVar1 + 0x6c) < 0)) {
+          thunk_FUN_00494f00(*(undefined4 *)(iVar1 + 0x3c),*(undefined4 *)(iVar1 + 0x38),
+                             &DAT_0057d728,*(undefined4 *)(iVar1 + 0x44));
+          if ((*(byte *)(iVar1 + 0x34) & 0x10) != 0) {
+            thunk_FUN_004a8a60(&DAT_006357b0,iVar1);
+          }
+        }
+        else {
+          thunk_FUN_004a8e20(&DAT_006357b0,iVar1,DAT_00557d3c - *(int *)(iVar1 + 0x6c));
+          thunk_FUN_00494f00(*(undefined4 *)(iVar1 + 0x3c),&DAT_006357b0,&DAT_0057d728,
+                             *(undefined4 *)(iVar1 + 0x48));
+        }
+        DAT_00632c80 = DAT_00632c80 + 1;
+      }
+      uVar2 = uVar2 + 1;
+      iVar3 = iVar3 + 0x200;
+    } while (uVar2 < DAT_00635738);
+  }
+  return;
+}
+

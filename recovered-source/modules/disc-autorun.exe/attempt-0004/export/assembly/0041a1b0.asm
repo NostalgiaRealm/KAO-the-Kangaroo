@@ -1,0 +1,16 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0041a1b0 FUN_0041a1b0
+0041a1b0	53	PUSH EBX
+0041a1b1	8bd8	MOV EBX,EAX
+0041a1b3	66837b0a00	CMP word ptr [EBX + 0xa],0x0
+0041a1b8	7408	JZ 0x0041a1c2
+0041a1ba	8bd3	MOV EDX,EBX
+0041a1bc	8b430c	MOV EAX,dword ptr [EBX + 0xc]
+0041a1bf	ff5308	CALL dword ptr [EBX + 0x8]
+0041a1c2	837b1000	CMP dword ptr [EBX + 0x10],0x0
+0041a1c6	7408	JZ 0x0041a1d0
+0041a1c8	8b4310	MOV EAX,dword ptr [EBX + 0x10]
+0041a1cb	8b10	MOV EDX,dword ptr [EAX]
+0041a1cd	ff520c	CALL dword ptr [EDX + 0xc]
+0041a1d0	5b	POP EBX
+0041a1d1	c3	RET

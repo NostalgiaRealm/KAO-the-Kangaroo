@@ -1,0 +1,31 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 10007a9b __cfltcvt
+10007a9b	55	PUSH EBP
+10007a9c	8bec	MOV EBP,ESP
+10007a9e	837d1065	CMP dword ptr [EBP + 0x10],0x65
+10007aa2	7432	JZ 0x10007ad6
+10007aa4	837d1045	CMP dword ptr [EBP + 0x10],0x45
+10007aa8	742c	JZ 0x10007ad6
+10007aaa	837d1066	CMP dword ptr [EBP + 0x10],0x66
+10007aae	7513	JNZ 0x10007ac3
+10007ab0	ff7514	PUSH dword ptr [EBP + 0x14]
+10007ab3	ff750c	PUSH dword ptr [EBP + 0xc]
+10007ab6	ff7508	PUSH dword ptr [EBP + 0x8]
+10007ab9	e84efeffff	CALL 0x1000790c
+10007abe	83c40c	ADD ESP,0xc
+10007ac1	5d	POP EBP
+10007ac2	c3	RET
+10007ac3	ff7518	PUSH dword ptr [EBP + 0x18]
+10007ac6	ff7514	PUSH dword ptr [EBP + 0x14]
+10007ac9	ff750c	PUSH dword ptr [EBP + 0xc]
+10007acc	ff7508	PUSH dword ptr [EBP + 0x8]
+10007acf	e834ffffff	CALL 0x10007a08
+10007ad4	eb11	JMP 0x10007ae7
+10007ad6	ff7518	PUSH dword ptr [EBP + 0x18]
+10007ad9	ff7514	PUSH dword ptr [EBP + 0x14]
+10007adc	ff750c	PUSH dword ptr [EBP + 0xc]
+10007adf	ff7508	PUSH dword ptr [EBP + 0x8]
+10007ae2	e802fdffff	CALL 0x100077e9
+10007ae7	83c410	ADD ESP,0x10
+10007aea	5d	POP EBP
+10007aeb	c3	RET

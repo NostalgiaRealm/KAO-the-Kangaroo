@@ -1,0 +1,3 @@
+; module=disc-data-sound.dll sha256=b22b824af6d2f91898700721c20215380f233e795596535b01f4299832b74f5b
+; 10005a0c KERNEL32.DLL::RtlUnwind
+10005a0c	ff25d8600010	JMP dword ptr [0x100060d8]

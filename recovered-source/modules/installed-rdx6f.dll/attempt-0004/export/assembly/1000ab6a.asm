@@ -1,0 +1,5 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000ab6a FUN_1000ab6a
+1000ab6a	6a01	PUSH 0x1
+1000ab6c	58	POP EAX
+1000ab6d	c20c00	RET 0xc

@@ -1,0 +1,62 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bbc9d FUN_004bbc9d
+004bbc9d	55	PUSH EBP
+004bbc9e	8bec	MOV EBP,ESP
+004bbca0	83ec58	SUB ESP,0x58
+004bbca3	ff7520	PUSH dword ptr [EBP + 0x20]
+004bbca6	8d4518	LEA EAX,[EBP + 0x18]
+004bbca9	50	PUSH EAX
+004bbcaa	ff7508	PUSH dword ptr [EBP + 0x8]
+004bbcad	e8db030000	CALL 0x004bc08d
+004bbcb2	83c40c	ADD ESP,0xc
+004bbcb5	85c0	TEST EAX,EAX
+004bbcb7	7522	JNZ 0x004bbcdb
+004bbcb9	8d4518	LEA EAX,[EBP + 0x18]
+004bbcbc	8365e0fe	AND dword ptr [EBP + -0x20],0xfffffffe
+004bbcc0	50	PUSH EAX
+004bbcc1	8d4510	LEA EAX,[EBP + 0x10]
+004bbcc4	50	PUSH EAX
+004bbcc5	8d4520	LEA EAX,[EBP + 0x20]
+004bbcc8	ff750c	PUSH dword ptr [EBP + 0xc]
+004bbccb	ff7508	PUSH dword ptr [EBP + 0x8]
+004bbcce	50	PUSH EAX
+004bbccf	8d45a8	LEA EAX,[EBP + -0x58]
+004bbcd2	50	PUSH EAX
+004bbcd3	e802010000	CALL 0x004bbdda
+004bbcd8	83c418	ADD ESP,0x18
+004bbcdb	ff7508	PUSH dword ptr [EBP + 0x8]
+004bbcde	e894060000	CALL 0x004bc377
+004bbce3	833de8334e0000	CMP dword ptr [0x004e33e8],0x0
+004bbcea	59	POP ECX
+004bbceb	752c	JNZ 0x004bbd19
+004bbced	85c0	TEST EAX,EAX
+004bbcef	7428	JZ 0x004bbd19
+004bbcf1	ff7520	PUSH dword ptr [EBP + 0x20]
+004bbcf4	dd4518	FLD double ptr [EBP + 0x18]
+004bbcf7	51	PUSH ECX
+004bbcf8	51	PUSH ECX
+004bbcf9	dd1c24	FSTP double ptr [ESP]
+004bbcfc	51	PUSH ECX
+004bbcfd	51	PUSH ECX
+004bbcfe	d9ee	FLDZ
+004bbd00	dd1c24	FSTP double ptr [ESP]
+004bbd03	dd4510	FLD double ptr [EBP + 0x10]
+004bbd06	51	PUSH ECX
+004bbd07	51	PUSH ECX
+004bbd08	dd1c24	FSTP double ptr [ESP]
+004bbd0b	ff750c	PUSH dword ptr [EBP + 0xc]
+004bbd0e	50	PUSH EAX
+004bbd0f	e890050000	CALL 0x004bc2a4
+004bbd14	83c424	ADD ESP,0x24
+004bbd17	c9	LEAVE
+004bbd18	c3	RET
+004bbd19	50	PUSH EAX
+004bbd1a	e80d060000	CALL 0x004bc32c
+004bbd1f	c70424ffff0000	MOV dword ptr [ESP],0xffff
+004bbd26	ff7520	PUSH dword ptr [EBP + 0x20]
+004bbd29	e84d080000	CALL 0x004bc57b
+004bbd2e	dd4518	FLD double ptr [EBP + 0x18]
+004bbd31	59	POP ECX
+004bbd32	59	POP ECX
+004bbd33	c9	LEAVE
+004bbd34	c3	RET

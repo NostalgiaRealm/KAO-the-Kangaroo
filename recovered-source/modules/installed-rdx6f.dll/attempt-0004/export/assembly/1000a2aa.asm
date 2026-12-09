@@ -1,0 +1,8 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000a2aa gap_routine_1000a2aa
+1000a2aa	6a01	PUSH 0x1
+1000a2ac	6a01	PUSH 0x1
+1000a2ae	6a00	PUSH 0x0
+1000a2b0	e804000000	CALL 0x1000a2b9
+1000a2b5	83c40c	ADD ESP,0xc
+1000a2b8	c3	RET

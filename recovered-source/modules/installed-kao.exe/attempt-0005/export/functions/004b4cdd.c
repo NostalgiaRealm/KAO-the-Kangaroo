@@ -1,0 +1,12 @@
+/* Module: installed-kao.exe; SHA256: cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+ * Function: 004b4cdd gap_routine_004b4cdd
+ * Signature and identifiers may be inferred. Body: 004b4cdd-004b4ce4
+ * Decompiler message: 
+ */
+
+int gap_routine_004b4cdd(int param_1)
+
+{
+  return param_1 + -0x20;
+}
+

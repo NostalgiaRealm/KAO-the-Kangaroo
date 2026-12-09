@@ -1,0 +1,10 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 100118eb gap_routine_100118eb
+100118eb	6a00	PUSH 0x0
+100118ed	ff742410	PUSH dword ptr [ESP + 0x10]
+100118f1	ff742410	PUSH dword ptr [ESP + 0x10]
+100118f5	ff742410	PUSH dword ptr [ESP + 0x10]
+100118f9	e867ffffff	CALL 0x10011865
+100118fe	8b442418	MOV EAX,dword ptr [ESP + 0x18]
+10011902	83c410	ADD ESP,0x10
+10011905	c3	RET

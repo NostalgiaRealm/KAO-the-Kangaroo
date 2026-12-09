@@ -1,0 +1,10 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004b7bf6 FUN_004b7bf6
+004b7bf6	837c2404ff	CMP dword ptr [ESP + 0x4],-0x1
+004b7bfb	740f	JZ 0x004b7c0c
+004b7bfd	ff742408	PUSH dword ptr [ESP + 0x8]
+004b7c01	ff742408	PUSH dword ptr [ESP + 0x8]
+004b7c05	e855630000	CALL 0x004bdf5f
+004b7c0a	59	POP ECX
+004b7c0b	59	POP ECX
+004b7c0c	c3	RET

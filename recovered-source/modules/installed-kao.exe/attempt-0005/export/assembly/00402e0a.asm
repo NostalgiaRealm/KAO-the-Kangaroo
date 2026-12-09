@@ -1,0 +1,3 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00402e0a reviewed_ilt_target_00443120
+00402e0a	e911030400	JMP 0x00443120

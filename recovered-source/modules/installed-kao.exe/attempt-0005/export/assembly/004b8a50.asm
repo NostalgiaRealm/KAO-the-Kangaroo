@@ -1,0 +1,51 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004b8a50 FUN_004b8a50
+004b8a50	55	PUSH EBP
+004b8a51	8bec	MOV EBP,ESP
+004b8a53	6aff	PUSH -0x1
+004b8a55	6858994c00	PUSH 0x4c9958
+004b8a5a	68ec6f4b00	PUSH 0x4b6fec
+004b8a5f	64a100000000	MOV EAX,FS:[0x0]
+004b8a65	50	PUSH EAX
+004b8a66	64892500000000	MOV dword ptr FS:[0x0],ESP
+004b8a6d	83ec1c	SUB ESP,0x1c
+004b8a70	53	PUSH EBX
+004b8a71	56	PUSH ESI
+004b8a72	57	PUSH EDI
+004b8a73	8965e8	MOV dword ptr [EBP + -0x18],ESP
+004b8a76	8b4518	MOV EAX,dword ptr [EBP + 0x18]
+004b8a79	8945d4	MOV dword ptr [EBP + -0x2c],EAX
+004b8a7c	33db	XOR EBX,EBX
+004b8a7e	895ddc	MOV dword ptr [EBP + -0x24],EBX
+004b8a81	8b750c	MOV ESI,dword ptr [EBP + 0xc]
+004b8a84	8b4efc	MOV ECX,dword ptr [ESI + -0x4]
+004b8a87	894dd8	MOV dword ptr [EBP + -0x28],ECX
+004b8a8a	8b0d647c6400	MOV ECX,dword ptr [0x00647c64]
+004b8a90	894de4	MOV dword ptr [EBP + -0x1c],ECX
+004b8a93	8b0d687c6400	MOV ECX,dword ptr [0x00647c68]
+004b8a99	894de0	MOV dword ptr [EBP + -0x20],ECX
+004b8a9c	8b7d08	MOV EDI,dword ptr [EBP + 0x8]
+004b8a9f	893d647c6400	MOV dword ptr [0x00647c64],EDI
+004b8aa5	8b4d10	MOV ECX,dword ptr [EBP + 0x10]
+004b8aa8	890d687c6400	MOV dword ptr [0x00647c68],ECX
+004b8aae	895dfc	MOV dword ptr [EBP + -0x4],EBX
+004b8ab1	c745fc01000000	MOV dword ptr [EBP + -0x4],0x1
+004b8ab8	ff7520	PUSH dword ptr [EBP + 0x20]
+004b8abb	ff751c	PUSH dword ptr [EBP + 0x1c]
+004b8abe	50	PUSH EAX
+004b8abf	ff7514	PUSH dword ptr [EBP + 0x14]
+004b8ac2	56	PUSH ESI
+004b8ac3	e8c0acffff	CALL 0x004b3788
+004b8ac8	83c414	ADD ESP,0x14
+004b8acb	8945d4	MOV dword ptr [EBP + -0x2c],EAX
+004b8ace	895dfc	MOV dword ptr [EBP + -0x4],EBX
+004b8ad1	834dfcff	OR dword ptr [EBP + -0x4],0xffffffff
+004b8ad5	e83c000000	CALL 0x004b8b16
+004b8ada	8b45d4	MOV EAX,dword ptr [EBP + -0x2c]
+004b8add	8b4df0	MOV ECX,dword ptr [EBP + -0x10]
+004b8ae0	64890d00000000	MOV dword ptr FS:[0x0],ECX
+004b8ae7	5f	POP EDI
+004b8ae8	5e	POP ESI
+004b8ae9	5b	POP EBX
+004b8aea	c9	LEAVE
+004b8aeb	c3	RET

@@ -1,0 +1,6 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004b8988 seh_scope_filter_004b8988
+004b8988	ff75ec	PUSH dword ptr [EBP + -0x14]
+004b898b	e82f000000	CALL 0x004b89bf
+004b8990	59	POP ECX
+004b8991	c3	RET

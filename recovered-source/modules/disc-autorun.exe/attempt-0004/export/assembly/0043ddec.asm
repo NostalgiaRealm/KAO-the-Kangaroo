@@ -1,0 +1,10 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 0043ddec FUN_0043ddec
+0043ddec	80783400	CMP byte ptr [EAX + 0x34],0x0
+0043ddf0	7509	JNZ 0x0043ddfb
+0043ddf2	83783c00	CMP dword ptr [EAX + 0x3c],0x0
+0043ddf6	7503	JNZ 0x0043ddfb
+0043ddf8	33c0	XOR EAX,EAX
+0043ddfa	c3	RET
+0043ddfb	b001	MOV AL,0x1
+0043ddfd	c3	RET

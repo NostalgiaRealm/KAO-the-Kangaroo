@@ -1,0 +1,6 @@
+; module=derived-kaodll32-live sha256=92d86539b13d652aad8cee46973008d7715f5e852010a7c49cef78aa1f2e7ece
+; 1000ee10 gap_routine_1000ee10
+1000ee10	6a02	PUSH 0x2
+1000ee12	e899c1ffff	CALL 0x1000afb0
+1000ee17	83c404	ADD ESP,0x4
+1000ee1a	c3	RET

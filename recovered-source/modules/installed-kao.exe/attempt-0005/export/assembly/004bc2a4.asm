@@ -1,0 +1,51 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004bc2a4 FUN_004bc2a4
+004bc2a4	55	PUSH EBP
+004bc2a5	8bec	MOV EBP,ESP
+004bc2a7	83ec20	SUB ESP,0x20
+004bc2aa	ff750c	PUSH dword ptr [EBP + 0xc]
+004bc2ad	e8a0000000	CALL 0x004bc352
+004bc2b2	85c0	TEST EAX,EAX
+004bc2b4	59	POP ECX
+004bc2b5	8945e4	MOV dword ptr [EBP + -0x1c],EAX
+004bc2b8	7455	JZ 0x004bc30f
+004bc2ba	8b4510	MOV EAX,dword ptr [EBP + 0x10]
+004bc2bd	56	PUSH ESI
+004bc2be	8945e8	MOV dword ptr [EBP + -0x18],EAX
+004bc2c1	8b4514	MOV EAX,dword ptr [EBP + 0x14]
+004bc2c4	8945ec	MOV dword ptr [EBP + -0x14],EAX
+004bc2c7	8b4518	MOV EAX,dword ptr [EBP + 0x18]
+004bc2ca	8b7508	MOV ESI,dword ptr [EBP + 0x8]
+004bc2cd	8945f0	MOV dword ptr [EBP + -0x10],EAX
+004bc2d0	8b451c	MOV EAX,dword ptr [EBP + 0x1c]
+004bc2d3	68ffff0000	PUSH 0xffff
+004bc2d8	ff7528	PUSH dword ptr [EBP + 0x28]
+004bc2db	8945f4	MOV dword ptr [EBP + -0xc],EAX
+004bc2de	8b4520	MOV EAX,dword ptr [EBP + 0x20]
+004bc2e1	8975e0	MOV dword ptr [EBP + -0x20],ESI
+004bc2e4	8945f8	MOV dword ptr [EBP + -0x8],EAX
+004bc2e7	8b4524	MOV EAX,dword ptr [EBP + 0x24]
+004bc2ea	8945fc	MOV dword ptr [EBP + -0x4],EAX
+004bc2ed	e889020000	CALL 0x004bc57b
+004bc2f2	8d45e0	LEA EAX,[EBP + -0x20]
+004bc2f5	50	PUSH EAX
+004bc2f6	e844340000	CALL 0x004bf73f
+004bc2fb	83c40c	ADD ESP,0xc
+004bc2fe	85c0	TEST EAX,EAX
+004bc300	7507	JNZ 0x004bc309
+004bc302	56	PUSH ESI
+004bc303	e824000000	CALL 0x004bc32c
+004bc308	59	POP ECX
+004bc309	dd45f8	FLD double ptr [EBP + -0x8]
+004bc30c	5e	POP ESI
+004bc30d	c9	LEAVE
+004bc30e	c3	RET
+004bc30f	68ffff0000	PUSH 0xffff
+004bc314	ff7528	PUSH dword ptr [EBP + 0x28]
+004bc317	e85f020000	CALL 0x004bc57b
+004bc31c	ff7508	PUSH dword ptr [EBP + 0x8]
+004bc31f	e808000000	CALL 0x004bc32c
+004bc324	dd4520	FLD double ptr [EBP + 0x20]
+004bc327	83c40c	ADD ESP,0xc
+004bc32a	c9	LEAVE
+004bc32b	c3	RET

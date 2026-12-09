@@ -1,0 +1,22 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00414b80 reviewed_ilt_target_00414b80
+00414b80	8b44240c	MOV EAX,dword ptr [ESP + 0xc]
+00414b84	8b4c2404	MOV ECX,dword ptr [ESP + 0x4]
+00414b88	8b5138	MOV EDX,dword ptr [ECX + 0x38]
+00414b8b	8d0480	LEA EAX,[EAX + EAX*0x4]
+00414b8e	8b494c	MOV ECX,dword ptr [ECX + 0x4c]
+00414b91	8b44c224	MOV EAX,dword ptr [EDX + EAX*0x8 + 0x24]
+00414b95	8b542410	MOV EDX,dword ptr [ESP + 0x10]
+00414b99	03c2	ADD EAX,EDX
+00414b9b	8d0440	LEA EAX,[EAX + EAX*0x2]
+00414b9e	d90481	FLD float ptr [ECX + EAX*0x4]
+00414ba1	8d0481	LEA EAX,[ECX + EAX*0x4]
+00414ba4	8b4c2408	MOV ECX,dword ptr [ESP + 0x8]
+00414ba8	d9e0	FCHS
+00414baa	d919	FSTP float ptr [ECX]
+00414bac	8b5008	MOV EDX,dword ptr [EAX + 0x8]
+00414baf	895104	MOV dword ptr [ECX + 0x4],EDX
+00414bb2	d94004	FLD float ptr [EAX + 0x4]
+00414bb5	d9e0	FCHS
+00414bb7	d95908	FSTP float ptr [ECX + 0x8]
+00414bba	c3	RET

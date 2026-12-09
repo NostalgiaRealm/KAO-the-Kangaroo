@@ -1,0 +1,23 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 00479390 reviewed_ilt_target_00479390
+00479390	8b442404	MOV EAX,dword ptr [ESP + 0x4]
+00479394	d9400c	FLD float ptr [EAX + 0xc]
+00479397	d800	FADD float ptr [EAX]
+00479399	d918	FSTP float ptr [EAX]
+0047939b	d94010	FLD float ptr [EAX + 0x10]
+0047939e	d84004	FADD float ptr [EAX + 0x4]
+004793a1	d95804	FSTP float ptr [EAX + 0x4]
+004793a4	d94014	FLD float ptr [EAX + 0x14]
+004793a7	d84008	FADD float ptr [EAX + 0x8]
+004793aa	d95808	FSTP float ptr [EAX + 0x8]
+004793ad	d9400c	FLD float ptr [EAX + 0xc]
+004793b0	d84018	FADD float ptr [EAX + 0x18]
+004793b3	d9580c	FSTP float ptr [EAX + 0xc]
+004793b6	d94010	FLD float ptr [EAX + 0x10]
+004793b9	d8401c	FADD float ptr [EAX + 0x1c]
+004793bc	d95810	FSTP float ptr [EAX + 0x10]
+004793bf	d94014	FLD float ptr [EAX + 0x14]
+004793c2	d84020	FADD float ptr [EAX + 0x20]
+004793c5	d95814	FSTP float ptr [EAX + 0x14]
+004793c8	ff4048	INC dword ptr [EAX + 0x48]
+004793cb	c3	RET

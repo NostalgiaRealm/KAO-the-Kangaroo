@@ -1,0 +1,38 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004b3a96 FUN_004b3a96
+004b3a96	55	PUSH EBP
+004b3a97	8bec	MOV EBP,ESP
+004b3a99	6aff	PUSH -0x1
+004b3a9b	68b8974c00	PUSH 0x4c97b8
+004b3aa0	68ec6f4b00	PUSH 0x4b6fec
+004b3aa5	64a100000000	MOV EAX,FS:[0x0]
+004b3aab	50	PUSH EAX
+004b3aac	64892500000000	MOV dword ptr FS:[0x0],ESP
+004b3ab3	83ec10	SUB ESP,0x10
+004b3ab6	53	PUSH EBX
+004b3ab7	56	PUSH ESI
+004b3ab8	57	PUSH EDI
+004b3ab9	33c0	XOR EAX,EAX
+004b3abb	8945e0	MOV dword ptr [EBP + -0x20],EAX
+004b3abe	8945fc	MOV dword ptr [EBP + -0x4],EAX
+004b3ac1	8945e4	MOV dword ptr [EBP + -0x1c],EAX
+004b3ac4	8b45e4	MOV EAX,dword ptr [EBP + -0x1c]
+004b3ac7	3b4510	CMP EAX,dword ptr [EBP + 0x10]
+004b3aca	7d13	JGE 0x004b3adf
+004b3acc	8b7508	MOV ESI,dword ptr [EBP + 0x8]
+004b3acf	8bce	MOV ECX,ESI
+004b3ad1	ff5514	CALL dword ptr [EBP + 0x14]
+004b3ad4	03750c	ADD ESI,dword ptr [EBP + 0xc]
+004b3ad7	897508	MOV dword ptr [EBP + 0x8],ESI
+004b3ada	ff45e4	INC dword ptr [EBP + -0x1c]
+004b3add	ebe5	JMP 0x004b3ac4
+004b3adf	c745e001000000	MOV dword ptr [EBP + -0x20],0x1
+004b3ae6	834dfcff	OR dword ptr [EBP + -0x4],0xffffffff
+004b3aea	e811000000	CALL 0x004b3b00
+004b3aef	8b4df0	MOV ECX,dword ptr [EBP + -0x10]
+004b3af2	64890d00000000	MOV dword ptr FS:[0x0],ECX
+004b3af9	5f	POP EDI
+004b3afa	5e	POP ESI
+004b3afb	5b	POP EBX
+004b3afc	c9	LEAVE
+004b3afd	c21400	RET 0x14

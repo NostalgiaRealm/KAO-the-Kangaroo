@@ -1,0 +1,5 @@
+; module=installed-rdx6f.dll sha256=7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+; 1000b6f0 FUN_1000b6f0
+1000b6f0	57	PUSH EDI
+1000b6f1	8b7c2408	MOV EDI,dword ptr [ESP + 0x8]
+1000b6f5	eb6a	JMP 0x1000b761

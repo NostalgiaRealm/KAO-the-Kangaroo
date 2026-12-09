@@ -1,0 +1,19 @@
+/* Module: installed-rdx6f.dll; SHA256: 7989ea656d37fd74219d0748be1f907ab75fe35ac704f9a0e25fff634ad7669f
+ * Function: 1000105f thunk_FUN_10002e20
+ * Signature and identifiers may be inferred. Body: 1000105f-10001063
+ * Decompiler message: 
+ */
+
+void __cdecl thunk_FUN_10002e20(int param_1)
+
+{
+  int iVar1;
+  
+  *(undefined4 *)(param_1 + 0x2fa4) = 0;
+  iVar1 = (**(code **)(*DAT_100bed38 + 0xc))(DAT_100bed38,thunk_FUN_10002c70,param_1);
+  if (iVar1 < 0) {
+    (**(code **)(DAT_100de130 + 0xc))(s_EnumDevices_failed_1001cdb4);
+  }
+  return;
+}
+

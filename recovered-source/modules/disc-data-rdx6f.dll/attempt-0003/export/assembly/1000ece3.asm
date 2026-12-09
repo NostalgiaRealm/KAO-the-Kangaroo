@@ -1,0 +1,11 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 1000ece3 gap_routine_1000ece3
+1000ece3	56	PUSH ESI
+1000ece4	8b742408	MOV ESI,dword ptr [ESP + 0x8]
+1000ece8	85f6	TEST ESI,ESI
+1000ecea	7509	JNZ 0x1000ecf5
+1000ecec	56	PUSH ESI
+1000eced	e8b3000000	CALL 0x1000eda5
+1000ecf2	59	POP ECX
+1000ecf3	5e	POP ESI
+1000ecf4	c3	RET

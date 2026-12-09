@@ -1,0 +1,6 @@
+; module=disc-data-rdx6f.dll sha256=26f24eb4ed538df4532893a50720fc3c7fe3d3eced6f4c6703a45a84fe19f35f
+; 1000a0d9 gap_routine_1000a0d9
+1000a0d9	53	PUSH EBX
+1000a0da	51	PUSH ECX
+1000a0db	bbc8090210	MOV EBX,0x100209c8
+1000a0e0	eb0a	JMP 0x1000a0ec

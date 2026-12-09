@@ -1,0 +1,8 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00456cba gap_routine_00456cba
+00456cba	8bc0	MOV EAX,EAX
+00456cbc	3b9014020000	CMP EDX,dword ptr [EAX + 0x214]
+00456cc2	740b	JZ 0x00456ccf
+00456cc4	899014020000	MOV dword ptr [EAX + 0x214],EDX
+00456cca	e889ffffff	CALL 0x00456c58
+00456ccf	c3	RET

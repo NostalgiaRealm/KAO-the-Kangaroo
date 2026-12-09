@@ -1,0 +1,4 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004a68e0 gap_routine_004a68e0
+004a68e0	b9f84c6300	MOV ECX,0x634cf8
+004a68e5	e9b8bef5ff	JMP 0x004027a2

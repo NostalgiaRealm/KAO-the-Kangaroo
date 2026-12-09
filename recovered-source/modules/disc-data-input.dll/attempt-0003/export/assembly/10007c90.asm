@@ -1,0 +1,5 @@
+; module=disc-data-input.dll sha256=62d2492546003307f47479f5f502a9a66a2e37ea90146d6ee69c7d40af8d3be0
+; 10007c90 gap_routine_10007c90
+10007c90	8d42ff	LEA EAX,[EDX + -0x1]
+10007c93	5b	POP EBX
+10007c94	c3	RET

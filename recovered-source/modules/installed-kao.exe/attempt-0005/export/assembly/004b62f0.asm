@@ -1,0 +1,5 @@
+; module=installed-kao.exe sha256=cd6b14349ed896ed8481aea2f903af8c5836fd9c69685ca8344d2607fa184754
+; 004b62f0 gap_routine_004b62f0
+004b62f0	def8	FDIVP ST0,ST0
+004b62f2	83c42c	ADD ESP,0x2c
+004b62f5	c3	RET

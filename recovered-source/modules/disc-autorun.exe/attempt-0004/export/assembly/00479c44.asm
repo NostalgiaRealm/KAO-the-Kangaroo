@@ -1,0 +1,5 @@
+; module=disc-autorun.exe sha256=63077238a79118f368ba35413b7cc27a46b51e73bf6f460da582b98cb089b7ba
+; 00479c44 reviewed_launcher_00479c44
+00479c44	b201	MOV DL,0x1
+00479c46	e8f1c5ffff	CALL 0x0047623c
+00479c4b	c3	RET
