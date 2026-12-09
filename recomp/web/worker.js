@@ -109,6 +109,7 @@ async function start(d) {
     screen: { width: 640, height: 480, bits: 16 },
     textures32: (d.options || {}).fullColour !== false,          // PD169
     wideMode: (d.options || {}).wide || null,                     // PD173
+    hudShape: (d.options || {}).hudShape !== false,               // PD188
     // PD177: the page's pointer on the 640x480 layout, new positions and clicks only
     pointer: (() => {
       let moves = 0, clicks = 0;

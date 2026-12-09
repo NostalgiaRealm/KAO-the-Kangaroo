@@ -199,7 +199,8 @@ async function play(language) {
     }
   };
   worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
-    options: { controls: settings.controls,
+    // ?hudshape=0: the game's 2D as the original draws it in a wide mode (PD188), for comparison
+    options: { controls: settings.controls, hudShape: params.get('hudshape') !== '0',
       wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, canvas.clientWidth, canvas.clientHeight) } });
 }
 document.getElementById('again').addEventListener('click', () => location.reload());

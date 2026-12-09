@@ -4818,3 +4818,66 @@ Not checked: a real phone, real ultrawide monitor, or a window turned or resized
 stretched sideways by mode width/640 (1.75 at 21:9); on narrow touch screens the ⚙ (menus only) covers the last
 button of the touch row.
 
+
+## PD188 — The game's 2D keeps its 4:3 shape in a wide mode (browser adaptation, 2026-12-09)
+
+**Recorded before the edit.** The user: "The hud seems stretched at 16:9 after this change. Fix that, and learn from the
+previous Kao port and the other ports where we made the same changes."
+
+What the original does (read: kao.exe; survey of every call at 640×480, scratch build with wraps on the primitives):
+- The game's 2D goes through two primitives on the 640×480 layout: `0x4938b0`(x, y, w, h: int, colour, texture, u0,
+  v0, u1, v1) and `0x493ab0` (the same as floats). Both multiply x and w by width/640 and y and h by height/480. A
+  third, `0x493c70` (an untextured rectangle), has no caller. So in a wide mode every bitmap is width/640 times wider
+  and no higher (1.33 at 16:9, 1.75 at 21:9), and its place is stretched the same way.
+- Text is `0x457bf0`(text, x, y, sx, sy, align 0 centred / 1 left / 2 right, …): one `0x493ab0` per letter from
+  `0x457f0e`, so letters and their spacing are stretched too.
+- Callers (return address → what): `0x41abfe` lives icon (0,10); `0x41ac7a` glove (300,410), `0x41ad07` coin
+  (400,426), `0x41ad92` flag (520,410); `0x4540c5`/`0x45413e` heart backdrop and fill (582,8); `0x493e84` a row of
+  40×40 icons from x 590 leftward at y 430; `0x40f389` the boss icons, centred; `0x45a070` and `0x4588c5` the menu logo
+  290×290 at (175,−60); `0x45945c`/`0x45949a` and `0x459b2d`/`0x459b6e` a menu slider's bar and knob; `0x449209`,
+  `0x449303`, `0x4493fa`, `0x44a4da`, `0x453ec5` untextured 640×480 dims and fades. HUD numbers: `0x457bf0` from
+  `0x41ac42` (lives) and `0x41acc3`, `0x41ad52`, `0x41addc` (gloves, coins, flags).
+- Full-screen pictures are resampled to width × height by `0x4479d0`: the loading picture (`0x451fad`, from
+  `0x451ed0`, its texts at x 600 right-aligned from `0x4520aa`, `0x4520e2`) and the splash pictures (`0x453980`, from
+  `0x4538e0`); `0x44bbb0` then copies that buffer to the screen. The startup logos (`0x4539d0`) are copied 1:1 and
+  centred already.
+
+What the earlier ports did: the 1.x port draws the HUD at 640×480 proportions on a wider layout with edge anchors
+(lives left; heart, glove, coin, flag right; boss icons, timers, PAUSE centred). RedCat Spookkasteel's recomp
+(`hudShape`, its research 11b) changes only the driver's copy of a bitmap's corners, by the caller's return address,
+with x' = round(P s) + (x/s − P) u around a fixed point P per caller (an edge, the middle, or the bitmap's own middle),
+leaves fades and backgrounds full-screen, and keeps the loading picture around the middle; A2 Racer 4 / Autobahn
+move groups at draw time and restore the game's values afterwards.
+
+Proposed (`recomp/host/hud-shape.js`, wraps on `0x4938b0`, `0x493ab0`, `0x457bf0`, `0x4479d0`; build.py hooks):
+- With s = (width/640)/(height/480) > 1, a quad's x and w as passed are replaced by P + (x − P)/s and w/s for the
+  call and restored after it: on screen it is its 4:3 size, as far from its fixed point as at 4:3. P per caller: 0 for
+  the lives icon and number; 640 for the heart, glove, coin, flag and their numbers and the icon row (the 1.x port's
+  anchors); 320 for the boss icons and the loading texts; the quad's own middle for the menu logo; the bar's middle
+  for a slider's bar and knob; for every other text its own x (the point it is aligned to). Untextured full-screen
+  quads (dims, fades) and callers not in the list are left as drawn and counted.
+- The loading and splash pictures: resampled at 640×480 into the middle of the buffer, black at the sides.
+- Not proposed: the world map (`0x4ad790` resamples its three pictures to the mode and cuts each level's pieces at
+  screen-pixel rectangles; `0x4addf0` draws them; the pointer reads those rectangles), and the 3D screen positions
+  `0x4a1900` / `0x4a2f80` compute from the width. Both stay as they are, recorded as open.
+
+### PD188 outcome
+
+Implemented as proposed (`recomp/host/hud-shape.js`; hooks `quad2di` 0x4938b0, `quad2df` 0x493ab0, `picture2d`
+0x4479d0 in build.py, `menutext` existing; host flag `hudShape`, page `?hudshape=0` and headless `--no-hud-shape` to
+compare). The picture's sides are written as the picture's own black (0, alpha 0 like its pixels).
+
+Checks:
+- Headless at 854×480 (save, film skip, menu, Continue, map, a level, pause; 3,600 frames): no caller left unlisted
+  (`strangers` empty), 57,520 quads and 12,689 texts reshaped, both pictures; no error.
+- Headless picture buffer at 854×480, row 240: the splash (0x453980) and loading (0x451fad) pictures from x 107 to 746
+  (640 wide), black at both sides; the world map's three pictures (0x4ad8b2, 0x4ad968, 0x4ada1d) still the full width.
+- Browser (dev server, app pane, frames saved from the renderer) at 16:9 (854×480) and 21:9 (1120×480): the HUD's
+  icons and heart round, lives at the left edge, heart and the glove/coin/flag group at the right edge, numbers next to
+  their icons; the main menu's and the pause menu's logo and text at their 4:3 shape around the middle; the map's
+  counters at their 4:3 shape. The loading screen passed too fast to be captured in the browser.
+- 4:3 and upright phones (640×480 mode): s = 1, nothing is changed (source).
+
+Not changed (open): the world map's picture is still stretched to the mode (0x4ad790/0x4addf0, see the proposal); the
+3D screen positions of 0x4a1900/0x4a2f80; a boss level, the options' slider and the race/ride timers were not on
+screen in these runs (their anchors are from the code only).

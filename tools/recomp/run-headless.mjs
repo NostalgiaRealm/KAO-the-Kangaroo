@@ -51,6 +51,7 @@ const host = {
   textures32: flag('textures32'),
   fullRateEffects: flag('full-rate-effects'),
   wideMode: opt('wide') ? opt('wide').split('x').map(Number) : null,
+  hudShape: !flag('no-hud-shape'),
   onMessageBox: (c, t) => {
     console.log('MessageBox:', c, '|', t);
     // --peek 649480,64812c: dwords to print when a message box comes up
