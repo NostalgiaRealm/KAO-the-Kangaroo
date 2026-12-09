@@ -1,5 +1,36 @@
 # Changelog
 
+## 2.1.0 — 2026-12-09
+
+The 1.x port's improvements, carried into the recompiled game. [Release notes](docs/releases/2.1.0.md).
+
+### Added
+
+- Skip the startup logos and films: hold E or the Skip button for 2 seconds (one press on a touch screen). The logos are skipped by themselves once seen in this browser (PD167).
+- Options dialog (⚙ in the game's menus, or F10): master volume, picture scale, touch controls, movement controls, widescreen, controller dead zone, save export, fullscreen (PD174).
+- Widescreen, as an option: a display mode of the window's shape with the original vertical view; the game's own menus and counters are drawn wider (PD173).
+- Mouse and touch in the game's menus and on the world map, through the game's own key handling (PD177).
+- An end screen with Play again after Exit (PD176).
+- Recovery after the browser resets the graphics (lost WebGL context) (PD175).
+
+### Changed
+
+- Camera-relative movement by default (the original's hidden `CameraRelativeControll` mode); tank controls in Options (PD168).
+- Full colour: 32-bit display and opaque textures; textures with transparency stay 16-bit as the art needs (PD169).
+- The game's clock stops while the page is hidden, and losing focus in play opens the game's pause menu (PD170).
+- At most 80 ms of game time per frame on a slow device (PD171).
+- Sound effects play at their own sample rate instead of the loader's 22,050 Hz cap (PD172).
+
+### Fixed
+
+- Original defects the 1.x port corrected, now corrected in the original code's own run as narrow wraps: sky sprite texture corner, character and vehicle reflections, freed dynamic lights, fading keyed textures, enemy, anvil, stun-star, snowboard and ring particles, and the straight glove path (PD178).
+- Exit raised "Couldnt release DirectSound object !": the host gave the DirectSound object one reference too many.
+
+### Known limits
+
+- Of the PD178 corrections only the sky one was seen to act in test runs; the others need situations those runs did not reach.
+- Fullscreen, the dead zone with a physical controller and the catch-up limit on a slow device were not checked.
+
 ## 2.0.0 — 2026-12-09
 
 The game is now recompiled: the original `kao.exe` and its renderer `rdx6f.dll` run in the browser as WebAssembly, translated from their x86 code, on a new Windows/DirectX host. The 1.x JavaScript reimplementation stays on the `javascript-port` branch and at <https://games.nostalgiarealm.com/kao/classic/>. [Release notes](docs/releases/2.0.0.md).

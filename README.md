@@ -2,7 +2,7 @@
 
 **Play it: <https://games.nostalgiarealm.com/kao/>**
 
-Version 2.0.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/2.0.0.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo). Releases: [`docs/releasing.md`](docs/releasing.md). The original game files are in [`original-game/`](original-game/README.md). Developed through AI-assisted reverse engineering with Claude.
+Version 2.1.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/2.1.0.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo). Releases: [`docs/releasing.md`](docs/releasing.md). The original game files are in [`original-game/`](original-game/README.md). Developed through AI-assisted reverse engineering with Claude.
 
 KAO the Kangaroo (2000), the Windows disc edition. Since 2.0 the game in the browser is the original code: `kao.exe` and `rdx6f.dll` recompiled to WebAssembly from the [decompilation](recovered-source/README.md), on a Windows/DirectX 6 host with a WebGL2 renderer. Build, run and deploy it as [docs/recomp.md](docs/recomp.md) describes:
 
