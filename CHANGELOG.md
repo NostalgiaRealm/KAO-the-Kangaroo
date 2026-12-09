@@ -5,10 +5,13 @@
 ### Changed
 
 - The picture fits every screen shape on its own: the game starts in a mode of the window's shape (4:3 to 21:9) with the original vertical view; wider screens get 21:9 with bars at the sides, phones held upright the original 4:3 across the full width. Options → Picture shape → 4:3 (original) keeps the original mode (PD187).
+- In a wide mode the HUD, texts, menu logos, loading and splash pictures and the world map keep their 4:3 shape instead of being stretched (PD188, PD191).
 
 ### Fixed
 
 - When the browser holds the sound back (a start without a click), the next click or key press turns it on, and the page says so meanwhile (PD186).
+- Menu music no longer restarts over itself or drifts between its left and right halves; both run on one clock and go through the music volume (PD189).
+- The page has the game's icon (no more favicon 404), and on narrow touch screens the touch buttons no longer sit under the ⚙ (PD190).
 
 ## 2.1.1 — 2026-12-09
 

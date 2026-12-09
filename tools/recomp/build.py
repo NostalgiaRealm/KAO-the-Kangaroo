@@ -366,6 +366,9 @@ GAME_HOOKS = {
     0x004938B0: {'hook': 'quad2di', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     0x00493AB0: {'hook': 'quad2df', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     0x004479D0: {'hook': 'picture2d', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    # the world map: built from three pictures resampled to the mode (mapbuild), drawn each frame (mapdraw)
+    0x004AD790: {'hook': 'mapbuild', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x004AE130: {'hook': 'mapdraw', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.

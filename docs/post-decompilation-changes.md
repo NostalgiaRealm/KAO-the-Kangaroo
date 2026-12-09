@@ -4945,3 +4945,21 @@ none there.
 - On a narrow touch screen (375 px) the ⚙ (shown in the game's menus) lay over the touch row's last button. While
   the ⚙ is shown the row now keeps 54 px clear on the right. Check (pane, 375×812 mobile emulation, main menu): no
   touch button overlaps the ⚙.
+
+## PD191 — The world map keeps its 4:3 shape in a wide mode (browser adaptation, 2026-12-09)
+
+**Recorded with the edit** (the part PD188 left open). Read: 0x4ad790 resamples three 768×576 pictures to the mode
+through 0x4479d0 (calls at 0x4ad8b2: the map, kept at 0x6473c8; 0x4ad968 and 0x4ada1d: two other looks of it). For
+each of 0x6473c0 levels it keeps a rectangle in screen pixels at 0x645250 + 0x110 i (x, y, w, h) and copies the
+three pictures' part there to +0x1c, +0x18 and +0x20. 0x4addf0 copies a level's part back into the map (pitch: the
+mode's width, 0x632c88); 0x4ae130 copies the map to the screen and writes its numbers through 0x457bf0.
+
+Change (`recomp/host/hud-shape.js`, hooks `mapbuild` 0x4ad790 and `mapdraw` 0x4ae130 in `tools/recomp/build.py`):
+the three map pictures go through the PD188 picture path (4:3 in the middle, black at the sides); after 0x4ad790
+each level's rectangle is moved to the same place in the 4:3 picture and its three parts are taken again from the
+4:3 pictures; text written while 0x4ae130 runs keeps its shape around the middle. In 4:3 nothing changes.
+
+Check (the app's pane, 1280×720 → mode 854×480, main menu → Continue → map, then Right): the map at x 107..746 with
+black sides, the parts and the selected level's frame on their pictures before and after the move, the numbers
+unstretched. The pointer reads the same rectangles (menu-pointer.js), so its hit areas follow; a click on a level
+was not tried. Not checked: 21:9, and a mode change while the map is up.

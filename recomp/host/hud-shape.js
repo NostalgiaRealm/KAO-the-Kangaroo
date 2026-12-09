@@ -39,6 +39,13 @@ const TEXTS = new Map([
   [0x4520aa, 320], [0x4520e2, 320],               // the loading screen's texts: with its picture, in the middle
 ]);
 const PICTURES = new Set([0x451fad, 0x453980]);   // loading picture, splash pictures
+// The world map (read: 0x4ad790, 0x4addf0, 0x4ae130). 0x4ad790 resamples three 768x576 pictures to the mode: the map
+// (kept as 0x6473c8) and two other looks of it. For each level it keeps a rectangle in screen pixels at
+// 0x645250 + 0x110 i (x, y, w, h) and copies the three pictures' part there to +0x1c (map), +0x18 and +0x20, freeing
+// the two others; 0x4addf0 copies a level's part back into the map (pitch: the mode's width), 0x4ae130 copies the map
+// to the screen and writes its numbers (0x457bf0) over it.
+const MAP_PICTURES = new Map([[0x4ad8b2, 0x1c], [0x4ad968, 0x18], [0x4ada1d, 0x20]]);   // call -> the level parts' slot
+const MAP_TABLE = 0x645250, MAP_STRIDE = 0x110, MAP_COUNT = 0x6473c0;
 
 export function installHudShape(m, host) {
   const hooks = m.meta.hooks || {};
@@ -49,7 +56,8 @@ export function installHudShape(m, host) {
     const w = u32[SCREEN_W >> 2], h = u32[SCREEN_H >> 2];
     return w && h ? (w * 480) / (640 * h) : 1;
   };
-  let text = null, bar = 320;
+  let text = null, bar = 320, onMap = 0;
+  const mapCopies = new Map();   // a map picture's slot -> { pixels (its 4:3 copy), width, left, tw }
 
   // the fixed point of a quad (x, w on the 640 layout) from its caller, or null: leave it
   const fixedPoint = (ret, x, w, esp) => {
@@ -82,14 +90,16 @@ export function installHudShape(m, host) {
 
   m.wrap('menutext', (esp, ecx, edx, eax, next) => {
     const outer = text, p = TEXTS.get(u32[esp >> 2]);
-    text = p !== undefined ? p : i32[(esp + 8) >> 2];
+    // on the map its numbers go with the picture, in the middle
+    text = onMap ? 320 : p !== undefined ? p : i32[(esp + 8) >> 2];
     stats.texts++;
     try { return next(esp, ecx, edx, eax); } finally { text = outer; }
   });
 
   m.wrap('picture2d', (esp, ecx, edx, eax, next) => {
     const s = stretch();
-    if (!(s > 1.001) || !PICTURES.has(u32[esp >> 2])) return next(esp, ecx, edx, eax);
+    const ret = u32[esp >> 2];
+    if (!(s > 1.001) || !(PICTURES.has(ret) || MAP_PICTURES.has(ret))) return next(esp, ecx, edx, eax);
     const a = (esp + 4) >> 2, dest = u32[a], width = u32[a + 1], height = u32[a + 2];
     const tw = Math.min(width, Math.round((height * 4) / 3)), left = (width - tw) >> 1;
     u32[a + 1] = tw;
@@ -104,7 +114,37 @@ export function installHudShape(m, host) {
       u32.fill(0, to, to + left);
       u32.fill(0, to + left + tw, to + width);
     }
+    if (MAP_PICTURES.has(ret)) mapCopies.set(MAP_PICTURES.get(ret), { pixels: u32.slice(px, px + width * height), width, left, tw });
     stats.pictures++;
     return r;
+  });
+
+  // The map's pictures are 4:3 in the middle (above): each level's rectangle is moved there and its three parts are
+  // taken again from the pictures, as 0x4ad790 took them from the stretched ones. The pointer (menu-pointer.js) reads
+  // the same rectangles.
+  if (hooks.mapbuild) m.wrap('mapbuild', (esp, ecx, edx, eax, next) => {
+    mapCopies.clear();
+    const r = next(esp, ecx, edx, eax);
+    if (mapCopies.size === 3) {
+      const n = Math.min(u32[MAP_COUNT >> 2], 31);
+      for (let i = 0; i < n; i++) {
+        const t = (MAP_TABLE + i * MAP_STRIDE) >> 2, x = u32[t], y = u32[t + 1], w = u32[t + 2], h = u32[t + 3];
+        const { width, left, tw } = mapCopies.get(0x1c);
+        const x0 = left + Math.round((x * tw) / width), x1 = left + Math.round(((x + w) * tw) / width), nw = Math.max(1, x1 - x0);
+        for (const [slot, pic] of mapCopies) {
+          const part = u32[t + slot / 4] >> 2;
+          if (!part) continue;
+          for (let row = 0; row < h; row++) u32.set(pic.pixels.subarray((y + row) * width + x0, (y + row) * width + x0 + nw), part + row * nw);
+        }
+        u32[t] = x0; u32[t + 2] = nw;
+      }
+      stats.mapLevels = n;
+    }
+    mapCopies.clear();
+    return r;
+  });
+  if (hooks.mapdraw) m.wrap('mapdraw', (esp, ecx, edx, eax, next) => {
+    onMap++;
+    try { return next(esp, ecx, edx, eax); } finally { onMap--; }
   });
 }
