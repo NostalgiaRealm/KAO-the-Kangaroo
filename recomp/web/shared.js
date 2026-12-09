@@ -6,5 +6,16 @@
 export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SIZE: 8 };
 
 // Input (Int32Array): 0..255 one word per Windows virtual-key code (GetAsyncKeyState), 256..511 one per DirectInput
-// scancode (DIK_*, the keyboard kao.exe reads); 1 while down. SEQ counts changes.
-export const IN = { VK: 0, DIK: 256, SEQ: 512, SIZE: 516 };
+// scancode (DIK_*, the keyboard kao.exe reads); non-zero while down, one bit per source (SRC) so that one source's
+// release does not lift a key another still holds. SEQ counts changes. JOY: the DirectInput joystick (a browser
+// gamepad): JOY_X/JOY_Y the stick, -10000..10000; JOY_BUTTONS 32 words, 1 while down.
+export const IN = { VK: 0, DIK: 256, SEQ: 512, JOY_X: 516, JOY_Y: 517, JOY_BUTTONS: 520, SIZE: 552 };
+export const SRC = { KEYBOARD: 1, PAD: 2, TOUCH: 4 };
+
+/** A key ([VK, DIK] from keys.js) down or up for one source. */
+export function setKeyBits(input, k, source, down) {
+  const op = down ? Atomics.or : Atomics.and, v = down ? source : ~source;
+  op(input, IN.VK + k[0], v);
+  if (k[1] !== undefined) op(input, IN.DIK + k[1], v);
+  Atomics.add(input, IN.SEQ, 1);
+}

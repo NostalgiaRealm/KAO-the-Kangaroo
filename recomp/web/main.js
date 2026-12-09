@@ -2,7 +2,9 @@
 // the keyboard into shared memory, the sound (audio.js). Needs a cross-origin isolated page (SharedArrayBuffer).
 import { GLRenderer } from '../render/gl-renderer.js';
 import { createAudioSink } from './audio.js';
-import { CTRL, IN } from './shared.js';
+import { CTRL, IN, SRC, setKeyBits } from './shared.js';
+import { startGamepad } from './gamepad.js';
+import { startTouch } from './touch.js';
 import { KEYS } from './keys.js';
 
 const canvas = document.getElementById('screen');
@@ -29,13 +31,13 @@ const setKey = (e, down) => {
   const k = KEYS[e.code];
   if (!k) return;
   e.preventDefault();
-  Atomics.store(input, IN.VK + k[0], down ? 1 : 0);
-  if (k[1] !== undefined) Atomics.store(input, IN.DIK + k[1], down ? 1 : 0);
-  Atomics.add(input, IN.SEQ, 1);
+  setKeyBits(input, k, SRC.KEYBOARD, down);
 };
 window.addEventListener('keydown', (e) => { if (!e.repeat) setKey(e, true); });
 window.addEventListener('keyup', (e) => setKey(e, false));
-window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.store(input, k, 0); });
+window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH)); });
+const pollGamepad = startGamepad(input);
+startTouch(document.getElementById('touch'));
 document.addEventListener('visibilitychange', () => {
   Atomics.store(ctrl, CTRL.PAUSED, document.hidden ? 1 : 0);
   Atomics.notify(ctrl, CTRL.FRAMES);
@@ -76,6 +78,31 @@ const store = {
   remove(name) { return this.run('readwrite', (os) => os.delete(name)); },
 };
 
+// Saves of the 1.x port (the JavaScript reimplementation at /kao/, same origin): its BrowserStore keeps each slot in
+// localStorage as { version: 1, data: { format: 'kao-save-v4', bytes } } under kao-port-v1:campaign:<slot>, the bytes in
+// the original save format (src/game/native-save.js). Slot 0 is current.sav, 1..9 kao1..9.sav (docs/campaign-integration.md).
+// Taken over once, and only into names this port has no file for; the 1.x records are left as they are.
+const MIGRATED = '.migrated-1x';
+async function import1x(saves) {
+  if (saves[MIGRATED]) return [];
+  const taken = [];
+  for (let slot = 0; slot <= 9; slot++) {
+    const name = slot ? `kao${slot}.sav` : 'current.sav';
+    try {
+      const raw = localStorage.getItem(`kao-port-v1:campaign:${slot}`);
+      if (!raw || saves[name]) continue;
+      const rec = JSON.parse(raw);
+      const bytes = rec?.version === 1 && rec.data?.format === 'kao-save-v4' && Array.isArray(rec.data.bytes) ? rec.data.bytes : null;
+      if (!bytes || !bytes.length || bytes.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) continue;
+      saves[name] = Uint8Array.from(bytes);
+      await store.put(name, saves[name]);
+      taken.push(name);
+    } catch (e) { console.warn('1.x save', slot, e); }
+  }
+  await store.put(MIGRATED, new Date().toISOString());
+  return taken;
+}
+
 async function play(language) {
   document.getElementById('start').remove();
   sink.resume();
@@ -86,6 +113,9 @@ async function play(language) {
   const site = new URL('./', location.href).href;
   const build = await fetch(site + 'build.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const [files, saves] = await Promise.all([fetch(site + 'kao-data/files.json').then((r) => r.json()), store.all().catch(() => ({}))]);
+  const imported = await import1x(saves).catch(() => []);
+  if (imported.length) console.log('[kao] saves taken over from the 1.x port:', imported.join(', '));
+  delete saves[MIGRATED];
   window.__kao = { renderer, sink, ctrl, input };
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   let frames = 0, last = performance.now();
@@ -94,12 +124,14 @@ async function play(language) {
     switch (d.t) {
       case 'frame':
         try { renderer.frame(d.ops, d.width, d.height); } catch (err) { Atomics.store(ctrl, CTRL.DEAD, 1); say('Renderer: ' + err.message); throw err; }
+        pollGamepad();
         Atomics.add(ctrl, CTRL.FRAMES, 1);
         Atomics.notify(ctrl, CTRL.FRAMES);
         frames++;
         if (params.has('stats') && performance.now() - last > 1000) { say(`${frames} fps, ${renderer.stats.draws} draws, ${renderer.textures.size} textures`); frames = 0; renderer.stats.draws = 0; last = performance.now(); }
         break;
       case 'audio': sink.handle(d.list); break;
+      case 'gamma': renderer.setGamma(d.ramp); break;
       case 'save': store.put(d.path, d.data).catch((e) => console.warn('save', d.path, e)); break;
       case 'delete': store.remove(d.path).catch(() => {}); break;
       case 'log': console.log('[kao]', d.s); break;
@@ -112,7 +144,11 @@ async function play(language) {
   worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves });
 }
 const lang = document.getElementById('language');
-document.getElementById('play').addEventListener('click', () => { play(lang.value).catch((e) => say(String(e))); });
+document.getElementById('play').addEventListener('click', () => {
+  // fullscreen from the click that starts the game (the 1.x port's PD159); a page without it plays in the window
+  document.documentElement.requestFullscreen?.().catch(() => {});
+  play(lang.value).catch((e) => say(String(e)));
+});
 if (params.has('autostart')) play(params.get('lang') || 'ENG').catch((e) => say(String(e)));
 
 // development checks (?dev): key presses and pictures saved through the dev server (vite.config.js /kao-dev/snap)

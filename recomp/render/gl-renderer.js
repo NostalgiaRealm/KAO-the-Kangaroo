@@ -100,6 +100,27 @@ void main() {
   outColor = vec4(c.rgb, 1.0);
 }`;
 
+// The present pass with the game's gamma ramp (IDirectDrawGammaControl::SetGammaRamp, the Brightness option): each
+// channel looked up in a 256-entry table, as the display hardware applies the ramp to the primary surface.
+const VSG = `#version 300 es
+out vec2 vUv;
+void main() {
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  vUv = p;
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
+const FSG = `#version 300 es
+precision highp float;
+uniform sampler2D uScreen, uRamp;
+in vec2 vUv;
+out vec4 outColor;
+void main() {
+  vec3 c = texture(uScreen, vUv).rgb;
+  outColor = vec4(texture(uRamp, vec2(c.r * 255.0 / 256.0 + 0.5 / 256.0, 0.5)).r,
+                  texture(uRamp, vec2(c.g * 255.0 / 256.0 + 0.5 / 256.0, 0.5)).g,
+                  texture(uRamp, vec2(c.b * 255.0 / 256.0 + 0.5 / 256.0, 0.5)).b, 1.0);
+}`;
+
 const PRIM = [0, 0x0000, 0x0001, 0x0003, 0x0004, 0x0005, 0x0006];   // D3DPT_* -> POINTS, LINES, LINE_STRIP, TRIANGLES, _STRIP, _FAN
 const VERTEX_FLOATS = 13;
 
@@ -132,6 +153,9 @@ export class GLRenderer {
     this.scale = scale;
     this.p3 = compile(gl, VS3D, FS3D);
     this.p2 = compile(gl, VS2D, FS2D);
+    this.pg = compile(gl, VSG, FSG);
+    this.vaoG = gl.createVertexArray();
+    this.ramp = null;   // the gamma table texture while the game's ramp is not the identity
     this.textures = new Map();   // id -> { tex, w, h, levels, keyed }
     this.samplers = new Map();
     this.screen = { w: 0, h: 0 };
@@ -396,6 +420,31 @@ export class GLRenderer {
     return out;
   }
 
+  /** The game's gamma ramp: 768 16-bit entries, red, green, blue. */
+  setGamma(ramp) {
+    const gl = this.gl, lut = new Uint8Array(256 * 4);
+    let identity = true;
+    for (let k = 0; k < 256; k++) {
+      for (let c = 0; c < 3; c++) {
+        const v = ramp[c * 256 + k] >> 8;
+        lut[k * 4 + c] = v;
+        if (Math.abs(v - k) > 1) identity = false;
+      }
+      lut[k * 4 + 3] = 255;
+    }
+    if (identity) { if (this.ramp) gl.deleteTexture(this.ramp); this.ramp = null; this.show(); return; }
+    if (!this.ramp) {
+      this.ramp = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, this.ramp);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, 256, 1);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, this.ramp);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 1, gl.RGBA, gl.UNSIGNED_BYTE, lut);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    this.show();
+  }
+
   /** The framebuffer onto the canvas at 4:3, black bars around it. */
   show() {
     const gl = this.gl, c = this.canvas;
@@ -411,7 +460,23 @@ export class GLRenderer {
     let w = c.width, h = Math.round(w / a);
     if (h > c.height) { h = c.height; w = Math.round(h * a); }
     const x = (c.width - w) >> 1, y = (c.height - h) >> 1;
-    gl.blitFramebuffer(0, 0, this.screen.w * this.scale, this.screen.h * this.scale, x, y, x + w, y + h, gl.COLOR_BUFFER_BIT, gl.LINEAR);
+    if (this.ramp) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(x, y, w, h);
+      for (const cap of [gl.DEPTH_TEST, gl.BLEND, gl.CULL_FACE, gl.POLYGON_OFFSET_FILL]) gl.disable(cap);
+      gl.useProgram(this.pg.p);
+      gl.bindVertexArray(this.vaoG);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.ramp);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.color);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.uniform1i(this.pg.u.uScreen, 0);
+      gl.uniform1i(this.pg.u.uRamp, 1);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      gl.bindVertexArray(null);
+      gl.viewport(0, 0, this.screen.w * this.scale, this.screen.h * this.scale);
+    } else gl.blitFramebuffer(0, 0, this.screen.w * this.scale, this.screen.h * this.scale, x, y, x + w, y + h, gl.COLOR_BUFFER_BIT, gl.LINEAR);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
     gl.colorMask(true, true, true, false);
   }

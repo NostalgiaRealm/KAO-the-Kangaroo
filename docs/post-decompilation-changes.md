@@ -4568,3 +4568,27 @@ All three are implemented: `src/platform/startup-once.js` (PD158, PD159), and th
 ## PD161 — Export a save game to a file (browser addition)
 
 **2026-11-03 — Recorded with the edit.** At the user's request, Browser settings gains "Export save game": choose the current game or a numbered slot and download it as the original `.sav` file (`current.sav`, `kao1.sav` … `kao9.sav`). The download holds exactly the bytes the port stores, the original v4 save layout, so the PC game should be able to read it; that was not tested. Only valid stored saves are listed. As the user asked, no checks were run beyond building.
+
+## PD162–PD166 — Recompiled port: gamma, controller, touch, 1.x saves (2026-12-09)
+
+**Recorded before the edits.** At the user's request ("Do the aforementioned work now"), for the recompiled port (`docs/recomp.md`), where the original `kao.exe` and `rdx6f.dll` run as WebAssembly. The host corrections made while bringing it up are listed in `docs/recomp.md`; none changes the game.
+
+| Record | Item | Proposed action |
+| --- | --- | --- |
+| PD162 | Brightness | The game sets the primary surface's gamma ramp (`IDirectDrawGammaControl::SetGammaRamp`, three times at start and at each step of Options → Brightness); the host stored it but the picture ignored it. Apply the ramp in the renderer's present pass, as the display does on the original. Original behaviour restored. |
+| PD163 | Gamepad | kao.exe lists DirectInput joysticks and uses the first (0x44df60, 0x44ea20, 0x44e0b0 → 0x44e770: X/Y range −1000..1000, dead zone 5000), polls it and reads `DIJOYSTATE` every frame (0x44e140: lX/lY into 0x55a7c8/0x55a7cc, buttons as joy1–joy16). The host lists one joystick and feeds it from the browser Gamepad API. Adaptation: the shipped `kao.set` binds only keys, so the standard buttons also press the default keys in the 1.x controller layout; the menus take only Enter and Escape (0x4588f0, 0x458a60) and Enter is KeyDROP in play, so while the menu flag 0x557d40 is set (headless trace: 1 in the main, difficulty and pause menus, 0 in films and play) button A also gives DIK_RETURN and the stick the arrow keys. |
+| PD164 | Touch controls | A stick and buttons laid out as the 1.x touch overlay, acting as a second gamepad (same paths as PD163). Shown on touch screens or after the first touch. Adaptation. |
+| PD165 | 1.x saves | Once, take the 1.x port's saves (same origin, localStorage `kao-port-v1:campaign:0..9`, original v4 bytes) into this port's files `current.sav`, `kao1..9.sav` where it has none; the 1.x records stay. Adaptation for the switch of `/kao/`. |
+| PD166 | Fullscreen | Fullscreen from the click on Play, as the 1.x port's PD159. Adaptation. |
+
+### PD162–PD166 outcomes
+
+Implemented in `recomp/render/gl-renderer.js` (PD162), `recomp/host/dinput.js` and `recomp/web/gamepad.js` (PD163), `recomp/web/touch.js` and `recomp.html` (PD164), `recomp/web/main.js` (PD165, PD166), `recomp/web/shared.js` (input words per source).
+
+Checks, Chromium (built-in pane, hidden; dev server), and the headless runner:
+- **PD162.** Options → Brightness: the game sent a new ramp at each of 6 steps right; the same pixel was (180,141,0) in the frame and (218,193,24) on the canvas. Six steps left gave back the identity ramp, and the present pass returned to the plain copy.
+- **PD163.** Headless: the game creates the joystick (`EnumDevices` 1, `CreateDevice` with test and use, `SetProperty` 8, `QueryInterface`), then `Poll` every frame. Browser, with a scripted standard gamepad: Start skipped the intro, D-pad down and A chose New game and Normal, the stick ran Kao forward in level 1, and A jumped. Menu flag 0x557d40 (headless, Esc at frame 1000, Enter at 1150 and 1250, Esc at 2000 and 2200): 1 from frame 1003 to 1251, 0 from 1252, 1 from 2002, 0 from 2202.
+- **PD164.** Browser with `?touch` and scripted pointer events: Pause skipped the intro, the stick moved down the main menu, Jump confirmed twice, and level 1 started at 60 fps. Button positions at 1024×768 do not overlap. Not checked on a real touch device.
+- **PD165.** The 1.x-earned `evidence/browser/earned-level10-crp-slot0.sav` (SHA-256 `27f6b518…c357`) was stored as 1.x stores it; on the next start the recomp took it as `current.sav`, and Continue opened the world map with that progress. So the original code accepts the 1.x save bytes for this save; other slots and states were not tried.
+- **PD166.** Not verified: the hidden pane cannot show fullscreen.
+- **Longer play (no change).** Headless, 14,400 frames (4 minutes at 60 fps) in level 1 with the stick forward, turns and a jump every 1.5 s: no failure and no missing host function. Texture uploads keep coming (about 260 per 20 s), each replacing its id; the browser count stayed about 51.

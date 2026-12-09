@@ -10,12 +10,30 @@
   #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
   #start button { font-size: 18px; padding: 10px 24px; }
   #status { position: fixed; left: 8px; bottom: 6px; opacity: .7; white-space: pre; pointer-events: none; }
+  /* touch controls (recomp/web/touch.js) */
+  #touch { display: none; position: fixed; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; touch-action: none; }
+  #touch.on { display: block; }
+  #touch button, #touch .tc-stick { pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  #touch button { font: 600 13px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.45); border-radius: 12px; }
+  #touch button.held { background: rgba(255,200,40,.55); }
+  .tc-stick { position: absolute; left: max(18px, env(safe-area-inset-left)); bottom: 22px; width: 150px; height: 150px; border-radius: 50%; background: rgba(0,0,0,.25); border: 2px solid rgba(255,255,255,.4); }
+  .tc-knob { position: absolute; left: 45px; top: 45px; width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.45); pointer-events: none; }
+  .tc-row { position: absolute; top: 10px; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 0 max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); }
+  .tc-row button { padding: 8px 10px; }
+  .tc-row .tc-pause { margin-right: auto; }
+  .tc-pad { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: 22px; width: 190px; height: 190px; }
+  .tc-pad button { position: absolute; width: 74px; height: 74px; border-radius: 50%; }
+  .tc-jump { right: 0; bottom: 0; width: 88px !important; height: 88px !important; }
+  .tc-punch { right: 96px; bottom: 6px; }
+  .tc-tail { right: 6px; bottom: 96px; }
+  .tc-glove { right: 96px; bottom: 96px; }
 </style>
 </head>
 <body>
 <canvas id="screen"></canvas>
 <div id="start"><button id="play">Play</button><select id="language"><option value="ENG">English</option><option value="GER">Deutsch</option><option value="POL">Polski</option></select></div>
 <div id="status"></div>
+<div id="touch"><div class="tc-row"></div><div class="tc-stick"><div class="tc-knob"></div></div><div class="tc-pad"></div></div>
 <script type="module" src="./recomp/web/main.js"></script>
 </body>
 </html>

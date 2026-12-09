@@ -102,6 +102,8 @@ async function start(d) {
     input: {
       keyDown: (vk) => Atomics.load(input, IN.VK + (vk & 0xFF)) !== 0,
       dikDown: (k) => Atomics.load(input, IN.DIK + (k & 0xFF)) !== 0,
+      joyAxis: (k) => Atomics.load(input, k ? IN.JOY_Y : IN.JOY_X),
+      joyButton: (k) => Atomics.load(input, IN.JOY_BUTTONS + k) !== 0,
       mouseX: 320, mouseY: 240, mouseButtons: 0,
       takeMouseDelta: () => null,
       setMouse() {},
@@ -110,6 +112,7 @@ async function start(d) {
     onStdout: (s) => post({ t: 'log', s }),
     log: (s) => post({ t: 'log', s }),
     onRegistryWrite: (key, value) => post({ t: 'registry', key, value }),
+    onGamma: (ramp) => post({ t: 'gamma', ramp: ramp.slice() }),
     sleep: (ms) => sleep(Math.max(1, ms)),
     // the message loop finds nothing to do while the game waits for its next frame time: a nap now and then
     onIdle: () => { if ((++idles & 63) === 0) sleep(1); },

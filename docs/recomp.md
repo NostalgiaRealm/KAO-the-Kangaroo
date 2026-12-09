@@ -71,6 +71,19 @@ Then open `http://127.0.0.1:5174/recomp.html`.
   under `/kao-data/` (`vite.config.js`).
 - **`?dev`** adds check helpers (`__press`, `__shot`). With `KAO_SNAP_DIR` set, `__shot` saves PNGs there.
 
+## Input, brightness, saves of the 1.x port
+
+| What | How | Record |
+|---|---|---|
+| Keyboard | DirectInput keyboard state and `GetAsyncKeyState`, by scancode and virtual key | — |
+| Gamepad | the game's own DirectInput joystick (stick, joy1–16); the buttons also press the `kao.set` default keys (1.x layout: A jump, B tail, X punch, Y turn around, LB/RB strafe, RT glove, View flag, Start pause, LS camera, RS look, D-pad arrows); in menus A is Enter and the stick the arrows | PD163 |
+| Touch | stick and buttons as a second gamepad, on touch screens or with `?touch` | PD164 |
+| Brightness | the game's gamma ramp applied when the picture is shown | PD162 |
+| 1.x saves | taken over once from `kao-port-v1:campaign:0..9` (same origin) into `current.sav`, `kao1..9.sav` | PD165 |
+
+A key rebound in Options → Customize is not followed by the gamepad and touch buttons, which press the default keys;
+joy1–joy16 can be bound there directly.
+
 ## Production build
 
 ```bash

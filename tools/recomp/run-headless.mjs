@@ -71,6 +71,7 @@ const host = {
 // --hook FILE.mjs: a module whose default export(host) adds instrumentation
 if (opt('hook', null)) (await import(opt('hook'))).default(host);
 const game = new Game(meta, host);
+host.game = game;   // for --hook modules (game.m: memory)
 await game.instantiate(new WebAssembly.Module(readFileSync(join(gameDir, 'kao.wasm'))), codeMap);
 console.log('unbound imports:', game.unbound.join(', ') || 'none');
 const m = game.m;
