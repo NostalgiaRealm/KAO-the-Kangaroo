@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.1.1 — 2026-12-09
+
+Fixes found in testing after 2.1.0. [Release notes](docs/releases/2.1.1.md).
 
 ### Fixed
 
