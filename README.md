@@ -1,8 +1,19 @@
-# KAO the Kangaroo browser port
+# KAO the Kangaroo in the browser
 
 **Play it: <https://games.nostalgiarealm.com/kao/>**
 
-Version 1.0.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.0.0.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo). Releases: [`docs/releasing.md`](docs/releasing.md). The original game files the port is built from are in [`original-game/`](original-game/README.md). Developed through AI-assisted reverse engineering with Claude.
+Version 2.0.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/2.0.0.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo). Releases: [`docs/releasing.md`](docs/releasing.md). The original game files are in [`original-game/`](original-game/README.md). Developed through AI-assisted reverse engineering with Claude.
+
+KAO the Kangaroo (2000), the Windows disc edition. Since 2.0 the game in the browser is the original code: `kao.exe` and `rdx6f.dll` recompiled to WebAssembly from the [decompilation](recovered-source/README.md), on a Windows/DirectX 6 host with a WebGL2 renderer. Build, run and deploy it as [docs/recomp.md](docs/recomp.md) describes:
+
+```bash
+npm ci
+npm run recomp:build
+npm run recomp:package
+npm run recomp:serve
+```
+
+The rest of this README describes the 1.x port, a Three.js reimplementation, which is still in this tree (`src/`, `index.html`), on the `javascript-port` branch, and at <https://games.nostalgiarealm.com/kao/classic/>.
 
 This is a browser port of the supplied Windows disc edition of KAO the Kangaroo (2000). The project contains reproducible original-asset conversion, a Three.js browser runtime, and native behavior analysis. Normal progression has been played through Levels1–6, Boss1 and Levels08–10. Full campaign traversal is stopped under the user's latest instruction; the closed Level11 session is historical, and the latest genuine durable save remains completed Level10. The current work compares and corrects the port against the [recovered original-code corpus](recovered-source/README.md), with proposed and implemented changes in a [separate register](docs/post-decompilation-changes.md). Complete campaign, optional-content and whole-game audiovisual parity remain unverified. See [PLAN.md](PLAN.md) and [feature parity](docs/feature-parity.md) for outstanding work.
 

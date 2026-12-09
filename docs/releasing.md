@@ -18,7 +18,7 @@ The repository holds the port, its tests and evidence, the decompile (`recovered
 
 | Asset | Content |
 |---|---|
-| `KAO-the-Kangaroo-<version>-web.zip` | The static site, folder `kao/`. Serve it over HTTP from any path; it does not run from `file://` |
+| `KAO-the-Kangaroo-<version>-web.zip` | The static site, folder `kao/`: since 2.0 the recompiled game (`dist/site`, [recomp.md](recomp.md)). Serve it over HTTP with the COOP/COEP headers and byte ranges; it does not run from `file://` |
 | `KAO-the-Kangaroo-<version>-source.tar.gz` | The commit without `recovered-source/`, `evidence/` and `.local/`; with `original-game/` and `large-files/`. `npm ci`, `npm run prepare:assets`, `npm run build` |
 | `KAO-the-Kangaroo-<version>-recovered-source.tar.gz`, `.manifest.json`, `.sha256` | Everything committed under `recovered-source/`. Only in a release where it changed; other releases link to the last one that has it |
 | `CHANGELOG-<version>.md`, `BUILD-INFO-<version>.json` | The changelog section; commit, bundle name, dist tree hash, `kao.pak` and installed-file hashes |
@@ -30,9 +30,9 @@ The repository holds the port, its tests and evidence, the decompile (`recovered
 
 1. Set the version in `package.json` and `package-lock.json`. Write the section in `CHANGELOG.md` and `docs/releases/<version>.md`. Update the version line in `README.md`.
 2. Commit. Tag `v<version>`. Push the branch and tag to `origin` (GitHub) and `gitlab`. Same commit on both.
-3. From that commit, with `public/assets/` prepared: `npm run release:archives`.
+3. From that commit, with the game module built (`npm run recomp:build`): `npm run release:archives`.
 4. `tools/publish-release.sh <version>`.
-5. Deploy the same build to the website: `tools/deploy-website.sh`.
+5. Deploy the same build to the website: the rsync of `dist/site` in [recomp.md](recomp.md) (`tools/deploy-website.sh` deploys the 1.x port to `/kao/classic/`).
 6. Check each host on its own: a fresh clone at the tag, the commit, every asset downloaded without being signed in and compared with `SHA256SUMS.txt`.
 
 The tag is the release. Later commits on `main`, such as this document's, do not move it.

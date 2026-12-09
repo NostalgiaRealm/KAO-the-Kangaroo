@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.0.0 — 2026-12-09
+
+The game is now recompiled: the original `kao.exe` and its renderer `rdx6f.dll` run in the browser as WebAssembly, translated from their x86 code, on a new Windows/DirectX host. The 1.x JavaScript reimplementation stays on the `javascript-port` branch and at <https://games.nostalgiarealm.com/kao/classic/>. [Release notes](docs/releases/2.0.0.md).
+
+### Added
+
+- The recompiler (`tools/recomp/`): kao.exe and rdx6f.dll lifted to one Wasm module from the decompile in `recovered-source/`, reproducibly (`npm run recomp:build`). The LaserLock-protected calls are bound to their real imports.
+- The host (`recomp/host/`): Win32, DirectDraw/Direct3D (DX6), DirectSound with the music thread, DirectInput keyboard and joystick, AVI films with a Cinepak decoder, GDI, files with byte-range reads of `kao.pak`.
+- The page (`recomp.html`, `recomp/web/`): a WebGL2 renderer for the game's Direct3D frames, Web Audio, saves in IndexedDB, keyboard, gamepad (the game's own joystick support plus the 1.x layout) and touch controls, the game's brightness setting.
+- Saves of the 1.x port are taken over once at the first start (same site).
+- The production build (`npm run recomp:package`, `dist/site`), a local check server (`npm run recomp:serve`) and the nginx configuration (`docs/nginx-kao.conf`).
+- The decompile's remaining gaps closed in every module (`recovered-source/COVERAGE_REPORT.md`).
+- Register entries PD162–PD166; the host's own corrections in `docs/recomp.md`.
+
+### Changed
+
+- <https://games.nostalgiarealm.com/kao/> serves the recompiled game; the 1.x port moved to `/kao/classic/`.
+- `KAO-the-Kangaroo-<version>-web.zip` holds the recompiled game's site.
+
+### Known limits
+
+- Played in a browser from the start into Level 1 (Chromium); a 4-minute Level 1 run with the joystick in the headless runner. The campaign beyond that has not been played on this build.
+- Gamepad and touch were checked with scripted input only, not with a physical controller or a phone. Firefox and Safari were not tried.
+- The game needs a cross-origin isolated page (`SharedArrayBuffer`): served with the COOP/COEP headers, not from `file://`.
+
 ## 1.0.0 — 2026-12-08
 
 First release: the browser port of KAO the Kangaroo (Titus/X-Ray Interactive, 2000, Windows disc edition), the decompilation it is checked against, and the original game files it is built from. [Release notes](docs/releases/1.0.0.md).

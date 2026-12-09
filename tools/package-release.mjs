@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Release assets from the committed tree into release/<version>/ (docs/releasing.md):
-//   -web.zip                     the static site (dist/ as built from the commit), folder kao/
+//   -web.zip                     the recompiled port's site (dist/site from tools/recomp/package.mjs), folder kao/
 //   -source.tar.gz               the commit without recovered-source/, evidence/ and .local/; with original-game/
 //                                (kao.pak as pieces in large-files/, restored by npm ci)
 //   -recovered-source.tar.gz, .manifest.json, .sha256   everything committed under recovered-source/
@@ -66,13 +66,15 @@ if (ref === 'HEAD' && sh('git', ['status', '--porcelain']).trim()) throw new Err
   }) + '\n');
 }
 
-// Static site: dist/ as built from this commit, with the prepared assets in public/assets.
-must('npm', ['run', 'build', '--silent']);
-const dist = walk(join(ROOT, 'dist'));
+// Static site: the recompiled port, dist/site as tools/recomp/package.mjs builds it from this commit. Its game module is
+// public/game (tools/recomp/build.py, reproducible from the commit's recovered-source/ and original-game/).
+must('node', ['tools/recomp/package.mjs']);
+const SITE = join(ROOT, 'dist/site');
+const dist = walk(SITE);
 {
   const tmp = mkdtempSync(join(tmpdir(), 'kao-web-'));
   const site = join(tmp, 'kao');
-  cpSync(join(ROOT, 'dist'), site, { recursive: true });
+  cpSync(SITE, site, { recursive: true });
   const names = walk(site).map(f => relative(tmp, f));
   must('touch', ['-h', '-d', stamp, site, ...walk(site)]);
   const zip = join(out, `${prefix}-web.zip`);
@@ -89,15 +91,17 @@ const dist = walk(join(ROOT, 'dist'));
   const next = changelog.indexOf('\n## ', start + 3);
   writeFileSync(join(out, `CHANGELOG-${version}.md`), changelog.slice(start, next < 0 ? undefined : next).trim() + '\n');
   const tree = createHash('sha256');
-  for (const f of dist) tree.update(`${relative(join(ROOT, 'dist'), f)}\0${await sha(f)}\n`);
-  const manifest = JSON.parse(readFileSync(join(ROOT, 'public/assets/manifest.json'), 'utf8'));
+  for (const f of dist) tree.update(`${relative(SITE, f)}\0${await sha(f)}\n`);
   const inputs = {};
   for (const n of readdirSync(join(ROOT, 'original-game/installed')).sort()) inputs[n] = await sha(join(ROOT, 'original-game/installed', n));
-  const bundle = readFileSync(join(ROOT, 'dist/index.html'), 'utf8').match(/assets\/index-[\w-]+\.js/)?.[0];
+  const build = JSON.parse(readFileSync(join(SITE, 'build.json'), 'utf8'));
+  const module = {};
+  for (const n of ['kao.wasm', 'kao.meta.json', 'kao.codemap.bin']) module[n] = await sha(join(SITE, build.game, n));
+  const bundle = readFileSync(join(SITE, 'index.html'), 'utf8').match(/assets\/index-[\w-]+\.js/)?.[0];
   writeFileSync(join(out, `BUILD-INFO-${version}.json`), JSON.stringify({
-    product: 'KAO the Kangaroo browser port', version, tag: `v${version}`, commit, commitDate: stamp,
-    node: process.version, three: pkg.dependencies.three, vite: pkg.devDependencies.vite,
-    bundle, distFiles: dist.length, distTreeSha256: tree.digest('hex'), sourcePak: manifest.sourcePak, originalInstalled: inputs,
+    product: 'KAO the Kangaroo, recompiled (kao.exe and rdx6f.dll as WebAssembly)', version, tag: `v${version}`, commit, commitDate: stamp,
+    node: process.version, vite: pkg.devDependencies.vite,
+    bundle, gameModule: build.game, gameModuleSha256: module, siteFiles: dist.length, siteTreeSha256: tree.digest('hex'), originalInstalled: inputs,
   }, null, 2) + '\n');
 }
 for (const n of readdirSync(out).sort()) if (statSync(join(out, n)).isFile()) console.log(`${String(statSync(join(out, n)).size).padStart(11)}  ${n}`);
