@@ -77,6 +77,7 @@ async function start(d) {
     language: d.language || 'ENG',
     bpp: o.fullColour === false ? 16 : 32,
     extra: o.controls === 'tank' ? [] : [' CameraRelativeControll = 1', ''],
+    ...(o.wide ? { width: o.wide[0], height: o.wide[1] } : {}),
   })));
   // the saves the page kept (current.sav, kao1..9.sav, kao.set: the game folder's files the game writes), and what the
   // game writes or deletes of them goes back to the page
@@ -107,6 +108,7 @@ async function start(d) {
     vfs, audio,
     screen: { width: 640, height: 480, bits: 16 },
     textures32: (d.options || {}).fullColour !== false,          // PD169
+    wideMode: (d.options || {}).wide || null,                     // PD173
     fullRateEffects: (d.options || {}).fullRateEffects !== false, // PD172
     input: {
       keyDown: (vk) => Atomics.load(input, IN.VK + (vk & 0xFF)) !== 0,

@@ -7,7 +7,7 @@ import { startGamepad } from './gamepad.js';
 import { startTouch } from './touch.js';
 import { KEYS } from './keys.js';
 import { startSkip } from './skip.js';
-import { loadSettings, scaleFor } from './settings.js';
+import { loadSettings, scaleFor, wideMode } from './settings.js';
 import { startOptions } from './options.js';
 
 const canvas = document.getElementById('screen');
@@ -174,7 +174,8 @@ async function play(language) {
     }
   };
   worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
-    options: { controls: settings.controls } });
+    options: { controls: settings.controls,
+      wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, window.innerWidth, window.innerHeight) } });
 }
 document.getElementById('again').addEventListener('click', () => location.reload());
 const lang = document.getElementById('language');

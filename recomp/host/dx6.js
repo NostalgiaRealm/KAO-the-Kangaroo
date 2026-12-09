@@ -461,7 +461,8 @@ export function installDx6(m, host) {
   ]));
 
   // --- DirectDraw --------------------------------------------------------------------
-  const MODES = [[640, 480], [800, 600], [1024, 768]];
+  // host.wideMode [w, h] (PD173): one more mode, the window's shape
+  const MODES = [[640, 480], [800, 600], [1024, 768], ...(host.wideMode ? [host.wideMode] : [])];
   const ddState = { refs: 1 };
   host.ddraw = ddState;
   const ddQuery = (self, riid, pOut) => {

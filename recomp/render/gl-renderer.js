@@ -494,7 +494,7 @@ export class GLRenderer {
     gl.clearColor(0, 0, 0, 1);
     gl.colorMask(true, true, true, true);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    const a = 4 / 3;
+    const a = this.screen.w / this.screen.h || 4 / 3;   // the game's mode: 4:3, or a wide one (PD173)
     let w = c.width, h = Math.round(w / a);
     if (h > c.height) { h = c.height; w = Math.round(h * a); }
     const x = (c.width - w) >> 1, y = (c.height - h) >> 1;

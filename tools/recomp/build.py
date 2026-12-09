@@ -344,6 +344,7 @@ GAME_HOOKS = {
     # 0x49d800 caps at 22,050 Hz, by picking the nearest sample. The host may raise that rate to the file's own
     # (recomp/host/effect-rate.js, PD172); without host.fullRateEffects it calls the body and nothing else.
     0x004A64E0: {'hook': 'wavload', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x00495230: {'hook': 'projection', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.

@@ -50,6 +50,7 @@ const host = {
   fixedDate: Date.UTC(2000, 9, 9, 12),
   textures32: flag('textures32'),
   fullRateEffects: flag('full-rate-effects'),
+  wideMode: opt('wide') ? opt('wide').split('x').map(Number) : null,
   onMessageBox: (c, t) => {
     console.log('MessageBox:', c, '|', t);
     // --peek 649480,64812c: dwords to print when a message box comes up
