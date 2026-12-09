@@ -36,6 +36,9 @@
   .skip-track { stroke: #ffffff40; }
   #skip-progress { stroke: #fff; stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; }
   .skip-circle b { font-size: 16px; }
+  #ended { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-size: 18px; }
+  #ended[hidden] { display: none; }
+  #ended button { font-size: 18px; padding: 10px 24px; }
   /* Options (recomp/web/options.js) */
   #options-open { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 7; width: 44px; height: 44px; font-size: 24px; line-height: 1; color: #fff; background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.45); border-radius: 12px; cursor: pointer; }
   #options-open[hidden] { display: none; }
@@ -53,6 +56,7 @@
 <canvas id="screen"></canvas>
 <div id="start"><button id="play">Play</button><select id="language"><option value="ENG">English</option><option value="GER">Deutsch</option><option value="POL">Polski</option></select></div>
 <div id="status"></div>
+<div id="ended" hidden><p>KAO the Kangaroo has ended. You can close this tab.</p><button id="again" type="button">Play again</button></div>
 <button id="options-open" type="button" aria-label="Options (F10)" title="Options (F10)">⚙</button>
 <dialog id="options" aria-label="Options">
   <h2>Options</h2>

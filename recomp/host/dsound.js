@@ -291,8 +291,12 @@ export function installDsound(m, host) {
   ds.root = {};
   m.newObject('IDirectSound', ds.root);
   // The enumeration callback (0x4b3aa0) only looks for SB16.VXD; the default device is opened either way.
+  // a new DirectSound object has one reference (Windows): the game's Release at its end (0x49c8a0) must return 0,
+  // or it reports "Couldnt release DirectSound object !"; the buffers hold none on it
+  let created = false;
   const create = (guid, pOut) => {
-    ds.root.refs++;
+    ds.root.refs = created ? ds.root.refs + 1 : 1;
+    created = true;
     u32[pOut >> 2] = ds.root.addr;
     return S_OK;
   };

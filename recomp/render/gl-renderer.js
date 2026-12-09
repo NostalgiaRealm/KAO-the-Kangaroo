@@ -151,6 +151,23 @@ export class GLRenderer {
     this.gl = gl;
     this.canvas = canvas;
     this.scale = scale;
+    // A lost context (PD175, the 1.x port's PD091): drawing stops until the browser gives it back, then every GL object
+    // is made again and each texture uploaded again from its last upload (kept), and the game's frames go on.
+    this.kept = new Map();       // texture id -> its last upload's arguments
+    this.lastRamp = null;
+    this.lost = false;
+    this.onContext = null;       // (lost: boolean) for the page
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; if (this.onContext) this.onContext(true); });
+    canvas.addEventListener('webglcontextrestored', () => this.restore());
+    this.initGL();
+    this.stats = { frames: 0, draws: 0 };
+    this.debug = {};   // checks: { nodepth, nocull, noalphatest, nofog, noblend }
+  }
+
+  /** Every GL object the renderer keeps (programs, buffers, vertex arrays), made for the current context. */
+  initGL() {
+    const gl = this.gl;
+    this.fbo = null;
     this.p3 = compile(gl, VS3D, FS3D);
     this.p2 = compile(gl, VS2D, FS2D);
     this.pg = compile(gl, VSG, FSG);
@@ -183,8 +200,14 @@ export class GLRenderer {
     this.tss = new Map();
     this.bound = 0;
     this.vp = null;
-    this.stats = { frames: 0, draws: 0 };
-    this.debug = {};   // checks: { nodepth, nocull, noalphatest, nofog, noblend }
+  }
+
+  restore() {
+    this.lost = false;
+    this.initGL();
+    for (const [id, a] of this.kept) this.upload(id, ...a);
+    if (this.lastRamp) this.setGamma(this.lastRamp);
+    if (this.onContext) this.onContext(false);
   }
 
   /** A new scale (Options): the framebuffer is made anew at the next frame. */
@@ -253,6 +276,8 @@ export class GLRenderer {
 
   upload(id, w, h, rgba, keyed, levels) {
     const gl = this.gl;
+    this.kept.set(id, [w, h, rgba, keyed, levels]);
+    if (this.lost) return;
     let t = this.textures.get(id);
     if (!t || t.w !== w || t.h !== h || t.levels !== levels.length) {
       if (t) gl.deleteTexture(t.tex);
@@ -330,6 +355,10 @@ export class GLRenderer {
   /** One frame: ops in order into the framebuffer, then the framebuffer onto the canvas. */
   frame(ops, width, height) {
     const gl = this.gl;
+    if (this.lost) {
+      for (const o of ops) if (o[0] === 'upload') this.kept.set(o[1], [o[2], o[3], o[4], o[5], o[6]]); else if (o[0] === 'free') this.kept.delete(o[1]);
+      return;
+    }
     if (this.capture) { this.captured = ops; this.capture = false; }
     this.target(width, height);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
@@ -358,7 +387,7 @@ export class GLRenderer {
         case 'tss': { if (!this.tss.has(o[1])) this.tss.set(o[1], new Map()); this.tss.get(o[1]).set(o[2], o[3]); break; }
         case 'tex': if (o[1] === 0) this.bound = o[2]; break;
         case 'upload': this.upload(o[1], o[2], o[3], o[4], o[5], o[6]); break;
-        case 'free': { const t = this.textures.get(o[1]); if (t) { gl.deleteTexture(t.tex); this.textures.delete(o[1]); } break; }
+        case 'free': { this.kept.delete(o[1]); const t = this.textures.get(o[1]); if (t) { gl.deleteTexture(t.tex); this.textures.delete(o[1]); } break; }
         case 'vp': this.vp = o; break;
         case 'xf': break;
         case 'clear': {
@@ -429,6 +458,8 @@ export class GLRenderer {
 
   /** The game's gamma ramp: 768 16-bit entries, red, green, blue. */
   setGamma(ramp) {
+    this.lastRamp = ramp;
+    if (this.lost) return;
     const gl = this.gl, lut = new Uint8Array(256 * 4);
     let identity = true;
     for (let k = 0; k < 256; k++) {
@@ -455,7 +486,7 @@ export class GLRenderer {
   /** The framebuffer onto the canvas at 4:3, black bars around it. */
   show() {
     const gl = this.gl, c = this.canvas;
-    if (!this.fbo) return;
+    if (!this.fbo || this.lost) return;
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fbo);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
     gl.disable(gl.SCISSOR_TEST);

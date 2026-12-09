@@ -134,6 +134,7 @@ async function play(language) {
   sink.resume();
   resize();
   renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || scaleFor(settings, canvas) });
+  renderer.onContext = (lost) => say(lost ? 'The graphics were reset by the browser; waiting for them to come back…' : '');
   options.showGear(false);
   started = true;
   // build.json (a production build, tools/recomp/package.mjs) names the folder of this build's game module; the dev
@@ -166,7 +167,8 @@ async function play(language) {
       case 'delete': store.remove(d.path).catch(() => {}); break;
       case 'log': console.log('[kao]', d.s); break;
       case 'messagebox': console.warn('MessageBox', d.caption, d.text); say(`${d.caption}: ${d.text}`); break;
-      case 'exit': say('The game has ended (exit code ' + d.code + ').'); break;
+      // PD176: the original's Exit ends the program; a page cannot close its tab, so it says so and offers a new start
+      case 'exit': document.getElementById('ended').hidden = false; canvas.style.visibility = 'hidden'; sink.suspend(); break;
       case 'crash': console.error(d.message, d.stack); say('The game stopped: ' + d.message); break;
       default: break;
     }
@@ -174,6 +176,7 @@ async function play(language) {
   worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
     options: { controls: settings.controls } });
 }
+document.getElementById('again').addEventListener('click', () => location.reload());
 const lang = document.getElementById('language');
 document.getElementById('play').addEventListener('click', () => {
   // fullscreen from the click that starts the game (the 1.x port's PD159); a page without it plays in the window
