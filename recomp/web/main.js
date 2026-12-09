@@ -6,6 +6,7 @@ import { CTRL, IN, SRC, setKeyBits } from './shared.js';
 import { startGamepad } from './gamepad.js';
 import { startTouch } from './touch.js';
 import { KEYS } from './keys.js';
+import { startSkip } from './skip.js';
 
 const canvas = document.getElementById('screen');
 const status = document.getElementById('status');
@@ -37,7 +38,9 @@ window.addEventListener('keydown', (e) => { if (!e.repeat) setKey(e, true); });
 window.addEventListener('keyup', (e) => setKey(e, false));
 window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH)); });
 const pollGamepad = startGamepad(input);
-startTouch(document.getElementById('touch'));
+const touchRoot = document.getElementById('touch');
+startTouch(touchRoot);
+const updateSkip = startSkip({ ctrl, input, canvas, sink, touchMode: () => touchRoot.classList.contains('on') });
 document.addEventListener('visibilitychange', () => {
   Atomics.store(ctrl, CTRL.PAUSED, document.hidden ? 1 : 0);
   Atomics.notify(ctrl, CTRL.FRAMES);
@@ -125,6 +128,7 @@ async function play(language) {
       case 'frame':
         try { renderer.frame(d.ops, d.width, d.height); } catch (err) { Atomics.store(ctrl, CTRL.DEAD, 1); say('Renderer: ' + err.message); throw err; }
         pollGamepad();
+        updateSkip();
         Atomics.add(ctrl, CTRL.FRAMES, 1);
         Atomics.notify(ctrl, CTRL.FRAMES);
         frames++;

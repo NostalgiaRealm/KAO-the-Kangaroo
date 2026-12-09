@@ -3,14 +3,15 @@
 
 // Control words (Int32Array). FRAMES: frames the page has drawn (the worker keeps at most two ahead); SENT: frames the
 // worker has posted; PAUSED: the page is hidden (the game thread sleeps at its next present); DEAD: the page failed.
-export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SIZE: 8 };
+// SKIP: the page asks for the startup logos to be skipped; PHASE: what runs (recomp/host/skip.js PHASE), from the worker.
+export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SKIP: 4, PHASE: 5, SIZE: 8 };
 
 // Input (Int32Array): 0..255 one word per Windows virtual-key code (GetAsyncKeyState), 256..511 one per DirectInput
 // scancode (DIK_*, the keyboard kao.exe reads); non-zero while down, one bit per source (SRC) so that one source's
 // release does not lift a key another still holds. SEQ counts changes. JOY: the DirectInput joystick (a browser
 // gamepad): JOY_X/JOY_Y the stick, -10000..10000; JOY_BUTTONS 32 words, 1 while down.
 export const IN = { VK: 0, DIK: 256, SEQ: 512, JOY_X: 516, JOY_Y: 517, JOY_BUTTONS: 520, SIZE: 552 };
-export const SRC = { KEYBOARD: 1, PAD: 2, TOUCH: 4 };
+export const SRC = { KEYBOARD: 1, PAD: 2, TOUCH: 4, SKIP: 8 };
 
 /** A key ([VK, DIK] from keys.js) down or up for one source. */
 export function setKeyBits(input, k, source, down) {

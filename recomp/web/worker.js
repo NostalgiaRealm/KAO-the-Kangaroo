@@ -135,9 +135,11 @@ async function start(d) {
         if (Atomics.load(ctrl, CTRL.DEAD)) throw new Error('the page stopped drawing');
         Atomics.wait(ctrl, CTRL.FRAMES, Atomics.load(ctrl, CTRL.FRAMES), 50);
       }
+      Atomics.store(ctrl, CTRL.PHASE, host.skip ? host.skip.phase() : 0);
       const now = performance.now();
       next = next && now - next < 100 ? next + 1000 / 60 : now + 1000 / 60;
-      sleep(next - performance.now());
+      // a skip of the logos (recomp/host/skip.js) is not paced: the original plays them out as fast as it can
+      if (!(host.skip && host.skip.fast())) sleep(next - performance.now());
       if (host.runThreads) host.runThreads();
       flushAudio();
     },
@@ -145,12 +147,19 @@ async function start(d) {
   const game = new Game(meta, host);
   // the game's clock is real time since the start (milliseconds and the counters read it)
   const clock = game.clock;
+  // While the logos are skipped (recomp/host/skip.js) the clock runs FAST times faster; it never goes back.
+  const FAST = 100;
+  let ahead = 0, lastReal = 0;
   clock.query = function query() {
-    this.us = Math.max(this.us, Math.round((performance.now() - t0) * 1000));
+    const real = performance.now() - t0;
+    if (host.skip && host.skip.fast()) ahead += (real - lastReal) * (FAST - 1);
+    lastReal = real;
+    this.us = Math.max(this.us, Math.round((real + ahead) * 1000));
     return this.us;
   };
   clock.realNow = () => performance.now();
   await game.instantiate(wasm, codeMap);
+  host.skip.requested = () => Atomics.load(ctrl, CTRL.SKIP) !== 0;
   if (game.unbound.length) post({ t: 'log', s: 'unbound imports: ' + game.unbound.join(' ') });
   game.m.onUnimplemented = (name) => { throw new Error('Host function not implemented: ' + name); };
   const code = game.run();

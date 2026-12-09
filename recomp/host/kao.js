@@ -12,6 +12,7 @@ import { installAvi } from './avi.js';
 import { installGdi } from './gdi.js';
 import { installDx6 } from './dx6.js';
 import { FrameRecorder } from './recorder.js';
+import { installSkip } from './skip.js';
 
 export { GameExit };
 
@@ -43,6 +44,7 @@ export class Game {
     installWinmm(m, host);
     installAvi(m, host);
     installGdi(m, host);
+    installSkip(m, host);
     if (host.installHooks) host.installHooks(m, this);
     this.unbound = Object.values(this.meta.thunks).filter((n) => !m.bound.has(n));
     return this;

@@ -13,11 +13,15 @@ export function createAudioSink() {
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx = null, master = null, analyser = null, musicTap = null, effectsTap = null;
   const bufs = new Map();      // id -> { pcm: { bytes, fmt, buffer } (shared by duplicates), fmt, gain, panL, panR, src, volume, pan, hz }
+  // the page's own level over the game's (Options: master volume) and the mute of a skip (skip.js)
+  let level0 = 1, muted = false;
+  const applyMaster = () => { if (master) master.gain.value = muted ? 0 : level0; };
   const dbGain = (hundredths) => (hundredths <= -10000 ? 0 : Math.pow(10, hundredths / 2000));
   const ensure = () => {
     if (!ctx) {
       ctx = new AC();
       master = ctx.createGain();
+      applyMaster();
       analyser = ctx.createAnalyser();
       analyser.fftSize = 2048;
       master.connect(analyser);
@@ -173,6 +177,8 @@ export function createAudioSink() {
     reset,
     resume: () => { ensure(); if (ctx.state === 'suspended') ctx.resume().catch(() => {}); },
     suspend: () => { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); },
+    mute: (on) => { muted = !!on; applyMaster(); },
+    setVolume: (v) => { level0 = Math.max(0, Math.min(1, v)); applyMaster(); },
     /**
      * For checks: what sounds now, and the loudness (RMS of the last 2048 samples) of the output (rms), of the music
      * alone (musicRms) and of the effects alone, the engine among them (effectsRms).

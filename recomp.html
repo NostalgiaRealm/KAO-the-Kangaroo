@@ -27,12 +27,22 @@
   .tc-punch { right: 96px; bottom: 6px; }
   .tc-tail { right: 6px; bottom: 96px; }
   .tc-glove { right: 96px; bottom: 96px; }
+  /* Skip (recomp/web/skip.js), as the 1.x port's (src/style.css #movie-skip, PD160) */
+  #skip { position: fixed; z-index: 6; right: max(24px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); pointer-events: none; }
+  #skip[hidden] { display: none; }
+  #skip-button { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; background: none; color: #fff; font: 18px system-ui, sans-serif; text-shadow: 0 1px 5px #000; pointer-events: auto; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .skip-circle { position: relative; width: 44px; height: 44px; display: grid; place-items: center; }
+  .skip-circle svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke-width: 3; }
+  .skip-track { stroke: #ffffff40; }
+  #skip-progress { stroke: #fff; stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; }
+  .skip-circle b { font-size: 16px; }
 </style>
 </head>
 <body>
 <canvas id="screen"></canvas>
 <div id="start"><button id="play">Play</button><select id="language"><option value="ENG">English</option><option value="GER">Deutsch</option><option value="POL">Polski</option></select></div>
 <div id="status"></div>
+<div id="skip" hidden><button id="skip-button" type="button" aria-label="Skip: hold E or this button for 2 seconds" aria-keyshortcuts="E"><span>Skip</span><span class="skip-circle" role="progressbar" aria-label="Hold to skip progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="skip-track" cx="22" cy="22" r="19"/><circle id="skip-progress" cx="22" cy="22" r="19" pathLength="100"/></svg><b>E</b></span></button></div>
 <div id="touch"><div class="tc-row"></div><div class="tc-stick"><div class="tc-knob"></div></div><div class="tc-pad"></div></div>
 <script type="module" src="./recomp/web/main.js"></script>
 </body>

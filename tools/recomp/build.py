@@ -334,6 +334,11 @@ SHA256 = {'kao.exe': KAO_SHA256, 'rdx6f.dll': RDX6F_SHA256}
 # Functions of the game that the host takes over (bound in source/host/); pop is the number of stack bytes the
 # function removes. Kinds as in RedCat Superkarts Recomp (docs/recompiler.md, Hooks): replace (keep_body) or wrap.
 GAME_HOOKS = {
+    # The loop runner: cdecl(callback, arg), plain ret; calls callback(arg) once per pass of the message loop until it
+    # returns non-zero. The startup (0x44c1e0) runs the Titus splash, the X-Ray and Tate films and the in-engine intro
+    # through it. The host only looks at which callback runs (recomp/host/skip.js: the hold-to-skip of the startup
+    # logos); with no skip asked for it calls the body and nothing else.
+    0x004A78F0: {'hook': 'runloop', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.
