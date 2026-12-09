@@ -258,3 +258,13 @@ the live address:
 - in Chromium (built-in pane): the Skip button names the controller (A or Start); Play started the game into the intro.
   No controller and no sound check on the live site.
 
+
+### Upload of 2026-12-09 (PD186, PD187)
+
+Build `93ea289db9d6` (`build.json`, clean tree, still version 2.1.1: no release), same game module `game/129a7fb3528a/`
+(only the page changed). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the page has the Options
+  "Picture shape" select;
+- isolation headers on `/kao/`; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+- in Chromium (built-in pane, no stored settings): at 1680×720 the game started in 1120×480; at 375×812 (mobile
+  emulation) in 640×480 with touch controls on; both running the intro film. No sound check, no real phone.
