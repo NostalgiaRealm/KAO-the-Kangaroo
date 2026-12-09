@@ -4666,4 +4666,6 @@ device, no production build yet. Where the implementation differs from the propo
   neighbour table `0x4dfe44` used by `0x4aea00`; a click on an unlocked level presses the shortest key path, then
   Enter. Browser: hover selected Options and Exit; a click on New game opened the difficulty page, Normal started
   level 1, Back to map in the pause menu opened the map, a click on a locked level did nothing, a click on level 1
-  started it. A path over several levels was not exercised (only level 1 unlocked).
+  started it. With the 1.x-earned level-10 save (`evidence/browser/earned-level10-crp-slot0.sav`, as `current.sav` in the
+  test profile) a click on level 4 from level 8 moved the selection over the map's links (frames show 10, 12, 5) and
+  started level 4 (its tree-tunnel start, `docs/level04-playthrough.md`).
