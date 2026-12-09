@@ -236,3 +236,14 @@ Upload a new build with:
 ```bash
 rsync -rlc --delete --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
 ```
+
+### Upload of 2026-12-09 (PD167–PD178)
+
+Build `a0fe9155bf81` (`build.json`, clean tree, module `game/8aad4ccaeccb/`), still version 2.0.0 (no release).
+Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` served gzip as `application/wasm`; a `kao.pak` range 206; `kao.exe` 404;
+  `/kao/classic/` 200;
+- in Chromium (built-in pane, fresh profile for the site): a hold of E skipped the logos and then the intro
+  (`kao-recomp:logos-seen` stored), the main menu showed with the ⚙ button, and a mouse click on New Game opened the
+  difficulty page.
