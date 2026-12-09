@@ -347,6 +347,17 @@ GAME_HOOKS = {
     0x00495230: {'hook': 'projection', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     0x004594F0: {'hook': 'menudraw', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     0x00457BF0: {'hook': 'menutext', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    # PD178, recomp/host/defects.js: corrections of original defects the 1.x port made
+    0x004A2190: {'hook': 'skyquad', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x00494F00: {'hook': 'project', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x0046D8F0: {'hook': 'proxydraw', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x004794D0: {'hook': 'pgroup', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x0048E7D0: {'hook': 'starsinit', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x0048A170: {'hook': 'snowboard', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x00485540: {'hook': 'anvilupdate', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x0047E730: {'hook': 'ringupdate', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x00499EB0: {'hook': 'lightfree', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x00465CB0: {'hook': 'glovepath', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.

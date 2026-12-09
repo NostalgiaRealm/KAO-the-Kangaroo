@@ -4669,3 +4669,33 @@ device, no production build yet. Where the implementation differs from the propo
   started it. With the 1.x-earned level-10 save (`evidence/browser/earned-level10-crp-slot0.sav`, as `current.sav` in the
   test profile) a click on level 4 from level 8 moved the selection over the map's links (frames show 10, 12, 5) and
   started level 4 (its tree-tunnel start, `docs/level04-playthrough.md`).
+
+### PD178 outcome (2026-12-09)
+
+Each 1.x correction was checked against the original code (attempt-0005 C and assembly); all of them can show in the
+recompiled game, class11 only with a degenerate descriptor (none known in the shipped data). Implemented as wraps of
+the functions concerned (`recomp/host/defects.js`, `GAME_HOOKS` in `tools/recomp/build.py`) and one renderer rule.
+Each changes only the defective value. The original code, addresses and offsets are in the module's comments.
+
+| Defect (1.x) | Shows here | Correction |
+| --- | --- | --- |
+| Sky sprite corner 3 UV (`0x4a2190`) | every sun, moon, nebula | after the body, corner 3 = (0, 255) |
+| Character reflection RGB (`0x43c040` → `0x494f00` at `0x43c275`) | reflections on reflective floors (black from fresh pages, heap bytes after reuse) | the mirror's vertices take the lit RGB of the projected buffer |
+| Proxy reflection buffer (`0x4aa480` → `0x46d8f0` at `0x4aa669`, `0x4aa6c7`) | missing reflection of deformed or exploding vehicle proxies | `0x46d8f0` gets the mirror at +0x3c for those calls; its cull state 2 ↔ 3 through a thunk in `*0x5ccda8` during the call |
+| Light slots (`0x499eb0`, PD006) | freed slots keep lighting | a freed slot is off with radius 0 |
+| Keyed fade (PD009) | keyed textures (rdx6 mode 1, ARGB1555) fading with SRCALPHA show nothing | renderer: key test on the texture alone, blend on diffuse alpha, only for that state combination |
+| Class4 lifetime (`0x4764e0`, `0x477a10`, `0x47b500` → `0x4794d0`) | always: removed on the first update | lifetime 100 after `0x4794d0` |
+| Class28 anvil (`0x41de70` descriptor +0x38..+0x40) | stack bytes as the first pose | fields 0; billboards with a non-finite pose not drawn until the original update rebuilds it |
+| Class45 stars (`0x48e7d0`) | heap bytes as age and index | both 0 for the init during `0x4794d0` |
+| Class35 snowboard (`0x48a170`) | a stack leftover for marks, sound and ribbon after detachment | with no vehicle only the first step (`0x474910`) until removal |
+| Class11 ring (`0x47e730`) | degenerate descriptor only | a mesh with a non-finite scale not drawn |
+| Glove path (`0x465cb0`) | at a = 0, b = 0, b/a below ~1e-8: 5 ticks (the recomp's 53-bit x87 is exact elsewhere) | those cases only: the finite limit or the asinh form, original quantization and minimum |
+
+Checks (module rebuilt, all eleven wraps bound per the build log):
+- Headless, level 1, 7,000 and 14,000 frames with forward, jumps, turns and punches: no failure; of the counters
+  (`host.defectStats`) only the sky correction fired (once). The other corrections need events these runs did not
+  reach (enemy effects, lights being freed, reflective floors, the glove, the snowboard); they are not exercised yet.
+- Browser: the main menu and level 1 (from the map, by click) render as before.
+- Not checked: any image of a corrected effect; the keyed-fade rule on the butterflies (`motyl1/2`); the cull thunk
+  re-entering `m.call` (exercised only when a deformed proxy is reflected). The glove arithmetic was checked by the
+  research against 300,000 Python double-precision cases, not in the game.

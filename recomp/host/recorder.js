@@ -6,7 +6,8 @@
 //   ['rs', state, value]                     render state (D3DRENDERSTATETYPE)
 //   ['tss', stage, type, value]              texture stage state
 //   ['tex', stage, id]                       current texture (0: none)
-//   ['upload', id, width, height, rgba, keyed, levels]   texture pixels; levels: [[w, h, rgba], ...] mip levels after the first
+//   ['upload', id, width, height, rgba, keyed, levels, inv1]   texture pixels; levels: [[w, h, rgba], ...] mip levels after the first;
+//                                                        inv1: ARGB1555, rdx6's keyed format (alpha 1 = the key; gl-renderer PD178)
 //   ['free', id]
 //   ['vp', x, y, w, h, minZ, maxZ]           viewport
 //   ['xf', type, Float32Array(16)]           transform (untransformed vertices only)
@@ -68,7 +69,8 @@ export class FrameRecorder {
     if (this.sent.get(s.id) === s.generation) return;
     const levels = [];
     for (let l = s.attached.find((a) => a.mipOf); l; l = l.attached.find((a) => a.mipOf)) levels.push([l.width, l.height, toRGBA(l)]);
-    this.ops.push(['upload', s.id, s.width, s.height, toRGBA(s), !!(s.colorKey && s.texture), levels]);
+    const inv1 = s.format.bits === 16 && (s.format.a >>> 0) === 0x8000;
+    this.ops.push(['upload', s.id, s.width, s.height, toRGBA(s), !!(s.colorKey && s.texture), levels, inv1]);
     this.sent.set(s.id, s.generation);
     this.stats.uploads++;
   }

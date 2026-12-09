@@ -16,6 +16,7 @@ import { installSkip } from './skip.js';
 import { installEffectRate } from './effect-rate.js';
 import { installWidescreen } from './widescreen.js';
 import { installMenuPointer } from './menu-pointer.js';
+import { installDefectFixes } from './defects.js';
 
 export { GameExit };
 
@@ -52,6 +53,7 @@ export class Game {
     installEffectRate(m, host);
     installWidescreen(m, host);
     installMenuPointer(m, host);
+    installDefectFixes(m, host);
     if (host.installHooks) host.installHooks(m, this);
     this.unbound = Object.values(this.meta.thunks).filter((n) => !m.bound.has(n));
     return this;

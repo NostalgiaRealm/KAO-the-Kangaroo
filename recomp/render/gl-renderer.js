@@ -25,7 +25,7 @@ const FS3D = `#version 300 es
 precision highp float;
 in vec4 vDiff; in vec4 vSpec; in vec2 vUV;
 uniform sampler2D uTex;
-uniform bool uHasTex, uFog, uSpecular;
+uniform bool uHasTex, uFog, uSpecular, uKeyFade;
 uniform ivec3 uColor, uAlpha;   // op, arg1, arg2 (D3DTOP_*, D3DTA_*)
 uniform vec3 uFogColor;
 uniform int uAlphaFunc; uniform float uAlphaRef;
@@ -68,7 +68,10 @@ void main() {
   vec4 tex = uHasTex ? texture(uTex, vUV) : vec4(1.0);
   vec3 c = clamp(op(uColor.x, arg(uColor.y, tex), arg(uColor.z, tex), tex).rgb, 0.0, 1.0);
   float a = clamp(op(uAlpha.x, arg(uAlpha.y, tex), arg(uAlpha.z, tex), tex).a, 0.0, 1.0);
-  if (uAlphaFunc != 0 && !test(floor(a * 255.0 + 0.5) / 255.0)) discard;
+  // PD178 (1.x PD009): a keyed texture faded by its diffuse alpha: the key test on the texture alone, the blend on
+  // the diffuse alpha (the original's (1 - key) x diffuse is 0 inside the texture, so the fade showed nothing)
+  if (uKeyFade) { if (uAlphaFunc != 0 && !test(floor(clamp(tex.a, 0.0, 1.0) * 255.0 + 0.5) / 255.0)) discard; a = clamp(vDiff.a, 0.0, 1.0); }
+  else if (uAlphaFunc != 0 && !test(floor(a * 255.0 + 0.5) / 255.0)) discard;
   if (uSpecular) c = clamp(c + vSpec.rgb, 0.0, 1.0);
   if (uFog) c = mix(uFogColor, c, vSpec.a);
   outColor = vec4(c, a);
@@ -274,9 +277,9 @@ export class GLRenderer {
     return s;
   }
 
-  upload(id, w, h, rgba, keyed, levels) {
+  upload(id, w, h, rgba, keyed, levels, inv1 = false) {
     const gl = this.gl;
-    this.kept.set(id, [w, h, rgba, keyed, levels]);
+    this.kept.set(id, [w, h, rgba, keyed, levels, inv1]);
     if (this.lost) return;
     let t = this.textures.get(id);
     if (!t || t.w !== w || t.h !== h || t.levels !== levels.length) {
@@ -287,6 +290,7 @@ export class GLRenderer {
       this.textures.set(id, t);
     } else gl.bindTexture(gl.TEXTURE_2D, t.tex);
     t.keyed = keyed;
+    t.inv1 = inv1;
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
     levels.forEach(([lw, lh, px], k) => gl.texSubImage2D(gl.TEXTURE_2D, k + 1, 0, 0, lw, lh, gl.RGBA, gl.UNSIGNED_BYTE, px));
@@ -324,6 +328,12 @@ export class GLRenderer {
     gl.uniform3i(u.uColor, st.get(1) ?? 4, st.get(2) ?? 2, st.get(3) ?? 1);
     gl.uniform3i(u.uAlpha, st.get(4) ?? 2, st.get(5) ?? 2, st.get(6) ?? 1);
     gl.uniform1i(u.uHasTex, t ? 1 : 0);
+    // PD178: rdx6's keyed format (mode 1, alpha 1 = key) with its key test (LESSEQUAL), SRCALPHA blending and stage 0
+    // alpha MODULATE of texture and diffuse (or current): the distance fade of a keyed texture
+    const aa1 = st.get(5) ?? 2, aa2 = st.get(6) ?? 1;
+    const keyFade = !!(t && t.inv1 && rs[15] && rs[25] === 4 && rs[27] && rs[19] === 5 && rs[20] === 6 && (st.get(4) ?? 2) === 4
+      && ((aa1 === 2 && (aa2 === 0 || aa2 === 1)) || (aa2 === 2 && (aa1 === 0 || aa1 === 1))));
+    gl.uniform1i(u.uKeyFade, keyFade ? 1 : 0);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, t ? t.tex : null);
     gl.bindSampler(0, t ? this.sampler(0) : null);
@@ -356,7 +366,7 @@ export class GLRenderer {
   frame(ops, width, height) {
     const gl = this.gl;
     if (this.lost) {
-      for (const o of ops) if (o[0] === 'upload') this.kept.set(o[1], [o[2], o[3], o[4], o[5], o[6]]); else if (o[0] === 'free') this.kept.delete(o[1]);
+      for (const o of ops) if (o[0] === 'upload') this.kept.set(o[1], [o[2], o[3], o[4], o[5], o[6], o[7]]); else if (o[0] === 'free') this.kept.delete(o[1]);
       return;
     }
     if (this.capture) { this.captured = ops; this.capture = false; }
@@ -386,7 +396,7 @@ export class GLRenderer {
         case 'rs': this.rs[o[1]] = o[2]; break;
         case 'tss': { if (!this.tss.has(o[1])) this.tss.set(o[1], new Map()); this.tss.get(o[1]).set(o[2], o[3]); break; }
         case 'tex': if (o[1] === 0) this.bound = o[2]; break;
-        case 'upload': this.upload(o[1], o[2], o[3], o[4], o[5], o[6]); break;
+        case 'upload': this.upload(o[1], o[2], o[3], o[4], o[5], o[6], o[7]); break;
         case 'free': { this.kept.delete(o[1]); const t = this.textures.get(o[1]); if (t) { gl.deleteTexture(t.tex); this.textures.delete(o[1]); } break; }
         case 'vp': this.vp = o; break;
         case 'xf': break;
