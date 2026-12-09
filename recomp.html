@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAO the Kangaroo (recompiled)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ccc; font: 14px system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
+  #start button { font-size: 18px; padding: 10px 24px; }
+  #status { position: fixed; left: 8px; bottom: 6px; opacity: .7; white-space: pre; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<div id="start"><button id="play">Play</button><select id="language"><option value="ENG">English</option><option value="GER">Deutsch</option><option value="POL">Polski</option></select></div>
+<div id="status"></div>
+<script type="module" src="./recomp/web/main.js"></script>
+</body>
+</html>

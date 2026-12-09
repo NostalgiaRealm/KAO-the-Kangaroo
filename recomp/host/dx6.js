@@ -253,13 +253,14 @@ export function installDx6(m, host) {
   const blt = (self, pDst, srcAddr, pSrc, flags, pFx) => {
     const dst = self.s;
     const dr = readRect(pDst, dst);
+    if (host.traceBlt) host.log(`Blt flags ${(flags >>> 0).toString(16)} dst ${dst.id} z=${dst.zbuffer} src ${srcAddr ? surfaceOf(srcAddr)?.id : 0} rect ${JSON.stringify(dr)}`);
     if (flags & 0x400) {           // DDBLT_COLORFILL
       const color = u32[(pFx + 0x50) >> 2];
       fillRect(dst, dr, color);
       if (isScreen(dst) && frame()) frame().screenFill(dst, clipRect(dr, dst), color);
       return S_OK;
     }
-    if (flags & 0x800) {           // DDBLT_DEPTHFILL
+    if (flags & 0x2000000) {       // DDBLT_DEPTHFILL (rdx6f clears its Z buffer so every frame, fill depth 0)
       if (frame()) frame().clear(dst.zbuffer ? 2 : 0, 0, (u32[(pFx + 0x50) >> 2] & 0xFFFF) / 0xFFFF, null);
       return S_OK;
     }

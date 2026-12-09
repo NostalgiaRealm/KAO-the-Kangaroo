@@ -1,0 +1,76 @@
+// The page of the recompiled game: the canvas (recomp/render/gl-renderer.js draws every frame the game worker sends),
+// the keyboard into shared memory, the sound (audio.js). Needs a cross-origin isolated page (SharedArrayBuffer).
+import { GLRenderer } from '../render/gl-renderer.js';
+import { createAudioSink } from './audio.js';
+import { CTRL, IN } from './shared.js';
+import { KEYS } from './keys.js';
+
+const canvas = document.getElementById('screen');
+const status = document.getElementById('status');
+const say = (s) => { status.textContent = s; };
+const params = new URLSearchParams(location.search);
+
+if (!self.crossOriginIsolated) say('This page needs cross-origin isolation (COOP/COEP headers) for SharedArrayBuffer.');
+
+const ctrl = new Int32Array(new SharedArrayBuffer(CTRL.SIZE * 4));
+const input = new Int32Array(new SharedArrayBuffer(IN.SIZE * 4));
+let renderer = null;
+const sink = createAudioSink();
+
+function resize() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(canvas.clientWidth * dpr);
+  canvas.height = Math.round(canvas.clientHeight * dpr);
+  if (renderer) renderer.show();
+}
+window.addEventListener('resize', resize);
+
+const setKey = (e, down) => {
+  const k = KEYS[e.code];
+  if (!k) return;
+  e.preventDefault();
+  Atomics.store(input, IN.VK + k[0], down ? 1 : 0);
+  if (k[1] !== undefined) Atomics.store(input, IN.DIK + k[1], down ? 1 : 0);
+  Atomics.add(input, IN.SEQ, 1);
+};
+window.addEventListener('keydown', (e) => { if (!e.repeat) setKey(e, true); });
+window.addEventListener('keyup', (e) => setKey(e, false));
+window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.store(input, k, 0); });
+document.addEventListener('visibilitychange', () => {
+  Atomics.store(ctrl, CTRL.PAUSED, document.hidden ? 1 : 0);
+  Atomics.notify(ctrl, CTRL.FRAMES);
+  if (document.hidden) sink.suspend(); else sink.resume();
+});
+
+async function play(language) {
+  document.getElementById('start').remove();
+  sink.resume();
+  resize();
+  renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || 2 });
+  const files = await fetch('./kao-data/files.json').then((r) => r.json());
+  window.__kao = { renderer, sink, ctrl, input };
+  const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  let frames = 0, last = performance.now();
+  worker.onmessage = (e) => {
+    const d = e.data;
+    switch (d.t) {
+      case 'frame':
+        try { renderer.frame(d.ops, d.width, d.height); } catch (err) { Atomics.store(ctrl, CTRL.DEAD, 1); say('Renderer: ' + err.message); throw err; }
+        Atomics.add(ctrl, CTRL.FRAMES, 1);
+        Atomics.notify(ctrl, CTRL.FRAMES);
+        frames++;
+        if (params.has('stats') && performance.now() - last > 1000) { say(`${frames} fps, ${renderer.stats.draws} draws, ${renderer.textures.size} textures`); frames = 0; renderer.stats.draws = 0; last = performance.now(); }
+        break;
+      case 'audio': sink.handle(d.list); break;
+      case 'log': console.log('[kao]', d.s); break;
+      case 'messagebox': console.warn('MessageBox', d.caption, d.text); say(`${d.caption}: ${d.text}`); break;
+      case 'exit': say('The game has ended (exit code ' + d.code + ').'); break;
+      case 'crash': console.error(d.message, d.stack); say('The game stopped: ' + d.message); break;
+      default: break;
+    }
+  };
+  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: new URL('../../', import.meta.url).href, language, files });
+}
+const lang = document.getElementById('language');
+document.getElementById('play').addEventListener('click', () => { play(lang.value).catch((e) => say(String(e))); });
+if (params.has('autostart')) play(params.get('lang') || 'ENG').catch((e) => say(String(e)));

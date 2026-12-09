@@ -120,7 +120,7 @@ export function installKaoWin32(m, host, meta) {
   });
   /** Runs one step of every thread whose wait is satisfied (from the frame wait, between frames). */
   host.runThreads = () => {
-    if (host.dsound && host.dsound.pollNotify) host.dsound.pollNotify();
+    if (host.dsound && host.dsound.pollNotify) { host.dsound.pumpStreams(); host.dsound.pollNotify(); }
     for (const t of threads) {
       if (t.done || current) continue;
       // the music thread 0x406d70 waits on the event handle stored at 0x4e4888 (0x4065d0)

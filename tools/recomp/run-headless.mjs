@@ -44,7 +44,7 @@ const filesRead = new Set();
 vfs.onRead = (p) => filesRead.add(p);
 const host = {
   vfs, render: null, audio: null,
-  input: { mouseX: 320, mouseY: 240, mouseButtons: 0, keyDown: (vk) => keys.has(vk), takeMouseDelta: () => null, setMouse() {} },
+  input: { mouseX: 320, mouseY: 240, mouseButtons: 0, keyDown: (vk) => keys.has(vk), dikDown: (k) => keys.has(k), takeMouseDelta: () => null, setMouse() {} },
   screen: { width: 640, height: 480, bits: 16 },
   fixedDate: Date.UTC(2000, 9, 9, 12),
   onMessageBox: (c, t) => {
@@ -63,7 +63,7 @@ const host = {
     const every = Number(opt('every', 0));
     if (every && stats.presents % every === 0) { console.log('frame', stats.presents, 'clock', host.clock.ms(), JSON.stringify(host.frame.stats)); for (const k in host.frame.stats) host.frame.stats[k] = 0; }
     host.clock.advance(1 / 60);
-    for (const [f, vk] of keyPlan) { if (f === stats.presents) keys.add(vk); if (f + 3 === stats.presents) keys.delete(vk); }
+    for (const [f, vk] of keyPlan) { if (f === stats.presents) keys.add(vk); if (f + Number(opt('hold', 3)) === stats.presents) keys.delete(vk); }
     if (host.runThreads) host.runThreads();
     if (stats.presents >= frames) throw new Stop();
   },
@@ -80,6 +80,11 @@ m.onUnimplemented = (name) => {
   throw new Error('Host function not implemented: ' + name);
 };
 m.onTrace = (addr, esp, eax, ecx, edx) => console.log('trace', addr.toString(16), 'esp', esp.toString(16), 'args', [1, 2, 3, 4].map((k) => (m.u32[(esp + 4 * k) >> 2] >>> 0).toString(16)).join(' '));
+{
+  const names = m.thunkNames;
+  const before = m.traceApi;
+  m.traceApi = (id) => { if (host.apiCount && names[id]) host.apiCount[names[id]] = (host.apiCount[names[id]] || 0) + 1; if (before) before(id); };
+}
 if (flag('trace-api')) {
   const names = m.thunkNames;
   m.traceApi = (id) => { if (names[id]) process.stdout.write('api ' + names[id] + '\n'); };

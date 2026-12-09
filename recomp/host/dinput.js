@@ -42,6 +42,8 @@ export function installDinput(m, host) {
     [9, 'GetDeviceState', 2, (self, size, p) => {
       u8.fill(0, p, p + size);
       const input = host.input;
+      // the keyboard: 256 bytes by DirectInput scancode (DIK_*), 0x80 while down (kao.exe reads it every pass of its loop)
+      if (self.kind === 'keyboard' && input && input.dikDown) { for (let k = 0; k < Math.min(size, 256); k++) if (input.dikDown(k)) u8[p + k] = 0x80; }
       if (self.kind === 'mouse' && input) {
         const d = input.takeMouseDelta ? input.takeMouseDelta() : null;
         if (d) { i32[p >> 2] = d.dx | 0; i32[(p + 4) >> 2] = d.dy | 0; i32[(p + 8) >> 2] = d.dz | 0; }

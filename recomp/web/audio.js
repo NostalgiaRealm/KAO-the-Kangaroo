@@ -107,6 +107,30 @@ export function createAudioSink() {
       src.onended = () => { if (b.src === src) b.src = null; };
       b.src = src;
     },
+    // a stream (the music ring, dsound.js pumpStreams): its pieces back to back, ~120 ms behind the game
+    stream: (msg) => {
+      ensure();
+      const b = get(msg.id);
+      const { channels, rate, bits } = msg.fmt, bytes = msg.bytes;
+      const frames = Math.floor(bytes.length / (channels * (bits >> 3)));
+      if (!frames) return;
+      if (!b.gain) { b.gain = ctx.createGain(); b.gain.connect(musicTap); }
+      b.gain.gain.value = dbGain(msg.v ?? 0);
+      const buf = ctx.createBuffer(channels, frames, rate);
+      const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      for (let c = 0; c < channels; c++) {
+        const out = buf.getChannelData(c);
+        if (bits === 16) for (let k = 0; k < frames; k++) out[k] = dv.getInt16((k * channels + c) * 2, true) / 32768;
+        else for (let k = 0; k < frames; k++) out[k] = (bytes[k * channels + c] - 128) / 128;
+      }
+      const now = ctx.currentTime;
+      if (!b.next || b.next < now + 0.03 || b.next > now + 0.5) b.next = now + 0.12;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(b.gain);
+      src.start(b.next);
+      b.next += frames / rate;
+    },
     stop: (msg) => stop(get(msg.id)),
     volume: (msg) => { const b = get(msg.id); b.volume = msg.v; if (b.gain) b.gain.gain.value = dbGain(b.volume); },
     pan: (msg) => { const b = get(msg.id); b.pan = msg.v; applyPan(b); },

@@ -81,9 +81,28 @@ export function installDsound(m, host) {
       b.notify = [];
       for (let k = 0; k < n; k++) b.notify.push({ offset: u32[(p + k * 8) >> 2], event: u32[(p + k * 8 + 4) >> 2] });
       b.lastNotifyPos = position(b);
+      // a ring the game refills while it plays (the music): read as the play cursor passes it (ds.pumpStreams)
+      if (!b.stream) { b.stream = true; b.streamPos = position(b); if (sink()) sink().stop(b.id); }
       return S_OK;
     }],
   ]));
+  // The streams' samples the play cursor passed since the last call, from the game's memory as a sound card reads them,
+  // one message per buffer and frame (sink().stream); the page queues them back to back.
+  ds.pumpStreams = () => {
+    for (const b of ds.buffers) {
+      if (!b.stream || !b.ptr || !b.size) continue;
+      const now = position(b);
+      if (!b.playing) { b.streamPos = now; continue; }
+      let from = b.streamPos ?? now;
+      b.streamPos = now;
+      let n = (now - from + b.size) % b.size;
+      if (!n || !sink() || !sink().stream) continue;
+      const out = new Uint8Array(n);
+      let k = 0;
+      while (k < n) { const c = Math.min(n - k, b.size - from); out.set(u8.subarray(b.ptr + from, b.ptr + from + c), k); k += c; from = (from + c) % b.size; }
+      sink().stream(b.id, out, { channels: b.channels, rate: b.frequency || b.baseFrequency, bits: b.bits }, b.volume);
+    }
+  };
   ds.pollNotify = () => {
     for (const b of ds.buffers) {
       if (!b.notify || !b.notify.length) continue;
@@ -166,7 +185,7 @@ export function installDsound(m, host) {
       self.startMs = nowMs();
       ds.plays++;
       if (ds.holding) { self.held = self.startPos; return S_OK; }
-      if (sink()) sink().play(self.id, self.loop, self.startPos);
+      if (sink() && !self.stream) sink().play(self.id, self.loop, self.startPos);
       return S_OK;
     }],
     [13, 'SetCurrentPosition', 1, (self, pos) => {
@@ -205,7 +224,7 @@ export function installDsound(m, host) {
       return S_OK;
     }],
     [19, 'Unlock', 4, (self) => {
-      if (sink() && !self.primary && self.ptr) { sink().data(self.id, u8.slice(self.ptr, self.ptr + self.size), { channels: self.channels, rate: self.baseFrequency, bits: self.bits }); self.told = true; }
+      if (sink() && !self.primary && self.ptr && !self.stream) { sink().data(self.id, u8.slice(self.ptr, self.ptr + self.size), { channels: self.channels, rate: self.baseFrequency, bits: self.bits }); self.told = true; }
       return S_OK;
     }],
     [20, 'Restore', 0, () => S_OK],
