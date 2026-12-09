@@ -4881,3 +4881,67 @@ Checks:
 Not changed (open): the world map's picture is still stretched to the mode (0x4ad790/0x4addf0, see the proposal); the
 3D screen positions of 0x4a1900/0x4a2f80; a boss level, the options' slider and the race/ride timers were not on
 screen in these runs (their anchors are from the code only).
+
+## PD189 — The music stream heard twice in short stretches (port defect, 2026-12-09)
+
+**Recorded before the edit.** The user: "Investigate if there's still sound issues, especially with the menu on all
+browsers you can test" and "Fix all issues you notice".
+
+Found (dev server, Playwright driving Chromium 145 (Playwright's), Google Chrome 158 and Chromium 158 (the host's),
+a real click on Play, the film skipped, 25 s in the main menu, every `AudioBufferSourceNode.start` logged):
+- The music's two rings (dsound.js pumpStreams, one piece per ring per frame) are scheduled by the sink each on its
+  own `b.next`. In the menu their lead over the context's clock settles at 300–470 ms with frame jitter, just below
+  the sink's "more than 0.5 s ahead: start again at +0.12 s" rule; when it passes it, the ring is rescheduled *earlier*,
+  over the ~0.35 s already queued: that stretch of music plays twice at once. Counted as chains of pieces that follow
+  on each other: 8–10 per 27 s in each Chromium (2 would be none), so 3–4 such restarts per ring.
+- A ring is restarted on its own, so after one the left and right halves can be out of step.
+- A ring first played as an ordinary looping buffer (its effect graph to the effects tap) keeps that graph when it
+  becomes a stream, so the music is measured as an effect (`effectsRms` equal to `musicRms` throughout).
+- Context `running` after the click in all three; the menu's Up/Down sounds play; no console error but two 404s.
+
+Proposed (`recomp/web/audio.js`, `recomp/host/dsound.js`, `recomp/web/worker.js`): pumpStreams numbers each pump;
+the sink keeps one clock for all streams, and the pieces of one pump start together. The clock is started again only
+when it ran dry (a gap, as before); when it is more than 1 s ahead a pump's pieces are dropped (a skip) instead of
+being played over queued sound. A stream gets a graph of its own to the music tap. Firefox and WebKit to be checked as
+far as they can be run here.
+
+### PD189 outcome
+
+Implemented as proposed, with one addition found while checking: the lead a restarted clock gets is the lead the
+first pieces after it give, so a stall before a restart (the game's, or a page that receives the worker's messages
+late) left the music up to 0.9 s behind. At a restart (where the sound breaks anyway) the sink now keeps only the
+newest 0.35 s of what that batch brings, cutting from its start (`start(when, offset)`). The restart lead is 0.2 s
+(0.12 s left Firefox at 31 ms from running dry).
+
+Checks: the same route in each browser (a real click on Play, hold E through the film, 25 s in the main menu, then
+Down, Down, Up held 100 ms each); every `AudioBufferSourceNode.start` logged; "chains" are runs of pieces that follow
+on each other exactly (2 = each ring unbroken):
+
+| Browser (driver) | context | chains | breaks | pumps L+R together | lead in the menu | menu sounds |
+|---|---|---|---|---|---|---|
+| Chromium 145 (Playwright's) | running | 4 | 1, 0.19 s, 0.5 s after the menu shows | all 507 | 0.35–0.39 s | yes |
+| Google Chrome 158 (host, Playwright) | running | 4 | 1, 0.24 s, idem | all 502 | 0.42–0.47 s | 3 of 3 |
+| Firefox 161 (host, WebDriver BiDi) | running | 2 | none | all 1,505 | 0.12–0.13 s | 3 of 3 |
+| WebKitGTK 2.51.4 MiniBrowser (Playwright's, WebDriver) | running | 2 | none | all 1,505 | 0.14 s | 3 of 3 |
+| The app's pane (Electron, Chrome 156; window hidden) | running | 2 | none | all 1,200 | 0.70–0.76 s | 3 of 3 |
+
+Before the change the three Chromium builds had 8–10 chains in 27 s with leads to 0.5 s (restarts over queued
+sound), and the music was measured on the effects tap. After it the music is on the music tap and the effects tap is
+silent in the menu. Not established: listening (all of it is schedule and level data); Safari on macOS/iOS (WebKitGTK
+is the same engine, not the same audio backend); Chrome's autoplay rule in a visible window of the user (the
+harness's click is a real input event; the app's pane allows sound without one).
+
+Observed and not changed: in the two headless Chromium runs the game's worker stops for about 0.28 s once, half a
+second after the main menu appears (a 5 ms piece, then nothing, then one piece of 0.3 s: the play cursor's catch-up),
+which empties the queue: one break of about 0.2 s in the menu music's first second. Firefox, WebKit and the pane had
+none there.
+
+## PD190 — The page's icon, and the touch row under the ⚙ (browser adaptation, 2026-12-09)
+
+**Recorded with the edit** (found in the PD187/PD189 checks):
+- Every browser asked for `/favicon.ico`, which is not on the site (404 on the dev server and live). The 1.x port's
+  page used the game's own icon (kao.exe RT_GROUP_ICON, `tools/native/export_icon.py`). `tools/recomp/package.mjs` now
+  writes it as `kao.ico` next to the page, and the page links it.
+- On a narrow touch screen (375 px) the ⚙ (shown in the game's menus) lay over the touch row's last button. While
+  the ⚙ is shown the row now keeps 54 px clear on the right. Check (pane, 375×812 mobile emulation, main menu): no
+  touch button overlaps the ⚙.

@@ -8,6 +8,7 @@
 //   kao-data/files.json        the original files below, with their sizes
 //   kao-data/game/<name>       the installation's data files (kao.pak, the two films, LLload.bmp): no program
 //   kao-data/disc/kao.dat      the one file the game reads from the disc (kao.exe's only disc path is %sDATA\kao.dat)
+//   kao.ico                    the page's icon: kao.exe's own (RT_GROUP_ICON, tools/native/export_icon.py), as the 1.x port
 //
 // Next to every file of the page and the module that gzip makes at least a tenth smaller lies <file>.gz (nginx
 // gzip_static). The original files get none: kao.pak is read by byte ranges.
@@ -53,6 +54,8 @@ const files = { game: {}, disc: {} };
 for (const f of GAME_FILES) { copy(join(INSTALLED, f), join(SITE, 'kao-data/game', f)); files.game[f] = statSync(join(INSTALLED, f)).size; }
 for (const f of DISC_FILES) { copy(join(DISC, f), join(SITE, 'kao-data/disc', f)); files.disc[f] = statSync(join(DISC, f)).size; }
 writeFileSync(join(SITE, 'kao-data/files.json'), JSON.stringify(files));
+const ico = spawnSync('python3', ['-I', join(ROOT, 'tools/native/export_icon.py'), join(INSTALLED, 'kao.exe'), '--output', join(SITE, 'kao.ico')], { stdio: 'inherit' });
+if (ico.status !== 0) throw new Error('export_icon.py failed');
 
 const git = (...a) => spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
