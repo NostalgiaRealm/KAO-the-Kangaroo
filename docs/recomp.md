@@ -247,3 +247,14 @@ Checked on the live address:
 - in Chromium (built-in pane, fresh profile for the site): a hold of E skipped the logos and then the intro
   (`kao-recomp:logos-seen` stored), the main menu showed with the ⚙ button, and a mouse click on New Game opened the
   difficulty page.
+
+### Upload of 2026-12-09 (2.1.1, PD179–PD185)
+
+Release build `856597657e28` (tag `v2.1.1`, `build.json` 2.1.1, clean tree, module `game/129a7fb3528a/`). Checked on
+the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the served `kao.wasm` has the
+  SHA-256 in `BUILD-INFO-2.1.1.json`;
+- isolation headers on `/kao/` and the module; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+- in Chromium (built-in pane): the Skip button names the controller (A or Start); Play started the game into the intro.
+  No controller and no sound check on the live site.
+
