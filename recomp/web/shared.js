@@ -3,8 +3,10 @@
 
 // Control words (Int32Array). FRAMES: frames the page has drawn (the worker keeps at most two ahead); SENT: frames the
 // worker has posted; PAUSED: the page is hidden (the game thread sleeps at its next present); DEAD: the page failed.
-// SKIP: the page asks for the startup logos to be skipped; PHASE: what runs (recomp/host/skip.js PHASE), from the worker.
-export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SKIP: 4, PHASE: 5, SIZE: 8 };
+// SKIP: the page asks for the startup logos to be skipped; PHASE: what runs (recomp/host/skip.js PHASE), from the worker;
+// MENU: the game's menu flag 0x557d40, from the worker; DEADZONE: the stick's dead zone from Options, 1/10000 (0: the game's).
+// PLAY: a level's hero is loaded (0x55b07c), from the worker.
+export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SKIP: 4, PHASE: 5, MENU: 6, DEADZONE: 7, PLAY: 8, SIZE: 16 };
 
 // Input (Int32Array): 0..255 one word per Windows virtual-key code (GetAsyncKeyState), 256..511 one per DirectInput
 // scancode (DIK_*, the keyboard kao.exe reads); non-zero while down, one bit per source (SRC) so that one source's
@@ -12,6 +14,18 @@ export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SKIP: 4, PHASE: 5,
 // gamepad): JOY_X/JOY_Y the stick, -10000..10000; JOY_BUTTONS 32 words, 1 while down.
 export const IN = { VK: 0, DIK: 256, SEQ: 512, JOY_X: 516, JOY_Y: 517, JOY_BUTTONS: 520, SIZE: 552 };
 export const SRC = { KEYBOARD: 1, PAD: 2, TOUCH: 4, SKIP: 8 };
+
+/** A short press of a key for the game (source SKIP): held until 200 ms have passed and the game has drawn three more
+ *  frames, so a game thread that is held (hidden page) or slow still sees it. */
+export function tapKey(ctrl, input, k) {
+  const until = Atomics.load(ctrl, CTRL.FRAMES) + 3, t0 = performance.now();
+  setKeyBits(input, k, SRC.SKIP, true);
+  const iv = setInterval(() => {
+    if (performance.now() - t0 < 200 || Atomics.load(ctrl, CTRL.FRAMES) < until) return;
+    clearInterval(iv);
+    setKeyBits(input, k, SRC.SKIP, false);
+  }, 50);
+}
 
 /** A key ([VK, DIK] from keys.js) down or up for one source. */
 export function setKeyBits(input, k, source, down) {

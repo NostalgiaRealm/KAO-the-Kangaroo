@@ -71,7 +71,13 @@ async function start(d) {
     else vfs.addLazy(name, size, () => syncGet(url));
   }
   for (const [name, size] of Object.entries(d.files.disc)) vfs.addLazy('D:\\DATA\\' + name, size, () => syncGet(base + 'kao-data/disc/' + encodeURIComponent(name)));
-  vfs.add('kao.ini', new TextEncoder().encode(defaultIni({ language: d.language || 'ENG' })));
+  // the page's choices (recomp/web/settings.js): 32 bits (PD169) and the camera-relative mode unless tank controls (PD168)
+  const o = d.options || {};
+  vfs.add('kao.ini', new TextEncoder().encode(defaultIni({
+    language: d.language || 'ENG',
+    bpp: o.fullColour === false ? 16 : 32,
+    extra: o.controls === 'tank' ? [] : [' CameraRelativeControll = 1', ''],
+  })));
   // the saves the page kept (current.sav, kao1..9.sav, kao.set: the game folder's files the game writes), and what the
   // game writes or deletes of them goes back to the page
   const SAVED = /^(current|kao[1-9])\.sav$|^kao\.set$/;
@@ -95,15 +101,19 @@ async function start(d) {
   };
 
   const t0 = performance.now();
-  let next = 0, idles = 0;
+  const CATCH_UP_MS = 80;
+  let next = 0, idles = 0, held = 0, lastPresent = 0;
   const host = {
     vfs, audio,
     screen: { width: 640, height: 480, bits: 16 },
+    textures32: (d.options || {}).fullColour !== false,          // PD169
+    fullRateEffects: (d.options || {}).fullRateEffects !== false, // PD172
     input: {
       keyDown: (vk) => Atomics.load(input, IN.VK + (vk & 0xFF)) !== 0,
       dikDown: (k) => Atomics.load(input, IN.DIK + (k & 0xFF)) !== 0,
       joyAxis: (k) => Atomics.load(input, k ? IN.JOY_Y : IN.JOY_X),
       joyButton: (k) => Atomics.load(input, IN.JOY_BUTTONS + k) !== 0,
+      deadzone: () => Atomics.load(ctrl, CTRL.DEADZONE),
       mouseX: 320, mouseY: 240, mouseButtons: 0,
       takeMouseDelta: () => null,
       setMouse() {},
@@ -130,16 +140,29 @@ async function start(d) {
     waitFrame: () => {
       flushAudio();
       idles = 0;
-      // at most two frames ahead of the page; none while the page is hidden
+      // at most two frames ahead of the page; none while the page is hidden, and the time hidden does not count for the
+      // game (PD170: held, its clock stands still)
+      let hiddenSince = 0;
       while (Atomics.load(ctrl, CTRL.SENT) - Atomics.load(ctrl, CTRL.FRAMES) > 2 || Atomics.load(ctrl, CTRL.PAUSED)) {
         if (Atomics.load(ctrl, CTRL.DEAD)) throw new Error('the page stopped drawing');
+        if (!hiddenSince && Atomics.load(ctrl, CTRL.PAUSED)) hiddenSince = performance.now();
         Atomics.wait(ctrl, CTRL.FRAMES, Atomics.load(ctrl, CTRL.FRAMES), 50);
       }
+      if (hiddenSince) held += performance.now() - hiddenSince;
       Atomics.store(ctrl, CTRL.PHASE, host.skip ? host.skip.phase() : 0);
+      Atomics.store(ctrl, CTRL.MENU, game.m.u32[0x557d40 >> 2] ? 1 : 0);
+      Atomics.store(ctrl, CTRL.PLAY, game.m.u32[0x55b07c >> 2] ? 1 : 0);   // a level's hero is loaded
       const now = performance.now();
       next = next && now - next < 100 ? next + 1000 / 60 : now + 1000 / 60;
       // a skip of the logos (recomp/host/skip.js) is not paced: the original plays them out as fast as it can
-      if (!(host.skip && host.skip.fast())) sleep(next - performance.now());
+      const fast = host.skip && host.skip.fast();
+      if (!fast) sleep(next - performance.now());
+      // PD171: at most 80 ms of the game's time per frame (the 1.x port's PD087). kao.exe 0x44aad0 runs every 8 ms tick
+      // that has passed since its last frame; a device that cannot keep up then runs slower instead of falling further
+      // behind. Only the game's clock (timeGetTime, the counters) skips the rest; the sound clock keeps real time.
+      const t = performance.now() - t0 - held;
+      if (lastPresent && !fast && t - lastPresent > CATCH_UP_MS) clock.offsetUs += Math.round((t - lastPresent - CATCH_UP_MS) * 1000);
+      lastPresent = t;
       if (host.runThreads) host.runThreads();
       flushAudio();
     },
@@ -151,7 +174,7 @@ async function start(d) {
   const FAST = 100;
   let ahead = 0, lastReal = 0;
   clock.query = function query() {
-    const real = performance.now() - t0;
+    const real = performance.now() - t0 - held;
     if (host.skip && host.skip.fast()) ahead += (real - lastReal) * (FAST - 1);
     lastReal = real;
     this.us = Math.max(this.us, Math.round((real + ahead) * 1000));

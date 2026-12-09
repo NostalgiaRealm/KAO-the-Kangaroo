@@ -693,7 +693,10 @@ export function installDx6(m, host) {
   };
 
   // --- the device ---------------------------------------------------------------------
-  const TEXTURE_FORMATS = [FORMATS.RGB565, FORMATS.ARGB1555, FORMATS.ARGB4444, FORMATS.ARGB8888, FORMATS.RGB888X];
+  // host.textures32 (PD169): opaque textures in 32 bits, so rdx6 keeps the art's 8 bits per channel (it picks a 16-bit
+  // format whenever one is listed). The formats with alpha stay the 16-bit ones: with ARGB8888 the alpha textures (font,
+  // labels, 3 at the menu) arrived empty (alpha 0, headless), so the game fills those for 16-bit layouts only.
+  const TEXTURE_FORMATS = host.textures32 ? [FORMATS.RGB888X, FORMATS.ARGB1555, FORMATS.ARGB4444] : [FORMATS.RGB565, FORMATS.ARGB1555, FORMATS.ARGB4444, FORMATS.ARGB8888, FORMATS.RGB888X];
   const newDevice = (target, guid) => {
     const dev = { refs: 1, target, guid, viewports: [], viewport: null, rs: new Map(), tss: [new Map(), new Map()], tex: [null, null], inScene: false };
     host.device = dev;

@@ -339,6 +339,11 @@ GAME_HOOKS = {
     # through it. The host only looks at which callback runs (recomp/host/skip.js: the hold-to-skip of the startup
     # logos); with no skip asked for it calls the body and nothing else.
     0x004A78F0: {'hook': 'runloop', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    # The WAV reader of the sound-effect loader 0x49d800 (its only caller): cdecl(name, out samples*, RIFF header
+    # template*, out loop start*, out loop end*), plain ret. It converts the file to the template's rate, which
+    # 0x49d800 caps at 22,050 Hz, by picking the nearest sample. The host may raise that rate to the file's own
+    # (recomp/host/effect-rate.js, PD172); without host.fullRateEffects it calls the body and nothing else.
+    0x004A64E0: {'hook': 'wavload', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.

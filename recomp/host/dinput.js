@@ -26,9 +26,10 @@ export function installDinput(m, host) {
   const devices = { [KEYBOARD]: { kind: 'keyboard' }, [MOUSE]: { kind: 'mouse' }, [JOYSTICK]: { kind: 'joystick', min: 0, max: 65535, deadzone: 0 } };
   // a DirectInput axis: v in -10000..10000 (full deflection), the device's dead zone (in 1/10000 of the range from the
   // centre) and range applied as DirectInput does
+  // host.input.deadzone(): the page's dead zone (Options, PD174) in place of the game's, 0 for the game's
   const axis = (d, v) => {
-    const a = Math.abs(v);
-    const f = a <= d.deadzone ? 0 : Math.min(1, (a - d.deadzone) / (10000 - d.deadzone));
+    const a = Math.abs(v), dz = (host.input && host.input.deadzone && host.input.deadzone()) || d.deadzone;
+    const f = a <= dz ? 0 : Math.min(1, (a - dz) / (10000 - dz));
     const mid = (d.min + d.max) / 2, half = (d.max - d.min) / 2;
     return Math.round(mid + Math.sign(v) * f * half);
   };

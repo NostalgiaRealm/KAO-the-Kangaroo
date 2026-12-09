@@ -187,6 +187,13 @@ export class GLRenderer {
     this.debug = {};   // checks: { nodepth, nocull, noalphatest, nofog, noblend }
   }
 
+  /** A new scale (Options): the framebuffer is made anew at the next frame. */
+  setScale(s) {
+    if (s === this.scale) return;
+    this.scale = s;
+    this.screen = { w: 0, h: 0 };
+  }
+
   /** The framebuffer for a screen of w x h (made anew when the game's mode or the scale changes). */
   target(w, h) {
     const gl = this.gl;

@@ -13,6 +13,7 @@ import { installGdi } from './gdi.js';
 import { installDx6 } from './dx6.js';
 import { FrameRecorder } from './recorder.js';
 import { installSkip } from './skip.js';
+import { installEffectRate } from './effect-rate.js';
 
 export { GameExit };
 
@@ -35,7 +36,8 @@ export class Game {
     host.rtlUnwind = () => 0;
     installWin32(m, host);
     // a 450 MHz processor's time stamp counter on the game's clock (kao.exe times its frames with rdtsc as well)
-    m.rdtsc = () => BigInt(Math.floor(this.clock.query() * 450));
+    // the game's microseconds (gameUs: less the time the browser host drops, worker.js PD171), as timeGetTime reads them
+    m.rdtsc = () => BigInt(Math.floor(this.clock.gameUs() * 450));
     installKaoWin32(m, host, this.meta);
     installDx6(m, host);
     if (!host.frame) host.frame = new FrameRecorder(host);
@@ -45,6 +47,7 @@ export class Game {
     installAvi(m, host);
     installGdi(m, host);
     installSkip(m, host);
+    installEffectRate(m, host);
     if (host.installHooks) host.installHooks(m, this);
     this.unbound = Object.values(this.meta.thunks).filter((n) => !m.bound.has(n));
     return this;

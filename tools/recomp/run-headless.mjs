@@ -31,7 +31,8 @@ for (const name of readdirSync(dataDir)) {
     vfs.addRanged(name, statSync(p).size, (pos, n, u8, dst) => fs.readSync(fd, u8, dst, n, pos));
   } else vfs.addLazy(name, statSync(p).size, () => new Uint8Array(readFileSync(p)));
 }
-vfs.add('kao.ini', new TextEncoder().encode(defaultIni()));
+// --ini '{"bpp":32,"width":854}': other kao.ini values (recomp/host/config.js defaultIni)
+vfs.add('kao.ini', new TextEncoder().encode(defaultIni(JSON.parse(opt('ini', '{}')))));
 // The disc in drive D: (GetDriveTypeA: DRIVE_CDROM). 0x495f40 checks <drive>\DATA\kao.dat (its size is 0x29a).
 const discData = join(ROOT, 'original-game', 'disc', 'data');
 for (const name of readdirSync(discData)) vfs.addLazy('D:\\DATA\\' + name, statSync(join(discData, name)).size, () => new Uint8Array(readFileSync(join(discData, name))));
@@ -47,6 +48,8 @@ const host = {
   input: { mouseX: 320, mouseY: 240, mouseButtons: 0, keyDown: (vk) => keys.has(vk), dikDown: (k) => keys.has(k), takeMouseDelta: () => null, setMouse() {} },
   screen: { width: 640, height: 480, bits: 16 },
   fixedDate: Date.UTC(2000, 9, 9, 12),
+  textures32: flag('textures32'),
+  fullRateEffects: flag('full-rate-effects'),
   onMessageBox: (c, t) => {
     console.log('MessageBox:', c, '|', t);
     // --peek 649480,64812c: dwords to print when a message box comes up

@@ -2,11 +2,13 @@
 // the keyboard into shared memory, the sound (audio.js). Needs a cross-origin isolated page (SharedArrayBuffer).
 import { GLRenderer } from '../render/gl-renderer.js';
 import { createAudioSink } from './audio.js';
-import { CTRL, IN, SRC, setKeyBits } from './shared.js';
+import { CTRL, IN, SRC, setKeyBits, tapKey } from './shared.js';
 import { startGamepad } from './gamepad.js';
 import { startTouch } from './touch.js';
 import { KEYS } from './keys.js';
 import { startSkip } from './skip.js';
+import { loadSettings, scaleFor } from './settings.js';
+import { startOptions } from './options.js';
 
 const canvas = document.getElementById('screen');
 const status = document.getElementById('status');
@@ -24,11 +26,14 @@ function resize() {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = Math.round(canvas.clientWidth * dpr);
   canvas.height = Math.round(canvas.clientHeight * dpr);
-  if (renderer) renderer.show();
+  if (renderer) { if (!params.get('scale')) renderer.setScale(scaleFor(settings, canvas)); renderer.show(); }
 }
 window.addEventListener('resize', resize);
 
+const settings = loadSettings();
+let options = null;
 const setKey = (e, down) => {
+  if (down && options && options.isOpen()) return;   // keys belong to the Options dialog while it is open
   const k = KEYS[e.code];
   if (!k) return;
   e.preventDefault();
@@ -39,9 +44,27 @@ window.addEventListener('keyup', (e) => setKey(e, false));
 window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH)); });
 const pollGamepad = startGamepad(input);
 const touchRoot = document.getElementById('touch');
-startTouch(touchRoot);
+const touch = startTouch(touchRoot);
 const updateSkip = startSkip({ ctrl, input, canvas, sink, touchMode: () => touchRoot.classList.contains('on') });
+// the settings in effect (PD174): at once, except the movement controls, which the game reads at its start
+function apply(s) {
+  sink.setVolume(s.volume);
+  touch.setMode(s.touch);
+  Atomics.store(ctrl, CTRL.DEADZONE, Math.round(s.deadzone * 10000));
+  if (renderer) { renderer.setScale(scaleFor(s, canvas)); renderer.show(); }
+}
+options = startOptions({ settings, apply, listSaves: () => store.all() });
+apply(settings);
+// PD170: focus loss in play gives the game Escape, its own pause menu (not in a menu, a film or outside a level, where
+// Escape means something else)
+let started = false;
+const pauseIfPlaying = () => {
+  if (!started || !Atomics.load(ctrl, CTRL.PLAY) || Atomics.load(ctrl, CTRL.MENU) || Atomics.load(ctrl, CTRL.PHASE)) return;
+  tapKey(ctrl, input, KEYS.Escape);
+};
+window.addEventListener('blur', pauseIfPlaying);
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseIfPlaying();
   Atomics.store(ctrl, CTRL.PAUSED, document.hidden ? 1 : 0);
   Atomics.notify(ctrl, CTRL.FRAMES);
   if (document.hidden) sink.suspend(); else sink.resume();
@@ -110,7 +133,9 @@ async function play(language) {
   document.getElementById('start').remove();
   sink.resume();
   resize();
-  renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || 2 });
+  renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || scaleFor(settings, canvas) });
+  options.showGear(false);
+  started = true;
   // build.json (a production build, tools/recomp/package.mjs) names the folder of this build's game module; the dev
   // server has none and serves it at game/
   const site = new URL('./', location.href).href;
@@ -129,6 +154,7 @@ async function play(language) {
         try { renderer.frame(d.ops, d.width, d.height); } catch (err) { Atomics.store(ctrl, CTRL.DEAD, 1); say('Renderer: ' + err.message); throw err; }
         pollGamepad();
         updateSkip();
+        options.showGear(Atomics.load(ctrl, CTRL.MENU) !== 0);
         Atomics.add(ctrl, CTRL.FRAMES, 1);
         Atomics.notify(ctrl, CTRL.FRAMES);
         frames++;
@@ -145,7 +171,8 @@ async function play(language) {
       default: break;
     }
   };
-  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves });
+  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
+    options: { controls: settings.controls } });
 }
 const lang = document.getElementById('language');
 document.getElementById('play').addEventListener('click', () => {

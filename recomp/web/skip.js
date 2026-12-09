@@ -7,7 +7,7 @@
 //   - Films (the intro, the outro): the same hold or press gives the game Escape, the original's own skip of a film.
 //   A new group needs a new hold: a key still held from the last one does not count until it is let go.
 import { MovieSkipControl } from '../../src/platform/movie-skip.js';
-import { CTRL, SRC, setKeyBits } from './shared.js';
+import { CTRL, tapKey } from './shared.js';
 import { KEYS } from './keys.js';
 import { PHASE } from '../host/skip.js';
 
@@ -28,10 +28,7 @@ export function startSkip({ ctrl, input, canvas, sink, touchMode }) {
   if (seen) Atomics.store(ctrl, CTRL.SKIP, 1);
 
   const hide = (on) => { canvas.style.visibility = on ? 'hidden' : ''; sink.mute(on); };
-  const escape = () => {
-    setKeyBits(input, KEYS.Escape, SRC.SKIP, true);
-    setTimeout(() => setKeyBits(input, KEYS.Escape, SRC.SKIP, false), 200);
-  };
+  const escape = () => tapKey(ctrl, input, KEYS.Escape);
   let phase = -1;
   /** Called for every frame the page draws. */
   return function update() {

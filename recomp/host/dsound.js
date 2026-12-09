@@ -161,7 +161,9 @@ export function installDsound(m, host) {
     }],
     [6, 'GetVolume', 1, (self, p) => { i32[p >> 2] = self.volume; return S_OK; }],
     [7, 'GetPan', 1, (self, p) => { i32[p >> 2] = self.pan; return S_OK; }],
-    [8, 'GetFrequency', 1, (self, p) => { u32[p >> 2] = self.frequency; return S_OK; }],
+    // scale: a buffer loaded at its file's rate instead of the rate the game asked for (effect-rate.js, PD172); the
+    // game's frequencies are for the rate it asked for
+    [8, 'GetFrequency', 1, (self, p) => { u32[p >> 2] = Math.round(self.frequency / (self.scale || 1)); return S_OK; }],
     [9, 'GetStatus', 1, (self, p) => { position(self); u32[p >> 2] = self.playing ? (self.loop ? 5 : 1) : 0; return S_OK; }],
     [10, 'Initialize', 2, () => S_OK],
     [11, 'Lock', 7, (self, off, size, p1, n1, p2, n2, flags) => {
@@ -211,7 +213,7 @@ export function installDsound(m, host) {
       if (self.primary) return S_OK;
       v >>>= 0;
       rebase(self);
-      self.frequency = v === 0 ? self.baseFrequency : clamp(v, 100, 100000);       // 0: the buffer's own rate
+      self.frequency = v === 0 ? self.baseFrequency : clamp(Math.round(v * (self.scale || 1)), 100, 200000);       // 0: the buffer's own rate
       if (sink()) sink().frequency(self.id, self.frequency);
       return S_OK;
     }],
@@ -250,6 +252,7 @@ export function installDsound(m, host) {
         b.blockAlign = u16[(fmt + 12) >> 1] || 1; b.bits = u16[(fmt + 14) >> 1];
       }
       if (!b.primary) {
+        if (host.nextBufferScale) { b.scale = host.nextBufferScale; host.nextBufferScale = 0; }
         b.size = u32[(pDesc + 8) >> 2];
         b.ptr = heap.alloc(Math.max(4, b.size), true);
         b.pcm = { ptr: b.ptr, refs: 1 };
@@ -267,7 +270,7 @@ export function installDsound(m, host) {
     }],
     [5, 'DuplicateSoundBuffer', 2, (self, src, pOut) => {
       const s = m.objects.get(src);
-      const b = newBuffer({ flags: s.flags, primary: false, ptr: s.ptr, size: s.size, channels: s.channels, bits: s.bits, blockAlign: s.blockAlign, baseFrequency: s.baseFrequency, frequency: s.frequency, volume: s.volume, pan: s.pan, pcm: s.pcm });
+      const b = newBuffer({ flags: s.flags, primary: false, ptr: s.ptr, size: s.size, channels: s.channels, bits: s.bits, blockAlign: s.blockAlign, baseFrequency: s.baseFrequency, frequency: s.frequency, scale: s.scale, volume: s.volume, pan: s.pan, pcm: s.pcm });
       if (b.pcm) b.pcm.refs++;
       // a duplicate plays its original's memory: the sink shares the samples it has of it
       if (sink() && b.ptr) {

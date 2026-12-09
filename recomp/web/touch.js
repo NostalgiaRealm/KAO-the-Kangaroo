@@ -56,11 +56,14 @@ export function startTouch(root) {
   stick.addEventListener('pointermove', (e) => { if (e.pointerId === stickId) move(e); });
   for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) stick.addEventListener(t, release);
 
-  const show = () => root.classList.add('on');
-  if (matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch')) show();
-  window.addEventListener('touchstart', show, { once: true, passive: true });
+  // mode (Options, PD174): 'auto' shows them on touch screens and after a first touch, 'on' always, 'off' never
+  let mode = 'auto', touched = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch');
+  const update = () => root.classList.toggle('on', mode === 'on' || (mode === 'auto' && touched));
+  update();
+  window.addEventListener('touchstart', () => { touched = true; update(); }, { once: true, passive: true });
   // everything let go when the page loses focus or turns
   const clear = () => { virtualPad.buttons.clear(); virtualPad.axes[0] = virtualPad.axes[1] = 0; knob.style.transform = ''; for (const el of root.querySelectorAll('.held')) el.classList.remove('held'); };
   window.addEventListener('blur', clear);
   window.addEventListener('orientationchange', clear);
+  return { setMode: (m) => { mode = m; if (mode === 'off') clear(); update(); } };
 }
