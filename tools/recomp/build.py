@@ -345,6 +345,8 @@ GAME_HOOKS = {
     # (recomp/host/effect-rate.js, PD172); without host.fullRateEffects it calls the body and nothing else.
     0x004A64E0: {'hook': 'wavload', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     0x00495230: {'hook': 'projection', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x004594F0: {'hook': 'menudraw', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x00457BF0: {'hook': 'menutext', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.

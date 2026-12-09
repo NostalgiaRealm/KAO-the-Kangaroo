@@ -109,6 +109,15 @@ async function start(d) {
     screen: { width: 640, height: 480, bits: 16 },
     textures32: (d.options || {}).fullColour !== false,          // PD169
     wideMode: (d.options || {}).wide || null,                     // PD173
+    // PD177: the page's pointer on the 640x480 layout, new positions and clicks only
+    pointer: (() => {
+      let moves = 0, clicks = 0;
+      const at = () => ({ x: Atomics.load(ctrl, CTRL.PX) / 16, y: Atomics.load(ctrl, CTRL.PY) / 16 });
+      return {
+        moved: () => { const n = Atomics.load(ctrl, CTRL.MOVES); if (n === moves) return null; moves = n; return at(); },
+        clicked: () => { const n = Atomics.load(ctrl, CTRL.CLICKS); if (n === clicks) return null; clicks = n; return at(); },
+      };
+    })(),
     fullRateEffects: (d.options || {}).fullRateEffects !== false, // PD172
     input: {
       keyDown: (vk) => Atomics.load(input, IN.VK + (vk & 0xFF)) !== 0,
@@ -154,6 +163,7 @@ async function start(d) {
       Atomics.store(ctrl, CTRL.PHASE, host.skip ? host.skip.phase() : 0);
       Atomics.store(ctrl, CTRL.MENU, game.m.u32[0x557d40 >> 2] ? 1 : 0);
       Atomics.store(ctrl, CTRL.PLAY, game.m.u32[0x55b07c >> 2] ? 1 : 0);   // a level's hero is loaded
+      Atomics.store(ctrl, CTRL.MAP, game.m.u32[0x6473cc >> 2] ? 1 : 0);   // the world map is up
       const now = performance.now();
       next = next && now - next < 100 ? next + 1000 / 60 : now + 1000 / 60;
       // a skip of the logos (recomp/host/skip.js) is not paced: the original plays them out as fast as it can
@@ -165,6 +175,7 @@ async function start(d) {
       const t = performance.now() - t0 - held;
       if (lastPresent && !fast && t - lastPresent > CATCH_UP_MS) clock.offsetUs += Math.round((t - lastPresent - CATCH_UP_MS) * 1000);
       lastPresent = t;
+      if (host.menuPointerFrame) host.menuPointerFrame();
       if (host.runThreads) host.runThreads();
       flushAudio();
     },

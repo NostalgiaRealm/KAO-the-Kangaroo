@@ -55,6 +55,31 @@ function apply(s) {
 }
 options = startOptions({ settings, apply, listSaves: () => store.all() });
 apply(settings);
+// PD177: the pointer on the game's 640x480 layout for its menus (recomp/host/menu-pointer.js); the picture is fitted
+// to the canvas at the game's shape, as gl-renderer.js show() does
+const toLayout = (e) => {
+  const r = canvas.getBoundingClientRect(), sc = renderer && renderer.screen;
+  const a = sc && sc.w ? sc.w / sc.h : 4 / 3;
+  let w = r.width, h = w / a;
+  if (h > r.height) { h = r.height; w = h * a; }
+  const x = (e.clientX - r.left - (r.width - w) / 2) / w, y = (e.clientY - r.top - (r.height - h) / 2) / h;
+  if (x < 0 || x > 1 || y < 0 || y > 1) return false;
+  Atomics.store(ctrl, CTRL.PX, Math.round(x * 640 * 16));
+  Atomics.store(ctrl, CTRL.PY, Math.round(y * 480 * 16));
+  return true;
+};
+let downAt = null;
+canvas.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'mouse' && Atomics.load(ctrl, CTRL.MENU) && toLayout(e)) Atomics.add(ctrl, CTRL.MOVES, 1);
+});
+canvas.addEventListener('pointerdown', (e) => { if (e.isPrimary && (e.pointerType !== 'mouse' || e.button === 0)) downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', (e) => {
+  const d = downAt; downAt = null;
+  if (!d || Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 12) return;
+  if (!Atomics.load(ctrl, CTRL.MENU) && !Atomics.load(ctrl, CTRL.MAP)) return;
+  if (toLayout(e)) Atomics.add(ctrl, CTRL.CLICKS, 1);
+});
+
 // PD170: focus loss in play gives the game Escape, its own pause menu (not in a menu, a film or outside a level, where
 // Escape means something else)
 let started = false;
