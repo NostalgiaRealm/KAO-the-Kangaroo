@@ -16,7 +16,7 @@ export function startOptions({ settings, apply, listSaves }) {
     field('scale').value = String(settings.scale);
     field('touch').value = settings.touch;
     field('controls').value = settings.controls;
-    field('wide').checked = settings.wide;
+    field('aspect').value = settings.aspect;
     field('deadzone').value = settings.deadzone;
     document.getElementById('deadzone-value').textContent = Math.round(settings.deadzone * 100) + ' %';
   };
@@ -25,7 +25,7 @@ export function startOptions({ settings, apply, listSaves }) {
     settings.scale = field('scale').value === 'auto' ? 'auto' : +field('scale').value;
     settings.touch = field('touch').value;
     settings.controls = field('controls').value;
-    settings.wide = field('wide').checked;
+    settings.aspect = field('aspect').value;
     settings.deadzone = +field('deadzone').value;
     document.getElementById('deadzone-value').textContent = Math.round(settings.deadzone * 100) + ' %';
     saveSettings(settings);

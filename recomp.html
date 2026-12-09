@@ -6,7 +6,8 @@
 <title>KAO the Kangaroo (recompiled)</title>
 <style>
   html, body { margin: 0; height: 100%; background: #000; color: #ccc; font: 14px system-ui, sans-serif; overflow: hidden; }
-  canvas { display: block; width: 100vw; height: 100vh; }
+  /* the visible viewport (dvh: without the part a phone's browser bars cover), PD187 */
+  canvas { display: block; width: 100vw; height: 100vh; width: 100dvw; height: 100dvh; }
   #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
   #start button { font-size: 18px; padding: 10px 24px; }
   #status { position: fixed; left: 8px; bottom: 6px; opacity: .7; white-space: pre; pointer-events: none; }
@@ -65,8 +66,8 @@
     <label>Picture <select name="scale"><option value="auto">Auto (screen)</option><option value="1">640×480</option><option value="2">1280×960</option><option value="3">1920×1440</option><option value="4">2560×1920</option></select><span></span></label>
     <label>Touch controls <select name="touch"><option value="auto">Auto</option><option value="on">Always on</option><option value="off">Off</option></select><span></span></label>
     <label>Movement controls <select name="controls"><option value="camera">Camera-relative</option><option value="tank">Tank controls (original PC)</option></select><span></span></label>
-    <label>Widescreen <input type="checkbox" name="wide"><span></span></label>
-    <p class="small">Movement controls and widescreen take effect at the next start (widescreen: a wider 3D view; the game draws its menus wider). Music, sound, brightness and keys are in the game's own Options.</p>
+    <label>Picture shape <select name="aspect"><option value="auto">Fit the screen</option><option value="4:3">4:3 (original)</option></select><span></span></label>
+    <p class="small">Movement controls and the picture shape take effect at the next start (fit the screen: a wider 3D view up to 21:9; the game draws its menus wider). Music, sound, brightness and keys are in the game's own Options.</p>
     <label>Controller dead zone <input name="deadzone" type="range" min="0.05" max="0.7" step="0.05"><output id="deadzone-value"></output></label>
   </form>
   <fieldset><legend>Export save game</legend>

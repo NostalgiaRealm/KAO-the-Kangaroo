@@ -4769,3 +4769,52 @@ resumes a suspended context, and while it is suspended (page visible, not after 
 press a key to turn on the sound". Check (dev server, pane): context suspended by hand → the hint within 1 s; a Shift
 press → `running`, hint gone. Not checked in a standard Chromium or in the user's window.
 
+
+## PD187 — The picture's shape follows the screen (browser adaptation, 2026-12-09)
+
+**Recorded before the edit.** At the user's request ("Make the game work on every screen aspect ratio automatically.
+Test widescreen, ultrawide and phone portrait at minimum."). Builds on PD173 (widescreen, opt-in until now).
+
+What there is: the game's display mode is chosen at its start (kao.ini width and height); PD173 adds a mode of the
+window's shape, 480 lines, between 4:3 and 21:9, with the original vertical view; `gl-renderer.js` `show()` fits the
+mode's picture into the canvas with black bars. The game's own 2D (menus, counters) is scaled by the mode's width/640
+across 37 functions: from 4:3 it is stretched sideways (at 21:9 by 1.75; seen in a 1120×480 capture of the main menu).
+The canvas is `100vw` × `100vh`; on phones `100vh` is the tallest viewport, taller than the visible area while the
+browser's bars show.
+
+Proposed:
+- A new setting `aspect`: `auto` (default) picks the wide mode from the window's shape at the start; `4:3` keeps the
+  original mode. A stored `wide` of earlier versions is read once: `true` stays auto, `false` (the old default, not a
+  choice) also becomes auto.
+- Shapes wider than 21:9 (32:9 and beyond) get the 21:9 mode with bars at the sides, so the game's sideways 2D
+  stretch stays at most 1.75. Shapes narrower than 4:3 (phones held upright) get the 4:3 mode across the full width,
+  bars above and below, where the touch controls sit.
+- The canvas fills the visible viewport (`100dvh`/`100dvw`, with the old units as fallback).
+- The mode is fixed for a run (the original picks it once); a window turned or resized later is fitted with bars.
+- Not proposed here: correcting the game's sideways 2D stretch (a correction in the 2D drawing code, to be
+  investigated separately).
+
+### PD187 outcome
+
+Implemented as proposed (`recomp/web/settings.js` `aspect`, `options.js`, `recomp.html` Options select and canvas
+`100dvw`/`100dvh`, `main.js` measures the canvas for the mode). Mode per screen (source check of `wideMode`):
+1280×720 → 854×480; 2560×1080 and 3440×1440 → 1120×480; 5120×1440 (32:9) → 1120×480; 812×375 → 1040×480;
+375×812 and 1024×768 → 640×480.
+
+Browser checks (dev server, app pane, emulated viewports; pane screenshots unavailable, so frames were saved from the
+renderer and the fit taken from `show()`'s formula):
+- 16:9 (1280×720): mode 854×480, fills the window; main menu correct, 3D wider, vertical view unchanged. A stored
+  `wide:false` of an earlier version gave the automatic mode.
+- 21:9 (1680×720): mode 1120×480, fills the window; main menu, and a level (Continue → map → level) with the counters
+  in the corners and the sides of the scene drawn (no culling at the edges).
+- 32:9 (1920×540): mode 1120×480, picture 1260×540 at x 330, bars at the sides.
+- Phone upright (375×812, mobile emulation, touch on): mode 640×480, picture 375×281 at y 265; touch buttons
+  (y 10–94) and stick/pad (y 600–790) in the bars, off the picture; a level started and ran.
+- Phone sideways (812×375): mode 1040×480, fills the screen.
+- Options → 4:3 (original): mode 640×480 at 812×375.
+
+Not checked: a real phone, real ultrawide monitor, or a window turned or resized during a run beyond the fit with bars
+(the mode stays the one of the start, as the original's). Remaining (unchanged, not part of PD187): the game's 2D is
+stretched sideways by mode width/640 (1.75 at 21:9); on narrow touch screens the ⚙ (menus only) covers the last
+button of the touch row.
+

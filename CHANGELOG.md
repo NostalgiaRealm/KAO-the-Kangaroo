@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- The picture fits every screen shape on its own: the game starts in a mode of the window's shape (4:3 to 21:9) with the original vertical view; wider screens get 21:9 with bars at the sides, phones held upright the original 4:3 across the full width. Options → Picture shape → 4:3 (original) keeps the original mode (PD187).
+
 ### Fixed
 
 - When the browser holds the sound back (a start without a click), the next click or key press turns it on, and the page says so meanwhile (PD186).

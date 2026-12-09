@@ -200,7 +200,7 @@ async function play(language) {
   };
   worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
     options: { controls: settings.controls,
-      wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, window.innerWidth, window.innerHeight) } });
+      wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, canvas.clientWidth, canvas.clientHeight) } });
 }
 document.getElementById('again').addEventListener('click', () => location.reload());
 const lang = document.getElementById('language');
