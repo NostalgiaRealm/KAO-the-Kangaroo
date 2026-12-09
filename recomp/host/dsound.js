@@ -100,7 +100,7 @@ export function installDsound(m, host) {
       const out = new Uint8Array(n);
       let k = 0;
       while (k < n) { const c = Math.min(n - k, b.size - from); out.set(u8.subarray(b.ptr + from, b.ptr + from + c), k); k += c; from = (from + c) % b.size; }
-      sink().stream(b.id, out, { channels: b.channels, rate: b.frequency || b.baseFrequency, bits: b.bits }, b.volume);
+      sink().stream(b.id, out, { channels: b.channels, rate: b.frequency || b.baseFrequency, bits: b.bits }, b.volume, b.pan);
     }
   };
   ds.pollNotify = () => {
@@ -186,14 +186,19 @@ export function installDsound(m, host) {
       self.playing = true;
       self.startMs = nowMs();
       ds.plays++;
+      // a stream (re)starts where it is put: nothing before it is read, no position before it notified (PD185)
+      if (self.stream) self.streamPos = self.startPos;
+      if (self.notify) self.lastNotifyPos = self.startPos;
       if (ds.holding) { self.held = self.startPos; return S_OK; }
       if (sink() && !self.stream) sink().play(self.id, self.loop, self.startPos);
       return S_OK;
     }],
     [13, 'SetCurrentPosition', 1, (self, pos) => {
       self.pos = clamp(pos - (pos % self.blockAlign), 0, Math.max(0, self.size - self.blockAlign));
+      if (self.stream) self.streamPos = self.pos;
+      if (self.notify) self.lastNotifyPos = self.pos;
       if (self.playing && self.held !== undefined) self.held = self.pos;
-      else if (self.playing) { self.startPos = self.pos; self.startMs = nowMs(); if (sink()) sink().play(self.id, self.loop, self.startPos); }
+      else if (self.playing) { self.startPos = self.pos; self.startMs = nowMs(); if (sink() && !self.stream) sink().play(self.id, self.loop, self.startPos); }
       return S_OK;
     }],
     [14, 'SetFormat', 1, () => S_OK],
@@ -226,6 +231,15 @@ export function installDsound(m, host) {
       return S_OK;
     }],
     [19, 'Unlock', 4, (self) => {
+      // A looping buffer the game refills while it plays is a ring too. KAO's music is two mono rings of 80,000 bytes,
+      // panned left and right (0x4065d0, 0x406b00); the thread 0x406d70 refills both, but only the first has notify
+      // positions. Played as a plain loop the right ring would repeat its first 0.9 s for as long as the music runs.
+      if (!self.primary && !self.stream && self.playing && self.loop && self.told) {
+        self.stream = true;
+        self.streamPos = position(self);
+        if (sink()) sink().stop(self.id);
+        return S_OK;
+      }
       if (sink() && !self.primary && self.ptr && !self.stream) { sink().data(self.id, u8.slice(self.ptr, self.ptr + self.size), { channels: self.channels, rate: self.baseFrequency, bits: self.bits }); self.told = true; }
       return S_OK;
     }],

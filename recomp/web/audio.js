@@ -117,9 +117,22 @@ export function createAudioSink() {
       const b = get(msg.id);
       const { channels, rate, bits } = msg.fmt, bytes = msg.bytes;
       const frames = Math.floor(bytes.length / (channels * (bits >> 3)));
+      // while the page holds the sound back (a skip of the logos, which runs the game's clock 100 times faster) the
+      // pieces come far faster than real time: dropped, so none of them is heard overlapped afterwards
+      if (muted) { b.next = 0; return; }
       if (!frames) return;
-      if (!b.gain) { b.gain = ctx.createGain(); b.gain.connect(musicTap); }
+      // as a buffer's sound: its own pan (the music's two mono rings are panned full left and full right)
+      if (!b.gain) {
+        b.gain = ctx.createGain();
+        const split = ctx.createChannelSplitter(2), merge = ctx.createChannelMerger(2);
+        b.panL = ctx.createGain(); b.panR = ctx.createGain();
+        b.gain.connect(split);
+        split.connect(b.panL, 0); split.connect(b.panR, channels > 1 ? 1 : 0);
+        b.panL.connect(merge, 0, 0); b.panR.connect(merge, 0, 1);
+        merge.connect(musicTap);
+      }
       b.gain.gain.value = dbGain(msg.v ?? 0);
+      if (msg.p !== undefined) { b.pan = msg.p; applyPan(b); }
       const buf = ctx.createBuffer(channels, frames, rate);
       const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
       for (let c = 0; c < channels; c++) {

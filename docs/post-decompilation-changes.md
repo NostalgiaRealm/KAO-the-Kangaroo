@@ -4699,3 +4699,56 @@ Checks (module rebuilt, all ten wraps bound per the build log):
 - Not checked: any image of a corrected effect; the keyed-fade rule on the butterflies (`motyl1/2`); the cull thunk
   re-entering `m.call` (exercised only when a deformed proxy is reflected). The glove arithmetic was checked by the
   research against 300,000 Python double-precision cases, not in the game.
+
+## PD179–PD183 — Recompiled port: defects found in testing after 2.1.0 (2026-12-09)
+
+**Recorded after the PD179–PD181 edits, before the PD182–PD183 edits.** At the user's report ("Skip does not work with
+a controller, and the intro and menu music keep repeating. Do more bug testing to reveal other bugs that weren't caught
+yet like these."). Build under test: branch `recomp` at `adc778d2` (v2.1.0) plus these edits, dev server.
+
+| Record | Defect | Evidence | Proposed action |
+| --- | --- | --- | --- |
+| PD179 | Music repeats (port defect, since the recompiled port's first music) | The music is two mono rings of 80,000 bytes at 44,100 Hz (`0x4065d0` creates both with `0x49ca50`; `0x406b00` pans them -10000 and +10000). The thread `0x406d70` refills both every 20,000 bytes, but only the first ring has notify positions. `dsound.js` streamed only buffers with notify positions; the second ring was played as a plain looping buffer and re-uploaded whole (a `data` message every ~450 ms, 119 in 40 s), so the right channel repeated its first 0.9 s while the left played on. The streamed left ring itself had no repeats (2 KB windows at every lag up to 1.2 MB, 137 s captured). | A looping buffer the game writes again (Unlock) while it plays becomes a stream like the notified ring; streams carry their pan. |
+| PD180 | Skip with a controller (port omission, PD167) | The skip control (`src/platform/movie-skip.js`) listens to keys and pointers only; a gamepad's buttons reach only the game. | Holding A or Start for 2 s skips as E does (`recomp/web/skip.js`); a button already down when a group begins counts after it is let go. |
+| PD181 | Music overlapped after a logo skip (port defect) | While the logos are skipped the clock runs 100× and the stream sends far more than real time; the page queues it up to 0.5 s ahead and restarts, so ~1.1 s of music was queued over itself (2 restarts at the skip in the capture). | While the page holds the sound back (muted) stream pieces are dropped. |
+| PD182 | A held A activates the first menu row by itself (port defect, PD163) | Headless with the browser profile's save and joystick button 0 held across the film skip: at present 953 the film ends and the main menu is built in the same frame (`0x557d40` 0 → 1); `dinput.js` turns button 0 into Enter as soon as the menu flag is set, so Enter is newly pressed in the menu's first frame and "Continue" (`0x449b50`) runs, which then freezes (PD183). Also without the freeze a held button should not choose a row the player has not seen. | The A → Enter mapping in menus takes only a press made while a menu is up: a button held from before counts after it is let go. |
+| PD183 | Enter in a menu's first frame freezes the game (original defect) | `0x44aad0`: while `0x632cb4` is 0 it runs, on the first frame after a reset (`0x557d3c` = 0), the menu input `0x4485b0`, then waits for the next 8 ms tick: `do t = 0x4a4cb0() - [0x557d3c] while t < 1` (`0x44b2b1`). "Continue" (`0x449b50` at `0x449ca1`..`0x449ca7`) sets `0x632cb4` and stops the timer (`0x4a4d50`: `0x628bd0` = 1), after which `0x4a4cb0` returns the stopped value forever, so the wait never ends (traced: the loop calls only `0x4a4cb0`, no API, no rdtsc). In the original this needs Enter newly pressed in exactly that frame (e.g. pressed right as a skipped film gives way to the menu); `0x632cb4` makes later frames skip the block. | Wrap `0x4a4cb0`: called from that wait (return address `0x44b2b6`) with the timer stopped (`0x628bd0` or `0x628bd4` set) and no tick left in the stopped value (it would never change), it returns `[0x557d3c] + 1` (one tick) instead. Nothing else changes; the original never leaves that state otherwise. |
+
+**Added during the edits (recorded after them):**
+
+| Record | Defect | Evidence | Action taken |
+| --- | --- | --- | --- |
+| PD184 | A does not start a level on the world map (port omission, PD163) | The map (`0x4aea00`, `0x6473cc` set, no menu flag) reads only the arrows and Enter (`0x4588f0`: key `0x1c` down and newest key `0x55a6b0` = `0x1c`), so the A → Enter mapping, made for the menu flag only, did nothing there. Headless on the map with the profile's save: Enter, button 0, Enter + button 0 each start the level; any of them with Space (the pad's A also pressed KeyJUMP) does not. | `dinput.js`: the A → Enter and stick → arrows mappings apply on the map too (PD182's fresh-press rule included); `gamepad.js`: in a menu or on the map A is not also Space. |
+| PD185 | Stale music at each music start (port defect, PD179's streams and the notified ring) | `0x406b00` restarts the music with Stop, SetCurrentPosition(0), refill, Play in one frame; the stream's read position and the last notify position kept the old cursor, so the next frame read the ring from there to the new cursor. Headless through film, menu, map and level start: reads of 18,554, 70,212 and 61,936 bytes (0.2–0.8 s of old ring data) at the three music starts. | Play and SetCurrentPosition set both to the new position (no notification for positions jumped over, as a sound card's cursor passes none); SetCurrentPosition no longer starts a plain sink play for a stream. With it: no read above 6,000 bytes in the same run. |
+
+### PD179–PD185 outcomes (2026-12-09)
+
+Source: branch `recomp` after `adc778d2`, uncommitted edits at the time of these checks; the game module rebuilt with
+`npm run recomp:build` for PD183 (wrap `0x4a4cb0` bound per the build log). Checks: dev server in the app's browser
+pane (a scripted gamepad through `navigator.getGamepads`, the browser profile's save from level 10) and
+`tools/recomp/run-headless.mjs` with hook modules (the same save in the VFS, a stub sound sink). No real controller,
+no real device, nothing heard: the audio checks read the messages the page's sound code receives.
+
+- **PD179.** Browser, 5 s on the world map: buffers 14 and 15 each streamed 441,002 bytes (5.0 s at 88,200 B/s), pans
+  -10000 and +10000; no `data` message. Earlier, 40 s of menu: 119 re-uploads of buffer 15 and no stream for it.
+  Not done: avoiding the right ring's first ~0.45 s as a plain loop before its first refill makes it a stream.
+- **PD180.** Browser: A held 2.3 s in the logos set the skip (ring filled at 1 s); A held 2.4 s in the intro reached
+  the menu; 0.8 s in the intro did nothing.
+- **PD181.** Code only (the page drops stream pieces while muted); not measured again after the edit.
+- **PD182.** Headless (button 0 held from 60 to 200 frames after the intro starts, Escape at 150): the menu stays up,
+  no row chosen, no freeze; before, a freeze at present 953. Browser: A held through the intro skip, menu up and
+  unchanged 1.2 s later; a fresh A then opened the map, 60 frames per second.
+- **PD183.** Headless, keyboard only (Enter down the moment the menu exists), with the same save: without the wrap the
+  game spins at present 953 (the traced build counted 50 million function entries in that frame); with it the wrap
+  fires once and the map comes up (`0x6473cc` = 2) and runs on. A normal "Continue" 100 frames later: no wrap call,
+  the same states as the unpatched module.
+- **PD184.** Headless on the map: Enter, button 0, Enter + button 0 start the level; with Space added none does.
+  Browser: A on the map started the level (`CTRL.PLAY` 1, `CTRL.MAP` 0); with A held through the level start the
+  Space word stayed 0; a fresh A in the level set it (source PAD).
+- **PD185.** Headless through intro, menu, map and level start: without the change three ring reads of 18,554, 70,212
+  and 61,936 bytes at the music starts; with it none above 6,000 bytes. Browser: no stream piece above 6,000 bytes
+  from the intro to 3 s into level 1; music at real time through the level load.
+- Tests: `tests/movie-skip.test.js`, `tests/intro-skip-lifecycle.test.js` 34/34 pass. The full `npm test` cannot run in
+  this worktree: 187 of 1,313 fail on the 1.x port's generated assets (`public/assets`, `extracted/`), which only the
+  main checkout has.
+

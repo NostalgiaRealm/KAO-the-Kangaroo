@@ -358,6 +358,8 @@ GAME_HOOKS = {
     0x0047E730: {'hook': 'ringupdate', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     0x00499EB0: {'hook': 'lightfree', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     0x00465CB0: {'hook': 'glovepath', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    # the game timer (8 ms ticks; recomp/host/defects.js PD183: the tick wait 0x44b2b1 on a stopped timer)
+    0x004A4CB0: {'hook': 'timer', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.

@@ -9,7 +9,7 @@
 // 1.x port's controller (src/platform/input.js): an adaptation of this port, like the 1.x layout. A key rebound in
 // Customize is not followed: the button keeps pressing the default key (binding joyN there works with any layout).
 // In the menus, which take only Enter and Escape, A also confirms (recomp/host/dinput.js) and Start goes back.
-import { IN, SRC, setKeyBits } from './shared.js';
+import { CTRL, IN, SRC, setKeyBits } from './shared.js';
 import { KEYS } from './keys.js';
 
 // standard mapping button -> KeyboardEvent.code of the kao.set default
@@ -31,8 +31,9 @@ const BUTTON_KEYS = {
 // The touch controls (touch.js) are a second, virtual pad in the same layout: axes -1..1, buttons by standard index.
 export const virtualPad = { axes: [0, 0], buttons: new Set() };
 
-export function startGamepad(input) {
+export function startGamepad(input, ctrl) {
   const held = new Set();
+  let aWasUi = false;   // A went down in a menu or on the map: no Space until it is let go
   const poll = () => {
     const pad = [...(navigator.getGamepads?.() || [])].find((p) => p && p.connected);
     const now = new Set();
@@ -43,10 +44,17 @@ export function startGamepad(input) {
     };
     Atomics.store(input, IN.JOY_X, Math.round(axisOf(0) * 10000));
     Atomics.store(input, IN.JOY_Y, Math.round(axisOf(1) * 10000));
+    // In a menu or on the world map A confirms (recomp/host/dinput.js) and is not also Space, the jump key: the map does
+    // not take Enter while Space is down (0x4aea00; PD184).
+    // A held from such a confirm into the level it starts is not a jump there until it is let go.
+    const ui = ctrl && (Atomics.load(ctrl, CTRL.MENU) || Atomics.load(ctrl, CTRL.MAP));
+    const a = pad && pad.buttons[0], aDown = (!!a && (a.pressed || a.value > 0.5)) || virtualPad.buttons.has(0);
+    if (!aDown) aWasUi = false;
+    else if (ui) aWasUi = true;
     for (let b = 0; b < 32; b++) {
       const btn = pad && pad.buttons[b], down = (!!btn && (btn.pressed || btn.value > 0.5)) || virtualPad.buttons.has(b);
       Atomics.store(input, IN.JOY_BUTTONS + b, down ? 1 : 0);
-      if (down && BUTTON_KEYS[b]) now.add(BUTTON_KEYS[b]);
+      if (down && BUTTON_KEYS[b] && !(b === 0 && aWasUi)) now.add(BUTTON_KEYS[b]);
     }
     for (const code of now) if (!held.has(code)) setKeyBits(input, KEYS[code], SRC.PAD, true);
     for (const code of held) if (!now.has(code)) setKeyBits(input, KEYS[code], SRC.PAD, false);

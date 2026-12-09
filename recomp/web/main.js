@@ -42,7 +42,7 @@ const setKey = (e, down) => {
 window.addEventListener('keydown', (e) => { if (!e.repeat) setKey(e, true); });
 window.addEventListener('keyup', (e) => setKey(e, false));
 window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH)); });
-const pollGamepad = startGamepad(input);
+const pollGamepad = startGamepad(input, ctrl);
 const touchRoot = document.getElementById('touch');
 const touch = startTouch(touchRoot);
 const updateSkip = startSkip({ ctrl, input, canvas, sink, touchMode: () => touchRoot.classList.contains('on') });

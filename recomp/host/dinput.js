@@ -35,6 +35,7 @@ export function installDinput(m, host) {
   };
   const DEV = 'IDirectInputDeviceA';
 
+  let joyEnterReady = true;   // PD182: button 0 may act as Enter in a menu
   m.defineInterface(DEV, slots(27, [   // IDirectInputDevice2A: Poll is slot 25
     [0, 'QueryInterface', 2, (self, riid, pOut) => { self.refs++; u32[pOut >> 2] = self.addr; return S_OK; }],
     [1, 'AddRef', 0, (self) => ++self.refs],
@@ -66,8 +67,17 @@ export function installDinput(m, host) {
       // (0x458a60), never a joystick button, and in play Enter is KeyDROP (checkpoint). 0x557d40 is non-zero while a
       // menu is up (main, difficulty and pause menus; 0 in films and play: headless trace, docs/recomp.md).
       // and the stick moves through them as the arrow keys do (0x4aea00 reads only DIK_LEFT/RIGHT/UP/DOWN)
-      if (self.kind === 'keyboard' && input && input.joyButton && u32[0x557d40 >> 2] !== 0) {
-        if (input.joyButton(0)) u8[p + 0x1C] = 0x80;
+      // Only a press made while a menu is up (PD182): a button held from before counts after it is let go. Held through
+      // a film skip it would otherwise be a fresh Enter in the menu's first frame, choosing a row the player has not
+      // seen (and, for "Continue", freezing the original: PD183).
+      // the world map (0x6473cc, no menu) reads only the arrows and Enter too (0x4aea00): the same there (PD184)
+      const menuUp = u32[0x557d40 >> 2] !== 0 || u32[0x6473cc >> 2] !== 0;
+      if (self.kind === 'keyboard' && input && input.joyButton) {
+        if (!input.joyButton(0)) joyEnterReady = true;
+        else if (!menuUp) joyEnterReady = false;
+      }
+      if (self.kind === 'keyboard' && input && input.joyButton && menuUp) {
+        if (input.joyButton(0) && joyEnterReady) u8[p + 0x1C] = 0x80;
         const x = input.joyAxis(0), y = input.joyAxis(1);
         if (x < -5000) u8[p + 0xCB] = 0x80;
         if (x > 5000) u8[p + 0xCD] = 0x80;

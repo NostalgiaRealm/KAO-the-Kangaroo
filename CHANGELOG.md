@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The menu and level music no longer repeats its first second on the right channel; the music's two halves both play through, panned as in the original (PD179).
+- Skip works with a controller: hold A or Start for 2 seconds (PD180).
+- No overlapped music after skipping the logos, and no burst of old music when a track starts (PD181, PD185).
+- Holding A through a skipped film no longer chooses the first menu row by itself (PD182).
+- The game no longer freezes when Enter is pressed in the very frame a menu appears (an original defect, PD183).
+- A on a controller starts the selected level on the world map, and an A held from there is not a jump at the level's start (PD184).
+
 ## 2.1.0 — 2026-12-09
 
 The 1.x port's improvements, carried into the recompiled game. [Release notes](docs/releases/2.1.0.md).

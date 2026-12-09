@@ -44,6 +44,15 @@
 // times 0.05, truncated, times 4, at least 5. At a = 0, b = 0 or b/a below about 1e-8 the logarithms are not finite and
 // every such flight takes 5 ticks. Corrected for those cases only: the finite limit (a + b) or the same length through
 // asinh, with the original's quantization and minimum.
+//
+// The tick wait on a stopped timer (PD183, an original defect found in testing the recompiled port, not a 1.x one).
+// 0x44aad0, while 0x632cb4 is 0, runs the menu input 0x4485b0 on the first frame after a reset (0x557d3c = 0) and then
+// waits for the next 8 ms tick: do t = 0x4a4cb0() - [0x557d3c] while t < 1 (the call at 0x44b2b1). "Continue"
+// (0x449b50) sets 0x632cb4 and stops the timer (0x4a4d50: 0x628bd0 = 1), so an Enter newly pressed in that very frame
+// leaves the wait reading the stopped value forever: the game freezes. Corrected: called from that wait while the timer
+// is stopped and its stopped value has no tick left (it would never change), 0x4a4cb0 returns [0x557d3c] + 1, one tick; the loop then ends as on any frame (0x557d00 ticks, or
+// 0x632cb4 set at a fourth tick), and later frames skip the block as the original intends.
+const TIMER_STOPPED = 0x628bd0, TIMER_FROZEN = 0x628bd4, TICK_WAIT_RET = 0x44b2b6, TICKS_DONE = 0x557d3c;
 const LIGHTS = 0x63d4b0, LIGHT_SIZE = 0xa0;
 const GLOVE_ON = 0x566218, GLOVE_TICKS = 0x565938, GLOVE_A = 0x565904, GLOVE_B = 0x565900;
 
@@ -188,6 +197,16 @@ export function installDefectFixes(m, host) {
       try { return next(esp, ecx, edx, eax); } finally {
         u32[(p + 0x3c) >> 2] = a; u32[(p + 0x40) >> 2] = b; u32[SET_STATE >> 2] = orig;
       }
+    });
+  }
+  if (h.timer) {
+    m.wrap('timer', (esp, ecx, edx, eax, next) => {
+      const v = next(esp, ecx, edx, eax);
+      if (u32[esp >> 2] !== TICK_WAIT_RET || !(u32[TIMER_STOPPED >> 2] || u32[TIMER_FROZEN >> 2])) return v;
+      const done = u32[TICKS_DONE >> 2] | 0;
+      if ((v | 0) - done >= 1) return v;   // ticks still pending before the stop: the wait ends by itself
+      hit('tickWait');
+      return (done + 1) | 0;
     });
   }
 }
