@@ -4611,3 +4611,59 @@ Checks, Chromium (built-in pane, hidden; dev server), and the headless runner:
 | PD176 | Exit | 1.x: Exit is unavailable (a page cannot close its tab). Here the original Exit ends the program; show a screen that says so, with a button that starts the game again. |
 | PD177 | Pointer in menus and map | 1.x: the menus and the world map take mouse and touch clicks. To be investigated (menu rows and map regions in the original's data) before deciding. |
 | PD178 | Original defects | 1.x corrections of original defects (shared light slots PD006, keyed fade PD009, class11 ring PD008, sky UV corner, enemy particle class4 lifetime, class35, class28 and class45 uninitialized fields, character reflection RGB, proxy reflection buffer, straight glove path). Each: check whether it shows in the recompiled code, and correct it there with a narrow patch where it does. |
+
+### PD167–PD177 outcomes (2026-12-09)
+
+Source: branch `recomp`, commits `2826c714` (PD167), `34e3461f` (PD168–PD172, PD174), `bf0950e1` (PD175, PD176),
+`9193a8ce` (PD173), `d2ecf85f` (PD177); the game module rebuilt with `npm run recomp:build` at each hook change. Checks
+on the dev server (`npx vite`, port 5174) in the app's browser pane and with `tools/recomp/run-headless.mjs`; no real
+device, no production build yet. Where the implementation differs from the proposal, it says so.
+
+- **PD167 (`recomp/host/skip.js`, `recomp/web/skip.js`).** Browser: holding E filled half the ring at 1 s; the intro
+  started about 2.2 s after the hold began. A fresh hold in the intro reached the main menu; after a reload the logos
+  were skipped by themselves; a touch press in the intro reached the menu within 100 ms, the menu clean afterwards.
+  Headless: the intro starts at present 801 (24.6 s) without a skip and at present 52 with one.
+- **PD168.** Headless: with the ini line `0x55a0d8` = 1, without it 0. Browser: after 1.2 s of Right in level 1 Kao faced
+  the screen's right and the camera had turned after him. Not compared side by side with tank controls.
+- **PD169 — differs from the proposal.** Offering only the 32-bit texture formats left the menu logo and labels
+  invisible: the three alpha textures of the menu (one ARGB4444, two ARGB1555) arrived with alpha 0. The host now
+  offers RGB888X, ARGB1555, ARGB4444 (`dx6.js`, `host.textures32`), so opaque textures are 32-bit (237 distinct red
+  values at the menu against 46) and alpha textures stay 16-bit as the art needs; `BPP=32`. Browser: the menu renders
+  correctly.
+- **PD170.** Browser: with the page held (`CTRL.PAUSED`) for 3 s the game drew 1 frame, then went on at 60 fps; the
+  held time is taken off the game's and the sound clocks (`worker.js`). A window blur in level 1 opened the game's own
+  pause menu (flag `0x557d40` 1; level flag `0x55b07c` = 1 is the "in a level" test). The Escape is held until the
+  game has drawn three more frames, so a held game thread still sees it.
+- **PD171.** More than 80 ms between presents: the rest goes to `clock.offsetUs` (game time only; `rdtsc` now reads
+  `gameUs()` like `timeGetTime`). Not measured on a slow device.
+- **PD172 — differs from the proposal.** `Rate` stays 22,050; the loader cap is real here (`0x49d800`), so a wrap of
+  the converter `0x4a64e0` (`recomp/host/effect-rate.js`) asks for the file's own rate and marks the buffer with the
+  ratio (`dsound.js` scale), so the game's frequencies keep their meaning. Headless: three level-1 buffers at 44,100
+  instead of 22,050. Not listened to.
+- **PD173 — investigated, then implemented as an option.** `0x495230` sets focal lengths width·0.5 and height·0.625
+  (or both from a FOV), the clip slopes `0x5b45c0/c4` and, through `0x472040`, the view planes `0x57d6a8..` that
+  `0x4a5800` culls with; a wide mode therefore stretches the 4:3 view. A wrap (`recomp/host/widescreen.js`) divides
+  the x focal length and clip slope by e = 3w/4h and turns the two side planes to e times their slope; the host lists
+  one more mode, the window's shape at 480 lines. Headless at 854×480: focal 320/300, clip 0.749, side plane
+  (0.600, −0.800); at 640×480 unchanged (320/300, 1, 0.707). Browser at 854×480: the menu scene and level 1 show more
+  at the sides with the original vertical view. The 2D stays as the game lays it out: 37 functions scale it to the
+  mode's width (`0x632c88`), so menu text is drawn 1.33 times wider. Hence opt-in, Options → Widescreen, next start.
+- **PD174 (`recomp/web/options.js`, `settings.js`).** Browser: the ⚙ button shows in menus only; the dialog opened;
+  picture scale 1 applied at once and back to auto (2); volume stored; the save export lists `current.sav`. Fullscreen
+  and the dead zone with a real controller not checked.
+- **PD175.** Browser, `WEBGL_lose_context`: the page said the graphics were reset; after `restoreContext` 15 of 15
+  textures were back and the menu drew correctly. (A first run restored 1 of 15: the re-upload ran while still marked
+  lost; fixed before the commit.)
+- **PD176.** Browser: Exit from the main menu shows the end screen with Play again. On the way the game had raised
+  "Couldnt release DirectSound object !" (`0x49c8a0` requires `IDirectSound::Release` to return 0): the host's
+  `DirectSoundCreate` added a second reference to an object that already starts at one. Host correction: one reference
+  per creation, as Windows; Exit is then clean.
+- **PD177 (`recomp/host/menu-pointer.js`).** The menu page is the 0x34-byte row table at `*0x55ac40` with the
+  selection at `0x55ac3c`; `0x4594f0` draws the rows through `0x457bf0` at their y; `0x458a90` moves on newly pressed
+  Up/Down and activates on Enter, polling key state. A wrap of the two draw functions keeps the rows' y; the pointer
+  presses Up/Down (two frames each) until the row is selected, and a click presses Enter, so sounds, callbacks and
+  skipped rows stay the original's. World map: pictures at `0x645250 + 0x110·i` (screen x, y, w, h; +0x14 unlocked),
+  neighbour table `0x4dfe44` used by `0x4aea00`; a click on an unlocked level presses the shortest key path, then
+  Enter. Browser: hover selected Options and Exit; a click on New game opened the difficulty page, Normal started
+  level 1, Back to map in the pause menu opened the map, a click on a locked level did nothing, a click on level 1
+  started it. A path over several levels was not exercised (only level 1 unlocked).

@@ -37,7 +37,7 @@ stays on the `javascript-port` branch.
 | `dinput.js` | DirectInput keyboard (DIK scancodes) and mouse |
 | `avi.js` | AVIFIL32: RIFF/AVI parsing and a Cinepak decoder for `x-ray.avi` and `tate.avi` |
 | `gdi.js` | DIB bitmaps, memory DCs, `StretchBlt` onto a surface DC (the film frames, `LLload.bmp`) |
-| `config.js` | the `kao.ini` the original launcher writes (640×480×16, rdx6, sound on 22 kHz) |
+| `config.js` | the `kao.ini` the original launcher writes (640×480×16, rdx6, sound on 22 kHz); the page writes BPP 32 and CameraRelativeControll |
 
 The whole program runs in one worker (`recomp/web/worker.js`) and blocks where the original blocks:
 - **Flip** waits for the next 60 Hz frame (the original waits for the vertical blank).
@@ -83,6 +83,22 @@ Then open `http://127.0.0.1:5174/recomp.html`.
 
 A key rebound in Options → Customize is not followed by the gamepad and touch buttons, which press the default keys;
 joy1–joy16 can be bound there directly.
+
+## Improvements of the 1.x port (PD167–PD178)
+
+| What | How | Record |
+|---|---|---|
+| Skip logos and films | hold E or the Skip ring 2 s (a press on touch); the logos run out at 100× clock speed, films get Escape; logos skipped by themselves once seen (`host/skip.js`, `web/skip.js`) | PD167 |
+| Camera-relative controls | `kao.ini CameraRelativeControll = 1`; Options → Movement controls: tank | PD168 |
+| Full colour | `BPP=32`; opaque textures RGB888X, alpha textures ARGB1555/4444 | PD169 |
+| Focus loss | the game's clock stands while the page is hidden; blur in play opens the game's pause menu | PD170 |
+| Catch-up limit | at most 80 ms of game time per frame | PD171 |
+| Effects at their own rate | wrap of the WAV converter `0x4a64e0` (`host/effect-rate.js`) | PD172 |
+| Widescreen (option) | a mode of the window's shape; wrap of the projection `0x495230` keeps the vertical view (`host/widescreen.js`); the game's 2D is drawn wider | PD173 |
+| Page options | ⚙ in menus or F10: volume, picture scale, touch, movement, widescreen, dead zone, save export, fullscreen (`web/options.js`) | PD174 |
+| Lost WebGL context | textures kept and uploaded again on restore | PD175 |
+| Exit | an end screen with Play again | PD176 |
+| Pointer and touch in menus and on the map | rows and map pictures read from the game; drives its own Up/Down/arrows/Enter (`host/menu-pointer.js`) | PD177 |
 
 ## Production build
 
