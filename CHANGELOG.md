@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Options: the Picture select is replaced by 3D resolution (Auto: the screen's own pixels, or 480p–2160p), a render scale slider (25–200 %) and edge smoothing (MSAA off, 2×, 4×, 8×), as in the A2 Racer 4 port; the dialog shows the size and samples in use. An earlier Picture choice is taken over (PD193).
 - The picture fits every screen shape on its own: the game starts in a mode of the window's shape (4:3 to 21:9) with the original vertical view; wider screens get 21:9 with bars at the sides, phones held upright the original 4:3 across the full width. Options → Picture shape → 4:3 (original) keeps the original mode (PD187).
 - In a wide mode the HUD, texts, menu logos, loading and splash pictures and the world map keep their 4:3 shape instead of being stretched (PD188, PD191).
 

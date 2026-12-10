@@ -50,7 +50,8 @@
   #options::backdrop { background: rgba(0,0,0,.6); }
   #options h2 { margin: 0 0 12px; font-size: 18px; }
   #options label { display: grid; grid-template-columns: 11em 1fr auto; align-items: center; gap: 10px; margin: 10px 0; }
-  #options fieldset { border: 1px solid #445; border-radius: 8px; margin: 14px 0 0; padding: 6px 12px 10px; }
+  #options fieldset { border: 1px solid #445; border-radius: 8px; margin: 14px 0 0; padding: 6px 12px 10px; min-width: 0; }
+  #options label > select { min-width: 0; }   /* a long save name must not push the dialog wider (PD193) */
   #options .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
   #options button, #options select { font: inherit; padding: 6px 10px; }
   #options .small { font-size: 13px; opacity: .8; margin: 4px 0 0; }
@@ -66,7 +67,10 @@
   <h2>Options</h2>
   <form id="options-form" method="dialog">
     <label>Master volume <input name="volume" type="range" min="0" max="1" step="0.01"><span></span></label>
-    <label>Picture <select name="scale"><option value="auto">Auto (screen)</option><option value="1">640×480</option><option value="2">1280×960</option><option value="3">1920×1440</option><option value="4">2560×1920</option></select><span></span></label>
+    <label>3D resolution <select name="resolution"><option value="auto">Auto (screen)</option><option value="480">480p (original)</option><option value="720">720p</option><option value="960">960p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="1920">1920p</option><option value="2160">2160p</option></select><span></span></label>
+    <label>Render scale <input name="renderScale" type="range" min="25" max="200" step="5"><output id="renderScale-value"></output></label>
+    <label>Edge smoothing <select name="msaa"><option value="0">Off</option><option value="2">2× MSAA</option><option value="4">4× MSAA</option><option value="8">8× MSAA</option></select><span></span></label>
+    <p id="picture-info" class="small" role="status"></p>
     <label>Touch controls <select name="touch"><option value="auto">Auto</option><option value="on">Always on</option><option value="off">Off</option></select><span></span></label>
     <label>Movement controls <select name="controls"><option value="camera">Camera-relative</option><option value="tank">Tank controls (original PC)</option></select><span></span></label>
     <label>Picture shape <select name="aspect"><option value="auto">Fit the screen</option><option value="4:3">4:3 (original)</option></select><span></span></label>

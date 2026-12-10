@@ -4994,3 +4994,55 @@ Check (the app's pane, 1280×720 → mode 854×480, first ice level, the framebu
 left column at scales 2–3; at scale 4 also the right column and bottom row after the first step); the outer row or
 column differs from the 4th one in by the same amount as rows inside do. Not checked: other levels, a 4:3 mode,
 other browsers (the shader change is plain GLSL ES 3.0).
+
+## PD193 — 3D resolution, render scale and MSAA settings (browser adaptation, 2026-12-10)
+
+**Proposed** (requested: MSAA and a resolution slider as in the A2 Racer 4 port). Model: A2 Racer 4
+(`source/settings.js`, `source/ui/settings-panel.js`): a 3D resolution select (`auto` = the screen's own pixels, or a
+preset height) and a render scale slider 25–200 % in steps of 5 that multiplies it, with the effective size and a
+GPU-limit note shown; A2 left out the MSAA of its reference, RedCat SuperKarts, whose recomp
+(`source/render/gl-renderer.js`, `source/menu/settings.js`) has it: off by default, 2×/4×/8×, the largest count both
+the colour and the depth buffer support up to the request (`chooseMultisampleCount`), said in the dialog when it
+falls back.
+
+Here (all page-side; the game and its 640×480 layout are not touched): the Options' "Picture" select (`scale`:
+auto = ceil(canvas height / 480), or 1–4 × the mode) becomes
+- `resolution`: `auto` (the picture's height in screen pixels, as shown: the canvas height, or less with bars above
+  and below) or 480 (original), 720, 960, 1080, 1440, 1920, 2160 lines; an old `scale` n is taken over as 480·n;
+- `renderScale`: 25–200 %, default 100;
+- `msaa`: 0 (off, default), 2, 4, 8.
+The framebuffer is the game's mode (W×480) times height/480, any fraction, within the GPU's largest texture and
+renderbuffer side. With MSAA the game draws into multisampled colour and depth renderbuffers (they keep their content
+between frames, as the back buffer the game draws into does: nothing reads it within a frame), resolved into the
+framebuffer texture once per frame before it is shown or read. The 3D vertex mapping of PD192 is kept, per axis
+(half a texel, the half-texel stretch above the original size). `?scale=` stays for checks.
+
+### PD193 outcome
+
+Implemented as proposed (`recomp/render/gl-renderer.js` plan/target/resolve/info, `recomp/web/settings.js`,
+`recomp/web/options.js`, `recomp.html`, `recomp/web/main.js`), with two changes found while checking:
+- PD192's half-texel stretch made up for the game's clip (width − 0.25) only up to about 5.7 times the mode: at 2160p
+  × 200 % (7686×4320) 12,008 edge pixels kept the fill colour. And MSAA samples lie off the texel centres, so a
+  shift that leaves the first centre just inside still leaves samples out: one fill-colour pixel at (0,0) at 1080p
+  with 2× MSAA. Now only at the mode's own size without MSAA is the original mapping used (centres at integer
+  coordinates, top-left rule, PD192); at every other size and with MSAA the game's clip 0..width−0.25 ×
+  0..height−0.25 is mapped exactly onto the whole buffer.
+- The Options dialog was wider than its box (a horizontal scrollbar, the Export button cut off) before this change:
+  the export row's select took the width of its longest save name. Selects in a row may now shrink (`min-width: 0`).
+
+Checks (the app's pane, Electron Chromium 156, 1280×720 → mode 854×480, first ice level, settings changed through the
+Options form as a player would; GPU offers 2, 4, 8 samples):
+- size: auto 100 % → 1280×719 (the picture's height as shown, one row of letterbox rounding), auto 50 % → 640×360,
+  auto 150 % → 1920×1079, 480p → 854×480, 1080p → 1922×1080, 1080p 200 % → 3843×2160, 2160p 200 % → 7686×4320
+  (not limited: the GPU's side limit is larger), 720p 25 % → 320×180; the dialog's line names the size and samples;
+  `gl.getError()` 0 after each;
+- edges, after the change: framebuffer read at full size for 10 combinations (480p with 0/4/8×, auto with 0/2×,
+  1080p 2×, 1080p 125 % 8×, 2160p 200 % 8×, 720p 25 % with 0/4×): no pixel of the fill colour on any edge, and the
+  outer row/column is not nearer to it than the third one in;
+- MSAA: on a paused frame (two grabs 0.5 s apart differ in 0 pixels) 4× changes 2,744 of 920,320 pixels, on polygon
+  edges (Kao's outline: the stair steps are smoothed; the 2D pause text is unchanged);
+- settings: an old `scale` 3 / 1 / 'auto' loads as 1440 / 480 / auto; out-of-range values fall back or are clamped
+  to steps of 5; a saved set reloads into the form.
+Not checked: Firefox and WebKit (the WebGL2 calls used — `renderbufferStorageMultisample`, `blitFramebuffer`,
+`getInternalformatParameter` — are standard WebGL2), a GPU without MSAA (its note is in the dialog code, not seen),
+a real phone, frame rate at large sizes.

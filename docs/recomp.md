@@ -95,7 +95,7 @@ joy1–joy16 can be bound there directly.
 | Catch-up limit | at most 80 ms of game time per frame | PD171 |
 | Effects at their own rate | wrap of the WAV converter `0x4a64e0` (`host/effect-rate.js`) | PD172 |
 | Picture shape (automatic) | a mode of the window's shape, 4:3 to 21:9 (wider: 21:9 with side bars; upright phones: 4:3); wrap of the projection `0x495230` keeps the vertical view (`host/widescreen.js`); the game's 2D is drawn wider; Options can keep 4:3 | PD173, PD187 |
-| Page options | ⚙ in menus or F10: volume, picture scale, touch, movement, picture shape, dead zone, save export, fullscreen (`web/options.js`) | PD174 |
+| Page options | ⚙ in menus or F10: volume, 3D resolution, render scale, MSAA, touch, movement, picture shape, dead zone, save export, fullscreen (`web/options.js`) | PD174, PD193 |
 | Lost WebGL context | textures kept and uploaded again on restore | PD175 |
 | Exit | an end screen with Play again | PD176 |
 | Pointer and touch in menus and on the map | rows and map pictures read from the game; drives its own Up/Down/arrows/Enter (`host/menu-pointer.js`) | PD177 |

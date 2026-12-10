@@ -1,6 +1,8 @@
 // WebGL2 replay of one frame of recorder ops (recomp/host/recorder.js) as Direct3D 6 on a TNT2-class card would draw
-// them. The picture is drawn into a framebuffer of the game's screen size times `scale` (it persists between frames, as
-// the back buffers' memory does), then scaled onto the canvas at 4:3.
+// them. The picture is drawn into a framebuffer of the game's screen size times a scale (it persists between frames, as
+// the back buffers' memory does), then scaled onto the canvas at the mode's shape. The scale comes from the page's 3D
+// resolution and render scale (PD193: any fraction, within the GPU's largest side); with MSAA (2/4/8 samples, as the
+// GPU offers) the game draws into multisampled buffers, resolved into the framebuffer once per frame.
 //
 // What kao.exe + rdx6f.dll use (run-headless.mjs over the boot, the films and the first 3D scenes): only pre-transformed
 // vertices (D3DFVF_XYZRHW: triangle strips and fans), stage 0 only (COLOROP default MODULATE, ALPHAOP MODULATE texture x
@@ -11,17 +13,16 @@
 const VS3D = `#version 300 es
 in vec4 aPos; in vec4 aDiff; in vec4 aSpec; in vec2 aUV;
 uniform vec2 uScreen;
-uniform float uHalf;   // (0.5 - 1/16) framebuffer texel in game pixels (PD192)
-uniform vec2 uStretch;  // 1, or above scale 1 half a texel more over the screen (PD192)
+uniform vec2 uHalf;     // at the original size: 0.5 - 1/16 (pixel centres); else 0 (PD192, PD193)
+uniform vec2 uStretch;  // at the original size: 1; else the game's clip (width - 0.25) out to the edge (PD192, PD193)
 out vec4 vDiff; out vec4 vSpec; out vec2 vUV;
 void main() {
-  // Direct3D pixel centres are at integer coordinates, GL's at +0.5 (of the framebuffer's texels: at scale 1 the game's
-  // own rasterisation; a shift of half a game pixel at scale s would leave the first 0.5 s texel rows and columns
-  // uncovered). 1/16 texel less, so a centre on an edge is inside on the left and top and outside on the right and
-  // bottom: Direct3D's top-left rule (GL's own tie-break, under the y flip, left the top row out). The game clips its
-  // 3D to 0..width-0.25 and 0..height-0.25 (measured), which covers every pixel centre at scale 1; above it the
-  // mapping is stretched by half a texel so the last texel row and column are covered too (PD192). rhw is 1/w, so w
-  // restores perspective correction
+  // At the mode's own size without MSAA: Direct3D pixel centres are at integer coordinates, GL's at +0.5; 1/16 less,
+  // so a centre on an edge is inside on the left and top and outside on the right and bottom, Direct3D's top-left rule
+  // (GL's own tie-break, under the y flip, left the top row out). The game clips its 3D to 0..width-0.25 and
+  // 0..height-0.25 (measured), which covers every pixel centre there. At any other size, and with MSAA (samples off
+  // the centres), that clip is mapped exactly onto the whole buffer: a fixed shift left edge rows and columns uncovered
+  // (PD192, PD193). rhw is 1/w, so w restores perspective correction
   float rhw = abs(aPos.w) < 1e-9 ? 1e-9 : aPos.w;
   float w = 1.0 / rhw;
   vec2 p = (aPos.xy * uStretch + uHalf) / uScreen * 2.0 - 1.0;
@@ -156,12 +157,19 @@ function compile(gl, vs, fs) {
 const RS_DEFAULTS = { 7: 1, 14: 1, 15: 0, 19: 2, 20: 1, 22: 3, 23: 4, 24: 0, 25: 8, 27: 0, 28: 0, 29: 0, 34: 0, 41: 0, 47: 0 };
 
 export class GLRenderer {
-  constructor(canvas, { scale = 2 } = {}) {
+  /**
+   * scale: a fixed framebuffer scale (checks, ?scale=), else the picture settings decide (configure): resolution 'auto'
+   * (the picture's height on the canvas) or a height in lines, renderScale in %, msaa 0/2/4/8.
+   */
+  constructor(canvas, { scale = null, resolution = 'auto', renderScale = 100, msaa = 0 } = {}) {
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false });
     if (!gl) throw new Error('WebGL2 is not available');
     this.gl = gl;
     this.canvas = canvas;
-    this.scale = scale;
+    this.fixed = scale > 0 ? scale : null;
+    this.picture = { resolution, renderScale, msaa };
+    this.scale = 1;            // framebuffer height over the mode's
+    this.limited = false;      // the wanted size was over the GPU's largest side
     // A lost context (PD175, the 1.x port's PD091): drawing stops until the browser gives it back, then every GL object
     // is made again and each texture uploaded again from its last upload (kept), and the game's frames go on.
     this.kept = new Map();       // texture id -> its last upload's arguments
@@ -178,7 +186,14 @@ export class GLRenderer {
   /** Every GL object the renderer keeps (programs, buffers, vertex arrays), made for the current context. */
   initGL() {
     const gl = this.gl;
-    this.fbo = null;
+    this.fbo = null;           // the framebuffer: its colour texture is what show() presents and snapshot() reads
+    this.drawFbo = null;       // with MSAA: the multisampled buffers the game draws into, resolved into fbo
+    this.fbW = 0; this.fbH = 0; this.samples = 0;
+    // MSAA: the counts both the colour and the depth buffers take (the SuperKarts recomp's supportedSamples)
+    const counts = (f) => { try { return Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER, f, gl.SAMPLES) || []); } catch (e) { return []; } };
+    const depthCounts = new Set(counts(gl.DEPTH_COMPONENT24));
+    this.supportedSamples = [...new Set(counts(gl.RGBA8).filter((v) => v >= 2 && depthCounts.has(v)))].sort((a, b) => a - b);
+    this.maxSide = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)) || 4096;
     this.p3 = compile(gl, VS3D, FS3D);
     this.p2 = compile(gl, VS2D, FS2D);
     this.pg = compile(gl, VSG, FSG);
@@ -221,20 +236,49 @@ export class GLRenderer {
     if (this.onContext) this.onContext(false);
   }
 
-  /** A new scale (Options): the framebuffer is made anew at the next frame. */
-  setScale(s) {
-    if (s === this.scale) return;
-    this.scale = s;
-    this.screen = { w: 0, h: 0 };
+  /** A fixed scale (checks): the framebuffer is made anew at the next frame if its size changes. */
+  setScale(s) { this.fixed = s > 0 ? s : null; }
+
+  /** The picture settings (Options, PD193); they take effect at the next frame. */
+  configure({ resolution, renderScale, msaa }) { this.picture = { resolution, renderScale, msaa }; }
+
+  /** The sample count used for a request: the largest supported one up to it, else the smallest (SuperKarts' rule). */
+  chooseSamples(requested) {
+    if (!(requested >= 2)) return 0;
+    const v = this.supportedSamples;
+    return v.filter((n) => n <= requested).at(-1) ?? v[0] ?? 0;
   }
 
-  /** The framebuffer for a screen of w x h (made anew when the game's mode or the scale changes). */
+  /** The framebuffer for a mode of w x h: its size (W x H), whether the GPU's limit cut it, and the MSAA samples. */
+  plan(w, h) {
+    let s = this.fixed;
+    if (!s) {
+      const c = this.canvas, p = this.picture;
+      const shown = Math.min(c.height || h, ((c.width || w) * h) / w);   // the picture's height on the canvas, in pixels
+      const base = p.resolution === 'auto' ? shown : Number(p.resolution) || shown;
+      s = (base * (Number(p.renderScale) || 100)) / 100 / h;
+    }
+    const fit = Math.min(s, this.maxSide / w, this.maxSide / h);
+    return {
+      W: Math.max(16, Math.min(this.maxSide, Math.round(w * fit))), H: Math.max(16, Math.min(this.maxSide, Math.round(h * fit))),
+      limited: fit < s - 1e-9, samples: this.chooseSamples(this.picture.msaa | 0),
+    };
+  }
+
+  /** What the picture is drawn at now (Options shows it). */
+  info() {
+    return { width: this.fbW, height: this.fbH, limited: this.limited, samples: this.samples, requested: this.picture.msaa | 0, supported: this.supportedSamples };
+  }
+
+  /** The framebuffer for a screen of w x h (made anew when the game's mode, its size or the samples change). */
   target(w, h) {
-    const gl = this.gl;
-    if (this.screen.w === w && this.screen.h === h && this.fbo) return;
+    const gl = this.gl, plan = this.plan(w, h);
+    if (this.fbo && this.screen.w === w && this.screen.h === h && plan.W === this.fbW && plan.H === this.fbH && plan.samples === this.samples) return;
     if (this.fbo) { gl.deleteFramebuffer(this.fbo); gl.deleteTexture(this.color); gl.deleteRenderbuffer(this.depth); }
+    if (this.drawFbo) { gl.deleteFramebuffer(this.drawFbo); gl.deleteRenderbuffer(this.msColor); gl.deleteRenderbuffer(this.msDepth); this.drawFbo = null; }
     this.screen = { w, h };
-    const W = w * this.scale, H = h * this.scale;
+    const W = plan.W, H = plan.H;
+    this.fbW = W; this.fbH = H; this.samples = plan.samples; this.limited = plan.limited; this.scale = H / h;
     this.color = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.color);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, W, H);
@@ -256,16 +300,28 @@ export class GLRenderer {
     gl.disable(gl.SCISSOR_TEST);
     gl.colorMask(true, true, true, true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (this.samples > 1) {
+      // the game draws here; resolve() copies it into the framebuffer texture at the end of each frame
+      const rb = (format) => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, this.samples, format, W, H); return r; };
+      this.msColor = rb(gl.RGBA8);
+      this.msDepth = rb(gl.DEPTH_COMPONENT24);
+      this.drawFbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.drawFbo);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, this.msColor);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, this.msDepth);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    }
     // the game's back buffer (RGB565 / X8R8G8B8) has no alpha: destination alpha stays 1 (D3DBLEND_DESTALPHA reads 1)
     gl.colorMask(true, true, true, false);
   }
 
   /** A screen rect { l, t, r, b } as a GL scissor box in the framebuffer. */
   scissor(r) {
-    const gl = this.gl, s = this.scale, H = this.screen.h;
+    const gl = this.gl, H = this.screen.h, sx = this.fbW / this.screen.w, sy = this.fbH / H;
     const l = Math.max(0, r.l), t = Math.max(0, r.t), rr = Math.min(this.screen.w, r.r), b = Math.min(H, r.b);
+    const x0 = Math.round(l * sx), x1 = Math.round(rr * sx), y0 = Math.round((H - b) * sy), y1 = Math.round((H - t) * sy);
     gl.enable(gl.SCISSOR_TEST);
-    gl.scissor(l * s, (H - b) * s, Math.max(0, rr - l) * s, Math.max(0, b - t) * s);
+    gl.scissor(x0, y0, Math.max(0, x1 - x0), Math.max(0, y1 - y0));
   }
 
   sampler(stage) {
@@ -382,8 +438,8 @@ export class GLRenderer {
     }
     if (this.capture) { this.captured = ops; this.capture = false; }
     this.target(width, height);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
-    gl.viewport(0, 0, width * this.scale, height * this.scale);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.drawFbo || this.fbo);
+    gl.viewport(0, 0, this.fbW, this.fbH);
     // every vertex and index of the frame in one upload; indices made absolute (WebGL2 has no base vertex)
     let nv = 0, ni = 0;
     for (const o of ops) if (o[0] === 'draw' && o[2]) { nv += o[4]; ni += o[5] ? o[5].length : 0; }
@@ -448,9 +504,13 @@ export class GLRenderer {
           gl.useProgram(this.p3.p);
           gl.bindVertexArray(this.vao3);
           gl.uniform2f(this.p3.u.uScreen, width, height);
-          gl.uniform1f(this.p3.u.uHalf, (0.5 - 1 / 16) / this.scale);
-          if (this.scale > 1) gl.uniform2f(this.p3.u.uStretch, 1 + 0.5 / (this.scale * width), 1 + 0.5 / (this.scale * height));
-          else gl.uniform2f(this.p3.u.uStretch, 1, 1);
+          if (this.fbW === width && this.fbH === height && !this.samples) {   // the original's own pixels
+            gl.uniform2f(this.p3.u.uHalf, 0.5 - 1 / 16, 0.5 - 1 / 16);
+            gl.uniform2f(this.p3.u.uStretch, 1, 1);
+          } else {   // any other size, or MSAA (its samples lie off the texel centres): the clip exactly onto the buffer
+            gl.uniform2f(this.p3.u.uHalf, 0, 0);
+            gl.uniform2f(this.p3.u.uStretch, width / (width - 0.25), height / (height - 0.25));
+          }
           this.apply3d();
           const mode = PRIM[o[1]];
           if (o[5]) gl.drawElements(mode, o[5].length, gl.UNSIGNED_INT, i0 * 4);
@@ -462,12 +522,24 @@ export class GLRenderer {
       }
     }
     this.stats.frames++;
+    this.resolve();
     this.show();
+  }
+
+  /** With MSAA: the multisampled picture into the framebuffer texture (what show() and snapshot() read). */
+  resolve() {
+    if (!this.drawFbo) return;
+    const gl = this.gl;
+    gl.disable(gl.SCISSOR_TEST);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.drawFbo);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.fbo);
+    gl.blitFramebuffer(0, 0, this.fbW, this.fbH, 0, 0, this.fbW, this.fbH, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.drawFbo);
   }
 
   /** For checks: the picture as the game drew it (RGBA rows, top first), at w x h by nearest sampling. */
   snapshot(w = this.screen.w, h = this.screen.h) {
-    const gl = this.gl, W = this.screen.w * this.scale, H = this.screen.h * this.scale;
+    const gl = this.gl, W = this.fbW, H = this.fbH;
     const all = new Uint8Array(W * H * 4);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fbo);
     gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, all);
@@ -537,9 +609,9 @@ export class GLRenderer {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindTexture(gl.TEXTURE_2D, null);
       gl.bindVertexArray(null);
-      gl.viewport(0, 0, this.screen.w * this.scale, this.screen.h * this.scale);
-    } else gl.blitFramebuffer(0, 0, this.screen.w * this.scale, this.screen.h * this.scale, x, y, x + w, y + h, gl.COLOR_BUFFER_BIT, gl.LINEAR);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
+      gl.viewport(0, 0, this.fbW, this.fbH);
+    } else gl.blitFramebuffer(0, 0, this.fbW, this.fbH, x, y, x + w, y + h, gl.COLOR_BUFFER_BIT, gl.LINEAR);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.drawFbo || this.fbo);
     gl.colorMask(true, true, true, false);
   }
 }

@@ -7,7 +7,7 @@ import { startGamepad } from './gamepad.js';
 import { startTouch } from './touch.js';
 import { KEYS } from './keys.js';
 import { startSkip } from './skip.js';
-import { loadSettings, scaleFor, wideMode } from './settings.js';
+import { loadSettings, pictureOf, wideMode } from './settings.js';
 import { startOptions } from './options.js';
 
 const canvas = document.getElementById('screen');
@@ -26,7 +26,7 @@ function resize() {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = Math.round(canvas.clientWidth * dpr);
   canvas.height = Math.round(canvas.clientHeight * dpr);
-  if (renderer) { if (!params.get('scale')) renderer.setScale(scaleFor(settings, canvas)); renderer.show(); }
+  if (renderer) renderer.show();   // the framebuffer follows the new size at the next frame (gl-renderer.js plan)
 }
 window.addEventListener('resize', resize);
 
@@ -51,9 +51,9 @@ function apply(s) {
   sink.setVolume(s.volume);
   touch.setMode(s.touch);
   Atomics.store(ctrl, CTRL.DEADZONE, Math.round(s.deadzone * 10000));
-  if (renderer) { renderer.setScale(scaleFor(s, canvas)); renderer.show(); }
+  if (renderer) renderer.configure(pictureOf(s));
 }
-options = startOptions({ settings, apply, listSaves: () => store.all() });
+options = startOptions({ settings, apply, listSaves: () => store.all(), picture: () => (renderer ? renderer.info() : null) });
 apply(settings);
 // PD177: the pointer on the game's 640x480 layout for its menus (recomp/host/menu-pointer.js); the picture is fitted
 // to the canvas at the game's shape, as gl-renderer.js show() does
@@ -158,7 +158,7 @@ async function play(language) {
   document.getElementById('start').remove();
   sink.resume();
   resize();
-  renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || scaleFor(settings, canvas) });
+  renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || null, ...pictureOf(settings) });
   renderer.onContext = (lost) => say(lost ? 'The graphics were reset by the browser; waiting for them to come back…' : '');
   options.showGear(false);
   started = true;

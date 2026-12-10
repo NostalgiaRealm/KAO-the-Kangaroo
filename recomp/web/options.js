@@ -5,24 +5,43 @@ import { saveSettings } from './settings.js';
 
 const SAVE = /^(current|kao[1-9])\.sav$/;
 
-export function startOptions({ settings, apply, listSaves }) {
+export function startOptions({ settings, apply, listSaves, picture = () => null }) {
   const dialog = document.getElementById('options'), form = document.getElementById('options-form');
   const gear = document.getElementById('options-open');
   const status = document.getElementById('export-status');
   const field = (name) => form.elements.namedItem(name);
 
+  // the picture's size and samples as drawn (A2 Racer 4's effective-size line, SuperKarts' MSAA fallback note); the
+  // renderer takes a change at its next frame, so it is read again a moment later
+  const info = document.getElementById('picture-info');
+  const showPicture = () => {
+    const p = picture();
+    document.getElementById('renderScale-value').textContent = settings.renderScale + ' %';
+    if (!p || !p.width) { info.textContent = ''; return; }
+    let t = `3D picture: ${p.width} × ${p.height} pixels${p.limited ? ' · GPU limit' : ''}`;
+    if (p.requested) t += !p.samples ? ' · this graphics card has no MSAA: edge smoothing stays off'
+      : p.samples !== p.requested ? ` · ${p.requested}× MSAA is not available here: ${p.samples}× is used` : ` · ${p.samples}× MSAA`;
+    info.textContent = t;
+  };
+  let infoTimer = 0;
+  const showPictureSoon = () => { showPicture(); clearTimeout(infoTimer); infoTimer = setTimeout(showPicture, 150); };
   const fill = () => {
     field('volume').value = settings.volume;
-    field('scale').value = String(settings.scale);
+    field('resolution').value = settings.resolution;
+    field('renderScale').value = settings.renderScale;
+    field('msaa').value = String(settings.msaa);
     field('touch').value = settings.touch;
     field('controls').value = settings.controls;
     field('aspect').value = settings.aspect;
     field('deadzone').value = settings.deadzone;
     document.getElementById('deadzone-value').textContent = Math.round(settings.deadzone * 100) + ' %';
+    showPictureSoon();
   };
   form.addEventListener('input', () => {
     settings.volume = +field('volume').value;
-    settings.scale = field('scale').value === 'auto' ? 'auto' : +field('scale').value;
+    settings.resolution = field('resolution').value;
+    settings.renderScale = +field('renderScale').value;
+    settings.msaa = +field('msaa').value;
     settings.touch = field('touch').value;
     settings.controls = field('controls').value;
     settings.aspect = field('aspect').value;
@@ -30,6 +49,7 @@ export function startOptions({ settings, apply, listSaves }) {
     document.getElementById('deadzone-value').textContent = Math.round(settings.deadzone * 100) + ' %';
     saveSettings(settings);
     apply(settings);
+    showPictureSoon();
   });
 
   const exportSlot = document.getElementById('export-slot');
