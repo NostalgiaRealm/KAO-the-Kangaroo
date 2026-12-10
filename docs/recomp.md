@@ -268,3 +268,14 @@ Build `93ea289db9d6` (`build.json`, clean tree, still version 2.1.1: no release)
 - isolation headers on `/kao/`; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
 - in Chromium (built-in pane, no stored settings): at 1680×720 the game started in 1120×480; at 375×812 (mobile
   emulation) in 640×480 with touch controls on; both running the intro film. No sound check, no real phone.
+
+### Upload of 2026-12-10 (PD188–PD191)
+
+Build `917dbba7e3ab` (`build.json`, clean tree, still version 2.1.1: no release), game module `game/6984c961eabc/`
+(new: the 2D and map hooks). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200 `application/wasm`; a `kao.pak` range 206; `kao.exe` 404;
+  `/kao/classic/` 200; `kao.ico` 200 `image/x-icon` and linked from the page (`/favicon.ico` itself stays 404);
+- in Chromium (built-in pane, window hidden, start by script click): film skipped with E, main menu reached; over 15 s
+  of menu music 900 of 900 pumps had both rings at the same time, no break, music on the music tap (level up to
+  0.38), effects tap silent; no console errors. Not listened to; no other browser on the live site.
