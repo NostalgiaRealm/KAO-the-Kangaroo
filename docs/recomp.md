@@ -279,3 +279,16 @@ Build `917dbba7e3ab` (`build.json`, clean tree, still version 2.1.1: no release)
 - in Chromium (built-in pane, window hidden, start by script click): film skipped with E, main menu reached; over 15 s
   of menu music 900 of 900 pumps had both rings at the same time, no break, music on the music tap (level up to
   0.38), effects tap silent; no console errors. Not listened to; no other browser on the live site.
+
+### Upload of 2026-12-10 (PD192)
+
+Build `8026101fbc36` (`build.json`, clean tree, still version 2.1.1: no release), same game module
+`game/6984c961eabc/` (only the page's renderer changed). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the page's script has the
+  new shader (`uStretch`);
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- in Chromium (built-in pane, 1280×720, `?scale=3`, the site's own profile): map → first level; the framebuffer read
+  back at full resolution has no edge row or column apart from the picture (the outer lines differ from the 4th one
+  in about as much as inner lines do; row 0 is picture, not the fill colour). Other scales were checked on the dev
+  server only.
