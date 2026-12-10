@@ -11,12 +11,20 @@
 const VS3D = `#version 300 es
 in vec4 aPos; in vec4 aDiff; in vec4 aSpec; in vec2 aUV;
 uniform vec2 uScreen;
+uniform float uHalf;   // (0.5 - 1/16) framebuffer texel in game pixels (PD192)
+uniform vec2 uStretch;  // 1, or above scale 1 half a texel more over the screen (PD192)
 out vec4 vDiff; out vec4 vSpec; out vec2 vUV;
 void main() {
-  // Direct3D pixel centres are at integer coordinates, GL's at +0.5; rhw is 1/w, so w restores perspective correction
+  // Direct3D pixel centres are at integer coordinates, GL's at +0.5 (of the framebuffer's texels: at scale 1 the game's
+  // own rasterisation; a shift of half a game pixel at scale s would leave the first 0.5 s texel rows and columns
+  // uncovered). 1/16 texel less, so a centre on an edge is inside on the left and top and outside on the right and
+  // bottom: Direct3D's top-left rule (GL's own tie-break, under the y flip, left the top row out). The game clips its
+  // 3D to 0..width-0.25 and 0..height-0.25 (measured), which covers every pixel centre at scale 1; above it the
+  // mapping is stretched by half a texel so the last texel row and column are covered too (PD192). rhw is 1/w, so w
+  // restores perspective correction
   float rhw = abs(aPos.w) < 1e-9 ? 1e-9 : aPos.w;
   float w = 1.0 / rhw;
-  vec2 p = (aPos.xy + 0.5) / uScreen * 2.0 - 1.0;
+  vec2 p = (aPos.xy * uStretch + uHalf) / uScreen * 2.0 - 1.0;
   gl_Position = vec4(p.x * w, -p.y * w, (aPos.z * 2.0 - 1.0) * w, w);
   vDiff = aDiff.zyxw; vSpec = aSpec.zyxw; vUV = aUV;
 }`;
@@ -230,6 +238,9 @@ export class GLRenderer {
     this.color = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.color);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, W, H);
+    // the present pass's bilinear filter must not wrap round to the opposite edge (PD192)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.bindTexture(gl.TEXTURE_2D, null);
     this.depth = gl.createRenderbuffer();
     gl.bindRenderbuffer(gl.RENDERBUFFER, this.depth);
@@ -437,6 +448,9 @@ export class GLRenderer {
           gl.useProgram(this.p3.p);
           gl.bindVertexArray(this.vao3);
           gl.uniform2f(this.p3.u.uScreen, width, height);
+          gl.uniform1f(this.p3.u.uHalf, (0.5 - 1 / 16) / this.scale);
+          if (this.scale > 1) gl.uniform2f(this.p3.u.uStretch, 1 + 0.5 / (this.scale * width), 1 + 0.5 / (this.scale * height));
+          else gl.uniform2f(this.p3.u.uStretch, 1, 1);
           this.apply3d();
           const mode = PRIM[o[1]];
           if (o[5]) gl.drawElements(mode, o[5].length, gl.UNSIGNED_INT, i0 * 4);

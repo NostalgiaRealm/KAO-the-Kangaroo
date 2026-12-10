@@ -12,6 +12,7 @@
 - When the browser holds the sound back (a start without a click), the next click or key press turns it on, and the page says so meanwhile (PD186).
 - Menu music no longer restarts over itself or drifts between its left and right halves; both run on one clock and go through the music volume (PD189).
 - The page has the game's icon (no more favicon 404), and on narrow touch screens the touch buttons no longer sit under the ⚙ (PD190).
+- No more coloured line (blue in the ice levels) along the picture's edges in a level when the picture is drawn above its original size (PD192).
 
 ## 2.1.1 — 2026-12-09
 

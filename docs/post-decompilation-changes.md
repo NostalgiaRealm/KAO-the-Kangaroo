@@ -4963,3 +4963,34 @@ Check (the app's pane, 1280×720 → mode 854×480, main menu → Continue → m
 black sides, the parts and the selected level's frame on their pictures before and after the move, the numbers
 unstretched. The pointer reads the same rectangles (menu-pointer.js), so its hit areas follow; a click on a level
 was not tried. Not checked: 21:9, and a mode change while the map is up.
+
+## PD192 — No coloured line along the picture's edges at a picture scale above 1 (renderer, 2026-12-10)
+
+**Proposed** (reported: a blue border around the picture in a level). Found: the renderer draws into a framebuffer of
+the mode times `scale` (Options → picture, `auto` = ceil(window height / 480), 2–4 on usual screens). The 3D vertex
+shader maps Direct3D's pixel centres (integer coordinates) to GL's with a shift of +0.5 *game* pixel
+(`recomp/render/gl-renderer.js` VS3D). At scale 1 that is exact; at scale s the game's full-screen geometry
+(0..width) then starts 0.5·s texels in, so the first 1 (scale 2, 3) or 2 (scale 4) texel rows at the top and columns
+at the left keep the clear colour (a level's sky/fog: blue in the ice levels; measured at scale 3 in the first level:
+framebuffer row 0 = (200,200,200), canvas column 0 a 50/50 mix of it). The present pass samples the framebuffer with
+the texture's default REPEAT wrap, so where the picture is magnified the line also reaches the opposite edges.
+Change: the shift becomes half a framebuffer texel, 0.5/scale game pixel (unchanged at scale 1: the original
+rasterisation), and the framebuffer texture gets CLAMP_TO_EDGE. The game's 2D path (rect edges) is not affected.
+
+### PD192 outcome
+
+Implemented with two additions found while checking:
+- Row 0 stayed (200,200,200) with the shift at half a texel. The frame's ops show the game filling the whole screen
+  0xFFC8C8C8 each frame (`fill` 0..854 × 0..480), then drawing its 3D from y = 0. With texel centres on the
+  game's integer edges, GL's tie-break (under the y flip) left the top row out where Direct3D's top-left rule takes
+  it in. This tie also existed at scale 1 (row 0 never covered by the 3D before this change). The shift is now
+  (0.5 − 1/16) texel: a centre on an edge is inside on the left/top, outside on the right/bottom, as in Direct3D.
+- The game clips its 3D to x ≤ width − 0.25 and y ≤ 479.75 (measured: largest vertex x 853.75, y 479.75 at
+  854×480; smallest 0). At scale 4 no shift covers both the first and the last texel, so above scale 1 the mapping
+  is also stretched by half a texel over the width and height (`uStretch`); scale 1 stays a pure shift.
+
+Check (the app's pane, 1280×720 → mode 854×480, first ice level, the framebuffer read back at full resolution after
+`setScale` 4, 3, 2, 1): no edge pixel of the fill colour on any of the four edges at any scale (before: top row and
+left column at scales 2–3; at scale 4 also the right column and bottom row after the first step); the outer row or
+column differs from the 4th one in by the same amount as rows inside do. Not checked: other levels, a 4:3 mode,
+other browsers (the shader change is plain GLSL ES 3.0).
