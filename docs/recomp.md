@@ -292,3 +292,15 @@ Build `8026101fbc36` (`build.json`, clean tree, still version 2.1.1: no release)
   back at full resolution has no edge row or column apart from the picture (the outer lines differ from the 4th one
   in about as much as inner lines do; row 0 is picture, not the fill colour). Other scales were checked on the dev
   server only.
+
+### Upload of 2026-12-10 (PD193)
+
+Build `f051109693ac` (`build.json`, clean tree, still version 2.1.1: no release), same game module
+`game/6984c961eabc/` (only the page changed). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the page has the 3D
+  resolution, render scale and MSAA controls;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- in Chromium (built-in pane, 1280×720, the site's profile without stored settings): the Options form loaded the
+  defaults (auto, 100 %, off); edge smoothing set to 4× there, then map → first level: drawn at 1280×719 with 4
+  samples, no fill-colour pixel on the edges, `gl.getError()` 0. The stored settings were removed again afterwards.
