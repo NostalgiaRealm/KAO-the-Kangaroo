@@ -304,3 +304,14 @@ Build `f051109693ac` (`build.json`, clean tree, still version 2.1.1: no release)
 - in Chromium (built-in pane, 1280×720, the site's profile without stored settings): the Options form loaded the
   defaults (auto, 100 %, off); edge smoothing set to 4× there, then map → first level: drawn at 1280×719 with 4
   samples, no fill-colour pixel on the edges, `gl.getError()` 0. The stored settings were removed again afterwards.
+
+### Upload of 2026-12-10 (PD194)
+
+Build `9c76570a738c` (`build.json`, clean tree, still version 2.1.1: no release), same game module
+`game/6984c961eabc/` (the heap is host code in the worker bundle). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the served
+  `assets/worker-DXLffC23.js` has the new heap (`releasePages`), and the page loaded that worker;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- in Chromium (built-in pane): map → first level, 180 frames in 3 s, no error on the page. The 31-level memory
+  route ran headless on the dev tree only.
