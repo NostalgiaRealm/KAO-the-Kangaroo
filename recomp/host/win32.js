@@ -9,31 +9,77 @@ const INVALID_HANDLE = 0xFFFFFFFF;
 // from GetCurrentDirectoryA (0x4b1d60) and some from its own module file name (0x474410).
 export const GAME_DIR = 'C:\\KAO';
 
+/**
+ * The game's heap (HeapAlloc, LocalAlloc, GlobalAlloc and their Free/ReAlloc/Size) between `base` and the pages
+ * VirtualAlloc takes down from `limit`. A boundary-tag allocator (PD194): blocks are split to the size asked for, a
+ * freed block merges with free neighbours, a free block at the top lowers the top, and free blocks are found by size
+ * class. Before PD194 freed blocks were reused only for the same size and never merged, so the top climbed 5-17 MB
+ * per level while the game itself kept under 30 MB in use, and the 22nd level in one session ran out of memory.
+ *
+ * Block header, 16 bytes before the 16-aligned payload p:
+ *   p-16 capacity (payload bytes, a multiple of 16)   p-12 the size asked for (HeapSize)
+ *   p-8  the capacity of the block before it, NONE for the first   p-4 1 while free
+ * Memory is zeroed only when asked: freed memory is handed out again with what it held, as Win32's heap does.
+ */
+const NONE = 0xFFFFFFFF;
 export class Heap {
   constructor(m, base, limit) {
     this.m = m;
-    this.bump = base;
+    this.base = base;
+    this.bump = base;          // the top: where the next new block's header goes
+    this.last = 0;             // payload of the block just below the top, 0 for none
     this.limit = limit;
-    this.free = new Map();
-    this.pageBump = limit;   // VirtualAlloc grows down from the limit
+    this.bins = Array.from({ length: 32 }, () => new Set());   // free blocks by size class (31 - clz32(capacity))
+    this.pageBump = limit;     // VirtualAlloc grows down from the limit
+    this.pageSizes = new Map();   // VirtualAlloc block -> its size
+    this.freePages = [];       // VirtualFree(MEM_RELEASE)d blocks, for a later VirtualAlloc
     this.bytesInUse = 0;
   }
 
+  cap(p) { return this.m.u32[(p - 16) >> 2]; }
+  isFree(p) { return this.m.u32[(p - 4) >> 2] === 1; }
+  unbin(p) { this.bins[31 - Math.clz32(this.cap(p))].delete(p); }
+  bin(p) { this.bins[31 - Math.clz32(this.cap(p))].add(p); }
+  /** The capacity of p written into the block after it (when there is one). */
+  tellNext(p) { if (p !== this.last) this.m.u32[(p + this.cap(p) + 8) >> 2] = this.cap(p); }
+
+  /** A free block of at least n bytes, taken out of its class, or 0: the smallest of the first class that fits. */
+  take(n) {
+    for (let c = 31 - Math.clz32(n); c < 32; c++) {
+      let best = 0, bestCap = Infinity;
+      for (const p of this.bins[c]) {
+        const k = this.cap(p);
+        if (k >= n && k < bestCap) { best = p; bestCap = k; if (k === n) break; }
+      }
+      if (best) { this.bins[c].delete(best); return best; }
+    }
+    return 0;
+  }
+
   alloc(size, zero = false) {
-    const n = Math.max(16, (size + 15) & ~15);
-    const list = this.free.get(n);
-    let p;
-    if (list && list.length) {
-      p = list.pop();
-      if (zero) this.m.u8.fill(0, p, p + n);
+    const u32 = this.m.u32, n = Math.max(16, (size + 15) & ~15);
+    let p = this.take(n);
+    if (p) {
+      const k = this.cap(p);
+      if (k - n >= 32) {   // the rest becomes a free block of its own
+        const q = p + n + 16;
+        u32[(q - 16) >> 2] = k - n - 16; u32[(q - 12) >> 2] = 0; u32[(q - 8) >> 2] = n; u32[(q - 4) >> 2] = 1;
+        u32[(p - 16) >> 2] = n;
+        if (this.last === p) this.last = q; else this.tellNext(q);
+        this.bin(q);
+      }
     } else {
       p = this.bump + 16;
+      if (p + n > this.pageBump) throw new Error('out of game memory');
+      u32[(p - 16) >> 2] = n;
+      u32[(p - 8) >> 2] = this.last ? this.cap(this.last) : NONE;
+      this.last = p;
       this.bump = p + n;
-      if (this.bump >= this.pageBump) throw new Error('out of game memory');
     }
-    this.m.u32[(p - 16) >> 2] = n;
-    this.m.u32[(p - 12) >> 2] = size;
-    this.bytesInUse += n;
+    u32[(p - 12) >> 2] = size;
+    u32[(p - 4) >> 2] = 0;
+    if (zero) this.m.u8.fill(0, p, p + this.cap(p));
+    this.bytesInUse += this.cap(p);
     return p;
   }
 
@@ -42,20 +88,41 @@ export class Heap {
   }
 
   release(p) {
-    if (!p) return;
-    const n = this.m.u32[(p - 16) >> 2];
-    let list = this.free.get(n);
-    if (!list) {
-      list = [];
-      this.free.set(n, list);
+    if (!p || p < this.base + 16 || p >= this.bump || this.isFree(p)) return;
+    const u32 = this.m.u32;
+    this.bytesInUse -= this.cap(p);
+    if (p !== this.last) {   // merge the free block after it
+      const q = p + this.cap(p) + 16;
+      if (this.isFree(q)) {
+        this.unbin(q);
+        u32[(p - 16) >> 2] = this.cap(p) + 16 + this.cap(q);
+        if (q === this.last) this.last = p;
+      }
     }
-    list.push(p);
-    this.bytesInUse -= n;
+    const prevCap = u32[(p - 8) >> 2];
+    if (prevCap !== NONE) {   // merge into the free block before it
+      const o = p - 16 - prevCap;
+      if (this.isFree(o)) {
+        this.unbin(o);
+        u32[(o - 16) >> 2] = prevCap + 16 + this.cap(p);
+        if (p === this.last) this.last = o;
+        p = o;
+      }
+    }
+    if (p === this.last) {   // at the top: the top comes down
+      this.bump = p - 16;
+      const before = u32[(p - 8) >> 2];
+      this.last = before === NONE ? 0 : p - 16 - before;
+      return;
+    }
+    u32[(p - 4) >> 2] = 1;
+    this.tellNext(p);
+    this.bin(p);
   }
 
   realloc(p, size, zero = false) {
-    const old = this.m.u32[(p - 16) >> 2];
-    const oldSize = this.m.u32[(p - 12) >> 2];
+    if (!p) return this.alloc(size, zero);
+    const old = this.cap(p), oldSize = this.sizeOf(p);
     const n = Math.max(16, (size + 15) & ~15);
     if (n <= old) {
       this.m.u32[(p - 12) >> 2] = size;
@@ -68,12 +135,31 @@ export class Heap {
     return q;
   }
 
-  /** Page-aligned block for VirtualAlloc, zero on first use. */
+  /** Page-aligned block for VirtualAlloc, zero on first use (and on reuse of a released one). */
   pages(size) {
     const n = (size + 0xFFFF) & ~0xFFFF;
+    const i = this.freePages.findIndex((a) => this.pageSizes.get(a) >= n);
+    if (i >= 0) {
+      const a = this.freePages.splice(i, 1)[0];
+      this.m.u8.fill(0, a, a + this.pageSizes.get(a));
+      return a;
+    }
+    if (this.pageBump - n < this.bump) throw new Error('out of game memory (pages)');
     this.pageBump -= n;
-    if (this.pageBump <= this.bump) throw new Error('out of game memory (pages)');
+    this.pageSizes.set(this.pageBump, n);
     return this.pageBump;
+  }
+
+  /** VirtualFree(MEM_RELEASE) of a block pages() gave. */
+  releasePages(a) {
+    if (this.pageSizes.has(a) && !this.freePages.includes(a)) this.freePages.push(a);
+  }
+
+  /** For checks: the top above base, bytes in use, bytes in free blocks, bytes of pages. */
+  stats() {
+    let free = 0;
+    for (const b of this.bins) for (const p of b) free += this.cap(p);
+    return { top: this.bump - this.base, inUse: this.bytesInUse, free, pages: this.limit - this.pageBump };
   }
 }
 
@@ -266,6 +352,7 @@ export function installWin32(m, host) {
   m.api(K + 'LocalReAlloc', 3, (p, size, flags) => heap.realloc(p, size, (flags & 0x40) !== 0));
   m.api(K + 'VirtualAlloc', 4, (addr, size) => (addr || heap.pages(size)));
   m.api(K + 'VirtualFree', 3, (addr, size, type) => {
+    if (type & 0x8000) heap.releasePages(addr);   // MEM_RELEASE (PD194)
     if (type & 0x4000 && size) u8.fill(0, addr, addr + size);
     return 1;
   });

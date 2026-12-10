@@ -5046,3 +5046,41 @@ Options form as a player would; GPU offers 2, 4, 8 samples):
 Not checked: Firefox and WebKit (the WebGL2 calls used — `renderbufferStorageMultisample`, `blitFramebuffer`,
 `getInternalformatParameter` — are standard WebGL2), a GPU without MSAA (its note is in the dialog code, not seen),
 a real phone, frame rate at large sizes.
+
+## PD194 — The game's heap reuses freed memory of any size (host, 2026-12-10)
+
+**Proposed** (requested: is the heap enough to finish the game, and does it fill up over time). Found: the host's
+`Heap` (`recomp/host/win32.js`, behind HeapAlloc/LocalAlloc/GlobalAlloc and their Free/ReAlloc) takes new blocks
+from a bump pointer above 0x01800000 and keeps freed blocks in lists by exact size, reused only for that same size;
+neighbours are never merged and the top never comes down. VirtualAlloc takes 64 KB-rounded blocks down from the 192 MB
+limit (`MEM_PAGES` 3072) and VirtualFree gives nothing back. Measured (headless, `scratchpad/memcheck.mjs`: the
+check save, Continue, then each of the map's 31 levels entered in turn from the map, 600 frames in it, pause → back
+to the map): the game's own use stays at 26–30 MB, but the bump top climbs 5–17 MB per level (49 MB at the map, 66
+after the first level, 163 after the 21st), with 133 MB lying in free lists of the wrong sizes; entering the 22nd
+(index 21) fails with "out of game memory". So the campaign cannot be finished in one session (Win32's heap reuses
+and merges freed memory; the original never had this limit).
+Change: the heap becomes a boundary-tag allocator: blocks split to the size asked for, freed blocks merge with free
+neighbours, a free block at the top lowers the top, free blocks are found by size class (best of the first class
+that fits). Same header (capacity at p−16, requested size at p−12, HeapSize), same 16-byte alignment, same
+contents rule (zeroed only when asked: freed memory is handed out again with what it held, as Win32 does).
+VirtualFree with MEM_RELEASE returns the block for reuse by a later VirtualAlloc of a size it holds.
+
+### PD194 outcome
+
+Implemented as proposed (`recomp/host/win32.js` `Heap`, `VirtualFree` MEM_RELEASE); `tools/recomp/check-heap.mjs`
+added (40 rounds × 3,000 mixed allocations with zeroing and realloc, 97 % freed per round: no misalignment, overlap,
+lost or unzeroed data; the top stays at 13.6–13.8 MB over the rounds; freeing everything empties the heap).
+
+Checks:
+- headless, the same route as the proposal's measurement, all 31 map levels twice in one session (62 entries,
+  60,447 frames): no failure; the top 25 MB at the map and 27.6–33.2 MB in the levels, flat from the first round to
+  the second (before: 163 MB at level 21, then out of memory); room left at least 131.8 MB of the 168 MB between
+  the heap base and the VirtualAlloc blocks (3 MB, one block, no growth); the game's own use per level the same in
+  both rounds (for example level 21: 28.4 MB both times, level 25: 31.0 MB), so the game itself does not leak;
+- headless, page side (31 levels twice, 300 frames each): live textures back on the map at most 69 (2.0 MB of
+  pixels) and sound buffers 103–140 (6.0–7.1 MB), flat over both rounds; these are the upload/free and
+  data/free messages the page's renderer (with its kept copies for a lost context) and sound sink act on;
+- browser (the app's pane): Continue → map → first level, 917 frames while running, no errors.
+Not established: a played-through campaign (the route enters each map level from the map and leaves it through the
+pause menu after 10–20 s; full campaign validation stays stopped); memory inside each level's later parts; the
+browser's own JavaScript heap over hours.
