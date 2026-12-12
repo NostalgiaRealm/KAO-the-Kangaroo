@@ -15,6 +15,7 @@
 - The page has the game's icon (no more favicon 404), and on narrow touch screens the touch buttons no longer sit under the ⚙ (PD190).
 - No more coloured line (blue in the ice levels) along the picture's edges in a level when the picture is drawn above its original size (PD192).
 - The game no longer runs out of memory after about 21 levels in one session: freed memory is now reused whatever its size (PD194).
+- Phones: a "Tap to skip" control shows during the logos and films, the touch buttons no longer cover the start screen, logos and films, and held sideways they sit beside the picture instead of over it; Options fits a sideways phone (PD195).
 
 ## 2.1.1 — 2026-12-09
 

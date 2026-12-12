@@ -154,6 +154,10 @@ async function import1x(saves) {
   return taken;
 }
 
+// PD195: with the touch controls on a sideways screen, the picture's shape is chosen for the room between their two
+// columns (recomp.html, min-aspect-ratio 16/10: stick and pad each about 180 px wide), so they sit beside the picture
+const touchBars = () => (touchRoot.classList.contains('on') && matchMedia('(min-aspect-ratio: 16/10)').matches ? 360 : 0);
+
 async function play(language) {
   document.getElementById('start').remove();
   sink.resume();
@@ -201,7 +205,7 @@ async function play(language) {
   worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
     // ?hudshape=0: the game's 2D as the original draws it in a wide mode (PD188), for comparison
     options: { controls: settings.controls, hudShape: params.get('hudshape') !== '0',
-      wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, canvas.clientWidth, canvas.clientHeight) } });
+      wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, canvas.clientWidth - touchBars(), canvas.clientHeight) } });
 }
 document.getElementById('again').addEventListener('click', () => location.reload());
 const lang = document.getElementById('language');

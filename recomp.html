@@ -15,6 +15,9 @@
   /* touch controls (recomp/web/touch.js) */
   #touch { display: none; position: fixed; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; touch-action: none; }
   #touch.on { display: block; }
+  /* PD195: no game buttons over the start screen, the logos or a film: nothing to press there but Skip */
+  body:has(#start) #touch, body.cutscene #touch { visibility: hidden; }
+  body:has(#start) #touch *, body.cutscene #touch * { visibility: hidden; pointer-events: none; }
   #touch button, #touch .tc-stick { pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
   #touch button { font: 600 13px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.45); border-radius: 12px; }
   #touch button.held { background: rgba(255,200,40,.55); }
@@ -31,6 +34,24 @@
   .tc-punch { right: 96px; bottom: 6px; }
   .tc-tail { right: 6px; bottom: 96px; }
   .tc-glove { right: 96px; bottom: 96px; }
+  /* PD195: a wide screen (a phone held sideways) leaves black bars beside the 4:3 picture; the buttons go there instead
+     of over the picture: Pause and the steps in two rows on the left, Flag beside the ⚙ and Look, Camera below it on
+     the right, stick and pad a little smaller */
+  @media (min-aspect-ratio: 16/10) {
+    .tc-row { display: grid; grid-template-columns: auto auto 1fr auto auto; gap: 10px 6px; justify-items: stretch; }
+    .tc-row button { padding: 8px 8px; }
+    .tc-row button:nth-child(1) { grid-area: 1 / 1; margin: 0; }
+    .tc-row button:nth-child(2) { grid-area: 1 / 2; }
+    .tc-row button:nth-child(3) { grid-area: 2 / 1; }
+    .tc-row button:nth-child(4) { grid-area: 2 / 2; }
+    .tc-row button:nth-child(5) { grid-area: 2 / 4; }
+    .tc-row button:nth-child(6) { grid-area: 2 / 5; }
+    .tc-row button:nth-child(7) { grid-area: 1 / 5; justify-self: end; }
+    body:has(#options-open:not([hidden])) .tc-row { padding-right: max(10px, env(safe-area-inset-right)); }
+    body:has(#options-open:not([hidden])) .tc-row button:nth-child(7) { margin-right: 52px; }
+    .tc-stick { transform: scale(.85); transform-origin: bottom left; }
+    .tc-pad { transform: scale(.82); transform-origin: bottom right; }
+  }
   /* Skip (recomp/web/skip.js), as the 1.x port's (src/style.css #movie-skip, PD160) */
   #skip { position: fixed; z-index: 6; right: max(24px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); pointer-events: none; }
   #skip[hidden] { display: none; }
@@ -40,13 +61,14 @@
   .skip-track { stroke: #ffffff40; }
   #skip-progress { stroke: #fff; stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; }
   .skip-circle b { font-size: 16px; }
+  #skip.tap .skip-circle b { display: none; }   /* no key on a touch screen (PD195) */
   #ended { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-size: 18px; }
   #ended[hidden] { display: none; }
   #ended button { font-size: 18px; padding: 10px 24px; }
   /* Options (recomp/web/options.js) */
   #options-open { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 7; width: 44px; height: 44px; font-size: 24px; line-height: 1; color: #fff; background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.45); border-radius: 12px; cursor: pointer; }
   #options-open[hidden] { display: none; }
-  #options { color: #eee; background: #15181f; border: 1px solid #556; border-radius: 10px; padding: 18px 22px; max-width: min(460px, 92vw); font: 15px system-ui, sans-serif; }
+  #options { color: #eee; background: #15181f; border: 1px solid #556; border-radius: 10px; padding: 18px 22px; max-width: min(460px, 92vw); max-height: calc(100dvh - 16px); box-sizing: border-box; overscroll-behavior: contain; font: 15px system-ui, sans-serif; }
   #options::backdrop { background: rgba(0,0,0,.6); }
   #options h2 { margin: 0 0 12px; font-size: 18px; }
   #options label { display: grid; grid-template-columns: 11em 1fr auto; align-items: center; gap: 10px; margin: 10px 0; }

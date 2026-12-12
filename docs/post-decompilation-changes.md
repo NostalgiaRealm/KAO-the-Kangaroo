@@ -5084,3 +5084,38 @@ Checks:
 Not established: a played-through campaign (the route enters each map level from the map and leaves it through the
 pause menu after 10–20 s; full campaign validation stays stopped); memory inside each level's later parts; the
 browser's own JavaScript heap over hours.
+
+## PD195 — Android Chrome: visible skip, touch controls beside the picture (browser adaptation, 2026-12-12)
+
+**Proposal (at the user's request: "Test the port on Android browser and fix all bugs you come across"; the user
+reported that no skip button showed in Chrome on Android).** Found on the Android emulator (AVD Medium_Phone_API_36.1,
+x86_64, Chrome 158, 1080×2400 at 420 dpi, adb/CDP touch events) with build `9c76570a` plus this work:
+1. No skip control on a touch screen: the 1.x control (`src/platform/movie-skip.js`) hides its button in tap mode and
+   only a tap on the picture skips, so a phone showed nothing to press. Show it there as "Tap to skip" (ring without the
+   E); a tap on it or anywhere on the picture skips at once, as before.
+2. The touch buttons (stick, Jump, Pause, …) were shown over the start screen, the logos and the films, and the skip
+   control lay under Jump. Hide them while the start screen, the logos or a film is up (`body.cutscene`, set from the
+   worker's phase).
+3. Landscape: the top row of buttons ran across the full width and covered the picture's top (the lives counter, the
+   heart, menu text); started sideways, the wide mode filled all but ~100 px. With the touch controls on and a screen
+   wider than 16:10, put the row into two columns of two rows in the side bars, Flag beside the ⚙, stick and pad 85 %
+   and 82 %, and choose the picture's shape for the width between those columns (360 px less).
+4. The Options dialog was taller than a sideways phone's view and its top was clipped: cap it at the view's height (it
+   scrolls).
+Unchanged: which parts one skip covers. One hold or tap skips the Titus splash and the X-Ray and Tate films together
+(PD167, the 1.x port's PD035); the 3D intro (a film scene of the game) has its own skip, as in the 1.x port.
+
+### PD195 outcome
+
+Implemented in `recomp/web/skip.js`, `recomp/web/main.js` and `recomp.html`. Checks on the emulator (Chrome 158):
+- first start with no logos stored: "Tap to skip" shown during the logos at bottom right with no touch buttons; one tap
+  on the picture went to the intro (the seen flag stored); on the intro a tap on "Tap to skip" opened the main menu with
+  the touch buttons back;
+- portrait: menu → New game → Normal with the Jump button, first level; stick moves Kao, 60 fps, sound context running;
+  Pause opens the game's pause menu; Home and back to Chrome: the game's pause menu (PD170), 60 fps, sound running;
+- landscape (914×307 CSS px with Chrome's bars; 914×411 and 800×360 by emulated metrics): no button over the 4:3 picture
+  or another button (800×360: Look 1 px); started sideways the mode is 1108×614 (picture 554 px wide) with all buttons
+  in the bars; Options fits and its Close button is reachable;
+- desktop (built-in pane): the intro shows "Skip E" as before; touch buttons hidden during it.
+Not established: a real phone (GPU, fill rate, browser bars, notch insets), iPhone Safari, Firefox for Android;
+fullscreen on the emulator (the request is granted but Chrome's bars stayed in this run).
