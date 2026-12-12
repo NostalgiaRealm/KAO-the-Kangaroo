@@ -328,3 +328,15 @@ Build `a9b6b485c3b6` (`build.json`, clean tree, still version 2.1.1: no release)
   a tap on it, and in a second run a tap on the picture, each went to the intro (phase trace: logos → intro after
   about 0.5 s), the seen flag stored; a tap during the intro opened the main menu with the touch buttons back.
   Landscape was checked on the dev server only (PD195 outcome).
+
+### Upload of 2.1.2 (2026-12-12)
+
+Release `v2.1.2` (tag commit `0b21a9b2`, `main`; `recomp` at `22eb1b51` differs only in its `AGENTS.md`), build
+`0b21a9b2049d`, version 2.1.2, same game module `game/6984c961eabc/`. Checked on the live address:
+- `build.json` names version 2.1.2 and that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- in Chromium (built-in pane): Play → logos skipped by the stored flag → intro running, 121 frames in 2 s, no error.
+Release hosts, each checked on its own without signing in: GitHub (latest = v2.1.2) and GitLab (release v2.1.2 at
+`0b21a9b2`) each serve all 7 assets, which match `SHA256SUMS.txt`; a fresh clone at the tag from each is `0b21a9b2`
+with version 2.1.2.
