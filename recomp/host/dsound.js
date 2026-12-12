@@ -87,8 +87,11 @@ export function installDsound(m, host) {
     }],
   ]));
   // The streams' samples the play cursor passed since the last call, from the game's memory as a sound card reads them,
-  // one message per buffer and frame (sink().stream); the page queues them back to back.
+  // one message per buffer and frame (sink().stream); the page queues them back to back. The pieces of one call carry
+  // the same number (PD189): the page starts them together (the music's two rings are its left and right).
+  let pump = 0;
   ds.pumpStreams = () => {
+    pump = (pump + 1) | 0;
     for (const b of ds.buffers) {
       if (!b.stream || !b.ptr || !b.size) continue;
       const now = position(b);
@@ -100,7 +103,7 @@ export function installDsound(m, host) {
       const out = new Uint8Array(n);
       let k = 0;
       while (k < n) { const c = Math.min(n - k, b.size - from); out.set(u8.subarray(b.ptr + from, b.ptr + from + c), k); k += c; from = (from + c) % b.size; }
-      sink().stream(b.id, out, { channels: b.channels, rate: b.frequency || b.baseFrequency, bits: b.bits }, b.volume, b.pan);
+      sink().stream(b.id, out, { channels: b.channels, rate: b.frequency || b.baseFrequency, bits: b.bits }, b.volume, b.pan, pump);
     }
   };
   ds.pollNotify = () => {

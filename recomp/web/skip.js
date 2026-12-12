@@ -24,8 +24,20 @@ export function startSkip({ ctrl, input, canvas, sink, touchMode }) {
     progress: document.getElementById('skip-progress'),
     // a touch press (or the touch controls showing) skips at once; mouse and keys keep the hold
     isTapMode: (e) => (e ? e.pointerType === 'touch' : touchMode()),
-    canTap: (e) => !(e.target instanceof Element && e.target.closest('button, select, input, a, .tc-stick')),
+    canTap: (e) => !(e.target instanceof Element && !e.target.closest('#skip-button') && e.target.closest('button, select, input, a, .tc-stick')),
   });
+  // PD195: on a touch screen the control stays visible ("Tap to skip"; the 1.x control hides it there, so a phone showed
+  // nothing to press), and a tap on it skips at once as one anywhere does
+  const label = root.querySelector('#skip-button > span');
+  const HOLD_LABEL = control.button.getAttribute('aria-label');
+  const begin = (callback) => {
+    control.begin(callback);
+    const tap = !!touchMode();
+    root.hidden = false;
+    root.classList.toggle('tap', tap);
+    if (label) label.textContent = tap ? 'Tap to skip' : 'Skip';
+    control.button.setAttribute('aria-label', tap ? 'Skip: tap here or anywhere on the picture' : HOLD_LABEL);
+  };
   let seen = false;
   try { seen = localStorage.getItem(SEEN) === '1'; } catch { /* no storage: the logos keep showing */ }
   if (seen) Atomics.store(ctrl, CTRL.SKIP, 1);
@@ -52,11 +64,12 @@ export function startSkip({ ctrl, input, canvas, sink, touchMode }) {
       Atomics.store(ctrl, CTRL.SKIP, 0);
       hide(false);
     }
+    document.body.classList.toggle('cutscene', p !== PHASE.NONE);   // PD195: the touch buttons step aside
     padWas = true;   // a new group: a button still down from before waits to be let go
     if (p === PHASE.LOGOS) {
       if (Atomics.load(ctrl, CTRL.SKIP)) { control.end(); hide(true); }
-      else control.begin(() => { Atomics.store(ctrl, CTRL.SKIP, 1); hide(true); });
-    } else if (p === PHASE.FILM) control.begin(escape);
+      else begin(() => { Atomics.store(ctrl, CTRL.SKIP, 1); hide(true); });
+    } else if (p === PHASE.FILM) begin(escape);
     else control.end();
   };
 }

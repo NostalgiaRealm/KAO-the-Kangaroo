@@ -4752,3 +4752,370 @@ no real device, nothing heard: the audio checks read the messages the page's sou
   this worktree: 187 of 1,313 fail on the 1.x port's generated assets (`public/assets`, `extracted/`), which only the
   main checkout has.
 
+## PD186 — Silent game when the browser held the sound back (port defect, 2026-12-09)
+
+**Recorded with the edit.** The user reported that 2.1.1 played no audio at all in their Chromium window. Not
+reproduced: in the app's browser pane the live 2.1.1 plays (AudioContext `running`, output RMS 0.16, both music
+halves streaming at real time), but that pane lets pages start sound without a click, so it cannot show Chromium's
+autoplay rule. The user's window could not be inspected (Claude in Chrome not connected). **The cause in the user's
+window is not established.**
+
+Found in the code: the page creates and resumes its AudioContext only in the Play click (`play()`) and when a hidden
+tab becomes visible. With `?autostart` (no click) or any start the browser does not count as a user activation, a
+Chromium context stays `suspended`, and nothing resumes it: the game is silent for the whole visit.
+
+Correction (`recomp/web/main.js`, `audio.js` `contextState()`): after the start, the next click, tap or key press
+resumes a suspended context, and while it is suspended (page visible, not after Exit) the status line says "Click or
+press a key to turn on the sound". Check (dev server, pane): context suspended by hand → the hint within 1 s; a Shift
+press → `running`, hint gone. Not checked in a standard Chromium or in the user's window.
+
+
+## PD187 — The picture's shape follows the screen (browser adaptation, 2026-12-09)
+
+**Recorded before the edit.** At the user's request ("Make the game work on every screen aspect ratio automatically.
+Test widescreen, ultrawide and phone portrait at minimum."). Builds on PD173 (widescreen, opt-in until now).
+
+What there is: the game's display mode is chosen at its start (kao.ini width and height); PD173 adds a mode of the
+window's shape, 480 lines, between 4:3 and 21:9, with the original vertical view; `gl-renderer.js` `show()` fits the
+mode's picture into the canvas with black bars. The game's own 2D (menus, counters) is scaled by the mode's width/640
+across 37 functions: from 4:3 it is stretched sideways (at 21:9 by 1.75; seen in a 1120×480 capture of the main menu).
+The canvas is `100vw` × `100vh`; on phones `100vh` is the tallest viewport, taller than the visible area while the
+browser's bars show.
+
+Proposed:
+- A new setting `aspect`: `auto` (default) picks the wide mode from the window's shape at the start; `4:3` keeps the
+  original mode. A stored `wide` of earlier versions is read once: `true` stays auto, `false` (the old default, not a
+  choice) also becomes auto.
+- Shapes wider than 21:9 (32:9 and beyond) get the 21:9 mode with bars at the sides, so the game's sideways 2D
+  stretch stays at most 1.75. Shapes narrower than 4:3 (phones held upright) get the 4:3 mode across the full width,
+  bars above and below, where the touch controls sit.
+- The canvas fills the visible viewport (`100dvh`/`100dvw`, with the old units as fallback).
+- The mode is fixed for a run (the original picks it once); a window turned or resized later is fitted with bars.
+- Not proposed here: correcting the game's sideways 2D stretch (a correction in the 2D drawing code, to be
+  investigated separately).
+
+### PD187 outcome
+
+Implemented as proposed (`recomp/web/settings.js` `aspect`, `options.js`, `recomp.html` Options select and canvas
+`100dvw`/`100dvh`, `main.js` measures the canvas for the mode). Mode per screen (source check of `wideMode`):
+1280×720 → 854×480; 2560×1080 and 3440×1440 → 1120×480; 5120×1440 (32:9) → 1120×480; 812×375 → 1040×480;
+375×812 and 1024×768 → 640×480.
+
+Browser checks (dev server, app pane, emulated viewports; pane screenshots unavailable, so frames were saved from the
+renderer and the fit taken from `show()`'s formula):
+- 16:9 (1280×720): mode 854×480, fills the window; main menu correct, 3D wider, vertical view unchanged. A stored
+  `wide:false` of an earlier version gave the automatic mode.
+- 21:9 (1680×720): mode 1120×480, fills the window; main menu, and a level (Continue → map → level) with the counters
+  in the corners and the sides of the scene drawn (no culling at the edges).
+- 32:9 (1920×540): mode 1120×480, picture 1260×540 at x 330, bars at the sides.
+- Phone upright (375×812, mobile emulation, touch on): mode 640×480, picture 375×281 at y 265; touch buttons
+  (y 10–94) and stick/pad (y 600–790) in the bars, off the picture; a level started and ran.
+- Phone sideways (812×375): mode 1040×480, fills the screen.
+- Options → 4:3 (original): mode 640×480 at 812×375.
+
+Not checked: a real phone, real ultrawide monitor, or a window turned or resized during a run beyond the fit with bars
+(the mode stays the one of the start, as the original's). Remaining (unchanged, not part of PD187): the game's 2D is
+stretched sideways by mode width/640 (1.75 at 21:9); on narrow touch screens the ⚙ (menus only) covers the last
+button of the touch row.
+
+
+## PD188 — The game's 2D keeps its 4:3 shape in a wide mode (browser adaptation, 2026-12-09)
+
+**Recorded before the edit.** The user: "The hud seems stretched at 16:9 after this change. Fix that, and learn from the
+previous Kao port and the other ports where we made the same changes."
+
+What the original does (read: kao.exe; survey of every call at 640×480, scratch build with wraps on the primitives):
+- The game's 2D goes through two primitives on the 640×480 layout: `0x4938b0`(x, y, w, h: int, colour, texture, u0,
+  v0, u1, v1) and `0x493ab0` (the same as floats). Both multiply x and w by width/640 and y and h by height/480. A
+  third, `0x493c70` (an untextured rectangle), has no caller. So in a wide mode every bitmap is width/640 times wider
+  and no higher (1.33 at 16:9, 1.75 at 21:9), and its place is stretched the same way.
+- Text is `0x457bf0`(text, x, y, sx, sy, align 0 centred / 1 left / 2 right, …): one `0x493ab0` per letter from
+  `0x457f0e`, so letters and their spacing are stretched too.
+- Callers (return address → what): `0x41abfe` lives icon (0,10); `0x41ac7a` glove (300,410), `0x41ad07` coin
+  (400,426), `0x41ad92` flag (520,410); `0x4540c5`/`0x45413e` heart backdrop and fill (582,8); `0x493e84` a row of
+  40×40 icons from x 590 leftward at y 430; `0x40f389` the boss icons, centred; `0x45a070` and `0x4588c5` the menu logo
+  290×290 at (175,−60); `0x45945c`/`0x45949a` and `0x459b2d`/`0x459b6e` a menu slider's bar and knob; `0x449209`,
+  `0x449303`, `0x4493fa`, `0x44a4da`, `0x453ec5` untextured 640×480 dims and fades. HUD numbers: `0x457bf0` from
+  `0x41ac42` (lives) and `0x41acc3`, `0x41ad52`, `0x41addc` (gloves, coins, flags).
+- Full-screen pictures are resampled to width × height by `0x4479d0`: the loading picture (`0x451fad`, from
+  `0x451ed0`, its texts at x 600 right-aligned from `0x4520aa`, `0x4520e2`) and the splash pictures (`0x453980`, from
+  `0x4538e0`); `0x44bbb0` then copies that buffer to the screen. The startup logos (`0x4539d0`) are copied 1:1 and
+  centred already.
+
+What the earlier ports did: the 1.x port draws the HUD at 640×480 proportions on a wider layout with edge anchors
+(lives left; heart, glove, coin, flag right; boss icons, timers, PAUSE centred). RedCat Spookkasteel's recomp
+(`hudShape`, its research 11b) changes only the driver's copy of a bitmap's corners, by the caller's return address,
+with x' = round(P s) + (x/s − P) u around a fixed point P per caller (an edge, the middle, or the bitmap's own middle),
+leaves fades and backgrounds full-screen, and keeps the loading picture around the middle; A2 Racer 4 / Autobahn
+move groups at draw time and restore the game's values afterwards.
+
+Proposed (`recomp/host/hud-shape.js`, wraps on `0x4938b0`, `0x493ab0`, `0x457bf0`, `0x4479d0`; build.py hooks):
+- With s = (width/640)/(height/480) > 1, a quad's x and w as passed are replaced by P + (x − P)/s and w/s for the
+  call and restored after it: on screen it is its 4:3 size, as far from its fixed point as at 4:3. P per caller: 0 for
+  the lives icon and number; 640 for the heart, glove, coin, flag and their numbers and the icon row (the 1.x port's
+  anchors); 320 for the boss icons and the loading texts; the quad's own middle for the menu logo; the bar's middle
+  for a slider's bar and knob; for every other text its own x (the point it is aligned to). Untextured full-screen
+  quads (dims, fades) and callers not in the list are left as drawn and counted.
+- The loading and splash pictures: resampled at 640×480 into the middle of the buffer, black at the sides.
+- Not proposed: the world map (`0x4ad790` resamples its three pictures to the mode and cuts each level's pieces at
+  screen-pixel rectangles; `0x4addf0` draws them; the pointer reads those rectangles), and the 3D screen positions
+  `0x4a1900` / `0x4a2f80` compute from the width. Both stay as they are, recorded as open.
+
+### PD188 outcome
+
+Implemented as proposed (`recomp/host/hud-shape.js`; hooks `quad2di` 0x4938b0, `quad2df` 0x493ab0, `picture2d`
+0x4479d0 in build.py, `menutext` existing; host flag `hudShape`, page `?hudshape=0` and headless `--no-hud-shape` to
+compare). The picture's sides are written as the picture's own black (0, alpha 0 like its pixels).
+
+Checks:
+- Headless at 854×480 (save, film skip, menu, Continue, map, a level, pause; 3,600 frames): no caller left unlisted
+  (`strangers` empty), 57,520 quads and 12,689 texts reshaped, both pictures; no error.
+- Headless picture buffer at 854×480, row 240: the splash (0x453980) and loading (0x451fad) pictures from x 107 to 746
+  (640 wide), black at both sides; the world map's three pictures (0x4ad8b2, 0x4ad968, 0x4ada1d) still the full width.
+- Browser (dev server, app pane, frames saved from the renderer) at 16:9 (854×480) and 21:9 (1120×480): the HUD's
+  icons and heart round, lives at the left edge, heart and the glove/coin/flag group at the right edge, numbers next to
+  their icons; the main menu's and the pause menu's logo and text at their 4:3 shape around the middle; the map's
+  counters at their 4:3 shape. The loading screen passed too fast to be captured in the browser.
+- 4:3 and upright phones (640×480 mode): s = 1, nothing is changed (source).
+
+Not changed (open): the world map's picture is still stretched to the mode (0x4ad790/0x4addf0, see the proposal); the
+3D screen positions of 0x4a1900/0x4a2f80; a boss level, the options' slider and the race/ride timers were not on
+screen in these runs (their anchors are from the code only).
+
+## PD189 — The music stream heard twice in short stretches (port defect, 2026-12-09)
+
+**Recorded before the edit.** The user: "Investigate if there's still sound issues, especially with the menu on all
+browsers you can test" and "Fix all issues you notice".
+
+Found (dev server, Playwright driving Chromium 145 (Playwright's), Google Chrome 158 and Chromium 158 (the host's),
+a real click on Play, the film skipped, 25 s in the main menu, every `AudioBufferSourceNode.start` logged):
+- The music's two rings (dsound.js pumpStreams, one piece per ring per frame) are scheduled by the sink each on its
+  own `b.next`. In the menu their lead over the context's clock settles at 300–470 ms with frame jitter, just below
+  the sink's "more than 0.5 s ahead: start again at +0.12 s" rule; when it passes it, the ring is rescheduled *earlier*,
+  over the ~0.35 s already queued: that stretch of music plays twice at once. Counted as chains of pieces that follow
+  on each other: 8–10 per 27 s in each Chromium (2 would be none), so 3–4 such restarts per ring.
+- A ring is restarted on its own, so after one the left and right halves can be out of step.
+- A ring first played as an ordinary looping buffer (its effect graph to the effects tap) keeps that graph when it
+  becomes a stream, so the music is measured as an effect (`effectsRms` equal to `musicRms` throughout).
+- Context `running` after the click in all three; the menu's Up/Down sounds play; no console error but two 404s.
+
+Proposed (`recomp/web/audio.js`, `recomp/host/dsound.js`, `recomp/web/worker.js`): pumpStreams numbers each pump;
+the sink keeps one clock for all streams, and the pieces of one pump start together. The clock is started again only
+when it ran dry (a gap, as before); when it is more than 1 s ahead a pump's pieces are dropped (a skip) instead of
+being played over queued sound. A stream gets a graph of its own to the music tap. Firefox and WebKit to be checked as
+far as they can be run here.
+
+### PD189 outcome
+
+Implemented as proposed, with one addition found while checking: the lead a restarted clock gets is the lead the
+first pieces after it give, so a stall before a restart (the game's, or a page that receives the worker's messages
+late) left the music up to 0.9 s behind. At a restart (where the sound breaks anyway) the sink now keeps only the
+newest 0.35 s of what that batch brings, cutting from its start (`start(when, offset)`). The restart lead is 0.2 s
+(0.12 s left Firefox at 31 ms from running dry).
+
+Checks: the same route in each browser (a real click on Play, hold E through the film, 25 s in the main menu, then
+Down, Down, Up held 100 ms each); every `AudioBufferSourceNode.start` logged; "chains" are runs of pieces that follow
+on each other exactly (2 = each ring unbroken):
+
+| Browser (driver) | context | chains | breaks | pumps L+R together | lead in the menu | menu sounds |
+|---|---|---|---|---|---|---|
+| Chromium 145 (Playwright's) | running | 4 | 1, 0.19 s, 0.5 s after the menu shows | all 507 | 0.35–0.39 s | yes |
+| Google Chrome 158 (host, Playwright) | running | 4 | 1, 0.24 s, idem | all 502 | 0.42–0.47 s | 3 of 3 |
+| Firefox 161 (host, WebDriver BiDi) | running | 2 | none | all 1,505 | 0.12–0.13 s | 3 of 3 |
+| WebKitGTK 2.51.4 MiniBrowser (Playwright's, WebDriver) | running | 2 | none | all 1,505 | 0.14 s | 3 of 3 |
+| The app's pane (Electron, Chrome 156; window hidden) | running | 2 | none | all 1,200 | 0.70–0.76 s | 3 of 3 |
+
+Before the change the three Chromium builds had 8–10 chains in 27 s with leads to 0.5 s (restarts over queued
+sound), and the music was measured on the effects tap. After it the music is on the music tap and the effects tap is
+silent in the menu. Not established: listening (all of it is schedule and level data); Safari on macOS/iOS (WebKitGTK
+is the same engine, not the same audio backend); Chrome's autoplay rule in a visible window of the user (the
+harness's click is a real input event; the app's pane allows sound without one).
+
+Observed and not changed: in the two headless Chromium runs the game's worker stops for about 0.28 s once, half a
+second after the main menu appears (a 5 ms piece, then nothing, then one piece of 0.3 s: the play cursor's catch-up),
+which empties the queue: one break of about 0.2 s in the menu music's first second. Firefox, WebKit and the pane had
+none there.
+
+## PD190 — The page's icon, and the touch row under the ⚙ (browser adaptation, 2026-12-09)
+
+**Recorded with the edit** (found in the PD187/PD189 checks):
+- Every browser asked for `/favicon.ico`, which is not on the site (404 on the dev server and live). The 1.x port's
+  page used the game's own icon (kao.exe RT_GROUP_ICON, `tools/native/export_icon.py`). `tools/recomp/package.mjs` now
+  writes it as `kao.ico` next to the page, and the page links it.
+- On a narrow touch screen (375 px) the ⚙ (shown in the game's menus) lay over the touch row's last button. While
+  the ⚙ is shown the row now keeps 54 px clear on the right. Check (pane, 375×812 mobile emulation, main menu): no
+  touch button overlaps the ⚙.
+
+## PD191 — The world map keeps its 4:3 shape in a wide mode (browser adaptation, 2026-12-09)
+
+**Recorded with the edit** (the part PD188 left open). Read: 0x4ad790 resamples three 768×576 pictures to the mode
+through 0x4479d0 (calls at 0x4ad8b2: the map, kept at 0x6473c8; 0x4ad968 and 0x4ada1d: two other looks of it). For
+each of 0x6473c0 levels it keeps a rectangle in screen pixels at 0x645250 + 0x110 i (x, y, w, h) and copies the
+three pictures' part there to +0x1c, +0x18 and +0x20. 0x4addf0 copies a level's part back into the map (pitch: the
+mode's width, 0x632c88); 0x4ae130 copies the map to the screen and writes its numbers through 0x457bf0.
+
+Change (`recomp/host/hud-shape.js`, hooks `mapbuild` 0x4ad790 and `mapdraw` 0x4ae130 in `tools/recomp/build.py`):
+the three map pictures go through the PD188 picture path (4:3 in the middle, black at the sides); after 0x4ad790
+each level's rectangle is moved to the same place in the 4:3 picture and its three parts are taken again from the
+4:3 pictures; text written while 0x4ae130 runs keeps its shape around the middle. In 4:3 nothing changes.
+
+Check (the app's pane, 1280×720 → mode 854×480, main menu → Continue → map, then Right): the map at x 107..746 with
+black sides, the parts and the selected level's frame on their pictures before and after the move, the numbers
+unstretched. The pointer reads the same rectangles (menu-pointer.js), so its hit areas follow; a click on a level
+was not tried. Not checked: 21:9, and a mode change while the map is up.
+
+## PD192 — No coloured line along the picture's edges at a picture scale above 1 (renderer, 2026-12-10)
+
+**Proposed** (reported: a blue border around the picture in a level). Found: the renderer draws into a framebuffer of
+the mode times `scale` (Options → picture, `auto` = ceil(window height / 480), 2–4 on usual screens). The 3D vertex
+shader maps Direct3D's pixel centres (integer coordinates) to GL's with a shift of +0.5 *game* pixel
+(`recomp/render/gl-renderer.js` VS3D). At scale 1 that is exact; at scale s the game's full-screen geometry
+(0..width) then starts 0.5·s texels in, so the first 1 (scale 2, 3) or 2 (scale 4) texel rows at the top and columns
+at the left keep the clear colour (a level's sky/fog: blue in the ice levels; measured at scale 3 in the first level:
+framebuffer row 0 = (200,200,200), canvas column 0 a 50/50 mix of it). The present pass samples the framebuffer with
+the texture's default REPEAT wrap, so where the picture is magnified the line also reaches the opposite edges.
+Change: the shift becomes half a framebuffer texel, 0.5/scale game pixel (unchanged at scale 1: the original
+rasterisation), and the framebuffer texture gets CLAMP_TO_EDGE. The game's 2D path (rect edges) is not affected.
+
+### PD192 outcome
+
+Implemented with two additions found while checking:
+- Row 0 stayed (200,200,200) with the shift at half a texel. The frame's ops show the game filling the whole screen
+  0xFFC8C8C8 each frame (`fill` 0..854 × 0..480), then drawing its 3D from y = 0. With texel centres on the
+  game's integer edges, GL's tie-break (under the y flip) left the top row out where Direct3D's top-left rule takes
+  it in. This tie also existed at scale 1 (row 0 never covered by the 3D before this change). The shift is now
+  (0.5 − 1/16) texel: a centre on an edge is inside on the left/top, outside on the right/bottom, as in Direct3D.
+- The game clips its 3D to x ≤ width − 0.25 and y ≤ 479.75 (measured: largest vertex x 853.75, y 479.75 at
+  854×480; smallest 0). At scale 4 no shift covers both the first and the last texel, so above scale 1 the mapping
+  is also stretched by half a texel over the width and height (`uStretch`); scale 1 stays a pure shift.
+
+Check (the app's pane, 1280×720 → mode 854×480, first ice level, the framebuffer read back at full resolution after
+`setScale` 4, 3, 2, 1): no edge pixel of the fill colour on any of the four edges at any scale (before: top row and
+left column at scales 2–3; at scale 4 also the right column and bottom row after the first step); the outer row or
+column differs from the 4th one in by the same amount as rows inside do. Not checked: other levels, a 4:3 mode,
+other browsers (the shader change is plain GLSL ES 3.0).
+
+## PD193 — 3D resolution, render scale and MSAA settings (browser adaptation, 2026-12-10)
+
+**Proposed** (requested: MSAA and a resolution slider as in the A2 Racer 4 port). Model: A2 Racer 4
+(`source/settings.js`, `source/ui/settings-panel.js`): a 3D resolution select (`auto` = the screen's own pixels, or a
+preset height) and a render scale slider 25–200 % in steps of 5 that multiplies it, with the effective size and a
+GPU-limit note shown; A2 left out the MSAA of its reference, RedCat SuperKarts, whose recomp
+(`source/render/gl-renderer.js`, `source/menu/settings.js`) has it: off by default, 2×/4×/8×, the largest count both
+the colour and the depth buffer support up to the request (`chooseMultisampleCount`), said in the dialog when it
+falls back.
+
+Here (all page-side; the game and its 640×480 layout are not touched): the Options' "Picture" select (`scale`:
+auto = ceil(canvas height / 480), or 1–4 × the mode) becomes
+- `resolution`: `auto` (the picture's height in screen pixels, as shown: the canvas height, or less with bars above
+  and below) or 480 (original), 720, 960, 1080, 1440, 1920, 2160 lines; an old `scale` n is taken over as 480·n;
+- `renderScale`: 25–200 %, default 100;
+- `msaa`: 0 (off, default), 2, 4, 8.
+The framebuffer is the game's mode (W×480) times height/480, any fraction, within the GPU's largest texture and
+renderbuffer side. With MSAA the game draws into multisampled colour and depth renderbuffers (they keep their content
+between frames, as the back buffer the game draws into does: nothing reads it within a frame), resolved into the
+framebuffer texture once per frame before it is shown or read. The 3D vertex mapping of PD192 is kept, per axis
+(half a texel, the half-texel stretch above the original size). `?scale=` stays for checks.
+
+### PD193 outcome
+
+Implemented as proposed (`recomp/render/gl-renderer.js` plan/target/resolve/info, `recomp/web/settings.js`,
+`recomp/web/options.js`, `recomp.html`, `recomp/web/main.js`), with two changes found while checking:
+- PD192's half-texel stretch made up for the game's clip (width − 0.25) only up to about 5.7 times the mode: at 2160p
+  × 200 % (7686×4320) 12,008 edge pixels kept the fill colour. And MSAA samples lie off the texel centres, so a
+  shift that leaves the first centre just inside still leaves samples out: one fill-colour pixel at (0,0) at 1080p
+  with 2× MSAA. Now only at the mode's own size without MSAA is the original mapping used (centres at integer
+  coordinates, top-left rule, PD192); at every other size and with MSAA the game's clip 0..width−0.25 ×
+  0..height−0.25 is mapped exactly onto the whole buffer.
+- The Options dialog was wider than its box (a horizontal scrollbar, the Export button cut off) before this change:
+  the export row's select took the width of its longest save name. Selects in a row may now shrink (`min-width: 0`).
+
+Checks (the app's pane, Electron Chromium 156, 1280×720 → mode 854×480, first ice level, settings changed through the
+Options form as a player would; GPU offers 2, 4, 8 samples):
+- size: auto 100 % → 1280×719 (the picture's height as shown, one row of letterbox rounding), auto 50 % → 640×360,
+  auto 150 % → 1920×1079, 480p → 854×480, 1080p → 1922×1080, 1080p 200 % → 3843×2160, 2160p 200 % → 7686×4320
+  (not limited: the GPU's side limit is larger), 720p 25 % → 320×180; the dialog's line names the size and samples;
+  `gl.getError()` 0 after each;
+- edges, after the change: framebuffer read at full size for 10 combinations (480p with 0/4/8×, auto with 0/2×,
+  1080p 2×, 1080p 125 % 8×, 2160p 200 % 8×, 720p 25 % with 0/4×): no pixel of the fill colour on any edge, and the
+  outer row/column is not nearer to it than the third one in;
+- MSAA: on a paused frame (two grabs 0.5 s apart differ in 0 pixels) 4× changes 2,744 of 920,320 pixels, on polygon
+  edges (Kao's outline: the stair steps are smoothed; the 2D pause text is unchanged);
+- settings: an old `scale` 3 / 1 / 'auto' loads as 1440 / 480 / auto; out-of-range values fall back or are clamped
+  to steps of 5; a saved set reloads into the form.
+Not checked: Firefox and WebKit (the WebGL2 calls used — `renderbufferStorageMultisample`, `blitFramebuffer`,
+`getInternalformatParameter` — are standard WebGL2), a GPU without MSAA (its note is in the dialog code, not seen),
+a real phone, frame rate at large sizes.
+
+## PD194 — The game's heap reuses freed memory of any size (host, 2026-12-10)
+
+**Proposed** (requested: is the heap enough to finish the game, and does it fill up over time). Found: the host's
+`Heap` (`recomp/host/win32.js`, behind HeapAlloc/LocalAlloc/GlobalAlloc and their Free/ReAlloc) takes new blocks
+from a bump pointer above 0x01800000 and keeps freed blocks in lists by exact size, reused only for that same size;
+neighbours are never merged and the top never comes down. VirtualAlloc takes 64 KB-rounded blocks down from the 192 MB
+limit (`MEM_PAGES` 3072) and VirtualFree gives nothing back. Measured (headless, `scratchpad/memcheck.mjs`: the
+check save, Continue, then each of the map's 31 levels entered in turn from the map, 600 frames in it, pause → back
+to the map): the game's own use stays at 26–30 MB, but the bump top climbs 5–17 MB per level (49 MB at the map, 66
+after the first level, 163 after the 21st), with 133 MB lying in free lists of the wrong sizes; entering the 22nd
+(index 21) fails with "out of game memory". So the campaign cannot be finished in one session (Win32's heap reuses
+and merges freed memory; the original never had this limit).
+Change: the heap becomes a boundary-tag allocator: blocks split to the size asked for, freed blocks merge with free
+neighbours, a free block at the top lowers the top, free blocks are found by size class (best of the first class
+that fits). Same header (capacity at p−16, requested size at p−12, HeapSize), same 16-byte alignment, same
+contents rule (zeroed only when asked: freed memory is handed out again with what it held, as Win32 does).
+VirtualFree with MEM_RELEASE returns the block for reuse by a later VirtualAlloc of a size it holds.
+
+### PD194 outcome
+
+Implemented as proposed (`recomp/host/win32.js` `Heap`, `VirtualFree` MEM_RELEASE); `tools/recomp/check-heap.mjs`
+added (40 rounds × 3,000 mixed allocations with zeroing and realloc, 97 % freed per round: no misalignment, overlap,
+lost or unzeroed data; the top stays at 13.6–13.8 MB over the rounds; freeing everything empties the heap).
+
+Checks:
+- headless, the same route as the proposal's measurement, all 31 map levels twice in one session (62 entries,
+  60,447 frames): no failure; the top 25 MB at the map and 27.6–33.2 MB in the levels, flat from the first round to
+  the second (before: 163 MB at level 21, then out of memory); room left at least 131.8 MB of the 168 MB between
+  the heap base and the VirtualAlloc blocks (3 MB, one block, no growth); the game's own use per level the same in
+  both rounds (for example level 21: 28.4 MB both times, level 25: 31.0 MB), so the game itself does not leak;
+- headless, page side (31 levels twice, 300 frames each): live textures back on the map at most 69 (2.0 MB of
+  pixels) and sound buffers 103–140 (6.0–7.1 MB), flat over both rounds; these are the upload/free and
+  data/free messages the page's renderer (with its kept copies for a lost context) and sound sink act on;
+- browser (the app's pane): Continue → map → first level, 917 frames while running, no errors.
+Not established: a played-through campaign (the route enters each map level from the map and leaves it through the
+pause menu after 10–20 s; full campaign validation stays stopped); memory inside each level's later parts; the
+browser's own JavaScript heap over hours.
+
+## PD195 — Android Chrome: visible skip, touch controls beside the picture (browser adaptation, 2026-12-12)
+
+**Proposal (at the user's request: "Test the port on Android browser and fix all bugs you come across"; the user
+reported that no skip button showed in Chrome on Android).** Found on the Android emulator (AVD Medium_Phone_API_36.1,
+x86_64, Chrome 158, 1080×2400 at 420 dpi, adb/CDP touch events) with build `9c76570a` plus this work:
+1. No skip control on a touch screen: the 1.x control (`src/platform/movie-skip.js`) hides its button in tap mode and
+   only a tap on the picture skips, so a phone showed nothing to press. Show it there as "Tap to skip" (ring without the
+   E); a tap on it or anywhere on the picture skips at once, as before.
+2. The touch buttons (stick, Jump, Pause, …) were shown over the start screen, the logos and the films, and the skip
+   control lay under Jump. Hide them while the start screen, the logos or a film is up (`body.cutscene`, set from the
+   worker's phase).
+3. Landscape: the top row of buttons ran across the full width and covered the picture's top (the lives counter, the
+   heart, menu text); started sideways, the wide mode filled all but ~100 px. With the touch controls on and a screen
+   wider than 16:10, put the row into two columns of two rows in the side bars, Flag beside the ⚙, stick and pad 85 %
+   and 82 %, and choose the picture's shape for the width between those columns (360 px less).
+4. The Options dialog was taller than a sideways phone's view and its top was clipped: cap it at the view's height (it
+   scrolls).
+Unchanged: which parts one skip covers. One hold or tap skips the Titus splash and the X-Ray and Tate films together
+(PD167, the 1.x port's PD035); the 3D intro (a film scene of the game) has its own skip, as in the 1.x port.
+
+### PD195 outcome
+
+Implemented in `recomp/web/skip.js`, `recomp/web/main.js` and `recomp.html`. Checks on the emulator (Chrome 158):
+- first start with no logos stored: "Tap to skip" shown during the logos at bottom right with no touch buttons; one tap
+  on the picture went to the intro (the seen flag stored); on the intro a tap on "Tap to skip" opened the main menu with
+  the touch buttons back;
+- portrait: menu → New game → Normal with the Jump button, first level; stick moves Kao, 60 fps, sound context running;
+  Pause opens the game's pause menu; Home and back to Chrome: the game's pause menu (PD170), 60 fps, sound running;
+- landscape (914×307 CSS px with Chrome's bars; 914×411 and 800×360 by emulated metrics): no button over the 4:3 picture
+  or another button (800×360: Look 1 px); started sideways the mode is 1108×614 (picture 554 px wide) with all buttons
+  in the bars; Options fits and its Close button is reachable;
+- desktop (built-in pane): the intro shows "Skip E" as before; touch buttons hidden during it.
+Not established: a real phone (GPU, fill rate, browser bars, notch insets), iPhone Safari, Firefox for Android;
+fullscreen on the emulator (the request is granted but Chrome's bars stayed in this run).

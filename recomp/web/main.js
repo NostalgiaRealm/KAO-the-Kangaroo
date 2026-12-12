@@ -7,7 +7,7 @@ import { startGamepad } from './gamepad.js';
 import { startTouch } from './touch.js';
 import { KEYS } from './keys.js';
 import { startSkip } from './skip.js';
-import { loadSettings, scaleFor, wideMode } from './settings.js';
+import { loadSettings, pictureOf, wideMode } from './settings.js';
 import { startOptions } from './options.js';
 
 const canvas = document.getElementById('screen');
@@ -26,7 +26,7 @@ function resize() {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = Math.round(canvas.clientWidth * dpr);
   canvas.height = Math.round(canvas.clientHeight * dpr);
-  if (renderer) { if (!params.get('scale')) renderer.setScale(scaleFor(settings, canvas)); renderer.show(); }
+  if (renderer) renderer.show();   // the framebuffer follows the new size at the next frame (gl-renderer.js plan)
 }
 window.addEventListener('resize', resize);
 
@@ -51,9 +51,9 @@ function apply(s) {
   sink.setVolume(s.volume);
   touch.setMode(s.touch);
   Atomics.store(ctrl, CTRL.DEADZONE, Math.round(s.deadzone * 10000));
-  if (renderer) { renderer.setScale(scaleFor(s, canvas)); renderer.show(); }
+  if (renderer) renderer.configure(pictureOf(s));
 }
-options = startOptions({ settings, apply, listSaves: () => store.all() });
+options = startOptions({ settings, apply, listSaves: () => store.all(), picture: () => (renderer ? renderer.info() : null) });
 apply(settings);
 // PD177: the pointer on the game's 640x480 layout for its menus (recomp/host/menu-pointer.js); the picture is fitted
 // to the canvas at the game's shape, as gl-renderer.js show() does
@@ -154,11 +154,15 @@ async function import1x(saves) {
   return taken;
 }
 
+// PD195: with the touch controls on a sideways screen, the picture's shape is chosen for the room between their two
+// columns (recomp.html, min-aspect-ratio 16/10: stick and pad each about 180 px wide), so they sit beside the picture
+const touchBars = () => (touchRoot.classList.contains('on') && matchMedia('(min-aspect-ratio: 16/10)').matches ? 360 : 0);
+
 async function play(language) {
   document.getElementById('start').remove();
   sink.resume();
   resize();
-  renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || scaleFor(settings, canvas) });
+  renderer = new GLRenderer(canvas, { scale: Number(params.get('scale')) || null, ...pictureOf(settings) });
   renderer.onContext = (lost) => say(lost ? 'The graphics were reset by the browser; waiting for them to come back…' : '');
   options.showGear(false);
   started = true;
@@ -199,8 +203,9 @@ async function play(language) {
     }
   };
   worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
-    options: { controls: settings.controls,
-      wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, window.innerWidth, window.innerHeight) } });
+    // ?hudshape=0: the game's 2D as the original draws it in a wide mode (PD188), for comparison
+    options: { controls: settings.controls, hudShape: params.get('hudshape') !== '0',
+      wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, canvas.clientWidth - touchBars(), canvas.clientHeight) } });
 }
 document.getElementById('again').addEventListener('click', () => location.reload());
 const lang = document.getElementById('language');
@@ -210,6 +215,17 @@ document.getElementById('play').addEventListener('click', () => {
   play(lang.value).catch((e) => say(String(e)));
 });
 if (params.has('autostart')) play(params.get('lang') || 'ENG').catch((e) => say(String(e)));
+
+// PD186: a browser lets sound start only from a click, tap or key press. A context made without one (?autostart, or a
+// start the browser did not count) stays suspended and the game is silent: the next such input turns the sound on,
+// and until then the page says so. Nothing is said while the page is hidden or after Exit (the sound is held there).
+const SOUND_HINT = 'Click or press a key to turn on the sound';
+const soundOff = () => started && !document.hidden && document.getElementById('ended').hidden && sink.contextState() === 'suspended';
+const wakeSound = () => { if (soundOff()) sink.resume(); };
+for (const type of ['pointerdown', 'keydown', 'touchend']) window.addEventListener(type, wakeSound, true);
+setInterval(() => {
+  if (soundOff()) { if (!status.textContent) say(SOUND_HINT); } else if (status.textContent === SOUND_HINT) say('');
+}, 1000);
 
 // development checks (?dev): key presses and pictures saved through the dev server (vite.config.js /kao-dev/snap)
 if (params.has('dev')) {

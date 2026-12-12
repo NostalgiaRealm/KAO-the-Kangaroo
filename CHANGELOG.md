@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.1.2 — 2026-12-12
+
+Screen shapes, picture settings, memory and phone fixes after 2.1.1. [Release notes](docs/releases/2.1.2.md).
+
+### Changed
+
+- Options: the Picture select is replaced by 3D resolution (Auto: the screen's own pixels, or 480p–2160p), a render scale slider (25–200 %) and edge smoothing (MSAA off, 2×, 4×, 8×), as in the A2 Racer 4 port; the dialog shows the size and samples in use. An earlier Picture choice is taken over (PD193).
+- The picture fits every screen shape on its own: the game starts in a mode of the window's shape (4:3 to 21:9) with the original vertical view; wider screens get 21:9 with bars at the sides, phones held upright the original 4:3 across the full width. Options → Picture shape → 4:3 (original) keeps the original mode (PD187).
+- In a wide mode the HUD, texts, menu logos, loading and splash pictures and the world map keep their 4:3 shape instead of being stretched (PD188, PD191).
+
+### Fixed
+
+- When the browser holds the sound back (a start without a click), the next click or key press turns it on, and the page says so meanwhile (PD186).
+- Menu music no longer restarts over itself or drifts between its left and right halves; both run on one clock and go through the music volume (PD189).
+- The page has the game's icon (no more favicon 404), and on narrow touch screens the touch buttons no longer sit under the ⚙ (PD190).
+- No more coloured line (blue in the ice levels) along the picture's edges in a level when the picture is drawn above its original size (PD192).
+- The game no longer runs out of memory after about 21 levels in one session: freed memory is now reused whatever its size (PD194).
+- Phones: a "Tap to skip" control shows during the logos and films, the touch buttons no longer cover the start screen, logos and films, and held sideways they sit beside the picture instead of over it; Options fits a sideways phone (PD195).
+
 ## 2.1.1 — 2026-12-09
 
 Fixes found in testing after 2.1.0. [Release notes](docs/releases/2.1.1.md).

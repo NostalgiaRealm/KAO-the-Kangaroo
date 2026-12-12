@@ -59,6 +59,59 @@ export function createAudioSink() {
     b.panL.gain.value = b.pan > 0 ? dbGain(-b.pan) : 1;
     b.panR.gain.value = b.pan < 0 ? dbGain(b.pan) : 1;
   };
+  // a gain, split to two pan gains and merged again, into a tap: an effect's or a stream's
+  const panGraph = (g, channels, tap) => {
+    g.gain = ctx.createGain();
+    const split = ctx.createChannelSplitter(2), merge = ctx.createChannelMerger(2);
+    g.panL = ctx.createGain(); g.panR = ctx.createGain();
+    g.gain.connect(split);
+    split.connect(g.panL, 0); split.connect(g.panR, channels > 1 ? 1 : 0);
+    g.panL.connect(merge, 0, 0); g.panR.connect(merge, 0, 1);
+    merge.connect(tap);
+    return g;
+  };
+
+  // The streams (PD189): one clock for all of them. The pieces of one pump (msg.s) start at the same time, so the
+  // music's left and right rings stay together. The clock starts again (0.2 s ahead) only when it ran dry: there the
+  // sound breaks anyway, so of what the same batch brings only the newest 0.35 s is kept (the rest, from its start, is
+  // left out: after a stall of the game the part the cursor passed meanwhile, or pieces a busy page received late).
+  // Queued sound is never played over: more than a second ahead, a pump's pieces are left out.
+  const streams = new Map();   // id -> { gain, panL, panR, pan }: a graph of its own, to the music tap
+  const clock = { next: 0, pump: null, at: 0, off: 0, dur: 0, cut: 0 };
+  const LEAD = 0.2, KEEP = 0.35, DRY = 0.03, AHEAD = 1.0;
+  const dry = () => !clock.next || clock.next < ctx.currentTime + DRY;
+  /** Before a batch: at a restart, how much of its stream sound to leave out from the start. */
+  const planCut = (list) => {
+    clock.cut = 0;
+    if (!ctx || muted || !dry()) return;
+    const pumps = new Map();
+    for (const m of list) {
+      if (m.t !== 'stream') continue;
+      const f = m.fmt, d = Math.floor(m.bytes.length / (f.channels * (f.bits >> 3))) / f.rate;
+      pumps.set(m.s, Math.max(pumps.get(m.s) || 0, d));
+    }
+    let total = 0;
+    for (const d of pumps.values()) total += d;
+    clock.cut = Math.max(0, LEAD + total - KEEP);
+  };
+  /** Where a piece of dur seconds of pump starts: { at, off } (off: seconds left out of its start), or null. */
+  const streamAt = (pump, dur) => {
+    if (pump !== undefined && pump === clock.pump) {
+      if (clock.at < 0) return null;                  // the pump was left out
+      clock.dur = Math.max(clock.dur, dur); clock.next = clock.at + clock.dur - clock.off;
+      return { at: clock.at, off: clock.off };
+    }
+    const now = ctx.currentTime;
+    clock.pump = pump; clock.dur = dur; clock.off = 0;
+    if (clock.cut >= dur) { clock.cut -= dur; clock.at = -1; return null; }
+    if (clock.cut > 0) { clock.off = clock.cut; clock.cut = 0; }
+    let at = clock.next;
+    if (!at || at < now + DRY) at = now + LEAD;
+    if (at > now + AHEAD) { clock.at = -1; return null; }
+    clock.at = at;
+    clock.next = at + dur - clock.off;
+    return { at, off: clock.off };
+  };
   const stop = (b) => { if (b.src) { try { b.src.stop(); } catch (e) { /* already stopped */ } b.src.disconnect(); b.src = null; } };
   let decodedCount = 0;      // PCM buffers made (for checks: freed again by reset)
 
@@ -90,15 +143,7 @@ export function createAudioSink() {
       const buffer = decoded(b.pcm);
       if (!buffer) return;
       stop(b);
-      if (!b.gain) {
-        b.gain = ctx.createGain();
-        const split = ctx.createChannelSplitter(2), merge = ctx.createChannelMerger(2);
-        b.panL = ctx.createGain(); b.panR = ctx.createGain();
-        b.gain.connect(split);
-        split.connect(b.panL, 0); split.connect(b.panR, b.fmt.channels > 1 ? 1 : 0);
-        b.panL.connect(merge, 0, 0); b.panR.connect(merge, 0, 1);
-        merge.connect(effectsTap);
-      }
+      if (!b.gain) panGraph(b, b.fmt.channels, effectsTap);
       applyPan(b);
       b.gain.gain.value = dbGain(b.volume);
       const src = ctx.createBufferSource();
@@ -114,23 +159,17 @@ export function createAudioSink() {
     // a stream (the music ring, dsound.js pumpStreams): its pieces back to back, ~120 ms behind the game
     stream: (msg) => {
       ensure();
-      const b = get(msg.id);
       const { channels, rate, bits } = msg.fmt, bytes = msg.bytes;
       const frames = Math.floor(bytes.length / (channels * (bits >> 3)));
       // while the page holds the sound back (a skip of the logos, which runs the game's clock 100 times faster) the
       // pieces come far faster than real time: dropped, so none of them is heard overlapped afterwards
-      if (muted) { b.next = 0; return; }
+      if (muted) { clock.next = 0; clock.pump = null; return; }
       if (!frames) return;
-      // as a buffer's sound: its own pan (the music's two mono rings are panned full left and full right)
-      if (!b.gain) {
-        b.gain = ctx.createGain();
-        const split = ctx.createChannelSplitter(2), merge = ctx.createChannelMerger(2);
-        b.panL = ctx.createGain(); b.panR = ctx.createGain();
-        b.gain.connect(split);
-        split.connect(b.panL, 0); split.connect(b.panR, channels > 1 ? 1 : 0);
-        b.panL.connect(merge, 0, 0); b.panR.connect(merge, 0, 1);
-        merge.connect(musicTap);
-      }
+      const when = streamAt(msg.s, frames / rate);
+      if (!when) return;
+      // its own pan, as the buffer's (the music's two mono rings are panned full left and full right)
+      let b = streams.get(msg.id);
+      if (!b) streams.set(msg.id, (b = panGraph({ pan: 0 }, channels, musicTap)));
       b.gain.gain.value = dbGain(msg.v ?? 0);
       if (msg.p !== undefined) { b.pan = msg.p; applyPan(b); }
       const buf = ctx.createBuffer(channels, frames, rate);
@@ -140,19 +179,19 @@ export function createAudioSink() {
         if (bits === 16) for (let k = 0; k < frames; k++) out[k] = dv.getInt16((k * channels + c) * 2, true) / 32768;
         else for (let k = 0; k < frames; k++) out[k] = (bytes[k * channels + c] - 128) / 128;
       }
-      const now = ctx.currentTime;
-      if (!b.next || b.next < now + 0.03 || b.next > now + 0.5) b.next = now + 0.12;
       const src = ctx.createBufferSource();
       src.buffer = buf;
       src.connect(b.gain);
-      src.start(b.next);
-      b.next += frames / rate;
+      src.start(when.at, when.off);
     },
     stop: (msg) => stop(get(msg.id)),
     volume: (msg) => { const b = get(msg.id); b.volume = msg.v; if (b.gain) b.gain.gain.value = dbGain(b.volume); },
     pan: (msg) => { const b = get(msg.id); b.pan = msg.v; applyPan(b); },
     frequency: (msg) => { const b = get(msg.id); b.hz = msg.hz; if (b.src && b.fmt) b.src.playbackRate.value = msg.hz / b.fmt.rate; },
-    free: (msg) => { const b = bufs.get(msg.id); if (b) { stop(b); bufs.delete(msg.id); } },
+    free: (msg) => {
+      const b = bufs.get(msg.id); if (b) { stop(b); bufs.delete(msg.id); }
+      const g = streams.get(msg.id); if (g) { for (const n of [g.gain, g.panL, g.panR]) n.disconnect(); streams.delete(msg.id); }
+    },
     'music-open': (msg) => {
       ensure();
       tuneStop();
@@ -180,16 +219,21 @@ export function createAudioSink() {
       if (b.pcm) { b.pcm.bytes = null; b.pcm.buffer = null; b.pcm = null; }
     }
     bufs.clear();
+    for (const g of streams.values()) for (const n of [g.gain, g.panL, g.panR]) n.disconnect();
+    streams.clear();
+    clock.next = 0; clock.pump = null;
     decodedCount = 0;
     tuneStop();
     if (tune.gain) { tune.gain.disconnect(); tune.gain = null; }
     tune.buffer = null; tune.decoding = null; tune.want = null; tune.name = ''; tune.volume = 0;
   };
   return {
-    handle: (list) => { for (const msg of list) { const h = handlers[msg.t]; if (h) h(msg); } },
+    handle: (list) => { planCut(list); for (const msg of list) { const h = handlers[msg.t]; if (h) h(msg); } },
     reset,
     resume: () => { ensure(); if (ctx.state === 'suspended') ctx.resume().catch(() => {}); },
     suspend: () => { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); },
+    /** 'none' before the first sound, else the AudioContext's state ('suspended' until the browser allows sound). */
+    contextState: () => (ctx ? ctx.state : 'none'),
     mute: (on) => { muted = !!on; applyMaster(); },
     setVolume: (v) => { level0 = Math.max(0, Math.min(1, v)); applyMaster(); },
     /**

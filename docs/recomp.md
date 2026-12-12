@@ -94,8 +94,8 @@ joy1–joy16 can be bound there directly.
 | Focus loss | the game's clock stands while the page is hidden; blur in play opens the game's pause menu | PD170 |
 | Catch-up limit | at most 80 ms of game time per frame | PD171 |
 | Effects at their own rate | wrap of the WAV converter `0x4a64e0` (`host/effect-rate.js`) | PD172 |
-| Widescreen (option) | a mode of the window's shape; wrap of the projection `0x495230` keeps the vertical view (`host/widescreen.js`); the game's 2D is drawn wider | PD173 |
-| Page options | ⚙ in menus or F10: volume, picture scale, touch, movement, widescreen, dead zone, save export, fullscreen (`web/options.js`) | PD174 |
+| Picture shape (automatic) | a mode of the window's shape, 4:3 to 21:9 (wider: 21:9 with side bars; upright phones: 4:3); wrap of the projection `0x495230` keeps the vertical view (`host/widescreen.js`); the game's 2D is drawn wider; Options can keep 4:3 | PD173, PD187 |
+| Page options | ⚙ in menus or F10: volume, 3D resolution, render scale, MSAA, touch, movement, picture shape, dead zone, save export, fullscreen (`web/options.js`) | PD174, PD193 |
 | Lost WebGL context | textures kept and uploaded again on restore | PD175 |
 | Exit | an end screen with Play again | PD176 |
 | Pointer and touch in menus and on the map | rows and map pictures read from the game; drives its own Up/Down/arrows/Enter (`host/menu-pointer.js`) | PD177 |
@@ -258,3 +258,73 @@ the live address:
 - in Chromium (built-in pane): the Skip button names the controller (A or Start); Play started the game into the intro.
   No controller and no sound check on the live site.
 
+
+### Upload of 2026-12-09 (PD186, PD187)
+
+Build `93ea289db9d6` (`build.json`, clean tree, still version 2.1.1: no release), same game module `game/129a7fb3528a/`
+(only the page changed). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the page has the Options
+  "Picture shape" select;
+- isolation headers on `/kao/`; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+- in Chromium (built-in pane, no stored settings): at 1680×720 the game started in 1120×480; at 375×812 (mobile
+  emulation) in 640×480 with touch controls on; both running the intro film. No sound check, no real phone.
+
+### Upload of 2026-12-10 (PD188–PD191)
+
+Build `917dbba7e3ab` (`build.json`, clean tree, still version 2.1.1: no release), game module `game/6984c961eabc/`
+(new: the 2D and map hooks). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200 `application/wasm`; a `kao.pak` range 206; `kao.exe` 404;
+  `/kao/classic/` 200; `kao.ico` 200 `image/x-icon` and linked from the page (`/favicon.ico` itself stays 404);
+- in Chromium (built-in pane, window hidden, start by script click): film skipped with E, main menu reached; over 15 s
+  of menu music 900 of 900 pumps had both rings at the same time, no break, music on the music tap (level up to
+  0.38), effects tap silent; no console errors. Not listened to; no other browser on the live site.
+
+### Upload of 2026-12-10 (PD192)
+
+Build `8026101fbc36` (`build.json`, clean tree, still version 2.1.1: no release), same game module
+`game/6984c961eabc/` (only the page's renderer changed). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the page's script has the
+  new shader (`uStretch`);
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- in Chromium (built-in pane, 1280×720, `?scale=3`, the site's own profile): map → first level; the framebuffer read
+  back at full resolution has no edge row or column apart from the picture (the outer lines differ from the 4th one
+  in about as much as inner lines do; row 0 is picture, not the fill colour). Other scales were checked on the dev
+  server only.
+
+### Upload of 2026-12-10 (PD193)
+
+Build `f051109693ac` (`build.json`, clean tree, still version 2.1.1: no release), same game module
+`game/6984c961eabc/` (only the page changed). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the page has the 3D
+  resolution, render scale and MSAA controls;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- in Chromium (built-in pane, 1280×720, the site's profile without stored settings): the Options form loaded the
+  defaults (auto, 100 %, off); edge smoothing set to 4× there, then map → first level: drawn at 1280×719 with 4
+  samples, no fill-colour pixel on the edges, `gl.getError()` 0. The stored settings were removed again afterwards.
+
+### Upload of 2026-12-10 (PD194)
+
+Build `9c76570a738c` (`build.json`, clean tree, still version 2.1.1: no release), same game module
+`game/6984c961eabc/` (the heap is host code in the worker bundle). Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the served
+  `assets/worker-DXLffC23.js` has the new heap (`releasePages`), and the page loaded that worker;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- in Chromium (built-in pane): map → first level, 180 frames in 3 s, no error on the page. The 31-level memory
+  route ran headless on the dev tree only.
+
+### Upload of 2026-12-12 (PD195)
+
+Build `a9b6b485c3b6` (`build.json`, clean tree, still version 2.1.1: no release), same game module
+`game/6984c961eabc/`. Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the served page has the
+  `cutscene` rule and `assets/index-CrTO82Sm.js` the "Tap to skip" text;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- Android emulator (Chrome 158, portrait), first start with no logos stored: "Tap to skip" shown during the logos;
+  a tap on it, and in a second run a tap on the picture, each went to the intro (phase trace: logos → intro after
+  about 0.5 s), the seen flag stored; a tap during the intro opened the main menu with the touch buttons back.
+  Landscape was checked on the dev server only (PD195 outcome).

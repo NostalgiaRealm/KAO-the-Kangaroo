@@ -98,7 +98,7 @@ async function start(d) {
     pan: (id, v) => audioQ.push({ t: 'pan', id, v }),
     frequency: (id, hz) => audioQ.push({ t: 'frequency', id, hz }),
     free: (id) => audioQ.push({ t: 'free', id }),
-    stream: (id, bytes, fmt, v, p) => { audioQ.push({ t: 'stream', id, bytes, fmt, v, p }); transfers.push(bytes.buffer); },
+    stream: (id, bytes, fmt, v, p, s) => { audioQ.push({ t: 'stream', id, bytes, fmt, v, p, s }); transfers.push(bytes.buffer); },
   };
 
   const t0 = performance.now();
@@ -109,6 +109,7 @@ async function start(d) {
     screen: { width: 640, height: 480, bits: 16 },
     textures32: (d.options || {}).fullColour !== false,          // PD169
     wideMode: (d.options || {}).wide || null,                     // PD173
+    hudShape: (d.options || {}).hudShape !== false,               // PD188
     // PD177: the page's pointer on the 640x480 layout, new positions and clicks only
     pointer: (() => {
       let moves = 0, clicks = 0;

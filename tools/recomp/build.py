@@ -360,6 +360,15 @@ GAME_HOOKS = {
     0x00465CB0: {'hook': 'glovepath', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     # the game timer (8 ms ticks; recomp/host/defects.js PD183: the tick wait 0x44b2b1 on a stopped timer)
     0x004A4CB0: {'hook': 'timer', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    # the game's 2D on the 640x480 layout, scaled by the mode's width/640 and height/480 (recomp/host/hud-shape.js, PD188):
+    # quad2di(x, y, w, h: int, z, texture, u0, v0, u1, v1), quad2df(the same as floats);
+    # picture2d(dest, width, height, source, 0, source width, source height) resamples a picture to a whole surface
+    0x004938B0: {'hook': 'quad2di', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x00493AB0: {'hook': 'quad2df', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x004479D0: {'hook': 'picture2d', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    # the world map: built from three pictures resampled to the mode (mapbuild), drawn each frame (mapdraw)
+    0x004AD790: {'hook': 'mapbuild', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    0x004AE130: {'hook': 'mapdraw', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.
