@@ -315,3 +315,16 @@ Build `9c76570a738c` (`build.json`, clean tree, still version 2.1.1: no release)
   `kao.ico` 200;
 - in Chromium (built-in pane): map → first level, 180 frames in 3 s, no error on the page. The 31-level memory
   route ran headless on the dev tree only.
+
+### Upload of 2026-12-12 (PD195)
+
+Build `a9b6b485c3b6` (`build.json`, clean tree, still version 2.1.1: no release), same game module
+`game/6984c961eabc/`. Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference; the served page has the
+  `cutscene` rule and `assets/index-CrTO82Sm.js` the "Tap to skip" text;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- Android emulator (Chrome 158, portrait), first start with no logos stored: "Tap to skip" shown during the logos;
+  a tap on it, and in a second run a tap on the picture, each went to the intro (phase trace: logos → intro after
+  about 0.5 s), the seen flag stored; a tap during the intro opened the main menu with the touch buttons back.
+  Landscape was checked on the dev server only (PD195 outcome).
