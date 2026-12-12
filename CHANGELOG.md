@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.1.2 — 2026-12-12
+
+Screen shapes, picture settings, memory and phone fixes after 2.1.1. [Release notes](docs/releases/2.1.2.md).
 
 ### Changed
 
