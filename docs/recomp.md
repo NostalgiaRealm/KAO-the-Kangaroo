@@ -383,3 +383,14 @@ Build `0b9a1e64b5f4` (`build.json`, clean tree, still version 2.1.2: no release)
 - Android emulator, 100 ms / 20 Mbit/s, cache cleared: intro begins at 14.9 s, 59.8 fps, no freeze over 1 s; New game
   → level 1 in 1.8 s, no wait (123 requests, 35.9 MB, none failed); with the save, map index 10 entered after 0.5 s
   on the map: 1.6 s (5.0 MB); after 3 s: no gap, no request.
+
+### Upload of 2026-12-13 (PD200, PD201)
+
+Build `31be259638dd` (`build.json`, clean tree, still version 2.1.2: no release), game module `game/cb8949b2e6f0/`
+(the `sceneload` hook). Checked on the live address:
+- `build.json` names that commit and module; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; `kao.pak` and `kao.pakz` ranges 206; `kao.exe` 404; `/kao/classic/`
+  200; `kao.ico` 200;
+- Android emulator (upright, 411×914 CSS px, touch on), cache cleared: mode 640×1424 from the screen; New game →
+  level 1 in 1.8 s, 60 fps, no request failed; level 1 fills the screen, lives and heart below the touch row, the
+  glove/coin/flag group above ◀ Step, Step ▶ and Camera, which sit above the stick.
