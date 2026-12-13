@@ -371,3 +371,15 @@ Build `992e6d5e24d3` (`build.json`, clean tree, still version 2.1.2: no release)
 - Android emulator, same throttle (100 ms / 20 Mbit/s), cache cleared, a copy of
   `evidence/browser/earned-level10-crp-slot0.sav`: map index 9 entered after 3 s on the map, 2.4 s (8.9 MB); played
   35 s, Pause → Back to map, index 10, Enter: no gap over 100 ms, no page waited for, no request.
+
+### Upload of 2026-12-13 (PD199)
+
+Build `0b9a1e64b5f4` (`build.json`, clean tree, still version 2.1.2: no release), same game module
+`game/6984c961eabc/`; adds `kao-data/pak/kao.pakz` (172 MB) on the server. Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200; a `kao.pakz` range 206 (`application/octet-stream`, no content encoding, `max-age=86400`);
+  `files.json` carries the 3,813 page ends;
+- Android emulator, 100 ms / 20 Mbit/s, cache cleared: intro begins at 14.9 s, 59.8 fps, no freeze over 1 s; New game
+  → level 1 in 1.8 s, no wait (123 requests, 35.9 MB, none failed); with the save, map index 10 entered after 0.5 s
+  on the map: 1.6 s (5.0 MB); after 3 s: no gap, no request.
