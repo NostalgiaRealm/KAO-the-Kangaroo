@@ -28,6 +28,7 @@ function resize() {
   canvas.width = Math.round(canvas.clientWidth * dpr);
   canvas.height = Math.round(canvas.clientHeight * dpr);
   if (renderer) renderer.show();   // the framebuffer follows the new size at the next frame (gl-renderer.js plan)
+  hudLines();
 }
 window.addEventListener('resize', resize);
 
@@ -45,6 +46,22 @@ window.addEventListener('keyup', (e) => setKey(e, false));
 window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH)); });
 const pollGamepad = startGamepad(input, ctrl);
 const touchRoot = document.getElementById('touch');
+// PD200: in a tall picture (a phone held upright) the HUD's top row keeps below the touch buttons' row and its bottom
+// group above the stick, the pad and the buttons above the stick (PD201), as the other ports' portrait layout; without
+// them at the picture's edges
+function hudLines() {
+  const r = canvas.getBoundingClientRect();
+  let top = 0, bottom = 1;
+  if (touchRoot.classList.contains('on') && r.height > r.width * 0.75 + 1) {
+    const row = touchRoot.querySelector('.tc-row').getBoundingClientRect();
+    const low = Math.min(...['.tc-stick', '.tc-pad', '.tc-near:not(:empty)'].map((q) => touchRoot.querySelector(q)).filter(Boolean).map((e) => e.getBoundingClientRect().top));
+    top = Math.max(0, (row.bottom + 6 - r.top) / r.height);
+    bottom = Math.min(1, (low - 6 - r.top) / r.height);
+  }
+  Atomics.store(ctrl, CTRL.HUDTOP, Math.round(top * 10000));
+  Atomics.store(ctrl, CTRL.HUDBOTTOM, Math.round(bottom * 10000));
+}
+new MutationObserver(hudLines).observe(touchRoot, { attributes: true, attributeFilter: ['class'] });
 const touch = startTouch(touchRoot);
 const updateSkip = startSkip({ ctrl, input, canvas, sink, touchMode: () => touchRoot.classList.contains('on') });
 // the settings in effect (PD174): at once, except the movement controls, which the game reads at its start

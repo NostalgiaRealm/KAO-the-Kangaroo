@@ -14,13 +14,15 @@ const BUTTONS = [
 
 export function startTouch(root) {
   const stick = root.querySelector('.tc-stick'), knob = root.querySelector('.tc-knob');
-  const row = root.querySelector('.tc-row'), pad = root.querySelector('.tc-pad');
+  const row = root.querySelector('.tc-row'), pad = root.querySelector('.tc-pad'), near = root.querySelector('.tc-near');
+  const els = [];
   for (const [b, label, cls] of BUTTONS) {
     const el = document.createElement('button');
     el.textContent = label;
     el.className = cls;
     el.dataset.button = b;
     (cls === 'tc-small' || cls === 'tc-pause' ? row : pad).appendChild(el);
+    els.push(el);
     const pointers = new Set();
     const up = (e) => {
       pointers.delete(e.pointerId);
@@ -35,6 +37,12 @@ export function startTouch(root) {
     });
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, up);
   }
+  // PD201: held upright the top row is out of thumb reach: ◀ Step, Step ▶ and Camera go above the stick, back to the row
+  // when the screen turns (the row's order kept)
+  const NEAR = new Set([4, 5, 10]), upright = matchMedia('(orientation: portrait)');
+  const arrange = () => { for (const el of els) if (el.parentNode !== pad) (upright.matches && NEAR.has(+el.dataset.button) ? near : row).appendChild(el); };
+  upright.addEventListener('change', arrange);
+  arrange();
 
   let stickId = null;
   const move = (e) => {

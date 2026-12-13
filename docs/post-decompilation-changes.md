@@ -5281,3 +5281,92 @@ Checks:
 
 Not established: a real phone and network; browsers other than Chrome (`deflate-raw` needs Chrome 103, Firefox 113,
 Safari 16.4); the bonus stages (as PD198).
+
+## PD200 — The picture fills every screen shape, portrait included (browser adaptation, 2026-12-13)
+
+**Recorded before the edit.** The user: "Make the game run in full screen no matter the device aspect ratio without
+stretching the HUD. Make the game fill the screen in mobile portrait mode. See the earlier JS port of this game for
+examples". Builds on PD173/PD187 (wide modes, 4:3 to 21:9), PD188/PD191 (the 2D at its 4:3 shape in wide modes).
+
+What there is: wider than 21:9 the 21:9 mode with bars at the sides; narrower than 4:3 (phones upright) the 4:3 mode
+across the width with bars above and below. The 21:9 cap kept the game's sideways 2D stretch at most 1.75 (PD187);
+PD188 has since removed that stretch.
+
+Read (kao.exe):
+- 0x495230(width, height, bpp, fov) (callers: the scene loader 0x45b770 at 0x45c0a8, 0x45c630, 0x45c740, 0x44c1e0):
+  fov 0: focal x = width·0.5 (0x5b45a0), focal y = height·0.625 (0x5b45a4), clip slopes 1.0 (0x5b45c0) and 1.25
+  (0x5b45c4); a fov: both focal lengths width / (2 tan(fov/2)), both slopes tan(fov/2). It ends with 0x472040, which
+  sets four view planes (x, y, z, d) from constants: 0x57d6a8 and 0x57d6b8 (0, ±300, −240)/384.2 (y/z = ±0.8),
+  0x57d6c8 and 0x57d6d8 (±300, 0, −300)/424.3 (x/z = ±1). The near clip 0x494f00 marks a point outside when
+  |x · slope x| or |y · slope y| exceeds z.
+- In a mode taller than 4:3 (headless, kao.ini 640×1386): the game starts, loads its scenes and runs; with fov 0 the
+  focal y becomes 866 (the 4:3 vertical view drawn 2.9 times taller: stretched).
+- The scene loader 0x45b0b0(name) (cdecl, from 0x451ada) formats `world/%s/misc.def`; the scenes set the projection
+  with fov 0, 45° or 60°.
+- The 1.x port (src/projection.js): wide views widen; portrait views show more above and below; the menu (PD099)
+  keeps the original vertical view and crops the sides instead, since showing more there exposed the unfinished
+  edge of the menu's water. Its HUD keeps 640×480 proportions at the width, top row at the top, bottom row at the
+  bottom; the later cross-port rule for portrait puts the bottom group just above the touch controls.
+
+Proposed:
+- Mode for the screen's shape a = width/height (setting `aspect: auto`): wider than 4:3 a mode of 480 lines and that
+  shape, no 21:9 cap (up to 4:1); narrower than 4:3 a mode 640 wide and as tall as the shape asks (down to 0.375:1).
+  The page's picture then fills the screen; the mode stays fixed for a run (as before).
+- Projection (recomp/host/widescreen.js): a tall mode (e = 3·width/(4·height) < 1) shows more above and below:
+  fov 0 focal y × e, slope y × e, the two y planes widened to 1/e times their slope; with a fov the focal lengths
+  already follow the width. The menu scene (scene name from a new wrap on 0x45b0b0) crops the sides instead: the
+  same change as a wide mode (PD173) with e < 1. The intro scene is checked and treated the same way if it shows
+  more than was built.
+- The game's 2D (recomp/host/hud-shape.js) in a tall mode: y and h are reshaped as x and w are in a wide mode, around
+  a vertical fixed point per caller: the top for the lives, heart and boss icons; the bottom group (glove, coin, flag,
+  their numbers, the icon row) at a line the page gives (just above the touch controls when they are shown, else the
+  picture's bottom); the middle for menus, texts, the logo, sliders and the loading texts. The loading, splash and
+  world-map pictures are 4:3 in the middle, black above and below; the map's level rectangles follow (as PD191).
+  Fades stay full-screen.
+- Not proposed: a mode change when the screen turns during a run (the mode stays; the picture is fitted with bars).
+
+### PD200 outcome
+
+Implemented as proposed: `recomp/web/settings.js` (`wideMode`: 4:1 to 0.375:1), `recomp/host/widescreen.js` (tall
+modes; the menu cropped), `tools/recomp/build.py` (hook `sceneload` 0x45b0b0), `recomp/host/hud-shape.js` (vertical
+reshaping, pictures and map in tall modes), `recomp/host/menu-pointer.js` (a pointer on a menu in a tall mode is
+taken back to the menu's own layout), `recomp/web/main.js` and `recomp/web/shared.js` (the page's two lines,
+`CTRL.HUDTOP`/`HUDBOTTOM`, from the touch controls), `recomp/web/worker.js`. The intro scene
+(`movies/intro/intro-1a`) was looked at in portrait and shows nothing unbuilt; it keeps the taller view.
+
+Checks:
+- Headless, mode 640×1386 (film skipped, menu, New game, level 1, pause; 1,500 frames): the scenes and their
+  projections `movies/intro/intro-1a` fov 0 and 60° (focal 320/300 and 554; y slope 0.433 and 0.200), `menu` 45°
+  (cropped: focal 2230.7 = 772.5 / e), `level.01` fov 0 (320/300; the y planes at y/z = 2.31 = 0.8 / e); 19,571 quads,
+  3,720 texts and 5 pictures reshaped, no caller left unlisted; no message box. 4:3 headless 300 frames unchanged.
+- Android emulator (Chrome 158, 1080×2400, 411×914 CSS px, touch on), mode 640×1386 from the screen:
+  - level 1 fills the screen, more of the scene above and below; lives and heart just below the touch buttons' row,
+    glove/coin/flag group just above the stick and pad, all at their 4:3 size; 60 fps after New game (1.8 s, as
+    before);
+  - pause menu: logo and rows at their 4:3 shape in the middle over the level;
+  - world map: 4:3 across the width in the middle, black above and below, its numbers with it;
+  - intro cutscene: fills the screen, nothing unbuilt in view; main menu: fills the screen cropped at the sides, the
+    water without a seam, logo and rows at their 4:3 shape in the middle;
+  - turned sideways (914×411): the PD195 layout as before (touch columns beside the picture).
+- Built-in pane, 1920×540 (32:9): mode 1706×480 fills the window (before: 21:9 with bars); main menu and level 1
+  (frames read from the renderer): menu rows and logo, the HUD at the edges, all unstretched.
+
+Not checked: a real phone; the loading picture in a tall mode (it passes too quickly; the code path is the one of the
+map's pictures, which was seen); the boss icons and the options' slider in a tall mode (anchors from the code); a
+pointer click on a menu row in a tall mode (the mapping is from the code); turning the screen during a run (the mode
+stays; the picture is fitted with bars, as before).
+
+## PD201 — Step and Camera within reach on an upright touch screen (browser adaptation, 2026-12-13)
+
+**Recorded with the edit.** The user: "Add the step left and step right buttons + camera button on the bottom left
+too on touch screens in portrait mode. I'm pretty sure this was the case with the previous port too. Now they are
+unreachable on touch screens in portrait mode". The 1.x port (index.html `.touch-utility`, src/touch-controls.css)
+kept ◀ Step, 180°, Step ▶, Look, Camera and Flag in a cluster at the bottom right, above the action buttons; this
+port puts them in the row at the top of the screen.
+
+Change (`recomp/web/touch.js`, `recomp.html` `.tc-near`): while the screen is upright, ◀ Step, Step ▶ and Camera move
+into a row at the bottom left, above the stick and the pad's top (so a narrow screen has room beside the action
+buttons); turned sideways they go back to the row (the PD195 layout keeps its order). The HUD's bottom group keeps
+above that row (PD200's line). Check (emulator, upright, level 1): the three buttons in a row above the stick, clear
+of Glove; a touch on Step ▶ holds it (`held`); the bottom group above the row; turned sideways the three are back in
+the row (7 buttons) and the new row is empty.

@@ -72,6 +72,12 @@ export function installMenuPointer(m, host) {
     return -1;
   };
 
+  // a point of the screen's 480 layout on the menu's own layout: in a tall mode the menus keep their 4:3 shape around
+  // the middle (hud-shape.js, PD200)
+  const menuY = (y) => {
+    const w = u32[SCREEN_W >> 2], h = u32[SCREEN_H >> 2], s = w && h ? (w * 480) / (640 * h) : 1;
+    return host.hudShape && s < 0.999 ? 240 + (y - 240) / s : y;
+  };
   const mapUp = () => u32[MAP_MODE >> 2] !== 0 && u32[MENU >> 2] === 0;
   const mapCount = () => Math.min(u32[MAP_COUNT >> 2], 31);
   const unlocked = (i) => i < mapCount() && u32[(MAP + i * MAP_STRIDE + 0x14) >> 2] !== 0;
@@ -114,9 +120,9 @@ export function installMenuPointer(m, host) {
     if (!inMenu) { target = -1; enter = false; }
     if (!onMap) queue.length = 0;
     const mv = host.pointer.moved();
-    if (mv && inMenu) { const r = rowAt(mv.y); if (r >= 0) target = r; }
+    if (mv && inMenu) { const r = rowAt(menuY(mv.y)); if (r >= 0) target = r; }
     const ck = host.pointer.clicked();
-    if (ck && inMenu) { const r = rowAt(ck.y); if (r >= 0) { target = r; enter = true; } }
+    if (ck && inMenu) { const r = rowAt(menuY(ck.y)); if (r >= 0) { target = r; enter = true; } }
     if (ck && onMap && !queue.length) {
       const t = levelAt(ck), path = t >= 0 ? mapPath(t) : null;
       if (path) queue.push(...path, ENTER);

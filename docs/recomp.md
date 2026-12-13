@@ -83,7 +83,7 @@ Then open `http://127.0.0.1:5174/recomp.html`.
 |---|---|---|
 | Keyboard | DirectInput keyboard state and `GetAsyncKeyState`, by scancode and virtual key | — |
 | Gamepad | the game's own DirectInput joystick (stick, joy1–16); the buttons also press the `kao.set` default keys (1.x layout: A jump, B tail, X punch, Y turn around, LB/RB strafe, RT glove, View flag, Start pause, LS camera, RS look, D-pad arrows); in menus A is Enter and the stick the arrows | PD163 |
-| Touch | stick and buttons as a second gamepad, on touch screens or with `?touch` | PD164 |
+| Touch | stick and buttons as a second gamepad, on touch screens or with `?touch`; held upright ◀ Step, Step ▶ and Camera above the stick | PD164, PD201 |
 | Brightness | the game's gamma ramp applied when the picture is shown | PD162 |
 | 1.x saves | taken over once from `kao-port-v1:campaign:0..9` (same origin) into `current.sav`, `kao1..9.sav` | PD165 |
 
@@ -100,7 +100,7 @@ joy1–joy16 can be bound there directly.
 | Focus loss | the game's clock stands while the page is hidden; blur in play opens the game's pause menu | PD170 |
 | Catch-up limit | at most 80 ms of game time per frame | PD171 |
 | Effects at their own rate | wrap of the WAV converter `0x4a64e0` (`host/effect-rate.js`) | PD172 |
-| Picture shape (automatic) | a mode of the window's shape, 4:3 to 21:9 (wider: 21:9 with side bars; upright phones: 4:3); wrap of the projection `0x495230` keeps the vertical view (`host/widescreen.js`); the game's 2D is drawn wider; Options can keep 4:3 | PD173, PD187 |
+| Picture shape (automatic) | a mode of the window's shape, 4:1 to 0.375:1, filling the screen; wrap of the projection `0x495230` (`host/widescreen.js`): wide shows more at the sides, tall (phones upright) more above and below, the menu cropped; the game's 2D keeps its 4:3 shape at the edges or in the middle (`host/hud-shape.js`); Options can keep 4:3 | PD173, PD187, PD188, PD200 |
 | Page options | ⚙ in menus or F10: volume, 3D resolution, render scale, MSAA, touch, movement, picture shape, dead zone, save export, fullscreen (`web/options.js`) | PD174, PD193 |
 | Lost WebGL context | textures kept and uploaded again on restore | PD175 |
 | Exit | an end screen with Play again | PD176 |

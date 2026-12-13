@@ -125,6 +125,9 @@ async function start(d) {
     textures32: (d.options || {}).fullColour !== false,          // PD169
     wideMode: (d.options || {}).wide || null,                     // PD173
     hudShape: (d.options || {}).hudShape !== false,               // PD188
+    // PD200: the page's lines for the HUD in a tall picture (shares of its height)
+    hudTop: () => Atomics.load(ctrl, CTRL.HUDTOP) / 10000,
+    hudBottom: () => { const v = Atomics.load(ctrl, CTRL.HUDBOTTOM); return v > 0 ? v / 10000 : 1; },
     // PD177: the page's pointer on the 640x480 layout, new positions and clicks only
     pointer: (() => {
       let moves = 0, clicks = 0;
