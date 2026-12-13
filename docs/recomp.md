@@ -59,8 +59,10 @@ The whole program runs in one worker (`recomp/web/worker.js`) and blocks where t
 - **Files:**
   - `kao.pak` (250 MB) is read through 64 KB pages in shared memory (`pak.js`, PD196): the page fetches them, up to six
     requests at a time; at the start the pages of the start, intro and menu, when the intro begins those of the level
-    New game enters, when the game begins a scene those of that scene (`pak-scenes.json`, recorded headless by
-    `tools/recomp/pak-scenes.mjs`). A page that is not there is read by a synchronous request from the worker.
+    New game enters, when the game begins a scene those of that scene, on the world map those of the selected level
+    (PD198), and 10 s into a level those of the map's next level (`pak-scenes.json`, made headless by
+    `node tools/recomp/pak-scenes-all.mjs`). A page that is not there is read by a synchronous request from the worker.
+    Check: `node tools/recomp/check-pak.mjs`.
   - The disc's `DATA` folder is drive `D:`. The CD check (0x495f40) finds `D:\DATA\kao.dat` (666 bytes).
 
 Run it locally:

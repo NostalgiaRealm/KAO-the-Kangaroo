@@ -5192,3 +5192,45 @@ That brought the same freezes into New game (level 1 loading after the hero is l
 by ~70 ms per frame), so waits count everywhere. A stall in play now runs its ticks in one frame, as on Windows.
 Checks: those of PD196 (intro 60 fps with no freeze; New game in 1.8 s and 3.8 s). Not established: the routine that
 waits on the clock; a long stall in the middle of play in the browser (the runs above had none).
+
+## PD198 — Levels fetched before they are entered (browser adaptation, 2026-12-13)
+
+**Proposal (at the user's request: "Further lower loading time of levels").** Measured on the Android emulator
+(Chrome 158, cache cleared, page and worker throttled to 100 ms / 20 Mbit/s) against the live build `67cb31f790ee`
+(PD196/PD197), with a copy of the recorded save `evidence/browser/earned-level10-crp-slot0.sav` in the test profile:
+Continue → map: no freeze; map → level (index 10, after 3 s on the map): a 3.3 s freeze, 2.7 s of it waiting for
+6.4 MB of `kao.pak`. Unthrottled with a warm cache the same entry shows no gap over 300 ms, and headless the load is
+one 48 ms frame of game work: the time is the download. Found while measuring:
+- the world map's selection (`0x6473c4`, valid while `0x6473cc` is set and no menu) is known seconds before Enter;
+- a player spends minutes in a level, with the connection idle;
+- the recorded lists miss what a level reads when it is entered first: on the route the game keeps sounds and models
+  that earlier levels loaded (entered from a new start, level 11 read 36 members, 1.46 MB, mostly
+  `waves.win\charact` sounds and `labirynt.wav`, that its route list lacked; in the browser three synchronous
+  requests, 640 ms);
+- no bonus stage (`world\bonus.NN`) is in any list: the route enters none. Each folder is 0.07–1.0 MB, numbered like
+  its level and stored just before `world\level.NN` in the archive.
+Change: once the map's selection rests 20 frames, fetch that level's scene; 10 s into a level (New game: map index 0)
+fetch the map's next index; a new selection drops what the previous one has not yet requested. The tool records each
+map index's scene (`map` in `pak-scenes.json`), enters every map level from a new start with the save (fresh mode, all
+levels opened in memory for the test only) and merges those reads in, and ends each level's list with its bonus
+folder (`tools/recomp/pak-scenes-all.mjs` runs it all, about 2 minutes).
+
+### PD198 outcome
+
+Implemented in `recomp/web/pak.js` (`mapSelected`, kind `map`, a freed slot list), `recomp/web/worker.js`,
+`tools/recomp/pak-scenes.mjs`, the new `tools/recomp/pak-scenes-all.mjs` and `tools/recomp/check-pak.mjs`, and the
+regenerated `recomp/web/pak-scenes.json` (947 members from the fresh entries and 237 bonus-stage members added; map
+levels 249–389 pages, 16–25 MB). A first attempt took the reads between Enter and the level's first member from the
+route: there are none (the level's folder is read first), so it changed nothing and was replaced by the fresh entries.
+Checks (emulator, same throttle, cleared cache, this build served locally):
+- map → level after 3 s on the map: 1.8 s (before 3.3 s); after 1.5 s: 3.3 s; after 0.5 s: 4.2 s, with 8–12 MB still
+  to come (the level needs that much before it starts; with this connection that is about 4 s);
+- the campaign step: index 9 entered, 35 s played, Pause → Back to map, Left to index 10, Enter: no gap over 100 ms,
+  no page waited for, no request (before: as any map entry);
+- New game: level running 1.8 s after the first Enter, no wait; intro 59.8 fps, no freeze over 1 s (no change);
+- `node tools/recomp/check-pak.mjs`: 1,500 random reads equal to the file, with read-ahead lists and map selections
+  between them (389 queued map pages dropped), and with a tenth of the requests failing;
+- desktop (built-in pane): logos, intro at 60 fps, no console errors; headless 300 frames unchanged.
+Cost: about 16–25 MB more per level played, fetched while the previous one is played; nothing more when nobody plays.
+Not established: the bonus stages' other reads (no route enters one); levels after the save's last open one on the
+emulator (the next-level step was measured on indices 9 → 10 only); a real phone and network.

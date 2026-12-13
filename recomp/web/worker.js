@@ -77,10 +77,11 @@ async function start(d) {
   ]);
 
   const vfs = new Vfs();
+  let pak = null;
   for (const [name, size] of Object.entries(d.files.game)) {
     const url = base + 'kao-data/game/' + encodeURIComponent(name);
     // kao.pak: shared pages the page fetches ahead, several at a time (PD196); other large files as before
-    if (name.toLowerCase() === 'kao.pak') vfs.addRanged(name, size, pakReader({ url, size, get: (a, b) => syncGet(url, a, b), post, scenes: pakScenes, onWait: (ms) => { ioMs += ms; } }));
+    if (name.toLowerCase() === 'kao.pak') vfs.addRanged(name, size, pak = pakReader({ url, size, get: (a, b) => syncGet(url, a, b), post, scenes: pakScenes, onWait: (ms) => { ioMs += ms; } }));
     else if (size > 8 * 1024 * 1024) vfs.addRanged(name, size, rangedReader(url, size));
     else vfs.addLazy(name, size, () => syncGet(url));
   }
@@ -117,7 +118,7 @@ async function start(d) {
 
   const t0 = performance.now();
   const CATCH_UP_MS = 80;
-  let next = 0, idles = 0, held = 0, lastPresent = 0, ioAtPresent = 0;
+  let next = 0, idles = 0, held = 0, lastPresent = 0, ioAtPresent = 0, mapSel = -1, mapRest = 0, levelIndex = -1, nextFetched = false, playFrames = 0;
   const host = {
     vfs, audio,
     screen: { width: 640, height: 480, bits: 16 },
@@ -179,6 +180,19 @@ async function start(d) {
       Atomics.store(ctrl, CTRL.MENU, game.m.u32[0x557d40 >> 2] ? 1 : 0);
       Atomics.store(ctrl, CTRL.PLAY, game.m.u32[0x55b07c >> 2] ? 1 : 0);   // a level's hero is loaded
       Atomics.store(ctrl, CTRL.MAP, game.m.u32[0x6473cc >> 2] ? 1 : 0);   // the world map is up
+      // PD198: the level selected on the world map (0x6473c4), once the selection rests there 20 frames, is fetched
+      // before Enter; 10 s into a level (New game: map index 0), the map's next level, so that it is there when this
+      // one is finished (a map selection replaces it)
+      if (pak && pak.mapSelected) {
+        const u32 = game.m.u32, sel = u32[0x6473cc >> 2] && !u32[0x557d40 >> 2] ? u32[0x6473c4 >> 2] : -1;
+        if (sel !== mapSel) {
+          if (sel < 0 && mapSel >= 0) { levelIndex = mapSel; nextFetched = false; }
+          mapSel = sel; mapRest = 0;
+        } else if (sel >= 0 && ++mapRest === 20) pak.mapSelected(sel);
+        if (u32[0x55b07c >> 2] && !u32[0x6473cc >> 2] && !u32[0x557d40 >> 2]) {
+          if (++playFrames === 600 && !nextFetched) { nextFetched = true; pak.mapSelected(Math.max(levelIndex, 0) + 1); }
+        } else playFrames = 0;
+      }
       const now = performance.now();
       next = next && now - next < 100 ? next + 1000 / 60 : now + 1000 / 60;
       // a skip of the logos (recomp/host/skip.js) is not paced: the original plays them out as fast as it can

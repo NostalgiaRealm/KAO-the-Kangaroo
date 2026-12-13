@@ -28,6 +28,7 @@ export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
   const slotOf = new Map();         // page -> slot, oldest use first
   const pageOf = new Int32Array(SLOTS).fill(-1);
   const unread = new Uint8Array(SLOTS);  // fetched ahead and not read yet
+  const free = [];
   let used = 0, waited = 0, dropped = 0;
   post({ t: 'pak-init', url, size, data, state: state.buffer });
   const last = Math.ceil(size / PAGE) - 1;
@@ -36,6 +37,7 @@ export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
   // a free slot, else the least recently used page that is not on its way: one the game has read before one fetched
   // ahead for it (dropped: such pages lost before use)
   const take = () => {
+    if (free.length) return free.pop();
     if (used < SLOTS) return used++;
     for (const keepUnread of [true, false]) {
       for (const [p, s] of slotOf) {
@@ -70,25 +72,33 @@ export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
         onWait(performance.now() - t);
         post({ t: 'pak-waited', ms: waited, dropped });
       }
-      if (Atomics.load(state, s) === READY) return s;
-      slotOf.delete(p); pageOf[s] = -1;             // failed or too slow: read it here (the slot is dropped, not reused
-      s = undefined;                                 // while the page may still write it)
+      const st = Atomics.load(state, s);
+      if (st === READY) return s;
+      // failed or dropped: read it here, the slot free again; still on its way after 30 s: the slot is given up (the
+      // page may still write it)
+      slotOf.delete(p); pageOf[s] = -1; unread[s] = 0;
+      if (st === FAILED) free.push(s);
+      s = undefined;
     }
     let n = 1;
     while (n < 1 + AHEAD && p + n <= last && !slotOf.has(p + n)) n++;
     fetchNow(p, n);
     return slotOf.get(p);
   };
-  const ahead = (runs) => {
+  // kind 'map' (a world-map selection, PD198): the page drops what it has not yet requested of the previous one
+  const ahead = (runs, kind) => {
     const list = [];
     for (const [first, count] of runs) for (let p = first; p < first + count && p <= last; p++) {
-      if (slotOf.has(p) || list.length / 2 >= SLOTS / 2) continue;   // at most half the cache per list (2 numbers a page)
-      const s = place(p);
+      if (list.length / 2 >= SLOTS / 2) break;                     // at most half the cache per list (2 numbers a page)
+      let s = slotOf.get(p);
+      if (s === undefined) s = place(p);
+      else if (Atomics.load(state, s) === FAILED) { slotOf.delete(p); slotOf.set(p, s); }   // dropped or failed: again
+      else continue;
       unread[s] = 1;
       Atomics.store(state, s, PENDING);
       list.push(p, s);
     }
-    if (list.length) post({ t: 'pak-fetch', list });
+    if (list.length || kind) post({ t: 'pak-fetch', list, kind });
   };
 
   const triggers = new Map();
@@ -99,7 +109,7 @@ export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
     if (ng && triggers.has(ng.after)) triggers.set(ng.after, [...triggers.get(ng.after), ...ng.runs]);
     ahead(scenes.boot);
   }
-  return (pos, n, u8, dst) => {
+  const read = (pos, n, u8, dst) => {
     if (triggers.size) { const runs = triggers.get(pos); if (runs) ahead(runs); }
     let done = 0;
     n = Math.max(0, Math.min(n, size - pos));
@@ -110,17 +120,23 @@ export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
     }
     return done;
   };
+  // the world map's selection (worker.js): fetch the scene entering map index i begins
+  read.mapSelected = (i) => {
+    const runs = triggers.size && scenes.map ? triggers.get(scenes.map[i]) : null;
+    ahead(runs || [], 'map');
+  };
+  return read;
 }
 
 /** Page side: answers the worker's pak-init / pak-fetch / pak-urgent messages. */
 export function startPakFetcher() {
   let url = '', bytes = null, state = null;
-  const queue = [];                 // [page, slot, list] in order (list: which pak-fetch message)
+  const queue = [];                 // [page, slot, list, kind] in order (list: which pak-fetch message)
   let lists = 0;
   let active = 0;
-  // what the page did: requests, pages and bytes fetched, pages the game asked for first, failed requests, the game's
-  // total wait for pages on their way (ms); ?stats shows them (main.js)
-  const stats = { dropped: 0, requests: 0, pages: 0, bytes: 0, urgent: 0, failed: 0, waitedMs: 0, log: [] };
+  // what the page did: requests, pages and bytes fetched, pages the game asked for first, failed requests, map pages
+  // dropped before their request, the game's total wait for pages on their way (ms); for checks (window.__kao.pak)
+  const stats = { cancelled: 0, dropped: 0, requests: 0, pages: 0, bytes: 0, urgent: 0, failed: 0, waitedMs: 0, log: [] };
   const finish = (pairs, ok, buf) => {
     for (let i = 0; i < pairs.length; i++) {
       const [, s] = pairs[i];
@@ -147,7 +163,20 @@ export function startPakFetcher() {
   const handle = (d) => {
     switch (d.t) {
       case 'pak-init': url = d.url; bytes = new Uint8Array(d.data); state = new Int32Array(d.state); return true;
-      case 'pak-fetch': lists++; for (let i = 0; i < d.list.length; i += 2) queue.push([d.list[i], d.list[i + 1], lists]); pump(); return true;
+      case 'pak-fetch': {
+        if (d.kind) {   // a new world-map selection: the previous one's pages not yet requested are dropped
+          for (let i = queue.length - 1; i >= 0; i--) {
+            if (queue[i][3] !== d.kind) continue;
+            const s = queue[i][1];
+            queue.splice(i, 1); stats.cancelled++;
+            Atomics.store(state, s, FAILED); Atomics.notify(state, s);
+          }
+        }
+        lists++;
+        for (let i = 0; i < d.list.length; i += 2) queue.push([d.list[i], d.list[i + 1], lists, d.kind]);
+        pump();
+        return true;
+      }
       case 'pak-waited': stats.waitedMs = Math.round(d.ms); stats.dropped = d.dropped; return true;
       case 'pak-urgent': {
         stats.urgent++;
