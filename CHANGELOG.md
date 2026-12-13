@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Phones and slow connections: the 3D intro no longer crawls or freezes after the logos, and New game no longer hangs on loading level 1. The game's archive is now fetched ahead, several parts at a time (the intro and level 1 while the logos and the intro play), and time spent loading no longer puts the game's clock behind its sound (PD196, PD197).
+
 ## 2.1.2 — 2026-12-12
 
 Screen shapes, picture settings, memory and phone fixes after 2.1.1. [Release notes](docs/releases/2.1.2.md).

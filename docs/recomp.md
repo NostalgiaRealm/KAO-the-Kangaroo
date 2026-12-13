@@ -57,7 +57,10 @@ The whole program runs in one worker (`recomp/web/worker.js`) and blocks where t
 - **Saves:** `current.sav`, `kao1.sav`–`kao9.sav` and `kao.set` are kept in IndexedDB (`kao-recomp`) and handed back to
   the game folder at the next start.
 - **Files:**
-  - `kao.pak` (250 MB) is read by 256 KB byte ranges with synchronous requests from the worker.
+  - `kao.pak` (250 MB) is read through 64 KB pages in shared memory (`pak.js`, PD196): the page fetches them, up to six
+    requests at a time; at the start the pages of the start, intro and menu, when the intro begins those of the level
+    New game enters, when the game begins a scene those of that scene (`pak-scenes.json`, recorded headless by
+    `tools/recomp/pak-scenes.mjs`). A page that is not there is read by a synchronous request from the worker.
   - The disc's `DATA` folder is drive `D:`. The CD check (0x495f40) finds `D:\DATA\kao.dat` (666 bytes).
 
 Run it locally:

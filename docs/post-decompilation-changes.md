@@ -5119,3 +5119,76 @@ Implemented in `recomp/web/skip.js`, `recomp/web/main.js` and `recomp.html`. Che
 - desktop (built-in pane): the intro shows "Skip E" as before; touch buttons hidden during it.
 Not established: a real phone (GPU, fill rate, browser bars, notch insets), iPhone Safari, Firefox for Android;
 fullscreen on the emulator (the request is granted but Chrome's bars stayed in this run).
+
+## PD196 — kao.pak fetched ahead in parallel (browser adaptation, 2026-12-13)
+
+**Proposal (at the user's request: "The game 3d intro cutscene renders and loads extremely slowly on mobile Android
+chrome for me after skipping the other intros. Fix this", then "Same goes for starting a new game").** Measured on the
+Android emulator (AVD Medium_Phone_API_36.1, Chrome 158) against the live 2.1.2 build (`0b21a9b2049d`), with the
+browser cache cleared and the network throttled by CDP on the page and the game worker (100 ms latency, 20 Mbit/s),
+logos marked as seen:
+- the worker read `kao.pak` in 256 KB ranges with one synchronous request per missing range, one after another: 135
+  requests of about 215 ms each; the intro scene alone touches 364 members (16.2 MB) in 62 pages over 32 separate
+  runs, level 1 189 members (10.3 MB) in 79 pages over 45 runs (headless counts);
+- the logos began at 17.6 s, the intro at 35.3 s, then ran at 0.1 fps with freezes of about 13 s;
+- New game after the intro (left with Escape): no play within 120 s, a frame every ~6 s (see PD197);
+- unthrottled with a warm cache the intro started 1.4 s after the logos at 57 fps, and with the CPU 4× throttled still
+  56.7 fps: the cause is the round trips, not the CPU.
+Change: the worker keeps the archive in 64 KB pages in shared memory (1,024 pages, 64 MB); the page fetches them, up
+to 6 requests of up to 16 adjacent pages at a time. Read-ahead lists, recorded headless by a new tool
+(`tools/recomp/pak-scenes.mjs`: start, intro, menu, New game on Normal, then every map level; a scene begins at the
+first read of a member in another scene folder), are fetched at the start (start, intro, menu) and when the game
+begins reading a scene's first member. A page the game waits for goes to the front of its list; a page not listed is
+read at once by a synchronous request with the next 3. The game reads the same bytes; only when they arrive changes.
+
+### PD196 outcome
+
+Implemented in `recomp/web/pak.js` (new), `recomp/web/pak-scenes.json` (generated: 432 pages at the start, the
+level New game enters 344 pages, 64 scenes), `tools/recomp/pak-scenes.mjs` (new), `recomp/web/worker.js` and
+`recomp/web/main.js`. Changes made while measuring:
+- pages up to 4 apart are joined into one run (fewer round trips: the start's list 19 runs instead of several hundred);
+- the level New game enters (recorded: level.01, the first scene begun after Normal) is fetched when the intro film
+  begins, not at the start: fetched at the start it competed with the start and the logo films (logos 18.2 s instead
+  of 12.9 s);
+- a page the game waits for moves only its own list forward, and pages fetched ahead are evicted after pages already
+  read (no such eviction happened in the runs below: 0 dropped);
+- a list was cut at 256 pages (the cap counted two numbers per page); fixed, so the start's 432 and level 1's 344
+  pages are all fetched.
+Checks (emulator, same throttle and cleared cache, `dist/site/` of this work served locally through `adb reverse`):
+- intro: logos at 16.3 s, intro at 20.4–20.7 s, 59.8–60 fps through it, no freeze over 1 s (with PD197); the menu
+  after it in 80 ms (live: 2.1 s); 110 requests, 821 pages (51.3 MB), none failed, all done 32 s after the start;
+- New game after watching the intro: the level running 1.8 s after the first Enter (the probe's own 1.5 s between its
+  two presses), no page waited for;
+- New game with the intro left at once (Escape when it begins, so level 1 has only just started loading): play after
+  3.8 s, a steady 60 fps from 5.8 s, one gap of 2.0 s;
+- worker reader (Node, 3,000 random reads against the file, with and without failing requests): same bytes;
+- desktop (built-in pane, unthrottled): logos, intro at 60 fps, 821 pages fetched, no console errors;
+- headless `run-headless.mjs --frames 300`: unchanged (it reads the file directly).
+Cost: the start fetches about 27 MB of the archive and the intro about 21.5 MB more for level 1, whether or not New
+game follows (before: about 60 MB of 256 KB ranges for the same route, read one at a time). Not established: a real
+phone and a real mobile network; scenes other than the start, intro, menu and level 1 in the browser (their lists are
+recorded headless from 300 frames in each map level, not from play through them).
+
+## PD197 — Loading time stays on the game's clock (host, 2026-12-13)
+
+**Proposal (same request, found while measuring PD196).** With pages fetched ahead the intro still froze: 24 freezes
+of 1.3–2.7 s after it began (44 s in total), each about 65–80 ms shorter than the one before, with the worker not
+ahead of the page (frames sent − drawn = 0) and no page outstanding. A CPU profile of the worker during them: 3,086 of
+about 5,600 samples in the clock's `query` and 1,214 in `performance.now`, i.e. the game reading its clock. Not the
+skip clock (PD167): capping its 100× gain over long gaps changed nothing, and the freezes also came with the logos not
+skipped. Cause: PD171 cuts the time between two presents to 80 ms on the game's clock (`clock.offsetUs`, read by
+timeGetTime, the counters and rdtsc), but the sound clock (`clock.us`, `dsound.js`) keeps real time. Seconds spent
+loading over the network between two presents put the game's clock that far behind; the intro then waited on its
+clock for seconds per frame, and each wait was again cut to 80 ms, so the gap closed by only about 80 ms per frame.
+The live 2.1.2 New game shows the same pattern (a frame every ~6 s). Which routine compares the two clocks is not
+established. Change: time the game thread spends waiting for files (synchronous requests, pages on their way) is not
+counted as running time by the PD171 limit; the game's clock keeps it, as a slow disk's time on Windows.
+
+### PD197 outcome
+
+Implemented in `recomp/web/worker.js` (`ioMs`) and `recomp/web/pak.js` (`onWait`). Tried first: credit the waits only
+outside a level (hero not loaded, `0x55b07c` = 0), so that a stall in play would not run the game ahead in one step.
+That brought the same freezes into New game (level 1 loading after the hero is loaded: 0.4 fps, gaps from 4.0 s down
+by ~70 ms per frame), so waits count everywhere. A stall in play now runs its ticks in one frame, as on Windows.
+Checks: those of PD196 (intro 60 fps with no freeze; New game in 1.8 s and 3.8 s). Not established: the routine that
+waits on the clock; a long stall in the middle of play in the browser (the runs above had none).

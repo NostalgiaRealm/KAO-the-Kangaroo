@@ -5,6 +5,7 @@ import { createAudioSink } from './audio.js';
 import { CTRL, IN, SRC, setKeyBits, tapKey } from './shared.js';
 import { startGamepad } from './gamepad.js';
 import { startTouch } from './touch.js';
+import { startPakFetcher } from './pak.js';
 import { KEYS } from './keys.js';
 import { startSkip } from './skip.js';
 import { loadSettings, pictureOf, wideMode } from './settings.js';
@@ -177,8 +178,11 @@ async function play(language) {
   window.__kao = { renderer, sink, ctrl, input };
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   let frames = 0, last = performance.now();
+  const pak = startPakFetcher();   // PD196: kao.pak pages for the worker
+  window.__kao.pak = pak.stats;   // requests, pages, waits (for checks)
   worker.onmessage = (e) => {
     const d = e.data;
+    if (pak(d)) return;
     switch (d.t) {
       case 'frame':
         try { renderer.frame(d.ops, d.width, d.height); } catch (err) { Atomics.store(ctrl, CTRL.DEAD, 1); say('Renderer: ' + err.message); throw err; }

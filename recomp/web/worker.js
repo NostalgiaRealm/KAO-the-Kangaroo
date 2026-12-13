@@ -1,8 +1,9 @@
 // Game thread: one run of the recompiled kao.exe (recomp/host/kao.js) from its entry to ExitProcess. It blocks where the
 // original blocks: a Flip waits for the display's next frame (60 Hz, as the original's Flip waits for the vertical
 // blank), Sleep sleeps. The game's clock is real time (timeGetTime and rdtsc read it), so the game paces itself as on
-// Windows. Files come from the server as the game reads them: kao.pak (250 MB) by byte ranges with a synchronous request
-// (allowed in a worker), the rest whole on first read. Frames go to the page as recorder ops (recomp/host/recorder.js),
+// Windows. Files come from the server as the game reads them: kao.pak (250 MB) by byte ranges into pages the page
+// fetches ahead in parallel (recomp/web/pak.js, PD196) or, when a page is missing, by a synchronous request (allowed
+// in a worker), the rest whole on first read. Frames go to the page as recorder ops (recomp/host/recorder.js),
 // sound as batches for the page's sink (recomp/web/audio.js).
 //
 // Page -> worker: { t: 'start', ctrl, input, base, game, language, files, saves }   base: the site; game: its folder of the module   files: { game: { name: size }, disc: { ... } };
@@ -14,12 +15,23 @@ import { Game } from '../host/kao.js';
 import { Vfs } from '../host/vfs.js';
 import { defaultIni } from '../host/config.js';
 import { CTRL, IN } from './shared.js';
+import { pakReader } from './pak.js';
+import pakScenes from './pak-scenes.json';
 
 const post = (msg, transfer) => self.postMessage(msg, transfer || []);
 const nap = new Int32Array(new SharedArrayBuffer(4));
 const sleep = (ms) => { if (ms > 0) Atomics.wait(nap, 0, 0, ms); };
 
+// PD197: time the game thread spent waiting for files (synchronous requests, kao.pak pages on their way), which the
+// PD171 catch-up limit leaves to the game as the original's disk reads were
+let ioMs = 0;
+
 function syncGet(url, from, to) {
+  const t = performance.now();
+  try { return syncGetNow(url, from, to); } finally { ioMs += performance.now() - t; }
+}
+
+function syncGetNow(url, from, to) {
   const x = new XMLHttpRequest();
   x.open('GET', url, false);
   x.responseType = 'arraybuffer';
@@ -67,7 +79,9 @@ async function start(d) {
   const vfs = new Vfs();
   for (const [name, size] of Object.entries(d.files.game)) {
     const url = base + 'kao-data/game/' + encodeURIComponent(name);
-    if (size > 8 * 1024 * 1024) vfs.addRanged(name, size, rangedReader(url, size));
+    // kao.pak: shared pages the page fetches ahead, several at a time (PD196); other large files as before
+    if (name.toLowerCase() === 'kao.pak') vfs.addRanged(name, size, pakReader({ url, size, get: (a, b) => syncGet(url, a, b), post, scenes: pakScenes, onWait: (ms) => { ioMs += ms; } }));
+    else if (size > 8 * 1024 * 1024) vfs.addRanged(name, size, rangedReader(url, size));
     else vfs.addLazy(name, size, () => syncGet(url));
   }
   for (const [name, size] of Object.entries(d.files.disc)) vfs.addLazy('D:\\DATA\\' + name, size, () => syncGet(base + 'kao-data/disc/' + encodeURIComponent(name)));
@@ -103,7 +117,7 @@ async function start(d) {
 
   const t0 = performance.now();
   const CATCH_UP_MS = 80;
-  let next = 0, idles = 0, held = 0, lastPresent = 0;
+  let next = 0, idles = 0, held = 0, lastPresent = 0, ioAtPresent = 0;
   const host = {
     vfs, audio,
     screen: { width: 640, height: 480, bits: 16 },
@@ -173,9 +187,14 @@ async function start(d) {
       // PD171: at most 80 ms of the game's time per frame (the 1.x port's PD087). kao.exe 0x44aad0 runs every 8 ms tick
       // that has passed since its last frame; a device that cannot keep up then runs slower instead of falling further
       // behind. Only the game's clock (timeGetTime, the counters) skips the rest; the sound clock keeps real time.
-      const t = performance.now() - t0 - held;
-      if (lastPresent && !fast && t - lastPresent > CATCH_UP_MS) clock.offsetUs += Math.round((t - lastPresent - CATCH_UP_MS) * 1000);
-      lastPresent = t;
+      // PD197: time spent waiting for files does not count as running (a scene loading over the network, seconds on a
+      // phone). Dropped, it put the game's clock that far behind the sound clock (clock.us, real time: dsound.js), and
+      // the intro, and a level after a stalled load, then spent seconds per frame reading the clock, each wait again
+      // cut to 80 ms (measured; the routine that compares them is not established). Kept, a stall runs its ticks at
+      // once, as a slow disk did on Windows.
+      const t = performance.now() - t0 - held, ran = t - lastPresent - (ioMs - ioAtPresent);
+      if (lastPresent && !fast && ran > CATCH_UP_MS) clock.offsetUs += Math.round((ran - CATCH_UP_MS) * 1000);
+      lastPresent = t; ioAtPresent = ioMs;
       if (host.menuPointerFrame) host.menuPointerFrame();
       if (host.runThreads) host.runThreads();
       flushAudio();
