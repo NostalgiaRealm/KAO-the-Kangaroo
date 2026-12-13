@@ -343,3 +343,16 @@ Release `v2.1.2` (tag commit `0b21a9b2`, `main`; `recomp` at `22eb1b51` differs 
 Release hosts, each checked on its own without signing in: GitHub (latest = v2.1.2) and GitLab (release v2.1.2 at
 `0b21a9b2`) each serve all 7 assets, which match `SHA256SUMS.txt`; a fresh clone at the tag from each is `0b21a9b2`
 with version 2.1.2.
+
+### Upload of 2026-12-13 (PD196, PD197)
+
+Build `67cb31f790ee` (`build.json`, clean tree, still version 2.1.2: no release), same game module
+`game/6984c961eabc/`. Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- Android emulator (Chrome 158), cache cleared, page and worker throttled by CDP to 100 ms / 20 Mbit/s, logos marked
+  as seen: logos at 16.6 s, intro at 20.8 s and 59.8 fps through it with no freeze over 1 s, menu 80 ms after it;
+  New game → Normal: level 1 running 1.8 s after the first Enter, 60 fps, no page waited for; 110 `kao.pak` requests,
+  821 pages (51.3 MB), none failed. Before this upload (2.1.2, same throttle): intro at 35 s, 0.1 fps; New game did
+  not reach play within 120 s.
