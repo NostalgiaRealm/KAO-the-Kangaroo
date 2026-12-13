@@ -5,18 +5,22 @@
 //   index.html, assets/        the page, its scripts and the game worker (hashed names, vite.recomp.config.js)
 //   build.json                 what was built; names game/<revision>/ for the page
 //   game/<revision>/           kao.wasm, kao.meta.json, kao.codemap.bin (public/game, tools/recomp/build.py)
-//   kao-data/files.json        the original files below, with their sizes
+//   kao-data/files.json        the original files below, with their sizes, and pak: kao.pakz's page ends
 //   kao-data/game/<name>       the installation's data files (kao.pak, the two films, LLload.bmp): no program
 //   kao-data/disc/kao.dat      the one file the game reads from the disc (kao.exe's only disc path is %sDATA\kao.dat)
+//   kao-data/pak/kao.pakz      kao.pak packed page by page (PD199, recomp/web/pak.js): each 64 KB page deflated (raw
+//                              deflate) or, when that saves less than a twentieth, as it is; files.json's pak is
+//                              { size, page, ends: [end of each page in kao.pakz] }. Read by byte ranges like kao.pak.
+//                              Kept in dist/kao-pakz/ between runs while kao.pak is the same.
 //   kao.ico                    the page's icon: kao.exe's own (RT_GROUP_ICON, tools/native/export_icon.py), as the 1.x port
 //
 // Next to every file of the page and the module that gzip makes at least a tenth smaller lies <file>.gz (nginx
-// gzip_static). The original files get none: kao.pak is read by byte ranges.
+// gzip_static). The original files get none: kao.pak and kao.pakz are read by byte ranges.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { constants, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { deflateRawSync, gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -53,6 +57,26 @@ for (const f of MODULE_FILES) copy(join(MODULE, f), join(SITE, 'game', revision,
 const files = { game: {}, disc: {} };
 for (const f of GAME_FILES) { copy(join(INSTALLED, f), join(SITE, 'kao-data/game', f)); files.game[f] = statSync(join(INSTALLED, f)).size; }
 for (const f of DISC_FILES) { copy(join(DISC, f), join(SITE, 'kao-data/disc', f)); files.disc[f] = statSync(join(DISC, f)).size; }
+{
+  const PAGE = 64 * 1024, CACHE = join(ROOT, 'dist/kao-pakz'), pak = join(INSTALLED, 'kao.pak');
+  const st = statSync(pak), stamp = `${st.size} ${st.mtimeMs}`, stampFile = join(CACHE, 'stamp');
+  if (!existsSync(stampFile) || readFileSync(stampFile, 'utf8') !== stamp) {
+    rmSync(CACHE, { recursive: true, force: true });
+    mkdirSync(CACHE, { recursive: true });
+    const data = readFileSync(pak), parts = [], ends = [];
+    let at = 0;
+    for (let i = 0; i * PAGE < data.length; i++) {
+      const raw = data.subarray(i * PAGE, Math.min(data.length, (i + 1) * PAGE)), z = deflateRawSync(raw, { level: 9 });
+      const part = z.length < raw.length * 0.95 ? z : raw;   // shorter than the page: deflated; as long: as it is
+      parts.push(part); ends.push(at += part.length);
+    }
+    writeFileSync(join(CACHE, 'kao.pakz'), Buffer.concat(parts));
+    writeFileSync(join(CACHE, 'index.json'), JSON.stringify({ size: data.length, page: PAGE, ends }));
+    writeFileSync(stampFile, stamp);
+  }
+  copy(join(CACHE, 'kao.pakz'), join(SITE, 'kao-data/pak/kao.pakz'));
+  files.pak = JSON.parse(readFileSync(join(CACHE, 'index.json'), 'utf8'));
+}
 writeFileSync(join(SITE, 'kao-data/files.json'), JSON.stringify(files));
 const ico = spawnSync('python3', ['-I', join(ROOT, 'tools/native/export_icon.py'), join(INSTALLED, 'kao.exe'), '--output', join(SITE, 'kao.ico')], { stdio: 'inherit' });
 if (ico.status !== 0) throw new Error('export_icon.py failed');
@@ -67,7 +91,7 @@ writeFileSync(join(SITE, 'build.json'), JSON.stringify({
 
 let gz = 0;
 for (const f of walk(SITE)) {
-  if (f.includes('/kao-data/game/') || !/\.(html|js|css|json|wasm|bin)$/.test(f)) continue;
+  if (f.includes('/kao-data/') || !/\.(html|js|css|json|wasm|bin)$/.test(f)) continue;
   const data = readFileSync(f), z = gzipSync(data, { level: 9 });
   if (z.length <= data.length * 0.9) { writeFileSync(f + '.gz', z); gz++; }
 }

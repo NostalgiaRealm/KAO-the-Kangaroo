@@ -12,6 +12,10 @@
 //     map, …), that scene's pages. They go to the page as one list.
 //   - page side (startPakFetcher): fetches the listed pages, adjacent pages joined into requests of up to RUN pages, at
 //     most PARALLEL at a time, in the order given; a page the game waits for goes to the front.
+//   - packed pages (PD199): kao-data/pak/kao.pakz holds every page deflated (or as it is when that saves little),
+//     files.json's pak the end of each (tools/recomp/package.mjs). The page then requests the same runs of pages from
+//     that file and inflates them (DecompressionStream): the lists take about 68 % of the bytes. Synchronous reads stay
+//     byte ranges of kao.pak, and so does every page after kao.pakz is missing (404).
 // Nothing of the game changes: it reads the same bytes, only sooner.
 export const PAGE = 64 * 1024;
 const SLOTS = 1024;                 // 64 MB of pages
@@ -22,7 +26,7 @@ const RUN = 16, PARALLEL = 6, AHEAD = 3;
  * Worker side. get(from, to): a synchronous range request (worker.js syncGet). post(msg): to the page. scenes: the
  * read-ahead lists (pak-scenes.json) when they match this archive's size. Returns the vfs rangeRead.
  */
-export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
+export function pakReader({ url, size, packed, get, post, scenes, onWait = () => {} }) {
   const data = new SharedArrayBuffer(PAGE * SLOTS), state = new Int32Array(new SharedArrayBuffer(4 * SLOTS));
   const bytes = new Uint8Array(data);
   const slotOf = new Map();         // page -> slot, oldest use first
@@ -30,8 +34,9 @@ export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
   const unread = new Uint8Array(SLOTS);  // fetched ahead and not read yet
   const free = [];
   let used = 0, waited = 0, dropped = 0;
-  post({ t: 'pak-init', url, size, data, state: state.buffer });
   const last = Math.ceil(size / PAGE) - 1;
+  if (packed && (packed.size !== size || packed.page !== PAGE || packed.ends.length !== last + 1)) packed = null;
+  post({ t: 'pak-init', url, size, data, state: state.buffer, packed });
   const span = (p) => Math.min(PAGE, size - p * PAGE);
 
   // a free slot, else the least recently used page that is not on its way: one the game has read before one fetched
@@ -54,10 +59,13 @@ export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
   // pages first..first+count-1 (all missing) by one synchronous request
   const fetchNow = (first, count) => {
     const b = get(first * PAGE, Math.min(size, (first + count) * PAGE) - 1);
+    // all placed before any is filled, each pending meanwhile: with the cache full of pages on their way or not yet
+    // read, placing the next page could otherwise take the slot of the one before (PD199)
+    const slots = [];
+    for (let i = 0; i < count; i++) { const s = place(first + i); Atomics.store(state, s, PENDING); slots.push(s); }
     for (let i = 0; i < count; i++) {
-      const p = first + i, s = place(p);
-      bytes.set(b.subarray(i * PAGE, i * PAGE + span(p)), s * PAGE);
-      Atomics.store(state, s, READY);
+      bytes.set(b.subarray(i * PAGE, i * PAGE + span(first + i)), slots[i] * PAGE);
+      Atomics.store(state, slots[i], READY);
     }
   };
   const slot = (p) => {
@@ -130,13 +138,25 @@ export function pakReader({ url, size, get, post, scenes, onWait = () => {} }) {
 
 /** Page side: answers the worker's pak-init / pak-fetch / pak-urgent messages. */
 export function startPakFetcher() {
-  let url = '', bytes = null, state = null;
+  let url = '', bytes = null, state = null, packed = null;
   const queue = [];                 // [page, slot, list, kind] in order (list: which pak-fetch message)
   let lists = 0;
   let active = 0;
   // what the page did: requests, pages and bytes fetched, pages the game asked for first, failed requests, map pages
   // dropped before their request, the game's total wait for pages on their way (ms); for checks (window.__kao.pak)
-  const stats = { cancelled: 0, dropped: 0, requests: 0, pages: 0, bytes: 0, urgent: 0, failed: 0, waitedMs: 0, log: [] };
+  // (bytes: as transferred; packed: pages that came from kao.pakz)
+  const stats = { cancelled: 0, dropped: 0, requests: 0, pages: 0, bytes: 0, packed: 0, urgent: 0, failed: 0, waitedMs: 0, log: [] };
+  // pages first.. of kao.pakz bytes z (from the start of the first): each inflated or as it is, in page order
+  const unpack = (first, n, z) => {
+    const at = first ? packed.ends[first - 1] : 0, out = [];
+    for (let i = 0; i < n; i++) {
+      const p = first + i, a = (p ? packed.ends[p - 1] : 0) - at, e = packed.ends[p] - at, part = new Uint8Array(z, a, e - a);
+      const len = Math.min(PAGE, packed.size - p * PAGE);
+      out.push(part.length === len ? part
+        : new Response(new Blob([part]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then((b) => new Uint8Array(b)));
+    }
+    return Promise.all(out);
+  };
   const finish = (pairs, ok, buf) => {
     for (let i = 0; i < pairs.length; i++) {
       const [, s] = pairs[i];
@@ -149,20 +169,32 @@ export function startPakFetcher() {
     while (active < PARALLEL && queue.length) {
       const pairs = [queue.shift()];
       while (queue.length && pairs.length < RUN && queue[0][0] === pairs[pairs.length - 1][0] + 1) pairs.push(queue.shift());
-      const from = pairs[0][0] * PAGE, to = (pairs[pairs.length - 1][0] + 1) * PAGE - 1;
+      const p0 = pairs[0][0], pn = pairs[pairs.length - 1][0], pk = packed;
+      const from = pk ? (p0 ? pk.ends[p0 - 1] : 0) : p0 * PAGE, to = pk ? pk.ends[pn] - 1 : (pn + 1) * PAGE - 1;
       active++;
       const t0 = performance.now();
       stats.requests++;
-      fetch(url, { headers: { Range: `bytes=${from}-${to}` } })
-        .then((r) => { if (r.status !== 206) throw new Error('kao.pak: ' + r.status); return r.arrayBuffer(); })
-        .then((b) => { stats.pages += pairs.length; stats.bytes += b.byteLength; if (stats.log.length < 400) stats.log.push([Math.round(t0), Math.round(performance.now() - t0), pairs[0][0], pairs.length]); finish(pairs, true, b); },
+      fetch(pk ? pk.url : url, { headers: { Range: `bytes=${from}-${to}` } })
+        .then((r) => {
+          if (r.status !== 206) { if (pk && r.status === 404) packed = null; throw new Error((pk ? 'kao.pakz: ' : 'kao.pak: ') + r.status); }   // no kao.pakz: kao.pak from now on
+          return r.arrayBuffer();
+        })
+        .then((b) => {
+          stats.bytes += b.byteLength;
+          if (!pk) return finish(pairs, true, b);
+          return unpack(p0, pairs.length, b).then((pages) => {
+            stats.packed += pairs.length;
+            for (let i = 0; i < pairs.length; i++) { bytes.set(pages[i], pairs[i][1] * PAGE); Atomics.store(state, pairs[i][1], READY); Atomics.notify(state, pairs[i][1]); }
+          });
+        })
+        .then(() => { stats.pages += pairs.length; if (stats.log.length < 400) stats.log.push([Math.round(t0), Math.round(performance.now() - t0), p0, pairs.length]); },
           () => { stats.failed++; finish(pairs, false); })
         .finally(() => { active--; pump(); });
     }
   };
   const handle = (d) => {
     switch (d.t) {
-      case 'pak-init': url = d.url; bytes = new Uint8Array(d.data); state = new Int32Array(d.state); return true;
+      case 'pak-init': url = d.url; bytes = new Uint8Array(d.data); state = new Int32Array(d.state); packed = d.packed || null; return true;
       case 'pak-fetch': {
         if (d.kind) {   // a new world-map selection: the previous one's pages not yet requested are dropped
           for (let i = queue.length - 1; i >= 0; i--) {

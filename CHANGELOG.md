@@ -6,6 +6,7 @@
 
 - Phones and slow connections: the 3D intro no longer crawls or freezes after the logos, and New game no longer hangs on loading level 1. The game's archive is now fetched ahead, several parts at a time (the intro and level 1 while the logos and the intro play), and time spent loading no longer puts the game's clock behind its sound (PD196, PD197).
 - Levels load sooner on slow connections: the level selected on the world map is fetched before Enter, the next level while the current one is played, and a level's list now includes everything it reads when entered first (sounds shared with earlier levels, its bonus stage) (PD198).
+- `kao.pak` is downloaded compressed: the read-ahead reads `kao.pakz`, the archive's 64 KB pages deflated one by one, about 68 % of the bytes; levels and the intro start sooner on slow connections. A synchronous read could take the slot of the page it had just placed when the cache was full of pages still on their way (PD199).
 
 ## 2.1.2 — 2026-12-12
 

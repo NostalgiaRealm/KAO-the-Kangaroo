@@ -5234,3 +5234,50 @@ Checks (emulator, same throttle, cleared cache, this build served locally):
 Cost: about 16–25 MB more per level played, fetched while the previous one is played; nothing more when nobody plays.
 Not established: the bonus stages' other reads (no route enters one); levels after the save's last open one on the
 emulator (the next-level step was measured on indices 9 → 10 only); a real phone and network.
+
+## PD199 — kao.pak downloaded compressed (browser adaptation, 2026-12-13)
+
+**Proposal (at the user's request, after PD198: "Configure this now", on serving the archive compressed).** After
+PD198 a level entered within ~3 s of reaching the map still waits for its download (emulator, 100 ms / 20 Mbit/s:
+4.2 s after 0.5 s on the map, 3.3 s after 1.5 s). The archive's data compresses: deflate saves about a third.
+First attempt, as proposed in PD198's report: `kao.pak` in gzip'd pieces of 1 MB, the read-ahead widened to whole
+pieces. Measured from `pak-scenes.json` before keeping it: a level's pages lie spread over the archive (sounds and
+models shared with other levels), so whole pieces carry much the level never reads: map index 10 19.8 MB as ranges,
+27.2 MB as pieces; all lists together 696 → 924 MB. The 63 % of PD198's report counted only the level's own pages and
+was wrong. That attempt also exposed a fault in `fetchNow` (PD196): it filled each page right after placing it, so
+with the cache full of pages on their way or not yet read, placing the next page could take the slot of the one
+before; the game then read other bytes (`world/movies/intro/order.def(1): fov parse error` at the intro; found by
+comparing every read with a direct range read, page 1023, cache 1024 of 1024 slots in use).
+Change: `kao.pakz`, every 64 KB page of `kao.pak` raw-deflated (level 9) on its own, or stored as it is when that
+saves less than a twentieth; `files.json` gets the end of each page in it. The page requests the same runs of pages
+as before from `kao.pakz` and inflates each (`DecompressionStream('deflate-raw')`). Computed from the lists: the
+archive 249.9 → 171.7 MB, the read-ahead lists 696 → 474 MB (68 %; map levels 69 %, start and menu 56 %). The
+worker's synchronous reads stay ranges of `kao.pak` (the game thread cannot wait for an asynchronous inflate); a
+`kao.pakz` that answers 404 switches the page back to `kao.pak`. `fetchNow` places all its pages, each pending, before
+filling any. The server needs no new configuration: `kao.pakz` is a static file under `kao-data/` read by ranges like
+`kao.pak`.
+
+### PD199 outcome
+
+Implemented in `recomp/web/pak.js`, `recomp/web/worker.js` (passes `files.json`'s `pak`), `tools/recomp/package.mjs`
+(`kao-data/pak/kao.pakz`, kept in `dist/kao-pakz/` while `kao.pak` is unchanged; `dist/site/` 250 → 414 MB) and
+`tools/recomp/check-pak.mjs` (now compares every byte, and runs with `kao.pakz` when it is there, `PACKED=0` without).
+Checks:
+- `node tools/recomp/check-pak.mjs`: 1,500 random reads equal to the file with `kao.pakz` (1,692 packed pages), with
+  `kao.pak` only, and with a tenth of the requests failing;
+- desktop (built-in pane, local server, no throttle): intro at 60 fps, 824 pages in 32.7 MB (before 54 MB), no
+  console errors;
+- Android emulator (100 ms / 20 Mbit/s, cache cleared, this build served locally):
+
+| | PD198 | PD199 |
+|---|---|---|
+| map → level (index 10) after 0.5 s on the map | 4.2 s | 1.8 s (4.8 MB) |
+| after 1.5 s | 3.3 s | 0.8 s |
+| after 3 s | 1.8 s | no gap, no request |
+| map index 9 after 3 s | 2.4 s (live) | 1.0 s |
+| next level after playing (9 → 10) | no wait | no wait |
+| intro begins / fps | 20.8 s / 59.8 | 15.1 s / 59.8, no freeze over 1 s |
+| New game → level 1 | 1.8 s, no wait | 1.8 s, no wait |
+
+Not established: a real phone and network; browsers other than Chrome (`deflate-raw` needs Chrome 103, Firefox 113,
+Safari 16.4); the bonus stages (as PD198).

@@ -81,7 +81,7 @@ async function start(d) {
   for (const [name, size] of Object.entries(d.files.game)) {
     const url = base + 'kao-data/game/' + encodeURIComponent(name);
     // kao.pak: shared pages the page fetches ahead, several at a time (PD196); other large files as before
-    if (name.toLowerCase() === 'kao.pak') vfs.addRanged(name, size, pak = pakReader({ url, size, get: (a, b) => syncGet(url, a, b), post, scenes: pakScenes, onWait: (ms) => { ioMs += ms; } }));
+    if (name.toLowerCase() === 'kao.pak') vfs.addRanged(name, size, pak = pakReader({ url, size, packed: d.files.pak && { ...d.files.pak, url: base + 'kao-data/pak/kao.pakz' }, get: (a, b) => syncGet(url, a, b), post, scenes: pakScenes, onWait: (ms) => { ioMs += ms; } }));
     else if (size > 8 * 1024 * 1024) vfs.addRanged(name, size, rangedReader(url, size));
     else vfs.addLazy(name, size, () => syncGet(url));
   }

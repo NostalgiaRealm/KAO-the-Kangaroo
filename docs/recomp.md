@@ -61,8 +61,9 @@ The whole program runs in one worker (`recomp/web/worker.js`) and blocks where t
     requests at a time; at the start the pages of the start, intro and menu, when the intro begins those of the level
     New game enters, when the game begins a scene those of that scene, on the world map those of the selected level
     (PD198), and 10 s into a level those of the map's next level (`pak-scenes.json`, made headless by
-    `node tools/recomp/pak-scenes-all.mjs`). A page that is not there is read by a synchronous request from the worker.
-    Check: `node tools/recomp/check-pak.mjs`.
+    `node tools/recomp/pak-scenes-all.mjs`). Those pages come from `kao.pakz`, the same pages each deflated, and are
+    inflated in the page (PD199: about 68 % of the bytes). A page that is not there is read from `kao.pak` by a
+    synchronous request from the worker. Check: `node tools/recomp/check-pak.mjs`.
   - The disc's `DATA` folder is drive `D:`. The CD check (0x495f40) finds `D:\DATA\kao.dat` (666 bytes).
 
 Run it locally:
@@ -113,7 +114,7 @@ npm run recomp:package
 ```
 
 `tools/recomp/package.mjs` builds the page with `vite.recomp.config.js` (page only, no `public/`) and writes
-`dist/site/`, about 250 MB, almost all of it `kao.pak`:
+`dist/site/`, about 414 MB, almost all of it `kao.pak` and `kao.pakz`:
 
 | Path | What |
 |---|---|
@@ -122,8 +123,9 @@ npm run recomp:package
 | `game/<revision>/` | `kao.wasm`, `kao.meta.json`, `kao.codemap.bin`; the revision is the first 12 hex digits of their SHA-256, so a page never pairs one build's code map with another build's module |
 | `kao-data/game/` | `kao.pak`, `x-ray.avi`, `tate.avi`, `LLload.bmp`: no program file |
 | `kao-data/disc/kao.dat` | the only disc file the game reads (`%sDATA\kao.dat` is kao.exe's only disc path) |
-| `kao-data/files.json` | those files with their sizes |
-| `*.gz` | gzip copies of the page and module files; none for the original files, since `kao.pak` is read by byte ranges |
+| `kao-data/pak/kao.pakz` | `kao.pak` page by page (64 KB), each raw-deflated, or as it is when that saves less than a twentieth (172 MB, PD199; made once and kept in `dist/kao-pakz/` while `kao.pak` is unchanged) |
+| `kao-data/files.json` | those files with their sizes, and where each page of `kao.pakz` ends |
+| `*.gz` | gzip copies of the page and module files; none for `kao-data/`, since `kao.pak` and `kao.pakz` are read by byte ranges |
 
 The web server must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`
 on every answer, answer byte ranges, and must not answer missing files with `index.html`. An nginx snippet is in
@@ -358,3 +360,14 @@ Build `67cb31f790ee` (`build.json`, clean tree, still version 2.1.2: no release)
   New game → Normal: level 1 running 1.8 s after the first Enter, 60 fps, no page waited for; 110 `kao.pak` requests,
   821 pages (51.3 MB), none failed. Before this upload (2.1.2, same throttle): intro at 35 s, 0.1 fps; New game did
   not reach play within 120 s.
+
+### Upload of 2026-12-13 (PD198)
+
+Build `992e6d5e24d3` (`build.json`, clean tree, still version 2.1.2: no release), same game module
+`game/6984c961eabc/`. Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- Android emulator, same throttle (100 ms / 20 Mbit/s), cache cleared, a copy of
+  `evidence/browser/earned-level10-crp-slot0.sav`: map index 9 entered after 3 s on the map, 2.4 s (8.9 MB); played
+  35 s, Pause → Back to map, index 10, Enter: no gap over 100 ms, no page waited for, no request.
