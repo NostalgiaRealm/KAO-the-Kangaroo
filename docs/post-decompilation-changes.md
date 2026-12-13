@@ -5370,3 +5370,27 @@ buttons); turned sideways they go back to the row (the PD195 layout keeps its or
 above that row (PD200's line). Check (emulator, upright, level 1): the three buttons in a row above the stick, clear
 of Glove; a touch on Step ▶ holds it (`held`); the bottom group above the row; turned sideways the three are back in
 the row (7 buttons) and the new row is empty.
+
+## PD202 — the mode follows the window and the screen's turn (browser adaptation, proposed 2026-12-13)
+
+**Recorded before the edit; not implemented yet.** The user: "Make the game have responsive design and react
+appropriately to window changes or when a mobile device change from portrait to landscape or vice versa by filling
+the screen". Until now the mode is chosen once at start (PD173/PD200); a later change of shape is fitted with bars.
+
+Reading (kao.exe attempt-0005, rdx6f.dll attempt-0001):
+- The game's size globals 0x632c88 (width), 0x628c74 (height), 0x632c98 (bits), 0x632c8c are written only by the
+  projection 0x495230 (w, h, bpp, fov; fov kept as a word at 0x4de830). Every other user (0x4938b0, 0x493ab0,
+  0x4464a0, 0x449690, 0x4a1900, 0x4a2f80, 0x4ad790, 0x4addf0, 0x4ae130, 0x44a450, 0x4a3190, 0x44bbb0) reads them
+  when drawing. Every caller of 0x495230 passes the renderer's getters (slots 0x5ccd58 width → rdx6f 0x10025cc0,
+  0x5ccd5c height → 0x10025cc8, 0x5ccd64 bits → 0x10025ccc); the screenshot 0x49bfc0 reads them when used.
+- One buffer is sized once: 0x418fa0 allocates the loading picture 0x522d70 at width × height × 4 (freed by
+  0x418fe0 at exit); 0x451ed0 resamples into it and 0x44bbb0 copies it to the screen with the current size.
+- rdx6f sizes its Z buffer (0x10004b20) and its viewport (0x10004dc0, D3DVIEWPORT2) once, from 0x10025cc0/cc8;
+  in the recomp both are host objects (dx6.js surfaces, `viewports`).
+
+Proposal: the page sends the mode of the new shape (`wideMode`, as at start) through two new CTRL words; the worker
+applies it at a present when no picture is up (not on the world map, no logo/film phase, no loading picture since the
+last 3D frame): rdx6f 0x10025cc0/0x10025cc8 (relocated) and host.screen; the primary, back and Z surfaces get new
+memory of the new size; viewports of the old full size take the new one; 0x418fe0 then 0x418fa0 (the loading
+buffer at the new size); 0x495230 again with the new size, the current bits and fov 0x4de830 (the PD173/PD200 wrap
+reshapes it). widescreen.js is then installed whenever the picture shape is automatic, also from a 4:3 start.
