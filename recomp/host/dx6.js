@@ -679,6 +679,23 @@ export function installDx6(m, host) {
       return S_OK;
     }],
   ]));
+  // PD202: a new mode while the game runs (recomp/host/widescreen.js): the screen's surfaces (front, back, the Z
+  // buffer of the old size) get memory of the new size, their pixels gone as after a mode change; viewports of the
+  // old full size take the new one
+  host.resizeScreen = (w, h) => {
+    const ow = host.screen.width, oh = host.screen.height;
+    host.screen.width = w; host.screen.height = h;
+    for (const s of surfaces.values()) {
+      if (!(s.primary || s.back || (s.zbuffer && s.width === ow && s.height === oh))) continue;
+      if (s.ptr) heap.release(s.ptr);
+      s.ptr = 0; s.pitch = 0; s.width = w; s.height = h; s.changed();
+    }
+    for (const v of viewports) {
+      if (v.x !== 0 || v.y !== 0 || v.w !== ow || v.h !== oh) continue;
+      v.w = w; v.h = h;
+      if (v.device && v.device.viewport === v && frame()) frame().viewport(v);
+    }
+  };
   const viewRect = (v) => ({ l: v.x, t: v.y, r: v.x + v.w, b: v.y + v.h });
   const setViewport = (v, p) => {
     v.x = u32[(p + 4) >> 2]; v.y = u32[(p + 8) >> 2]; v.w = u32[(p + 12) >> 2]; v.h = u32[(p + 16) >> 2];

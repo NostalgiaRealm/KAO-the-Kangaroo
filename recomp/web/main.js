@@ -5,6 +5,7 @@ import { createAudioSink } from './audio.js';
 import { CTRL, IN, SRC, setKeyBits, tapKey } from './shared.js';
 import { startGamepad } from './gamepad.js';
 import { startTouch } from './touch.js';
+import { startPakFetcher } from './pak.js';
 import { KEYS } from './keys.js';
 import { startSkip } from './skip.js';
 import { loadSettings, pictureOf, wideMode } from './settings.js';
@@ -27,6 +28,16 @@ function resize() {
   canvas.width = Math.round(canvas.clientWidth * dpr);
   canvas.height = Math.round(canvas.clientHeight * dpr);
   if (renderer) renderer.show();   // the framebuffer follows the new size at the next frame (gl-renderer.js plan)
+  hudLines();
+  sendMode();
+}
+// PD202: the mode of the page's shape (a window made larger or smaller, a screen turned, the Options' picture shape)
+// for the worker, which changes the game's mode to it while it runs; ?mode= keeps the one given
+let responsive = false;
+function sendMode() {
+  if (!responsive) return;
+  const [w, h] = wideMode(settings, canvas.clientWidth - touchBars(), canvas.clientHeight) || [640, 480];
+  Atomics.store(ctrl, CTRL.MODE, (w << 16) | h);
 }
 window.addEventListener('resize', resize);
 
@@ -44,6 +55,22 @@ window.addEventListener('keyup', (e) => setKey(e, false));
 window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH)); });
 const pollGamepad = startGamepad(input, ctrl);
 const touchRoot = document.getElementById('touch');
+// PD200: in a tall picture (a phone held upright) the HUD's top row keeps below the touch buttons' row and its bottom
+// group above the stick, the pad and the buttons above the stick (PD201), as the other ports' portrait layout; without
+// them at the picture's edges
+function hudLines() {
+  const r = canvas.getBoundingClientRect();
+  let top = 0, bottom = 1;
+  if (touchRoot.classList.contains('on') && r.height > r.width * 0.75 + 1) {
+    const row = touchRoot.querySelector('.tc-row').getBoundingClientRect();
+    const low = Math.min(...['.tc-stick', '.tc-pad', '.tc-near:not(:empty)'].map((q) => touchRoot.querySelector(q)).filter(Boolean).map((e) => e.getBoundingClientRect().top));
+    top = Math.max(0, (row.bottom + 6 - r.top) / r.height);
+    bottom = Math.min(1, (low - 6 - r.top) / r.height);
+  }
+  Atomics.store(ctrl, CTRL.HUDTOP, Math.round(top * 10000));
+  Atomics.store(ctrl, CTRL.HUDBOTTOM, Math.round(bottom * 10000));
+}
+new MutationObserver(() => { hudLines(); sendMode(); }).observe(touchRoot, { attributes: true, attributeFilter: ['class'] });
 const touch = startTouch(touchRoot);
 const updateSkip = startSkip({ ctrl, input, canvas, sink, touchMode: () => touchRoot.classList.contains('on') });
 // the settings in effect (PD174): at once, except the movement controls, which the game reads at its start
@@ -52,6 +79,7 @@ function apply(s) {
   touch.setMode(s.touch);
   Atomics.store(ctrl, CTRL.DEADZONE, Math.round(s.deadzone * 10000));
   if (renderer) renderer.configure(pictureOf(s));
+  sendMode();
 }
 options = startOptions({ settings, apply, listSaves: () => store.all(), picture: () => (renderer ? renderer.info() : null) });
 apply(settings);
@@ -166,6 +194,8 @@ async function play(language) {
   renderer.onContext = (lost) => say(lost ? 'The graphics were reset by the browser; waiting for them to come back…' : '');
   options.showGear(false);
   started = true;
+  responsive = !params.get('mode');
+  sendMode();
   // build.json (a production build, tools/recomp/package.mjs) names the folder of this build's game module; the dev
   // server has none and serves it at game/
   const site = new URL('./', location.href).href;
@@ -177,8 +207,11 @@ async function play(language) {
   window.__kao = { renderer, sink, ctrl, input };
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   let frames = 0, last = performance.now();
+  const pak = startPakFetcher();   // PD196: kao.pak pages for the worker
+  window.__kao.pak = pak.stats;   // requests, pages, waits (for checks)
   worker.onmessage = (e) => {
     const d = e.data;
+    if (pak(d)) return;
     switch (d.t) {
       case 'frame':
         try { renderer.frame(d.ops, d.width, d.height); } catch (err) { Atomics.store(ctrl, CTRL.DEAD, 1); say('Renderer: ' + err.message); throw err; }
@@ -204,7 +237,7 @@ async function play(language) {
   };
   worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
     // ?hudshape=0: the game's 2D as the original draws it in a wide mode (PD188), for comparison
-    options: { controls: settings.controls, hudShape: params.get('hudshape') !== '0',
+    options: { controls: settings.controls, hudShape: params.get('hudshape') !== '0', responsive,
       wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, canvas.clientWidth - touchBars(), canvas.clientHeight) } });
 }
 document.getElementById('again').addEventListener('click', () => location.reload());

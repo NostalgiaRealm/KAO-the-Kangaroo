@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.1.3 — 2026-12-14
+
+Faster loading on phones and slow connections, and a picture that fills every screen shape and follows the window after 2.1.2. [Release notes](docs/releases/2.1.3.md).
+
+### Fixed
+
+- Phones and slow connections: the 3D intro no longer crawls or freezes after the logos, and New game no longer hangs on loading level 1. The game's archive is now fetched ahead, several parts at a time (the intro and level 1 while the logos and the intro play), and time spent loading no longer puts the game's clock behind its sound (PD196, PD197).
+- Levels load sooner on slow connections: the level selected on the world map is fetched before Enter, the next level while the current one is played, and a level's list now includes everything it reads when entered first (sounds shared with earlier levels, its bonus stage) (PD198).
+- `kao.pak` is downloaded compressed: the read-ahead reads `kao.pakz`, the archive's 64 KB pages deflated one by one, about 68 % of the bytes; levels and the intro start sooner on slow connections. A synchronous read could take the slot of the page it had just placed when the cache was full of pages still on their way (PD199).
+- The picture fills every screen shape: wider than 21:9 without side bars, and on phones held upright the whole screen (more of the scene above and below; the menu cropped at the sides), with the HUD and menus at their original shape: in portrait the HUD's top row below the touch buttons and its bottom group above the stick and pad (PD200).
+- Touch screens held upright: ◀ Step, Step ▶ and Camera sit above the stick, in reach of the thumb, instead of in the top row (PD201).
+- The picture follows the window: making it wider or narrower, entering or leaving fullscreen, or turning a phone changes the game's mode while it runs, so the picture keeps filling the screen; the Options' picture shape also takes effect at once (PD202).
+
 ## 2.1.2 — 2026-12-12
 
 Screen shapes, picture settings, memory and phone fixes after 2.1.1. [Release notes](docs/releases/2.1.2.md).

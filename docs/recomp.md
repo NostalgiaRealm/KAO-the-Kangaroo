@@ -57,7 +57,13 @@ The whole program runs in one worker (`recomp/web/worker.js`) and blocks where t
 - **Saves:** `current.sav`, `kao1.sav`–`kao9.sav` and `kao.set` are kept in IndexedDB (`kao-recomp`) and handed back to
   the game folder at the next start.
 - **Files:**
-  - `kao.pak` (250 MB) is read by 256 KB byte ranges with synchronous requests from the worker.
+  - `kao.pak` (250 MB) is read through 64 KB pages in shared memory (`pak.js`, PD196): the page fetches them, up to six
+    requests at a time; at the start the pages of the start, intro and menu, when the intro begins those of the level
+    New game enters, when the game begins a scene those of that scene, on the world map those of the selected level
+    (PD198), and 10 s into a level those of the map's next level (`pak-scenes.json`, made headless by
+    `node tools/recomp/pak-scenes-all.mjs`). Those pages come from `kao.pakz`, the same pages each deflated, and are
+    inflated in the page (PD199: about 68 % of the bytes). A page that is not there is read from `kao.pak` by a
+    synchronous request from the worker. Check: `node tools/recomp/check-pak.mjs`.
   - The disc's `DATA` folder is drive `D:`. The CD check (0x495f40) finds `D:\DATA\kao.dat` (666 bytes).
 
 Run it locally:
@@ -77,7 +83,7 @@ Then open `http://127.0.0.1:5174/recomp.html`.
 |---|---|---|
 | Keyboard | DirectInput keyboard state and `GetAsyncKeyState`, by scancode and virtual key | — |
 | Gamepad | the game's own DirectInput joystick (stick, joy1–16); the buttons also press the `kao.set` default keys (1.x layout: A jump, B tail, X punch, Y turn around, LB/RB strafe, RT glove, View flag, Start pause, LS camera, RS look, D-pad arrows); in menus A is Enter and the stick the arrows | PD163 |
-| Touch | stick and buttons as a second gamepad, on touch screens or with `?touch` | PD164 |
+| Touch | stick and buttons as a second gamepad, on touch screens or with `?touch`; held upright ◀ Step, Step ▶ and Camera above the stick | PD164, PD201 |
 | Brightness | the game's gamma ramp applied when the picture is shown | PD162 |
 | 1.x saves | taken over once from `kao-port-v1:campaign:0..9` (same origin) into `current.sav`, `kao1..9.sav` | PD165 |
 
@@ -94,7 +100,7 @@ joy1–joy16 can be bound there directly.
 | Focus loss | the game's clock stands while the page is hidden; blur in play opens the game's pause menu | PD170 |
 | Catch-up limit | at most 80 ms of game time per frame | PD171 |
 | Effects at their own rate | wrap of the WAV converter `0x4a64e0` (`host/effect-rate.js`) | PD172 |
-| Picture shape (automatic) | a mode of the window's shape, 4:3 to 21:9 (wider: 21:9 with side bars; upright phones: 4:3); wrap of the projection `0x495230` keeps the vertical view (`host/widescreen.js`); the game's 2D is drawn wider; Options can keep 4:3 | PD173, PD187 |
+| Picture shape (automatic) | a mode of the window's shape, 4:1 to 0.375:1, filling the screen; wrap of the projection `0x495230` (`host/widescreen.js`): wide shows more at the sides, tall (phones upright) more above and below, the menu cropped; the game's 2D keeps its 4:3 shape at the edges or in the middle (`host/hud-shape.js`); the mode follows the window and a turned screen while the game runs (`changeMode`); Options can keep 4:3 | PD173, PD187, PD188, PD200, PD202 |
 | Page options | ⚙ in menus or F10: volume, 3D resolution, render scale, MSAA, touch, movement, picture shape, dead zone, save export, fullscreen (`web/options.js`) | PD174, PD193 |
 | Lost WebGL context | textures kept and uploaded again on restore | PD175 |
 | Exit | an end screen with Play again | PD176 |
@@ -108,7 +114,7 @@ npm run recomp:package
 ```
 
 `tools/recomp/package.mjs` builds the page with `vite.recomp.config.js` (page only, no `public/`) and writes
-`dist/site/`, about 250 MB, almost all of it `kao.pak`:
+`dist/site/`, about 414 MB, almost all of it `kao.pak` and `kao.pakz`:
 
 | Path | What |
 |---|---|
@@ -117,8 +123,9 @@ npm run recomp:package
 | `game/<revision>/` | `kao.wasm`, `kao.meta.json`, `kao.codemap.bin`; the revision is the first 12 hex digits of their SHA-256, so a page never pairs one build's code map with another build's module |
 | `kao-data/game/` | `kao.pak`, `x-ray.avi`, `tate.avi`, `LLload.bmp`: no program file |
 | `kao-data/disc/kao.dat` | the only disc file the game reads (`%sDATA\kao.dat` is kao.exe's only disc path) |
-| `kao-data/files.json` | those files with their sizes |
-| `*.gz` | gzip copies of the page and module files; none for the original files, since `kao.pak` is read by byte ranges |
+| `kao-data/pak/kao.pakz` | `kao.pak` page by page (64 KB), each raw-deflated, or as it is when that saves less than a twentieth (172 MB, PD199; made once and kept in `dist/kao-pakz/` while `kao.pak` is unchanged) |
+| `kao-data/files.json` | those files with their sizes, and where each page of `kao.pakz` ends |
+| `*.gz` | gzip copies of the page and module files; none for `kao-data/`, since `kao.pak` and `kao.pakz` are read by byte ranges |
 
 The web server must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`
 on every answer, answer byte ranges, and must not answer missing files with `index.html`. An nginx snippet is in
@@ -340,3 +347,61 @@ Release `v2.1.2` (tag commit `0b21a9b2`, `main`; `recomp` at `22eb1b51` differs 
 Release hosts, each checked on its own without signing in: GitHub (latest = v2.1.2) and GitLab (release v2.1.2 at
 `0b21a9b2`) each serve all 7 assets, which match `SHA256SUMS.txt`; a fresh clone at the tag from each is `0b21a9b2`
 with version 2.1.2.
+
+### Upload of 2026-12-13 (PD196, PD197)
+
+Build `67cb31f790ee` (`build.json`, clean tree, still version 2.1.2: no release), same game module
+`game/6984c961eabc/`. Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- Android emulator (Chrome 158), cache cleared, page and worker throttled by CDP to 100 ms / 20 Mbit/s, logos marked
+  as seen: logos at 16.6 s, intro at 20.8 s and 59.8 fps through it with no freeze over 1 s, menu 80 ms after it;
+  New game → Normal: level 1 running 1.8 s after the first Enter, 60 fps, no page waited for; 110 `kao.pak` requests,
+  821 pages (51.3 MB), none failed. Before this upload (2.1.2, same throttle): intro at 35 s, 0.1 fps; New game did
+  not reach play within 120 s.
+
+### Upload of 2026-12-13 (PD198)
+
+Build `992e6d5e24d3` (`build.json`, clean tree, still version 2.1.2: no release), same game module
+`game/6984c961eabc/`. Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200;
+- Android emulator, same throttle (100 ms / 20 Mbit/s), cache cleared, a copy of
+  `evidence/browser/earned-level10-crp-slot0.sav`: map index 9 entered after 3 s on the map, 2.4 s (8.9 MB); played
+  35 s, Pause → Back to map, index 10, Enter: no gap over 100 ms, no page waited for, no request.
+
+### Upload of 2026-12-13 (PD199)
+
+Build `0b9a1e64b5f4` (`build.json`, clean tree, still version 2.1.2: no release), same game module
+`game/6984c961eabc/`; adds `kao-data/pak/kao.pakz` (172 MB) on the server. Checked on the live address:
+- `build.json` names that commit; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200;
+  `kao.ico` 200; a `kao.pakz` range 206 (`application/octet-stream`, no content encoding, `max-age=86400`);
+  `files.json` carries the 3,813 page ends;
+- Android emulator, 100 ms / 20 Mbit/s, cache cleared: intro begins at 14.9 s, 59.8 fps, no freeze over 1 s; New game
+  → level 1 in 1.8 s, no wait (123 requests, 35.9 MB, none failed); with the save, map index 10 entered after 0.5 s
+  on the map: 1.6 s (5.0 MB); after 3 s: no gap, no request.
+
+### Upload of 2026-12-13 (PD200, PD201)
+
+Build `31be259638dd` (`build.json`, clean tree, still version 2.1.2: no release), game module `game/cb8949b2e6f0/`
+(the `sceneload` hook). Checked on the live address:
+- `build.json` names that commit and module; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; `kao.pak` and `kao.pakz` ranges 206; `kao.exe` 404; `/kao/classic/`
+  200; `kao.ico` 200;
+- Android emulator (upright, 411×914 CSS px, touch on), cache cleared: mode 640×1424 from the screen; New game →
+  level 1 in 1.8 s, 60 fps, no request failed; level 1 fills the screen, lives and heart below the touch row, the
+  glove/coin/flag group above ◀ Step, Step ▶ and Camera, which sit above the stick.
+
+### Upload of 2026-12-14 (PD202)
+
+Build `be7bb341b507` (`build.json`, clean tree, still version 2.1.2: no release), game module `game/cb8949b2e6f0/`
+(unchanged). Checked on the live address:
+- `build.json` names that commit and module; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; `kao.pak` and `kao.pakz` ranges 206; `kao.exe` 404; `/kao/classic/`
+  200; `kao.ico` 200;
+- Android emulator (411×914 CSS px, touch on), cache cleared: New game → level 1 in 1.8 s, 60 fps, no request failed;
+  upright 640×1424; turned sideways 640×480 between the touch columns, the Step and Camera buttons back in the row;
+  turned upright again 640×1424 (the log shows 640×1422 first, then 640×1424 as the page settled), 60 fps.

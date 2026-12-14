@@ -1,8 +1,9 @@
 // Game thread: one run of the recompiled kao.exe (recomp/host/kao.js) from its entry to ExitProcess. It blocks where the
 // original blocks: a Flip waits for the display's next frame (60 Hz, as the original's Flip waits for the vertical
 // blank), Sleep sleeps. The game's clock is real time (timeGetTime and rdtsc read it), so the game paces itself as on
-// Windows. Files come from the server as the game reads them: kao.pak (250 MB) by byte ranges with a synchronous request
-// (allowed in a worker), the rest whole on first read. Frames go to the page as recorder ops (recomp/host/recorder.js),
+// Windows. Files come from the server as the game reads them: kao.pak (250 MB) by byte ranges into pages the page
+// fetches ahead in parallel (recomp/web/pak.js, PD196) or, when a page is missing, by a synchronous request (allowed
+// in a worker), the rest whole on first read. Frames go to the page as recorder ops (recomp/host/recorder.js),
 // sound as batches for the page's sink (recomp/web/audio.js).
 //
 // Page -> worker: { t: 'start', ctrl, input, base, game, language, files, saves }   base: the site; game: its folder of the module   files: { game: { name: size }, disc: { ... } };
@@ -14,12 +15,23 @@ import { Game } from '../host/kao.js';
 import { Vfs } from '../host/vfs.js';
 import { defaultIni } from '../host/config.js';
 import { CTRL, IN } from './shared.js';
+import { pakReader } from './pak.js';
+import pakScenes from './pak-scenes.json';
 
 const post = (msg, transfer) => self.postMessage(msg, transfer || []);
 const nap = new Int32Array(new SharedArrayBuffer(4));
 const sleep = (ms) => { if (ms > 0) Atomics.wait(nap, 0, 0, ms); };
 
+// PD197: time the game thread spent waiting for files (synchronous requests, kao.pak pages on their way), which the
+// PD171 catch-up limit leaves to the game as the original's disk reads were
+let ioMs = 0;
+
 function syncGet(url, from, to) {
+  const t = performance.now();
+  try { return syncGetNow(url, from, to); } finally { ioMs += performance.now() - t; }
+}
+
+function syncGetNow(url, from, to) {
   const x = new XMLHttpRequest();
   x.open('GET', url, false);
   x.responseType = 'arraybuffer';
@@ -65,9 +77,12 @@ async function start(d) {
   ]);
 
   const vfs = new Vfs();
+  let pak = null;
   for (const [name, size] of Object.entries(d.files.game)) {
     const url = base + 'kao-data/game/' + encodeURIComponent(name);
-    if (size > 8 * 1024 * 1024) vfs.addRanged(name, size, rangedReader(url, size));
+    // kao.pak: shared pages the page fetches ahead, several at a time (PD196); other large files as before
+    if (name.toLowerCase() === 'kao.pak') vfs.addRanged(name, size, pak = pakReader({ url, size, packed: d.files.pak && { ...d.files.pak, url: base + 'kao-data/pak/kao.pakz' }, get: (a, b) => syncGet(url, a, b), post, scenes: pakScenes, onWait: (ms) => { ioMs += ms; } }));
+    else if (size > 8 * 1024 * 1024) vfs.addRanged(name, size, rangedReader(url, size));
     else vfs.addLazy(name, size, () => syncGet(url));
   }
   for (const [name, size] of Object.entries(d.files.disc)) vfs.addLazy('D:\\DATA\\' + name, size, () => syncGet(base + 'kao-data/disc/' + encodeURIComponent(name)));
@@ -103,13 +118,17 @@ async function start(d) {
 
   const t0 = performance.now();
   const CATCH_UP_MS = 80;
-  let next = 0, idles = 0, held = 0, lastPresent = 0;
+  let modeWant = 0, modeRest = 0, next = 0, idles = 0, held = 0, lastPresent = 0, ioAtPresent = 0, mapSel = -1, mapRest = 0, levelIndex = -1, nextFetched = false, playFrames = 0;
   const host = {
     vfs, audio,
     screen: { width: 640, height: 480, bits: 16 },
     textures32: (d.options || {}).fullColour !== false,          // PD169
     wideMode: (d.options || {}).wide || null,                     // PD173
+    responsive: !!(d.options || {}).responsive,                   // PD202: the mode follows the page
     hudShape: (d.options || {}).hudShape !== false,               // PD188
+    // PD200: the page's lines for the HUD in a tall picture (shares of its height)
+    hudTop: () => Atomics.load(ctrl, CTRL.HUDTOP) / 10000,
+    hudBottom: () => { const v = Atomics.load(ctrl, CTRL.HUDBOTTOM); return v > 0 ? v / 10000 : 1; },
     // PD177: the page's pointer on the 640x480 layout, new positions and clicks only
     pointer: (() => {
       let moves = 0, clicks = 0;
@@ -145,6 +164,9 @@ async function start(d) {
         else if (o[0] === 'upload') { transfer.push(o[4].buffer); for (const l of o[6]) transfer.push(l[2].buffer); }
         else if (o[0] === 'pixels') transfer.push(o[2].buffer);
       }
+      // PD202: a loading or splash picture counts as shown until a frame draws 3D without a new one
+      if (host.pictureUp === 2) host.pictureUp = 1;
+      else if (host.pictureUp && ops.some((o) => o[0] === 'draw')) host.pictureUp = 0;
       post({ t: 'frame', ops, width: host.screen.width, height: host.screen.height }, [...new Set(transfer)]);
       Atomics.add(ctrl, CTRL.SENT, 1);
     },
@@ -162,9 +184,36 @@ async function start(d) {
       }
       if (hiddenSince) held += performance.now() - hiddenSince;
       Atomics.store(ctrl, CTRL.PHASE, host.skip ? host.skip.phase() : 0);
+      // PD202: the page's shape asks for another mode: changed once the ask has stood 10 frames, while the game shows
+      // no picture made for the old one (the world map's, a loading or splash picture) and plays no logo or film
+      if (host.changeMode) {
+        const want = Atomics.load(ctrl, CTRL.MODE);
+        if (want !== modeWant) { modeWant = want; modeRest = 0; }
+        else if (want && ++modeRest >= 10) {
+          const w = want >>> 16, h = want & 0xFFFF;
+          if ((w !== host.screen.width || h !== host.screen.height) && !game.m.u32[0x6473cc >> 2] && !host.pictureUp
+            && !(host.skip && host.skip.phase())) {
+            if (host.changeMode(w, h)) post({ t: 'log', s: 'mode ' + w + 'x' + h });
+            else host.changeMode = null;   // not the build these addresses were read from
+          }
+        }
+      }
       Atomics.store(ctrl, CTRL.MENU, game.m.u32[0x557d40 >> 2] ? 1 : 0);
       Atomics.store(ctrl, CTRL.PLAY, game.m.u32[0x55b07c >> 2] ? 1 : 0);   // a level's hero is loaded
       Atomics.store(ctrl, CTRL.MAP, game.m.u32[0x6473cc >> 2] ? 1 : 0);   // the world map is up
+      // PD198: the level selected on the world map (0x6473c4), once the selection rests there 20 frames, is fetched
+      // before Enter; 10 s into a level (New game: map index 0), the map's next level, so that it is there when this
+      // one is finished (a map selection replaces it)
+      if (pak && pak.mapSelected) {
+        const u32 = game.m.u32, sel = u32[0x6473cc >> 2] && !u32[0x557d40 >> 2] ? u32[0x6473c4 >> 2] : -1;
+        if (sel !== mapSel) {
+          if (sel < 0 && mapSel >= 0) { levelIndex = mapSel; nextFetched = false; }
+          mapSel = sel; mapRest = 0;
+        } else if (sel >= 0 && ++mapRest === 20) pak.mapSelected(sel);
+        if (u32[0x55b07c >> 2] && !u32[0x6473cc >> 2] && !u32[0x557d40 >> 2]) {
+          if (++playFrames === 600 && !nextFetched) { nextFetched = true; pak.mapSelected(Math.max(levelIndex, 0) + 1); }
+        } else playFrames = 0;
+      }
       const now = performance.now();
       next = next && now - next < 100 ? next + 1000 / 60 : now + 1000 / 60;
       // a skip of the logos (recomp/host/skip.js) is not paced: the original plays them out as fast as it can
@@ -173,9 +222,14 @@ async function start(d) {
       // PD171: at most 80 ms of the game's time per frame (the 1.x port's PD087). kao.exe 0x44aad0 runs every 8 ms tick
       // that has passed since its last frame; a device that cannot keep up then runs slower instead of falling further
       // behind. Only the game's clock (timeGetTime, the counters) skips the rest; the sound clock keeps real time.
-      const t = performance.now() - t0 - held;
-      if (lastPresent && !fast && t - lastPresent > CATCH_UP_MS) clock.offsetUs += Math.round((t - lastPresent - CATCH_UP_MS) * 1000);
-      lastPresent = t;
+      // PD197: time spent waiting for files does not count as running (a scene loading over the network, seconds on a
+      // phone). Dropped, it put the game's clock that far behind the sound clock (clock.us, real time: dsound.js), and
+      // the intro, and a level after a stalled load, then spent seconds per frame reading the clock, each wait again
+      // cut to 80 ms (measured; the routine that compares them is not established). Kept, a stall runs its ticks at
+      // once, as a slow disk did on Windows.
+      const t = performance.now() - t0 - held, ran = t - lastPresent - (ioMs - ioAtPresent);
+      if (lastPresent && !fast && ran > CATCH_UP_MS) clock.offsetUs += Math.round((ran - CATCH_UP_MS) * 1000);
+      lastPresent = t; ioAtPresent = ioMs;
       if (host.menuPointerFrame) host.menuPointerFrame();
       if (host.runThreads) host.runThreads();
       flushAudio();

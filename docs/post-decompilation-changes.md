@@ -5119,3 +5119,309 @@ Implemented in `recomp/web/skip.js`, `recomp/web/main.js` and `recomp.html`. Che
 - desktop (built-in pane): the intro shows "Skip E" as before; touch buttons hidden during it.
 Not established: a real phone (GPU, fill rate, browser bars, notch insets), iPhone Safari, Firefox for Android;
 fullscreen on the emulator (the request is granted but Chrome's bars stayed in this run).
+
+## PD196 — kao.pak fetched ahead in parallel (browser adaptation, 2026-12-13)
+
+**Proposal (at the user's request: "The game 3d intro cutscene renders and loads extremely slowly on mobile Android
+chrome for me after skipping the other intros. Fix this", then "Same goes for starting a new game").** Measured on the
+Android emulator (AVD Medium_Phone_API_36.1, Chrome 158) against the live 2.1.2 build (`0b21a9b2049d`), with the
+browser cache cleared and the network throttled by CDP on the page and the game worker (100 ms latency, 20 Mbit/s),
+logos marked as seen:
+- the worker read `kao.pak` in 256 KB ranges with one synchronous request per missing range, one after another: 135
+  requests of about 215 ms each; the intro scene alone touches 364 members (16.2 MB) in 62 pages over 32 separate
+  runs, level 1 189 members (10.3 MB) in 79 pages over 45 runs (headless counts);
+- the logos began at 17.6 s, the intro at 35.3 s, then ran at 0.1 fps with freezes of about 13 s;
+- New game after the intro (left with Escape): no play within 120 s, a frame every ~6 s (see PD197);
+- unthrottled with a warm cache the intro started 1.4 s after the logos at 57 fps, and with the CPU 4× throttled still
+  56.7 fps: the cause is the round trips, not the CPU.
+Change: the worker keeps the archive in 64 KB pages in shared memory (1,024 pages, 64 MB); the page fetches them, up
+to 6 requests of up to 16 adjacent pages at a time. Read-ahead lists, recorded headless by a new tool
+(`tools/recomp/pak-scenes.mjs`: start, intro, menu, New game on Normal, then every map level; a scene begins at the
+first read of a member in another scene folder), are fetched at the start (start, intro, menu) and when the game
+begins reading a scene's first member. A page the game waits for goes to the front of its list; a page not listed is
+read at once by a synchronous request with the next 3. The game reads the same bytes; only when they arrive changes.
+
+### PD196 outcome
+
+Implemented in `recomp/web/pak.js` (new), `recomp/web/pak-scenes.json` (generated: 432 pages at the start, the
+level New game enters 344 pages, 64 scenes), `tools/recomp/pak-scenes.mjs` (new), `recomp/web/worker.js` and
+`recomp/web/main.js`. Changes made while measuring:
+- pages up to 4 apart are joined into one run (fewer round trips: the start's list 19 runs instead of several hundred);
+- the level New game enters (recorded: level.01, the first scene begun after Normal) is fetched when the intro film
+  begins, not at the start: fetched at the start it competed with the start and the logo films (logos 18.2 s instead
+  of 12.9 s);
+- a page the game waits for moves only its own list forward, and pages fetched ahead are evicted after pages already
+  read (no such eviction happened in the runs below: 0 dropped);
+- a list was cut at 256 pages (the cap counted two numbers per page); fixed, so the start's 432 and level 1's 344
+  pages are all fetched.
+Checks (emulator, same throttle and cleared cache, `dist/site/` of this work served locally through `adb reverse`):
+- intro: logos at 16.3 s, intro at 20.4–20.7 s, 59.8–60 fps through it, no freeze over 1 s (with PD197); the menu
+  after it in 80 ms (live: 2.1 s); 110 requests, 821 pages (51.3 MB), none failed, all done 32 s after the start;
+- New game after watching the intro: the level running 1.8 s after the first Enter (the probe's own 1.5 s between its
+  two presses), no page waited for;
+- New game with the intro left at once (Escape when it begins, so level 1 has only just started loading): play after
+  3.8 s, a steady 60 fps from 5.8 s, one gap of 2.0 s;
+- worker reader (Node, 3,000 random reads against the file, with and without failing requests): same bytes;
+- desktop (built-in pane, unthrottled): logos, intro at 60 fps, 821 pages fetched, no console errors;
+- headless `run-headless.mjs --frames 300`: unchanged (it reads the file directly).
+Cost: the start fetches about 27 MB of the archive and the intro about 21.5 MB more for level 1, whether or not New
+game follows (before: about 60 MB of 256 KB ranges for the same route, read one at a time). Not established: a real
+phone and a real mobile network; scenes other than the start, intro, menu and level 1 in the browser (their lists are
+recorded headless from 300 frames in each map level, not from play through them).
+
+## PD197 — Loading time stays on the game's clock (host, 2026-12-13)
+
+**Proposal (same request, found while measuring PD196).** With pages fetched ahead the intro still froze: 24 freezes
+of 1.3–2.7 s after it began (44 s in total), each about 65–80 ms shorter than the one before, with the worker not
+ahead of the page (frames sent − drawn = 0) and no page outstanding. A CPU profile of the worker during them: 3,086 of
+about 5,600 samples in the clock's `query` and 1,214 in `performance.now`, i.e. the game reading its clock. Not the
+skip clock (PD167): capping its 100× gain over long gaps changed nothing, and the freezes also came with the logos not
+skipped. Cause: PD171 cuts the time between two presents to 80 ms on the game's clock (`clock.offsetUs`, read by
+timeGetTime, the counters and rdtsc), but the sound clock (`clock.us`, `dsound.js`) keeps real time. Seconds spent
+loading over the network between two presents put the game's clock that far behind; the intro then waited on its
+clock for seconds per frame, and each wait was again cut to 80 ms, so the gap closed by only about 80 ms per frame.
+The live 2.1.2 New game shows the same pattern (a frame every ~6 s). Which routine compares the two clocks is not
+established. Change: time the game thread spends waiting for files (synchronous requests, pages on their way) is not
+counted as running time by the PD171 limit; the game's clock keeps it, as a slow disk's time on Windows.
+
+### PD197 outcome
+
+Implemented in `recomp/web/worker.js` (`ioMs`) and `recomp/web/pak.js` (`onWait`). Tried first: credit the waits only
+outside a level (hero not loaded, `0x55b07c` = 0), so that a stall in play would not run the game ahead in one step.
+That brought the same freezes into New game (level 1 loading after the hero is loaded: 0.4 fps, gaps from 4.0 s down
+by ~70 ms per frame), so waits count everywhere. A stall in play now runs its ticks in one frame, as on Windows.
+Checks: those of PD196 (intro 60 fps with no freeze; New game in 1.8 s and 3.8 s). Not established: the routine that
+waits on the clock; a long stall in the middle of play in the browser (the runs above had none).
+
+## PD198 — Levels fetched before they are entered (browser adaptation, 2026-12-13)
+
+**Proposal (at the user's request: "Further lower loading time of levels").** Measured on the Android emulator
+(Chrome 158, cache cleared, page and worker throttled to 100 ms / 20 Mbit/s) against the live build `67cb31f790ee`
+(PD196/PD197), with a copy of the recorded save `evidence/browser/earned-level10-crp-slot0.sav` in the test profile:
+Continue → map: no freeze; map → level (index 10, after 3 s on the map): a 3.3 s freeze, 2.7 s of it waiting for
+6.4 MB of `kao.pak`. Unthrottled with a warm cache the same entry shows no gap over 300 ms, and headless the load is
+one 48 ms frame of game work: the time is the download. Found while measuring:
+- the world map's selection (`0x6473c4`, valid while `0x6473cc` is set and no menu) is known seconds before Enter;
+- a player spends minutes in a level, with the connection idle;
+- the recorded lists miss what a level reads when it is entered first: on the route the game keeps sounds and models
+  that earlier levels loaded (entered from a new start, level 11 read 36 members, 1.46 MB, mostly
+  `waves.win\charact` sounds and `labirynt.wav`, that its route list lacked; in the browser three synchronous
+  requests, 640 ms);
+- no bonus stage (`world\bonus.NN`) is in any list: the route enters none. Each folder is 0.07–1.0 MB, numbered like
+  its level and stored just before `world\level.NN` in the archive.
+Change: once the map's selection rests 20 frames, fetch that level's scene; 10 s into a level (New game: map index 0)
+fetch the map's next index; a new selection drops what the previous one has not yet requested. The tool records each
+map index's scene (`map` in `pak-scenes.json`), enters every map level from a new start with the save (fresh mode, all
+levels opened in memory for the test only) and merges those reads in, and ends each level's list with its bonus
+folder (`tools/recomp/pak-scenes-all.mjs` runs it all, about 2 minutes).
+
+### PD198 outcome
+
+Implemented in `recomp/web/pak.js` (`mapSelected`, kind `map`, a freed slot list), `recomp/web/worker.js`,
+`tools/recomp/pak-scenes.mjs`, the new `tools/recomp/pak-scenes-all.mjs` and `tools/recomp/check-pak.mjs`, and the
+regenerated `recomp/web/pak-scenes.json` (947 members from the fresh entries and 237 bonus-stage members added; map
+levels 249–389 pages, 16–25 MB). A first attempt took the reads between Enter and the level's first member from the
+route: there are none (the level's folder is read first), so it changed nothing and was replaced by the fresh entries.
+Checks (emulator, same throttle, cleared cache, this build served locally):
+- map → level after 3 s on the map: 1.8 s (before 3.3 s); after 1.5 s: 3.3 s; after 0.5 s: 4.2 s, with 8–12 MB still
+  to come (the level needs that much before it starts; with this connection that is about 4 s);
+- the campaign step: index 9 entered, 35 s played, Pause → Back to map, Left to index 10, Enter: no gap over 100 ms,
+  no page waited for, no request (before: as any map entry);
+- New game: level running 1.8 s after the first Enter, no wait; intro 59.8 fps, no freeze over 1 s (no change);
+- `node tools/recomp/check-pak.mjs`: 1,500 random reads equal to the file, with read-ahead lists and map selections
+  between them (389 queued map pages dropped), and with a tenth of the requests failing;
+- desktop (built-in pane): logos, intro at 60 fps, no console errors; headless 300 frames unchanged.
+Cost: about 16–25 MB more per level played, fetched while the previous one is played; nothing more when nobody plays.
+Not established: the bonus stages' other reads (no route enters one); levels after the save's last open one on the
+emulator (the next-level step was measured on indices 9 → 10 only); a real phone and network.
+
+## PD199 — kao.pak downloaded compressed (browser adaptation, 2026-12-13)
+
+**Proposal (at the user's request, after PD198: "Configure this now", on serving the archive compressed).** After
+PD198 a level entered within ~3 s of reaching the map still waits for its download (emulator, 100 ms / 20 Mbit/s:
+4.2 s after 0.5 s on the map, 3.3 s after 1.5 s). The archive's data compresses: deflate saves about a third.
+First attempt, as proposed in PD198's report: `kao.pak` in gzip'd pieces of 1 MB, the read-ahead widened to whole
+pieces. Measured from `pak-scenes.json` before keeping it: a level's pages lie spread over the archive (sounds and
+models shared with other levels), so whole pieces carry much the level never reads: map index 10 19.8 MB as ranges,
+27.2 MB as pieces; all lists together 696 → 924 MB. The 63 % of PD198's report counted only the level's own pages and
+was wrong. That attempt also exposed a fault in `fetchNow` (PD196): it filled each page right after placing it, so
+with the cache full of pages on their way or not yet read, placing the next page could take the slot of the one
+before; the game then read other bytes (`world/movies/intro/order.def(1): fov parse error` at the intro; found by
+comparing every read with a direct range read, page 1023, cache 1024 of 1024 slots in use).
+Change: `kao.pakz`, every 64 KB page of `kao.pak` raw-deflated (level 9) on its own, or stored as it is when that
+saves less than a twentieth; `files.json` gets the end of each page in it. The page requests the same runs of pages
+as before from `kao.pakz` and inflates each (`DecompressionStream('deflate-raw')`). Computed from the lists: the
+archive 249.9 → 171.7 MB, the read-ahead lists 696 → 474 MB (68 %; map levels 69 %, start and menu 56 %). The
+worker's synchronous reads stay ranges of `kao.pak` (the game thread cannot wait for an asynchronous inflate); a
+`kao.pakz` that answers 404 switches the page back to `kao.pak`. `fetchNow` places all its pages, each pending, before
+filling any. The server needs no new configuration: `kao.pakz` is a static file under `kao-data/` read by ranges like
+`kao.pak`.
+
+### PD199 outcome
+
+Implemented in `recomp/web/pak.js`, `recomp/web/worker.js` (passes `files.json`'s `pak`), `tools/recomp/package.mjs`
+(`kao-data/pak/kao.pakz`, kept in `dist/kao-pakz/` while `kao.pak` is unchanged; `dist/site/` 250 → 414 MB) and
+`tools/recomp/check-pak.mjs` (now compares every byte, and runs with `kao.pakz` when it is there, `PACKED=0` without).
+Checks:
+- `node tools/recomp/check-pak.mjs`: 1,500 random reads equal to the file with `kao.pakz` (1,692 packed pages), with
+  `kao.pak` only, and with a tenth of the requests failing;
+- desktop (built-in pane, local server, no throttle): intro at 60 fps, 824 pages in 32.7 MB (before 54 MB), no
+  console errors;
+- Android emulator (100 ms / 20 Mbit/s, cache cleared, this build served locally):
+
+| | PD198 | PD199 |
+|---|---|---|
+| map → level (index 10) after 0.5 s on the map | 4.2 s | 1.8 s (4.8 MB) |
+| after 1.5 s | 3.3 s | 0.8 s |
+| after 3 s | 1.8 s | no gap, no request |
+| map index 9 after 3 s | 2.4 s (live) | 1.0 s |
+| next level after playing (9 → 10) | no wait | no wait |
+| intro begins / fps | 20.8 s / 59.8 | 15.1 s / 59.8, no freeze over 1 s |
+| New game → level 1 | 1.8 s, no wait | 1.8 s, no wait |
+
+Not established: a real phone and network; browsers other than Chrome (`deflate-raw` needs Chrome 103, Firefox 113,
+Safari 16.4); the bonus stages (as PD198).
+
+## PD200 — The picture fills every screen shape, portrait included (browser adaptation, 2026-12-13)
+
+**Recorded before the edit.** The user: "Make the game run in full screen no matter the device aspect ratio without
+stretching the HUD. Make the game fill the screen in mobile portrait mode. See the earlier JS port of this game for
+examples". Builds on PD173/PD187 (wide modes, 4:3 to 21:9), PD188/PD191 (the 2D at its 4:3 shape in wide modes).
+
+What there is: wider than 21:9 the 21:9 mode with bars at the sides; narrower than 4:3 (phones upright) the 4:3 mode
+across the width with bars above and below. The 21:9 cap kept the game's sideways 2D stretch at most 1.75 (PD187);
+PD188 has since removed that stretch.
+
+Read (kao.exe):
+- 0x495230(width, height, bpp, fov) (callers: the scene loader 0x45b770 at 0x45c0a8, 0x45c630, 0x45c740, 0x44c1e0):
+  fov 0: focal x = width·0.5 (0x5b45a0), focal y = height·0.625 (0x5b45a4), clip slopes 1.0 (0x5b45c0) and 1.25
+  (0x5b45c4); a fov: both focal lengths width / (2 tan(fov/2)), both slopes tan(fov/2). It ends with 0x472040, which
+  sets four view planes (x, y, z, d) from constants: 0x57d6a8 and 0x57d6b8 (0, ±300, −240)/384.2 (y/z = ±0.8),
+  0x57d6c8 and 0x57d6d8 (±300, 0, −300)/424.3 (x/z = ±1). The near clip 0x494f00 marks a point outside when
+  |x · slope x| or |y · slope y| exceeds z.
+- In a mode taller than 4:3 (headless, kao.ini 640×1386): the game starts, loads its scenes and runs; with fov 0 the
+  focal y becomes 866 (the 4:3 vertical view drawn 2.9 times taller: stretched).
+- The scene loader 0x45b0b0(name) (cdecl, from 0x451ada) formats `world/%s/misc.def`; the scenes set the projection
+  with fov 0, 45° or 60°.
+- The 1.x port (src/projection.js): wide views widen; portrait views show more above and below; the menu (PD099)
+  keeps the original vertical view and crops the sides instead, since showing more there exposed the unfinished
+  edge of the menu's water. Its HUD keeps 640×480 proportions at the width, top row at the top, bottom row at the
+  bottom; the later cross-port rule for portrait puts the bottom group just above the touch controls.
+
+Proposed:
+- Mode for the screen's shape a = width/height (setting `aspect: auto`): wider than 4:3 a mode of 480 lines and that
+  shape, no 21:9 cap (up to 4:1); narrower than 4:3 a mode 640 wide and as tall as the shape asks (down to 0.375:1).
+  The page's picture then fills the screen; the mode stays fixed for a run (as before).
+- Projection (recomp/host/widescreen.js): a tall mode (e = 3·width/(4·height) < 1) shows more above and below:
+  fov 0 focal y × e, slope y × e, the two y planes widened to 1/e times their slope; with a fov the focal lengths
+  already follow the width. The menu scene (scene name from a new wrap on 0x45b0b0) crops the sides instead: the
+  same change as a wide mode (PD173) with e < 1. The intro scene is checked and treated the same way if it shows
+  more than was built.
+- The game's 2D (recomp/host/hud-shape.js) in a tall mode: y and h are reshaped as x and w are in a wide mode, around
+  a vertical fixed point per caller: the top for the lives, heart and boss icons; the bottom group (glove, coin, flag,
+  their numbers, the icon row) at a line the page gives (just above the touch controls when they are shown, else the
+  picture's bottom); the middle for menus, texts, the logo, sliders and the loading texts. The loading, splash and
+  world-map pictures are 4:3 in the middle, black above and below; the map's level rectangles follow (as PD191).
+  Fades stay full-screen.
+- Not proposed: a mode change when the screen turns during a run (the mode stays; the picture is fitted with bars).
+
+### PD200 outcome
+
+Implemented as proposed: `recomp/web/settings.js` (`wideMode`: 4:1 to 0.375:1), `recomp/host/widescreen.js` (tall
+modes; the menu cropped), `tools/recomp/build.py` (hook `sceneload` 0x45b0b0), `recomp/host/hud-shape.js` (vertical
+reshaping, pictures and map in tall modes), `recomp/host/menu-pointer.js` (a pointer on a menu in a tall mode is
+taken back to the menu's own layout), `recomp/web/main.js` and `recomp/web/shared.js` (the page's two lines,
+`CTRL.HUDTOP`/`HUDBOTTOM`, from the touch controls), `recomp/web/worker.js`. The intro scene
+(`movies/intro/intro-1a`) was looked at in portrait and shows nothing unbuilt; it keeps the taller view.
+
+Checks:
+- Headless, mode 640×1386 (film skipped, menu, New game, level 1, pause; 1,500 frames): the scenes and their
+  projections `movies/intro/intro-1a` fov 0 and 60° (focal 320/300 and 554; y slope 0.433 and 0.200), `menu` 45°
+  (cropped: focal 2230.7 = 772.5 / e), `level.01` fov 0 (320/300; the y planes at y/z = 2.31 = 0.8 / e); 19,571 quads,
+  3,720 texts and 5 pictures reshaped, no caller left unlisted; no message box. 4:3 headless 300 frames unchanged.
+- Android emulator (Chrome 158, 1080×2400, 411×914 CSS px, touch on), mode 640×1386 from the screen:
+  - level 1 fills the screen, more of the scene above and below; lives and heart just below the touch buttons' row,
+    glove/coin/flag group just above the stick and pad, all at their 4:3 size; 60 fps after New game (1.8 s, as
+    before);
+  - pause menu: logo and rows at their 4:3 shape in the middle over the level;
+  - world map: 4:3 across the width in the middle, black above and below, its numbers with it;
+  - intro cutscene: fills the screen, nothing unbuilt in view; main menu: fills the screen cropped at the sides, the
+    water without a seam, logo and rows at their 4:3 shape in the middle;
+  - turned sideways (914×411): the PD195 layout as before (touch columns beside the picture).
+- Built-in pane, 1920×540 (32:9): mode 1706×480 fills the window (before: 21:9 with bars); main menu and level 1
+  (frames read from the renderer): menu rows and logo, the HUD at the edges, all unstretched.
+
+Not checked: a real phone; the loading picture in a tall mode (it passes too quickly; the code path is the one of the
+map's pictures, which was seen); the boss icons and the options' slider in a tall mode (anchors from the code); a
+pointer click on a menu row in a tall mode (the mapping is from the code); turning the screen during a run (the mode
+stays; the picture is fitted with bars, as before).
+
+## PD201 — Step and Camera within reach on an upright touch screen (browser adaptation, 2026-12-13)
+
+**Recorded with the edit.** The user: "Add the step left and step right buttons + camera button on the bottom left
+too on touch screens in portrait mode. I'm pretty sure this was the case with the previous port too. Now they are
+unreachable on touch screens in portrait mode". The 1.x port (index.html `.touch-utility`, src/touch-controls.css)
+kept ◀ Step, 180°, Step ▶, Look, Camera and Flag in a cluster at the bottom right, above the action buttons; this
+port puts them in the row at the top of the screen.
+
+Change (`recomp/web/touch.js`, `recomp.html` `.tc-near`): while the screen is upright, ◀ Step, Step ▶ and Camera move
+into a row at the bottom left, above the stick and the pad's top (so a narrow screen has room beside the action
+buttons); turned sideways they go back to the row (the PD195 layout keeps its order). The HUD's bottom group keeps
+above that row (PD200's line). Check (emulator, upright, level 1): the three buttons in a row above the stick, clear
+of Glove; a touch on Step ▶ holds it (`held`); the bottom group above the row; turned sideways the three are back in
+the row (7 buttons) and the new row is empty.
+
+## PD202 — the mode follows the window and the screen's turn (browser adaptation, proposed 2026-12-13)
+
+**Recorded before the edit; not implemented yet.** The user: "Make the game have responsive design and react
+appropriately to window changes or when a mobile device change from portrait to landscape or vice versa by filling
+the screen". Until now the mode is chosen once at start (PD173/PD200); a later change of shape is fitted with bars.
+
+Reading (kao.exe attempt-0005, rdx6f.dll attempt-0001):
+- The game's size globals 0x632c88 (width), 0x628c74 (height), 0x632c98 (bits), 0x632c8c are written only by the
+  projection 0x495230 (w, h, bpp, fov; fov kept as a word at 0x4de830). Every other user (0x4938b0, 0x493ab0,
+  0x4464a0, 0x449690, 0x4a1900, 0x4a2f80, 0x4ad790, 0x4addf0, 0x4ae130, 0x44a450, 0x4a3190, 0x44bbb0) reads them
+  when drawing. Every caller of 0x495230 passes the renderer's getters (slots 0x5ccd58 width → rdx6f 0x10025cc0,
+  0x5ccd5c height → 0x10025cc8, 0x5ccd64 bits → 0x10025ccc); the screenshot 0x49bfc0 reads them when used.
+- One buffer is sized once: 0x418fa0 allocates the loading picture 0x522d70 at width × height × 4 (freed by
+  0x418fe0 at exit); 0x451ed0 resamples into it and 0x44bbb0 copies it to the screen with the current size.
+- rdx6f sizes its Z buffer (0x10004b20) and its viewport (0x10004dc0, D3DVIEWPORT2) once, from 0x10025cc0/cc8;
+  in the recomp both are host objects (dx6.js surfaces, `viewports`).
+
+Proposal: the page sends the mode of the new shape (`wideMode`, as at start) through two new CTRL words; the worker
+applies it at a present when no picture is up (not on the world map, no logo/film phase, no loading picture since the
+last 3D frame): rdx6f 0x10025cc0/0x10025cc8 (relocated) and host.screen; the primary, back and Z surfaces get new
+memory of the new size; viewports of the old full size take the new one; 0x418fe0 then 0x418fa0 (the loading
+buffer at the new size); 0x495230 again with the new size, the current bits and fov 0x4de830 (the PD173/PD200 wrap
+reshapes it). widescreen.js is then installed whenever the picture shape is automatic, also from a 4:3 start.
+
+### PD202 outcome
+
+Implemented as proposed, with one addition found in testing: after the change the picture stayed cut off at the old
+size (vertices at most at x = 853.75 in a 1706 mode, headless). The polygon clipper's bounds 0x5265b8.. (the size less
+0.25) are set by 0x439440(value kept at 0x52863c), which the start routine 0x44c1e0 calls once after 0x495230 and
+before 0x418fa0; the change now calls it as well, after the projection. The routines are called through their jump
+thunks (0x402766, 0x401564, 0x4027ca), the entries the recompiled module has; 0x495230 directly.
+
+Files: `recomp/web/main.js` (sendMode on resize, a change of the touch layout and of the Options; `CTRL.MODE` in
+`recomp/web/shared.js`), `recomp/web/worker.js` (the change once the ask has stood 10 frames, not on the world map,
+not in a logo/film phase, not while a loading or splash picture is shown: `host.pictureUp`, set in
+`recomp/host/hud-shape.js`), `recomp/host/dx6.js` (`resizeScreen`), `recomp/host/widescreen.js` (`changeMode`,
+installed whenever the shape is automatic), `recomp.html` and `recomp/web/settings.js` (the picture shape takes effect
+at once). The game module is unchanged (`game/cb8949b2e6f0/`).
+
+Checks:
+- Headless 854×480: changes in level 1 to 1706×480, 640×1386, 640×480 and 854×480 (frames 1150-1450) without an
+  error; the largest vertex x 853.75 before, 1705.75 after the change to 1706×480; a change in the main menu, then
+  New game: 5 pictures (the loading picture into the buffer made again) and level 1, no error. 4:3 300 frames as
+  before.
+- Built-in pane (frames read from the renderer), started at 1280×720 (854×480): New game, world map at 854×480
+  (baseline); level 1, window 1920×540 → 1706×480 filled, HUD at the edges; 500×900 → 640×1152 filled, HUD at its
+  lines, pause menu in the middle; 1280×720 → 854×480; back to the world map: its pictures intact; level 1 again.
+  Options picture shape 4:3 → 640×480 at once, Fit the screen → 854×480.
+- Android emulator (411×914, touch on), level 1 after New game (1.8 s, 60 fps): upright 640×1424; turned sideways
+  640×480 between the touch columns (PD195), ◀ Step / Step ▶ / Camera back in the row; turned upright again
+  640×1424 with the three above the stick; 60 fps.
+
+Not checked: a real phone; a change during a boss level, a film or the credits; the screenshot key after a change.
+

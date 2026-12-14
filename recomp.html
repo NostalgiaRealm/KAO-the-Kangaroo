@@ -29,6 +29,11 @@
   /* while the ⚙ is shown (the game's menus) the row keeps clear of it (PD190) */
   body:has(#options-open:not([hidden])) .tc-row { padding-right: calc(max(10px, env(safe-area-inset-right)) + 54px); }
   .tc-pad { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: 22px; width: 190px; height: 190px; }
+  /* PD201: held upright, ◀ Step, Step ▶ and Camera sit in thumb reach above the stick (recomp/web/touch.js moves them
+     there from the top row), as the 1.x port kept them at the bottom; above the pad's top, so a narrow screen has room */
+  .tc-near { position: absolute; left: max(18px, env(safe-area-inset-left)); bottom: calc(22px + 190px + 10px); display: flex; gap: 8px; }
+  .tc-near:empty { display: none; }
+  .tc-near button { min-height: 46px; padding: 10px 12px; }
   .tc-pad button { position: absolute; width: 74px; height: 74px; border-radius: 50%; }
   .tc-jump { right: 0; bottom: 0; width: 88px !important; height: 88px !important; }
   .tc-punch { right: 96px; bottom: 6px; }
@@ -96,7 +101,7 @@
     <label>Touch controls <select name="touch"><option value="auto">Auto</option><option value="on">Always on</option><option value="off">Off</option></select><span></span></label>
     <label>Movement controls <select name="controls"><option value="camera">Camera-relative</option><option value="tank">Tank controls (original PC)</option></select><span></span></label>
     <label>Picture shape <select name="aspect"><option value="auto">Fit the screen</option><option value="4:3">4:3 (original)</option></select><span></span></label>
-    <p class="small">Movement controls and the picture shape take effect at the next start (fit the screen: a wider 3D view up to 21:9; the game draws its menus wider). Music, sound, brightness and keys are in the game's own Options.</p>
+    <p class="small">Movement controls take effect at the next start. Fit the screen: the picture fills the window or screen and follows it when it changes or the screen is turned; the menus and HUD keep their shape. Music, sound, brightness and keys are in the game's own Options.</p>
     <label>Controller dead zone <input name="deadzone" type="range" min="0.05" max="0.7" step="0.05"><output id="deadzone-value"></output></label>
   </form>
   <fieldset><legend>Export save game</legend>
@@ -106,7 +111,7 @@
   <div class="row"><button type="button" id="options-fullscreen">Fullscreen</button><button type="button" id="options-close">Close</button></div>
 </dialog>
 <div id="skip" hidden><button id="skip-button" type="button" aria-label="Skip: hold E, this button, or A or Start on a controller, for 2 seconds" aria-keyshortcuts="E"><span>Skip</span><span class="skip-circle" role="progressbar" aria-label="Hold to skip progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="skip-track" cx="22" cy="22" r="19"/><circle id="skip-progress" cx="22" cy="22" r="19" pathLength="100"/></svg><b>E</b></span></button></div>
-<div id="touch"><div class="tc-row"></div><div class="tc-stick"><div class="tc-knob"></div></div><div class="tc-pad"></div></div>
+<div id="touch"><div class="tc-row"></div><div class="tc-near"></div><div class="tc-stick"><div class="tc-knob"></div></div><div class="tc-pad"></div></div>
 <script type="module" src="./recomp/web/main.js"></script>
 </body>
 </html>
