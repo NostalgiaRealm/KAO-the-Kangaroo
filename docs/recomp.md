@@ -394,3 +394,14 @@ Build `31be259638dd` (`build.json`, clean tree, still version 2.1.2: no release)
 - Android emulator (upright, 411×914 CSS px, touch on), cache cleared: mode 640×1424 from the screen; New game →
   level 1 in 1.8 s, 60 fps, no request failed; level 1 fills the screen, lives and heart below the touch row, the
   glove/coin/flag group above ◀ Step, Step ▶ and Camera, which sit above the stick.
+
+### Upload of 2026-12-14 (PD202)
+
+Build `be7bb341b507` (`build.json`, clean tree, still version 2.1.2: no release), game module `game/cb8949b2e6f0/`
+(unchanged). Checked on the live address:
+- `build.json` names that commit and module; an `rsync -n` against the server lists no difference;
+- isolation headers on `/kao/`; `kao.wasm` 200; `kao.pak` and `kao.pakz` ranges 206; `kao.exe` 404; `/kao/classic/`
+  200; `kao.ico` 200;
+- Android emulator (411×914 CSS px, touch on), cache cleared: New game → level 1 in 1.8 s, 60 fps, no request failed;
+  upright 640×1424; turned sideways 640×480 between the touch columns, the Step and Camera buttons back in the row;
+  turned upright again 640×1424 (the log shows 640×1422 first, then 640×1424 as the page settled), 60 fps.
