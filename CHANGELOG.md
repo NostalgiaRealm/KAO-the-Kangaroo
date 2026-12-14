@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.1.3 — 2026-12-14
+
+Faster loading on phones and slow connections, and a picture that fills every screen shape and follows the window after 2.1.2. [Release notes](docs/releases/2.1.3.md).
 
 ### Fixed
 
