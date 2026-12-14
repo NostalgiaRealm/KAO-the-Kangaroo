@@ -18,13 +18,38 @@
 //     (the same change as a wide mode, with e < 1), as the 1.x port's PD099: more of it shows the unfinished edge of
 //     its water. The scene's name comes from the loader 0x45b0b0 (hook sceneload).
 //   The 2D (menus, the counters) is placed by recomp/host/hud-shape.js (PD188, PD200).
+//
+//   A new mode while the game runs (PD202, host.changeMode, from the worker at a present): the original writes its size
+//   globals (0x632c88, 0x628c74) only in 0x495230, whose callers all pass the renderer's size (rdx6f 0x10025cc0 and
+//   0x10025cc8, read through 0x5ccd58/0x5ccd5c); its other users read them when they draw. So: rdx6f's two words, the
+//   host's screen surfaces and viewports (dx6.js resizeScreen), the loading picture's buffer 0x522d70 (allocated once
+//   at the start's size by 0x418fa0, freed by 0x418fe0) again at the new size, then 0x495230 with the new size, the
+//   bits it keeps (0x632c98) and the fov it keeps (0x4de830), then 0x439440 with the value it keeps (0x52863c): it
+//   sets the polygon clipper's bounds (0x5265b8.., the screen less 0.25) from the size, once at the start (0x44c1e0,
+//   which also calls 0x495230 and 0x418fa0), so without it the picture is cut off at the old size.
 const FOCAL_X = 0x5b45a0, FOCAL_Y = 0x5b45a4, CLIP_X = 0x5b45c0, CLIP_Y = 0x5b45c4;
 const SIDE_PLANES = [0x57d6c8, 0x57d6d8];   // (x, y, z, d) each
 const Y_PLANES = [0x57d6a8, 0x57d6b8];
 const CROP = /^menu$/i;                      // scenes shown as built: cropped in a tall mode
+const RDX = 0x660000 - 0x10000000;           // rdx6f.dll's relocation (build.py MODULES)
+const RDX_W = 0x10025cc0 + RDX, RDX_H = 0x10025cc8 + RDX;
+const SCREEN_W = 0x632c88, BITS = 0x632c98, FOV = 0x4de830, LOADING = 0x522d70;
+// 0x418fa0, 0x418fe0 and 0x439440 through their jump thunks, the entries the recompiled module has for them
+const LOADING_ALLOC = 0x402766, LOADING_FREE = 0x401564, PROJECTION = 0x495230, CLIP_SETUP = 0x4027ca, CLIP_ARG = 0x52863c;
 
 export function installWidescreen(m, host) {
-  if (!host.wideMode || !m.meta.hooks || !m.meta.hooks.projection) return;
+  if (!(host.wideMode || host.responsive) || !m.meta.hooks || !m.meta.hooks.projection) return;
+  host.changeMode = (w, h) => {
+    const u32 = m.u32;
+    // the renderer's words hold the mode the host set, or this is not the build it was read from
+    if (!host.resizeScreen || u32[RDX_W >> 2] !== host.screen.width || u32[RDX_H >> 2] !== host.screen.height) return false;
+    u32[RDX_W >> 2] = w; u32[RDX_H >> 2] = h;
+    host.resizeScreen(w, h);
+    if (u32[LOADING >> 2]) { m.call(LOADING_FREE); m.call(LOADING_ALLOC); }
+    if (u32[SCREEN_W >> 2]) m.call(PROJECTION, [w, h, u32[BITS >> 2], u32[FOV >> 2] & 0xFFFF]);
+    m.call(CLIP_SETUP, [u32[CLIP_ARG >> 2]]);
+    return true;
+  };
   const f = m.f32;
   host.scene = '';
   if (m.meta.hooks.sceneload) m.wrap('sceneload', (esp, ecx, edx, eax, next) => {

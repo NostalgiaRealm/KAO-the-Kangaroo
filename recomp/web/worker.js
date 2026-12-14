@@ -118,12 +118,13 @@ async function start(d) {
 
   const t0 = performance.now();
   const CATCH_UP_MS = 80;
-  let next = 0, idles = 0, held = 0, lastPresent = 0, ioAtPresent = 0, mapSel = -1, mapRest = 0, levelIndex = -1, nextFetched = false, playFrames = 0;
+  let modeWant = 0, modeRest = 0, next = 0, idles = 0, held = 0, lastPresent = 0, ioAtPresent = 0, mapSel = -1, mapRest = 0, levelIndex = -1, nextFetched = false, playFrames = 0;
   const host = {
     vfs, audio,
     screen: { width: 640, height: 480, bits: 16 },
     textures32: (d.options || {}).fullColour !== false,          // PD169
     wideMode: (d.options || {}).wide || null,                     // PD173
+    responsive: !!(d.options || {}).responsive,                   // PD202: the mode follows the page
     hudShape: (d.options || {}).hudShape !== false,               // PD188
     // PD200: the page's lines for the HUD in a tall picture (shares of its height)
     hudTop: () => Atomics.load(ctrl, CTRL.HUDTOP) / 10000,
@@ -163,6 +164,9 @@ async function start(d) {
         else if (o[0] === 'upload') { transfer.push(o[4].buffer); for (const l of o[6]) transfer.push(l[2].buffer); }
         else if (o[0] === 'pixels') transfer.push(o[2].buffer);
       }
+      // PD202: a loading or splash picture counts as shown until a frame draws 3D without a new one
+      if (host.pictureUp === 2) host.pictureUp = 1;
+      else if (host.pictureUp && ops.some((o) => o[0] === 'draw')) host.pictureUp = 0;
       post({ t: 'frame', ops, width: host.screen.width, height: host.screen.height }, [...new Set(transfer)]);
       Atomics.add(ctrl, CTRL.SENT, 1);
     },
@@ -180,6 +184,20 @@ async function start(d) {
       }
       if (hiddenSince) held += performance.now() - hiddenSince;
       Atomics.store(ctrl, CTRL.PHASE, host.skip ? host.skip.phase() : 0);
+      // PD202: the page's shape asks for another mode: changed once the ask has stood 10 frames, while the game shows
+      // no picture made for the old one (the world map's, a loading or splash picture) and plays no logo or film
+      if (host.changeMode) {
+        const want = Atomics.load(ctrl, CTRL.MODE);
+        if (want !== modeWant) { modeWant = want; modeRest = 0; }
+        else if (want && ++modeRest >= 10) {
+          const w = want >>> 16, h = want & 0xFFFF;
+          if ((w !== host.screen.width || h !== host.screen.height) && !game.m.u32[0x6473cc >> 2] && !host.pictureUp
+            && !(host.skip && host.skip.phase())) {
+            if (host.changeMode(w, h)) post({ t: 'log', s: 'mode ' + w + 'x' + h });
+            else host.changeMode = null;   // not the build these addresses were read from
+          }
+        }
+      }
       Atomics.store(ctrl, CTRL.MENU, game.m.u32[0x557d40 >> 2] ? 1 : 0);
       Atomics.store(ctrl, CTRL.PLAY, game.m.u32[0x55b07c >> 2] ? 1 : 0);   // a level's hero is loaded
       Atomics.store(ctrl, CTRL.MAP, game.m.u32[0x6473cc >> 2] ? 1 : 0);   // the world map is up

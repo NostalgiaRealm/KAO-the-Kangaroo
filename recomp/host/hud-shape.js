@@ -122,6 +122,7 @@ export function installHudShape(m, host) {
   m.wrap('picture2d', (esp, ecx, edx, eax, next) => {
     const s = stretch();
     const ret = u32[esp >> 2];
+    if (PICTURES.has(ret)) host.pictureUp = 2;   // PD202: no new mode while it is shown (worker.js)
     if (Math.abs(s - 1) < 0.001 || !(PICTURES.has(ret) || MAP_PICTURES.has(ret))) return next(esp, ecx, edx, eax);
     const a = (esp + 4) >> 2, dest = u32[a], width = u32[a + 1], height = u32[a + 2];
     if (s < 1) {

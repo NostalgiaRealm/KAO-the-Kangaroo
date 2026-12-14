@@ -100,7 +100,7 @@ joy1–joy16 can be bound there directly.
 | Focus loss | the game's clock stands while the page is hidden; blur in play opens the game's pause menu | PD170 |
 | Catch-up limit | at most 80 ms of game time per frame | PD171 |
 | Effects at their own rate | wrap of the WAV converter `0x4a64e0` (`host/effect-rate.js`) | PD172 |
-| Picture shape (automatic) | a mode of the window's shape, 4:1 to 0.375:1, filling the screen; wrap of the projection `0x495230` (`host/widescreen.js`): wide shows more at the sides, tall (phones upright) more above and below, the menu cropped; the game's 2D keeps its 4:3 shape at the edges or in the middle (`host/hud-shape.js`); Options can keep 4:3 | PD173, PD187, PD188, PD200 |
+| Picture shape (automatic) | a mode of the window's shape, 4:1 to 0.375:1, filling the screen; wrap of the projection `0x495230` (`host/widescreen.js`): wide shows more at the sides, tall (phones upright) more above and below, the menu cropped; the game's 2D keeps its 4:3 shape at the edges or in the middle (`host/hud-shape.js`); the mode follows the window and a turned screen while the game runs (`changeMode`); Options can keep 4:3 | PD173, PD187, PD188, PD200, PD202 |
 | Page options | ⚙ in menus or F10: volume, 3D resolution, render scale, MSAA, touch, movement, picture shape, dead zone, save export, fullscreen (`web/options.js`) | PD174, PD193 |
 | Lost WebGL context | textures kept and uploaded again on restore | PD175 |
 | Exit | an end screen with Play again | PD176 |

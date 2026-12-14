@@ -5394,3 +5394,34 @@ last 3D frame): rdx6f 0x10025cc0/0x10025cc8 (relocated) and host.screen; the pri
 memory of the new size; viewports of the old full size take the new one; 0x418fe0 then 0x418fa0 (the loading
 buffer at the new size); 0x495230 again with the new size, the current bits and fov 0x4de830 (the PD173/PD200 wrap
 reshapes it). widescreen.js is then installed whenever the picture shape is automatic, also from a 4:3 start.
+
+### PD202 outcome
+
+Implemented as proposed, with one addition found in testing: after the change the picture stayed cut off at the old
+size (vertices at most at x = 853.75 in a 1706 mode, headless). The polygon clipper's bounds 0x5265b8.. (the size less
+0.25) are set by 0x439440(value kept at 0x52863c), which the start routine 0x44c1e0 calls once after 0x495230 and
+before 0x418fa0; the change now calls it as well, after the projection. The routines are called through their jump
+thunks (0x402766, 0x401564, 0x4027ca), the entries the recompiled module has; 0x495230 directly.
+
+Files: `recomp/web/main.js` (sendMode on resize, a change of the touch layout and of the Options; `CTRL.MODE` in
+`recomp/web/shared.js`), `recomp/web/worker.js` (the change once the ask has stood 10 frames, not on the world map,
+not in a logo/film phase, not while a loading or splash picture is shown: `host.pictureUp`, set in
+`recomp/host/hud-shape.js`), `recomp/host/dx6.js` (`resizeScreen`), `recomp/host/widescreen.js` (`changeMode`,
+installed whenever the shape is automatic), `recomp.html` and `recomp/web/settings.js` (the picture shape takes effect
+at once). The game module is unchanged (`game/cb8949b2e6f0/`).
+
+Checks:
+- Headless 854×480: changes in level 1 to 1706×480, 640×1386, 640×480 and 854×480 (frames 1150-1450) without an
+  error; the largest vertex x 853.75 before, 1705.75 after the change to 1706×480; a change in the main menu, then
+  New game: 5 pictures (the loading picture into the buffer made again) and level 1, no error. 4:3 300 frames as
+  before.
+- Built-in pane (frames read from the renderer), started at 1280×720 (854×480): New game, world map at 854×480
+  (baseline); level 1, window 1920×540 → 1706×480 filled, HUD at the edges; 500×900 → 640×1152 filled, HUD at its
+  lines, pause menu in the middle; 1280×720 → 854×480; back to the world map: its pictures intact; level 1 again.
+  Options picture shape 4:3 → 640×480 at once, Fit the screen → 854×480.
+- Android emulator (411×914, touch on), level 1 after New game (1.8 s, 60 fps): upright 640×1424; turned sideways
+  640×480 between the touch columns (PD195), ◀ Step / Step ▶ / Camera back in the row; turned upright again
+  640×1424 with the three above the stick; 60 fps.
+
+Not checked: a real phone; a change during a boss level, a film or the credits; the screenshot key after a change.
+

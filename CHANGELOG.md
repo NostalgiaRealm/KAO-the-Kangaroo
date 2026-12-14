@@ -9,6 +9,7 @@
 - `kao.pak` is downloaded compressed: the read-ahead reads `kao.pakz`, the archive's 64 KB pages deflated one by one, about 68 % of the bytes; levels and the intro start sooner on slow connections. A synchronous read could take the slot of the page it had just placed when the cache was full of pages still on their way (PD199).
 - The picture fills every screen shape: wider than 21:9 without side bars, and on phones held upright the whole screen (more of the scene above and below; the menu cropped at the sides), with the HUD and menus at their original shape: in portrait the HUD's top row below the touch buttons and its bottom group above the stick and pad (PD200).
 - Touch screens held upright: ◀ Step, Step ▶ and Camera sit above the stick, in reach of the thumb, instead of in the top row (PD201).
+- The picture follows the window: making it wider or narrower, entering or leaving fullscreen, or turning a phone changes the game's mode while it runs, so the picture keeps filling the screen; the Options' picture shape also takes effect at once (PD202).
 
 ## 2.1.2 — 2026-12-12
 

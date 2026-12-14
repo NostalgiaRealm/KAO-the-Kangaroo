@@ -12,8 +12,9 @@
 //   aspect      the picture's shape (PD173, PD187, PD200): 'auto' a display mode of the window's shape, from 4:1 to
 //               0.375:1 (beyond: bars), filling the screen: wider than 4:3 480 lines with the original's vertical
 //               view, narrower (phones held upright) 640 wide with its horizontal view; the 2D keeps its 4:3 shape
-//               (recomp/host/hud-shape.js); '4:3' the original mode. Takes effect at the next start. Replaces 1.x-era
-//               'wide' (its false was only a default).
+//               (recomp/host/hud-shape.js); '4:3' the original mode. Takes effect at once, and the mode follows
+//               the window (PD202: the worker changes the game's mode). Replaces 1.x-era 'wide' (its false was only
+//               a default).
 //   deadzone    the controller stick's dead zone, 0.05..0.7 (the original asks DirectInput for 0.5)
 const KEY = 'kao-recomp:settings';
 export const DEFAULTS = { volume: 1, resolution: 'auto', renderScale: 100, msaa: 0, touch: 'auto', controls: 'camera', aspect: 'auto', deadzone: 0.2 };
