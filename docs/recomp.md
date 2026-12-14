@@ -405,3 +405,16 @@ Build `be7bb341b507` (`build.json`, clean tree, still version 2.1.2: no release)
 - Android emulator (411×914 CSS px, touch on), cache cleared: New game → level 1 in 1.8 s, 60 fps, no request failed;
   upright 640×1424; turned sideways 640×480 between the touch columns, the Step and Camera buttons back in the row;
   turned upright again 640×1424 (the log shows 640×1422 first, then 640×1424 as the page settled), 60 fps.
+
+### Upload of 2026-12-14 (release 2.1.3)
+
+Build `cea24b06836b` (`build.json` version 2.1.3, clean tree; the tag `v2.1.3`), game module `game/cb8949b2e6f0/`
+(unchanged since PD200). Checked on the live address: `build.json` names that version, commit and module; an
+`rsync -n` against the server lists no difference; isolation headers on `/kao/`; `kao.wasm` 200; `kao.pak` and
+`kao.pakz` ranges 206; `kao.exe` 404; `/kao/classic/` 200; `kao.ico` 200; Chromium (built-in pane, 1024×768, cleared
+storage): Play, menu, New game, level 1 at 60 fps in 640×480. The emulator checks of PD202's upload (`be7bb341`, the
+same code) were not repeated.
+Release assets: GitHub release v2.1.3 (latest, 8 assets) and GitLab release v2.1.3 (commit cea24b06, 8 links); every
+file downloaded without signing in from each host matched `SHA256SUMS.txt` (the same file on both); a fresh clone at
+`v2.1.3` from each host is commit cea24b06, version 2.1.3.
+
