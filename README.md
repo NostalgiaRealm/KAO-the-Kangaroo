@@ -1,5 +1,7 @@
 # KAO the Kangaroo in the browser
 
+**Full functional parity testing against the original has not been run.** This port is not 100% checked. Earlier checks covered parts of the game only. The complete campaign has not been compared with the original. See [what was checked](docs/validation.md) and [the feature status](docs/feature-parity.md).
+
 **Play it: <https://games.nostalgiarealm.com/kao/>**
 
 Version 2.1.3. [Changelog](CHANGELOG.md), [release notes](docs/releases/2.1.3.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo). Releases: [`docs/releasing.md`](docs/releasing.md). The original game files are in [`original-game/`](original-game/README.md). Developed through AI-assisted reverse engineering with Claude.
