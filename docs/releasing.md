@@ -28,7 +28,7 @@ The repository holds the port, its tests and evidence, the decompile (`recovered
 
 ## Steps
 
-1. Set the version in `package.json` and `package-lock.json`. Write the section in `CHANGELOG.md` and `docs/releases/<version>.md`. Update the version line in `README.md`.
+1. Set the version in `package.json` and `package-lock.json`. Write the section in `CHANGELOG.md` and `docs/releases/<version>.md`. Update the version line in `README.md`. If the project's state changes (a new target, paused, finished), update `.recomp.json` too: [recomp.board](https://recomp.fyi/spec) and other lists read it as the project's own word.
 2. Commit. Tag `v<version>`. Push the branch and tag to `origin` (GitHub) and `gitlab`. Same commit on both.
 3. From that commit, with the game module built (`npm run recomp:build`): `npm run release:archives`.
 4. `tools/publish-release.sh <version>`.

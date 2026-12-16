@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `.recomp.json`: what the project is, from which release and how far along, in the format of [recomp.fyi](https://recomp.fyi/spec), so lists such as recomp.board show it as the project describes itself.
+
 ## 2.1.3 — 2026-12-14
 
 Faster loading on phones and slow connections, and a picture that fills every screen shape and follows the window after 2.1.2. [Release notes](docs/releases/2.1.3.md).
