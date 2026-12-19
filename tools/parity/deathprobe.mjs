@@ -20,6 +20,8 @@ const botDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '.local
 const spots = [];
 for (const n of readdirSync(botDir)) if (n.endsWith(`-${rt.scene}.json`)) { try { spots.push(...(JSON.parse(readFileSync(join(botDir, n), 'utf8')).deaths || [])); } catch {} }
 spots.push(...(rt.deaths || []));
+// --spot x,y,z (game axes): a place known from elsewhere (a classic trace's lost life)
+if (opt('spot')) spots.unshift(opt('spot').split(',').map(Number));
 const masks = unrle(rt.masks);
 const BIT = Object.fromEntries(KEYS.map((k, i) => [k, 1 << i]));
 const CHK = 0x566b74;
