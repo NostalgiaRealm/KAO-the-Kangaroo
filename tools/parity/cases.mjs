@@ -219,5 +219,8 @@ for (const lang of ['ENG', 'NEE', 'ITA', 'DE', 'FR', 'ES', 'PL', 'CZ']) add(`H-L
   return { pause, menuFrame: g.frame, save: brief(save(g, 'current.sav')) };
 }, { ini: { language: lang } });
 
+// the browser lane (tools/parity/browser-cases.mjs): one at a time, run by worker 0 of ./parity-job
+import { BCASES } from './browser-cases.mjs';
+cases.push(...BCASES);
 export const CASES = cases;
 export const byId = (id) => cases.find((c) => c.id === id);

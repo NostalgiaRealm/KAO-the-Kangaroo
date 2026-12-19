@@ -4,7 +4,8 @@
 //   resolution  the 3D picture's height (PD193, the A2 Racer 4 port's 3D resolution): 'auto' (the picture's own height
 //               on the screen, in device pixels) or one of RESOLUTIONS in lines; the width follows the mode's shape.
 //               Replaces 'scale' (PD174: 'auto' or 1..4 times 480 lines), taken over as 480 times it.
-//   renderScale times that, 25..200 % in steps of 5 (A2 Racer 4's render scale)
+//   renderScale times that, 0.25..5 in steps of 0.25 (20 stops; PD204, the project's 3D settings rule). 2.1.3 and
+//               earlier stored 25..200 % in steps of 5, taken over as that / 100 to the nearest stop.
 //   msaa        edge smoothing: 0 (off), 2, 4, 8 samples (the SuperKarts ports' MSAA; the GPU may offer fewer)
 //   touch       touch controls: 'auto' (touch screens and after a first touch), 'on', 'off'
 //   controls    'camera': the original camera-relative mode (kao.ini CameraRelativeControll, PD168); 'tank': the PC
@@ -16,8 +17,10 @@
 //               the window (PD202: the worker changes the game's mode). Replaces 1.x-era 'wide' (its false was only
 //               a default).
 //   deadzone    the controller stick's dead zone, 0.05..0.7 (the original asks DirectInput for 0.5)
+//   gear        the ⚙ button shown (true) or hidden with F9 (PD204); a hidden one takes no input
 const KEY = 'kao-recomp:settings';
-export const DEFAULTS = { volume: 1, resolution: 'auto', renderScale: 100, msaa: 0, touch: 'auto', controls: 'camera', aspect: 'auto', deadzone: 0.2 };
+export const DEFAULTS = { volume: 1, resolution: 'auto', renderScale: 1, msaa: 0, touch: 'auto', controls: 'camera', aspect: 'auto', deadzone: 0.2, gear: true };
+export const SCALE_STOPS = Array.from({ length: 20 }, (_, k) => (k + 1) / 4);
 export const RESOLUTIONS = ['auto', '480', '720', '960', '1080', '1440', '1920', '2160'];
 
 const clamp = (v, lo, hi, d) => (Number.isFinite(+v) ? Math.min(hi, Math.max(lo, +v)) : d);
@@ -29,13 +32,22 @@ export function loadSettings() {
     volume: clamp(raw.volume, 0, 1, DEFAULTS.volume),
     resolution: RESOLUTIONS.includes(String(raw.resolution)) ? String(raw.resolution)
       : [1, 2, 3, 4].includes(raw.scale) ? String(480 * raw.scale) : DEFAULTS.resolution,
-    renderScale: Math.round(clamp(raw.renderScale, 25, 200, DEFAULTS.renderScale) / 5) * 5,
+    renderScale: scaleOf(raw.renderScale),
     msaa: [0, 2, 4, 8].includes(raw.msaa) ? raw.msaa : DEFAULTS.msaa,
     touch: ['auto', 'on', 'off'].includes(raw.touch) ? raw.touch : DEFAULTS.touch,
     controls: ['camera', 'tank'].includes(raw.controls) ? raw.controls : DEFAULTS.controls,
     aspect: ['auto', '4:3'].includes(raw.aspect) ? raw.aspect : DEFAULTS.aspect,
     deadzone: clamp(raw.deadzone, 0.05, 0.7, DEFAULTS.deadzone),
+    gear: raw.gear !== false,
   };
+}
+
+/** A stored render scale as one of the 20 stops: a factor 0.25..5, or a 2.1.3-era percentage (above 5). */
+export function scaleOf(v) {
+  let x = Number(v);
+  if (!Number.isFinite(x) || x <= 0) return DEFAULTS.renderScale;
+  if (x > 5) x /= 100;
+  return Math.min(5, Math.max(0.25, Math.round(x * 4) / 4));
 }
 
 export function saveSettings(s) {

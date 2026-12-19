@@ -27,6 +27,16 @@ if (c.needs) {
   }
   for (const [k, v] of Object.entries(dep.result.saves || {})) saves[k] = new Uint8Array(Buffer.from(v, 'base64'));
 }
+if (c.lane === 'browser') {
+  const { runBrowserCase } = await import('./browser-cases.mjs');
+  const r = await runBrowserCase(c);
+  Object.assign(rec, { platform: 'Chromium (host, headless) over local HTTPS, tools/parity/site-server.mjs', edition: 'packaged site dist/site' + (c.release ? ` and release ${c.release}` : ''),
+    status: r.status, error: r.error, result: r.result, notes: r.notes, ms: r.ms, finished: new Date().toISOString() });
+  writeFileSync(join(out, id + '.json.tmp'), JSON.stringify(rec, null, 1));
+  renameSync(join(out, id + '.json.tmp'), join(out, id + '.json'));
+  console.log(id, rec.status, rec.error || '');
+  process.exit(0);
+}
 const r = await runCase({ script: c.script, saves, ini: c.ini || {}, frameLimit: c.frameLimit || 60 * 60 * 10 });
 Object.assign(rec, { status: r.status, error: r.error, result: r.result, frames: r.frames, ms: r.ms, scene: r.scene,
   heapTopMB: +(r.heap.top / 1048576).toFixed(1), pak: r.io, tail: r.status === 'pass' ? undefined : r.log, finished: new Date().toISOString() });

@@ -159,9 +159,9 @@ const RS_DEFAULTS = { 7: 1, 14: 1, 15: 0, 19: 2, 20: 1, 22: 3, 23: 4, 24: 0, 25:
 export class GLRenderer {
   /**
    * scale: a fixed framebuffer scale (checks, ?scale=), else the picture settings decide (configure): resolution 'auto'
-   * (the picture's height on the canvas) or a height in lines, renderScale in %, msaa 0/2/4/8.
+   * (the picture's height on the canvas) or a height in lines, renderScale a factor (0.25..5), msaa 0/2/4/8.
    */
-  constructor(canvas, { scale = null, resolution = 'auto', renderScale = 100, msaa = 0 } = {}) {
+  constructor(canvas, { scale = null, resolution = 'auto', renderScale = 1, msaa = 0 } = {}) {
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false });
     if (!gl) throw new Error('WebGL2 is not available');
     this.gl = gl;
@@ -240,12 +240,15 @@ export class GLRenderer {
   setScale(s) { this.fixed = s > 0 ? s : null; }
 
   /** The picture settings (Options, PD193); they take effect at the next frame. */
-  configure({ resolution, renderScale, msaa }) { this.picture = { resolution, renderScale, msaa }; }
+  configure({ resolution, renderScale, msaa }) {
+    this.picture = { resolution, renderScale, msaa };
+    this.cap = 0; this.sampleCap = 0; this.fallback = null;   // a new choice is tried as asked (PD204)
+  }
 
   /** The sample count used for a request: the largest supported one up to it, else the smallest (SuperKarts' rule). */
   chooseSamples(requested) {
     if (!(requested >= 2)) return 0;
-    const v = this.supportedSamples;
+    const v = this.supportedSamples.filter((n) => !this.sampleCap || n < this.sampleCap);   // PD204: under a failed count
     return v.filter((n) => n <= requested).at(-1) ?? v[0] ?? 0;
   }
 
@@ -256,7 +259,8 @@ export class GLRenderer {
       const c = this.canvas, p = this.picture;
       const shown = Math.min(c.height || h, ((c.width || w) * h) / w);   // the picture's height on the canvas, in pixels
       const base = p.resolution === 'auto' ? shown : Number(p.resolution) || shown;
-      s = (base * (Number(p.renderScale) || 100)) / 100 / h;
+      s = (base * (Number(p.renderScale) || 1)) / h;
+      if (this.cap) s = Math.min(s, this.cap);   // PD204: under the size an allocation failed at
     }
     const fit = Math.min(s, this.maxSide / w, this.maxSide / h);
     return {
@@ -267,7 +271,7 @@ export class GLRenderer {
 
   /** What the picture is drawn at now (Options shows it). */
   info() {
-    return { width: this.fbW, height: this.fbH, limited: this.limited, samples: this.samples, requested: this.picture.msaa | 0, supported: this.supportedSamples };
+    return { width: this.fbW, height: this.fbH, limited: this.limited, samples: this.samples, requested: this.picture.msaa | 0, supported: this.supportedSamples, fallback: this.fallback || null };
   }
 
   /** The framebuffer for a screen of w x h (made anew when the game's mode, its size or the samples change). */
@@ -279,6 +283,7 @@ export class GLRenderer {
     this.screen = { w, h };
     const W = plan.W, H = plan.H;
     this.fbW = W; this.fbH = H; this.samples = plan.samples; this.limited = plan.limited; this.scale = H / h;
+    for (let k = 0; k < 8 && gl.getError(); k++);   // earlier errors are not this allocation's
     this.color = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.color);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, W, H);
@@ -311,6 +316,17 @@ export class GLRenderer {
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, this.msDepth);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     }
+    // PD204: a size or sample count the GPU could not allocate: fewer samples first, then half the size, until one is
+    // made (the Options say so); the settings stay as chosen and are tried again when they change
+    const ok = (f) => { gl.bindFramebuffer(gl.FRAMEBUFFER, f); return gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; };
+    if (gl.getError() === gl.OUT_OF_MEMORY || !ok(this.fbo) || (this.drawFbo && !ok(this.drawFbo))) {
+      if (this.samples > 1) this.sampleCap = this.samples;
+      else if (W > 16 || H > 16) this.cap = (Math.min(this.cap || Infinity, H / h)) / 2;
+      else throw new Error('The 3D picture could not be allocated');
+      this.fallback = { width: W, height: H, samples: this.samples };
+      return this.target(w, h);   // deletes these buffers first
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.drawFbo || this.fbo);
     // the game's back buffer (RGB565 / X8R8G8B8) has no alpha: destination alpha stays 1 (D3DBLEND_DESTALPHA reads 1)
     gl.colorMask(true, true, true, false);
   }

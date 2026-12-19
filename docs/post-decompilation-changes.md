@@ -5453,3 +5453,59 @@ Headless, before the change: ENG, ITA, NEE, DE, PL, FR, ES and CZ all reach the 
 exit at once. Regression cases `H-LANG-*` (logos, menu, New game, pause menu, Back to Map, save) pass for all eight in
 the parity job (2026-12-19). Chromium on the packaged site (`?autostart&lang=PL`, frame read from the renderer): the
 Polish main menu draws Ł and Ś correctly. `lang=CZ`: the letters above are missing, so CZ is not offered.
+
+## PD204 — 3D settings to the project rule, server refusals, checks' state words (port changes, found 2026-12-19)
+
+Found by the browser lane of the functional parity job (docs/functional-parity.md, `B-*`), against the rule "In-game
+settings for 3D play" in AGENTS.md and the brief's request-limit checks. None of this is original behaviour: the page
+and its settings are the port's own (PD174, PD193), and kao.exe never fetched files over a network.
+
+1. **Render scale.** 2.1.3 offered 25–200 % in steps of 5 (36 stops). The rule asks for 0.25×–5× in 0.25× steps
+   (20 stops, including 0.75×). The slider now has those stops; the stored value is the factor. A 2.1.3-era percentage
+   (above 5) is read as that / 100 to the nearest stop (150 → 1.5×), so a returning player keeps the choice.
+2. **Auto at 1×.** The canvas was capped at device pixel ratio 2, so Auto on a DPR 3 phone drew two thirds of the
+   screen's lines. It is now the viewport times the device pixel ratio.
+3. **F9 and the ⚙ button.** There was no F9. F9 now hides or shows the button once per press (key repeat ignored),
+   is consumed before the game's keyboard (VK 0x78 and DIK 0x43 stay up), and is remembered (`gear` in
+   `kao-recomp:settings`). A hidden button is `display: none`, so it takes no input. Without a keyboard, a
+   controller's Select + Start, or a three-finger tap, shows it again and opens the Options. In the Options the D-pad
+   or stick moves between the fields, left/right changes a value, A presses a button, B or Start closes. Select +
+   Start reach the game as neither Enter nor Escape. While the Options are open no controller input reaches the game.
+   Opening them in play (F10, the button, a controller) first opens the game's own pause menu.
+4. **Allocation failure.** A framebuffer the GPU could not make (out of memory, incomplete) failed silently. The
+   renderer now drops to fewer MSAA samples, then halves the size, until one is made; the Options say what could not be
+   allocated and what is used. The settings stay as chosen and are tried again when they change.
+5. **Server refusals.** The game thread read files with one synchronous request each; a 429, a 503, a lost connection
+   or a body cut short stopped the game ("The game stopped: …kao.pak: 429"). Measured with the local refusing server
+   (`B-LIMIT-429`, before the change: the game stopped at the first refusal). Now such a request is tried again after
+   the server's Retry-After (at most 30 s) or 0.5, 1, 2, 4, 8 s…, for up to two minutes, and the page says "Waiting for
+   the server (429), trying again in 2 s…". A ranged answer of the wrong length counts as cut short. The start's
+   files (build.json, files.json, the game module) get the same waits; a build.json that fails is no longer read as
+   "the dev server" (that sent the page to `game/`, which a production site does not have). The page's archive
+   fetcher holds new requests for the Retry-After, or a growing pause, after a refusal instead of sending the next.
+6. **State words for checks.** The worker also writes the map selection (0x6473c4), the menu row (0x55ac3c) and the
+   scene name's first 8 bytes (0x55a888) into the shared control words (`CTRL.MAPSEL`, `ROW`, `SCENE`), so the browser
+   checks can follow the game as the headless lane does. Nothing reads them in play.
+
+7. **A tab opened before an upload.** The page read `build.json` when Play was pressed and loaded the module it
+   named. A tab left on its start screen across an upload therefore ran its own (old) worker with the new build's
+   module (`B-UPGRADE-<v>-IDLE`: 2.0.0, 2.1.0, 2.1.1 and 2.1.2 pages loaded `game/cb8949b2e6f0/`). The upload also
+   deleted the old `assets/` and `game/` folders. Now the page carries its own module folder (`__KAO_GAME__`, set by
+   `tools/recomp/package.mjs` through `vite.recomp.config.js`); `build.json` names it as `module`, while its `game`
+   stays `game/cb8949b2e6f0/`, the module 2.1.3 pages expect, since only pages of 2.1.3 and earlier read it. The
+   upload in recomp.md keeps `assets/` and `game/` of earlier builds (`--filter='P /assets/***'`, `'P /game/***'`).
+   Pages of 2.0.0–2.1.2 cannot be changed: an idle tab of those still loads 2.1.3's module (open in
+   docs/functional-parity.md; the live site has served 2.1.3 since 2026-12-14).
+
+Files: `recomp.html`, `recomp/web/settings.js`, `options.js`, `gamepad.js`, `main.js`, `worker.js`, `pak.js`,
+`shared.js`, the new `recomp/web/net.js`, `recomp/render/gl-renderer.js`, `tools/recomp/package.mjs`,
+`vite.recomp.config.js`, `tools/package-release.mjs`, `docs/recomp.md` (upload). The game module is unchanged.
+
+### PD204 outcome
+
+Browser lane of the parity job (Chromium 159 headless with ANGLE on Vulkan, local HTTPS; Android Chrome 158 in the
+emulator), 2026-12-19: see docs/functional-parity.md for the per-case results. Before the change, `B-LIMIT-429`
+stopped the game at the first refusal; after it, the page waited 2 s per Retry-After and the game reached level 1.
+`B-SETTINGS`: 20 stops measured (270…5,400 lines on a 1,080-line canvas), an injected framebuffer failure fell back
+to 4× MSAA with the message, F9 held 700 ms toggled once and the game's F9 stayed up. `B-ANDROID-PERF` (800×360,
+DPR 2, 8× CPU throttle, 100 ms / 20 Mbit/s): 32 fps.

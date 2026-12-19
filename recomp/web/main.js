@@ -6,6 +6,7 @@ import { CTRL, IN, SRC, setKeyBits, tapKey } from './shared.js';
 import { startGamepad } from './gamepad.js';
 import { startTouch } from './touch.js';
 import { startPakFetcher } from './pak.js';
+import { fetchRetry } from './net.js';
 import { KEYS } from './keys.js';
 import { startSkip } from './skip.js';
 import { loadSettings, pictureOf, wideMode } from './settings.js';
@@ -24,7 +25,7 @@ let renderer = null;
 const sink = createAudioSink();
 
 function resize() {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = window.devicePixelRatio || 1;   // PD204: Auto at 1× is the viewport times the device pixel ratio
   canvas.width = Math.round(canvas.clientWidth * dpr);
   canvas.height = Math.round(canvas.clientHeight * dpr);
   if (renderer) renderer.show();   // the framebuffer follows the new size at the next frame (gl-renderer.js plan)
@@ -53,7 +54,7 @@ const setKey = (e, down) => {
 window.addEventListener('keydown', (e) => { if (!e.repeat) setKey(e, true); });
 window.addEventListener('keyup', (e) => setKey(e, false));
 window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH)); });
-const pollGamepad = startGamepad(input, ctrl);
+const pollGamepad = startGamepad(input, ctrl, () => !!(options && options.isOpen()));
 const touchRoot = document.getElementById('touch');
 // PD200: in a tall picture (a phone held upright) the HUD's top row keeps below the touch buttons' row and its bottom
 // group above the stick, the pad and the buttons above the stick (PD201), as the other ports' portrait layout; without
@@ -81,7 +82,7 @@ function apply(s) {
   if (renderer) renderer.configure(pictureOf(s));
   sendMode();
 }
-options = startOptions({ settings, apply, listSaves: () => store.all(), picture: () => (renderer ? renderer.info() : null) });
+options = startOptions({ settings, apply, listSaves: () => store.all(), picture: () => (renderer ? renderer.info() : null), onOpen: () => pauseIfPlaying() });
 apply(settings);
 // PD177: the pointer on the game's 640x480 layout for its menus (recomp/host/menu-pointer.js); the picture is fitted
 // to the canvas at the game's shape, as gl-renderer.js show() does
@@ -199,8 +200,13 @@ async function play(language) {
   // build.json (a production build, tools/recomp/package.mjs) names the folder of this build's game module; the dev
   // server has none and serves it at game/
   const site = new URL('./', location.href).href;
-  const build = await fetch(site + 'build.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const [files, saves] = await Promise.all([fetch(site + 'kao-data/files.json').then((r) => r.json()), store.all().catch(() => ({}))]);
+  // PD204: tried again while the server refuses; only a missing build.json (the dev server) means game/
+  const waitNet = (st, ms) => say(`Waiting for the server (${st || 'no connection'}), trying again in ${Math.round(ms / 1000)} s…`);
+  // PD204: a production page knows its own module (vite.recomp.config.js); only the dev server reads build.json
+  const own = typeof __KAO_GAME__ === 'string' && __KAO_GAME__ ? __KAO_GAME__ : null;
+  const build = own ? { game: own } : await fetchRetry(site + 'build.json', { cache: 'no-store' }, waitNet).then((r) => (r.ok ? r.json() : r.status === 404 ? {} : Promise.reject(new Error('build.json: ' + r.status))));
+  const [files, saves] = await Promise.all([fetchRetry(site + 'kao-data/files.json', undefined, waitNet).then((r) => (r.ok ? r.json() : Promise.reject(new Error('files.json: ' + r.status)))), store.all().catch(() => ({}))]);
+  say('');
   const imported = await import1x(saves).catch(() => []);
   if (imported.length) console.log('[kao] saves taken over from the 1.x port:', imported.join(', '));
   delete saves[MIGRATED];
@@ -228,6 +234,8 @@ async function play(language) {
       case 'save': store.put(d.path, d.data).catch((e) => console.warn('save', d.path, e)); break;
       case 'delete': store.remove(d.path).catch(() => {}); break;
       case 'log': console.log('[kao]', d.s); break;
+      // PD204: the server refused or a request failed; the game waits and tries again
+      case 'net': if (d.waiting) say(`Waiting for the server (${d.status || 'no connection'}), trying again in ${Math.round(d.ms / 1000)} s…`); else if (/^Waiting for the server/.test(status.textContent)) say(''); window.__kao.net = (window.__kao.net || 0) + (d.waiting ? 1 : 0); break;
       case 'messagebox': console.warn('MessageBox', d.caption, d.text); say(`${d.caption}: ${d.text}`); break;
       // PD176: the original's Exit ends the program; a page cannot close its tab, so it says so and offers a new start
       case 'exit': document.getElementById('ended').hidden = false; canvas.style.visibility = 'hidden'; sink.suspend(); break;

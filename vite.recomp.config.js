@@ -12,4 +12,6 @@ export default defineConfig({
     rollupOptions: { input: { index: 'recomp.html' } },
   },
   worker: { format: 'es' },
+  // the game module's folder of this build (tools/recomp/package.mjs, PD204)
+  define: { __KAO_GAME__: JSON.stringify(process.env.KAO_GAME || '') },
 });

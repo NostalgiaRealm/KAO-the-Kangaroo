@@ -89,13 +89,13 @@
 <div id="start"><button id="play">Play</button><select id="language"><option value="ENG">English</option><option value="NEE">Nederlands</option><option value="ITA">Italiano</option><option value="DE">Deutsch</option><option value="FR">Français</option><option value="ES">Español</option><option value="PL">Polski</option></select></div>
 <div id="status"></div>
 <div id="ended" hidden><p>KAO the Kangaroo has ended. You can close this tab.</p><button id="again" type="button">Play again</button></div>
-<button id="options-open" type="button" aria-label="Options (F10)" title="Options (F10)">⚙</button>
+<button id="options-open" type="button" aria-label="Options (F10; F9 hides or shows this button)" title="Options (F10) · F9 hides or shows this button">⚙</button>
 <dialog id="options" aria-label="Options">
   <h2>Options</h2>
   <form id="options-form" method="dialog">
     <label>Master volume <input name="volume" type="range" min="0" max="1" step="0.01"><span></span></label>
     <label>3D resolution <select name="resolution"><option value="auto">Auto (screen)</option><option value="480">480p (original)</option><option value="720">720p</option><option value="960">960p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="1920">1920p</option><option value="2160">2160p</option></select><span></span></label>
-    <label>Render scale <input name="renderScale" type="range" min="25" max="200" step="5"><output id="renderScale-value"></output></label>
+    <label>Render scale <input name="renderScale" type="range" min="0.25" max="5" step="0.25"><output id="renderScale-value"></output></label>
     <label>Edge smoothing <select name="msaa"><option value="0">Off</option><option value="2">2× MSAA</option><option value="4">4× MSAA</option><option value="8">8× MSAA</option></select><span></span></label>
     <p id="picture-info" class="small" role="status"></p>
     <label>Touch controls <select name="touch"><option value="auto">Auto</option><option value="on">Always on</option><option value="off">Off</option></select><span></span></label>

@@ -5,10 +5,15 @@
 ### Fixed
 
 - The language list: Deutsch and Polski stopped the game before its first frame, because the game has no `GER` or `POL` text. The page now offers English, Nederlands and Italiano, the disc launcher's three, plus Deutsch, Français, Español and Polski from the disc's text. Old `lang=GER` and `lang=POL` links still work (PD203).
+- A server that refuses a request (429, 503), a dropped connection or a download cut short no longer stops the game: it waits (the server's Retry-After, or a growing pause, up to two minutes), says so on the page and tries again (PD204).
+- Render scale now runs from 0.25× to 5× in 20 steps; a choice saved by 2.1.3 carries over. Auto at 1× uses the screen's full pixel density, on phones above 2× too (PD204).
+- A picture size or edge smoothing the graphics card cannot provide falls back to one it can, and the Options say so (PD204).
+- A tab opened before a website update and played after it loads the game module of its own build (PD204; tabs of 2.1.3 and earlier read the newest).
 
 ### Added
 
-- Functional parity testing of the recompiled game: `docs/functional-parity.md`, the headless cases in `tools/parity/` and `evidence/parity/results.csv`. 138 of 314 cases have run, and all of them pass. Earned campaign play and the browser cases are still untested.
+- F9 hides or shows the ⚙ Options button. Without a keyboard, Select + Start on a controller, or a three-finger tap, shows it again and opens the Options, which a controller can now operate (PD204).
+- Functional parity testing of the recompiled game: `docs/functional-parity.md`, the headless and browser cases in `tools/parity/` and `evidence/parity/results.csv`. Earned campaign play is still untested.
 
 ## 2.1.3 — 2026-12-14
 
