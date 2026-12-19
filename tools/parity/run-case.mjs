@@ -27,6 +27,7 @@ if (c.needs) {
   }
   for (const [k, v] of Object.entries(dep.result.saves || {})) saves[k] = new Uint8Array(Buffer.from(v, 'base64'));
 }
+for (const [k, v] of Object.entries(c.saves || {})) saves[k] = new Uint8Array(Buffer.from(v, 'base64'));   // a case's own saves (the earned routes)
 if (c.lane === 'browser') {
   const { runBrowserCase } = await import('./browser-cases.mjs');
   const r = await runBrowserCase(c);

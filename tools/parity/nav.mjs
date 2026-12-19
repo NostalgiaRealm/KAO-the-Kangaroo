@@ -1,4 +1,4 @@
-// Navigation grid for the route bot (tools/parity/bot.mjs): the level's walkable surfaces from its collision faces
+// Navigation grid for planned guides (tools/parity/navguide.mjs): the level's walkable surfaces from its collision faces
 // (the 1.x converter's scene JSON, public/assets/scenes/<scene>.json of the main checkout), as 2.5D cells of CELL units
 // with one or more floor heights each, linked by walks and jumps, and a distance field to the level's end zone.
 // Coordinates: the JSON keeps the converter's axes (z mirrored); the game's own are (x, y, -z) (0x56602c, measured).
@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { ROOT } from './driver.mjs';
 
 export const CELL = 32;
-const STEP = 36, JUMP_UP = 120, DROP = 700, JUMP_GAP = 6;   // units: a walk's step, a jump's rise, a fall, gap in cells
+const STEP = 36, JUMP_UP = 200, DROP = 700, JUMP_GAP = 7;   // a jump rises 157 (measured, level.01); a ledge grab (src/game/ledge.js) more
 
 export function sceneData(scene) {
   for (const dir of [process.env.KAO_ASSETS, join(ROOT, 'public', 'assets'), join(ROOT, '..', 'KAO the Kangaroo', 'public', 'assets')]) {
@@ -16,19 +16,30 @@ export function sceneData(scene) {
   throw new Error('no scene data for ' + scene + ' (set KAO_ASSETS to a public/assets folder of the 1.x converter)');
 }
 
-export function buildNav(scene, { endZones = null } = {}) {
+// penalties: [[x, y, z, r], ...] places to avoid: jumps from floors within r cost far more
+export function buildNav(scene, { endZones = null, penalties = [] } = {}) {
   const d = sceneData(scene);
   const cells = new Map();   // key "i,j" -> [{ y, bad }]
   const key = (i, j) => i + ',' + j;
-  const add = (x, y, z, bad) => {
+  const add = (x, y, z, bad, mv) => {
     const i = Math.floor(x / CELL), j = Math.floor(z / CELL), k = key(i, j);
     let l = cells.get(k); if (!l) cells.set(k, l = []);
     const e = l.find((v) => Math.abs(v.y - y) < 24);
-    if (e) { if (y > e.y) e.y = y; e.bad = e.bad || bad; } else l.push({ y, bad });
+    if (e) { if (y > e.y) e.y = y; e.bad = e.bad || bad; e.mv = e.mv || mv; } else l.push({ y, bad, mv });
+  };
+  // moving objects (T8LM KEYS, docs/asset-formats.md): local vertices placed at each translation key of their first
+  // track (60-byte keys: frame, then x, y, z in the game's axes); the bot times its way onto them
+  const keyPlaces = (name) => {
+    const mo = (d.motionObjects || []).find((m) => m.name === name); const gr = mo && mo.tracks[0] && mo.tracks[0].groups[0];
+    if (!gr) return [[0, 0, 0]];
+    const b = Buffer.from(gr.data, 'hex'), out = [];
+    for (let k = 0; k < gr.count; k++) { const o = k * gr.stride; out.push([b.readFloatLE(o + 4), b.readFloatLE(o + 8), b.readFloatLE(o + 12)]); }
+    return out;
   };
   for (const c of d.collisions) {
-    if (c.kind !== 'static') continue;
-    const P = c.positions, bad = c.damage > 0;
+    const places = c.kind === 'static' ? [null] : keyPlaces(c.name);
+    for (const place of places) {
+    const P = place ? c.positions.map((v, k) => (k % 3 === 2 ? -v : v) + place[k % 3]).map((v, k) => (k % 3 === 2 ? -v : v)) : c.positions, bad = c.damage > 0;
     for (let t = 0; t < c.indices.length / 3; t++) {
       const pl = c.planes[t]; if (!pl || pl[1] < 0.55) continue;
       const v = [0, 1, 2].map((k) => { const n = c.indices[t * 3 + k] * 3; return [P[n], P[n + 1], -P[n + 2]]; });
@@ -37,13 +48,20 @@ export function buildNav(scene, { endZones = null } = {}) {
       const n = Math.max(1, Math.ceil(len / (CELL / 2)));
       for (let a = 0; a <= n; a++) for (let b = 0; b <= n - a; b++) {
         const u = a / n, w = b / n;
-        add(v[0][0] + e1[0] * u + e2[0] * w, v[0][1] + e1[1] * u + e2[1] * w, v[0][2] + e1[2] * u + e2[2] * w, bad);
+        add(v[0][0] + e1[0] * u + e2[0] * w, v[0][1] + e1[1] * u + e2[1] * w, v[0][2] + e1[2] * u + e2[2] * w, bad, !!place);
       }
     }
+    }
+  }
+  // zones that kill or hurt (by name: lava, a hole, water to drown in) make their floors off limits
+  const deadly = (d.zones || []).filter((z) => /hole|smierc|death|kill|dziura|przepasc/i.test(z.name));
+  for (const [k, l] of cells) {
+    const [i, j] = k.split(',').map(Number), x = (i + 0.5) * CELL, z = -(j + 0.5) * CELL;
+    for (const v of l) if (deadly.some((q) => x >= q.min[0] && x <= q.max[0] && z >= q.min[2] && z <= q.max[2] && v.y >= q.min[1] - 20 && v.y <= q.max[1])) v.bad = true;
   }
   // nodes
   const nodes = [];
-  for (const [k, l] of cells) { const [i, j] = k.split(',').map(Number); for (const v of l) { v.id = nodes.length; nodes.push({ id: v.id, i, j, y: v.y, bad: v.bad, x: (i + 0.5) * CELL, z: (j + 0.5) * CELL }); } }
+  for (const [k, l] of cells) { const [i, j] = k.split(',').map(Number); for (const v of l) { v.id = nodes.length; nodes.push({ id: v.id, i, j, y: v.y, bad: v.bad, mv: !!v.mv, x: (i + 0.5) * CELL, z: (j + 0.5) * CELL }); } }
   const at = (i, j) => cells.get(key(i, j)) || [];
   // links: walks to the 8 neighbours within a step, falls, and straight jumps over gaps up to JUMP_GAP cells
   const links = nodes.map(() => []);
@@ -70,6 +88,10 @@ export function buildNav(scene, { endZones = null } = {}) {
         break;
       }
     }
+  }
+  for (const [px, py, pz, pr] of penalties) for (const n of nodes) {
+    if (Math.hypot(n.x - px, n.z - pz) > pr || Math.abs(n.y - py) > 250) continue;
+    for (const l of links[n.id]) if (l[2] || nodes[l[0]].y - n.y > STEP) l[1] += 6000;
   }
   // the end: cells inside the end zones (game axes)
   const zones = (d.zones || []).filter((z) => endZones ? endZones.includes(z.name) : /^zone_(the_)?end/.test(z.name));

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { ROOT } from './driver.mjs';
 import { parseNativeSave } from '../../src/game/native-save.js';
 
-const PROG = JSON.parse(readFileSync(join(ROOT, 'tools', 'parity', 'progression.json'), 'utf8')).levels;
+export const PROG = JSON.parse(readFileSync(join(ROOT, 'tools', 'parity', 'progression.json'), 'utf8')).levels;
 export const DIFF = { E: { row: 0, code: 1, name: 'Easy' }, N: { row: 1, code: 2, name: 'Normal' }, H: { row: 2, code: 4, name: 'Hard' } };
 // text/cheatspc.def (KeyCheatStart = JUMP, held on the world map)
 export const CHEATS = {
@@ -19,24 +19,24 @@ export const CHEATS = {
 };
 
 // --- steps shared by the cases -------------------------------------------------------------------------------
-const rows = (g) => { const t = g.u32(0x55ac40), out = []; for (let i = 0; i < 24; i++) { const r = t + i * 0x34; if (g.u32(r + 0xc) === 10) break; out.push(g.str(g.u32(r), 24)); } return out; };
-const selected = (g) => rows(g)[g.u32(0x55ac3c)];
+export const rows = (g) => { const t = g.u32(0x55ac40), out = []; for (let i = 0; i < 24; i++) { const r = t + i * 0x34; if (g.u32(r + 0xc) === 10) break; out.push(g.str(g.u32(r), 24)); } return out; };
+export const selected = (g) => rows(g)[g.u32(0x55ac3c)];
 // +0x24: a pointer to a value that greys the row out when non-zero (recomp/host/menu-pointer.js)
-const greyed = (g, label) => { const i = rows(g).indexOf(label), p = g.u32(g.u32(0x55ac40) + i * 0x34 + 0x24); return i >= 0 && p !== 0 && g.u32(p) !== 0; };
-function* choose(g, label) {
+export const greyed = (g, label) => { const i = rows(g).indexOf(label), p = g.u32(g.u32(0x55ac40) + i * 0x34 + 0x24); return i >= 0 && p !== 0 && g.u32(p) !== 0; };
+export function* choose(g, label) {
   const want = rows(g).indexOf(label);
   if (want < 0) g.fail('menu has no row ' + label + ': ' + rows(g).join(','));
   for (let n = 0; selected(g) !== label; n++) { if (n > 30) g.fail('cannot select ' + label); yield* g.press(want > g.u32(0x55ac3c) ? 'ArrowDown' : 'ArrowUp', 4, 12); }
   yield* g.press('Enter', 4, 30);
 }
-function* toMenu(g) { yield* g.waitFor(() => g.menu && rows(g).includes('#StartGame#'), 60 * 150, 'main menu'); yield* g.wait(30); }
-function* newGame(g, d) {
+export function* toMenu(g) { yield* g.waitFor(() => g.menu && rows(g).includes('#StartGame#'), 60 * 150, 'main menu'); yield* g.wait(30); }
+export function* newGame(g, d) {
   yield* toMenu(g); yield* choose(g, '#StartGame#');
   if (!rows(g).includes('#NormalSkill#')) g.fail('no difficulty page: ' + rows(g).join(','));
   yield* choose(g, ['#EasySkill#', '#NormalSkill#', '#HardSkill#'][DIFF[d].row]);
   yield* g.waitFor(() => g.play && !g.menu && g.scene === 'level.01', 60 * 120, 'level.01 after New game');
 }
-function* backToMap(g) {
+export function* backToMap(g) {
   // Escape during a death, a respawn or a film opens no pause menu: try again. Losing the last life (0x56600c) ends in the
   // main menu (game over); Continue then has to open the map of current.sav.
   for (let n = 0; ; n++) {
@@ -60,12 +60,12 @@ function* backToMap(g) {
     yield* g.wait(60);
   }
 }
-function* cheat(g, name) {
+export function* cheat(g, name) {
   g.down('JUMP'); yield* g.wait(10);
   for (const k of CHEATS[name]) yield* g.press(k, 4, 10);
   g.up('JUMP'); yield* g.wait(60);
 }
-function* mapGo(g, target) {
+export function* mapGo(g, target) {
   // breadth-first over the original neighbour table (0x4dfe44), checking each step against 0x6473c4
   const keyOf = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown' };
   for (let guard = 0; g.mapSel !== target; guard++) {
@@ -78,8 +78,8 @@ function* mapGo(g, target) {
     if (g.mapSel === before) g.fail('map: ' + prev.get(step)[1] + ' from ' + before + ' did not move (locked?)');
   }
 }
-const save = (g, name) => { const f = g.vfs.stat(name); return f && f.data && f.data.length ? parseNativeSave(f.data) : null; };
-const brief = (s) => s && { difficulty: s.difficulty, cheated: s.cheated, currentLevel: s.currentLevel, coins: s.coins, gloves: s.gloves, lives: s.lives, unlocked: s.levels.filter((l) => l.unlocked).length };
+export const save = (g, name) => { const f = g.vfs.stat(name); return f && f.data && f.data.length ? parseNativeSave(f.data) : null; };
+export const brief = (s) => s && { difficulty: s.difficulty, cheated: s.cheated, currentLevel: s.currentLevel, coins: s.coins, gloves: s.gloves, lives: s.lives, unlocked: s.levels.filter((l) => l.unlocked).length };
 // a minute of ordinary play: run, turn, jump, punch, tail, strafe, glove
 function* play(g, frames) {
   const pattern = [['FORW', 90], ['JUMP', 25], ['FORW', 60], ['FIRE1', 8], ['TRNL', 30], ['FORW', 60], ['FIRE2', 8], ['TRNR', 50], ['STRL', 30], ['JUMP', 40], ['FIRE3', 8], ['BACK', 30], ['TRNH', 6], ['FORW', 45]];
@@ -218,6 +218,58 @@ for (const lang of ['ENG', 'NEE', 'ITA', 'DE', 'FR', 'ES', 'PL', 'CZ']) add(`H-L
   yield* backToMap(g);
   return { pause, menuFrame: g.frame, save: brief(save(g, 'current.sav')) };
 }, { ini: { language: lang } });
+
+// --- the earned campaign: routes of tools/parity/chain.mjs (evidence/parity/routes/<D>-<scene>.json) ---------------
+// A case exists once its route does; until then the case of the same id in manual-cases.json stays untested.
+// Entry: Continue on the current.sav the route of the level before left (level.01: a new game), so the case also boots
+// that save as a relaunch would. Completion: the route's keys from the level's first frame, the world map shown, the
+// next entry unlocked in current.sav and current.sav byte-equal to the one the route left when it was found.
+// Checkpoint, death and retry (tools/parity/deathprobe.mjs, `death` in the route file): from the level's first frame
+// again (a save state of the driver), the route to a point, DROP (one checkpoint item fewer), keys that lose a life,
+// back in play near the dropped checkpoint with a life fewer, and moving with FORW.
+import { readdirSync } from 'node:fs';
+import { reach, unrle, KEYS } from './bot.mjs';
+const ROUTES = join(ROOT, 'evidence', 'parity', 'routes');
+function* keys(g, masks, prev = 0) {
+  for (const m of masks) { for (let i = 0; i < KEYS.length; i++) { const b = 1 << i; if ((m & b) && !(prev & b)) g.down(KEYS[i]); else if (!(m & b) && (prev & b)) g.up(KEYS[i]); } prev = m; yield; }
+  for (let i = 0; i < KEYS.length; i++) if (prev & (1 << i)) g.up(KEYS[i]);
+}
+for (const d of Object.keys(DIFF)) for (const lv of PROG.filter((l) => l.scene !== 'extra')) {
+  const f = join(ROUTES, `${d}-${lv.scene}.json`);
+  let rt; try { rt = JSON.parse(readFileSync(f, 'utf8')); } catch { continue; }
+  if (rt.outcome !== 'done') continue;
+  add(`M-EARN-${d}-${lv.scene.toUpperCase()}`, 'earned campaign', `${lv.scene} on ${DIFF[d].name}: earned completion from the previous level's save, checkpoints, death and retry, unlock of the next entry, save and relaunch`, function* (g) {
+    yield* reach(g, rt.setup);
+    const before = brief(save(g, 'current.sav')), lives0 = g.lives, start = g.snap();
+    const masks = unrle(rt.masks);
+    yield* keys(g, masks);
+    yield* g.waitFor(() => g.map && !g.menu, 60 * 30, 'world map after the route');
+    yield* g.wait(120);
+    const cur = g.vfs.stat('current.sav'), sv = save(g, 'current.sav'), after = brief(sv);
+    if (!sv) g.fail('no current.sav after the level');
+    const same = Buffer.from(cur.data).toString('base64') === rt.endSave;
+    if (!same) g.fail('current.sav differs from the one the route left');
+    const next = PROG[lv.index + 1], nextUnlocked = next && next.scene !== 'extra' ? !!(sv.levels[lv.index + 1] && sv.levels[lv.index + 1].unlocked) : null;
+    if (nextUnlocked === false) g.fail('next entry ' + next.scene + ' not unlocked');
+    let death = null;
+    if (rt.death) {
+      g.restore(start);
+      yield* keys(g, masks.slice(0, rt.death.at)); yield* g.wait(20);
+      const items = g.u32(0x566b74); yield* g.press('DROP', 4, 60);
+      const dropped = g.u32(0x566b74) === items - 1, dropPos = [g.x, g.y, g.z];
+      yield* keys(g, unrle(rt.death.masks));
+      const lost = g.lives === lives0 - 1;
+      yield* g.waitFor(() => g.play && !g.menu && g.health > 0, 60 * 20, 'back in play after the death');
+      yield* g.wait(90);
+      const respawn = [g.x, g.y, g.z]; g.down('FORW'); yield* g.wait(60); g.up('FORW');
+      death = { dropped, lost, livesAfter: g.lives, respawnFromDrop: Math.round(Math.hypot(respawn[0] - dropPos[0], respawn[2] - dropPos[2])), moved: Math.round(Math.hypot(g.x - respawn[0], g.z - respawn[2])) };
+      if (!dropped || !lost || death.moved < 20) g.fail('checkpoint/death/retry: ' + JSON.stringify(death));
+    }
+    const res = { entry: rt.setup.saves ? 'Continue on the previous level\'s current.sav' : 'new game', routeFrames: masks.length, before, after, sameSave: same, nextUnlocked, death };
+    if (!death) g.block('completion, unlock and save passed, checkpoint/death/retry not run (no death keys: tools/parity/deathprobe.mjs): ' + JSON.stringify(res));
+    return res;
+  }, { saves: rt.setup.saves || null, frameLimit: 60 * 60 * 60 });
+}
 
 // the browser lane (tools/parity/browser-cases.mjs): one at a time, run by worker 0 of ./parity-job
 import { BCASES } from './browser-cases.mjs';
