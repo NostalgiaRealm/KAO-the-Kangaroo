@@ -234,6 +234,7 @@ async function play(language) {
       case 'save': store.put(d.path, d.data).catch((e) => console.warn('save', d.path, e)); break;
       case 'delete': store.remove(d.path).catch(() => {}); break;
       case 'log': console.log('[kao]', d.s); break;
+      case 'route': recorder.got(d.route, d.asked); break;
       // PD204: the server refused or a request failed; the game waits and tries again
       case 'net': if (d.waiting) say(`Waiting for the server (${d.status || 'no connection'}), trying again in ${Math.round(d.ms / 1000)} s…`); else if (/^Waiting for the server/.test(status.textContent)) say(''); window.__kao.net = (window.__kao.net || 0) + (d.waiting ? 1 : 0); break;
       case 'messagebox': console.warn('MessageBox', d.caption, d.text); say(`${d.caption}: ${d.text}`); break;
@@ -243,11 +244,31 @@ async function play(language) {
       default: break;
     }
   };
-  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves,
+  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, input: input.buffer, base: site, game: build.game || 'game/', language, files, saves, record: !!recorder,
     // ?hudshape=0: the game's 2D as the original draws it in a wide mode (PD188), for comparison
     options: { controls: settings.controls, hudShape: params.get('hudshape') !== '0', responsive,
       wide: params.get('mode') ? params.get('mode').split('x').map(Number) : wideMode(settings, canvas.clientWidth - touchBars(), canvas.clientHeight) } });
 }
+// ?record: an input route for the parity job (record.js, docs/functional-parity.md "Routes"). The button saves the
+// route as a file; the worker sends one every 30 s too, so a closed tab loses at most that much.
+const recorder = params.has('record') ? (() => {
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:20;font:13px system-ui;color:#fff;background:#a00c;padding:4px 8px;border-radius:6px;display:flex;gap:8px;align-items:center';
+  const text = document.createElement('span'), button = document.createElement('button');
+  button.type = 'button'; button.textContent = 'Save route'; text.textContent = '● REC';
+  bar.append(text, button); document.body.append(bar);
+  let latest = null;
+  const download = (route) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(route)], { type: 'application/json' }));
+    a.download = `kao-route-${route.created.replace(/[:.]/g, '-')}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+  button.addEventListener('click', () => { Atomics.store(ctrl, CTRL.REC, 1); });
+  setInterval(() => { text.textContent = `● REC frame ${Atomics.load(ctrl, CTRL.RECFRAME)}`; }, 500);
+  window.__kaoRoute = () => latest;
+  return { got(route, asked) { latest = route; if (asked) download(route); } };
+})() : null;
 document.getElementById('again').addEventListener('click', () => location.reload());
 const lang = document.getElementById('language');
 document.getElementById('play').addEventListener('click', () => {

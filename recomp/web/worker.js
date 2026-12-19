@@ -17,6 +17,7 @@ import { defaultIni } from '../host/config.js';
 import { CTRL, IN } from './shared.js';
 import { pakReader } from './pak.js';
 import { fetchRetry } from './net.js';
+import { startRecording } from './record.js';
 import pakScenes from './pak-scenes.json';
 
 const post = (msg, transfer) => self.postMessage(msg, transfer || []);
@@ -112,12 +113,14 @@ async function start(d) {
   for (const [name, size] of Object.entries(d.files.disc)) vfs.addLazy('D:\\DATA\\' + name, size, () => syncGet(base + 'kao-data/disc/' + encodeURIComponent(name)));
   // the page's choices (recomp/web/settings.js): 32 bits (PD169) and the camera-relative mode unless tank controls (PD168)
   const o = d.options || {};
-  vfs.add('kao.ini', new TextEncoder().encode(defaultIni({
+  // a recording (record.js) plays in 640x480: the wide modes change the projection, so what the game computes
+  const ini = defaultIni({
     language: d.language || 'ENG',
     bpp: o.fullColour === false ? 16 : 32,
     extra: o.controls === 'tank' ? [] : [' CameraRelativeControll = 1', ''],
-    ...(o.wide ? { width: o.wide[0], height: o.wide[1] } : {}),
-  })));
+    ...(o.wide && !d.record ? { width: o.wide[0], height: o.wide[1] } : {}),
+  });
+  vfs.add('kao.ini', new TextEncoder().encode(ini));
   // the saves the page kept (current.sav, kao1..9.sav, kao.set: the game folder's files the game writes), and what the
   // game writes or deletes of them goes back to the page
   const SAVED = /^(current|kao[1-9])\.sav$|^kao\.set$/;
@@ -257,29 +260,32 @@ async function start(d) {
       // cut to 80 ms (measured; the routine that compares them is not established). Kept, a stall runs its ticks at
       // once, as a slow disk did on Windows.
       const t = performance.now() - t0 - held, ran = t - lastPresent - (ioMs - ioAtPresent);
-      if (lastPresent && !fast && ran > CATCH_UP_MS) clock.offsetUs += Math.round((ran - CATCH_UP_MS) * 1000);
+      if (lastPresent && !fast && !rec && ran > CATCH_UP_MS) clock.offsetUs += Math.round((ran - CATCH_UP_MS) * 1000);
       lastPresent = t; ioAtPresent = ioMs;
       if (host.menuPointerFrame) host.menuPointerFrame();
-      if (host.runThreads) host.runThreads();
+      if (rec) rec.frame(game);
+      else if (host.runThreads) host.runThreads();
       flushAudio();
     },
   };
+  // ?record (record.js): the driver's fixed clock and latched input, every input change kept for a replay
+  const rec = d.record ? startRecording(host, { ctrl, input, ini, saves: d.saves, module: d.game || 'game/', language: d.language || 'ENG', post }) : null;
   const game = new Game(meta, host);
   // the game's clock is real time since the start (milliseconds and the counters read it)
   const clock = game.clock;
   // While the logos are skipped (recomp/host/skip.js) the clock runs FAST times faster; it never goes back.
   const FAST = 100;
   let ahead = 0, lastReal = 0;
-  clock.query = function query() {
+  if (!rec) clock.query = function query() {
     const real = performance.now() - t0 - held;
     if (host.skip && host.skip.fast()) ahead += (real - lastReal) * (FAST - 1);
     lastReal = real;
     this.us = Math.max(this.us, Math.round((real + ahead) * 1000));
     return this.us;
   };
-  clock.realNow = () => performance.now();
+  if (!rec) clock.realNow = () => performance.now();
   await game.instantiate(wasm, codeMap);
-  host.skip.requested = () => Atomics.load(ctrl, CTRL.SKIP) !== 0;
+  if (!rec) host.skip.requested = () => Atomics.load(ctrl, CTRL.SKIP) !== 0;
   if (game.unbound.length) post({ t: 'log', s: 'unbound imports: ' + game.unbound.join(' ') });
   game.m.onUnimplemented = (name) => { throw new Error('Host function not implemented: ' + name); };
   const code = game.run();

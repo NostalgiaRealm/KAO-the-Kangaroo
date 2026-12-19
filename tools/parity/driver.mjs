@@ -10,6 +10,8 @@ import { Vfs } from '../../recomp/host/vfs.js';
 import { Game } from '../../recomp/host/kao.js';
 import { defaultIni } from '../../recomp/host/config.js';
 import { KEYS } from '../../recomp/web/keys.js';
+import { IN } from '../../recomp/web/shared.js';
+import { routeCheck, DEADZONE_INDEX, ROUTE_FORMAT } from '../../recomp/web/record.js';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // default original bindings (kao.set, read_me_eng.rtf)
@@ -20,7 +22,11 @@ class Stop extends Error {}
 export class CaseFail extends Error {}
 
 export async function runCase({ script, frameLimit = 60 * 60 * 20, ini = {}, wide = null, saves = {}, gameDir = join(ROOT, 'public', 'game'),
-  dataDir = join(ROOT, 'original-game', 'installed'), pakRead = null }) {
+  dataDir = join(ROOT, 'original-game', 'installed'), pakRead = null, route = null }) {
+  // route (recomp/web/record.js): a game recorded in the browser, replayed frame for frame; its kao.ini, host options and
+  // starting saves replace the defaults, and its checks every 60 frames must match
+  if (route && route.format !== ROUTE_FORMAT) throw new Error('not a ' + ROUTE_FORMAT + ' route');
+  if (route) saves = { ...Object.fromEntries(Object.entries(route.saves || {}).map(([n, b]) => [n, new Uint8Array(Buffer.from(b, 'base64'))])), ...saves };
   const meta = JSON.parse(readFileSync(join(gameDir, 'kao.meta.json'), 'utf8'));
   const codeMap = new Uint8Array(readFileSync(join(gameDir, 'kao.codemap.bin')));
   const vfs = new Vfs();
@@ -37,7 +43,7 @@ export async function runCase({ script, frameLimit = 60 * 60 * 20, ini = {}, wid
       });
     } else vfs.addLazy(name, statSync(p).size, () => new Uint8Array(readFileSync(p)));
   }
-  vfs.add('kao.ini', new TextEncoder().encode(defaultIni({ bpp: 32, ...ini })));
+  vfs.add('kao.ini', new TextEncoder().encode(route ? route.ini : defaultIni({ bpp: 32, ...ini })));
   for (const [name, bytes] of Object.entries(saves)) vfs.add(name, bytes);
   const discData = join(ROOT, 'original-game', 'disc', 'data');
   for (const name of readdirSync(discData)) vfs.addLazy('D:\\DATA\\' + name, statSync(join(discData, name)).size, () => new Uint8Array(readFileSync(join(discData, name))));
@@ -45,6 +51,8 @@ export async function runCase({ script, frameLimit = 60 * 60 * 20, ini = {}, wid
   const vk = new Set(), dik = new Set();
   const log = [], errors = [];
   let frame = 0, it = null, game = null, result = null;
+  const latch = new Int32Array(IN.SIZE + 1);
+  let ev = 0, ck = 0;
   const g = {
     get frame() { return frame; },
     get m() { return game.m; },
@@ -59,6 +67,8 @@ export async function runCase({ script, frameLimit = 60 * 60 * 20, ini = {}, wid
     get health() { return g.u32(0x55a8fc); },
     get lives() { return g.u32(0x56600c); },        // 3>2>1>0 then game over (found 2026-12-19, H-ENTRY-N-LEVEL.04)
     get heap() { return host.heap.stats(); },
+    get x() { return g.f32(0x56602c); }, get y() { return g.f32(0x566030); }, get z() { return g.f32(0x566034); },
+    route: route && { frames: route.frames, get done() { return frame >= route.frames; } },
     io, vfs, log, errors,
     note(k, v) { log.push([frame, k, v]); },
     down(code) { const [v, d] = KEYS[ACTION[code] || code]; vk.add(v); dik.add(d); },
@@ -81,15 +91,28 @@ export async function runCase({ script, frameLimit = 60 * 60 * 20, ini = {}, wid
     onMessageBox: (c, t) => errors.push(['messagebox', frame, c + ' | ' + t]),
     onStdout: () => {}, log: (s) => log.push([frame, 'host', s]),
     onFrame() {},
+    ...(route ? { textures32: !!route.host.textures32, hudShape: !!route.host.hudShape, fullRateEffects: !!route.host.fullRateEffects } : {}),
     present() { host.waitFrame(); },
     waitFrame() {
       frame++;
       host.clock.advance(1 / 60);
       if (host.runThreads) host.runThreads();
+      if (route) {
+        while (ev < route.events.length && route.events[ev][0] === frame) { const [, i, v] = route.events[ev++]; latch[i] = v; }
+        if (ck < route.checks.length && route.checks[ck][0] === frame) {
+          const want = route.checks[ck++], got = routeCheck(game.m, frame);
+          if (want.join() !== got.join()) throw new CaseFail('route desync at frame ' + frame + ': recorded ' + want.join(' ') + ', replayed ' + got.join(' '));
+        }
+      }
       if (frame >= frameLimit) throw new CaseFail('frame limit ' + frameLimit + ' reached');
       const r = it.next();
       if (r.done) { result = r.value ?? true; throw new Stop(); }
     },
+  };
+  if (route) host.input = {
+    keyDown: (k) => latch[IN.VK + (k & 0xFF)] !== 0, dikDown: (k) => latch[IN.DIK + (k & 0xFF)] !== 0,
+    joyAxis: (k) => latch[k ? IN.JOY_Y : IN.JOY_X], joyButton: (k) => latch[IN.JOY_BUTTONS + k] !== 0, deadzone: () => latch[DEADZONE_INDEX],
+    mouseX: 320, mouseY: 240, mouseButtons: 0, takeMouseDelta: () => null, setMouse() {},
   };
   game = new Game(meta, host);
   host.game = game;

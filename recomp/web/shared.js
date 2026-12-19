@@ -6,7 +6,8 @@
 // SKIP: the page asks for the startup logos to be skipped; PHASE: what runs (recomp/host/skip.js PHASE), from the worker;
 // MENU: the game's menu flag 0x557d40, from the worker; DEADZONE: the stick's dead zone from Options, 1/10000 (0: the game's).
 // PLAY: a level's hero is loaded (0x55b07c), from the worker.
-export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SKIP: 4, PHASE: 5, MENU: 6, DEADZONE: 7, PLAY: 8, PX: 9, PY: 10, MOVES: 11, CLICKS: 12, MAP: 13, HUDTOP: 14, HUDBOTTOM: 15, MODE: 16, MAPSEL: 17, ROW: 18, SCENE: 19, SIZE: 21 };
+export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SKIP: 4, PHASE: 5, MENU: 6, DEADZONE: 7, PLAY: 8, PX: 9, PY: 10, MOVES: 11, CLICKS: 12, MAP: 13, HUDTOP: 14, HUDBOTTOM: 15, MODE: 16, MAPSEL: 17, ROW: 18, SCENE: 19, REC: 21, RECFRAME: 22, SIZE: 23 };
+// REC: the page asks a recording worker for its route (record.js); RECFRAME: the frames it has recorded
 // PX, PY: the pointer on the game's 640x480 layout, times 16; MOVES, CLICKS: counts (recomp/host/menu-pointer.js)
 // HUDTOP, HUDBOTTOM: in a tall picture the lines the HUD's top row and bottom group keep to, in 1/10000 of the
 // picture's height (0: unset; recomp/host/hud-shape.js, PD200)
