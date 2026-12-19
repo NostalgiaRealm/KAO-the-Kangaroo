@@ -5425,3 +5425,31 @@ Checks:
 
 Not checked: a real phone; a change during a boss level, a film or the credits; the screenshot key after a change.
 
+
+## PD203 — the page's language list names files the game cannot open (port defect, found 2026-12-19)
+
+Found by the functional parity job (`H-LANG-GER`, docs/functional-parity.md). kao.exe reads
+`text/localize.win/denis.<Language>` from kao.pak, with `Language` from kao.ini as the extension. kao.pak holds
+`denis.eng`, `denis.nee`, `denis.ita`, `denis.de`, `denis.fr`, `denis.es`, `denis.pl` and `denis.cz`, each with the same 74 keys. The disc launcher
+`autorun.exe` lists ENG, ITA and NEE.
+
+Since ff4bc75b (2026-12-09) the page has offered English, Deutsch (`GER`) and Polski (`POL`). With GER or POL the game stops before
+its first frame: message box `TextFileReader.cpp(10): Cannot open file "text/localize.win/denis.GER"`, exit 1.
+Reproduction: `node tools/recomp/run-headless.mjs --ini '{"language":"GER"}'`, or Deutsch and Play on the page.
+
+Correction: the list offers seven of the disc's languages under the extensions the game reads: ENG, NEE, ITA, DE, FR,
+ES and PL. English, Dutch and Italian are the launcher's choices. German, French, Spanish and Polish are text the disc
+carries but its launcher does not offer, an intentional addition. Czech (CZ) is left out: its menu draws without Č, Ž,
+Ě, Ř and Š ("POKRAOVANI" for "Pokračování", "MONOSTI" for "Možnosti"). `misc/fontstga/char_mappings.def` maps these
+letters to glyphs that exist (`cz_cptak` and others). Whether the original under Windows draws them is not established:
+open. `?autostart&lang=GER` and `POL` (old links)
+are read as DE and PL. The game module is unchanged.
+
+Files: `recomp.html`, `recomp/web/main.js`.
+
+### PD203 outcome
+
+Headless, before the change: ENG, ITA, NEE, DE, PL, FR, ES and CZ all reach the main menu (4,500 frames). GER and POL
+exit at once. Regression cases `H-LANG-*` (logos, menu, New game, pause menu, Back to Map, save) pass for all eight in
+the parity job (2026-12-19). Chromium on the packaged site (`?autostart&lang=PL`, frame read from the renderer): the
+Polish main menu draws Ł and Ś correctly. `lang=CZ`: the letters above are missing, so CZ is not offered.

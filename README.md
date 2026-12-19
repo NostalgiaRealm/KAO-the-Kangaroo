@@ -1,6 +1,6 @@
 # KAO the Kangaroo in the browser
 
-**Full functional parity testing against the original has not been run.** This port is not 100% checked. Earlier checks covered parts of the game only. The complete campaign has not been compared with the original. See [what was checked](docs/validation.md) and [the feature status](docs/feature-parity.md).
+**Full functional parity testing is incomplete: 138 of 314 cases tested on the recompiled game (recomp branch after 2.1.3, 2026-12-19): 138 passed, 0 failed, 0 blocked, 176 untested.** This port is not 100% checked. Found: the page's German and Polish choices could not start the game (fixed on the recomp branch, PD203, not yet released), and Czech text misses letters (open, not offered). Untested: earned play through the campaign, the bonus maps, the finale and EXTRA (no recorded routes yet), and the browser, Android and website cases. Details: [docs/functional-parity.md](docs/functional-parity.md). The Classic 1.x engine has its own partial checks: [validation](docs/validation.md), [feature status](docs/feature-parity.md).
 
 **Play it: <https://games.nostalgiarealm.com/kao/>**
 

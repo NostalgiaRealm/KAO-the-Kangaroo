@@ -30,6 +30,10 @@ In staging, change validators on byte-identical media. Record `Range`, `If-Range
 
 Use versioned URLs or equivalent and retain assets needed by old tabs. Preserve validators only for verified byte-identical media on independent staging copies when needed. Never reuse validators for changed bytes. Record reproducible per-version evidence, gaps, fixes and retests in `docs/functional-parity.md`. Distinguish staged results from live verification.
 
+### Functional parity testing
+
+Full functional parity testing is optional and runs only when Rick asks for it. Its report is [docs/functional-parity.md](docs/functional-parity.md): every case with a stable ID, the original reference, edition, build, platform, input, expected and actual result, evidence, status, fix and retest. Results are in [evidence/parity/results.csv](evidence/parity/results.csv). Long runs go through `./parity-job` (status, pause/stop, resume/start, check, retest) in the checkout root. That script and its state in `.local/parity/` stay out of commits. Never mark the port as fully tested unless every required case has passed. Keep the README status current, and say which results a later change makes stale. Before starting heavy runs, coordinate CPU use with the other game chats on this host. The cases are in `tools/parity/cases.mjs` (automated, headless) and `tools/parity/manual-cases.json` (not yet automated). Regenerate the counts with `node tools/parity/report.mjs`.
+
 ## Where a change belongs
 
 | Work | Entry points and data flow |

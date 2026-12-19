@@ -247,7 +247,10 @@ document.getElementById('play').addEventListener('click', () => {
   document.documentElement.requestFullscreen?.().catch(() => {});
   play(lang.value).catch((e) => say(String(e)));
 });
-if (params.has('autostart')) play(params.get('lang') || 'ENG').catch((e) => say(String(e)));
+// PD203: kao.ini Language is the extension of text/localize.win/denis.<lang> in kao.pak (eng, nee, ita, de, fr, es, pl, cz).
+// 2.1.3 and earlier offered GER and POL, which the game cannot open; old links keep working.
+const LANG = { GER: 'DE', POL: 'PL' };
+if (params.has('autostart')) { const l = (params.get('lang') || 'ENG').toUpperCase(); play(LANG[l] || l).catch((e) => say(String(e))); }
 
 // PD186: a browser lets sound start only from a click, tap or key press. A context made without one (?autostart, or a
 // start the browser did not count) stays suspended and the game is silent: the next such input turns the sound on,

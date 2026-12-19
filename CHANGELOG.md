@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The language list: Deutsch and Polski stopped the game before its first frame, because the game has no `GER` or `POL` text. The page now offers English, Nederlands and Italiano, the disc launcher's three, plus Deutsch, Français, Español and Polski from the disc's text. Old `lang=GER` and `lang=POL` links still work (PD203).
+
+### Added
+
+- Functional parity testing of the recompiled game: `docs/functional-parity.md`, the headless cases in `tools/parity/` and `evidence/parity/results.csv`. 138 of 314 cases have run, and all of them pass. Earned campaign play and the browser cases are still untested.
+
 ## 2.1.3 — 2026-12-14
 
 Faster loading on phones and slow connections, and a picture that fills every screen shape and follows the window after 2.1.2. [Release notes](docs/releases/2.1.3.md).
