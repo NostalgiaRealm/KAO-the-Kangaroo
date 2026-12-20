@@ -420,3 +420,20 @@ Release assets: GitHub release v2.1.3 (latest, 8 assets) and GitLab release v2.1
 file downloaded without signing in from each host matched `SHA256SUMS.txt` (the same file on both); a fresh clone at
 `v2.1.3` from each host is commit cea24b06, version 2.1.3.
 
+
+### Upload of 2026-12-20 (release 2.2.0)
+
+Build `2895c366e06a` (`build.json` version 2.2.0, clean tree; the tag `v2.2.0`), game module `game/cb8949b2e6f0/`
+(the same bytes as 2.1.3's; only the page and its worker scripts changed). Checked on the live address: `build.json`
+names that version and commit; an `rsync -n` against the server lists no difference; isolation headers on `/kao/`;
+`kao.wasm` 200 `application/wasm`; a `kao.pak` range 206; `kao.exe` 404; `/kao/classic/` 200.
+Across the switch (`tools/parity/live-switch.mjs`, Chromium, disposable profiles): an open 2.1.3 tab on the world map
+went on without a reload into the unvisited level 3 (34 archive reads, 206 and 200, none failed) and saved in slot 2;
+a returning player who had saved in slot 1 on 2.1.3 with the browser closed reopened the same profile on 2.2.0: the
+2.1.3 save kept, Continue to the map, the unvisited level 4, a save in slot 3, both saves after a relaunch. The
+returning player's settings were not carried in this live run (the script set them with a `change` event the 2.1.3
+page does not listen to); the same 2.1.3 files on local HTTPS staging carry 150 % render scale and 4× MSAA over
+(`B-UPGRADE-2.1.3-RETURN`).
+Release assets: GitHub release v2.2.0 (latest, 5 assets) and GitLab release v2.2.0 (commit 2895c366, 5 links); every
+file downloaded without signing in from each host matched `SHA256SUMS.txt` (the same file on both); `v2.2.0` on each
+host is commit 2895c366. The decompile archive is not in this release (unchanged since 2.1.3).
