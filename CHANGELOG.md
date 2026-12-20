@@ -1,9 +1,22 @@
 # Changelog
 
-## Unreleased
+## 2.2.0 — 2026-12-20
+
+German and Polish start again, the game rides out server refusals and dropped downloads, the 3D options meet the project rule, and open tabs survive a website update. [Release notes](docs/releases/2.2.0.md).
+
+### Fixed
+
+- The language list: Deutsch and Polski stopped the game before its first frame, because the game has no `GER` or `POL` text. The page now offers English, Nederlands and Italiano, the disc launcher's three, plus Deutsch, Français, Español and Polski from the disc's text. Old `lang=GER` and `lang=POL` links still work (PD203).
+- A server that refuses a request (429, 503), a dropped connection or a download cut short no longer stops the game: it waits (the server's Retry-After, or a growing pause, up to two minutes), says so on the page and tries again (PD204).
+- Render scale now runs from 0.25× to 5× in 20 steps; a choice saved by 2.1.3 carries over. Auto at 1× uses the screen's full pixel density, on phones above 2× too (PD204).
+- A picture size or edge smoothing the graphics card cannot provide falls back to one it can, and the Options say so (PD204).
+- A tab opened before a website update and played after it loads the game module of its own build (PD204; tabs of 2.1.3 and earlier read the newest).
 
 ### Added
 
+- F9 hides or shows the ⚙ Options button. Without a keyboard, Select + Start on a controller, or a three-finger tap, shows it again and opens the Options, which a controller can now operate (PD204).
+- Testing of the recompiled game: `docs/functional-parity.md`, the headless and browser cases in `tools/parity/` and `evidence/parity/results.csv`. Every level and boss is entered and played on all three difficulties; levels 1 and 2 are earned from a new game. Since 2026-12-20 the project tests a representative level plus the browsers and Android instead of every level on every difficulty ([AGENTS.md](AGENTS.md#testing-scope)).
+- Route tools for that testing: `?record` on the page records the keys of a played level for an exact headless replay (`recomp/web/record.js`, off unless asked for); `tools/parity/goexplore.mjs` searches routes with save states, `chain.mjs` earns them level by level, `deathprobe.mjs` adds a checkpoint, death and retry.
 - `.recomp.json`: what the project is, from which release and how far along, in the format of [recomp.fyi](https://recomp.fyi/spec), so lists such as recomp.board show it as the project describes itself.
 
 ## 2.1.3 — 2026-12-14

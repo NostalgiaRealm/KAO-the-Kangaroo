@@ -16,9 +16,14 @@ import { Vfs } from '../host/vfs.js';
 import { defaultIni } from '../host/config.js';
 import { CTRL, IN } from './shared.js';
 import { pakReader } from './pak.js';
+import { fetchRetry } from './net.js';
+import { startRecording } from './record.js';
 import pakScenes from './pak-scenes.json';
 
 const post = (msg, transfer) => self.postMessage(msg, transfer || []);
+// the game module's files, tried again while the server refuses (PD204); a missing one is an error
+const get = (url) => fetchRetry(url, undefined, (status, ms) => post({ t: 'net', waiting: true, status, ms }))
+  .then((r) => { post({ t: 'net', waiting: false }); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r; });
 const nap = new Int32Array(new SharedArrayBuffer(4));
 const sleep = (ms) => { if (ms > 0) Atomics.wait(nap, 0, 0, ms); };
 
@@ -31,16 +36,36 @@ function syncGet(url, from, to) {
   try { return syncGetNow(url, from, to); } finally { ioMs += performance.now() - t; }
 }
 
+// PD204: a refused or failed request (429, 503, a lost connection, a cut-off body) is tried again after a pause, the
+// server's Retry-After when it gives one (at most 30 s), else 0.5, 1, 2, 4, 8 s…, for up to RETRY_MS in all; the page
+// says it is waiting. Before, the first such answer stopped the game.
+const RETRY_MS = 120000, AGAIN = new Set([0, 408, 425, 429, 500, 502, 503, 504]);
 function syncGetNow(url, from, to) {
-  const x = new XMLHttpRequest();
-  x.open('GET', url, false);
-  x.responseType = 'arraybuffer';
-  if (from !== undefined) x.setRequestHeader('Range', `bytes=${from}-${to}`);
-  x.send();
-  if (x.status !== 200 && x.status !== 206) throw new Error(`${url}: ${x.status}`);
-  const b = new Uint8Array(x.response);
-  // a server that ignores Range sends the whole file
-  return from !== undefined && x.status === 200 ? b.subarray(from, to + 1) : b;
+  const t0 = performance.now();
+  for (let k = 0; ; k++) {
+    let status = 0, wait = Math.min(8000, 500 * 2 ** k), b = null;
+    try {
+      const x = new XMLHttpRequest();
+      x.open('GET', url, false);
+      x.responseType = 'arraybuffer';
+      if (from !== undefined) x.setRequestHeader('Range', `bytes=${from}-${to}`);
+      x.send();
+      status = x.status;
+      const ra = Number(x.getResponseHeader('Retry-After'));
+      if (ra > 0) wait = Math.min(30000, ra * 1000);
+      if (status === 200 || status === 206) {
+        b = new Uint8Array(x.response);
+        // a server that ignores Range sends the whole file
+        if (from !== undefined && status === 200) b = b.length > to ? b.subarray(from, to + 1) : null;
+        else if (from !== undefined && b.length !== to - from + 1) b = null;   // cut off: again
+        if (b) { if (k) post({ t: 'net', waiting: false }); return b; }
+        status = 0;
+      }
+    } catch { status = 0; }   // a network error
+    if (!AGAIN.has(status) || performance.now() - t0 + wait > RETRY_MS) { post({ t: 'net', waiting: false }); throw new Error(`${url}: ${status || 'network error'}`); }
+    post({ t: 'net', waiting: true, status, ms: wait });
+    sleep(wait);
+  }
 }
 
 /** A file read by byte ranges through a cache of 256 KB pages (at most 96 MB kept). */
@@ -71,9 +96,9 @@ async function start(d) {
   const { base } = d, moduleDir = base + (d.game || 'game/');
   const ctrl = new Int32Array(d.ctrl), input = new Int32Array(d.input);
   const [meta, codeMap, wasm] = await Promise.all([
-    fetch(moduleDir + 'kao.meta.json').then((r) => r.json()),
-    fetch(moduleDir + 'kao.codemap.bin').then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
-    WebAssembly.compileStreaming(fetch(moduleDir + 'kao.wasm')),
+    get(moduleDir + 'kao.meta.json').then((r) => r.json()),
+    get(moduleDir + 'kao.codemap.bin').then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
+    WebAssembly.compileStreaming(get(moduleDir + 'kao.wasm')),
   ]);
 
   const vfs = new Vfs();
@@ -88,12 +113,14 @@ async function start(d) {
   for (const [name, size] of Object.entries(d.files.disc)) vfs.addLazy('D:\\DATA\\' + name, size, () => syncGet(base + 'kao-data/disc/' + encodeURIComponent(name)));
   // the page's choices (recomp/web/settings.js): 32 bits (PD169) and the camera-relative mode unless tank controls (PD168)
   const o = d.options || {};
-  vfs.add('kao.ini', new TextEncoder().encode(defaultIni({
+  // a recording (record.js) plays in 640x480: the wide modes change the projection, so what the game computes
+  const ini = defaultIni({
     language: d.language || 'ENG',
     bpp: o.fullColour === false ? 16 : 32,
     extra: o.controls === 'tank' ? [] : [' CameraRelativeControll = 1', ''],
-    ...(o.wide ? { width: o.wide[0], height: o.wide[1] } : {}),
-  })));
+    ...(o.wide && !d.record ? { width: o.wide[0], height: o.wide[1] } : {}),
+  });
+  vfs.add('kao.ini', new TextEncoder().encode(ini));
   // the saves the page kept (current.sav, kao1..9.sav, kao.set: the game folder's files the game writes), and what the
   // game writes or deletes of them goes back to the page
   const SAVED = /^(current|kao[1-9])\.sav$|^kao\.set$/;
@@ -201,6 +228,11 @@ async function start(d) {
       Atomics.store(ctrl, CTRL.MENU, game.m.u32[0x557d40 >> 2] ? 1 : 0);
       Atomics.store(ctrl, CTRL.PLAY, game.m.u32[0x55b07c >> 2] ? 1 : 0);   // a level's hero is loaded
       Atomics.store(ctrl, CTRL.MAP, game.m.u32[0x6473cc >> 2] ? 1 : 0);   // the world map is up
+      // for checks (tools/parity/browser-cases.mjs): the map's selection, the menu's row, the scene's first 8 letters
+      Atomics.store(ctrl, CTRL.MAPSEL, game.m.u32[0x6473c4 >> 2] | 0);
+      Atomics.store(ctrl, CTRL.ROW, game.m.u32[0x55ac3c >> 2] | 0);
+      Atomics.store(ctrl, CTRL.SCENE, game.m.u32[0x55a888 >> 2] | 0);
+      Atomics.store(ctrl, CTRL.SCENE + 1, game.m.u32[0x55a88c >> 2] | 0);
       // PD198: the level selected on the world map (0x6473c4), once the selection rests there 20 frames, is fetched
       // before Enter; 10 s into a level (New game: map index 0), the map's next level, so that it is there when this
       // one is finished (a map selection replaces it)
@@ -228,29 +260,32 @@ async function start(d) {
       // cut to 80 ms (measured; the routine that compares them is not established). Kept, a stall runs its ticks at
       // once, as a slow disk did on Windows.
       const t = performance.now() - t0 - held, ran = t - lastPresent - (ioMs - ioAtPresent);
-      if (lastPresent && !fast && ran > CATCH_UP_MS) clock.offsetUs += Math.round((ran - CATCH_UP_MS) * 1000);
+      if (lastPresent && !fast && !rec && ran > CATCH_UP_MS) clock.offsetUs += Math.round((ran - CATCH_UP_MS) * 1000);
       lastPresent = t; ioAtPresent = ioMs;
       if (host.menuPointerFrame) host.menuPointerFrame();
-      if (host.runThreads) host.runThreads();
+      if (rec) rec.frame(game);
+      else if (host.runThreads) host.runThreads();
       flushAudio();
     },
   };
+  // ?record (record.js): the driver's fixed clock and latched input, every input change kept for a replay
+  const rec = d.record ? startRecording(host, { ctrl, input, ini, saves: d.saves, module: d.game || 'game/', language: d.language || 'ENG', post }) : null;
   const game = new Game(meta, host);
   // the game's clock is real time since the start (milliseconds and the counters read it)
   const clock = game.clock;
   // While the logos are skipped (recomp/host/skip.js) the clock runs FAST times faster; it never goes back.
   const FAST = 100;
   let ahead = 0, lastReal = 0;
-  clock.query = function query() {
+  if (!rec) clock.query = function query() {
     const real = performance.now() - t0 - held;
     if (host.skip && host.skip.fast()) ahead += (real - lastReal) * (FAST - 1);
     lastReal = real;
     this.us = Math.max(this.us, Math.round((real + ahead) * 1000));
     return this.us;
   };
-  clock.realNow = () => performance.now();
+  if (!rec) clock.realNow = () => performance.now();
   await game.instantiate(wasm, codeMap);
-  host.skip.requested = () => Atomics.load(ctrl, CTRL.SKIP) !== 0;
+  if (!rec) host.skip.requested = () => Atomics.load(ctrl, CTRL.SKIP) !== 0;
   if (game.unbound.length) post({ t: 'log', s: 'unbound imports: ' + game.unbound.join(' ') });
   game.m.onUnimplemented = (name) => { throw new Error('Host function not implemented: ' + name); };
   const code = game.run();

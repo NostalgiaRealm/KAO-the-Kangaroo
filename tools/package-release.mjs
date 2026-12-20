@@ -96,12 +96,13 @@ const dist = walk(SITE);
   for (const n of readdirSync(join(ROOT, 'original-game/installed')).sort()) inputs[n] = await sha(join(ROOT, 'original-game/installed', n));
   const build = JSON.parse(readFileSync(join(SITE, 'build.json'), 'utf8'));
   const module = {};
-  for (const n of ['kao.wasm', 'kao.meta.json', 'kao.codemap.bin']) module[n] = await sha(join(SITE, build.game, n));
+  const own = build.module || build.game;   // PD204: module (this build's), game (read by 2.1.3 and earlier pages)
+  for (const n of ['kao.wasm', 'kao.meta.json', 'kao.codemap.bin']) module[n] = await sha(join(SITE, own, n));
   const bundle = readFileSync(join(SITE, 'index.html'), 'utf8').match(/assets\/index-[\w-]+\.js/)?.[0];
   writeFileSync(join(out, `BUILD-INFO-${version}.json`), JSON.stringify({
     product: 'KAO the Kangaroo, recompiled (kao.exe and rdx6f.dll as WebAssembly)', version, tag: `v${version}`, commit, commitDate: stamp,
     node: process.version, vite: pkg.devDependencies.vite,
-    bundle, gameModule: build.game, gameModuleSha256: module, siteFiles: dist.length, siteTreeSha256: tree.digest('hex'), originalInstalled: inputs,
+    bundle, gameModule: own, gameModuleSha256: module, siteFiles: dist.length, siteTreeSha256: tree.digest('hex'), originalInstalled: inputs,
   }, null, 2) + '\n');
 }
 for (const n of readdirSync(out).sort()) if (statSync(join(out, n)).isFile()) console.log(`${String(statSync(join(out, n)).size).padStart(11)}  ${n}`);

@@ -162,10 +162,12 @@ as `/etc/nginx/conf.d/kao-recomp-cache.conf`; `nginx -t` passed. Checked on the 
 - in Chromium (built-in pane), a new game reached level 1 at 61 fps (draw and texture counts as in the local check),
   with the music stream playing (RMS level only).
 
-Upload a new build:
+Upload a new build (PD204: `assets/` and `game/` of earlier builds stay, for tabs opened before the upload; their
+names are content hashes, so nothing is overwritten. Remove those of builds older than the previous release by hand
+now and then):
 
 ```bash
-rsync -rlc --delete --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
+rsync -rlc --delete --filter='P /assets/***' --filter='P /game/***' --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
 ```
 
 Headless:
@@ -241,7 +243,7 @@ Checked after the switch:
 Upload a new build with:
 
 ```bash
-rsync -rlc --delete --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
+rsync -rlc --delete --filter='P /assets/***' --filter='P /game/***' --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
 ```
 
 ### Upload of 2026-12-09 (PD167–PD178)

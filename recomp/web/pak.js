@@ -165,7 +165,18 @@ export function startPakFetcher() {
       Atomics.notify(state, s);
     }
   };
+  // PD204: after a refusal (429, 503…) or a failed request no new request for the server's Retry-After or a growing
+  // pause (the game reads what it needs meanwhile with its own waits, worker.js syncGet)
+  let holdUntil = 0, holdTimer = 0, strikes = 0;
+  const hold = (r) => {
+    const ra = r ? Number(r.headers?.get?.('Retry-After')) : 0;
+    strikes++;
+    holdUntil = performance.now() + (ra > 0 ? Math.min(30000, ra * 1000) : Math.min(8000, 250 * 2 ** strikes));
+    stats.held = (stats.held || 0) + 1;
+  };
   const pump = () => {
+    const wait = holdUntil - performance.now();
+    if (wait > 0) { if (!holdTimer) holdTimer = setTimeout(() => { holdTimer = 0; pump(); }, wait); return; }
     while (active < PARALLEL && queue.length) {
       const pairs = [queue.shift()];
       while (queue.length && pairs.length < RUN && queue[0][0] === pairs[pairs.length - 1][0] + 1) pairs.push(queue.shift());
@@ -176,7 +187,12 @@ export function startPakFetcher() {
       stats.requests++;
       fetch(pk ? pk.url : url, { headers: { Range: `bytes=${from}-${to}` } })
         .then((r) => {
-          if (r.status !== 206) { if (pk && r.status === 404) packed = null; throw new Error((pk ? 'kao.pakz: ' : 'kao.pak: ') + r.status); }   // no kao.pakz: kao.pak from now on
+          if (r.status !== 206) {
+            if (pk && r.status === 404) packed = null;   // no kao.pakz: kao.pak from now on
+            else if (r.status === 429 || r.status >= 500) hold(r);
+            throw new Error((pk ? 'kao.pakz: ' : 'kao.pak: ') + r.status);
+          }
+          strikes = 0;
           return r.arrayBuffer();
         })
         .then((b) => {
@@ -188,7 +204,7 @@ export function startPakFetcher() {
           });
         })
         .then(() => { stats.pages += pairs.length; if (stats.log.length < 400) stats.log.push([Math.round(t0), Math.round(performance.now() - t0), p0, pairs.length]); },
-          () => { stats.failed++; finish(pairs, false); })
+          (e) => { stats.failed++; if (e instanceof TypeError) hold(null); finish(pairs, false); })   // TypeError: no connection
         .finally(() => { active--; pump(); });
     }
   };

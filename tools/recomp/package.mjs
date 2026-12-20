@@ -38,8 +38,15 @@ const copy = (from, to) => { mkdirSync(dirname(to), { recursive: true }); copyFi
 for (const f of MODULE_FILES) if (!existsSync(join(MODULE, f))) fail(`Missing public/game/${f}: run tools/recomp/build.py --out public/game (docs/recomp.md)`);
 for (const f of GAME_FILES) if (!existsSync(join(INSTALLED, f))) fail(`Missing original-game/installed/${f} (kao.pak: npm ci restores it from large-files/)`);
 
+// the module's folder is named after its content: a page never pairs one build's code map with another's module
+const hash = createHash('sha256');
+for (const f of MODULE_FILES) hash.update(readFileSync(join(MODULE, f)));
+const revision = hash.digest('hex').slice(0, 12);
+
+// PD204: the page carries its own module's folder (KAO_GAME, vite.recomp.config.js), so a page opened before an upload
+// and played after it still loads the module its worker was built for (kept by the upload, docs/recomp.md)
 console.log('== vite build (vite.recomp.config.js)');
-const v = spawnSync('npx', ['vite', 'build', '--config', 'vite.recomp.config.js', '--logLevel', 'warn'], { cwd: ROOT, stdio: 'inherit' });
+const v = spawnSync('npx', ['vite', 'build', '--config', 'vite.recomp.config.js', '--logLevel', 'warn'], { cwd: ROOT, stdio: 'inherit', env: { ...process.env, KAO_GAME: `game/${revision}/` } });
 if (v.status !== 0) fail('vite build failed');
 
 rmSync(join(ROOT, 'dist/site'), { recursive: true, force: true });
@@ -48,10 +55,6 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
 for (const f of walk(BUILT)) copy(f, join(SITE, relative(BUILT, f)));
 renameSync(join(SITE, 'recomp.html'), join(SITE, 'index.html'));
 
-// the module's folder is named after its content: a page never pairs one build's code map with another's module
-const hash = createHash('sha256');
-for (const f of MODULE_FILES) hash.update(readFileSync(join(MODULE, f)));
-const revision = hash.digest('hex').slice(0, 12);
 for (const f of MODULE_FILES) copy(join(MODULE, f), join(SITE, 'game', revision, f));
 
 const files = { game: {}, disc: {} };
@@ -86,7 +89,11 @@ const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 writeFileSync(join(SITE, 'build.json'), JSON.stringify({
   name: 'KAO the Kangaroo (recompiled)', version: pkg.version, commit: git('rev-parse', '--short=12', 'HEAD'),
   dirty: git('status', '--porcelain', '--untracked-files=no') !== '', built: new Date().toISOString(),
-  game: `game/${revision}/`,
+  // PD204: pages from now on carry their own module folder (module); `game` is read only by pages of 2.1.3 and earlier
+  // (at Play), and stays 2.1.3's module so that a 2.1.3 tab opened before an upload keeps its own. The upload keeps
+  // game/ (docs/recomp.md), so that folder stays on the server.
+  module: `game/${revision}/`,
+  game: 'game/cb8949b2e6f0/',
 }, null, 1));
 
 let gz = 0;

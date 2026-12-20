@@ -14,11 +14,11 @@ Record every difference you find between the original and the port in the parity
 
 - Put all applicable gameplay and graphics settings added by the port in one in-game cogwheel menu. Press **F9** to hide or show the cogwheel once per press. Ignore key repeat and consume the key so gameplay gets no stray action. A hidden cogwheel must stop intercepting input. Let players open settings and restore the cogwheel with touch or a controller without a keyboard.
 - Offer Auto/native and preset rendering resolutions, a **0.25× to 5× render-scale slider in 0.25× steps** (20 stops including 0.75×), and independent **MSAA Off, 2×, 4× and 8×**. At the default 1×, use the viewport size times device pixel ratio for Auto, or the selected preset at the current aspect ratio. Scale both internal 3D dimensions. Render above native and downsample to the viewport while keeping the HUD, text and input coordinates aligned.
-- Apply and remember choices without losing progress. Show the effective resolution, scale and sample count. Explain unsupported combinations and keep a working configuration if allocation fails. Test every stop, MSAA support, F9 visibility, touch and controller access, live resize, rotation, fullscreen and relaunch.
+- Apply and remember choices without losing progress. Show the effective resolution, scale and sample count. Explain unsupported combinations and keep a working configuration if allocation fails. Test a representative set of stops (0.25×, 1×, 2×, 5×), each MSAA level, F9 visibility, touch and controller access, live resize, rotation, fullscreen and relaunch.
 
 ### Website upgrades for returning players and open tabs
 
-Before publication, rehearse upgrades from every supported previous release on the same HTTPS origin and release URLs. Simulate an update locally for a first release. Use separate disposable persistent browser profiles with real HTTP and disk caching. Protect real saves. Test three paths on staging and again across the authorized live switch. Prepare the returning profiles and open tabs before switching. Keep local-only tasks on staging.
+Before publication, rehearse the upgrade from the previous release on the same HTTPS origin and release URLs. Simulate an update locally for a first release. Use separate disposable persistent browser profiles with real HTTP and disk caching. Protect real saves. Test three paths on staging and again across the authorized live switch. Prepare the returning profiles and open tabs before switching. Keep local-only tasks on staging.
 
 1. Launch the new build in a clean profile as a control.
 2. Play the old build, create a guest where supported, change settings, earn progress and save. Partially cache media through gameplay. Close the browser before the switch and reopen the same profile and URL afterwards.
@@ -29,6 +29,18 @@ Enter previously unvisited content, read new ranges of partially cached archives
 In staging, change validators on byte-identical media. Record `Range`, `If-Range`, `ETag`, `Last-Modified`, status, `Content-Range` and actual transferred bytes. Verify exact `206` ranges and lengths on range hosts. Handle legitimate full `200` responses safely without mixing versions. Fail stale or mixed code or media, worker crashes, stalls, lost state and unnecessary full downloads even when play continues.
 
 Use versioned URLs or equivalent and retain assets needed by old tabs. Preserve validators only for verified byte-identical media on independent staging copies when needed. Never reuse validators for changed bytes. Record reproducible per-version evidence, gaps, fixes and retests in `docs/functional-parity.md`. Distinguish staged results from live verification.
+
+### Testing scope
+
+Follow the shared rule in `/home/rick/Documents/Work/Ports/preferences/functional-parity.md` (2026-12-20): playing every level, difficulty, bonus map and the finale is not required. A change or release is tested enough when these pass and no known crash, hang, softlock or progression blocker is open:
+
+- the shared-layer checks: `node tools/recomp/run-headless.mjs`, `check-heap.mjs`, `check-pak.mjs` and the automated cases in `tools/parity/cases.mjs` (`./parity-job` runs them; `node tools/parity/report.mjs` writes the counts);
+- level.01 played for real from a new game through completion, the save, the unlock of level.02, a checkpoint, a lost life and the retry, then a relaunch (`M-EARN-N-LEVEL.01`, route in `evidence/parity/routes/`);
+- a smoke load of the other levels where cheap (AllLevels cheat: the level loads, renders, plays sound and takes input);
+- Chromium, Firefox and WebKit through Playwright, Android Chrome (touch, both orientations, resize), fullscreen and resize, and the cogwheel stops above;
+- for website releases the upgrade and request-limit checks above, and heap headroom on a late level.
+
+The results and the record of differences are in [docs/functional-parity.md](docs/functional-parity.md) and [evidence/parity/results.csv](evidence/parity/results.csv). Its untested earned-campaign rows (M-EARN, M-BONUS, M-FINALE, M-EXTRA) are not open work. The route tools (`goexplore.mjs`, `chain.mjs`, `deathprobe.mjs`) stay for deeper testing Rick asks for. Long runs go through `./parity-job`; that script and `.local/parity/` stay out of commits. State in README.md what was tested; never claim every level or full parity verified.
 
 ## Where a change belongs
 
