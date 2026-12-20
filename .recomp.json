@@ -1,0 +1,19 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Kao the Kangaroo",
+  "wikidata": "Q6366032",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "original": {
+    "sha1": "8512e41a74cbc565b6c47b0010b1fff41a298b71",
+    "files": [{ "name": "rdx6f.dll", "sha1": "3c6820b2f00116157032aa2c4c4a04f49c272339" }]
+  },
+  "project": "KAO the Kangaroo in the browser",
+  "status": "released",
+  "targets": ["Browser"],
+  "approach": "kao.exe and its renderer rdx6f.dll statically recompiled from x86 to WebAssembly at build time, the LaserLock-protected calls bound back to their imports; Windows and DirectX 6 supplied by a JavaScript host, Direct3D drawn with WebGL 2",
+  "started": "2026-10-22",
+  "maintainers": [{ "name": "NostalgiaRealm", "link": "https://github.com/NostalgiaRealm" }],
+  "mirrors": ["https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo"],
+  "notes": "The Windows disc edition (Titus/X-Ray Interactive, 2000), whose launcher offers English, German, French, Spanish, Italian and Dutch; the game's log names engine version 1.18.6, built 9 October 2000. sha1 is that of kao.exe; it and rdx6f.dll are the two files the recompiler is bound to. Since 2.0 the game's own code runs: films, menus, saves, the world map and the levels. Every world-map level and boss is entered and played for a minute on all three difficulties in the headless runner, levels 1 and 2 were earned from a new game with save, checkpoint, death and retry, and the browser build was checked in Chromium, Firefox, WebKit and Android Chrome; the whole campaign has not been played through on this build. Versions 1.x were a Three.js reimplementation, kept on the javascript-port branch. The repository also holds a decompilation of the original modules (Ghidra output, not rebuildable source)."
+}
