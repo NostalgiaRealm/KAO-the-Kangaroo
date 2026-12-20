@@ -687,6 +687,8 @@ add('B-ANDROID', 'android', 'Android Chrome (emulator): touch controls by touch 
   // turned screens
   out.modes = [];
   // the emulator console turns the device 90° per call: once to landscape, three more back upright
+  // auto-rotate on: with it off (the AVD's setting can change between boots) the console's turn leaves the screen upright
+  await sh('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '1');
   for (const [rot, turns] of [['landscape', 1], ['upright', 3]]) {
     for (let k = 0; k < turns; k++) { await sh('emu', 'rotate'); await sleep(700); }
     await sleep(4000);
