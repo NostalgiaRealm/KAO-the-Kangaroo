@@ -69,7 +69,7 @@ const r = await runCase({ saves: savesOf(rt.setup), frameLimit: 2e9, script: fun
         setKeys(m, p); p = m; ms.push(m); yield;
       }
       setKeys(0, p);
-      if (g.lives < lives0) {
+      if (g.lives < lives0 && dropped) {   // a death without a placed checkpoint proves nothing about the checkpoint
         // back in play after the death, then a second of FORW: where it is and that it moves
         let back = 0; for (; back < 60 * 20 && !(g.play && !g.menu && g.health > 0 && g.lives === lives0 - 1 && Math.hypot(g.x - dropPos[0], g.z - dropPos[2]) < 4000); back++) yield;
         yield* g.wait(90);

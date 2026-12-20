@@ -24,7 +24,8 @@ for (const c of CASES) {
   const sum = r && r.result ? JSON.stringify(r.result, (k, v) => (k === 'saves' ? undefined : v)).slice(0, 400) : '';
   rows.push([c.id, c.area, 'headless', (c.ini && c.ini.language) || 'ENG', c.title, c.forced || '', st, r?.error || '', r?.frames || '', r?.commit || '', r?.wasm || '', r?.finished || '', sum]);
 }
-for (const m of manual.filter((x) => !CASES.some((c) => c.id === x.id))) {   // automated since (the earned routes) count.untested++; (areas[m.area] ||= { pass: 0, fail: 0, blocked: 0, untested: 0 }).untested++; rows.push([m.id, m.area, m.id.startsWith('B-') ? 'browser' : 'campaign', '', m.title, '', 'untested', m.why, '', '', '', '', '']); }
+for (const m of manual.filter((x) => !CASES.some((c) => c.id === x.id))) {   // manual cases automated since (the earned routes) count once, as automated
+  count.untested++; (areas[m.area] ||= { pass: 0, fail: 0, blocked: 0, untested: 0 }).untested++; rows.push([m.id, m.area, m.id.startsWith('B-') ? 'browser' : 'campaign', '', m.title, '', 'untested', m.why, '', '', '', '', '']); }
 mkdirSync(join(ROOT, 'evidence', 'parity'), { recursive: true });
 writeFileSync(join(ROOT, 'evidence', 'parity', 'results.csv'), rows.map((r) => r.map(q).join(',')).join('\n') + '\n');
 const total = CASES.length + manual.filter((x) => !CASES.some((c) => c.id === x.id)).length;
