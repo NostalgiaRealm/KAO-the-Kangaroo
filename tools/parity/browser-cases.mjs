@@ -754,3 +754,4 @@ export async function runBrowserCase(c) {
   const status = error || t.failures.length ? 'fail' : 'pass';
   return { status, error: error || (t.failures.length ? t.failures.join('; ') : null), result, notes: t.notes, ms: Date.now() - t0 };
 }
+export { browser, st, waitFor, press, files, parse, boot, newGame, toMap, saveSlot, cheat, enterLevel, versionOf, launchArgs };   // live-switch.mjs
