@@ -83,7 +83,7 @@ const r = await runCase({ saves: savesOf(rt.setup), frameLimit: 2e9, script: fun
   }
   g.done(null);
 } });
-if (!r.result) { console.log('no death found', r.error || ''); process.exit(1); }
+if (!r.result || typeof r.result !== 'object' || !Array.isArray(r.result.masks)) { console.log('no death found', r.error || ''); process.exit(1); }
 rt.death = r.result;
 writeFileSync(file, JSON.stringify(rt));
 console.log(rt.scene, rt.difficulty, JSON.stringify({ ...r.result, masks: undefined }));
