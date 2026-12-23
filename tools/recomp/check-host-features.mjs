@@ -50,7 +50,7 @@ const CASES = {
     if (got.length) g.fail('Polish texts missing: ' + got.join(', '));
     return { bytes: seen.length };
   },
-  ...Object.fromEntries([60, 125, 240].map((hz) => ['flash' + hz, function* (g) {
+  ...Object.fromEntries([8, 15, 60, 125, 240].map((hz) => ['flash' + hz, function* (g) {
     yield* toMenu(g); g.step = 1 / hz; yield* g.wait(20);
     return { options: yield* flash(g, '#Options#') };
   }])),

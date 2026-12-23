@@ -90,7 +90,8 @@ async function diagnose(page, name) {
     let n = 0; const t = performance.now(); await new Promise((ok) => { const f = () => { n++; if (performance.now() - t < 1000) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); setTimeout(ok, 1500); });
     return { visible: document.visibilityState, focus: document.hasFocus(), active: document.activeElement?.outerHTML.slice(0, 120), start: document.getElementById('start')?.className, text: document.body.innerText.slice(0, 400), kao: !!window.__kao, raf: n, gl: g ? (d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'webgl2') : 'no webgl2' };
   }).catch((e) => String(e.message))]);
-  console.log('diagnosis', name, JSON.stringify({ now, errors, outside }));
+  const at = async () => [(await state(page).catch(() => null))?.frames, Date.now()], a = await at(); await sleep(2000); const b = await at();
+  console.log('diagnosis', name, JSON.stringify({ gameFps: a[0] === undefined ? null : Math.round(((b[0] - a[0]) * 1000) / (b[1] - a[1])), now, errors, outside }));
 }
 async function run(name, f, page = null) {
   let r;

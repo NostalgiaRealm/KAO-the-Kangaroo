@@ -29,12 +29,19 @@ concurrency:
 
 jobs:
   package:
-    name: macOS x64 and arm64
-    runs-on: macos-latest
+    name: macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 60
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:                       # each on its own kind of Mac, so that both are played natively
+        include:
+          - { arch: arm64, machine: macos-latest }
+          - { arch: x64, machine: macos-15-intel }
     env:
+      KAO_BUILD_ARCH: ${{ matrix.arch }}
       KAO_RELEASE_TAG: ${{ inputs.tag }}
       KAO_GAME_TREE: ${{ inputs.game_tree_sha256 }}
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
@@ -72,33 +79,28 @@ jobs:
       - name: Create DMG and ZIP packages with ad-hoc signing
         run: |
           set -euo pipefail
-          for arch in x64 arm64; do
-            npx --no-install electron-builder --mac "--$arch" --publish never "-c.directories.output=release/macos-$arch"
-          done
+          npx --no-install electron-builder --mac "--$KAO_BUILD_ARCH" --publish never \
+            "-c.directories.output=release/macos-$KAO_BUILD_ARCH"
       - name: Check that the packaged game is the Linux build's
         if: ${{ inputs.tag }}
         run: |
           node -e '
-          for (const arch of ["x64", "arm64"]) {
-            const r = require(`./release/macos-${arch}/integrity-darwin-${arch}.json`);
-            require("assert").deepEqual([r.status, r.gameTreeSha256], ["passed", process.env.KAO_GAME_TREE]);
-          }'
-      # on the machine's own graphics (Metal; SwiftShader gives no WebGL 2 on macOS), x64 under Rosetta
-      - name: Play level 1 in both packaged apps
-        timeout-minutes: 15
+          const arch = process.env.KAO_BUILD_ARCH, r = require(`./release/macos-${arch}/integrity-darwin-${arch}.json`);
+          require("assert").deepEqual([r.status, r.gameTreeSha256], ["passed", process.env.KAO_GAME_TREE]);'
+      # on the machine's own graphics (Metal; SwiftShader gives no WebGL 2 on macOS)
+      - name: Play level 1 in the packaged app
+        timeout-minutes: 10
         run: |
           set -euo pipefail
           node node_modules/electron/install.js
-          for arch in arm64 x64; do
-            exe=$(find "release/macos-$arch" -type f -path '*/KAO the Kangaroo.app/Contents/MacOS/KAO the Kangaroo')
-            test -x "$exe"
-            node tools/desktop-check.mjs --exe "$exe" --out "$RUNNER_TEMP/check/$arch"
-          done
+          exe=$(find "release/macos-$KAO_BUILD_ARCH" -type f -path '*/KAO the Kangaroo.app/Contents/MacOS/KAO the Kangaroo')
+          test -x "$exe"
+          node tools/desktop-check.mjs --exe "$exe" --out "$RUNNER_TEMP/check"
       - name: Keep the check's screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: check
+          name: check-${{ matrix.arch }}
           path: ${{ runner.temp }}/check
           if-no-files-found: ignore
       - name: Upload the packages to the draft release
