@@ -82,10 +82,22 @@ async function verify(page) {
   r.exit = await exitGame(page); assert.ok(r.exit, 'Exit did not close the app');
   return r;
 }
-async function run(name, f) {
+/** What a failed step leaves in the log: errors, the page's state and the graphics it got. */
+async function diagnose(page, name) {
+  await shot(page, name + '-failed');
+  const now = await Promise.race([sleep(8000).then(() => 'no answer'), page.evaluate(async () => {
+    const g = document.createElement('canvas').getContext('webgl2'), d = g?.getExtension('WEBGL_debug_renderer_info');
+    let n = 0; const t = performance.now(); await new Promise((ok) => { const f = () => { n++; if (performance.now() - t < 1000) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); setTimeout(ok, 1500); });
+    return { visible: document.visibilityState, focus: document.hasFocus(), active: document.activeElement?.outerHTML.slice(0, 120), start: document.getElementById('start')?.className, text: document.body.innerText.slice(0, 400), kao: !!window.__kao, raf: n, gl: g ? (d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'webgl2') : 'no webgl2' };
+  }).catch((e) => String(e.message))]);
+  console.log('diagnosis', name, JSON.stringify({ now, errors, outside }));
+}
+async function run(name, f, page = null) {
   let r;
   try { r = { check: name, ok: true, ...(await f()) }; } catch (e) { r = { check: name, ok: false, error: String(e.message || e).split('\n').slice(0, 3).join(' ') }; process.exitCode = 1; }
   results.push(r); console.log(r.ok ? 'pass' : 'FAIL', name, JSON.stringify({ ...r, check: undefined, ok: undefined }));
+  if (!r.ok && page) await diagnose(page, name);
+  return r.ok;
 }
 
 if (opt('cdp')) {
@@ -98,7 +110,7 @@ if (opt('cdp')) {
   }
   if (!page) { console.log('FAIL no kao:// page on port', opt('cdp')); process.exit(1); }
   watch(page);
-  await run(mode, () => (mode === 'verify' ? verify(page) : play(page)));
+  await run(mode, () => (mode === 'verify' ? verify(page) : play(page)), page);
   if (!page.isClosed()) await page.evaluate(() => window.close()).catch(() => {});
   await sleep(1500); await browser.close().catch(() => {});
 } else {
@@ -137,7 +149,10 @@ if (opt('cdp')) {
       errors.length = 0;                                   // the 404, 416 and refused navigation above are this check's own
       return { f11: true, secondStart: code };
     });
-    await run('play', () => play(page));
+    if (!await run('play', () => play(page), page)) {   // the rest builds on it
+      console.log('graphics', JSON.stringify(await app.evaluate(({ app: a }) => a.getGPUFeatureStatus()).catch(() => null)));
+      app.process().kill('SIGKILL'); process.exit(1);
+    }
     // last here: Playwright waits for a navigation that the app refuses
     await run('navigation', async () => {
       const n = errors.length;
@@ -148,7 +163,7 @@ if (opt('cdp')) {
     });
     await app.close(); await closed;
     ({ app, page, closed } = await start());
-    await run('verify', () => verify(page));
+    await run('verify', () => verify(page), page);
     await run('closed', async () => { assert.ok(await Promise.race([closed, sleep(10000).then(() => false)]), 'the app still runs after Exit'); return {}; });
     await app.close().catch(() => {});
   } finally { rmSync(profile, { recursive: true, force: true }); }

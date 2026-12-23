@@ -91,7 +91,9 @@ jobs:
           node node_modules/electron/install.js
           exe=$(find "release/macos-$KAO_BUILD_ARCH" -type f -path '*/KAO the Kangaroo.app/Contents/MacOS/KAO the Kangaroo')
           test -x "$exe"
-          node tools/desktop-check.mjs --exe "$exe" --software --out "$RUNNER_TEMP/check"
+          # the Mac's own graphics first; a hosted machine without usable ones draws in software
+          node tools/desktop-check.mjs --exe "$exe" --out "$RUNNER_TEMP/check" ||
+            node tools/desktop-check.mjs --exe "$exe" --software --out "$RUNNER_TEMP/check/software"
       - name: Keep the check's screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
