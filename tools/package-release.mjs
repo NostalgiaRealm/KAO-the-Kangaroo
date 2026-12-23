@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Release assets from the committed tree into release/<version>/ (docs/releasing.md):
 //   -web.zip                     the recompiled port's site (dist/site from tools/recomp/package.mjs), folder kao/
-//   -source.tar.gz               the commit without recovered-source/, evidence/ and .local/; with original-game/
+//   -source.tar.gz               the commit without evidence/, .local/ and the decompile (recovered-source/, whole in the
+//                                tagged repository) save the few files of it the recompiler reads; with original-game/
 //                                (kao.pak as pieces in large-files/, restored by npm ci)
-//   -recovered-source.tar.gz, .manifest.json, .sha256   everything committed under recovered-source/
 //   CHANGELOG-<version>.md, BUILD-INFO-<version>.json. SHA256SUMS.txt is written by tools/publish-release.sh
 //   node tools/package-release.mjs [--ref HEAD]
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -20,8 +20,7 @@ const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 const version = pkg.version;
 const prefix = `KAO-the-Kangaroo-${version}`;
 const out = join(ROOT, 'release', version);
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
+mkdirSync(out, { recursive: true });   // the desktop packages of the same version may be there already
 const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 30, ...o });
 const must = (cmd, args, o = {}) => {
   const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', ...o });
@@ -36,6 +35,10 @@ const walk = dir => readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.
   .flatMap(e => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 const TAR = (stamp) => ['--sort=name', '--format=gnu', `--mtime=${stamp}`, '--owner=0', '--group=0', '--numeric-owner', '--mode=u+rw,go+r,a+X'];
 
+// what tools/recomp/build.py opens under recovered-source/
+const RECOMPILER_READS = ['analysis/protected-import-bindings.tsv',
+  ...[['installed-kao.exe', '0005'], ['installed-rdx6f.dll', '0004']].flatMap(([m, n]) => [`modules/${m}/latest.json`, `modules/${m}/attempt-${n}/export/functions.tsv`, `modules/${m}/attempt-${n}/export/instructions_outside_functions.tsv`]),
+].map((n) => 'recovered-source/' + n);
 const commit = sh('git', ['rev-parse', ref]).trim();
 const stamp = sh('git', ['log', '-1', '--format=%cI', ref]).trim();
 if (ref === 'HEAD' && sh('git', ['status', '--porcelain']).trim()) throw new Error('Commit the release first: the working tree is not clean');
@@ -45,25 +48,10 @@ if (ref === 'HEAD' && sh('git', ['status', '--porcelain']).trim()) throw new Err
   const tar = join(out, `${prefix}-source.tar`);
   must('git', ['archive', '--format=tar', `--prefix=${prefix}/`, '-o', tar, ref, '--', '.',
     ':(exclude)recovered-source', ':(exclude)evidence', ':(exclude).local']);
-  must('pigz', ['-9', '-n', tar]);
-}
-
-// Decompile: everything committed under recovered-source/.
-{
-  const tracked = sh('git', ['ls-tree', '-r', '--name-only', '-z', ref, '--', 'recovered-source']).split('\0').filter(Boolean).sort();
-  const name = `${prefix}-recovered-source.tar.gz`;
-  const file = join(out, name), tar = file.replace(/\.gz$/, '');
-  const list = join(out, '.decompile'); writeFileSync(list, tracked.join('\0') + '\0');
-  must('tar', ['--create', '--file', tar, ...TAR(stamp), '--directory', ROOT, '--no-recursion', '--null', '--files-from', list]);
-  rmSync(list);
-  must('pigz', ['-9', '-n', tar]);
-  const files = []; let bytes = 0;
-  for (const n of tracked) { const size = statSync(join(ROOT, n)).size; bytes += size; files.push({ path: n, size, sha256: await sha(join(ROOT, n)) }); }
-  const digest = await sha(file);
-  writeFileSync(`${file}.sha256`, `${digest}  ${name}\n`);
-  writeFileSync(join(out, `${prefix}-recovered-source.manifest.json`), JSON.stringify({
-    version, commit, archive: name, sha256: digest, archiveBytes: statSync(file).size, fileCount: files.length, contentBytes: bytes, files,
-  }) + '\n');
+  const inputs = sh('git', ['ls-tree', '-r', '--name-only', ref, '--', ...RECOMPILER_READS]).split('\n').filter(Boolean);
+  if (inputs.length !== RECOMPILER_READS.length) throw new Error('the recompiler\'s inputs changed: RECOMPILER_READS');
+  must('tar', ['--append', '--file', tar, ...TAR(stamp), '--directory', ROOT, `--transform=s,^,${prefix}/,`, ...inputs]);
+  must('pigz', ['-9', '-n', '-f', tar]);
 }
 
 // Static site: the recompiled port, dist/site as tools/recomp/package.mjs builds it from this commit. Its game module is
@@ -77,7 +65,7 @@ const dist = walk(SITE);
   cpSync(SITE, site, { recursive: true });
   const names = walk(site).map(f => relative(tmp, f));
   must('touch', ['-h', '-d', stamp, site, ...walk(site)]);
-  const zip = join(out, `${prefix}-web.zip`);
+  const zip = join(out, `${prefix}-web.zip`); rmSync(zip, { force: true });
   const r = spawnSync('zip', ['-X', '-9', '-q', zip, '-@'], { cwd: tmp, input: names.join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit'], env: { ...process.env, TZ: 'UTC' } });
   rmSync(tmp, { recursive: true, force: true });
   if (r.status !== 0) throw new Error('zip failed');

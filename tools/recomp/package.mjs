@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Production build of the recompiled port: dist/site, a folder any web server can serve (with the headers in
-// docs/nginx-kao-recomp.conf). Usage: node tools/recomp/package.mjs
+// docs/nginx-kao.conf). Usage: node tools/recomp/package.mjs
 //
 //   index.html, assets/        the page, its scripts and the game worker (hashed names, vite.recomp.config.js)
 //   build.json                 what was built; names game/<revision>/ for the page
@@ -49,7 +49,7 @@ const revision = hash.digest('hex').slice(0, 12);
 // PD204: the page carries its own module's folder (KAO_GAME, vite.recomp.config.js), so a page opened before an upload
 // and played after it still loads the module its worker was built for (kept by the upload, docs/recomp.md)
 console.log('== vite build (vite.recomp.config.js)');
-const v = spawnSync('npx', ['vite', 'build', '--config', 'vite.recomp.config.js', '--logLevel', 'warn'], { cwd: ROOT, stdio: 'inherit', env: { ...process.env, KAO_GAME: `game/${revision}/` } });
+const v = spawnSync(process.execPath, [join(ROOT, 'node_modules/vite/bin/vite.js'), 'build', '--config', 'vite.recomp.config.js', '--logLevel', 'warn'], { cwd: ROOT, stdio: 'inherit', env: { ...process.env, KAO_GAME: `game/${revision}/` } });
 if (v.status !== 0) fail('vite build failed');
 
 rmSync(join(ROOT, 'dist/site'), { recursive: true, force: true });
@@ -102,7 +102,7 @@ const git = (...a) => spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' }).stdou
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 writeFileSync(join(SITE, 'build.json'), JSON.stringify({
   name: 'KAO the Kangaroo (recompiled)', version: pkg.version, commit: git('rev-parse', '--short=12', 'HEAD'),
-  dirty: git('status', '--porcelain', '--untracked-files=no') !== '', built: new Date().toISOString(),
+  dirty: git('status', '--porcelain', '--untracked-files=no') !== '', built: git('log', '-1', '--format=%cI', 'HEAD') || null,   // the commit's time: one commit, one site
   // PD204: pages from now on carry their own module folder (module); `game` is read only by pages of 2.1.3 and earlier
   // (at Play), and stays 2.1.3's module so that a 2.1.3 tab opened before an upload keeps its own. The upload keeps
   // game/ (docs/recomp.md), so that folder stays on the server.
@@ -116,7 +116,7 @@ for (const f of walk(SITE)) {
   const data = readFileSync(f), z = gzipSync(data, { level: 9 });
   if (z.length <= data.length * 0.9) { writeFileSync(f + '.gz', z); gz++; }
 }
-for (const f of ['nginx-kao-recomp.conf', 'nginx-kao-recomp-cache.conf']) copy(join(ROOT, 'docs', f), join(ROOT, 'dist', f));
+for (const f of ['nginx-kao.conf', 'nginx-kao-recomp-cache.conf', 'nginx-selfhost.conf']) copy(join(ROOT, 'docs', f), join(ROOT, 'dist', f));
 
 const size = walk(SITE).reduce((n, f) => n + statSync(f).size, 0);
 console.log(`== dist/site: module game/${revision}/, ${walk(SITE).length} files (${gz} .gz), ${(size / 1048576).toFixed(1)} MB`);

@@ -6,6 +6,8 @@ The work happens in two checkouts of one repository. The main checkout (`KAO the
 
 ## Public source builds and independent hosting
 
+The guides are [docs/building.md](docs/building.md) and [docs/hosting.md](docs/hosting.md).
+
 For each release, verify a fresh clone of the public GitHub tag can build a playable browser export and personal Windows, Linux and macOS packages using its documented public inputs. Keep the GitLab mirror equivalent. Include the required runtime assets, dependency locks, packaging configuration and restoration steps. Check large inputs by hash. Document any missing public inputs or unverified platforms. Keep personal packaging independent of maintainer credentials, signing and upload steps.
 
 Document how to serve the complete browser export on a separate website. Record the output directory, base path and required MIME types, HTTPS, ranges, headers and cache settings. Test the export from a separate origin with a clean profile through a real gameplay action with sound and save/reopen where supported. Verify the same files are served without depending on the maintainer’s site or original CD. Link the build commands, hosting steps and evidence from README.md and the release notes.
@@ -42,13 +44,33 @@ Use versioned URLs or equivalent and retain assets needed by old tabs. Preserve 
 
 Follow the shared rule in `/home/rick/Documents/Work/Ports/preferences/functional-parity.md` (2026-12-20): playing every level, difficulty, bonus map and the finale is not required. A change or release is tested enough when these pass and no known crash, hang, softlock or progression blocker is open:
 
-- the shared-layer checks: `node tools/recomp/run-headless.mjs`, `check-heap.mjs`, `check-pak.mjs` and the automated cases in `tools/parity/cases.mjs` (`./parity-job` runs them; `node tools/parity/report.mjs` writes the counts);
+- the shared-layer checks: `node tools/recomp/run-headless.mjs`, `check-heap.mjs`, `check-pak.mjs`, `check-framerate.mjs`, `check-host-features.mjs` and the automated cases in `tools/parity/cases.mjs` (`./parity-job` runs them; `node tools/parity/report.mjs` writes the counts);
 - level.01 played for real from a new game through completion, the save, the unlock of level.02, a checkpoint, a lost life and the retry, then a relaunch (`M-EARN-N-LEVEL.01`, route in `evidence/parity/routes/`);
 - a smoke load of the other levels where cheap (AllLevels cheat: the level loads, renders, plays sound and takes input);
 - Chromium, Firefox and WebKit through Playwright, Android Chrome (touch, both orientations, resize), fullscreen and resize, and the cogwheel stops above;
-- for website releases the upgrade and request-limit checks above, and heap headroom on a late level.
+- `tools/recomp/check-chooser.mjs` and `check-page.mjs` in Playwright's Chromium, Firefox and WebKit (options in their first lines);
+- the desktop packages' first screen, level 1, save and restart: `tools/desktop-check.mjs`, `tools/wine/check-wine.sh`, the macOS workflow;
+- for website releases the upgrade and request-limit checks, `check-selfhost.mjs`, `check-game-cache.py` signed out, and heap headroom on a late level.
 
 The results and the record of differences are in [docs/functional-parity.md](docs/functional-parity.md) and [evidence/parity/results.csv](evidence/parity/results.csv). Its untested earned-campaign rows (M-EARN, M-BONUS, M-FINALE, M-EXTRA) are not open work. The route tools (`goexplore.mjs`, `chain.mjs`, `deathprobe.mjs`) stay for deeper testing Rick asks for. Long runs go through `./parity-job`; that script and `.local/parity/` stay out of commits. State in README.md what was tested; never claim every level or full parity verified.
+
+## What the port adds, and its rules
+
+The shared rules live in `/home/rick/Documents/Work/Ports/preferences/`; [docs/porting-rules-checklist.md](docs/porting-rules-checklist.md) is this port's goal list: each rule, its state and its evidence. Keep it up to date.
+
+- **Language chooser** (`recomp/web/chooser.js`, PD209): the first screen, in the original launcher's art, all seven languages directly selectable by mouse, touch, keyboard and controller. Rebuild the pictures with `tools/recomp/build-chooser-art.py`; never replace them with generated art. New page text goes into all seven languages in `recomp/web/text.js`.
+- **Skip** (PD210): one press of E, Square / X or a tap skips one film, also with the button hidden by its setting or F9.
+- **F9** hides every element the port adds and nothing of the original; a second press restores what the settings allow. Three fingers or Select + Start restore without a keyboard. **Show FPS counter** starts off.
+- **Frame rate** (PD205): the display's, no added limit; the world runs on the original's 8 ms ticks. Anything new that counts drawn frames needs `recomp/host/pacing.js`.
+- **Vibration** (PD206): only events of the Dreamcast release, [evidence/dreamcast-vibration.md](evidence/dreamcast-vibration.md). Simulated controllers prove requests and timing, not feeling.
+- **Downloads** go through the gate in `recomp/web/net.js`, never a bare `fetch`. Count requests with `tools/recomp/check-rate-limit.mjs` and update [docs/hosting.md](docs/hosting.md). Never provoke a limit on a live or third-party host.
+- **Nginx**: gzip for page and module files, never for `kao-data/`; 404 and 416 with one `Cache-Control: no-store`, no `Expires` and the right `Content-Range`. A local `error_page` in the live configuration would break the shared handlers.
+- **Desktop packages** ([docs/building.md](docs/building.md)): Windows, Linux and macOS carry the same site. Wine workarounds stay behind the Wine test in `electron/main.mjs`; Wine results are not Windows results.
+- **Working here**: check the load and other chats' jobs before heavy runs ([shared rule](/home/rick/Documents/Work/Ports/preferences/test-coordination.md)). Long jobs must be pausable and resumable. Wait for a finished job instead of polling it. Stop servers, emulators and Wine when a check ends.
+
+### Tool archive
+
+Reusable scripts for this game's files are kept in `/mnt/Storage/Cloud/YouTube/Games/Kao the Kangaroo (2000, PC)/Tools/` (`manifest.json`, `README.md`): the PAK, ADP, model and texture readers and the Dreamcast scripts. Look there, and in the other ports, before writing a new one; add a new one with its hash and a tested example.
 
 ## Where a change belongs
 
@@ -71,7 +93,7 @@ When changing original behavior, look up the native address and consult [docs/po
 
 Run commands from the checkout using Node.js 22.12+ and `npm ci`. The install step restores the verified original `kao.pak` from its tracked pieces in `large-files/`. Follow the build instructions for the chosen runtime:
 
-- **Recompiled:** Run `npm run recomp:build`, `npm run recomp:package`, then `npm run recomp:serve`. Open `http://127.0.0.1:4180/kao-recomp/`. The build script requires Python 3 with Capstone and pefile and names the workstation's analysis interpreter in [package.json](package.json); on another host run `python3 tools/recomp/build.py --out public/game` from a Python environment with those dependencies. It emits `public/game/`. Packaging assembles `dist/site/`. The supplied server provides byte ranges for the original archive and the cross-origin isolation headers needed for the worker's shared memory.
+- **Recompiled:** Run `npm run recomp:build`, `npm run recomp:package`, then `npm run recomp:serve`. Open `http://127.0.0.1:4180/kao-recomp/`. The build script needs Python 3 with [Capstone and pefile](tools/recomp/requirements.txt); `KAO_PYTHON` names the interpreter (on this workstation `$HOME/.local/share/reverse-engineering/python-analysis/bin/python`). It emits `public/game/`. Packaging assembles `dist/site/`. The supplied server provides byte ranges for the original archive and the cross-origin isolation headers needed for the worker's shared memory.
 - **Classic:** Run `npm run prepare:assets`, then `npm run dev`. Use the Vite address printed in the terminal (default `http://127.0.0.1:5173/`). Asset preparation requires Python with Pillow, FFmpeg/ffprobe and a C compiler. `npm run build` generates the Vite output. The Recomp worktree has no `public/assets/`, `extracted/` or `decoded/`; for `npm test` there, link them from the main checkout and remove the links before `npm run release:archives`.
 
 For a classic HUD change, an example focused check is `node --test tests/hud-health.test.js`. For the recompiled program, `node tools/recomp/run-headless.mjs --frames 300` exercises the generated module without a browser. Use browser checks for rendering, input and sound. Keep measured frame counts, heap headroom and browser observations specific to the route actually run. Keep recorded player saves and campaign evidence intact. [README.md](README.md) and [the change register](docs/post-decompilation-changes.md) explain the last genuine classic save and the scope of its verification. Edit source and scripts, then regenerate `public/game/` and `dist/site/`. See [docs/releasing.md](docs/releasing.md) for release packaging. Update this guide if the branch layout, run commands or evidence paths change.

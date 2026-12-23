@@ -301,7 +301,9 @@ async function play(language) {
       case 'rumble': vibration.play(d.pulse); break;
       case 'messagebox': console.warn('MessageBox', d.caption, d.text); say(`${d.caption}: ${d.text}`); break;
       // PD176: the original's Exit ends the program; a page cannot close its tab, so it says so and offers a new start
-      case 'exit': document.getElementById('ended').hidden = false; canvas.style.visibility = 'hidden'; started = false; vibration.stop(); fps.update(); sink.suspend(); break;
+      // (the desktop app, kao://, closes its window)
+      case 'exit': if (location.protocol === 'kao:') window.close();
+        document.getElementById('ended').hidden = false; canvas.style.visibility = 'hidden'; started = false; vibration.stop(); fps.update(); sink.suspend(); break;
       case 'crash': console.error(d.message, d.stack); vibration.stop(); say(t('stopped', { s: d.message })); break;
       default: break;
     }

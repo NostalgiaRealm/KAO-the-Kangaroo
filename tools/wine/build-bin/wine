@@ -1,0 +1,16 @@
+#!/bin/sh
+# electron-builder --win on Linux runs NSIS's uninstaller builder under `wine` (app-builder-lib NsisTarget; with no
+# toolsets.wine it is the system wine without a WINEPREFIX, so ~/.wine). tools/dist-win.mjs puts this folder first in
+# PATH so that run gets a prefix of its own. Inside a distrobox the `wine` on PATH can be a wrapper that runs the host's
+# wine and drops the environment: then the prefix goes through distrobox-host-exec explicitly (as tools/wine/check-wine.sh).
+prefix="${KAO_BUILD_WINEPREFIX:-${XDG_CACHE_HOME:-$HOME/.cache}/kao-the-kangaroo/build-wineprefix}"
+mkdir -p "$prefix"
+here=$(cd "$(dirname "$0")" && pwd)
+PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$here" | paste -sd: -)
+real=$(command -v wine) || { echo "tools/wine/build-bin/wine: no wine on PATH" >&2; exit 127; }
+if command -v distrobox-host-exec >/dev/null 2>&1 && grep -qs distrobox-host-exec "$real"; then
+  exec distrobox-host-exec env WINEPREFIX="$prefix" WINEDEBUG="${WINEDEBUG:--all}" \
+    WINEDLLOVERRIDES="${WINEDLLOVERRIDES:-winemenubuilder.exe=d}" __COMPAT_LAYER="${__COMPAT_LAYER:-}" \
+    PATH=/usr/local/bin:/usr/bin:/bin wine "$@"
+fi
+WINEPREFIX="$prefix" exec "$real" "$@"

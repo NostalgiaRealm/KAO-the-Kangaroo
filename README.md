@@ -1,12 +1,26 @@
 # KAO the Kangaroo in the browser
 
-**Tested (recompiled game 2.2.0, 2026-12-20): every level and boss loads and plays on all three difficulties; level.01 and level.02 were played from a new game through completion, save, unlock, checkpoint, death and retry; Chromium, Firefox, WebKit, Android Chrome, upgrades on local HTTPS staging and server refusals (429/503) pass. Not every level and difficulty was played through to the end.** Rick played the recompiled game on a Fairphone 5 (Android) without problems. Status: **finished** (2026-12-20); no known crash, hang, softlock or progression blocker. The remaining items in the parity report were reviewed and closed as not affecting play; new work starts only from a reported bug. Details: [docs/functional-parity.md](docs/functional-parity.md). The Classic 1.x engine has its own partial checks: [validation](docs/validation.md), [feature status](docs/feature-parity.md).
+**Play it: <https://games.nostalgiarealm.com/kao/>** or download it for Windows, Linux or macOS: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases).
 
-**Play it: <https://games.nostalgiarealm.com/kao/>**
+KAO the Kangaroo (2000), the Windows disc edition, in English, Dutch, German, French, Spanish, Italian and Polish. The game that runs is the original code: `kao.exe` and `rdx6f.dll` recompiled to WebAssembly from the [decompilation](recovered-source/README.md), on a Windows/DirectX 6 host with a WebGL2 renderer. Developed through AI-assisted reverse engineering with Claude.
 
-Version 2.2.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/2.2.0.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo). Releases: [`docs/releasing.md`](docs/releasing.md). The original game files are in [`original-game/`](original-game/README.md). Developed through AI-assisted reverse engineering with Claude.
+Version 2.3.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/2.3.0.md). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo).
 
-KAO the Kangaroo (2000), the Windows disc edition. Since 2.0 the game in the browser is the original code: `kao.exe` and `rdx6f.dll` recompiled to WebAssembly from the [decompilation](recovered-source/README.md), on a Windows/DirectX 6 host with a WebGL2 renderer. Build, run and deploy it as [docs/recomp.md](docs/recomp.md) describes:
+## Playing
+
+| | |
+|---|---|
+| Move, jump, punch, tail | arrows, Space, left Ctrl, left Alt; a controller; on-screen buttons on a touch screen |
+| Skip logos or a film | E, Square / X, the Skip button or a tap |
+| Settings | the ⚙ or F10: language, volume, 3D resolution, render scale 0.25×–5×, MSAA, touch controls, vibration, Skip button, FPS counter |
+| Hide or show everything the port adds | F9; without a keyboard, three fingers or Select + Start |
+| Full screen | F11 |
+
+The downloads hold the whole game and need no internet. They are not signed, so Windows and macOS ask once (macOS: right-click, Open). Saves stay on your own device: in the browser, or in the app's own folder.
+
+## Build it, host it
+
+From a clone, without the disc: [docs/building.md](docs/building.md) (browser, Windows, Linux, macOS). On your own website: [docs/hosting.md](docs/hosting.md). How it works: [docs/recomp.md](docs/recomp.md). Releases: [docs/releasing.md](docs/releasing.md). The original files: [original-game/](original-game/README.md).
 
 ```bash
 npm ci
@@ -14,6 +28,12 @@ npm run recomp:build
 npm run recomp:package
 npm run recomp:serve
 ```
+
+## What was tested
+
+**Level 1 was played for real** (2.3.0, 2026-12-23): from a new game through completion, the save, the unlock of level 2, a checkpoint, a lost life and the retry. The other levels were only loaded and played for a short while by a script. **Not every level and difficulty was played to the end.** Browsers: Chromium, Firefox and WebKit, and Chrome on an emulated Android phone. The desktop apps: see the [release notes](docs/releases/2.3.0.md). Vibration was tested with simulated controllers only. Rick played 2.2.0 on a Fairphone 5 without problems. No crash, hang or progression blocker is known. Everything in detail, and every known difference from the original: [docs/functional-parity.md](docs/functional-parity.md).
+
+# The 1.x port (Classic)
 
 The rest of this README describes the 1.x port, a Three.js reimplementation, which is still in this tree (`src/`, `index.html`), on the `javascript-port` branch, and at <https://games.nostalgiarealm.com/kao/classic/>.
 

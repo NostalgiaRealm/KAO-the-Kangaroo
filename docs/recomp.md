@@ -114,7 +114,7 @@ npm run recomp:package
 ```
 
 `tools/recomp/package.mjs` builds the page with `vite.recomp.config.js` (page only, no `public/`) and writes
-`dist/site/`, about 414 MB, almost all of it `kao.pak` and `kao.pakz`:
+`dist/site/`, about 420 MB, almost all of it `kao.pak` and `kao.pakz`:
 
 | Path | What |
 |---|---|
@@ -123,14 +123,14 @@ npm run recomp:package
 | `game/<revision>/` | `kao.wasm`, `kao.meta.json`, `kao.codemap.bin`; the revision is the first 12 hex digits of their SHA-256, so a page never pairs one build's code map with another build's module |
 | `kao-data/game/` | `kao.pak`, `x-ray.avi`, `tate.avi`, `LLload.bmp`: no program file |
 | `kao-data/disc/kao.dat` | the only disc file the game reads (`%sDATA\kao.dat` is kao.exe's only disc path) |
-| `kao-data/pak/kao.pakz` | `kao.pak` page by page (64 KB), each raw-deflated, or as it is when that saves less than a twentieth (172 MB, PD199; made once and kept in `dist/kao-pakz/` while `kao.pak` is unchanged) |
-| `kao-data/files.json` | those files with their sizes, and where each page of `kao.pakz` ends |
+| `kao-data/pak/kao-<hash>.pakz` | `kao.pak` page by page (64 KB), each raw-deflated, or as it is when that saves less than a twentieth (172 MB, PD199), in the order the game first reads them (PD210; made once and kept in `dist/kao-pakz/` while its input is unchanged) |
+| `kao-data/files.json` | those files with their sizes, and `pack`: the archive's name, the page at each place and where it ends |
 | `*.gz` | gzip copies of the page and module files; none for `kao-data/`, since `kao.pak` and `kao.pakz` are read by byte ranges |
 
 The web server must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`
-on every answer, answer byte ranges, and must not answer missing files with `index.html`. An nginx snippet is in
-`docs/nginx-kao-recomp.conf` (copied to `dist/` by the package step). It serves the build at `/kao-recomp/`, beside the
-1.x port at `/kao/`.
+on every answer, answer byte ranges, and must not answer missing files with `index.html`. For a server of your own:
+[hosting.md](hosting.md) and `docs/nginx-selfhost.conf`. The official site uses `docs/nginx-kao.conf`
+(`/etc/nginx/snippets/kao.conf`); `docs/nginx-kao-recomp.conf` is the test address of 2026-12-09, now a redirect.
 
 Check a build locally:
 
@@ -162,12 +162,12 @@ as `/etc/nginx/conf.d/kao-recomp-cache.conf`; `nginx -t` passed. Checked on the 
 - in Chromium (built-in pane), a new game reached level 1 at 61 fps (draw and texture counts as in the local check),
   with the music stream playing (RMS level only).
 
-Upload a new build (PD204: `assets/` and `game/` of earlier builds stay, for tabs opened before the upload; their
-names are content hashes, so nothing is overwritten. Remove those of builds older than the previous release by hand
+Upload a new build (PD204, PD210: `assets/`, `game/` and `kao-data/pak/` of earlier builds stay, for tabs opened before
+the upload; their names are content hashes (2.2.0's is `kao.pakz`), so nothing is overwritten. Remove those of builds older than the previous release by hand
 now and then):
 
 ```bash
-rsync -rlc --delete --filter='P /assets/***' --filter='P /game/***' --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
+rsync -rlc --delete --filter='P /assets/***' --filter='P /game/***' --filter='P /kao-data/pak/***' --delay-updates --chmod=D755,F644 dist/site/ Debian:/var/www/games.nostalgiarealm.com/kao-recomp/
 ```
 
 Headless:
