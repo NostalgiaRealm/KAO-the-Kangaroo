@@ -27,14 +27,19 @@ Goal (Rick, 2026-12-23): a fun language chooser as the porting rules say, and ev
 
 Rick asked for the release right after his usage reset, 2026-12-23 15:40. The commands are in [releasing.md](releasing.md); the constraints: the main checkout's folder stays untouched, no bare `git stash`, no token printed, no limit provoked on a live host, sudo only through a script Rick runs.
 
-1. [ ] Trial of the macOS workflow: push the commit to the GitHub branch `macos-check` (`gh run list --workflow macos-release.yml`), fix what fails, delete the branch.
-2. [ ] Fill `@@CHECKS@@` in `docs/releases/2.3.0.md` and `@@DESKTOP@@`, `@@CLONE@@` in `docs/functional-parity.md` from the candidate runs (`dist/desktop-linux.log`, `dist/wine.log`, screenshots in `~/.cache/kao-wine/cand`). Commit.
+1. [ ] Trial of the macOS workflow, state of 2026-12-23 17:17:
+   - Apple silicon: every check passes (Metal, 59.5 fps, sound, save, restart, Exit). The packaged site equals the Linux build's.
+   - Intel package under Rosetta (`macos-latest`): chooser and main menu work, Enter on New Game has no effect in two runs. Cause unknown. A low frame rate alone is not it (`check-host-features.mjs` flash8 and flash15 pass).
+   - Intel runner (`macos-15-intel`): "WebGL2 is not available", so it cannot play the game.
+   - The branch `macos-check` on GitHub holds a temporary debug commit that logs the menu (`DBG` lines). Run 51376068138 never got a machine: `gh run rerun 51376068138`, then read the trace. Never merge that commit; delete the branch afterwards.
+   - The matrix on `recomp` still names `macos-15-intel` for x64, where the play step cannot pass: change it once the cause is known.
+2. [x] (macOS result still to add) Fill `@@CHECKS@@` in `docs/releases/2.3.0.md` and `@@DESKTOP@@`, `@@CLONE@@` in `docs/functional-parity.md` from the candidate runs (`dist/desktop-linux.log`, `dist/wine.log`, screenshots in `~/.cache/kao-wine/cand`). Commit.
 3. [ ] `git switch --detach origin/main`, `git merge --no-ff refs/heads/recomp`; the tree equals `recomp`. Tag `v2.3.0`; push `HEAD:main`, `recomp` and the tag to `origin` and `gitlab`; `git switch recomp`.
 4. [ ] From the tag: `KAO_PYTHON=… npm run recomp:build`, `npm run release:archives`, `dist:linux`, `dist:win`; Linux and Wine checks on these files (installer and zip).
 5. [ ] Draft GitHub release, macOS workflow with the Linux `gameTreeSha256`, download its files into `release/2.3.0/`.
 6. [ ] `tools/publish-release.sh 2.3.0`; both releases compared signed out with `SHA256SUMS.txt`.
 7. [ ] `tools/parity/live-switch.mjs` with an open tab and a returning player on 2.2.0; deploy with the rsync in [recomp.md](recomp.md#production-build) (keeps `assets/`, `game/`, `kao-data/pak/`); finish the check; `check-game-cache.py` signed out.
 8. [ ] Fresh clone of the GitHub tag: `npm ci`, module, site, Linux and Windows packages; the same site from the GitLab tag.
-9. [ ] Ready to Play card: it says "English only!" and "no installation needed"; a root script for Rick (backup first, as `/opt/nostalgiarealm-wp/import/maintenance/learning-land-1.1.6/`) for seven languages and the downloads.
+9. [ ] (script is on the server, not run: `/opt/nostalgiarealm-wp/import/maintenance/kao-2.3.0/apply.sh`, only after the deploy) Ready to Play card: it says "English only!" and "no installation needed"; a root script for Rick (backup first, as `/opt/nostalgiarealm-wp/import/maintenance/learning-land-1.1.6/`) for seven languages and the downloads.
 10. [ ] Upload record in `docs/recomp.md`, results in `docs/functional-parity.md`, merged into `main` on both hosts; the private copies in `/home/rick/Documents/Work/Ports/` (`projects/KAO the Kangaroo Recomp/`, `sources.tsv`, the KAO line of `public-build-audit.md`); Rick's memory files.
 11. [ ] No server, browser, emulator or Wine process of these runs left.
