@@ -3,13 +3,14 @@
 // buttons as the kao.set default keys (and Enter in the menus for Jump). The labels and layout follow the 1.x port's
 // touch overlay (index.html there). Shown on touch screens, or after the first touch.
 import { virtualPad } from './gamepad.js';
+import { t, onTextLanguage } from './text.js';
 
 const BUTTONS = [
-  // [standard button index, label, class]
-  [9, 'Pause', 'tc-pause'],
-  [4, '◀ Step', 'tc-small'], [3, '180°', 'tc-small'], [5, 'Step ▶', 'tc-small'],
-  [11, 'Look', 'tc-small'], [10, 'Camera', 'tc-small'], [8, 'Flag', 'tc-small'],
-  [1, 'Tail', 'tc-tail'], [7, 'Glove', 'tc-glove'], [2, 'Punch', 'tc-punch'], [0, 'Jump', 'tc-jump'],
+  // [standard button index, label (text.js), class]
+  [9, 'tPause', 'tc-pause'],
+  [4, 'tStepL', 'tc-small'], [3, '180°', 'tc-small'], [5, 'tStepR', 'tc-small'],
+  [11, 'tLook', 'tc-small'], [10, 'tCamera', 'tc-small'], [8, 'tFlag', 'tc-small'],
+  [1, 'tTail', 'tc-tail'], [7, 'tGlove', 'tc-glove'], [2, 'tPunch', 'tc-punch'], [0, 'tJump', 'tc-jump'],
 ];
 
 export function startTouch(root) {
@@ -18,7 +19,8 @@ export function startTouch(root) {
   const els = [];
   for (const [b, label, cls] of BUTTONS) {
     const el = document.createElement('button');
-    el.textContent = label;
+    const name = () => { el.textContent = label === '180°' ? label : t(label); };
+    name(); onTextLanguage(name);
     el.className = cls;
     el.dataset.button = b;
     (cls === 'tc-small' || cls === 'tc-pause' ? row : pad).appendChild(el);
@@ -73,5 +75,5 @@ export function startTouch(root) {
   const clear = () => { virtualPad.buttons.clear(); virtualPad.axes[0] = virtualPad.axes[1] = 0; knob.style.transform = ''; for (const el of root.querySelectorAll('.held')) el.classList.remove('held'); };
   window.addEventListener('blur', clear);
   window.addEventListener('orientationchange', clear);
-  return { setMode: (m) => { mode = m; if (mode === 'off') clear(); update(); } };
+  return { clear, setMode: (m) => { mode = m; if (mode === 'off') clear(); update(); } };
 }

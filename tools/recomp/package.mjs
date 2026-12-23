@@ -5,13 +5,14 @@
 //   index.html, assets/        the page, its scripts and the game worker (hashed names, vite.recomp.config.js)
 //   build.json                 what was built; names game/<revision>/ for the page
 //   game/<revision>/           kao.wasm, kao.meta.json, kao.codemap.bin (public/game, tools/recomp/build.py)
-//   kao-data/files.json        the original files below, with their sizes, and pak: kao.pakz's page ends
+//   kao-data/files.json        the original files below, with their sizes, and pack: the packed archive's index
 //   kao-data/game/<name>       the installation's data files (kao.pak, the two films, LLload.bmp): no program
 //   kao-data/disc/kao.dat      the one file the game reads from the disc (kao.exe's only disc path is %sDATA\kao.dat)
-//   kao-data/pak/kao.pakz      kao.pak packed page by page (PD199, recomp/web/pak.js): each 64 KB page deflated (raw
-//                              deflate) or, when that saves less than a twentieth, as it is; files.json's pak is
-//                              { size, page, ends: [end of each page in kao.pakz] }. Read by byte ranges like kao.pak.
-//                              Kept in dist/kao-pakz/ between runs while kao.pak is the same.
+//   kao-data/pak/kao-<hash>.pakz   kao.pak packed page by page (PD199, PD210; recomp/web/pak.js): each 64 KB page deflated
+//                              (raw deflate) or, when that saves less than a twentieth, as it is; files.json's pack is
+//                              { file, size, page, order: [the page at each place], ends: [where each place ends] }.
+//                              Read by byte ranges like kao.pak. Kept in dist/kao-pakz/ between runs while its inputs are
+//                              the same. (2.2.0 had kao.pakz in page order and `pak`; its pages, without `pak`, read kao.pak.)
 //   kao.ico                    the page's icon: kao.exe's own (RT_GROUP_ICON, tools/native/export_icon.py), as the 1.x port
 //
 // Next to every file of the page and the module that gzip makes at least a tenth smaller lies <file>.gz (nginx
@@ -22,6 +23,8 @@ import { constants, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSy
 import { dirname, join, relative, resolve } from 'node:path';
 import { deflateRawSync, gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+
+import { bootRuns } from '../../recomp/web/pak.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const SITE = join(ROOT, 'dist/site');
@@ -61,24 +64,35 @@ const files = { game: {}, disc: {} };
 for (const f of GAME_FILES) { copy(join(INSTALLED, f), join(SITE, 'kao-data/game', f)); files.game[f] = statSync(join(INSTALLED, f)).size; }
 for (const f of DISC_FILES) { copy(join(DISC, f), join(SITE, 'kao-data/disc', f)); files.disc[f] = statSync(join(DISC, f)).size; }
 {
-  const PAGE = 64 * 1024, CACHE = join(ROOT, 'dist/kao-pakz'), pak = join(INSTALLED, 'kao.pak');
-  const st = statSync(pak), stamp = `${st.size} ${st.mtimeMs}`, stampFile = join(CACHE, 'stamp');
+  // PD210: the pages in the order the game first reads them (recomp/web/pak-scenes.json: the start, the intro, level 1,
+  // the map, the levels), so that a scene's scattered pages lie side by side and take few requests. The name holds the
+  // content's hash: a page of an earlier version never reads this file with its own list (2.2.0: kao.pakz, `pak`).
+  const PAGE = 64 * 1024, CACHE = join(ROOT, 'dist/kao-pakz'), pak = join(INSTALLED, 'kao.pak'), scenesFile = join(ROOT, 'recomp/web/pak-scenes.json');
+  const st = statSync(pak), stamp = `3 ${st.size} ${st.mtimeMs} ${createHash('sha256').update(readFileSync(scenesFile)).digest('hex')}`, stampFile = join(CACHE, 'stamp');
   if (!existsSync(stampFile) || readFileSync(stampFile, 'utf8') !== stamp) {
     rmSync(CACHE, { recursive: true, force: true });
     mkdirSync(CACHE, { recursive: true });
-    const data = readFileSync(pak), parts = [], ends = [];
+    const data = readFileSync(pak), count = Math.ceil(data.length / PAGE), scenes = JSON.parse(readFileSync(scenesFile, 'utf8')), order = new Set();
+    const add = (runs) => { for (const [first, n] of runs || []) for (let p = first; p < first + n && p < count; p++) order.add(p); };
+    const byTrigger = new Map(scenes.scenes.map((x) => [x.trigger, x.runs]));
+    add(bootRuns(scenes)); add(byTrigger.get(scenes.newGame.after)); add(scenes.newGame.runs);
+    for (const t of scenes.map) add(byTrigger.get(t));
+    for (const x of scenes.scenes) add(x.runs);
+    for (let p = 0; p < count; p++) order.add(p);
+    const parts = [], ends = [];
     let at = 0;
-    for (let i = 0; i * PAGE < data.length; i++) {
-      const raw = data.subarray(i * PAGE, Math.min(data.length, (i + 1) * PAGE)), z = deflateRawSync(raw, { level: 9 });
+    for (const p of order) {
+      const raw = data.subarray(p * PAGE, Math.min(data.length, (p + 1) * PAGE)), z = deflateRawSync(raw, { level: 9 });
       const part = z.length < raw.length * 0.95 ? z : raw;   // shorter than the page: deflated; as long: as it is
       parts.push(part); ends.push(at += part.length);
     }
-    writeFileSync(join(CACHE, 'kao.pakz'), Buffer.concat(parts));
-    writeFileSync(join(CACHE, 'index.json'), JSON.stringify({ size: data.length, page: PAGE, ends }));
+    const all = Buffer.concat(parts);
+    writeFileSync(join(CACHE, 'kao.pakz'), all);
+    writeFileSync(join(CACHE, 'index.json'), JSON.stringify({ file: `kao-${createHash('sha256').update(all).digest('hex').slice(0, 12)}.pakz`, size: data.length, page: PAGE, order: [...order], ends }));
     writeFileSync(stampFile, stamp);
   }
-  copy(join(CACHE, 'kao.pakz'), join(SITE, 'kao-data/pak/kao.pakz'));
-  files.pak = JSON.parse(readFileSync(join(CACHE, 'index.json'), 'utf8'));
+  files.pack = JSON.parse(readFileSync(join(CACHE, 'index.json'), 'utf8'));
+  copy(join(CACHE, 'kao.pakz'), join(SITE, 'kao-data/pak', files.pack.file));
 }
 writeFileSync(join(SITE, 'kao-data/files.json'), JSON.stringify(files));
 const ico = spawnSync('python3', ['-I', join(ROOT, 'tools/native/export_icon.py'), join(INSTALLED, 'kao.exe'), '--output', join(SITE, 'kao.ico')], { stdio: 'inherit' });

@@ -371,6 +371,18 @@ GAME_HOOKS = {
     # the world map: built from three pictures resampled to the mode (mapbuild), drawn each frame (mapdraw)
     0x004AD790: {'hook': 'mapbuild', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
     0x004AE130: {'hook': 'mapdraw', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},
+    # PD206, recomp/host/rumble.js: the routines whose events the Dreamcast release answers with its vibration pack
+    # (evidence/dreamcast-vibration.md). Each hook runs the body and looks at the state around it.
+    0x00463570: {'hook': 'hurt', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},          # damage(n)
+    0x00463690: {'hook': 'hurtpush', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},      # damage(angle, n, heavy)
+    0x0040CCA0: {'hook': 'enemyhit', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},      # Kao's hit against the enemies
+    0x0047DCC0: {'hook': 'beam', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},          # electric beam update(entity)
+    0x00487490: {'hook': 'fan', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},           # hovercraft fan update(entity)
+    0x00488510: {'hook': 'watercraft', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},    # water vehicle update(entity)
+    0x0048C4D0: {'hook': 'snowride', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},      # snowboard trail update(entity)
+    0x00477610: {'hook': 'stuntick', 'pop': 0, 'wrap': True, 'conv': 'cdecl'},      # particle scheduler with the stun stars
+    # PD207, recomp/host/language.js: the text file reader, thiscall(name, mode, from archive)
+    0x004A4870: {'hook': 'textopen', 'pop': 12, 'wrap': True, 'conv': 'thiscall'},
 }
 
 # Byte patches applied to the image before anything is decoded: address -> (original bytes, new bytes, what), hex.

@@ -33,8 +33,10 @@ export const virtualPad = { axes: [0, 0], buttons: new Set() };
 
 // PD204: nothing reaches the game while the page's Options are open (blocked), and Select + Start together, which opens
 // them (options.js), is neither Enter nor Escape.
-export function startGamepad(input, ctrl, blocked = () => false) {
+// PD210: Square / X during the logos or a film skips it (skip: skip.js pad) and is not the punch key until it is let go.
+export function startGamepad(input, ctrl, blocked = () => false, skip = () => false) {
   const held = new Set();
+  let xWas = false, xSkipped = false;
   let aWasUi = false;   // A went down in a menu or on the map: no Space until it is let go
   const poll = () => {
     const pad = [...(navigator.getGamepads?.() || [])].find((p) => p && p.connected);
@@ -48,6 +50,10 @@ export function startGamepad(input, ctrl, blocked = () => false) {
     Atomics.store(input, IN.JOY_X, off ? 0 : Math.round(axisOf(0) * 10000));
     Atomics.store(input, IN.JOY_Y, off ? 0 : Math.round(axisOf(1) * 10000));
     const isDown = (b) => (!!pad && !!pad.buttons[b] && (pad.buttons[b].pressed || pad.buttons[b].value > 0.5)) || virtualPad.buttons.has(b);
+    const x = !!pad && !!pad.buttons[2] && (pad.buttons[2].pressed || pad.buttons[2].value > 0.5);
+    if (x && !xWas && !off && !document.hidden && skip()) xSkipped = true;
+    if (!x) xSkipped = false;
+    xWas = x;
     const chord = isDown(8) && isDown(9);
     // In a menu or on the world map A confirms (recomp/host/dinput.js) and is not also Space, the jump key: the map does
     // not take Enter while Space is down (0x4aea00; PD184).
@@ -57,7 +63,7 @@ export function startGamepad(input, ctrl, blocked = () => false) {
     if (!aDown) aWasUi = false;
     else if (ui) aWasUi = true;
     for (let b = 0; b < 32; b++) {
-      const down = !off && isDown(b) && !(chord && (b === 8 || b === 9));
+      const down = !off && isDown(b) && !(chord && (b === 8 || b === 9)) && !(b === 2 && xSkipped);
       Atomics.store(input, IN.JOY_BUTTONS + b, down ? 1 : 0);
       if (down && BUTTON_KEYS[b] && !(b === 0 && aWasUi)) now.add(BUTTON_KEYS[b]);
     }

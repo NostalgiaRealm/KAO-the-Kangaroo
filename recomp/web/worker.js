@@ -1,6 +1,6 @@
 // Game thread: one run of the recompiled kao.exe (recomp/host/kao.js) from its entry to ExitProcess. It blocks where the
-// original blocks: a Flip waits for the display's next frame (60 Hz, as the original's Flip waits for the vertical
-// blank), Sleep sleeps. The game's clock is real time (timeGetTime and rdtsc read it), so the game paces itself as on
+// original blocks: a Flip waits for the display's next frame (at most 125 a second, PD205; the original's Flip waits for the
+// vertical blank), Sleep sleeps. The game's clock is real time (timeGetTime and rdtsc read it), so the game paces itself as on
 // Windows. Files come from the server as the game reads them: kao.pak (250 MB) by byte ranges into pages the page
 // fetches ahead in parallel (recomp/web/pak.js, PD196) or, when a page is missing, by a synchronous request (allowed
 // in a worker), the rest whole on first read. Frames go to the page as recorder ops (recomp/host/recorder.js),
@@ -16,14 +16,14 @@ import { Vfs } from '../host/vfs.js';
 import { defaultIni } from '../host/config.js';
 import { CTRL, IN } from './shared.js';
 import { pakReader } from './pak.js';
-import { fetchRetry } from './net.js';
+import { gateFetch, gateGetSync, openGate } from './net.js';
+import { LANGUAGES } from '../host/language.js';
+import { TICK_MS } from '../host/pacing.js';
 import { startRecording } from './record.js';
 import pakScenes from './pak-scenes.json';
 
 const post = (msg, transfer) => self.postMessage(msg, transfer || []);
-// the game module's files, tried again while the server refuses (PD204); a missing one is an error
-const get = (url) => fetchRetry(url, undefined, (status, ms) => post({ t: 'net', waiting: true, status, ms }))
-  .then((r) => { post({ t: 'net', waiting: false }); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r; });
+let gate = null;   // net.js, shared with the page (PD210)
 const nap = new Int32Array(new SharedArrayBuffer(4));
 const sleep = (ms) => { if (ms > 0) Atomics.wait(nap, 0, 0, ms); };
 
@@ -31,41 +31,16 @@ const sleep = (ms) => { if (ms > 0) Atomics.wait(nap, 0, 0, ms); };
 // PD171 catch-up limit leaves to the game as the original's disk reads were
 let ioMs = 0;
 
-function syncGet(url, from, to) {
+// PD210: through the gate; a server without byte ranges sends a whole file, kept for the next reads of it
+const wholes = new Map();
+function syncGet(url, size, from, to) {
+  if (wholes.has(url)) return wholes.get(url).subarray(from, to + 1);
   const t = performance.now();
-  try { return syncGetNow(url, from, to); } finally { ioMs += performance.now() - t; }
-}
-
-// PD204: a refused or failed request (429, 503, a lost connection, a cut-off body) is tried again after a pause, the
-// server's Retry-After when it gives one (at most 30 s), else 0.5, 1, 2, 4, 8 s…, for up to RETRY_MS in all; the page
-// says it is waiting. Before, the first such answer stopped the game.
-const RETRY_MS = 120000, AGAIN = new Set([0, 408, 425, 429, 500, 502, 503, 504]);
-function syncGetNow(url, from, to) {
-  const t0 = performance.now();
-  for (let k = 0; ; k++) {
-    let status = 0, wait = Math.min(8000, 500 * 2 ** k), b = null;
-    try {
-      const x = new XMLHttpRequest();
-      x.open('GET', url, false);
-      x.responseType = 'arraybuffer';
-      if (from !== undefined) x.setRequestHeader('Range', `bytes=${from}-${to}`);
-      x.send();
-      status = x.status;
-      const ra = Number(x.getResponseHeader('Retry-After'));
-      if (ra > 0) wait = Math.min(30000, ra * 1000);
-      if (status === 200 || status === 206) {
-        b = new Uint8Array(x.response);
-        // a server that ignores Range sends the whole file
-        if (from !== undefined && status === 200) b = b.length > to ? b.subarray(from, to + 1) : null;
-        else if (from !== undefined && b.length !== to - from + 1) b = null;   // cut off: again
-        if (b) { if (k) post({ t: 'net', waiting: false }); return b; }
-        status = 0;
-      }
-    } catch { status = 0; }   // a network error
-    if (!AGAIN.has(status) || performance.now() - t0 + wait > RETRY_MS) { post({ t: 'net', waiting: false }); throw new Error(`${url}: ${status || 'network error'}`); }
-    post({ t: 'net', waiting: true, status, ms: wait });
-    sleep(wait);
-  }
+  try {
+    const r = gateGetSync(gate, url, size, from, to);
+    if (r.whole && from !== undefined) wholes.set(url, r.whole);
+    return r.bytes;
+  } finally { ioMs += performance.now() - t; }
 }
 
 /** A file read by byte ranges through a cache of 256 KB pages (at most 96 MB kept). */
@@ -75,7 +50,7 @@ function rangedReader(url, size) {
   const page = (n) => {
     let p = pages.get(n);
     if (p) { pages.delete(n); pages.set(n, p); return p; }
-    p = syncGet(url, n * PAGE, Math.min(size, (n + 1) * PAGE) - 1);
+    p = syncGet(url, size, n * PAGE, Math.min(size, (n + 1) * PAGE) - 1);
     pages.set(n, p);
     if (pages.size > MAX) pages.delete(pages.keys().next().value);
     return p;
@@ -93,12 +68,14 @@ function rangedReader(url, size) {
 }
 
 async function start(d) {
+  gate = openGate(new Int32Array(d.gate), d.epoch, (m) => post({ t: 'net', ...m }));
   const { base } = d, moduleDir = base + (d.game || 'game/');
   const ctrl = new Int32Array(d.ctrl), input = new Int32Array(d.input);
   const [meta, codeMap, wasm] = await Promise.all([
-    get(moduleDir + 'kao.meta.json').then((r) => r.json()),
-    get(moduleDir + 'kao.codemap.bin').then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
-    WebAssembly.compileStreaming(get(moduleDir + 'kao.wasm')),
+    gateFetch(gate, moduleDir + 'kao.meta.json', (r) => r.json()),
+    gateFetch(gate, moduleDir + 'kao.codemap.bin', (r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
+    // compiled while it arrives; a server that names another type than application/wasm gets the slower way
+    gateFetch(gate, moduleDir + 'kao.wasm', (r) => (/^application\/wasm/.test(r.headers.get('Content-Type') || '') ? WebAssembly.compileStreaming(r) : r.arrayBuffer().then((b) => WebAssembly.compile(b)))),
   ]);
 
   const vfs = new Vfs();
@@ -106,11 +83,11 @@ async function start(d) {
   for (const [name, size] of Object.entries(d.files.game)) {
     const url = base + 'kao-data/game/' + encodeURIComponent(name);
     // kao.pak: shared pages the page fetches ahead, several at a time (PD196); other large files as before
-    if (name.toLowerCase() === 'kao.pak') vfs.addRanged(name, size, pak = pakReader({ url, size, packed: d.files.pak && { ...d.files.pak, url: base + 'kao-data/pak/kao.pakz' }, get: (a, b) => syncGet(url, a, b), post, scenes: pakScenes, onWait: (ms) => { ioMs += ms; } }));
+    if (name.toLowerCase() === 'kao.pak') vfs.addRanged(name, size, pak = pakReader({ url, size, packed: d.files.pack && { ...d.files.pack, url: base + 'kao-data/pak/' + d.files.pack.file }, get: (a, b) => syncGet(url, size, a, b), post, holding: () => gate.shut() || gate.wait() > 0, scenes: pakScenes, onWait: (ms) => { ioMs += ms; } }));
     else if (size > 8 * 1024 * 1024) vfs.addRanged(name, size, rangedReader(url, size));
-    else vfs.addLazy(name, size, () => syncGet(url));
+    else vfs.addLazy(name, size, () => syncGet(url, size));
   }
-  for (const [name, size] of Object.entries(d.files.disc)) vfs.addLazy('D:\\DATA\\' + name, size, () => syncGet(base + 'kao-data/disc/' + encodeURIComponent(name)));
+  for (const [name, size] of Object.entries(d.files.disc)) vfs.addLazy('D:\\DATA\\' + name, size, () => syncGet(base + 'kao-data/disc/' + encodeURIComponent(name), size));
   // the page's choices (recomp/web/settings.js): 32 bits (PD169) and the camera-relative mode unless tank controls (PD168)
   const o = d.options || {};
   // a recording (record.js) plays in 640x480: the wide modes change the projection, so what the game computes
@@ -145,7 +122,8 @@ async function start(d) {
 
   const t0 = performance.now();
   const CATCH_UP_MS = 80;
-  let modeWant = 0, modeRest = 0, next = 0, idles = 0, held = 0, lastPresent = 0, ioAtPresent = 0, mapSel = -1, mapRest = 0, levelIndex = -1, nextFetched = false, playFrames = 0;
+  let langNow = 1 + LANGUAGES.indexOf(d.language || 'ENG');
+  let modeWant = 0, modeSince = 0, next = 0, vsync = 0, deaf = 0, idles = 0, held = 0, lastPresent = 0, ioAtPresent = 0, mapSel = -1, mapSince = 0, levelIndex = -1, nextFetched = false, playSince = 0;
   const host = {
     vfs, audio,
     screen: { width: 640, height: 480, bits: 16 },
@@ -198,6 +176,24 @@ async function start(d) {
       Atomics.add(ctrl, CTRL.SENT, 1);
     },
     present: () => host.waitFrame(),
+    // PD205: until the display's next picture. The page counts them (CTRL.VSYNC); a frame that took longer than one is
+    // not held up further. Displays faster than the program's own ceiling (a tick of 8 ms per picture) get a picture
+    // per tick. A page whose counter stands still (a covered window) goes on at 60 a second.
+    pace: () => {
+      const now = performance.now();
+      if (rec) { next = next && now - next < 100 ? next + 1000 / 60 : now + 1000 / 60; sleep(next - now); }   // its clock moves a sixtieth per picture
+      else if (Atomics.load(ctrl, CTRL.HZ) > 10000 / TICK_MS + 10) {
+        // the program waits for its next tick by itself; what draws without ticks (the films' loop) gets 6 ms at least
+        sleep(next + 6 - now);
+        next = performance.now();
+      } else {
+        if (Atomics.load(ctrl, CTRL.VSYNC) === vsync) {
+          if (deaf >= 3) { next = next && now - next < 100 ? next + 1000 / 60 : now + 1000 / 60; sleep(next - now); }
+          else deaf = Atomics.wait(ctrl, CTRL.VSYNC, vsync, 60) === 'timed-out' ? deaf + 1 : 0;
+        } else deaf = 0;
+        vsync = Atomics.load(ctrl, CTRL.VSYNC);
+      }
+    },
     waitFrame: () => {
       flushAudio();
       idles = 0;
@@ -211,12 +207,12 @@ async function start(d) {
       }
       if (hiddenSince) held += performance.now() - hiddenSince;
       Atomics.store(ctrl, CTRL.PHASE, host.skip ? host.skip.phase() : 0);
-      // PD202: the page's shape asks for another mode: changed once the ask has stood 10 frames, while the game shows
+      // PD202: the page's shape asks for another mode: changed once the ask has stood a sixth of a second, while the game shows
       // no picture made for the old one (the world map's, a loading or splash picture) and plays no logo or film
       if (host.changeMode) {
         const want = Atomics.load(ctrl, CTRL.MODE);
-        if (want !== modeWant) { modeWant = want; modeRest = 0; }
-        else if (want && ++modeRest >= 10) {
+        if (want !== modeWant) { modeWant = want; modeSince = performance.now(); }
+        else if (want && performance.now() - modeSince >= 160) {
           const w = want >>> 16, h = want & 0xFFFF;
           if ((w !== host.screen.width || h !== host.screen.height) && !game.m.u32[0x6473cc >> 2] && !host.pictureUp
             && !(host.skip && host.skip.phase())) {
@@ -233,24 +229,23 @@ async function start(d) {
       Atomics.store(ctrl, CTRL.ROW, game.m.u32[0x55ac3c >> 2] | 0);
       Atomics.store(ctrl, CTRL.SCENE, game.m.u32[0x55a888 >> 2] | 0);
       Atomics.store(ctrl, CTRL.SCENE + 1, game.m.u32[0x55a88c >> 2] | 0);
-      // PD198: the level selected on the world map (0x6473c4), once the selection rests there 20 frames, is fetched
+      // PD198: the level selected on the world map (0x6473c4), once the selection rests there a third of a second, is fetched
       // before Enter; 10 s into a level (New game: map index 0), the map's next level, so that it is there when this
       // one is finished (a map selection replaces it)
       if (pak && pak.mapSelected) {
         const u32 = game.m.u32, sel = u32[0x6473cc >> 2] && !u32[0x557d40 >> 2] ? u32[0x6473c4 >> 2] : -1;
         if (sel !== mapSel) {
           if (sel < 0 && mapSel >= 0) { levelIndex = mapSel; nextFetched = false; }
-          mapSel = sel; mapRest = 0;
-        } else if (sel >= 0 && ++mapRest === 20) pak.mapSelected(sel);
+          mapSel = sel; mapSince = performance.now();
+        } else if (sel >= 0 && mapSince && performance.now() - mapSince >= 330) { mapSince = 0; pak.mapSelected(sel); }
         if (u32[0x55b07c >> 2] && !u32[0x6473cc >> 2] && !u32[0x557d40 >> 2]) {
-          if (++playFrames === 600 && !nextFetched) { nextFetched = true; pak.mapSelected(Math.max(levelIndex, 0) + 1); }
-        } else playFrames = 0;
+          if (!playSince) playSince = performance.now();
+          else if (!nextFetched && performance.now() - playSince >= 10000) { nextFetched = true; pak.mapSelected(Math.max(levelIndex, 0) + 1); }
+        } else playSince = 0;
       }
-      const now = performance.now();
-      next = next && now - next < 100 ? next + 1000 / 60 : now + 1000 / 60;
       // a skip of the logos (recomp/host/skip.js) is not paced: the original plays them out as fast as it can
       const fast = host.skip && host.skip.fast();
-      if (!fast) sleep(next - performance.now());
+      if (!fast) host.pace();
       // PD171: at most 80 ms of the game's time per frame (the 1.x port's PD087). kao.exe 0x44aad0 runs every 8 ms tick
       // that has passed since its last frame; a device that cannot keep up then runs slower instead of falling further
       // behind. Only the game's clock (timeGetTime, the counters) skips the rest; the sound clock keeps real time.
@@ -261,7 +256,14 @@ async function start(d) {
       // once, as a slow disk did on Windows.
       const t = performance.now() - t0 - held, ran = t - lastPresent - (ioMs - ioAtPresent);
       if (lastPresent && !fast && !rec && ran > CATCH_UP_MS) clock.offsetUs += Math.round((ran - CATCH_UP_MS) * 1000);
+      if (host.steadyMenu && !rec) host.steadyMenu(Math.min(ran, CATCH_UP_MS));
       lastPresent = t; ioAtPresent = ioMs;
+      // PD206: the frame's vibration pulse, if any
+      const pulse = host.rumble && host.rumble.take();
+      if (pulse) post({ t: 'rumble', pulse });
+      // PD207: another language from the settings, once the game has its menu font
+      const lang = Atomics.load(ctrl, CTRL.LANG);
+      if (lang && lang !== langNow && !rec && host.setLanguage && host.setLanguage(LANGUAGES[lang - 1])) langNow = lang;
       if (host.menuPointerFrame) host.menuPointerFrame();
       if (rec) rec.frame(game);
       else if (host.runThreads) host.runThreads();
@@ -297,3 +299,4 @@ self.onmessage = (e) => {
   if (e.data.t !== 'start') return;
   start(e.data).catch((err) => post({ t: 'crash', message: String(err && err.message ? err.message : err), stack: err && err.stack }));
 };
+post({ t: 'up' });   // the script is here (main.js newWorker)

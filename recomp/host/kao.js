@@ -18,6 +18,9 @@ import { installWidescreen } from './widescreen.js';
 import { installMenuPointer } from './menu-pointer.js';
 import { installHudShape } from './hud-shape.js';
 import { installDefectFixes } from './defects.js';
+import { installRumble } from './rumble.js';
+import { installLanguage } from './language.js';
+import { installPacing } from './pacing.js';
 
 export { GameExit };
 
@@ -56,6 +59,9 @@ export class Game {
     installMenuPointer(m, host);
     installHudShape(m, host);
     installDefectFixes(m, host);
+    installRumble(m, host);
+    installLanguage(m, host);
+    installPacing(m, host);
     if (host.installHooks) host.installHooks(m, this);
     this.unbound = Object.values(this.meta.thunks).filter((n) => !m.bound.has(n));
     return this;
