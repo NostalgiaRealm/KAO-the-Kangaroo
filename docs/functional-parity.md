@@ -71,7 +71,15 @@ New work on the finished port: the shared porting rules that came after 2.2.0 ([
 
 ### Desktop packages
 
-@@DESKTOP@@
+Trial packages of 2026-12-23 14:15 (the final files are checked again at the release). `tools/desktop-check.mjs` plays the same route in each: chooser, Nederlands, films skipped, level 1 with sound, the save, Exit, a restart with language and save.
+
+| Package | Where | Result |
+|---|---|---|
+| Linux x64, unpacked | Xvfb, software drawing | pass: shell, play (24 fps in software), navigation, verify, closed, quiet |
+| Windows installer | Wine 11.23 Staging, fresh prefix, Xvfb | pass: installs in 22 s; first picture between 2 and 4 s; two cold starts, two restarts; play at 60 fps with sound; save kept; Exit |
+| Windows zip | the same, a prefix of its own | pass: first picture between 9 and 13 s in a new prefix, within 2 s after that; play at 60 fps with sound; save kept; Exit |
+
+Not tested: Windows itself. macOS: see the release's workflow run.
 
 ### Public source and self-hosting
 

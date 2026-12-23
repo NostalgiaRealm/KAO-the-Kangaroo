@@ -104,7 +104,8 @@ if (opt('cdp')) {
 } else {
   const exe = opt('exe', `release/${version}/linux-unpacked/kao-the-kangaroo`), source = exe === 'source', profile = mkdtempSync(join(tmpdir(), 'kao-desktop-'));
   const env = { ...process.env, KAO_USER_DATA: profile }; delete env.ELECTRON_RUN_AS_NODE;
-  const flags = process.platform === 'linux' ? ['--no-sandbox', '--ozone-platform=x11', '--disable-dev-shm-usage'] : [];
+  // silent on the speakers; the sound is measured in the page before that
+  const flags = ['--mute-audio', ...(process.platform === 'linux' ? ['--no-sandbox', '--ozone-platform=x11', '--disable-dev-shm-usage'] : [])];
   const software = args.includes('--software') || (process.platform === 'linux' && !args.includes('--headed')) ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
   const start = async () => {
     const app = await _electron.launch({ ...(source ? { args: ['.', ...flags, ...software], cwd: ROOT } : { executablePath: resolve(ROOT, exe), args: [...flags, ...software] }), env, timeout: 90000 });

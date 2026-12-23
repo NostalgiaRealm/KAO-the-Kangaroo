@@ -48,7 +48,7 @@ one() { # tag display port
     stop
   }
   drive() { # mode
-    ( cd "$(dirname "$exe")" && W wine "$exe" --remote-debugging-port="$port" >"$out/$tag-$1.txt" 2>&1 & )
+    ( cd "$(dirname "$exe")" && W wine "$exe" --mute-audio --remote-debugging-port="$port" >"$out/$tag-$1.txt" 2>&1 & )
     timeout 200 node "$root/tools/desktop-check.mjs" --cdp "$port" --mode "$1" --out "$out/$tag" 2>&1 | tee -a "$log" || say "FAIL $1"
     stop
   }
