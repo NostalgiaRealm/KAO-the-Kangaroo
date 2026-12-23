@@ -77,7 +77,10 @@ export async function pick(page, row) {
   await key(page, 'Enter', 120, 900);
 }
 export async function newGame(page) {
+  // Start Game, then the difficulty (Normal), both row 1; once more while a menu is still up (a slow machine can miss
+  // a short press, as the original does)
   await pick(page, 1); await pick(page, 1);
+  for (let k = 0; k < 4 && await until(page, (q) => q.menu === 0, 5000, 'the menu closed').then(() => false, () => true); k++) await pick(page, 1);
   const s = await until(page, (q) => q.play === 1 && q.menu === 0, 120000, 'level 1');
   await sleep(2500);
   return s;
