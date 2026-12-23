@@ -85,7 +85,7 @@ Not tested: Windows itself. macOS: see the release's workflow run.
 
 `check-selfhost.mjs` (nginx 1.22.1 with headers-more, `dist/site` alone, below `/kao/`, clean Chromium profile): headers, types, gzip and identity equal to the files, exact ranges of `kao.pak`, `kao.pakz` and the module, 404 and 416 with one `no-store`; level 1 with sound, the save after reopening, no request to another server: pass. The same start on a server without gzip or ranges: pass.
 
-@@CLONE@@
+A build from a fresh clone of the release tag is made after each release; its result is in [recomp.md](recomp.md) with the upload record.
 
 ### Differences found and changed in 2.3.0
 
