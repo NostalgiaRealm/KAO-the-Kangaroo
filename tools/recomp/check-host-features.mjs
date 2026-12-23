@@ -104,8 +104,9 @@ if (!isMainThread) {
   await Promise.all(Array.from({ length: Number(process.env.KAO_LANES || 14) }, lane));
   runs.sort((a, b) => names.indexOf(a.name) - names.indexOf(b.name));
   for (const r of runs) console.log(r.status.padEnd(5), r.name.padEnd(9), r.error || '', JSON.stringify(r.result));
-  const f = runs.filter((r) => /^flash/.test(r.name)).map((r) => r.result && r.result.options);
-  if (f.some((ms) => Math.abs(ms - f[0]) > 40)) { console.log('fail  the menu flash depends on the rate:', f.join(' ')); process.exitCode = 1; }
+  // against 60 fps: within 40 ms, or two frames where a frame takes longer
+  const f = runs.filter((r) => /^flash/.test(r.name)).map((r) => ({ hz: Number(r.name.slice(5)), ms: r.result && r.result.options })), at60 = f.find((x) => x.hz === 60)?.ms;
+  if (f.some((x) => !(Math.abs(x.ms - at60) <= Math.max(40, 2000 / x.hz)))) { console.log('fail  the menu flash depends on the rate:', f.map((x) => x.ms).join(' ')); process.exitCode = 1; }
   const out = process.argv.indexOf('--json'); if (out > 0) writeFileSync(process.argv[out + 1], JSON.stringify(runs, null, 1));
   if (runs.some((r) => r.status !== 'pass')) process.exitCode = 1;
 }
