@@ -90,7 +90,7 @@ jobs:
           require("assert").deepEqual([r.status, r.gameTreeSha256], ["passed", process.env.KAO_GAME_TREE]);'
       # on the machine's own graphics (Metal; SwiftShader gives no WebGL 2 on macOS)
       - name: Play level 1 in the packaged app
-        timeout-minutes: 15
+        timeout-minutes: 25
         run: |
           set -euo pipefail
           node node_modules/electron/install.js

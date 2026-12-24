@@ -45,6 +45,20 @@ async function exitGame(page) {
   if (!page.isClosed()) await pick(page, 1).catch(() => {}); // No, Yes, as New game's question
   return gone;
 }
+// An x64 app on an Apple silicon Mac: Rosetta translates the game's module while it runs, seconds per frame at first.
+// There, and only there, the check waits until the game draws more than 10 frames a second; the seconds are reported.
+const ROSETTA = process.platform === 'darwin' && /x64/.test(EXE_ARCH()) && spawnSync('sysctl', ['-n', 'hw.optional.arm64']).stdout?.toString().trim() === '1';
+function EXE_ARCH() { const i = process.argv.indexOf('--exe'); return i > 0 ? spawnSync('lipo', ['-archs', process.argv[i + 1]]).stdout?.toString().replace('x86_64', 'x64') || '' : process.arch; }
+async function settle(page) {
+  if (!ROSETTA) return undefined;
+  const t0 = Date.now();
+  for (let fps = 0; Date.now() - t0 < 300000;) {
+    const a = await state(page), t = Date.now(); await sleep(3000);
+    fps = ((await state(page)).frames - a.frames) / ((Date.now() - t) / 1000);
+    if (fps > 10) break;
+  }
+  return Math.round((Date.now() - t0) / 1000);
+}
 async function play(page) {
   const r = {};
   await page.waitForSelector('#start.art', { timeout: 90000 });
@@ -54,7 +68,9 @@ async function play(page) {
   if (await focused(page) !== 'NEE') await page.focus('.ch-oval[data-lang=NEE]');
   await page.keyboard.press('Enter');
   await toMenu(page); await sleep(500); await shot(page, 'menu');
+  const menu = await settle(page);
   await newGame(page);
+  const level = await settle(page); if (ROSETTA) r.rosettaSeconds = { menu, level };
   const a = await state(page), t = Date.now();
   let loud = 0;
   await page.keyboard.down('ArrowUp');
@@ -79,6 +95,7 @@ async function verify(page) {
   r.saves = await saves(page); assert.ok(r.saves.includes('current.sav'), 'the save is gone');
   await page.keyboard.press('Enter');
   await toMenu(page); await sleep(500); await shot(page, 'menu-again');
+  await settle(page);
   r.exit = await exitGame(page); assert.ok(r.exit, 'Exit did not close the app');
   return r;
 }
