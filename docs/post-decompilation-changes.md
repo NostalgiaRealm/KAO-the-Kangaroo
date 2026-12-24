@@ -5509,3 +5509,57 @@ stopped the game at the first refusal; after it, the page waited 2 s per Retry-A
 `B-SETTINGS`: 20 stops measured (270…5,400 lines on a 1,080-line canvas), an injected framebuffer failure fell back
 to 4× MSAA with the message, F9 held 700 ms toggled once and the game's F9 stayed up. `B-ANDROID-PERF` (800×360,
 DPR 2, 8× CPU throttle, 100 ms / 20 Mbit/s): 32 fps.
+
+## PD205 — The display's frame rate over the original's 8 ms ticks (2026-12-23)
+
+**Original.** The game loop `0x44aad0` advances the world in fixed ticks of 8 ms by the clock (`0x4a4cb0`) and then draws once; a frame covers the ticks that have passed, at least one. Movement, physics and timers count ticks, so the world's speed does not depend on the frame rate. One thing counts drawn frames: the flash of a chosen menu row, `0x55ac30`, goes down by one per frame (`0x459e40`) and the row's action runs at zero.
+**Port until 2.2.0.** Every Flip waited for a sixtieth of a second: 60 fps at most, on any display.
+**Now.** A Flip waits for the display's next refresh, which the page counts for the game thread (`CTRL.VSYNC`, `CTRL.HZ`; `recomp/web/worker.js` `pace()`). `recomp/host/pacing.js` holds the menu flash at its length at 60 fps. No level code changed.
+**Remaining limit.** 125 different pictures a second is the most the program can make (one tick each); a faster display repeats some. Interpolating between ticks would draw states the original never has and is not done.
+**Checks.** `tools/recomp/check-framerate.mjs`: the same timed route in level.01 at 30, 50, 60, 75, 90, 100, 120, 125 fps and at uneven frame times, compared with the 60 fps run in distance, jump height and elapsed ticks: 10 of 10 pass; the menu flash in `check-host-features.mjs` (60, 125 and 240 Hz). Headless Chromium shows at most 60 pictures a second, so rates above it are measured on the headless clock, not on a fast display.
+
+## PD206 — Controller vibration after the Dreamcast release (2026-12-23)
+
+**Original.** The Windows program has the texts and the flag of a vibration pack (`#UseVibPack#`, `0x4d8a0c`) and no code that drives one. The Dreamcast release has it (library `pdVib Ver 2.01`). Every call, its values and the matching Windows routine: [evidence/dreamcast-vibration.md](../evidence/dreamcast-vibration.md).
+**Now.** Read-only hooks around the matching routines (`tools/recomp/build.py`, `recomp/host/rumble.js`) decide from the routine's own state whether its event happened. At most one pulse goes out per drawn frame, the last one asked for, as on the Dreamcast. `recomp/web/vibration.js` plays it on the controller that plays. The setting is on by default, with the Dreamcast menu's test pulse when switched on. Pause, the settings, loss of focus, a hidden page, a disconnect and the end of the game stop it, and nothing is made up afterwards.
+**Adaptation.** The pack has one motor with a frequency (15–50 Hz); a browser pad has a strong and a weak motor of fixed frequency. The strong motor gets the strength, the weak one a share that grows with the frequency.
+**Checks.** Simulated controllers and logged commands only: `check-host-features.mjs` (all levels) and `check-page.mjs`. No physical controller was felt.
+
+## PD207 — The language can change while the game runs (2026-12-23)
+
+**Original.** `0x4516b0` reads `text/localize.win/denis.<language>` once at the start; the menu font `0x458080` has 44 fixed letters and 12 places for accented ones, filled once.
+**Now.** `recomp/host/language.js` calls both again at a present, with emptied places; each language's table and font pages are kept for a later change back. The choice of the settings reaches the game in the next frame, in a level as well.
+**Checks.** `check-host-features.mjs` (all seven languages in a row, headless), `check-page.mjs` (in a level).
+
+## PD208 — Corrected Polish texts (2026-12-23)
+
+The 2006 Polish release and the GOG release carry a corrected `denis.pl` with the same keys ([evidence/editions.md](../evidence/editions.md)). `recomp/host/language.js` puts those strings into the table after it is read. `kao.pak` is unchanged.
+
+## PD209 — Language chooser in the game's own art (2026-12-23)
+
+**Before.** A plain start card with a select box.
+**Now.** The first screen is the original disc launcher's picture (`original-game/disc/data/eng_normal.jpg`, cut out with `mask.bmp`): a language on each of its seven ovals in the letters of the game's menu, Kao's glove as the pointer, which punches the chosen oval with the game's own sounds. One press starts the game in that language. Mouse, touch, keyboard and controller work; the last choice has the focus, else the browser's language. An upright screen has its own layout. The pictures come from `tools/recomp/build-chooser-art.py`; nothing in them is generated. The page's own texts follow the language (`recomp/web/text.js`).
+**Checks.** `tools/recomp/check-chooser.mjs`: Chromium all seven languages by each kind of input, Firefox and WebKit three, five screen shapes; the game's texts afterwards are those of the choice.
+
+## PD210 — One-press skip, F9, one gate for refused requests, fewer requests (2026-12-23)
+
+- **Skip.** One press of E, Square / X, the Skip button or a tap skips the logos or a film at once; before, E had to be held. The press is used up until it is let go. The button is a setting (Show skip button).
+- **F9** hides and shows everything the port lays over the picture (⚙, settings, Skip, FPS counter, touch controls, messages); it was the ⚙ only. Three fingers or Select + Start bring it back without a keyboard. A setting that is off stays off.
+- **Refusals.** All downloads of the page and the game thread go through one gate (`recomp/web/net.js`): after a 429, 503, a failed or a cut-off request nobody asks again until Retry-After or 1, 2, 4, 8, 16, 30 s are over; then the page offers a new try. The worker's script goes through it too. An answer counts only with the status, range and length asked for.
+- **Requests.** `kao-data/pak/kao-<hash>.pakz` holds the pages in the order the game first reads them, requests are up to 2 MB, and a cut-off one asks only for the rest. A cold start to level 1 makes 49 requests (2.2.0: 124). Tabs of 2.2.0 keep reading `kao.pakz`, which an upload leaves in place.
+- **Checks.** `check-page.mjs`, `check-rate-limit.mjs`, `check-pak.mjs`, `tests/recomp-net.test.js`; counts in [hosting.md](hosting.md#request-limits).
+
+## PD211 — FPS counter (2026-12-23)
+
+Show FPS counter in the settings, off by default and remembered: the pictures drawn in the last half second, at the left edge clear of the HUD and the touch controls (`recomp/web/fps.js`).
+
+## PD212 — Desktop app (2026-12-23)
+
+The same site in an Electron window for Windows, Linux and macOS (`electron/`, `electron-builder.json`): served by the app itself under `kao://game` with the isolation headers and byte ranges, without network access. The game's own Exit closes the app. It reads `kao.pak` from the disk, so the packages leave out `kao.pakz`. Saves live in `<appData>/KAO the Kangaroo`, apart from a browser's. Under Wine only, ANGLE uses Vulkan. Build and checks: [building.md](building.md).
+
+## PD213 — Short presses on a slow machine (2026-12-24)
+
+- **Original.** `kao.exe` reads the keyboard once per pass of its loop, so a press that comes and goes within one frame is not seen. The port did the same, for keys, touch buttons and controller buttons.
+- **Found.** The macOS Intel package under Rosetta on GitHub's machines: the menu's first frames took about 3 seconds each, and Enter (0.12 s) on New Game did nothing.
+- **Port.** A new press carries a mark (`SRC.FRESH`, `recomp/web/shared.js`) that keeps the key down until the game has had one whole frame to read it; the worker removes it (`agePresses`). A tap on a touch button between two readings of the pad counts too (`virtualPad.tapped`). A key held longer than two frames behaves as before; a shorter one lasts two frames at most.
+- **Checks.** `tests/recomp-input.test.js`; `check-host-features.mjs` cases `tap8`, `tap60` (one frame is enough for a menu row); `check-page.mjs --cases short` in Chromium, Firefox and WebKit: keyboard, controller and touch while the game thread is held. It fails with the mark taken out.

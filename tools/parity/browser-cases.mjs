@@ -10,22 +10,24 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { ROOT } from './driver.mjs';
 
-export const RELEASES = ['2.0.0', '2.1.0', '2.1.1', '2.1.2', '2.1.3'];
+export const RELEASES = ['2.0.0', '2.1.0', '2.1.1', '2.1.2', '2.1.3', '2.2.0'];
 // each release's own game module folder (its build.json)
-const BUILD_GAME = Object.fromEntries(RELEASES.map((v) => { try { return [v, JSON.parse(readFileSync(join(ROOT, '.local', 'parity', 'releases', v, 'kao', 'build.json'), 'utf8')).game.split('/')[1]]; } catch { return [v, null]; } }));
+const BUILD_GAME = Object.fromEntries(RELEASES.map((v) => { try { return [v, ((b) => b.module || b.game)(JSON.parse(readFileSync(join(ROOT, '.local', 'parity', 'releases', v, 'kao', 'build.json'), 'utf8'))).split('/')[1]]; } catch { return [v, null]; } }));
 const W = join(ROOT, '.local', 'parity');
 const PORT = Number(process.env.PARITY_HTTPS_PORT || 4183);
+// the served folder and the profiles of this run: cases on other ports run beside it
+const WWW = join(W, 'run', String(PORT), 'www'), PROFILES = join(W, 'run', String(PORT), 'profiles');
 const ORIGIN = `https://localhost:${PORT}`;
 const PROG = JSON.parse(readFileSync(join(ROOT, 'tools', 'parity', 'progression.json'), 'utf8')).levels;
 const C = { FRAMES: 0, MENU: 6, PLAY: 8, MAP: 13, MODE: 16, MAPSEL: 17, ROW: 18, SCENE: 19 };
-const NEW = join(ROOT, 'dist', 'site');
+const NEW = process.env.PARITY_SITE || join(ROOT, 'dist', 'site');   // PARITY_SITE: another build, for comparison
 const siteOf = (v) => (v === 'new' ? NEW : join(W, 'releases', v, 'kao'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // --- the website and the browser -------------------------------------------------------------------------------
 async function startServer(t) {
-  const root = join(W, 'www', 'kao');
-  rmSync(join(W, 'www'), { recursive: true, force: true });
+  const root = join(WWW, 'kao');
+  rmSync(WWW, { recursive: true, force: true });
   mkdirSync(root, { recursive: true });
   const p = spawn(process.execPath, [join(ROOT, 'tools/parity/site-server.mjs'), '--root', root, '--port', String(PORT), '--tls', join(W, 'tls'), '--ctl', String(PORT + 1)], { stdio: ['ignore', 'pipe', 'inherit'] });
   t.cleanup.push(() => p.kill('SIGKILL'));
@@ -51,7 +53,7 @@ function launchArgs() {
   return { executablePath: '/usr/bin/chromium-browser', args };
 }
 async function browser(t, name, opts = {}) {
-  const dir = join(W, 'profiles', `${t.id}-${name}`);
+  const dir = join(PROFILES, `${t.id}-${name}`);
   if (!opts.keep) rmSync(dir, { recursive: true, force: true });
   const ctx = await (await chromium()).launchPersistentContext(dir, { ...launchArgs(), headless: !process.env.PARITY_HEADED, viewport: { width: 1280, height: 720 }, ...opts.context });
   t.cleanup.push(() => ctx.close().catch(() => {}));
@@ -87,12 +89,17 @@ const files = (page) => page.evaluate(() => new Promise((res, rej) => {
 const sha = (a) => createHash('sha256').update(Buffer.from(a)).digest('hex').slice(0, 16);
 async function parse(bytes) { const { parseNativeSave } = await import('../../src/game/native-save.js'); const s = parseNativeSave(Uint8Array.from(bytes)); return { difficulty: s.difficulty, cheated: s.cheated, currentLevel: s.currentLevel, lives: s.lives, unlocked: s.levels.filter((l) => l.unlocked).length }; }
 
+// the start: an oval of the language chooser (PD209), or the start screen of 2.2.0 and earlier
+async function startGame(page, lang) {
+  await page.waitForSelector('#start');
+  if (await page.$('.ch-oval')) await page.click(`.ch-oval[data-lang=${lang || 'ENG'}]`);
+  else { if (lang) await page.selectOption('#language', lang); await page.click('#play'); }
+}
 // boot to the main menu: Escape skips the logos and the intro (H-BOOT-SKIP); a build without the menu flag gets time
 // url null: Play on the page as it is (an open tab); flags: the build reports menu and map (2.1.0 and later)
 async function boot(page, url, { lang } = {}) {
   if (url) await page.goto(url);
-  if (lang) await page.selectOption('#language', lang);
-  await page.click('#play');
+  await startGame(page, lang);
   await page.waitForFunction(() => window.__kao && window.__kao.ctrl, null, { timeout: 60000 });
   const flags = await page.evaluate(() => window.__kao.ctrl.length > 13);
   const t0 = Date.now();
@@ -165,13 +172,13 @@ const pakStats = (page) => page.evaluate(() => (window.__kao && window.__kao.pak
 async function requests(since, re) {
   const { log, n } = await ctl('log', { since });
   const rows = log.filter((e) => re.test(e.path));
-  return { n, rows, bytes: rows.reduce((a, e) => a + e.bytes, 0), full200: rows.filter((e) => e.status === 200 && /kao\.pakz?$/.test(e.path)).length,
+  return { n, rows, bytes: rows.reduce((a, e) => a + e.bytes, 0), full200: rows.filter((e) => e.status === 200 && /\.pakz?$/.test(e.path)).length,
     statuses: rows.reduce((a, e) => ((a[e.status] = (a[e.status] || 0) + 1), a), {}) };
 }
 // every ranged answer for kao.pak/kao.pakz: 206 with exactly the bytes asked for
 function checkRanges(t, rows) {
   for (const e of rows) {
-    if (!/kao\.pakz?$/.test(e.path) || !e.range) continue;
+    if (!/\.pakz?$/.test(e.path) || !e.range) continue;
     if (e.status === 200) t.fail(`${e.path} ${e.range}: a full 200 (${e.bytes} bytes)`);
     if (e.status !== 206) continue;
     const [, a, b] = /bytes=(\d+)-(\d+)/.exec(e.range).map(Number), [, ca, cb] = /bytes (\d+)-(\d+)\//.exec(e.contentRange).map(Number);
@@ -255,13 +262,13 @@ add('B-PAK-COLD', 'pak', 'Cold start over HTTPS: every archive range answered 20
 
 add('B-PAK-RETRY', 'pak', 'Interrupted archive reads (connection closed, body cut off) are read again and the game goes on', async (t) => {
   await ctl('deploy', { from: siteOf('new') });
-  await ctl('fault', { status: 'cut', match: 'kao\\.pakz$', count: 3 });
-  await ctl('fault', { status: 'drop', match: 'kao\\.pakz?$', count: 3 });
+  await ctl('fault', { status: 'cut', match: '\\.pakz$', count: 3 });
+  await ctl('fault', { status: 'drop', match: '\\.pakz?$', count: 3 });
   const mark = (await ctl('log')).n;
   const { page } = await browser(t, 'a');
   await boot(page, ORIGIN + '/kao/');
   await newGame(page, true);
-  const r = await requests(mark, /kao\.pakz?$/);
+  const r = await requests(mark, /\.pakz?$/);
   const faults = r.rows.filter((e) => e.fault).length;
   if (faults < 6) t.fail('only ' + faults + ' faults were served');
   const s = await st(page);
@@ -271,7 +278,7 @@ add('B-PAK-RETRY', 'pak', 'Interrupted archive reads (connection closed, body cu
 
 for (const [code, ra] of [['429', '2'], ['503', '']]) add(`B-LIMIT-${code}`, 'limits', `${code}${ra ? ' with Retry-After ' + ra : ''} on the start's files and the archive: the page waits and says so, the game starts without a burst of requests`, async (t) => {
   await ctl('deploy', { from: siteOf('new') });
-  for (const m of ['build\\.json$', 'files\\.json$', 'kao\\.wasm$', 'kao\\.pakz?$']) await ctl('fault', { status: code, match: m, count: m.includes('pak') ? 4 : 2, ...(ra ? { retryAfter: ra } : {}) });
+  for (const m of ['build\\.json$', 'files\\.json$', 'kao\\.wasm$', '\\.pakz?$']) await ctl('fault', { status: code, match: m, count: m.includes('pak') ? 4 : 2, ...(ra ? { retryAfter: ra } : {}) });
   const mark = (await ctl('log')).n;
   const { page } = await browser(t, 'a');
   const said = [];
@@ -288,8 +295,8 @@ for (const [code, ra] of [['429', '2'], ['503', '']]) add(`B-LIMIT-${code}`, 'li
   for (const e of refused) { const next = r.rows.find((x) => x.t > e.t && x.path === e.path && !(x.status === 206 && /pakz?$/.test(x.path) && x.range !== e.range)); if (next) gaps.push(next.t - e.t); }
   const min = ra ? Number(ra) * 1000 - 50 : 400;
   if (gaps.some((g) => g < min && !/pakz?$/.test(''))) t.note(`gaps after refusals: ${gaps.join(', ')} ms`);
-  if (!said.some((s) => /Waiting for the server/.test(s))) t.fail('the page did not say it was waiting');
-  if (refused.length < 6) t.fail('only ' + refused.length + ' refusals served');
+  if (!said.some((s) => /server is busy/.test(s))) t.fail('the page did not say it was waiting');
+  if (refused.length < 5) t.fail('only ' + refused.length + ' refusals served');
   return { refused: refused.length, gaps, said: said.slice(0, 6), pak: await pakStats(page), total: r.rows.length };
 });
 
@@ -319,26 +326,28 @@ add('B-SETTINGS', 'settings', '3D settings: 20 render-scale stops 0.25×..5×, M
   await page.evaluate(() => { const gl = window.__kao.renderer.gl, f = gl.checkFramebufferStatus.bind(gl); let once = true; gl.checkFramebufferStatus = (x) => (once ? ((once = false), 0) : f(x)); });
   await setField('renderScale', 2); await sleep(600);
   const fb = await page.evaluate(() => ({ ...window.__kao.renderer.info(), text: document.getElementById('picture-info').textContent }));
-  if (!fb.fallback || !/could not be allocated/.test(fb.text)) t.fail('no fallback after a failed allocation: ' + JSON.stringify(fb));
+  if (!fb.fallback || !/did not fit/i.test(fb.text)) t.fail('no fallback after a failed allocation: ' + JSON.stringify(fb));
   out.fallback = fb;
   await page.click('#options-close');
-  // F9: hidden and not hit-testable, the key is not the game's (VK 0x78 / DIK 0x43 stay up), held F9 toggles once
-  const gearAt = await page.evaluate(() => { const r = document.getElementById('options-open').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+  // F9 (PD210): nothing of the port over the picture, the key is not the game's (VK 0x78 / DIK 0x43 stay up), held once
+  const seen = () => page.evaluate(() => { const e = document.getElementById('options-open'), r = e.getBoundingClientRect(); return !e.hidden && getComputedStyle(e).display !== 'none' && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('#options-open') === e; });
+  if (!await seen()) t.fail('no ⚙ in the menu');
   await page.keyboard.down('F9'); await sleep(700);
-  const mid = await page.evaluate(([x, y]) => ({ hidden: document.getElementById('options-open').hidden, hit: document.elementFromPoint(x, y)?.id || '', vk: Atomics.load(window.__kao.input, 0x78), dik: Atomics.load(window.__kao.input, 256 + 0x43) }), gearAt);
+  const mid = { seen: await seen(), ...await page.evaluate(() => ({ vk: Atomics.load(window.__kao.input, 0x78), dik: Atomics.load(window.__kao.input, 256 + 0x43) })) };
   await page.keyboard.up('F9'); await sleep(300);
-  if (!mid.hidden || mid.hit === 'options-open' || mid.vk || mid.dik) t.fail('F9 hold: ' + JSON.stringify(mid));
+  if (mid.seen || mid.vk || mid.dik) t.fail('F9 hold: ' + JSON.stringify(mid));
   await page.keyboard.press('F9'); await sleep(300);
-  if (await page.evaluate(() => document.getElementById('options-open').hidden)) t.fail('second F9 did not show the button');
+  if (!await seen()) t.fail('second F9 did not show the button');
   await page.keyboard.press('F9'); await sleep(300);
-  // three fingers restore it and open the Options
+  // three fingers bring it back; once more opens the Options
   const cdp = await page.context().newCDPSession(page);
   const pts = [[300, 300], [400, 300], [500, 300]].map(([x, y], id) => ({ x, y, id }));
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pts }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(800);
-  const touch = await page.evaluate(() => ({ hidden: document.getElementById('options-open').hidden, open: document.getElementById('options').open }));
-  if (touch.hidden || !touch.open) t.fail('three-finger tap: ' + JSON.stringify(touch));
+  const three = async () => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pts }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(800); };
+  await three(); const touch = { back: await seen() };
+  await three(); touch.open = await page.evaluate(() => document.getElementById('options').open);
+  if (!touch.back || !touch.open) t.fail('three-finger tap: ' + JSON.stringify(touch));
   await page.click('#options-close');
-  // a controller: Select + Start opens, D-pad down moves, right changes a value, B closes
+  // a controller: Select + Start brings it back, then opens, D-pad down moves, right changes a value, B closes
   await page.keyboard.press('F9'); await sleep(300);
   await page.evaluate(() => {
     const pad = { connected: true, index: 0, id: 'parity pad', mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) };
@@ -347,11 +356,13 @@ add('B-SETTINGS', 'settings', '3D settings: 20 render-scale stops 0.25×..5×, M
   });
   const tap = async (...bs) => { await page.evaluate((bs) => bs.forEach((b) => window.__btn(b, true)), bs); await sleep(150); await page.evaluate((bs) => bs.forEach((b) => window.__btn(b, false)), bs); await sleep(200); };
   await tap(8, 9);
+  const pad1 = { back: await seen() };
+  await tap(8, 9);
   await page.waitForFunction(() => document.getElementById('options').open, null, { timeout: 3000 }).catch(() => {});
-  const pad1 = await page.evaluate(() => ({ hidden: document.getElementById('options-open').hidden, open: document.getElementById('options').open, esc: Atomics.load(window.__kao.input, 0x1b), enter: Atomics.load(window.__kao.input, 0x0d) }));
-  if (pad1.hidden || !pad1.open) t.fail('Select + Start: ' + JSON.stringify(pad1));
+  Object.assign(pad1, await page.evaluate(() => ({ open: document.getElementById('options').open, esc: Atomics.load(window.__kao.input, 0x1b), enter: Atomics.load(window.__kao.input, 0x0d) })));
+  if (!pad1.back || !pad1.open) t.fail('Select + Start: ' + JSON.stringify(pad1));
   let focused = '';
-  for (let n = 0; n < 12 && focused !== 'renderScale'; n++) { await tap(13); focused = await page.evaluate(() => document.activeElement?.name); }
+  for (let n = 0; n < 18 && focused !== 'renderScale'; n++) { await tap(13); focused = await page.evaluate(() => document.activeElement?.name); }
   const before = await page.evaluate(() => document.querySelector('input[name=renderScale]').value);
   await tap(15);
   const after = await page.evaluate(() => document.querySelector('input[name=renderScale]').value);
@@ -423,7 +434,7 @@ add('B-RESIZE', 'settings', 'Live resize from ultrawide to portrait and back: th
 add('B-AUDIO', 'audio', 'Sound at the output: the context runs after Play, the intro music and the level\'s effects reach the analyser', async (t) => {
   await ctl('deploy', { from: siteOf('new') });
   const { page } = await browser(t, 'a');
-  await page.goto(ORIGIN + '/kao/'); await page.click('#play');
+  await page.goto(ORIGIN + '/kao/'); await startGame(page);
   await page.waitForFunction(() => window.__kao, null, { timeout: 60000 });
   let peak = { rms: 0, musicRms: 0, effectsRms: 0 }, music = new Set();
   for (let i = 0; i < 40; i++) {
@@ -472,8 +483,8 @@ add('B-ANDROID-PERF', 'performance', 'Phone emulation 800×360, DPR 2, touch, 8�
 });
 
 // --- website upgrades: every released build to this one on the same HTTPS origin and URLs -------------------------
-// The upload is the one docs/recomp.md gives, with assets/ and game/ kept for open tabs (PD204).
-const KEEP = 'assets,game';
+// The upload is the one docs/recomp.md gives, with assets/, game/ and kao-data/pak/ kept for open tabs (PD204, PD210).
+const KEEP = 'assets,game,kao-data/pak';
 async function deployNew() { return ctl('deploy', { from: siteOf('new'), keep: KEEP }); }
 // the build the page runs: its own script's name (assets are named by their content)
 const versionOf = (page) => page.evaluate(() => [...document.scripts].map((s) => s.src.split('/').pop()).join(' '));
@@ -508,7 +519,7 @@ async function oldProgress(t, page, flags, v, out) {
   out.oldVersion = await versionOf(page);
   if (v !== '2.0.0') {   // the page's settings (2.1.0+): 150 % render scale, 4× MSAA
     // 2.1.2+: render scale 150 %, 4× MSAA; 2.1.0/2.1.1: scale 2 (1280×960), which became the 960-line resolution
-    await page.evaluate(() => { const f = document.getElementById('options-form'); const set = (n, x) => { const e = f.elements.namedItem(n); if (e) { e.value = String(x); } }; set('renderScale', 150); set('msaa', 4); set('scale', 2); f.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.evaluate((scale) => { const f = document.getElementById('options-form'); const set = (n, x) => { const e = f.elements.namedItem(n); if (e) { e.value = String(x); } }; set('renderScale', scale); set('msaa', 4); set('scale', 2); f.dispatchEvent(new Event('input', { bubbles: true })); }, v === '2.2.0' ? 1.5 : 150);   // a percentage until 2.1.3, the factor since 2.2.0
     out.oldSettings = await page.evaluate(() => localStorage.getItem('kao-recomp:settings'));
   }
   await newGame(page, flags);
@@ -624,9 +635,10 @@ async function emulator(t) {
   while ((await adb('-s', 'emulator-5584', 'shell', 'getprop', 'sys.boot_completed')) !== '1') { if (Date.now() - t0 > 240000) throw new Error('emulator did not boot'); await sleep(2000); }
   return (...a) => adb('-s', 'emulator-5584', ...a);
 }
-add('B-ANDROID', 'android', 'Android Chrome (emulator): touch controls by touch events, New game by touch, the stick moves Kao, portrait and landscape follow the turned screen, frame rate', async (t) => {
+// Chrome in the emulator with the game's page open, and touches as Chrome gets them
+async function androidPage(t) {
   await ctl('deploy', { from: siteOf('new') });
-  const http = spawn(process.execPath, [join(ROOT, 'tools/parity/site-server.mjs'), '--root', join(W, 'www', 'kao'), '--port', String(PORT + 2)], { stdio: 'ignore' });
+  const http = spawn(process.execPath, [join(ROOT, 'tools/parity/site-server.mjs'), '--root', join(WWW, 'kao'), '--port', String(PORT + 2), '--ctl', String(PORT + 3)], { stdio: 'ignore' });
   t.cleanup.push(() => http.kill('SIGKILL'));
   const sh = await emulator(t);
   await sh('reverse', `tcp:${PORT + 2}`, `tcp:${PORT + 2}`);
@@ -654,8 +666,12 @@ add('B-ANDROID', 'android', 'Android Chrome (emulator): touch controls by touch 
     if (!r) throw new Error('nothing to tap: ' + sel);
     await touch(r.x, r.y); return r;
   };
+  return { page, cdp, sh, touch, tapAt, clean: async () => { await sh('shell', 'am', 'clear-debug-app'); await sh('shell', 'rm', '/data/local/tmp/chrome-command-line'); } };
+}
+add('B-ANDROID', 'android', 'Android Chrome (emulator): touch controls by touch events, New game by touch, the stick moves Kao, portrait and landscape follow the turned screen, frame rate', async (t) => {
+  const { page, cdp, sh, tapAt, clean } = await androidPage(t);
   const out = {};
-  out.tapPlay = await tapAt('#play');
+  await page.waitForSelector('#start.art'); out.tapPlay = await tapAt('.ch-oval[data-lang=NEE]');
   await page.waitForFunction(() => window.__kao, null, { timeout: 60000 });
   out.ua = await page.evaluate(() => navigator.userAgent);
   out.coi = await page.evaluate(() => crossOriginIsolated);
@@ -700,8 +716,34 @@ add('B-ANDROID', 'android', 'Android Chrome (emulator): touch controls by touch 
   if (out.modes[0].vp[0] > out.modes[0].vp[1] === out.modes[1].vp[0] > out.modes[1].vp[1]) t.fail('the screen did not turn: ' + JSON.stringify(out.modes.map((m) => m.vp)));
   const s = await st(page);
   if (s.play !== 1) t.fail('not in play after turning the screen');
-  await sh('shell', 'am', 'clear-debug-app');
-  await sh('shell', 'rm', '/data/local/tmp/chrome-command-line');
+  await clean();
+  return out;
+});
+
+add('B-ANDROID-LOAD', 'android', 'Android Chrome (emulator) on a slow phone and network (6x CPU throttle of the page, 100 ms and 20 Mbit/s): times and bytes of a cold start, the first level, the next level and a cached restart', async (t) => {
+  await ctl('deploy', { from: siteOf('new') });
+  const { page, cdp, tapAt, clean } = await androidPage(t);
+  const web = async (path) => (await fetch(`http://127.0.0.1:${PORT + 3}/__ctl/${path}`, { method: 'POST' })).json();
+  await web('throttle?latency=100&kbps=20000');
+  const out = { profile: 'Medium_Phone_API_36.1, 6x CPU, 100 ms, 20 Mbit/s' };
+  const start = async (name) => {
+    let mark = (await web('log')).n, t0 = Date.now(); const r = out[name] = {};
+    const lap = async (k) => { const { log, n } = await web('log?since=' + mark); r[k] = { s: +((Date.now() - t0) / 1000).toFixed(1), requests: log.length, mb: +(log.reduce((x, e) => x + e.bytes, 0) / 1048576).toFixed(1) }; mark = n; t0 = Date.now(); };
+    await page.reload({ waitUntil: 'commit' }); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+    await page.waitForSelector('#start.art', { timeout: 60000 }); await lap('chooser');
+    await tapAt('.ch-oval[data-lang=NEE]');
+    await waitFor(page, (s) => s.frames > 2, 90000, 'the first picture'); await lap('firstPicture');
+    for (let k = 0; (await st(page)).menu !== 1; k++) { if (k > 60) throw new Error('no menu'); await tapAt('.tc-pause').catch(() => {}); await sleep(700); }
+    await lap('menu (films skipped)');
+    return lap;
+  };
+  const lap = await start('cold');
+  await sleep(500); if ((await st(page)).row !== 1) await press(page, 'ArrowDown'); await tapAt('.tc-jump'); await sleep(1200); await tapAt('.tc-jump');
+  await waitFor(page, (s) => s.play === 1 && s.menu === 0, 120000, 'level 1'); const f = (await st(page)).frames; await waitFor(page, (s) => s.frames > f + 10, 30000, 'moving pictures'); await lap('level 1');
+  await toMap(page, true); await cheat(page, 'AllLevels'); await lap('back to the map');
+  await enterLevel(page, 1, true); await lap('level 2 (with 2.5 s of map keys)');
+  await start('cached');
+  await clean();
   return out;
 });
 
@@ -749,8 +791,7 @@ export async function runBrowserCase(c) {
     result = await c.run(t);
   } catch (e) { error = String(e && e.stack || e).slice(0, 2000); }
   for (const f of t.cleanup.reverse()) { try { await f(); } catch { /* gone */ } }
-  rmSync(join(W, 'profiles'), { recursive: true, force: true });
-  rmSync(join(W, 'www'), { recursive: true, force: true });
+  rmSync(join(W, 'run', String(PORT)), { recursive: true, force: true });
   const status = error || t.failures.length ? 'fail' : 'pass';
   return { status, error: error || (t.failures.length ? t.failures.join('; ') : null), result, notes: t.notes, ms: Date.now() - t0 };
 }

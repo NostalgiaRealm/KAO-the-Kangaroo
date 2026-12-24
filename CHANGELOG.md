@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.3.0 — 2026-12-24
+
+A language chooser in the game's own art, the display's full frame rate, controller vibration, and desktop apps for Windows and Linux. [Release notes](docs/releases/2.3.0.md).
+
+### Added
+
+- Language chooser: the original launcher's picture with English, Nederlands, Deutsch, Français, Español, Italiano and Polski on its ovals. Kao's glove punches the one you choose. Mouse, touch, keyboard and controller (PD209).
+- The language can also be changed in the settings while playing (PD207).
+- Desktop apps for Windows (installer, zip) and Linux (AppImage, tar.gz): complete, offline, with their own saves (PD212). The macOS app follows separately.
+- Controller vibration, after the Dreamcast version: getting hurt, hitting enemies, beams, the hovercraft, the water vehicle, the snowboard and being stunned. Can be switched off (PD206).
+- FPS counter and Show skip button in the settings (PD211, PD210).
+- Guides for [building](docs/building.md) every version from a clone and for [hosting](docs/hosting.md) the game on your own website.
+
+### Changed
+
+- The game draws at the display's own rate, up to 125 pictures a second; it was 60 on every display. Its speed stays the same (PD205).
+- One press of E or Square / X, or one tap, skips the logos or a film; E no longer has to be held (PD210).
+- F9 hides and shows everything the port adds to the picture, not only the ⚙ (PD210).
+- A start needs 49 requests to the server instead of 124, and all downloads wait together when a server refuses one (PD210).
+- The settings and messages follow the game's language (PD209).
+
+### Fixed
+
+- The game did not start at all on a server that limits requests strictly; it now waits its turn (PD210).
+- Spelling and line breaks in the Polish texts, after the later Polish releases (PD208).
+- A short press of a key, touch button or controller button was lost when the game was busy with a slow frame (PD213).
+
 ## 2.2.0 — 2026-12-20
 
 German and Polish start again, the game rides out server refusals and dropped downloads, the 3D options meet the project rule, and open tabs survive a website update. [Release notes](docs/releases/2.2.0.md).

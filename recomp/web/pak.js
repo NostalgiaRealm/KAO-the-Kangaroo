@@ -12,21 +12,31 @@
 //     map, …), that scene's pages. They go to the page as one list.
 //   - page side (startPakFetcher): fetches the listed pages, adjacent pages joined into requests of up to RUN pages, at
 //     most PARALLEL at a time, in the order given; a page the game waits for goes to the front.
-//   - packed pages (PD199): kao-data/pak/kao.pakz holds every page deflated (or as it is when that saves little),
-//     files.json's pak the end of each (tools/recomp/package.mjs). The page then requests the same runs of pages from
+//   - packed pages (PD199): kao-data/pak/kao-<hash>.pakz holds every page deflated (or as it is when that saves little),
+//     in the order the game first reads them (PD210), files.json's pack the page at each place and where it ends (tools/recomp/package.mjs). The page then requests the same runs of pages from
 //     that file and inflates them (DecompressionStream): the lists take about 68 % of the bytes. Synchronous reads stay
 //     byte ranges of kao.pak, and so does every page after kao.pakz is missing (404).
 // Nothing of the game changes: it reads the same bytes, only sooner.
+//   - PD210: requests of up to 2 MB (1 MB before), so that a start makes fewer of them; each page is handed over as
+//     soon as it has arrived, not when its request is complete, and only what is missing of a cut-off one is asked again.
+//     Both sides ask through the gate of net.js. A page whose request is refused stays on its way and is asked for
+//     again after the wait, before the others; the game thread goes on waiting for it.
+import { rangeIs, retryAfter } from './net.js';
+
 export const PAGE = 64 * 1024;
 const SLOTS = 1024;                 // 64 MB of pages
 const READY = 0, PENDING = 1, FAILED = 2;
-const RUN = 16, PARALLEL = 6, AHEAD = 3;
+const RUN = 32, PARALLEL = 4, AHEAD = 3;
+
+/** The pages of the start: the recorded list and, after it, the first page of every level's folder. The game looks into
+ *  each of them once before its menu (scenes of a page or two in the recording), which took a request apiece (PD210). */
+export const bootRuns = (scenes) => [...scenes.boot, ...scenes.scenes.filter((x) => x.runs.reduce((n, r) => n + r[1], 0) <= 2).flatMap((x) => x.runs)];
 
 /**
  * Worker side. get(from, to): a synchronous range request (worker.js syncGet). post(msg): to the page. scenes: the
  * read-ahead lists (pak-scenes.json) when they match this archive's size. Returns the vfs rangeRead.
  */
-export function pakReader({ url, size, packed, get, post, scenes, onWait = () => {} }) {
+export function pakReader({ url, size, packed, get, post, scenes, holding = () => false, onWait = () => {} }) {
   const data = new SharedArrayBuffer(PAGE * SLOTS), state = new Int32Array(new SharedArrayBuffer(4 * SLOTS));
   const bytes = new Uint8Array(data);
   const slotOf = new Map();         // page -> slot, oldest use first
@@ -35,7 +45,7 @@ export function pakReader({ url, size, packed, get, post, scenes, onWait = () =>
   const free = [];
   let used = 0, waited = 0, dropped = 0;
   const last = Math.ceil(size / PAGE) - 1;
-  if (packed && (packed.size !== size || packed.page !== PAGE || packed.ends.length !== last + 1)) packed = null;
+  if (packed && (packed.size !== size || packed.page !== PAGE || packed.ends.length !== last + 1 || packed.order.length !== last + 1)) packed = null;
   post({ t: 'pak-init', url, size, data, state: state.buffer, packed });
   const span = (p) => Math.min(PAGE, size - p * PAGE);
 
@@ -75,7 +85,8 @@ export function pakReader({ url, size, packed, get, post, scenes, onWait = () =>
       if (Atomics.load(state, s) === PENDING) {
         const t = performance.now();
         post({ t: 'pak-urgent', page: p });
-        Atomics.wait(state, s, PENDING, 30000);
+        // 30 s without an answer, the server's waits (net.js) not counted
+        for (let left = 30; left > 0 && Atomics.wait(state, s, PENDING, 1000) === 'timed-out';) if (!holding()) left--;
         waited += performance.now() - t;
         onWait(performance.now() - t);
         post({ t: 'pak-waited', ms: waited, dropped });
@@ -115,7 +126,7 @@ export function pakReader({ url, size, packed, get, post, scenes, onWait = () =>
     // the level New game enters: when the intro film begins, so that it loads while the intro plays
     const ng = scenes.newGame;
     if (ng && triggers.has(ng.after)) triggers.set(ng.after, [...triggers.get(ng.after), ...ng.runs]);
-    ahead(scenes.boot);
+    ahead(bootRuns(scenes));
   }
   const read = (pos, n, u8, dst) => {
     if (triggers.size) { const runs = triggers.get(pos); if (runs) ahead(runs); }
@@ -137,8 +148,8 @@ export function pakReader({ url, size, packed, get, post, scenes, onWait = () =>
 }
 
 /** Page side: answers the worker's pak-init / pak-fetch / pak-urgent messages. */
-export function startPakFetcher() {
-  let url = '', bytes = null, state = null, packed = null;
+export function startPakFetcher(gate, onPage = null) {   // onPage(page, bytes): for the checks (?dev)
+  let url = '', size = 0, bytes = null, state = null, packed = null;
   const queue = [];                 // [page, slot, list, kind] in order (list: which pak-fetch message)
   let lists = 0;
   let active = 0;
@@ -146,71 +157,76 @@ export function startPakFetcher() {
   // dropped before their request, the game's total wait for pages on their way (ms); for checks (window.__kao.pak)
   // (bytes: as transferred; packed: pages that came from kao.pakz)
   const stats = { cancelled: 0, dropped: 0, requests: 0, pages: 0, bytes: 0, packed: 0, urgent: 0, failed: 0, waitedMs: 0, log: [] };
-  // pages first.. of kao.pakz bytes z (from the start of the first): each inflated or as it is, in page order
-  const unpack = (first, n, z) => {
-    const at = first ? packed.ends[first - 1] : 0, out = [];
-    for (let i = 0; i < n; i++) {
-      const p = first + i, a = (p ? packed.ends[p - 1] : 0) - at, e = packed.ends[p] - at, part = new Uint8Array(z, a, e - a);
-      const len = Math.min(PAGE, packed.size - p * PAGE);
-      out.push(part.length === len ? part
-        : new Response(new Blob([part]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then((b) => new Uint8Array(b)));
-    }
-    return Promise.all(out);
+  // one page as it came, `packed` or not: its bytes
+  const inflate = (p, part) => {
+    const len = Math.min(PAGE, size - p * PAGE);
+    return part.length === len ? part
+      : new Response(new Blob([part]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then((b) => { if (b.byteLength !== len) throw new Error(`page ${p}: ${b.byteLength} bytes`); return new Uint8Array(b); });
   };
-  const finish = (pairs, ok, buf) => {
-    for (let i = 0; i < pairs.length; i++) {
-      const [, s] = pairs[i];
-      if (ok) bytes.set(new Uint8Array(buf, i * PAGE, Math.min(PAGE, buf.byteLength - i * PAGE)), s * PAGE);
-      Atomics.store(state, s, ok ? READY : FAILED);
-      Atomics.notify(state, s);
-    }
+  const drop = (pairs) => { for (const [, s] of pairs) { Atomics.store(state, s, FAILED); Atomics.notify(state, s); } };
+  const place = async ([p, s], part, pk) => {
+    const b = pk ? await inflate(p, part) : part;
+    if (onPage) onPage(p, b.slice());
+    bytes.set(b, s * PAGE);
+    Atomics.store(state, s, READY);
+    Atomics.notify(state, s);
+    stats.pages++; if (pk) stats.packed++;
   };
-  // PD204: after a refusal (429, 503…) or a failed request no new request for the server's Retry-After or a growing
-  // pause (the game reads what it needs meanwhile with its own waits, worker.js syncGet)
-  let holdUntil = 0, holdTimer = 0, strikes = 0;
-  const hold = (r) => {
-    const ra = r ? Number(r.headers?.get?.('Retry-After')) : 0;
-    strikes++;
-    holdUntil = performance.now() + (ra > 0 ? Math.min(30000, ra * 1000) : Math.min(8000, 250 * 2 ** strikes));
-    stats.held = (stats.held || 0) + 1;
-  };
+  const AGAIN = new Set([408, 425, 429, 500, 502, 503, 504]);
+  let passing = false;
   const pump = () => {
-    const wait = holdUntil - performance.now();
-    if (wait > 0) { if (!holdTimer) holdTimer = setTimeout(() => { holdTimer = 0; pump(); }, wait); return; }
-    while (active < PARALLEL && queue.length) {
+    if (passing || !queue.length || active >= PARALLEL) return;
+    if (gate.shut() || gate.wait()) { passing = true; gate.pass().then(() => { passing = false; pump(); }); return; }
+    // after a refusal one request finds out whether the server answers again, then the others follow
+    while (active < (gate.words[1] ? 1 : PARALLEL) && queue.length) {
       const pairs = [queue.shift()];
-      while (queue.length && pairs.length < RUN && queue[0][0] === pairs[pairs.length - 1][0] + 1) pairs.push(queue.shift());
-      const p0 = pairs[0][0], pn = pairs[pairs.length - 1][0], pk = packed;
-      const from = pk ? (p0 ? pk.ends[p0 - 1] : 0) : p0 * PAGE, to = pk ? pk.ends[pn] - 1 : (pn + 1) * PAGE - 1;
+      const pk = packed, at = (p) => (pk ? pk.at[p] : p);   // a page's place in the file asked
+      while (queue.length && pairs.length < RUN && at(queue[0][0]) === at(pairs[pairs.length - 1][0]) + 1) pairs.push(queue.shift());
+      const p0 = at(pairs[0][0]), pn = at(pairs[pairs.length - 1][0]);
+      const from = pk ? (p0 ? pk.ends[p0 - 1] : 0) : p0 * PAGE;
+      const whole = pk ? pk.ends[pk.ends.length - 1] : size, to = pk ? pk.ends[pn] - 1 : Math.min(whole, (pn + 1) * PAGE) - 1;
       active++;
-      const t0 = performance.now();
+      let done = 0;                                       // pages of this request handed over
+      const t0 = performance.now(), ticket = gate.ticket(), file = pk ? pk.file : 'kao.pak';
+      // asked for again, in front, after the gate's wait
+      const again = (status, after) => { stats.held = (stats.held || 0) + 1; queue.unshift(...pairs.slice(done)); gate.refused(ticket, status, file, after); };
       stats.requests++;
       fetch(pk ? pk.url : url, { headers: { Range: `bytes=${from}-${to}` } })
-        .then((r) => {
+        .then(async (r) => {
           if (r.status !== 206) {
-            if (pk && r.status === 404) packed = null;   // no kao.pakz: kao.pak from now on
-            else if (r.status === 429 || r.status >= 500) hold(r);
-            throw new Error((pk ? 'kao.pakz: ' : 'kao.pak: ') + r.status);
+            r.body?.cancel().catch(() => {});             // not a whole archive for a few pages
+            if (AGAIN.has(r.status)) return again(r.status, retryAfter(r.headers.get('Retry-After')));
+            // no kao.pakz, or a server without ranges: pages of kao.pak; there the game thread asks itself
+            if (pk && packed) { packed = null; queue.unshift(...pairs); return undefined; }
+            stats.failed++;
+            return drop(pairs);
           }
-          strikes = 0;
-          return r.arrayBuffer();
+          if (!rangeIs(r.headers.get('Content-Range'), from, to, whole)) { r.body?.cancel().catch(() => {}); return again('wrong range'); }
+          const buf = new Uint8Array(to - from + 1), reader = r.body.getReader(), jobs = [];
+          let have = 0, cut = false;
+          const endOf = (i) => (pk ? pk.ends[p0 + i] : Math.min(whole, (p0 + i + 1) * PAGE)) - from;
+          while (!cut) {
+            const c = await reader.read().catch(() => null);
+            if (!c) cut = true;
+            if (!c || c.done) break;
+            if (have + c.value.length > buf.length) { reader.cancel().catch(() => {}); cut = true; break; }
+            buf.set(c.value, have); have += c.value.length; stats.bytes += c.value.length;
+            for (; done < pairs.length && endOf(done) <= have; done++) jobs.push(place(pairs[done], buf.subarray(done ? endOf(done - 1) : 0, endOf(done)), !!pk));
+          }
+          const bad = (await Promise.allSettled(jobs)).flatMap((j, i) => (j.status === 'rejected' ? [pairs[i]] : []));
+          if (bad.length) { stats.failed++; drop(bad); }       // does not inflate: the game thread reads it from kao.pak
+          if (have !== buf.length) return again(cut ? 0 : 'incomplete');
+          gate.ok(ticket);
+          if (stats.log.length < 400) stats.log.push([Math.round(t0), Math.round(performance.now() - t0), pairs[0][0], pairs.length]);
+          return undefined;
         })
-        .then((b) => {
-          stats.bytes += b.byteLength;
-          if (!pk) return finish(pairs, true, b);
-          return unpack(p0, pairs.length, b).then((pages) => {
-            stats.packed += pairs.length;
-            for (let i = 0; i < pairs.length; i++) { bytes.set(pages[i], pairs[i][1] * PAGE); Atomics.store(state, pairs[i][1], READY); Atomics.notify(state, pairs[i][1]); }
-          });
-        })
-        .then(() => { stats.pages += pairs.length; if (stats.log.length < 400) stats.log.push([Math.round(t0), Math.round(performance.now() - t0), p0, pairs.length]); },
-          (e) => { stats.failed++; if (e instanceof TypeError) hold(null); finish(pairs, false); })   // TypeError: no connection
+        .catch((e) => { if (e instanceof TypeError) again(0); else { stats.failed++; drop(pairs.slice(done)); } })   // TypeError: no connection
         .finally(() => { active--; pump(); });
     }
   };
   const handle = (d) => {
     switch (d.t) {
-      case 'pak-init': url = d.url; bytes = new Uint8Array(d.data); state = new Int32Array(d.state); packed = d.packed || null; return true;
+      case 'pak-init': url = d.url; size = d.size; bytes = new Uint8Array(d.data); state = new Int32Array(d.state); packed = d.packed || null; if (packed) { packed.at = new Int32Array(packed.order.length); packed.order.forEach((p, i) => { packed.at[p] = i; }); } return true;
       case 'pak-fetch': {
         if (d.kind) {   // a new world-map selection: the previous one's pages not yet requested are dropped
           for (let i = queue.length - 1; i >= 0; i--) {

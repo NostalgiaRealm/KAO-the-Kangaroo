@@ -1,0 +1,113 @@
+name: macOS release packages
+
+# The desktop app for macOS, x64 and arm64, on GitHub's own Mac (docs/building.md has the steps). The runner builds the
+# game module and the site from the tag, as anyone can: npm ci restores kao.pak, tools/recomp/build.py compiles the
+# original program. The afterPack check (tools/verify-desktop-package.mjs) writes the packaged site's gameTreeSha256,
+# which must equal the Linux build's (integrity-linux-x64.json), so every platform carries the same game.
+# A push to the branch macos-check does the same without a release: nothing is compared or uploaded to one.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag and draft release to package (v2.3.0)
+        required: true
+        type: string
+      game_tree_sha256:
+        description: gameTreeSha256 of the Linux build (release/<version>/integrity-linux-x64.json)
+        required: true
+        type: string
+  push:
+    branches: [macos-check]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      # x64 is played under Rosetta: GitHub's Intel Macs give no WebGL 2
+      matrix:
+        include:
+          - { arch: arm64, machine: macos-26 }
+          - { arch: x64, machine: macos-15 }
+    env:
+      KAO_BUILD_ARCH: ${{ matrix.arch }}
+      KAO_RELEASE_TAG: ${{ inputs.tag }}
+      KAO_GAME_TREE: ${{ inputs.game_tree_sha256 }}
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.sha }}
+          persist-credentials: false
+      - name: Install Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check the version and the draft release
+        if: ${{ inputs.tag }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$KAO_RELEASE_TAG" = "v$(node -p "require('./package.json').version")"
+          [[ "$KAO_GAME_TREE" =~ ^[0-9a-f]{64}$ ]]
+          gh release view "$KAO_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+      - name: Install locked dependencies and restore kao.pak
+        run: npm ci
+      - name: Build the game module and the site from the tag
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install --quiet -r tools/recomp/requirements.txt
+          KAO_PYTHON="$RUNNER_TEMP/py/bin/python" npm run recomp:build
+          npm run recomp:package
+      - name: Create DMG and ZIP packages with ad-hoc signing
+        run: |
+          set -euo pipefail
+          npx --no-install electron-builder --mac "--$KAO_BUILD_ARCH" --publish never \
+            "-c.directories.output=release/macos-$KAO_BUILD_ARCH"
+      - name: Check that the packaged game is the Linux build's
+        if: ${{ inputs.tag }}
+        run: |
+          node -e '
+          const arch = process.env.KAO_BUILD_ARCH, r = require(`./release/macos-${arch}/integrity-darwin-${arch}.json`);
+          require("assert").deepEqual([r.status, r.gameTreeSha256], ["passed", process.env.KAO_GAME_TREE]);'
+      # on the machine's own graphics (Metal; SwiftShader gives no WebGL 2 on macOS)
+      - name: Play level 1 in the packaged app
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          node node_modules/electron/install.js
+          exe=$(find "release/macos-$KAO_BUILD_ARCH" -type f -path '*/KAO the Kangaroo.app/Contents/MacOS/KAO the Kangaroo')
+          test -x "$exe"
+          node tools/desktop-check.mjs --exe "$exe" --out "$RUNNER_TEMP/check"
+      - name: Keep the check's screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: check-${{ matrix.arch }}
+          path: ${{ runner.temp }}/check
+          if-no-files-found: ignore
+      - name: Upload the packages to the draft release
+        if: ${{ inputs.tag }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$KAO_RELEASE_TAG" release/macos-*/*.dmg release/macos-*/*.zip \
+            release/macos-*/integrity-darwin-*.json --repo "$GITHUB_REPOSITORY"

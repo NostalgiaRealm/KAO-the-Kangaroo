@@ -4,7 +4,7 @@
 // same profile: the new build, the old save and settings, Continue, a new save, a relaunch.
 //   node tools/parity/live-switch.mjs [--url https://games.nostalgiarealm.com/kao/] [--go file]
 // Waits after the preparation until the file named by --go exists (create it after the upload). Normal play only: a
-// few hundred requests, as one player makes. Disposable profiles in .local/parity/profiles/LIVE-*.
+// few hundred requests, as one player makes. Disposable profiles in .local/parity/run/4183/profiles/LIVE-*.
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './driver.mjs';
@@ -28,7 +28,7 @@ try {
   if (!AFTER) { const { page, ctx } = await browser(t, 'return');
     await boot(page, URL_);
     out.returnOld = await versionOf(page);
-    await page.evaluate(() => { const f = document.getElementById('options-form'); const set = (n, x) => { const e = f.elements.namedItem(n); if (e) e.value = String(x); }; set('renderScale', 150); set('msaa', 4); f.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.evaluate(() => { const f = document.getElementById('options-form'); const set = (n, x) => { const e = f.elements.namedItem(n); if (e) e.value = String(x); }; set('renderScale', 1.5); set('msaa', 4); f.dispatchEvent(new Event('input', { bubbles: true })); });
     out.oldSettings = await page.evaluate(() => localStorage.getItem('kao-recomp:settings'));
     await newGame(page, true); await toMap(page, true); await saveSlot(page, 1, true);
     out.oldSave = await parse((await files(page))['kao1.sav']);

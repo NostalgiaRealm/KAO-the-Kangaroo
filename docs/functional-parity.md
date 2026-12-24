@@ -48,6 +48,59 @@ Failed or blocked:
 
 Every case with its status, error and a result summary: [evidence/parity/results.csv](../evidence/parity/results.csv).
 
+## Release 2.3.0 (2026-12-23)
+
+New work on the finished port: the shared porting rules that came after 2.2.0 ([checklist](porting-rules-checklist.md), PD205–PD213). Checked on the 2.3.0 build (module `game/42980f7446ff/`) to the current testing scope. The counts above are those of the 2.2.0 run and were not repeated as a whole.
+
+| Check | Where | Result |
+|---|---|---|
+| `run-headless --frames 300`, `check-heap`, `check-pak` (packed, with 10 % failures, without the packed archive), `recomp-net.test.js` | headless | pass |
+| `M-EARN-N-LEVEL.01`: new game, completion, save, level 2 unlocked, checkpoint, a lost life, the retry, relaunch | headless | pass (5,555 frames) |
+| `check-host-features`: every map entry loaded and played shortly; vibration events, languages in a row, Polish texts, menu flash | headless | pass |
+| `check-framerate`: ten rates from 30 to 125 fps and uneven | headless clock | pass |
+| `check-chooser`: seven languages by mouse, keys, touch, controller; five layouts | Chromium (all), Firefox and WebKit (three languages) | pass |
+| `check-page`: skip, F9, settings, FPS counter, vibration requests, language in play | Chromium, Firefox, WebKit | pass; simulated controllers |
+| B-WORKER, B-PAK-COLD, B-PAK-RETRY, B-LIMIT-429, B-LIMIT-503, B-SETTINGS, B-RESIZE, B-AUDIO, B-MIGRATE | Chromium, local HTTPS | pass |
+| B-UPGRADE-CONTROL, B-UPGRADE-2.2.0-{RETURN,OPENTAB,IDLE}, B-VALIDATORS | Chromium, local HTTPS | pass |
+| `check-rate-limit`: seven kinds of refusal, 12 requests in 5 s | Chromium, simulated | pass; counts in [hosting.md](hosting.md#request-limits) |
+| B-ANDROID: chooser, level 1, stick, both orientations | Chrome 158, Android emulator | pass, 59.9 fps |
+| B-ANDROID-LOAD: 6× CPU, 100 ms, 20 Mbit/s | same | pass: chooser 0.3 s; first picture 4.3 s (35 requests, 18 MB); level 1 from the menu 2.6 s; next level 3.7 s without a request; second start 3.5 s |
+| B-ANDROID-PERF: 800×360, DPR 2, 8× CPU | Chromium | **29.3 fps, target 30.** Side by side in two rounds 2.3.0 gives 29.3 and 29.9, 2.2.0 29.5 and 30.0, and both 42 to 44 a little later: no change from 2.2.0 |
+
+**Not tested:** every level played through; a physical controller's vibration; a display above 60 Hz; Windows itself (Wine only); a real phone on this version (Rick played 2.2.0 on a Fairphone 5).
+
+### Desktop packages
+
+Trial packages of 2026-12-23 14:15 (the final files are checked again at the release). `tools/desktop-check.mjs` plays the same route in each: chooser, Nederlands, films skipped, level 1 with sound, the save, Exit, a restart with language and save.
+
+| Package | Where | Result |
+|---|---|---|
+| Linux x64, unpacked | Xvfb, software drawing | pass: shell, play (24 fps in software), navigation, verify, closed, quiet |
+| Windows installer | Wine 11.23 Staging, fresh prefix, Xvfb | pass: installs in 22 s; first picture between 2 and 4 s; two cold starts, two restarts; play at 60 fps with sound; save kept; Exit |
+| Windows zip | the same, a prefix of its own | pass: first picture between 9 and 13 s in a new prefix, within 2 s after that; play at 60 fps with sound; save kept; Exit |
+
+Not tested: Windows itself.
+
+macOS is not part of the first 2.3.0 files; it follows separately. Trials of 2026-12-24 on GitHub's machines (same game files as Linux): Apple silicon passes the whole route. The Intel package under Rosetta starts level 1 since PD213, but drew 0.4 frames a second in its first seconds there, and the rest of the route has not been seen to pass. GitHub's Intel Macs give no WebGL 2. No real Intel Mac was tested.
+
+### Public source and self-hosting
+
+`check-selfhost.mjs` (nginx 1.22.1 with headers-more, `dist/site` alone, below `/kao/`, clean Chromium profile): headers, types, gzip and identity equal to the files, exact ranges of `kao.pak`, `kao.pakz` and the module, 404 and 416 with one `no-store`; level 1 with sound, the save after reopening, no request to another server: pass. The same start on a server without gzip or ranges: pass.
+
+A build from a fresh clone of the release tag is made after each release; its result is in [recomp.md](recomp.md) with the upload record.
+
+### Differences found and changed in 2.3.0
+
+| Found | Original | Port | Impact | Status |
+|---|---|---|---|---|
+| Frame rate | as fast as the PC drew, in 8 ms steps | 2.2.0 stopped at 60 fps | less smooth on fast displays | **Fixed** (PD205); 125 different pictures a second is the original's own limit |
+| Vibration | Windows: menu text, no code. Dreamcast: ten effects | none until 2.2.0 | — | **Added** after the Dreamcast release (PD206); two motors stand in for one with a frequency |
+| Language | chosen in the launcher, before the start | chooser in the launcher's art; can change during play | — | Intentional (PD207, PD209) |
+| Polish texts | spelling errors, corrected in later releases | corrected | clearer text | **Fixed** (PD208) |
+| Strict request limit | — | **Defect:** 2.2.0 never started under 12 requests in 5 s | no game on such a host | **Fixed** (PD210); retest: `check-rate-limit` |
+| Short presses | the keyboard is read once per frame; a press within one slow frame is not seen | **Defect:** the same, for keys, touch and controller; found on the macOS Intel package under Rosetta, Enter on New Game had no effect | a tap lost on a slow machine | **Fixed** (PD213); regression check: `check-page.mjs --cases short` in three browsers |
+| Skipping films | Escape skips a film; the logos cannot be skipped | one press of E, Square / X or a tap skips both | — | Intentional (PD210) |
+
 ## Editions, builds and platforms
 
 | What | Tested | Notes |
@@ -56,7 +109,7 @@ Every case with its status, error and a result summary: [evidence/parity/results
 | Languages | ENG, NEE, ITA, DE, FR, ES, PL, CZ (headless); PL and CZ in Chromium | The game reads `text/localize.win/denis.<Language>`. The disc launcher `autorun.exe` offers ENG, ITA and NEE. The page now offers those three plus DE, FR, ES and PL (PD203); CZ is not offered. |
 | Headless lane | `public/game/kao.wasm` in Node 24 through [tools/parity/driver.mjs](../tools/parity/driver.mjs) | The real translated game on the fixed 1/60 s clock of `run-headless.mjs`, with keyboard input only. No renderer or sound. |
 | Browser lane | `dist/site` and the released sites 2.0.0–2.1.3 (`release/<v>/…-web.zip`) in Chromium 159 (host, headless, ANGLE on Vulkan) over local HTTPS ([tools/parity/site-server.mjs](../tools/parity/site-server.mjs)); Android Chrome 158 in the emulator (AVD Medium_Phone_API_36.1) over `http://localhost` | Disposable persistent profiles with real HTTP and disk caching. The site server answers as the live nginx configuration does (validators, ranges, If-Range, gzip_static, Cache-Control by folder) and can refuse, cut, drop, slow down and re-upload. Nothing contacts a live or third-party host. Headless Chromium on its default GL path reads every frame back and held the game at about 28 fps; ANGLE on Vulkan draws 60, so the lane uses it. |
-| Desktop and Windows packages | None exist | KAO is published as a website and source archives only ([releasing.md](releasing.md)), so there are no installer, portable or Wine cases. |
+| Desktop packages | Windows x64, Linux x64, macOS x64 and arm64, since 2.3.0 | [Desktop packages](#desktop-packages) below |
 
 ## How the job runs
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Serves dist/site below a path, as docs/nginx-kao-recomp.conf does: the isolation headers, byte ranges, the .gz copy
 // for a browser that accepts gzip, no fallback to index.html. For checking a production build locally.
-// Usage: node tools/recomp/serve-site.mjs [--port 4180] [--prefix /kao-recomp/]
+// Usage: node tools/recomp/serve-site.mjs [--port 4180] [--prefix /kao-recomp/] [--dir dist/site]
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
@@ -9,8 +9,10 @@ import { fileURLToPath } from 'node:url';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const PORT = Number(arg('port', 4180)), PREFIX = arg('prefix', '/kao-recomp/');
-const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '../../dist/site');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.bin': 'application/octet-stream', '.png': 'image/png' };
+const SITE = resolve(arg('dir', resolve(dirname(fileURLToPath(import.meta.url)), '../../dist/site')));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.bin': 'application/octet-stream', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.wav': 'audio/wav', '.ico': 'image/x-icon', '.avi': 'video/x-msvideo', '.bmp': 'image/bmp' };
+// an error is never kept (docs/hosting.md): one no-store, no validator
+const gone = (res, status = 404, extra = {}) => { res.removeHeader('Accept-Ranges'); res.writeHead(status, { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8', ...extra }); res.end(status === 416 ? 'Range Not Satisfiable\n' : 'Not Found\n'); };
 
 createServer((req, res) => {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
@@ -26,14 +28,16 @@ createServer((req, res) => {
     return;
   }
   if (url === PREFIX.slice(0, -1)) { res.writeHead(301, { Location: PREFIX }); res.end(); return; }
-  if (!url.startsWith(PREFIX) || /\/\./.test(url)) { res.writeHead(404); res.end(); return; }
+  if (!url.startsWith(PREFIX) || /\/\./.test(url)) { gone(res); return; }
   let file = normalize(join(SITE, url.slice(PREFIX.length)));
-  if (!file.startsWith(SITE)) { res.writeHead(404); res.end(); return; }
+  if (!file.startsWith(SITE)) { gone(res); return; }
   if (url.endsWith('/')) file = join(file, 'index.html');
-  if (!existsSync(file) || !statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
+  if (!existsSync(file) || !statSync(file).isFile()) { gone(res); return; }
+  const zipped = existsSync(file + '.gz');
   res.setHeader('Content-Type', TYPES[extname(file)] || 'application/octet-stream');
   res.setHeader('Cache-Control', /\/(assets|game)\//.test(url) ? 'public, max-age=31536000, immutable' : 'no-cache');
-  if (/\bgzip\b/.test(req.headers['accept-encoding'] || '') && existsSync(file + '.gz') && !req.headers.range) {
+  if (zipped) res.setHeader('Vary', 'Accept-Encoding');
+  if (/\bgzip\b/.test(req.headers['accept-encoding'] || '') && zipped && !req.headers.range) {
     res.setHeader('Content-Encoding', 'gzip');
     res.setHeader('Content-Length', statSync(file + '.gz').size);
     createReadStream(file + '.gz').pipe(res);
@@ -41,9 +45,10 @@ createServer((req, res) => {
   }
   const size = statSync(file).size;
   res.setHeader('Accept-Ranges', 'bytes');
-  const r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
-  if (r) {
-    const from = Number(r[1]), to = Math.min(size - 1, r[2] ? Number(r[2]) : size - 1);
+  const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (r && (r[1] || r[2])) {
+    const from = r[1] ? Number(r[1]) : Math.max(0, size - Number(r[2])), to = Math.min(size - 1, r[1] && r[2] ? Number(r[2]) : size - 1);
+    if (from >= size || from > to) { gone(res, 416, { 'Content-Range': `bytes */${size}` }); return; }
     res.writeHead(206, { 'Content-Range': `bytes ${from}-${to}/${size}`, 'Content-Length': to - from + 1 });
     createReadStream(file, { start: from, end: to }).pipe(res);
   } else {

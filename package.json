@@ -1,7 +1,12 @@
 {
   "name": "kao-browser-port",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
+  "description": "KAO the Kangaroo (2000), recompiled",
+  "author": "NostalgiaRealm",
+  "homepage": "https://github.com/NostalgiaRealm/KAO-the-Kangaroo",
+  "desktopName": "kao-the-kangaroo.desktop",
+  "main": "electron/main.mjs",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -12,11 +17,15 @@
     "prepare:assets": "python3 tools/prepare_assets.py --source original-game/installed",
     "postinstall": "node tools/large-files.mjs restore",
     "release:archives": "node tools/package-release.mjs",
-    "recomp:build": "$HOME/.local/share/reverse-engineering/python-analysis/bin/python -I tools/recomp/build.py --out public/game",
+    "recomp:build": "${KAO_PYTHON:-python3} -I tools/recomp/build.py --out public/game",
     "recomp:package": "node tools/recomp/package.mjs",
-    "recomp:serve": "node tools/recomp/serve-site.mjs"
+    "recomp:serve": "node tools/recomp/serve-site.mjs",
+    "desktop": "electron .",
+    "dist:linux": "electron-builder --linux --x64 --publish never",
+    "dist:win": "node tools/dist-win.mjs",
+    "dist:mac": "electron-builder --mac --x64 --arm64 --publish never"
   },
   "dependencies": { "three": "0.186.1" },
-  "devDependencies": { "@playwright/test": "1.64.1", "vite": "8.3.5" },
+  "devDependencies": { "@playwright/test": "1.64.1", "electron": "44.9.2", "electron-builder": "26.15.3", "vite": "8.3.5" },
   "engines": { "node": ">=22.12.0" }
 }

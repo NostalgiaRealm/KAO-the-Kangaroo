@@ -18,22 +18,26 @@ The repository holds the port, its tests and evidence, the decompile (`recovered
 
 | Asset | Content |
 |---|---|
-| `KAO-the-Kangaroo-<version>-web.zip` | The static site, folder `kao/`: since 2.0 the recompiled game (`dist/site`, [recomp.md](recomp.md)). Serve it over HTTP with the COOP/COEP headers and byte ranges; it does not run from `file://` |
-| `KAO-the-Kangaroo-<version>-source.tar.gz` | The commit without `recovered-source/`, `evidence/` and `.local/`; with `original-game/` and `large-files/`. `npm ci`, `npm run prepare:assets`, `npm run build` |
-| `KAO-the-Kangaroo-<version>-recovered-source.tar.gz`, `.manifest.json`, `.sha256` | Everything committed under `recovered-source/`. Only in a release where it changed; other releases link to the last one that has it |
+| `KAO-the-Kangaroo-<version>-linux-x86_64.AppImage`, `-linux-x64.tar.gz`, `-win-x64.exe` (installer), `-win-x64.zip`, `-mac-x64` and `-mac-arm64` `.dmg` and `.zip` | The desktop app, complete and offline ([building.md](building.md)) |
+| `integrity-<platform>-<arch>.json` | The packaged-file check of each; `gameTreeSha256` is equal everywhere |
+| `KAO-the-Kangaroo-<version>-web.zip` | The static site, folder `kao/`: `dist/site`. [hosting.md](hosting.md) |
+| `KAO-the-Kangaroo-<version>-source.tar.gz` | The commit without `evidence/`, `.local/` and the decompile, except the seven files of it the recompiler reads; with `original-game/` and `large-files/`. It builds everything as [building.md](building.md) says. The whole decompile is `recovered-source/` in the tagged repository; it is no separate download (up to 2.1.3 it was) |
 | `CHANGELOG-<version>.md`, `BUILD-INFO-<version>.json` | The changelog section; commit, bundle name, dist tree hash, `kao.pak` and installed-file hashes |
 | `SHA256SUMS.txt` | Over all of the above |
 
-`npm run release:archives` makes everything except `SHA256SUMS.txt` in `release/<version>/` (ignored) from the committed tree; it refuses to run with uncommitted changes. When `recovered-source/` did not change, delete its three files from `release/<version>/` before publishing. `tools/publish-release.sh <version>` writes `SHA256SUMS.txt`, creates the GitHub release with the files, uploads them to GitLab's generic package registry (`packages/generic/kao-the-kangaroo/v<version>/<file>`) and creates the GitLab release linking them. Both use `docs/releases/<version>.md` as notes, with relative links made absolute for each host.
+`npm run release:archives` makes the web, source, changelog and build-info files in `release/<version>/` (ignored) from the committed tree; it refuses to run with uncommitted changes and leaves desktop packages there alone. `tools/publish-release.sh <version>` checks that every platform's package is there, writes `SHA256SUMS.txt`, publishes the GitHub release with the files, uploads them to GitLab's generic package registry (`packages/generic/kao-the-kangaroo/v<version>/<file>`) and creates the GitLab release linking them. Both use `docs/releases/<version>.md` as notes, with relative links made absolute for each host.
 
 ## Steps
 
 1. Set the version in `package.json` and `package-lock.json`. Write the section in `CHANGELOG.md` and `docs/releases/<version>.md`. Update the version line in `README.md`. If the project's state changes (a new target, paused, finished), update `.recomp.json` too: [recomp.board](https://recomp.fyi/spec) and other lists read it as the project's own word.
-2. Commit. Tag `v<version>`. Push the branch and tag to `origin` (GitHub) and `gitlab`. Same commit on both.
-3. From that commit, with the game module built (`npm run recomp:build`): `npm run release:archives`.
-4. `tools/publish-release.sh <version>`.
-5. Deploy the same build to the website: the rsync of `dist/site` in [recomp.md](recomp.md) (`tools/deploy-website.sh` deploys the 1.x port to `/kao/classic/`).
-6. Check each host on its own: a fresh clone at the tag, the commit, every asset downloaded without being signed in and compared with `SHA256SUMS.txt`.
+2. Commit on `recomp`; merge into `main` with `git merge --no-ff` (the tree must equal `recomp`). Tag `v<version>`. Push `main`, `recomp` and the tag to `origin` (GitHub) and `gitlab`. Same commit on both.
+3. From the tagged commit: `npm run recomp:build`, `npm run release:archives`, `npm run dist:linux`, `npm run dist:win`.
+4. Check the packages: `node tools/desktop-check.mjs`, `tools/wine/check-wine.sh release/<version> <folder> <version>` ([building.md](building.md#checks)).
+5. `gh release create v<version> --draft --verify-tag --title "KAO the Kangaroo v<version>" --notes-file docs/releases/<version>.md`, then the macOS workflow ([building.md](building.md#macos-on-githubs-mac)); download its files into `release/<version>/` (`gh release download v<version> -p '*mac*' -p 'integrity-darwin-*' -D release/<version>`).
+6. `tools/publish-release.sh <version>`; with `--without-mac` when the macOS files follow later.
+7. Prepare `node tools/parity/live-switch.mjs` (an open tab and a returning player on the old version), deploy the same `dist/site` with the rsync in [recomp.md](recomp.md#production-build), finish that check, and run `tools/recomp/check-game-cache.py` signed out ([hosting.md](hosting.md#checks)). (`tools/deploy-website.sh` deploys the 1.x port to `/kao/classic/`.)
+8. Check each host on its own: a fresh clone at the tag that builds the site and a desktop package, the commit, every asset downloaded without being signed in and compared with `SHA256SUMS.txt`.
+9. The card on [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/): picture of play, text and Play link still right.
 
 The tag is the release. Later commits on `main`, such as this document's, do not move it.
 

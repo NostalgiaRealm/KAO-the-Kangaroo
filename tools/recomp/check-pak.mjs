@@ -2,7 +2,7 @@
 // Checks recomp/web/pak.js (PD196, PD198, PD199) end to end: the worker side (pakReader) in a worker thread, the page side
 // (startPakFetcher) here with fetch answered from the original kao.pak after a random delay; N random reads compared
 // with the file, read-ahead lists and world-map selections (each dropping the previous one's queued pages) between them.
-// With kao.pakz of tools/recomp/package.mjs (dist/kao-pakz/) when it is there (PACKED=0: kao.pak only).
+// With the packed archive of tools/recomp/package.mjs (dist/kao-pakz/) when it is there (PACKED=0: kao.pak only).
 //   node tools/recomp/check-pak.mjs            (FAILP=0.1: a tenth of the requests fail; N=1500 reads)
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { existsSync, openSync, readFileSync, readSync, fstatSync } from 'node:fs';
@@ -10,8 +10,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const { pakReader, startPakFetcher, PAGE } = await import(new URL('../../recomp/web/pak.js', import.meta.url));
+const { openGate, WAITS } = await import(new URL('../../recomp/web/net.js', import.meta.url));
 const PZ = join(ROOT, 'dist', 'kao-pakz');
-const packed = process.env.PACKED !== '0' && existsSync(join(PZ, 'index.json')) ? { ...JSON.parse(readFileSync(join(PZ, 'index.json'), 'utf8')), url: 'kao.pakz' } : null;
+const packed = process.env.PACKED !== '0' && existsSync(join(PZ, 'index.json')) ? { ...JSON.parse(readFileSync(join(PZ, 'index.json'), 'utf8')), file: 'kao.pakz', url: 'kao.pakz' } : null;
 const pfd = packed ? openSync(join(PZ, 'kao.pakz'), 'r') : null;
 const fd = openSync(join(ROOT, 'original-game', 'installed', 'kao.pak'), 'r'), size = fstatSync(fd).size;
 if (isMainThread) {
@@ -20,14 +21,18 @@ if (isMainThread) {
     const [, a, b] = /bytes=(\d+)-(\d+)/.exec(headers.Range).map(Number);
     requests++;
     await new Promise((r) => setTimeout(r, 5 + Math.random() * 30));
-    const f = url === 'kao.pakz' ? pfd : fd, to = Math.min(b, (url === 'kao.pakz' ? fstatSync(pfd).size : size) - 1), u = new Uint8Array(to - a + 1); readSync(f, u, 0, u.length, a);
-    if (Math.random() < Number(process.env.FAILP || 0)) return { status: 500, arrayBuffer: async () => new ArrayBuffer(0) };
-    return { status: 206, arrayBuffer: async () => u.buffer };
+    if (Math.random() < Number(process.env.FAILP || 0)) return new Response('refused', { status: 503 });
+    const f = url === 'kao.pakz' ? pfd : fd, all = url === 'kao.pakz' ? fstatSync(pfd).size : size, u = new Uint8Array(b - a + 1);
+    readSync(f, u, 0, u.length, a);
+    // now and then an answer of another range, or a body cut off half-way (PD210)
+    const odd = Math.random() < Number(process.env.FAILP || 0) ? 1 + Math.floor(Math.random() * 2) : 0;
+    return new Response(odd === 2 ? u.subarray(0, u.length >> 1) : u, { status: 206, headers: { 'Content-Range': `bytes ${odd === 1 ? a + 1 : a}-${b}/${all}` } });
   };
-  const pak = startPakFetcher();
+  WAITS.fill(5);   // the gate's waits, short here
+  const pak = startPakFetcher(openGate());
   const workerData0 = { N: Number(process.env.N || 1500) };
   const w = new Worker(new URL(import.meta.url), { workerData: workerData0 });
-  w.on('message', (m) => { if (m.t === 'done') { const st = pak.stats; if (!st.cancelled) { console.log('FAIL: no map pages were dropped'); process.exit(1); } console.log('pak ok' + (packed ? ' (kao.pakz):' : ' (kao.pak):'), workerData0.N, 'reads,', st.packed, 'packed pages,', m.gets, 'synchronous gets,', st.requests, 'requests,', st.pages, 'pages,', st.cancelled, 'map pages dropped,', st.failed, 'failed requests'); process.exit(0); } else if (m.t === 'err') { console.log('FAIL', m.e); process.exit(1); } else pak(m); });
+  w.on('message', (m) => { if (m.t === 'done') { const st = pak.stats; if (!st.cancelled) { console.log('FAIL: no map pages were dropped'); process.exit(1); } console.log('pak ok' + (packed ? ' (kao.pakz):' : ' (kao.pak):'), workerData0.N, 'reads,', st.packed, 'packed pages,', m.gets, 'synchronous gets,', st.requests, 'requests,', st.pages, 'pages,', st.cancelled, 'map pages dropped,', st.failed, 'failed requests,', st.held || 0, 'asked again'); process.exit(0); } else if (m.t === 'err') { console.log('FAIL', m.e); process.exit(1); } else pak(m); });
 } else {
   let gets = 0;
   const get = (a, b) => { const u = new Uint8Array(b - a + 1); readSync(fd, u, 0, u.length, a); gets++; return u; };

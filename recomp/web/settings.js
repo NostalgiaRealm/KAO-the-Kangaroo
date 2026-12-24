@@ -17,9 +17,15 @@
 //               the window (PD202: the worker changes the game's mode). Replaces 1.x-era 'wide' (its false was only
 //               a default).
 //   deadzone    the controller stick's dead zone, 0.05..0.7 (the original asks DirectInput for 0.5)
-//   gear        the ⚙ button shown (true) or hidden with F9 (PD204); a hidden one takes no input
+//   language    the language last chosen (chooser.js or the settings; kao.ini's names), null: not chosen yet
+//   skipButton  the Skip button during the logos and films (PD210); E, Square / X and a tap skip without it as well
+//   fps         the FPS counter (PD211)
+//   vibration   controller vibration (PD206)
+//   ('gear', 2.1 and 2.2: F9 used to be remembered. F9 now hides every button of the port for the visit only.)
+import { LANGS } from './text.js';
+
 const KEY = 'kao-recomp:settings';
-export const DEFAULTS = { volume: 1, resolution: 'auto', renderScale: 1, msaa: 0, touch: 'auto', controls: 'camera', aspect: 'auto', deadzone: 0.2, gear: true };
+export const DEFAULTS = { volume: 1, resolution: 'auto', renderScale: 1, msaa: 0, touch: 'auto', controls: 'camera', aspect: 'auto', deadzone: 0.2, language: null, skipButton: true, fps: false, vibration: true };
 export const SCALE_STOPS = Array.from({ length: 20 }, (_, k) => (k + 1) / 4);
 export const RESOLUTIONS = ['auto', '480', '720', '960', '1080', '1440', '1920', '2160'];
 
@@ -38,7 +44,10 @@ export function loadSettings() {
     controls: ['camera', 'tank'].includes(raw.controls) ? raw.controls : DEFAULTS.controls,
     aspect: ['auto', '4:3'].includes(raw.aspect) ? raw.aspect : DEFAULTS.aspect,
     deadzone: clamp(raw.deadzone, 0.05, 0.7, DEFAULTS.deadzone),
-    gear: raw.gear !== false,
+    language: raw.language in LANGS ? raw.language : null,
+    skipButton: raw.skipButton !== false,
+    fps: raw.fps === true,
+    vibration: raw.vibration !== false,
   };
 }
 

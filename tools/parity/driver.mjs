@@ -24,7 +24,8 @@ export class CaseFail extends Error {}
 export class CaseBlocked extends CaseFail {}
 
 export async function runCase({ script, frameLimit = 60 * 60 * 20, ini = {}, wide = null, saves = {}, gameDir = join(ROOT, 'public', 'game'),
-  dataDir = join(ROOT, 'original-game', 'installed'), pakRead = null, route = null }) {
+  dataDir = join(ROOT, 'original-game', 'installed'), pakRead = null, route = null, step = 1 / 60, hostOptions = {} }) {
+  // step: the clock's seconds per drawn frame (g.step changes it; a function of the frame number for uneven times)
   // route (recomp/web/record.js): a game recorded in the browser, replayed frame for frame; its kao.ini, host options and
   // starting saves replace the defaults, and its checks every 60 frames must match
   if (route && route.format !== ROUTE_FORMAT) throw new Error('not a ' + ROUTE_FORMAT + ' route');
@@ -71,6 +72,8 @@ export async function runCase({ script, frameLimit = 60 * 60 * 20, ini = {}, wid
     if (js.surfaces) { host.surfaces.clear(); for (const [id, o] of js.surfaces) host.surfaces.set(id, o); }
   };
   const g = {
+    step,
+    get host() { return host; },
     get frame() { return frame; },
     get m() { return game.m; },
     u32: (a) => game.m.u32[a >> 2] >>> 0,
@@ -158,10 +161,11 @@ export async function runCase({ script, frameLimit = 60 * 60 * 20, ini = {}, wid
     onStdout: () => {}, log: (s) => log.push([frame, 'host', s]),
     onFrame() {},
     ...(route ? { textures32: !!route.host.textures32, hudShape: !!route.host.hudShape, fullRateEffects: !!route.host.fullRateEffects } : {}),
+    ...hostOptions,
     present() { host.waitFrame(); },
     waitFrame() {
       frame++;
-      host.clock.advance(1 / 60);
+      { const dt = typeof g.step === 'function' ? g.step(frame) : g.step; host.clock.advance(dt); if (host.steadyMenu) host.steadyMenu(dt * 1000); }
       if (host.runThreads) host.runThreads();
       if (route) {
         while (ev < route.events.length && route.events[ev][0] === frame) { const [, i, v] = route.events[ev++]; latch[i] = v; }
