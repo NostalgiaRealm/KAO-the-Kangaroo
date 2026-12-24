@@ -454,4 +454,5 @@ byte-identical to the uploaded one; the GitHub clone also builds the Linux and W
 `gameTreeSha256` (`db197ef6...`).
 Release assets: GitHub release v2.3.0 (latest, 11 files) and GitLab release v2.3.0 (commit facf3cec, 11 links); every
 file downloaded without signing in from each host matched `SHA256SUMS.txt` (the same file on both). The macOS
-packages are not among them; they follow separately.
+files for Apple silicon (dmg, zip, integrity) were added later that day with a new `SHA256SUMS.txt`, on both hosts;
+those for Intel Macs follow separately.

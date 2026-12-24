@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
 # Publish release/<version>/ to GitHub and GitLab: docs/releasing.md.
 #
-#   tools/publish-release.sh VERSION [--not-latest] [--without-mac]
+#   tools/publish-release.sh VERSION [--not-latest] [--without-mac] [--add REGEX]
 #
 # Needs the tag pushed to both hosts. Writes SHA256SUMS.txt, creates the GitHub release with every
 # file, uploads the files to GitLab's generic package registry, links them from a GitLab release,
 # and uses docs/releases/VERSION.md as notes on both, links made absolute.
+# --add 'darwin-x64|mac-x64': an existing release gets only those files, a new SHA256SUMS.txt and the notes.
 set -euo pipefail
 
 version="${1:?version, e.g. 1.0.1}"
 latest=true
 mac=true
-for a in "${@:2}"; do
-  case "$a" in --not-latest) latest=false ;; --without-mac) mac=false ;; *) echo "Unknown option $a" >&2; exit 1 ;; esac
+add=
+shift
+while [ $# -gt 0 ]; do
+  a="$1"; shift
+  case "$a" in --not-latest) latest=false ;; --without-mac) mac=false ;; --add) add="${1:?regular expression}"; mac=false; shift ;; *) echo "Unknown option $a" >&2; exit 1 ;; esac
 done
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dir="$root/release/$version"
@@ -36,6 +40,14 @@ done
 sha256sum "${files[@]}" > SHA256SUMS.txt
 files+=(SHA256SUMS.txt)
 echo "$version: $(wc -l < SHA256SUMS.txt) files"
+if [ -n "$add" ]; then
+  all=("${files[@]}"); files=()
+  for f in "${all[@]}"; do if [[ "$f" =~ $add ]]; then files+=("$f"); fi; done
+  [ ${#files[@]} -gt 0 ] || { echo "Nothing matches $add" >&2; exit 1; }
+  files+=(SHA256SUMS.txt)
+  gh release view "v$version" --repo "$gh_repo" >/dev/null
+  echo "adding: ${files[*]}"
+fi
 
 python3 -I - "$notes" "$work" "$version" "$gh_repo" "$gl_path" <<'PY'
 import re, sys
@@ -83,5 +95,24 @@ files = [l.split(None, 1)[1].strip() for l in open('SHA256SUMS.txt')] + ['SHA256
 print(json.dumps({'name': 'KAO the Kangaroo v' + v, 'tag_name': 'v' + v, 'description': open(notes).read(),
                   'assets': {'links': [{'name': f, 'url': base + f, 'direct_asset_path': '/' + f, 'link_type': 'other'} for f in files]}}))
 PY
+if [ -n "$add" ]; then
+  # the release exists: the notes, then a link for each file it does not list yet
+  python3 -I -c 'import json,sys; print(json.dumps({"description": json.load(open(sys.argv[1]))["description"]}))' "$work/release.json" > "$work/notes.json"
+  curl -fsS -o /dev/null -H "PRIVATE-TOKEN: $token" -H 'Content-Type: application/json' -X PUT --data @"$work/notes.json" "$api/releases/v$version"
+  curl -fsS -H "PRIVATE-TOKEN: $token" "$api/releases/v$version/assets/links?per_page=100" > "$work/have.json"
+  python3 -I - "$work" <<'PY'
+import json, sys
+w = sys.argv[1]
+have = {l['name'] for l in json.load(open(w + '/have.json'))}
+new = [l for l in json.load(open(w + '/release.json'))['assets']['links'] if l['name'] not in have]
+for i, l in enumerate(new): json.dump(l, open('%s/link-%d.json' % (w, i), 'w'))
+PY
+  for l in "$work"/link-*.json; do
+    [ -e "$l" ] || break
+    curl -fsS -o /dev/null -H "PRIVATE-TOKEN: $token" -H 'Content-Type: application/json' -X POST --data @"$l" "$api/releases/v$version/assets/links"
+  done
+  echo "GitLab release v$version: files added"
+  exit 0
+fi
 curl -sS -H "PRIVATE-TOKEN: $token" -H 'Content-Type: application/json' -X POST --data @"$work/release.json" "$api/releases" \
   | python3 -I -c "import json,sys; d=json.load(sys.stdin); print('GitLab', d.get('message') or (d['tag_name'], d['commit']['id'][:12], len(d['assets']['links'])))"

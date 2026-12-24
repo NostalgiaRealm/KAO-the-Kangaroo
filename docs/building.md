@@ -42,7 +42,7 @@ After `recomp:package`:
 
 `npm run desktop` opens the checkout's `dist/site` in Electron without packaging (first `node node_modules/electron/install.js` when Electron's own program is missing).
 
-Nothing is signed with a certificate, neither a personal build nor the published files: Windows SmartScreen and macOS Gatekeeper ask once (macOS: right-click, Open). The macOS app is signed ad hoc and not notarized.
+Nothing is signed with a certificate, neither a personal build nor the published files: Windows SmartScreen and macOS Gatekeeper ask once (macOS: System Settings, Privacy & Security, Open Anyway; older versions: right-click, Open). The macOS app is signed ad hoc and not notarized.
 
 ### How they are made
 
