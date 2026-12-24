@@ -14,7 +14,7 @@
 import { Game } from '../host/kao.js';
 import { Vfs } from '../host/vfs.js';
 import { defaultIni } from '../host/config.js';
-import { CTRL, IN } from './shared.js';
+import { CTRL, IN, agePresses } from './shared.js';
 import { pakReader } from './pak.js';
 import { gateFetch, gateGetSync, openGate } from './net.js';
 import { LANGUAGES } from '../host/language.js';
@@ -70,7 +70,7 @@ function rangedReader(url, size) {
 async function start(d) {
   gate = openGate(new Int32Array(d.gate), d.epoch, (m) => post({ t: 'net', ...m }));
   const { base } = d, moduleDir = base + (d.game || 'game/');
-  const ctrl = new Int32Array(d.ctrl), input = new Int32Array(d.input);
+  const ctrl = new Int32Array(d.ctrl), input = new Int32Array(d.input), aged = new Uint8Array(IN.SIZE);
   const [meta, codeMap, wasm] = await Promise.all([
     gateFetch(gate, moduleDir + 'kao.meta.json', (r) => r.json()),
     gateFetch(gate, moduleDir + 'kao.codemap.bin', (r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
@@ -265,6 +265,7 @@ async function start(d) {
       const lang = Atomics.load(ctrl, CTRL.LANG);
       if (lang && lang !== langNow && !rec && host.setLanguage && host.setLanguage(LANGUAGES[lang - 1])) langNow = lang;
       if (host.menuPointerFrame) host.menuPointerFrame();
+      agePresses(input, aged);
       if (rec) rec.frame(game);
       else if (host.runThreads) host.runThreads();
       flushAudio();

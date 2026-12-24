@@ -83,7 +83,7 @@ const setKey = (e, down) => {
 };
 window.addEventListener('keydown', (e) => { if (!e.repeat) setKey(e, true); });
 window.addEventListener('keyup', (e) => setKey(e, false));
-window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH)); });
+window.addEventListener('blur', () => { for (let k = 0; k < 512; k++) Atomics.and(input, k, ~(SRC.KEYBOARD | SRC.TOUCH | SRC.FRESH)); });
 let skip = null;
 const pollGamepad = startGamepad(input, ctrl, () => !!(options && options.isOpen()), () => !!skip && skip.pad());
 const touchRoot = document.getElementById('touch');

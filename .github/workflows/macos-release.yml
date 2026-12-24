@@ -36,10 +36,11 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
-      matrix:                       # each on its own kind of Mac, so that both are played natively
+      # x64 is played under Rosetta: GitHub's Intel Macs give no WebGL 2
+      matrix:
         include:
-          - { arch: arm64, machine: macos-latest }
-          - { arch: x64, machine: macos-15-intel }
+          - { arch: arm64, machine: macos-26 }
+          - { arch: x64, machine: macos-15 }
     env:
       KAO_BUILD_ARCH: ${{ matrix.arch }}
       KAO_RELEASE_TAG: ${{ inputs.tag }}
@@ -89,7 +90,7 @@ jobs:
           require("assert").deepEqual([r.status, r.gameTreeSha256], ["passed", process.env.KAO_GAME_TREE]);'
       # on the machine's own graphics (Metal; SwiftShader gives no WebGL 2 on macOS)
       - name: Play level 1 in the packaged app
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           set -euo pipefail
           node node_modules/electron/install.js

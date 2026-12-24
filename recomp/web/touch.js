@@ -34,7 +34,7 @@ export function startTouch(root) {
       e.preventDefault();
       try { el.setPointerCapture(e.pointerId); } catch { /* a pointer that is already gone */ }
       pointers.add(e.pointerId);
-      virtualPad.buttons.add(b);
+      virtualPad.buttons.add(b); virtualPad.tapped.add(b);
       el.classList.add('held');
     });
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, up);
@@ -72,7 +72,7 @@ export function startTouch(root) {
   update();
   window.addEventListener('touchstart', () => { touched = true; update(); }, { once: true, passive: true });
   // everything let go when the page loses focus or turns
-  const clear = () => { virtualPad.buttons.clear(); virtualPad.axes[0] = virtualPad.axes[1] = 0; knob.style.transform = ''; for (const el of root.querySelectorAll('.held')) el.classList.remove('held'); };
+  const clear = () => { virtualPad.buttons.clear(); virtualPad.tapped.clear(); virtualPad.axes[0] = virtualPad.axes[1] = 0; knob.style.transform = ''; for (const el of root.querySelectorAll('.held')) el.classList.remove('held'); };
   window.addEventListener('blur', clear);
   window.addEventListener('orientationchange', clear);
   return { clear, setMode: (m) => { mode = m; if (mode === 'off') clear(); update(); } };

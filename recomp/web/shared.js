@@ -22,7 +22,8 @@ export const CTRL = { FRAMES: 0, SENT: 1, PAUSED: 2, DEAD: 3, SKIP: 4, PHASE: 5,
 // release does not lift a key another still holds. SEQ counts changes. JOY: the DirectInput joystick (a browser
 // gamepad): JOY_X/JOY_Y the stick, -10000..10000; JOY_BUTTONS 32 words, 1 while down.
 export const IN = { VK: 0, DIK: 256, SEQ: 512, JOY_X: 516, JOY_Y: 517, JOY_BUTTONS: 520, SIZE: 552 };
-export const SRC = { KEYBOARD: 1, PAD: 2, TOUCH: 4, SKIP: 8 };
+// FRESH: a press the game may not have read yet; it keeps the key down, also when it was let go meanwhile (PD213).
+export const SRC = { KEYBOARD: 1, PAD: 2, TOUCH: 4, SKIP: 8, FRESH: 16 };
 
 /** A short press of a key for the game (source SKIP): held until 200 ms have passed and the game has drawn three more
  *  frames, so a game thread that is held (hidden page) or slow still sees it. */
@@ -38,8 +39,27 @@ export function tapKey(ctrl, input, k) {
 
 /** A key ([VK, DIK] from keys.js) down or up for one source. */
 export function setKeyBits(input, k, source, down) {
-  const op = down ? Atomics.or : Atomics.and, v = down ? source : ~source;
+  const op = down ? Atomics.or : Atomics.and, v = down ? source | SRC.FRESH : ~source;
   op(input, IN.VK + k[0], v);
   if (k[1] !== undefined) op(input, IN.DIK + k[1], v);
   Atomics.add(input, IN.SEQ, 1);
+}
+
+/** A joystick button (JOY_BUTTONS) down or up; called at every reading of the pad. */
+export function setJoyButton(input, b, down) {
+  const i = IN.JOY_BUTTONS + b;
+  if (!down) Atomics.and(input, i, ~SRC.PAD);
+  else if (!(Atomics.load(input, i) & SRC.PAD)) Atomics.or(input, i, SRC.PAD | SRC.FRESH);
+}
+
+/** PD213: called by the worker once per frame of the game. A press shorter than a frame would come and go between two
+ *  readings of the keyboard; its FRESH bit goes only after one whole frame in which the game could read it. aged: one
+ *  byte per input word, kept by the caller. */
+export function agePresses(input, aged) {
+  for (let i = 0; i < IN.SIZE; i++) {
+    if (i === IN.SEQ) i = IN.JOY_BUTTONS;   // the counter and the stick are no keys
+    if (!(Atomics.load(input, i) & SRC.FRESH)) aged[i] = 0;
+    else if (aged[i]) { aged[i] = 0; Atomics.and(input, i, ~SRC.FRESH); }
+    else aged[i] = 1;
+  }
 }

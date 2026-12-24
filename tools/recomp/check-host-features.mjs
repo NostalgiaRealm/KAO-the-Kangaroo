@@ -54,6 +54,14 @@ const CASES = {
     yield* toMenu(g); g.step = 1 / hz; yield* g.wait(20);
     return { options: yield* flash(g, '#Options#') };
   }])),
+  // a press the game sees for one frame only (what PD213 leaves of a short tap) chooses the row, at any rate
+  ...Object.fromEntries([8, 60].map((hz) => ['tap' + hz, function* (g) {
+    yield* toMenu(g); g.step = 1 / hz; yield* g.wait(20); const want = rows(g).indexOf('#Options#'), was = g.u32(0x55ac40);
+    while (g.u32(0x55ac3c) !== want) yield* g.press('ArrowDown', 1, 20);
+    yield* g.press('Enter', 1, 60);
+    if (g.u32(0x55ac40) === was) g.fail('the press was not taken');
+    return { page: g.u32(0x55ac40) };
+  }])),
   quiet: function* (g) { // nothing happens to the hero: nothing vibrates; then a jump and a punch in the air
     yield* newGame(g, 'N'); const seen = {}; g.host.rumble.take();
     for (let i = 0; i < 240; i++) { watch(g, seen); yield; }
