@@ -71,13 +71,15 @@ New work on the finished port: the shared porting rules that came after 2.2.0 ([
 
 ### Desktop packages
 
-Trial packages of 2026-12-23 14:15 (the final files are checked again at the release). `tools/desktop-check.mjs` plays the same route in each: chooser, Nederlands, films skipped, level 1 with sound, the save, Exit, a restart with language and save.
+The released files of 2026-12-24 (tag `v2.3.0`, commit `facf3cec`; the same `gameTreeSha256` `db197ef6…` for Linux and Windows). `tools/desktop-check.mjs` plays the same route in each: chooser, Nederlands, films skipped, level 1 with sound, the save, Exit, a restart with language and save.
 
 | Package | Where | Result |
 |---|---|---|
 | Linux x64, unpacked | Xvfb, software drawing | pass: shell, play (24 fps in software), navigation, verify, closed, quiet |
-| Windows installer | Wine 11.23 Staging, fresh prefix, Xvfb | pass: installs in 22 s; first picture between 2 and 4 s; two cold starts, two restarts; play at 60 fps with sound; save kept; Exit |
-| Windows zip | the same, a prefix of its own | pass: first picture between 9 and 13 s in a new prefix, within 2 s after that; play at 60 fps with sound; save kept; Exit |
+| Windows installer | Wine 11.23 Staging, fresh prefix, Xvfb | pass: installs; play with sound (29 to 32 fps on a PC busy with other work; 60 fps in the trial of 2026-12-23); save kept after a restart; Exit |
+| Windows zip | the same, a prefix of its own | pass, as the installer |
+
+The first final build crashed once at Exit in the Linux check; that was PD214, and the files were built again. While other work filled the processor the Linux check stopped on its frame rate (4.5 to 7.6 a second in software, 10 needed); the pass above is the unchanged check on the same files with half of the processor free.
 
 Not tested: Windows itself.
 

@@ -437,3 +437,21 @@ page does not listen to); the same 2.1.3 files on local HTTPS staging carry 150 
 Release assets: GitHub release v2.2.0 (latest, 5 assets) and GitLab release v2.2.0 (commit 2895c366, 5 links); every
 file downloaded without signing in from each host matched `SHA256SUMS.txt` (the same file on both); `v2.2.0` on each
 host is commit 2895c366. The decompile archive is not in this release (unchanged since 2.1.3).
+
+### Upload of 2026-12-24 (release 2.3.0)
+
+Build `facf3cecd01e` (`build.json` version 2.3.0, clean tree; the tag `v2.3.0`), game module `game/42980f7446ff/`.
+Checked on the live address: `build.json` names that version and commit; an `rsync -n` against the server lists no
+difference; isolation headers on `/kao/`; `check-game-cache.py` on `kao.wasm` and a missing sibling ok; a range of
+the archive 206 with the right `Content-Range`; `/kao/classic/` 200. The upload removed nothing.
+Across the switch (`tools/parity/live-switch.mjs`, Chromium, disposable profiles): an open 2.2.0 tab on the world map
+went on without a reload into the unvisited level 3 (34 archive reads, 206 and 200, none failed) and saved in slot 2;
+a returning player who had saved in slot 1 on 2.2.0 with the browser closed reopened the same profile on 2.3.0: the
+save, 150 % render scale and 4x MSAA kept, Continue to the map, the unvisited level 4, a save in slot 3, both saves
+after a relaunch.
+Fresh clones of the public tag from GitHub and GitLab (`npm ci`, `recomp:build`, `recomp:package`) give a `dist/site`
+byte-identical to the uploaded one; the GitHub clone also builds the Linux and Windows packages with the same
+`gameTreeSha256` (`db197ef6...`).
+Release assets: GitHub release v2.3.0 (latest, 11 files) and GitLab release v2.3.0 (commit facf3cec, 11 links); every
+file downloaded without signing in from each host matched `SHA256SUMS.txt` (the same file on both). The macOS
+packages are not among them; they follow separately.
