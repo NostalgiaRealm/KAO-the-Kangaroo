@@ -50,7 +50,7 @@ Every case with its status, error and a result summary: [evidence/parity/results
 
 ## Release 2.3.0 (2026-12-23)
 
-New work on the finished port: the shared porting rules that came after 2.2.0 ([checklist](porting-rules-checklist.md), PD205–PD213). Checked on the 2.3.0 build (module `game/42980f7446ff/`) to the current testing scope. The counts above are those of the 2.2.0 run and were not repeated as a whole.
+New work on the finished port: the shared porting rules that came after 2.2.0 ([checklist](porting-rules-checklist.md), PD205–PD214). Checked on the 2.3.0 build (module `game/42980f7446ff/`) to the current testing scope. The counts above are those of the 2.2.0 run and were not repeated as a whole.
 
 | Check | Where | Result |
 |---|---|---|
@@ -98,6 +98,7 @@ A build from a fresh clone of the release tag is made after each release; its re
 | Language | chosen in the launcher, before the start | chooser in the launcher's art; can change during play | — | Intentional (PD207, PD209) |
 | Polish texts | spelling errors, corrected in later releases | corrected | clearer text | **Fixed** (PD208) |
 | Strict request limit | — | **Defect:** 2.2.0 never started under 12 requests in 5 s | no game on such a host | **Fixed** (PD210); retest: `check-rate-limit` |
+| New picture shape while playing | the mode never changes | **Defect** (PD202, 2.1.3 and 2.2.0): the loading picture and the world map were written past their memory | skewed map; a crash later, seen at Exit | **Fixed** (PD214); regression check: `check-modes.mjs` |
 | Short presses | the keyboard is read once per frame; a press within one slow frame is not seen | **Defect:** the same, for keys, touch and controller; found on the macOS Intel package under Rosetta, Enter on New Game had no effect | a tap lost on a slow machine | **Fixed** (PD213); regression check: `check-page.mjs --cases short` in three browsers |
 | Skipping films | Escape skips a film; the logos cannot be skipped | one press of E, Square / X or a tap skips both | — | Intentional (PD210) |
 

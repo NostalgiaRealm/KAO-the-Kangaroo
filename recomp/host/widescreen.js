@@ -33,8 +33,11 @@ const Y_PLANES = [0x57d6a8, 0x57d6b8];
 const CROP = /^menu$/i;                      // scenes shown as built: cropped in a tall mode
 const RDX = 0x660000 - 0x10000000;           // rdx6f.dll's relocation (build.py MODULES)
 const RDX_W = 0x10025cc0 + RDX, RDX_H = 0x10025cc8 + RDX;
-const SCREEN_W = 0x632c88, BITS = 0x632c98, FOV = 0x4de830, LOADING = 0x522d70;
+const SCREEN_W = 0x632c88, SCREEN_H = 0x628c74, BITS = 0x632c98, FOV = 0x4de830, LOADING = 0x522d70;
 // 0x418fa0, 0x418fe0 and 0x439440 through their jump thunks, the entries the recompiled module has for them
+// the world map: its picture, the levels' table (0x1c, 0x18, 0x20: their pictures) and count, 0x4ad790 and 0x49a740 (free)
+const MAP_PICTURE = 0x6473c8, MAP_TABLE = 0x645250, MAP_STRIDE = 0x110, MAP_COUNT = 0x6473c0, MAP_PARTS = [6, 7, 8];
+const MAP_BUILD = 0x402b94, FREE = 0x402c8e;
 const LOADING_ALLOC = 0x402766, LOADING_FREE = 0x401564, PROJECTION = 0x495230, CLIP_SETUP = 0x4027ca, CLIP_ARG = 0x52863c;
 
 export function installWidescreen(m, host) {
@@ -45,11 +48,36 @@ export function installWidescreen(m, host) {
     if (!host.resizeScreen || u32[RDX_W >> 2] !== host.screen.width || u32[RDX_H >> 2] !== host.screen.height) return false;
     u32[RDX_W >> 2] = w; u32[RDX_H >> 2] = h;
     host.resizeScreen(w, h);
-    if (u32[LOADING >> 2]) { m.call(LOADING_FREE); m.call(LOADING_ALLOC); }
     if (u32[SCREEN_W >> 2]) m.call(PROJECTION, [w, h, u32[BITS >> 2], u32[FOV >> 2] & 0xFFFF]);
     m.call(CLIP_SETUP, [u32[CLIP_ARG >> 2]]);
+    // last: 0x418fa0 takes the size from 0x632c88 and 0x628c74, which only the projection writes (PD214)
+    if (u32[LOADING >> 2]) { m.call(LOADING_FREE); m.call(LOADING_ALLOC); }
     return true;
   };
+  // PD214: the world map's pictures are made once at the start (0x4ad790, at the size of then) and drawn with the current
+  // size (0x4ae130, 0x4addf0): in another mode the map was skewed and its level pictures were written past its end. Made
+  // again when the map is drawn in another size than it has; what the table keeps of each level stays.
+  if (m.meta.hooks.mapbuild && m.meta.hooks.mapdraw) {
+    let made = 0;
+    const size = () => (m.u32[SCREEN_W >> 2] << 16) | m.u32[SCREEN_H >> 2];
+    m.wrap('mapbuild', (esp, ecx, edx, eax, next) => { made = size(); return next(esp, ecx, edx, eax); });
+    m.wrap('mapdraw', (esp, ecx, edx, eax, next) => {
+      const u32 = m.u32, n = u32[MAP_COUNT >> 2];
+      if (made && made !== size() && n && u32[MAP_PICTURE >> 2]) {
+        const at = (i) => (MAP_TABLE + i * MAP_STRIDE) >> 2, kept = [];
+        for (let i = 0; i < n; i++) {
+          kept.push(u32.slice(at(i), at(i) + MAP_STRIDE / 4));
+          for (const slot of MAP_PARTS) m.call(FREE, [kept[i][slot], 0, 0]);
+        }
+        m.call(FREE, [u32[MAP_PICTURE >> 2], 0, 0]);
+        u32[MAP_PICTURE >> 2] = 0; u32[MAP_COUNT >> 2] = 0;
+        m.call(MAP_BUILD);
+        // the first words are the build's: rectangle, the look now in the map, unlocked (kept), the three pictures
+        kept.forEach((k, i) => { m.u32[at(i) + 5] = k[5]; m.u32.set(k.subarray(9), at(i) + 9); });
+      }
+      return next(esp, ecx, edx, eax);
+    });
+  }
   const f = m.f32;
   host.scene = '';
   if (m.meta.hooks.sceneload) m.wrap('sceneload', (esp, ecx, edx, eax, next) => {

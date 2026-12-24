@@ -5563,3 +5563,12 @@ The same site in an Electron window for Windows, Linux and macOS (`electron/`, `
 - **Found.** The macOS Intel package under Rosetta on GitHub's machines: the menu's first frames took about 3 seconds each, and Enter (0.12 s) on New Game did nothing.
 - **Port.** A new press carries a mark (`SRC.FRESH`, `recomp/web/shared.js`) that keeps the key down until the game has had one whole frame to read it; the worker removes it (`agePresses`). A tap on a touch button between two readings of the pad counts too (`virtualPad.tapped`). A key held longer than two frames behaves as before; a shorter one lasts two frames at most.
 - **Checks.** `tests/recomp-input.test.js`; `check-host-features.mjs` cases `tap8`, `tap60` (one frame is enough for a menu row); `check-page.mjs --cases short` in Chromium, Firefox and WebKit: keyboard, controller and touch while the game thread is held. It fails with the mark taken out.
+
+## PD214 — A new picture shape no longer overwrites the game's memory (2026-12-24)
+
+A defect of the port's own PD202 (2.1.3 and 2.2.0), not of the original, whose mode never changes while it runs.
+
+- **Found.** The packaged Linux app of the first 2.3.0 build crashed at Exit ("Cannot read properties of undefined (reading 'add')", HeapFree). A window made larger, full screen or a turned phone could write past two of the game's blocks; the crash came later, or never.
+- **The loading picture.** `changeMode` made the buffer 0x522d70 again before 0x495230 had stored the new size, so it always got the previous one; the next splash or loading picture (0x4538e0, 0x451ed0) then wrote past its end. The buffer is now made last.
+- **The world map.** 0x4ad790 makes the map (0x6473c8) and three pictures for each of 31 levels once, at the start's size; 0x4ae130 and 0x4addf0 use the current size. The map was skewed and level pictures were written past it. `recomp/host/widescreen.js` has the pictures made again when the map is drawn at another size; each level's progress in the table 0x645250 is kept.
+- **Checks.** `tools/recomp/check-modes.mjs`: all blocks of the heap walked after every frame while the shape changes at random, from the first frame through menu, New game, level, map and Exit. Before: 30 of 48 runs failed, one with the same crash; after: 96 of 96 pass with 370 changes. The rebuilt map's rectangles, pictures and level data equal those of a game started at that size (854x480, 640x1386, 640x480). Every start size the page can ask for leaves the heap intact.
