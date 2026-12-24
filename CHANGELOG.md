@@ -23,6 +23,7 @@ A language chooser in the game's own art, the display's full frame rate, control
 
 ### Fixed
 
+- Resizing the window, going full screen or turning a phone could damage the game's memory: a skewed world map, or a crash later on, for example at Exit (PD214).
 - The game did not start at all on a server that limits requests strictly; it now waits its turn (PD210).
 - Spelling and line breaks in the Polish texts, after the later Polish releases (PD208).
 - A short press of a key, touch button or controller button was lost when the game was busy with a slow frame (PD213).

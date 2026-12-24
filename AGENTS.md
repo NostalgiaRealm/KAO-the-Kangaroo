@@ -44,7 +44,7 @@ Use versioned URLs or equivalent and retain assets needed by old tabs. Preserve 
 
 Follow the shared rule in `/home/rick/Documents/Work/Ports/preferences/functional-parity.md` (2026-12-20): playing every level, difficulty, bonus map and the finale is not required. A change or release is tested enough when these pass and no known crash, hang, softlock or progression blocker is open:
 
-- the shared-layer checks: `node tools/recomp/run-headless.mjs`, `check-heap.mjs`, `check-pak.mjs`, `check-framerate.mjs`, `check-host-features.mjs` and the automated cases in `tools/parity/cases.mjs` (`./parity-job` runs them; `node tools/parity/report.mjs` writes the counts);
+- the shared-layer checks: `node tools/recomp/run-headless.mjs`, `check-heap.mjs`, `check-pak.mjs`, `check-framerate.mjs`, `check-modes.mjs`, `check-host-features.mjs` and the automated cases in `tools/parity/cases.mjs` (`./parity-job` runs them; `node tools/parity/report.mjs` writes the counts);
 - level.01 played for real from a new game through completion, the save, the unlock of level.02, a checkpoint, a lost life and the retry, then a relaunch (`M-EARN-N-LEVEL.01`, route in `evidence/parity/routes/`);
 - a smoke load of the other levels where cheap (AllLevels cheat: the level loads, renders, plays sound and takes input);
 - Chromium, Firefox and WebKit through Playwright, Android Chrome (touch, both orientations, resize), fullscreen and resize, and the cogwheel stops above;
