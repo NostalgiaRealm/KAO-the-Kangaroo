@@ -1,6 +1,6 @@
 # KAO the Kangaroo in the browser
 
-**Play it: <https://games.nostalgiarealm.com/kao/>** or download it for Windows, Linux or a Mac with Apple silicon (Intel Macs follow): [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases).
+**Play it: <https://games.nostalgiarealm.com/kao/>** or download it for Windows, Linux or macOS: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo/-/releases).
 
 KAO the Kangaroo (2000), the Windows disc edition, in English, Dutch, German, French, Spanish, Italian and Polish. The game that runs is the original code: `kao.exe` and `rdx6f.dll` recompiled to WebAssembly from the [decompilation](recovered-source/README.md), on a Windows/DirectX 6 host with a WebGL2 renderer. Developed through AI-assisted reverse engineering with Claude.
 
