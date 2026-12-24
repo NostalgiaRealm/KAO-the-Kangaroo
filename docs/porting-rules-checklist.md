@@ -21,20 +21,20 @@ Goal (Rick, 2026-12-23): a fun language chooser as the porting rules say, and ev
 - [x] **Printing**: the original has no print command ([editions.md](../evidence/editions.md))
 - [x] **Tool archive** (`archiving-tools.md`): Dreamcast scripts added, run from the archive, manifest restores
 - [x] **AGENTS.md, README, testing record**: updated
-- [ ] **Desktop packages** for Windows, Linux, macOS (`game-releases.md`, `wine-startup.md`): built and checked on the final files, see below
+- [x] **Desktop packages** for Windows, Linux, macOS (`game-releases.md`, `wine-startup.md`): built and checked on the final files, see below
 
 ## Release 2.3.0: steps left
 
 Rick asked for the release right after his usage reset, 2026-12-23 15:40. The commands are in [releasing.md](releasing.md); the constraints: the main checkout's folder stays untouched, no bare `git stash`, no token printed, no limit provoked on a live host, sudo only through a script Rick runs.
 
-1. [ ] macOS follows separately (Rick, 2026-12-24: the release does not wait for it). Apple silicon passes the whole route. Intel under Rosetta: Enter on New Game was lost between two slow frames (fixed, PD213); level 1 starts, then 0.4 frames a second at first; `desktop-check.mjs` now waits for more than 10 there, not yet run. When the workflow passes for the tag: its files on both releases, new `SHA256SUMS.txt`, the macOS lines in the notes, README and changelog.
+1. [x] macOS, after the release (Rick, 2026-12-24: it does not wait): Apple silicon and, under Rosetta, Intel pass the whole route on GitHub's machines; files, checksums and notes on both hosts ([results](functional-parity.md#desktop-packages)).
 2. [x] Fill `@@CHECKS@@` in `docs/releases/2.3.0.md` and `@@DESKTOP@@`, `@@CLONE@@` in `docs/functional-parity.md` from the candidate runs (`dist/desktop-linux.log`, `dist/wine.log`, screenshots in `~/.cache/kao-wine/cand`). Commit.
 3. [x] `git switch --detach origin/main`, `git merge --no-ff refs/heads/recomp`; the tree equals `recomp`. Tag `v2.3.0`; push `HEAD:main`, `recomp` and the tag to `origin` and `gitlab`; `git switch recomp`. — done: `facf3cec`, the same on both hosts (the tag was made again after PD214, before anything was published).
 4. [x] From the tag: `KAO_PYTHON=… npm run recomp:build`, `npm run release:archives`, `dist:linux`, `dist:win`; Linux and Wine checks on these files (installer and zip). — done: [results](functional-parity.md#desktop-packages).
-5. [ ] (later, with step 1) macOS workflow with the Linux `gameTreeSha256`, download its files into `release/2.3.0/`.
+5. [x] macOS workflow with the Linux `gameTreeSha256`: passed, files downloaded into `release/2.3.0/`.
 6. [x] `tools/publish-release.sh 2.3.0 --without-mac`; both releases compared signed out with `SHA256SUMS.txt`. — done: 11 files on each host, all equal ([record](recomp.md#upload-of-2026-12-24-release-230)).
 7. [x] `tools/parity/live-switch.mjs` with an open tab and a returning player on 2.2.0; deploy with the rsync in [recomp.md](recomp.md#production-build) (keeps `assets/`, `game/`, `kao-data/pak/`); finish the check; `check-game-cache.py` signed out. — done, passed; nothing removed ([record](recomp.md#upload-of-2026-12-24-release-230)).
 8. [x] Fresh clone of the GitHub tag: `npm ci`, module, site, Linux and Windows packages; the same site from the GitLab tag. — done: the same site from both hosts.
 9. [x] Ready to Play card: seven languages, the Windows and Linux builds, an alt text; Rick ran the script on 2026-12-24 (backup in a WordPress option), the public page checked.
 10. [x] Upload record in `docs/recomp.md`, results in `docs/functional-parity.md`, merged into `main` on both hosts; the private copies in `/home/rick/Documents/Work/Ports/` (`projects/KAO the Kangaroo Recomp/`, `sources.tsv`, the KAO line of `public-build-audit.md`); Rick's memory files. — done.
-11. [ ] No server, browser, emulator or Wine process of these runs left.
+11. [x] No server, browser, emulator or Wine process of these runs left.
