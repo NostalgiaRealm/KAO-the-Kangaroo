@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publish release/<version>/ to GitHub and GitLab: docs/releasing.md.
 #
-#   tools/publish-release.sh VERSION [--not-latest]
+#   tools/publish-release.sh VERSION [--not-latest] [--without-mac]
 #
 # Needs the tag pushed to both hosts. Writes SHA256SUMS.txt, creates the GitHub release with every
 # file, uploads the files to GitLab's generic package registry, links them from a GitLab release,
@@ -10,7 +10,10 @@ set -euo pipefail
 
 version="${1:?version, e.g. 1.0.1}"
 latest=true
-[ "${2:-}" = --not-latest ] && latest=false
+mac=true
+for a in "${@:2}"; do
+  case "$a" in --not-latest) latest=false ;; --without-mac) mac=false ;; *) echo "Unknown option $a" >&2; exit 1 ;; esac
+done
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dir="$root/release/$version"
 notes="$root/docs/releases/$version.md"
@@ -25,7 +28,9 @@ cd "$dir"
 # the release's own files: not electron-builder's .blockmap and .yml files or the unpacked apps beside them
 mapfile -t files < <(find . -maxdepth 1 -type f \( -name 'KAO-the-Kangaroo-*' -o -name 'CHANGELOG-*.md' -o -name 'BUILD-INFO-*.json' \
   -o -name 'integrity-*.json' \) ! -name '*.blockmap' -printf '%f\n' | LC_ALL=C sort)
-for want in web.zip source.tar.gz linux-x86_64.AppImage linux-x64.tar.gz win-x64.exe win-x64.zip mac-x64.dmg mac-x64.zip mac-arm64.dmg mac-arm64.zip; do
+wants=(web.zip source.tar.gz linux-x86_64.AppImage linux-x64.tar.gz win-x64.exe win-x64.zip)
+if $mac; then wants+=(mac-x64.dmg mac-x64.zip mac-arm64.dmg mac-arm64.zip); fi
+for want in "${wants[@]}"; do
   [ -f "KAO-the-Kangaroo-$version-$want" ] || { echo "Missing KAO-the-Kangaroo-$version-$want" >&2; exit 1; }
 done
 sha256sum "${files[@]}" > SHA256SUMS.txt

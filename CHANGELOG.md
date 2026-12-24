@@ -2,13 +2,13 @@
 
 ## 2.3.0 — 2026-12-24
 
-A language chooser in the game's own art, the display's full frame rate, controller vibration, and desktop apps for Windows, Linux and macOS. [Release notes](docs/releases/2.3.0.md).
+A language chooser in the game's own art, the display's full frame rate, controller vibration, and desktop apps for Windows and Linux. [Release notes](docs/releases/2.3.0.md).
 
 ### Added
 
 - Language chooser: the original launcher's picture with English, Nederlands, Deutsch, Français, Español, Italiano and Polski on its ovals. Kao's glove punches the one you choose. Mouse, touch, keyboard and controller (PD209).
 - The language can also be changed in the settings while playing (PD207).
-- Desktop apps for Windows (installer, zip), Linux (AppImage, tar.gz) and macOS (Intel and Apple silicon): complete, offline, with their own saves (PD212).
+- Desktop apps for Windows (installer, zip) and Linux (AppImage, tar.gz): complete, offline, with their own saves (PD212). The macOS app follows separately.
 - Controller vibration, after the Dreamcast version: getting hurt, hitting enemies, beams, the hovercraft, the water vehicle, the snowboard and being stunned. Can be switched off (PD206).
 - FPS counter and Show skip button in the settings (PD211, PD210).
 - Guides for [building](docs/building.md) every version from a clone and for [hosting](docs/hosting.md) the game on your own website.

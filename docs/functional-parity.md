@@ -79,7 +79,9 @@ Trial packages of 2026-12-23 14:15 (the final files are checked again at the rel
 | Windows installer | Wine 11.23 Staging, fresh prefix, Xvfb | pass: installs in 22 s; first picture between 2 and 4 s; two cold starts, two restarts; play at 60 fps with sound; save kept; Exit |
 | Windows zip | the same, a prefix of its own | pass: first picture between 9 and 13 s in a new prefix, within 2 s after that; play at 60 fps with sound; save kept; Exit |
 
-Not tested: Windows itself. macOS: see the release's workflow run.
+Not tested: Windows itself.
+
+macOS is not part of the first 2.3.0 files; it follows separately. Trials of 2026-12-24 on GitHub's machines (same game files as Linux): Apple silicon passes the whole route. The Intel package under Rosetta starts level 1 since PD213, but drew 0.4 frames a second in its first seconds there, and the rest of the route has not been seen to pass. GitHub's Intel Macs give no WebGL 2. No real Intel Mac was tested.
 
 ### Public source and self-hosting
 
