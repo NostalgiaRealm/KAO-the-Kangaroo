@@ -34,7 +34,7 @@ The repository holds the port, its tests and evidence, the decompile (`recovered
 3. From the tagged commit: `npm run recomp:build`, `npm run release:archives`, `npm run dist:linux`, `npm run dist:win`.
 4. Check the packages: `node tools/desktop-check.mjs`, `tools/wine/check-wine.sh release/<version> <folder> <version>` ([building.md](building.md#checks)).
 5. `gh release create v<version> --draft --verify-tag --title "KAO the Kangaroo v<version>" --notes-file docs/releases/<version>.md`, then the macOS workflow ([building.md](building.md#macos-on-githubs-mac)); download its files into `release/<version>/` (`gh release download v<version> -p '*mac*' -p 'integrity-darwin-*' -D release/<version>`).
-6. `tools/publish-release.sh <version>`.
+6. `tools/publish-release.sh <version>`; with `--without-mac` when the macOS files follow later.
 7. Prepare `node tools/parity/live-switch.mjs` (an open tab and a returning player on the old version), deploy the same `dist/site` with the rsync in [recomp.md](recomp.md#production-build), finish that check, and run `tools/recomp/check-game-cache.py` signed out ([hosting.md](hosting.md#checks)). (`tools/deploy-website.sh` deploys the 1.x port to `/kao/classic/`.)
 8. Check each host on its own: a fresh clone at the tag that builds the site and a desktop package, the commit, every asset downloaded without being signed in and compared with `SHA256SUMS.txt`.
 9. The card on [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/): picture of play, text and Play link still right.
