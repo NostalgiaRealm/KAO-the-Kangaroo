@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.3.0 — 2026-12-23
+## 2.3.0 — 2026-12-24
 
 A language chooser in the game's own art, the display's full frame rate, controller vibration, and desktop apps for Windows, Linux and macOS. [Release notes](docs/releases/2.3.0.md).
 
@@ -25,6 +25,7 @@ A language chooser in the game's own art, the display's full frame rate, control
 
 - The game did not start at all on a server that limits requests strictly; it now waits its turn (PD210).
 - Spelling and line breaks in the Polish texts, after the later Polish releases (PD208).
+- A short press of a key, touch button or controller button was lost when the game was busy with a slow frame (PD213).
 
 ## 2.2.0 — 2026-12-20
 

@@ -38,6 +38,25 @@ const WAYS = {
   tap: (p) => (p.touchy ? p.tap('#screen', { position: { x: 640, y: 400 } }) : p.mouse.click(640, 400)),
   button: (p) => p.click('#skip-button'),
 };
+// PD213: a press that comes and goes while the game is busy with one frame (here: held still) still counts once
+CASES.short = async () => {
+  const page = await open();
+  await toMenu(page, 'ENG'); await sleep(1000);
+  const hold = (v) => page.evaluate((x) => { const c = window.__kao.ctrl; Atomics.store(c, 2, x); Atomics.notify(c, 0); }, v);   // CTRL.PAUSED
+  const busy = async (press) => { await hold(1); await sleep(300); await press(); await sleep(300); await hold(0); await sleep(1200); };
+  const row = async () => (await state(page)).row, r0 = await row(), out = {};
+  await busy(() => page.keyboard.press('ArrowDown', { delay: 30 })); out.keyboard = await row();
+  must(out.keyboard === r0 + 1 || out.keyboard === r0 + 2, `keyboard: row ${r0} > ${out.keyboard}`);
+  await busy(() => page.evaluate(() => window.__pad(12, 60))); out.pad = await row();
+  must(out.pad === r0, `controller: row ${out.keyboard} > ${out.pad}`);
+  while (await row() > 1) await key(page, 'ArrowUp', 100, 300);
+  while (await row() < 1) await key(page, 'ArrowDown', 100, 300);
+  // Jump on New Game, down and up in one go; then one ordinary Enter must start the level from the difficulty page
+  await busy(() => page.evaluate(() => { const b = document.querySelector('#touch [data-button="0"]'); for (const t of ['pointerdown', 'pointerup']) b.dispatchEvent(new PointerEvent(t, { pointerId: 7, bubbles: true, cancelable: true })); }));
+  await key(page, 'Enter', 120, 900);
+  await until(page, (q) => q.play === 1 && q.menu === 0, 60000, 'touch: the level after Jump and one Enter');
+  return { page, ...out };
+};
 const skipCase = (way, mode) => async () => {
   const touchy = way === 'tap' && NAME !== 'firefox';
   const page = await open(touchy ? { hasTouch: true } : {}, { settings: mode === 'off' ? { skipButton: false } : null });

@@ -5556,3 +5556,10 @@ Show FPS counter in the settings, off by default and remembered: the pictures dr
 ## PD212 — Desktop app (2026-12-23)
 
 The same site in an Electron window for Windows, Linux and macOS (`electron/`, `electron-builder.json`): served by the app itself under `kao://game` with the isolation headers and byte ranges, without network access. The game's own Exit closes the app. It reads `kao.pak` from the disk, so the packages leave out `kao.pakz`. Saves live in `<appData>/KAO the Kangaroo`, apart from a browser's. Under Wine only, ANGLE uses Vulkan. Build and checks: [building.md](building.md).
+
+## PD213 — Short presses on a slow machine (2026-12-24)
+
+- **Original.** `kao.exe` reads the keyboard once per pass of its loop, so a press that comes and goes within one frame is not seen. The port did the same, for keys, touch buttons and controller buttons.
+- **Found.** The macOS Intel package under Rosetta on GitHub's machines: the menu's first frames took about 3 seconds each, and Enter (0.12 s) on New Game did nothing.
+- **Port.** A new press carries a mark (`SRC.FRESH`, `recomp/web/shared.js`) that keeps the key down until the game has had one whole frame to read it; the worker removes it (`agePresses`). A tap on a touch button between two readings of the pad counts too (`virtualPad.tapped`). A key held longer than two frames behaves as before; a shorter one lasts two frames at most.
+- **Checks.** `tests/recomp-input.test.js`; `check-host-features.mjs` cases `tap8`, `tap60` (one frame is enough for a menu row); `check-page.mjs --cases short` in Chromium, Firefox and WebKit: keyboard, controller and touch while the game thread is held. It fails with the mark taken out.
