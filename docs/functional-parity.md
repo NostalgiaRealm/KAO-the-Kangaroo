@@ -83,7 +83,7 @@ The first final build crashed once at Exit in the Linux check; that was PD214, a
 
 Not tested: Windows itself.
 
-macOS is not part of the first 2.3.0 files; it follows separately. Trials of 2026-12-24 on GitHub's machines (same game files as Linux): Apple silicon passes the whole route. The Intel package under Rosetta starts level 1 since PD213, but drew 0.4 frames a second in its first seconds there, and the rest of the route has not been seen to pass. GitHub's Intel Macs give no WebGL 2. No real Intel Mac was tested.
+The macOS app for Apple silicon was added on 2026-12-24 after the same route passed on GitHub's `macos-26` machine (Metal through its virtual graphics card): shell, play at 59 fps with sound, navigation, verify, closed, quiet; the same `gameTreeSha256`. The app for Intel Macs is not released: under Rosetta it starts level 1 since PD213, but drew 0.4 frames a second in its first seconds there, and the rest of the route has not been seen to pass. GitHub's Intel Macs give no WebGL 2. No Mac of a player was tested.
 
 ### Public source and self-hosting
 
