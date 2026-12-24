@@ -105,28 +105,9 @@ Options exposes every action's keyboard binding and implemented standard-control
 
 ## Validation
 
-For iteration, select only checks affected by the change. For example, an
-ordinary-player movement change can use the relevant source and browser files:
+The 1.x test suites, route planners, comparison tools and browser evidence were removed on 2026-12-25. The documents still name them; every file is in the tag `v2.3.0` (`git show v2.3.0:<path>`).
 
-```bash
-node --test tests/native-trig.test.js tests/player-turnaround.test.js
-npm run build
-npx playwright test tests/browser/player-jump.spec.js tests/browser/player-turnaround.spec.js
-```
-
-Keep existing reports for unaffected systems. Repeat or broaden checks only
-when new changes, a failure, or an unresolved concern warrants it. The following
-are available full-suite/reference commands, not a checklist for every edit:
-
-```bash
-npm test
-python3 -m unittest discover -s tests -p 'test_*.py'
-npm run test:browser
-node tools/validate_timing.mjs
-node tools/compare_native_enemies.mjs
-```
-
-Browser automation uses installed Linux Chromium (`/usr/bin/chromium-browser`); override with `CHROMIUM_PATH` where needed. Its headless tests explicitly use SwiftShader. Some browser specs write fixed-name evidence files under `evidence/browser/`; to avoid overwriting historical evidence, run them from a scratch working directory with an absolute `-c` config path. Installed Linux Firefox is checked separately after building, with an explicit bundle and unused report tag: `FIREFOX_EXPECTED_BUNDLE=index-xkOLjxtO.js FIREFOX_TEST_TAG=firefox-local-check-1 node tools/validate_firefox.mjs`. Update the bundle argument if the build changes, and use a new tag for each run; the tool refuses mismatches and existing reports. Neither check establishes physical-device, Safari, Windows/macOS, controller or high-refresh hardware coverage. The desktop in-app Chromium preview is inspected separately. Native captures, decompilation and data tables are under `evidence/`; reports distinguish observed, static and unresolved behavior.
+What remains for the classic game is what it needs to run: `index.html`, `src/`, `tools/prepare_assets.py` with its helpers, and `original-game/`. The checks of the recompiled game are in [docs/recomp.md](docs/recomp.md); `npm test` runs its unit tests.
 
 Version 1.0.0 includes PD001–PD161; its build identity (bundle name, dist tree hash, input hashes) is in the release's `BUILD-INFO-1.0.0.json`. Later changes are in [the register](docs/post-decompilation-changes.md) and [CHANGELOG.md](CHANGELOG.md). Highlights since PD097:
 
@@ -141,7 +122,6 @@ Version 1.0.0 includes PD001–PD161; its build identity (bundle name, dist tree
 The previous build was `index-rQ5M1qAP.js` (2026-10-29), including PD001–PD097 and the touch controls.
 - **Camera-relative movement (PD097).** By default the port uses the original game's hidden camera-relative control mode (`kao.ini` `CameraRelativeControll`), for keyboard, controller and touch: up runs away from the camera, right runs to its right. Options → **Movement controls** switches back to *Tank controls (original PC)*.
 - **Verification.** The mode is the original's routine `0046ba60`, matched against 2,149 original calls under Unicorn.
-- **Browser tests.** Browser specs that compare against the PC game start in tank mode, through `storageState` in `playwright.config.js`.
 
 The previous build was `index-CTFn3oTV.js` (2026-10-29), including PD001–PD096 and the touch controls.
 - **What changed.** PD092–PD096 cut per-tick CPU work on slow devices without changing results: deferred collider and display poses, direct query-bounds copies, cached object-state meshes, and a matrix refresh limited to proxy meshes.
@@ -168,23 +148,6 @@ The historical audio correction build is `CcNev4b6`. It adds native music-slider
 The prior `DjH1NqmF` build uses native float32 trig coefficients for ordinary player movement. All80 Turn180 positions now match the original exactly;10 relevant source checks, two timing schedules and only the two affected Chromium jump/turnaround cases pass. No full suite or vehicle batch was repeated.
 
 The previous `CUJ2D9ww` build corrects cached controls and both vehicle boarding boundaries. The follow-up adds126 exact original floor comparisons,51 relevant source checks and matching60Hz/irregular timing hashes. All six affected vehicle browser checks now pass on that build; the first batch passed five, and only Level27 was repeated after a feedback-observation guard stopped its run. The earlier mixed `CKzThVmZ` result and failures remain archived. The prior `DCRAtiXF` build corrects turnaround movement/collision order;18 focused source checks and one trusted-key browser test pass. The previous `0uLME36y` build adds filtered vehicle input and the original quarter-sampled airborne counter. Its32 focused source tests and six affected Chromium vehicle checks pass; unrelated suites were not repeated. The `DSZTXMt6` controller snapshot previously passed1,034 source/evidence tests and25 Chromium checks, including a fresh ordinary jump/release/pause/landing run. Exact source/runtime/report snapshots are indexed separately under `evidence/browser/`. The earlier `Bq65D7IE` snapshot includes original ice inertia and speed power-up behavior, with1014 source/evidence tests,19 Chromium checks,23 trusted Firefox actions and a fresh ordinary checkpoint/death route. Earned Level6 completed on frozen7F and Boss1 on Bq65D7IE; both durable saves passed clean-restart Continue and named Load. Five new32-bit Wine jump captures include275 exact observed forward-scalar comparisons, with bounded sampling and branch assumptions. Controller/touch tests use synthetic input APIs; physical devices remain unverified. Source changes and earned routes retain their own evidence scopes in [validation](docs/validation.md).
-
-Browser tests serve the static production output on4173; they do not use the
-live Vite server. `npm run test:browser` builds first; a direct
-`playwright test` invocation uses the existing `dist`, so rebuild after product
-changes and record its bundle. The dev watcher excludes the cloned Wine
-environment and does not follow its filesystem links.
-
-Committed coin requirements can be audited from an already exported storage
-snapshot without opening a browser profile or changing a save:
-
-```bash
-node tools/audit_earned_coin_backlog.mjs evidence/browser/earned-boss01-completed-storage.json evidence/browser/new-coin-audit.json
-```
-
-The output path must be new. The optional final argument selects save slot0–9
-(default0/current). This records the EXTRA coin deficit and the source/save
-hashes; it does not infer completed routes or bonus visits from save flags.
 
 ## Reference investigation
 
