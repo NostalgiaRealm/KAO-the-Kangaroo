@@ -121,7 +121,7 @@ if (opt('cdp')) {
   const flags = ['--mute-audio', ...(process.platform === 'linux' ? ['--no-sandbox', '--ozone-platform=x11', '--disable-dev-shm-usage'] : [])];
   const software = args.includes('--software') || (process.platform === 'linux' && !args.includes('--headed')) ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
   const start = async () => {
-    const app = await _electron.launch({ ...(source ? { args: ['.', ...flags, ...software], cwd: ROOT } : { executablePath: resolve(ROOT, exe), args: [...flags, ...software] }), env, timeout: 90000 });
+    const app = await _electron.launch({ ...(source ? { args: ['.', ...flags, ...software], cwd: ROOT } : { executablePath: resolve(ROOT, exe), args: [...flags, ...software] }), env, timeout: 300000 });   // Rosetta translates Electron at its first start: minutes
     const page = await app.firstWindow({ timeout: 60000 }); page.setDefaultTimeout(30000); watch(page);
     return { app, page, closed: new Promise((ok) => app.once('close', () => ok(true))) };
   };
