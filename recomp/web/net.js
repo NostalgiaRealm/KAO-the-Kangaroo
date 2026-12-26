@@ -83,12 +83,13 @@ const nameOf = (url) => decodeURIComponent(String(url).split(/[?#]/)[0].split('/
 /** fetch through the gate. read(response) takes the body, so that a body cut off half-way is tried again as well. Any
  *  other status than 200 (404, 403…) is an error at once, with .status. */
 export async function gateFetch(gate, url, read, init) {
-  for (;;) {
+  for (let again = false; ; again = true) {
     await gate.pass();
     const ticket = gate.ticket();
     let status = 0, after = 0;
     try {
-      const r = await fetch(url, init);
+      // again: past the browser's cache, which may have kept a body that ended early
+      const r = await fetch(url, again ? { ...init, cache: 'reload' } : init);
       status = r.status;
       if (r.ok) {
         const body = await read(r);
@@ -105,15 +106,21 @@ export async function gateFetch(gate, url, read, init) {
   }
 }
 
+/**
+ * The address for asking again after a short answer: a synchronous request cannot pass the cache in every browser
+ * (WebKit and Firefox may hand back the short body they kept), another address does. Servers ignore the addition.
+ */
+const askAgain = (url) => `${url}${String(url).includes('?') ? '&' : '?'}retry=${Date.now().toString(36)}`;
+
 /** A synchronous request through the gate, for the game thread: the whole file (size: its length), or bytes from..to of it. */
 export function gateGetSync(gate, url, size, from, to) {
-  for (;;) {
+  for (let again = false; ; again = true) {
     gate.passSync();
     const ticket = gate.ticket();
     let status = 0, after = 0;
     try {
       const x = new XMLHttpRequest();
-      x.open('GET', url, false);
+      x.open('GET', again ? askAgain(url) : url, false);
       x.responseType = 'arraybuffer';
       if (from !== undefined) x.setRequestHeader('Range', `bytes=${from}-${to}`);
       x.send();
