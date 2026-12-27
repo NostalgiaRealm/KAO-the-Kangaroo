@@ -211,3 +211,12 @@ Rick closed these as not relevant to a working port. None is a crash, hang, soft
 4. **Audio and image comparison with the original**: not needed. Rick knows how the game looks and sounds; the browser lane checks that sound plays and the picture follows the window.
 5. **Classic 1.x settings** (`/kao/classic/`, 25–200 % render scale, no F9): the Classic page is the legacy 1.x port and is left as it is.
 6. **Android on a real phone**: Rick played the recompiled game on a Fairphone 5 and reports it works well (user report, 2026-12-20; no automated capture).
+
+## Downloads that end early (26 December 2026)
+
+- Symptom: A synchronous read that ended early was asked for again, but at the same address. WebKit and Firefox may answer that from their cache with the short body they kept, so every attempt could fail. Servers that limit requests cause this: Chromium joins a cached piece with a refused one and reports no error.
+- Correction: A repeated synchronous read adds `retry=...` to the address, so no browser can answer it from its cache. Repeated page downloads pass the cache too.
+- Check: `node tools/check-short-answers.mjs [chromium|firefox|webkit]` runs the port's own download functions against a local server that cuts the first one or three answers. Passed in Playwright Chromium, Firefox and WebKit.
+- In the game: The `count` and `429` cases of `tools/recomp/check-rate-limit.mjs` passed with every fifth data answer also cut in half (37 answers, local server, Chromium).
+- Second round, start-up files: A program that ended early was compiled while it arrived. Firefox never answers then, so the game stayed on the loading screen. The first check used one data file only and missed this. The program is now read whole and then compiled. A cut code map shows only by its size, so the build records it (`codeMapBytes`). Check: the first answer of every whole data file was cut half-way without a length, or refused with 429 or 503 (Chromium), or the connection was broken (Chromium and Firefox). The port asked for each again by itself and started. Cut answers were tested in Playwright Chromium, Firefox and WebKit. The unit tests pass. Local server. Desktop, Android and an update from the released version were not tested.
+- Not released yet.

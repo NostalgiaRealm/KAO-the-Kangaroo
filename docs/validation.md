@@ -1,5 +1,7 @@
 # Validation ledger
 
+The 1.x test suites, route planners, comparison tools and browser evidence were removed on 2026-12-25. The documents still name them; every file is in the tag `v2.3.0` (`git show v2.3.0:<path>`).
+
 Validation is incomplete. A successful parse/build, direct scene inspection and ordinary-controller tests do not establish complete game parity or campaign reachability.
 
 ## Current decompilation comparison,2026-10-28

@@ -887,6 +887,7 @@ def build(args):
         'eh': {'stubs': {str(k): v for k, v in eh_stubs.items()}, 'guardBodies': {str(k): v for k, v in guard_bodies.items()}},
         'patches': patches,
     }
+    meta['codeMapBytes'] = 8 * len(code_map)   # a download of it that ends early shows only by its size
     # The code map is large: it goes to its own binary file (u32 address, u32 table index pairs).
     with open(os.path.join(args.out, 'kao.codemap.bin'), 'wb') as f:
         f.write(b''.join(struct.pack('<II', a, i) for a, i in code_map))

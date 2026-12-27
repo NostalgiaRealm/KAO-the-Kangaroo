@@ -71,11 +71,17 @@ async function start(d) {
   gate = openGate(new Int32Array(d.gate), d.epoch, (m) => post({ t: 'net', ...m }));
   const { base } = d, moduleDir = base + (d.game || 'game/');
   const ctrl = new Int32Array(d.ctrl), input = new Int32Array(d.input), aged = new Uint8Array(IN.SIZE);
+  const lists = gateFetch(gate, moduleDir + 'kao.meta.json', (r) => r.json());
   const [meta, codeMap, wasm] = await Promise.all([
-    gateFetch(gate, moduleDir + 'kao.meta.json', (r) => r.json()),
-    gateFetch(gate, moduleDir + 'kao.codemap.bin', (r) => r.arrayBuffer()).then((b) => new Uint8Array(b)),
-    // compiled while it arrives; a server that names another type than application/wasm gets the slower way
-    gateFetch(gate, moduleDir + 'kao.wasm', (r) => (/^application\/wasm/.test(r.headers.get('Content-Type') || '') ? WebAssembly.compileStreaming(r) : r.arrayBuffer().then((b) => WebAssembly.compile(b)))),
+    lists,
+    // one that ends early shows only by its size
+    gateFetch(gate, moduleDir + 'kao.codemap.bin', async (r) => {
+      const b = new Uint8Array(await r.arrayBuffer());
+      if (b.length < (await lists).codeMapBytes) throw new TypeError('incomplete download');
+      return b;
+    }),
+    // not compiled while it arrives (compileStreaming): Firefox gives no answer at all when a program ends early
+    gateFetch(gate, moduleDir + 'kao.wasm', (r) => r.arrayBuffer().then((b) => WebAssembly.compile(b))),
   ]);
 
   const vfs = new Vfs();

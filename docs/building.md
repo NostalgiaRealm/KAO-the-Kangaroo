@@ -5,7 +5,7 @@ Everything a build needs is in the repository: the source, the original game fil
 **Needed:** Node.js 24 (22.12 or later works), git, Python 3 with `capstone` and `pefile`, about 3 GB free. Linux or macOS; on Windows use WSL.
 
 ```bash
-git clone --branch v2.3.0 --depth 1 https://github.com/NostalgiaRealm/KAO-the-Kangaroo.git
+git clone --branch v2.3.1 --depth 1 https://github.com/NostalgiaRealm/KAO-the-Kangaroo.git
 ```
 ```bash
 cd KAO-the-Kangaroo && npm ci
@@ -61,7 +61,7 @@ node tools/desktop-check.mjs
 starts `release/<version>/linux-unpacked` under Xvfb with a fresh profile: chooser, films skipped, level 1 with sound, save, Exit, a restart with the save; the shell's headers, ranges, refusals, F11, second start; nothing from outside. `--exe FILE` takes another program, `--exe source` the checkout.
 
 ```bash
-tools/wine/check-wine.sh release/2.3.0 /absolute/output/folder 2.3.0
+tools/wine/check-wine.sh release/2.3.1 /absolute/output/folder 2.3.1
 ```
 
 installs the Windows installer and unpacks the zip, each in a fresh Wine prefix on its own virtual display, photographs the desktop during cold starts and restarts before any input, and then plays the same route. Results per release: [functional-parity.md](functional-parity.md#desktop-packages).
@@ -71,7 +71,7 @@ installs the Windows installer and unpacks the zip, each in a fresh Wine prefix 
 `.github/workflows/macos-release.yml` builds the module and the site from the tag, compares `gameTreeSha256` with the Linux build's, plays level 1 in the packaged app and uploads to the draft release:
 
 ```bash
-gh workflow run macos-release.yml -f tag=v2.3.0 -f game_tree_sha256=$(node -p "require('./release/2.3.0/integrity-linux-x64.json').gameTreeSha256")
+gh workflow run macos-release.yml -f tag=v2.3.1 -f game_tree_sha256=$(node -p "require('./release/2.3.1/integrity-linux-x64.json').gameTreeSha256")
 ```
 
 A push to a branch named `macos-check` does the same without a release or an upload.
