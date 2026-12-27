@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.1 — 2026-12-27
+
+- **Fixed:** when a download ended early or the connection broke, loading could stop or ask you to try again. In Firefox it could stay on the loading screen. The game now waits and asks again by itself.
+
+[Release notes](docs/releases/2.3.1.md).
+
 ## 2.3.0 — 2026-12-24
 
 A language chooser in the game's own art, the display's full frame rate, controller vibration, and desktop apps for Windows and Linux. [Release notes](docs/releases/2.3.0.md).

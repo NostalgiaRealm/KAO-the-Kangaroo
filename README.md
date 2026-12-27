@@ -4,7 +4,7 @@
 
 KAO the Kangaroo (2000), the Windows disc edition, in English, Dutch, German, French, Spanish, Italian and Polish. The game that runs is the original code: `kao.exe` and `rdx6f.dll` recompiled to WebAssembly from the [decompilation](recovered-source/README.md), on a Windows/DirectX 6 host with a WebGL2 renderer. Developed through AI-assisted reverse engineering with Claude.
 
-Version 2.3.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/2.3.0.md). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo).
+Version 2.3.1. [Changelog](CHANGELOG.md), [release notes](docs/releases/2.3.1.md). Repositories: [GitHub](https://github.com/NostalgiaRealm/KAO-the-Kangaroo), [GitLab](https://gitlab.com/Nostalgia_Realm/KAO-the-Kangaroo).
 
 ## Playing
 
