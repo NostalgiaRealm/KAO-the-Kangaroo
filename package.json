@@ -1,6 +1,6 @@
 {
   "name": "kao-browser-port",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "private": true,
   "description": "KAO the Kangaroo (2000), recompiled",
   "author": "NostalgiaRealm",
@@ -22,7 +22,8 @@
     "desktop": "electron .",
     "dist:linux": "electron-builder --linux --x64 --publish never",
     "dist:win": "node tools/dist-win.mjs",
-    "dist:mac": "electron-builder --mac --x64 --arm64 --publish never"
+    "dist:mac": "electron-builder --mac --x64 --arm64 --publish never",
+    "dist:mac-on-linux": "node tools/kit/dist-mac.mjs --out release/$npm_package_version --name KAO-the-Kangaroo-$npm_package_version"
   },
   "dependencies": { "three": "0.186.1" },
   "devDependencies": { "@playwright/test": "1.64.1", "electron": "44.9.2", "electron-builder": "26.15.3", "vite": "8.3.5" },

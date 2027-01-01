@@ -72,13 +72,14 @@ export function createAudioSink() {
   };
 
   // The streams (PD189): one clock for all of them. The pieces of one pump (msg.s) start at the same time, so the
-  // music's left and right rings stay together. The clock starts again (0.2 s ahead) only when it ran dry: there the
-  // sound breaks anyway, so of what the same batch brings only the newest 0.35 s is kept (the rest, from its start, is
+  // music's left and right rings stay together. The clock starts again (0.4 s ahead, PD215) only when it ran dry: there the
+  // sound breaks anyway, so of what the same batch brings only the newest 0.55 s is kept (the rest, from its start, is
   // left out: after a stall of the game the part the cursor passed meanwhile, or pieces a busy page received late).
   // Queued sound is never played over: more than a second ahead, a pump's pieces are left out.
+  // Music that starts after a stop gets the whole lead too, not what is left of the music before it (fresh).
   const streams = new Map();   // id -> { gain, panL, panR, pan }: a graph of its own, to the music tap
-  const clock = { next: 0, pump: null, at: 0, off: 0, dur: 0, cut: 0 };
-  const LEAD = 0.2, KEEP = 0.35, DRY = 0.03, AHEAD = 1.0;
+  const clock = { next: 0, pump: null, at: 0, off: 0, dur: 0, cut: 0, fresh: false };
+  const LEAD = 0.4, KEEP = 0.55, DRY = 0.03, AHEAD = 1.0;
   const dry = () => !clock.next || clock.next < ctx.currentTime + DRY;
   /** Before a batch: at a restart, how much of its stream sound to leave out from the start. */
   const planCut = (list) => {
@@ -106,7 +107,8 @@ export function createAudioSink() {
     if (clock.cut >= dur) { clock.cut -= dur; clock.at = -1; return null; }
     if (clock.cut > 0) { clock.off = clock.cut; clock.cut = 0; }
     let at = clock.next;
-    if (!at || at < now + DRY) at = now + LEAD;
+    if (!at || at < now + (clock.fresh ? LEAD : DRY)) at = now + LEAD;
+    clock.fresh = false;
     if (at > now + AHEAD) { clock.at = -1; return null; }
     clock.at = at;
     clock.next = at + dur - clock.off;
@@ -156,7 +158,7 @@ export function createAudioSink() {
       src.onended = () => { if (b.src === src) b.src = null; };
       b.src = src;
     },
-    // a stream (the music ring, dsound.js pumpStreams): its pieces back to back, ~120 ms behind the game
+    // a stream (the music ring, dsound.js pumpStreams): its pieces back to back, LEAD behind the game
     stream: (msg) => {
       ensure();
       const { channels, rate, bits } = msg.fmt, bytes = msg.bytes;
@@ -184,7 +186,7 @@ export function createAudioSink() {
       src.connect(b.gain);
       src.start(when.at, when.off);
     },
-    stop: (msg) => stop(get(msg.id)),
+    stop: (msg) => { if (streams.has(msg.id)) clock.fresh = true; stop(get(msg.id)); },
     volume: (msg) => { const b = get(msg.id); b.volume = msg.v; if (b.gain) b.gain.gain.value = dbGain(b.volume); },
     pan: (msg) => { const b = get(msg.id); b.pan = msg.v; applyPan(b); },
     frequency: (msg) => { const b = get(msg.id); b.hz = msg.hz; if (b.src && b.fmt) b.src.playbackRate.value = msg.hz / b.fmt.rate; },

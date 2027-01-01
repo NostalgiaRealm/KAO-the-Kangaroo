@@ -223,3 +223,20 @@ Rick closed these as not relevant to a working port. None is a crash, hang, soft
 - Desktop packages of 2.3.1: The Linux app and the Windows installer and zip started, reached the level, and kept the language and the save after a restart (Wine 11.23, fresh prefixes, first screen photographed without input). One earlier run of the zip stopped at the time limit of the test on a busy computer. Native Windows and the macOS packages were not started by hand.
 - Website update to 2.3.1, on a local copy of the live site in Chromium: A returning player kept the settings and the save, and an open tab went on in a level it had not loaded before.
 - The packages are built from the tag. A first set was built one commit earlier. Only the commit name in `build.json` differed, and that set was not published.
+
+## Music while files load (1 January 2027, released in 2.3.2)
+
+`tools/recomp/check-slow.mjs`: an empty cache, the logos and the intro unskipped, the menu, level 1, the map and a second level, one browser at a time. Simulated lines: 4G is 70 ms and 12 Mbit/s, 3G is 200 ms and 3 Mbit/s. These are no replacement for a real phone on a mobile network, which was not tried. The limit is under 200 ms lost and fewer than 3 holes.
+
+| Build | Browser | Line | Music heard | Lost | Holes |
+|---|---|---|---|---|---|
+| 2.3.1 | Chromium | normal | 155 s | **229 ms** | 1, as level 1 begins |
+| With PD215 | Chromium | 4G | 155 s | 0 ms | 0 |
+| With PD215 | Chromium | 3G | 155 s | 0 ms | 0 |
+| With PD215 | Firefox | 4G | 157 s | 0 ms | 0 |
+| With PD215 | WebKit | 4G | 163 s | 0 ms | 0 |
+
+- No download interrupts the music: the game stops it, loads, and starts it again. On 3G the picture stands still for up to 16 s while the menu loads after the films; the original does not play music there either.
+- The 2.3.1 figure leaves out 583 ms that an error in the first counter took for lost sound at the menu.
+- Overloaded machine (load up to about 75 on 32 threads, four browsers at once, the first version of PD215): still 4 holes on the four lines, against 10 in 2.3.1.
+- Not covered: bonus stages, and dying and trying again.

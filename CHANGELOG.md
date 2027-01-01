@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.2 — 2027-01-01
+
+- **Fixed:** the music could drop out for a moment when a level began or the device was busy (PD215).
+
+[Release notes](docs/releases/2.3.2.md).
+
 ## 2.3.1 — 2026-12-27
 
 - **Fixed:** when a download ended early or the connection broke, loading could stop or ask you to try again. In Firefox it could stay on the loading screen. The game now waits and asks again by itself.
