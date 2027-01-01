@@ -231,12 +231,17 @@ Rick closed these as not relevant to a working port. None is a crash, hang, soft
 | Build | Browser | Line | Music heard | Lost | Holes |
 |---|---|---|---|---|---|
 | 2.3.1 | Chromium | normal | 155 s | **229 ms** | 1, as level 1 begins |
-| With PD215 | Chromium | 4G | 155 s | 0 ms | 0 |
-| With PD215 | Chromium | 3G | 155 s | 0 ms | 0 |
-| With PD215 | Firefox | 4G | 157 s | 0 ms | 0 |
-| With PD215 | WebKit | 4G | 163 s | 0 ms | 0 |
+| 2.3.2 | Chromium | normal | 156 s | 0 ms | 0 |
+| 2.3.2 | Chromium | 4G | 155 s | 0 ms | 0 |
+| 2.3.2 | Chromium | 3G | 155 s | 0 ms | 0 |
+| 2.3.2 | Firefox | 4G | 157 s | 0 ms | 0 |
+| 2.3.2 | WebKit | 4G | 163 s | 0 ms | 0 |
 
 - No download interrupts the music: the game stops it, loads, and starts it again. On 3G the picture stands still for up to 16 s while the menu loads after the films; the original does not play music there either.
 - The 2.3.1 figure leaves out 583 ms that an error in the first counter took for lost sound at the menu.
 - Overloaded machine (load up to about 75 on 32 threads, four browsers at once, the first version of PD215): still 4 holes on the four lines, against 10 in 2.3.1.
+- The 2.3.2 runs used the same page and game files as the release; only `build.json` differs.
 - Not covered: bonus stages, and dying and trying again.
+- Released on 1 January 2027 as an already-checked small fix. Packages for Windows, Linux and both Macs hold the same game files (`gameTreeSha256` `d0194104b1c4c593`). The Mac apps were made on Linux and their signatures read back. None of the packages was started, and the website update was not rehearsed with a returning player or an open tab.
+- Live site after the upload: version 2.3.2, the language screen opens in Chromium, the new and the previous page script are both served, a range of `kao.pak` gives 206, a missing file 404 with `no-store`, Classic 200.
+- Downloads: all 14 files downloaded signed out from GitHub and from GitLab, equal to `SHA256SUMS.txt`.
