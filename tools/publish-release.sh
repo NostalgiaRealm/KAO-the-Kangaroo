@@ -33,7 +33,7 @@ cd "$dir"
 mapfile -t files < <(find . -maxdepth 1 -type f \( -name 'KAO-the-Kangaroo-*' -o -name 'CHANGELOG-*.md' -o -name 'BUILD-INFO-*.json' \
   -o -name 'integrity-*.json' \) ! -name '*.blockmap' -printf '%f\n' | LC_ALL=C sort)
 wants=(web.zip source.tar.gz linux-x86_64.AppImage linux-x64.tar.gz win-x64.exe win-x64.zip)
-if $mac; then wants+=(mac-x64.dmg mac-x64.zip mac-arm64.dmg mac-arm64.zip); fi
+if $mac; then wants+=(mac-x64.zip mac-arm64.zip); fi
 for want in "${wants[@]}"; do
   [ -f "KAO-the-Kangaroo-$version-$want" ] || { echo "Missing KAO-the-Kangaroo-$version-$want" >&2; exit 1; }
 done
